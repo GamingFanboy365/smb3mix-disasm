@@ -498,7 +498,7 @@ class Writer:
             v = self.addr_expr(tgt[0], val, bank)
         else:
             v = self.ram_expr(val, mnem) or h4(val)
-            if val < 0x100:
+            if val < 0x100 and mode != 'ind' and mnem not in ('JMP', 'JSR'):
                 v = 'a:' + v          # absolute addressing of a zero page address
         return {'abs': v, 'abx': f'{v},X', 'aby': f'{v},Y', 'ind': f'({v})'}[mode]
 
@@ -557,12 +557,16 @@ class Writer:
             if a in labels or (bank, a) in self.cfg.names:
                 flush_data()
                 label_line(a)
-            if a in inl:
+            if inl.get(a):
                 flush_data()
                 for i in range(inl[a]):
                     o = off + 2 * i
+                    if i and base + o in labels:
+                        label_line(base + o)
+                    if base + o + 1 in labels:
+                        out.append(f'{self.label_of(bank, base + o + 1)} = * + 1')
                     w = data[o] | data[o + 1] << 8
-                    tb, _ = self.t.resolve(w, bank, None), None
+                    tb = self.t.resolve(w, bank, None)
                     lab = self.label_of(tb, w) if tb is not None else None
                     out.append(f'\t.word {lab or h4(w)}')
                 off += 2 * inl[a]

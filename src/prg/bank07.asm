@@ -1,0 +1,1945 @@
+; Bank 7 ($07), mapped at $A000-$BFFF
+; ROM file offset $0E010
+
+.segment "PRG07"
+
+dat_07_A000:
+	.byte $A8, $A8, $A8, $A8, $A8, $A8, $A9, $00, $A9
+dat_07_A009:
+	.byte $00, $00, $03, $03, $01, $01, $00, $00, $00
+dat_07_A012:
+	.byte $00, $F0, $00, $F0, $00, $F0, $00, $00, $F0
+dat_07_A01B:
+	.byte $20, $00
+sub_07_A01D:
+	LDA $F1
+	BNE loc_07_A08C
+	LDA $03D6
+	BEQ loc_07_A029
+	JMP loc_07_A124
+loc_07_A029:
+	LDY $06CC
+	LDA $A2
+	CLC
+	ADC dat_07_A01B,Y
+	STA $04
+	LDA $87
+	BMI loc_07_A08C
+	ADC #$00
+	AND #$01
+	STA $02
+	LDA $0558
+	BEQ loc_07_A051
+	LDA $04
+	SEC
+	SBC $0536
+	SBC #$10
+	STA $04
+	LDA #$01
+	STA $02
+loc_07_A051:
+	LDA $04
+	AND #$F0
+	STA $04
+	LDA $90
+	CLC
+	ADC #$08
+	AND #$F0
+	STA $03
+	LDA $75
+	ADC #$00
+	STA $05
+	CMP #$10
+	BCS loc_07_A08C
+	ASL A
+	TAY
+	LDA dat_62_8000,Y
+	STA $00
+	LDA dat_62_8001,Y
+	CLC
+	ADC $02
+	STA $01
+	LDA $03
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	ORA $04
+	TAY
+	LDA ($00),Y
+	CMP #$F3
+	BNE loc_07_A08D
+	LDA #$D0
+	STA $CF
+loc_07_A08C:
+	RTS
+loc_07_A08D:
+	CMP #$DA
+	BNE loc_07_A098
+	LDY $070A
+	CPY #$0F
+	BEQ loc_07_A0B2
+loc_07_A098:
+	CMP #$C4
+	BNE loc_07_A0A3
+	LDY $070A
+	CPY #$03
+	BEQ loc_07_A0B2
+loc_07_A0A3:
+	CMP #$94
+	BNE loc_07_A0B5
+	LDY $070A
+	CPY #$0E
+	BEQ loc_07_A0B2
+	CPY #$02
+	BNE loc_07_A0B5
+loc_07_A0B2:
+	JMP loc_07_A206
+loc_07_A0B5:
+	CMP #$5B
+	BNE loc_07_A115
+loc_07_A0B9:
+	LDY $070A
+	CPY #$04
+	BEQ loc_07_A0D0
+	CPY #$08
+	BEQ loc_07_A0D0
+	CPY #$0C
+	BEQ loc_07_A0D0
+	CPY #$0F
+	BEQ loc_07_A0D0
+	CPY #$02
+	BNE loc_07_A08C
+loc_07_A0D0:
+	LDA $055A
+	BNE loc_07_A08C
+	JSR sub_00_C448
+	LDA #$54
+	STA $0657,X
+	LDA $04
+	SEC
+	SBC #$01
+	STA $A3,X
+	LDA $02
+	SBC #$00
+	STA $88,X
+	LDA $03
+	STA $91,X
+	LDA $05
+	STA $76,X
+	LDA #$20
+	STA $9A,X
+	LDA #$03
+	STA $0460,X
+	LDA #$02
+	STA $055A
+	LDA $02
+	STA $0522
+	LDA $04
+	STA $0523
+	LDA $03
+	STA $0521
+	LDA $05
+	STA $0520
+	RTS
+loc_07_A115:
+	TAX
+	LDA $070A
+	SEC
+	SBC #$06
+	CMP #$03
+	BCS loc_07_A123
+	TXA
+	BNE loc_07_A159
+loc_07_A123:
+	RTS
+loc_07_A124:
+	LDA $A2
+	CLC
+	ADC #$21
+	AND #$F0
+	STA $00
+	STA $04
+	LDA $87
+	BMI loc_07_A123
+	ADC #$00
+	STA $02
+	ORA #$60
+	STA $01
+	LDA $90
+	CLC
+	ADC #$08
+	AND #$F0
+	STA $03
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	ORA $00
+	STA $00
+	LDY #$00
+	STY $05
+	LDA ($00),Y
+	CMP #$5B
+	BNE loc_07_A159
+	JMP loc_07_A0B9
+loc_07_A159:
+	LDY $070A
+	CPY #$08
+	BNE loc_07_A123
+	LDY $D8
+	BNE loc_07_A123
+	LDY $07AE
+	BNE loc_07_A123
+	CMP #$54
+	BCC loc_07_A123
+	CMP #$5D
+	BCS loc_07_A123
+	SEC
+	SBC #$54
+	TAY
+	LDA #$FF
+	STA $02
+	LDX #$04
+loc_07_A17B:
+	LDA $0647,X
+	BEQ loc_07_A191
+	LDA $0657,X
+	CMP #$A8
+	BCC loc_07_A193
+	CMP #$AA
+	BCS loc_07_A193
+	JSR sub_00_D623
+	JMP loc_07_A191
+loc_07_A191:
+	STX $02
+loc_07_A193:
+	DEX
+	BPL loc_07_A17B
+	LDX $02
+	BMI loc_07_A205
+	LDA #$02
+	STA $0647,X
+	LDA dat_07_A000,Y
+	STA $0657,X
+	LDA dat_07_A009,Y
+	STA $7F,X
+	LDA #$FF
+	STA $9A,X
+	LDA $03D6
+	BNE loc_07_A1E4
+	LDA $A2
+	AND #$F0
+	CLC
+	ADC #$1F
+	STA $A3,X
+	LDA $87
+	ADC #$00
+	STA $88,X
+	LDA dat_07_A012,Y
+	STA $00
+	LDA $90
+	CLC
+	ADC #$08
+	AND #$F0
+	CLC
+	ADC $00
+	STA $91,X
+	LDY #$00
+	LDA $00
+	BPL loc_07_A1DB
+	LDY #$FF
+loc_07_A1DB:
+	STY $00
+	LDA $75
+	ADC $00
+	STA $76,X
+	RTS
+loc_07_A1E4:
+	LDA $00
+	AND #$F0
+	SEC
+	SBC #$01
+	STA $A3,X
+	LDA $01
+	SBC #$00
+	AND #$0F
+	STA $88,X
+	LDA $00
+	ASL A
+	ASL A
+	ASL A
+	ASL A
+	CLC
+	ADC dat_07_A012,Y
+	STA $91,X
+	LDA #$00
+	STA $76,X
+loc_07_A205:
+	RTS
+loc_07_A206:
+	LDA #$01
+	STA $056E
+	JMP sub_00_DC58
+dat_07_A20E:
+	.byte $26, $2A, $22, $36
+sub_07_A212:
+	LDX $0300
+	LDA $7C28
+	BEQ loc_07_A26D
+	PHA
+	AND #$03
+	TAY
+	DEC $7C28
+	PLA
+	BPL loc_07_A26E
+	AND #$7F
+	BNE loc_07_A22B
+	STA $7C28
+loc_07_A22B:
+	LDA #$3F
+	STA $0301,X
+	LDA #$04
+	STA $0302,X
+	LDA #$08
+	STA $0303,X
+	LDA dat_07_A20E,Y
+	STA $0305,X
+	STA $0306,X
+	STA $0307,X
+	STA $0309,X
+	LDA $07B7
+	STA $0304,X
+	LDA $07BB
+	STA $0308,X
+	LDA $07BD
+	STA $030A,X
+	LDA $07BE
+	STA $030B,X
+	LDA #$00
+	STA $030C,X
+	TXA
+	CLC
+	ADC #$0B
+	STA $0300
+loc_07_A26D:
+	RTS
+loc_07_A26E:
+	LDA $7C28
+	BEQ loc_07_A278
+	LDA dat_07_A20E,Y
+	BNE loc_07_A27B
+loc_07_A278:
+	LDA $07C3
+loc_07_A27B:
+	STA $0304,X
+	LDA #$10
+	STA $0302,X
+	LDA $07C4
+	STA $0305,X
+	LDA $07C5
+	STA $0306,X
+	LDA $07C6
+	STA $0307,X
+	LDA #$3F
+	STA $0301,X
+	LDA #$04
+	STA $0303,X
+	LDA #$00
+	STA $0308,X
+	TXA
+	CLC
+	ADC #$07
+	STA $0300
+	RTS
+sub_07_A2AC:
+	JSR sub_07_A212
+	JSR sub_07_AF31
+	JSR sub_07_A01D
+	JSR sub_07_A864
+	JSR sub_07_A406
+	JSR sub_07_A4F9
+	JSR sub_07_A60A
+	JSR sub_07_AA53
+	LDA #$19
+	STA $67
+	LDA #$A0
+	STA $68
+	LDA #$2B
+	JSR sub_63_FE74
+	JSR sub_07_AAF3
+	LDA #$FC
+	STA $67
+	LDA #$B9
+	STA $68
+	LDA #$1B
+	JSR sub_63_FE74
+	LDA $ED
+	CMP #$06
+	BEQ loc_07_A2EF
+	CMP #$04
+	BEQ loc_07_A2EF
+	CMP #$02
+	BNE loc_07_A310
+loc_07_A2EF:
+	LDA $0544
+	ORA $0565
+	ORA $0545
+	ORA $0582
+	ORA $CE
+	BNE loc_07_A310
+	LDA $053C
+	BNE loc_07_A30B
+	BIT $18
+	BVC loc_07_A310
+	JSR sub_07_A362
+loc_07_A30B:
+	LDA #$00
+	STA $053C
+loc_07_A310:
+	LDA $79E1
+	BEQ loc_07_A361
+	DEC $79E1
+	LDY #$00
+	LDA $79E2
+	SEC
+	SBC $0536
+	STA $0200,Y
+	STA $0204,Y
+	LDA $79E3
+	SEC
+	SBC $FD
+	STA $0203,Y
+	CLC
+	ADC #$08
+	STA $0207,Y
+	LDA $070A
+	CMP #$0B
+	BNE loc_07_A341
+	LDA #$5F
+	BNE loc_07_A343
+loc_07_A341:
+	LDA #$73
+loc_07_A343:
+	STA $0201,Y
+	STA $0205,Y
+	LDA $15
+	LSR A
+	LSR A
+	LSR A
+	ROR A
+	AND #$80
+	STA $00
+	LDA $15
+	AND #$03
+	ORA $00
+	STA $0202,Y
+	EOR #$C0
+	STA $0206,Y
+loc_07_A361:
+	RTS
+sub_07_A362:
+	LDX #$01
+loc_07_A364:
+	LDA $7C0D,X
+	BEQ loc_07_A36D
+	DEX
+	BPL loc_07_A364
+	RTS
+loc_07_A36D:
+	LDA $04F1
+	ORA #$20
+	STA $04F1
+	LDA #$0B
+	STA $0503
+	LDA $90
+	CLC
+	ADC #$04
+	STA $7C11,X
+	LDA $75
+	ADC #$00
+	STA $05E5,X
+	LDA #$01
+	LDY $ED
+	CPY #$06
+	SEC
+	BNE loc_07_A393
+	ASL A
+loc_07_A393:
+	STA $7C0D,X
+	SEC
+	SBC #$01
+	PHA
+	ASL A
+	CLC
+	ADC $06CC
+	TAY
+	LDA $A2
+	CLC
+	ADC dat_07_A3F2,Y
+	STA $7C0F,X
+	LDA $87
+	ADC #$00
+	STA $05DA,X
+	PLA
+	TAY
+	LDA dat_07_A3EC,Y
+	STA $7C13,X
+	LDA dat_07_A3F0,Y
+	STA $7C19,X
+	LDA #$00
+	STA $05E1,X
+	LDA #$00
+	STA $00
+	LDA dat_07_A3EE,Y
+	LDY $EF
+	BNE loc_07_A3D3
+	JSR sub_00_DF3B
+	INC $00
+loc_07_A3D3:
+	LDY $7C0D,X
+	CPY #$01
+	BEQ loc_07_A3DF
+	CLC
+	ADC $BD
+	AND #$FE
+loc_07_A3DF:
+	STA $7C15,X
+	AND #$80
+	ORA #$40
+	ORA $00
+	STA $05E3,X
+	RTS
+dat_07_A3EC:
+	.byte $30, $00
+dat_07_A3EE:
+	.byte $03, $30
+dat_07_A3F0:
+	.byte $00, $08
+dat_07_A3F2:
+	.byte $00, $11, $08, $08
+dat_07_A3F6:
+	.byte $04, $04, $08, $08, $0D, $0D, $00, $00
+dat_07_A3FE:
+	.byte $00, $0B, $00, $0B, $05, $05, $05, $05
+sub_07_A406:
+	LDY $0564
+	INY
+	BNE loc_07_A40F
+	STY $05D4
+loc_07_A40F:
+	LDY $CE
+	BNE loc_07_A481
+	LDA $056B
+	BEQ loc_07_A481
+	LDY $0541
+	BNE loc_07_A420
+	STY $05D4
+loc_07_A420:
+	CMP #$01
+	BEQ loc_07_A482
+	LDA $CF
+	CMP #$3C
+	BPL loc_07_A433
+	INC $CF
+	LDA $15
+	LSR A
+	BCC loc_07_A433
+	INC $CF
+loc_07_A433:
+	JSR sub_00_D904
+	BEQ loc_07_A481
+	LDA $0579
+	BNE loc_07_A481
+	LDA #$47
+	STA $0201,Y
+	STA $0205,Y
+	LDA $15
+	LSR A
+	AND #$03
+	CLC
+	ADC #$05
+	LDX $0565
+	BNE loc_07_A457
+	LDX a:$00ED
+	BNE loc_07_A45A
+loc_07_A457:
+	CLC
+	ADC #$0A
+loc_07_A45A:
+	STA $00
+	LDX $CD
+	LDA $B4
+	CLC
+	ADC $00
+	SEC
+	SBC #$0A
+	STA $0200,Y
+	STA $0204,Y
+	LDA $AB
+	STA $0203,Y
+	CLC
+	ADC #$08
+	STA $0207,Y
+	LDA $15
+	AND #$03
+	SEC
+	SBC #$02
+	JSR sub_07_A6AC
+loc_07_A481:
+	RTS
+loc_07_A482:
+	LDY #$7F
+	LDA $17
+	AND #$83
+	BEQ loc_07_A48C
+	LDY #$3F
+loc_07_A48C:
+	TYA
+	AND $15
+	BNE loc_07_A49D
+	LDX #$02
+loc_07_A493:
+	STX $CD
+	LDA $04A6,X
+	BEQ loc_07_A49E
+	DEX
+	BPL loc_07_A493
+loc_07_A49D:
+	RTS
+loc_07_A49E:
+	LDA $077C
+	ORA #$10
+	STA $04A6,X
+	LDY #$00
+	LDA $EE
+	CMP #$12
+	BCC loc_07_A4C6
+	LDY #$03
+	CMP #$15
+	BCC loc_07_A4C6
+	LDY #$00
+	CMP #$1F
+	BCC loc_07_A4C6
+	INY
+	CMP #$23
+	BCC loc_07_A4C6
+	INY
+	CMP #$27
+	BCC loc_07_A4C6
+	LDY #$00
+loc_07_A4C6:
+	TYA
+	ASL A
+	TAY
+	BIT $EF
+	BVC loc_07_A4CE
+	INY
+loc_07_A4CE:
+	LDA #$00
+	LDX $ED
+	BNE loc_07_A4D6
+	LDA #$08
+loc_07_A4D6:
+	LDX $CD
+	CLC
+	ADC $A2
+	ADC dat_07_A3F6,Y
+	STA $04AC,X
+	LDA $87
+	ADC #$00
+	STA $04A9,X
+	LDA $90
+	CLC
+	ADC dat_07_A3FE,Y
+	STA $04B2,X
+	LDA $75
+	ADC #$00
+	STA $04AF,X
+	RTS
+sub_07_A4F9:
+	LDX #$03
+loc_07_A4FB:
+	STX $CD
+	LDA $04A6,X
+	BEQ loc_07_A505
+	JSR sub_07_A509
+loc_07_A505:
+	DEX
+	BPL loc_07_A4FB
+	RTS
+sub_07_A509:
+	LDA $CE
+	BEQ loc_07_A510
+	JMP loc_07_A52B
+loc_07_A510:
+	INC $04A6,X
+	LDA $04A6,X
+	ORA #$80
+	STA $04A6,X
+	AND #$30
+	BEQ loc_07_A52B
+	DEC $04AC,X
+	LDY $04AC,X
+	INY
+	BNE loc_07_A52B
+	DEC $04A9,X
+loc_07_A52B:
+	LDA $03D6
+	BEQ loc_07_A550
+	LDA $04AC,X
+	CLC
+	ADC #$0A
+	AND #$F0
+	STA $02
+	LDA $04A9,X
+	ADC #$60
+	STA $01
+	LDA $04B2,X
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	ORA $02
+	STA $00
+	LDY #$00
+	BEQ loc_07_A581
+loc_07_A550:
+	LDA $04AC,X
+	CLC
+	ADC #$0A
+	AND #$F0
+	STA $02
+	LDA $04A9,X
+	ADC #$00
+	PHA
+	LDA $04B2,X
+	STA $04
+	LDA $04AF,X
+	ASL A
+	TAY
+	LDA dat_62_8000,Y
+	STA $00
+	PLA
+	AND #$01
+	CLC
+	ADC dat_62_8001,Y
+	STA $01
+	LDA $04
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	ORA $02
+	TAY
+loc_07_A581:
+	LDA ($00),Y
+	PHA
+	ASL A
+	ROL A
+	ROL A
+	AND #$03
+	STA $00
+	PLA
+	STA $01
+	LDY $00
+	CMP $7CE3,Y
+	BCS loc_07_A5AF
+	LDA $0556
+	ASL A
+	ASL A
+	CLC
+	ADC $00
+	TAY
+	LDA $01
+	CMP #$E0
+	BEQ loc_07_A5AF
+	CMP #$E1
+	BEQ loc_07_A5AF
+	LDA dat_00_C20A,Y
+	CMP $01
+	BCC loc_07_A5C0
+loc_07_A5AF:
+	LDA #$00
+	STA $04A6,X
+	RTS
+dat_07_A5B5:
+	.byte $00, $01, $00, $FF
+dat_07_A5B9:
+	.byte $10, $14, $0C, $FF, $10, $14, $0C
+loc_07_A5C0:
+	LDA $055B
+	AND #$0C
+	LSR A
+	LSR A
+	TAY
+	LDA dat_07_A5B5,Y
+	STA $00
+	LDA $15
+	AND #$03
+	ADC $CD
+	TAY
+	LDA dat_07_A5B9,Y
+	BMI loc_07_A609
+	TAY
+	LDA $0200,Y
+	CMP #$F8
+	BNE loc_07_A609
+	LDA $04AC,X
+	SEC
+	SBC $0536
+	STA $0200,Y
+	CMP #$C8
+	BCS loc_07_A5AF
+	LDA $04B2,X
+	CLC
+	ADC $00
+	SEC
+	SBC $FD
+	STA $0203,Y
+	CMP #$F8
+	BCS loc_07_A5AF
+	LDA #$17
+	STA $0201,Y
+	LDA #$01
+	STA $0202,Y
+loc_07_A609:
+	RTS
+sub_07_A60A:
+	LDX #$02
+loc_07_A60C:
+	STX $CD
+	LDA $040E,X
+	BEQ loc_07_A631
+	LDA $CE
+	NOP
+	NOP
+	INC $040E,X
+	LDA $15
+	LSR A
+	BCC loc_07_A622
+	INC $040E,X
+loc_07_A622:
+	LDA $040E,X
+	CMP #$30
+	BCC loc_07_A62E
+	JSR sub_07_A63B
+	BEQ loc_07_A631
+loc_07_A62E:
+	JSR sub_07_A641
+loc_07_A631:
+	DEX
+	BPL loc_07_A60C
+	RTS
+dat_07_A635:
+	.byte $11, $13, $15, $47, $47, $47
+sub_07_A63B:
+	LDA #$00
+	STA $040E,X
+loc_07_A640:
+	RTS
+sub_07_A641:
+	JSR sub_00_D904
+	BEQ loc_07_A640
+	STY $00
+	LDA $0414,X
+	SEC
+	SBC $FD
+	CMP #$F0
+	BCS sub_07_A63B
+	STA $0203,Y
+	ADC #$08
+	STA $0207,Y
+	LDA $0411,X
+	LDY $0417,X
+	BNE loc_07_A666
+	SEC
+	SBC $0536
+loc_07_A666:
+	LDY $00
+	CMP #$AE
+	BCS sub_07_A63B
+	STA $0200,Y
+	STA $0204,Y
+	LDA #$01
+	STA $0202,Y
+	LDA #$41
+	STA $0206,Y
+	LDA $040E,X
+	LSR A
+	LSR A
+	LSR A
+	TAX
+	STX $00
+	LDA dat_07_A635,X
+	STA $0201,Y
+	STA $0205,Y
+	LDX $CD
+	LDA $00
+	CMP #$03
+	BCC loc_07_A6DD
+	LDA $15
+	AND #$01
+	ORA $CE
+	BNE loc_07_A6A1
+	INC $0411,X
+loc_07_A6A1:
+	LDA $040E,X
+	SEC
+	SBC #$18
+	LSR A
+	LSR A
+	LSR A
+	AND #$03
+sub_07_A6AC:
+	STA $00
+	LDA $0203,Y
+	SEC
+	SBC $00
+	STA $0203,Y
+	LDA $0207,Y
+	CLC
+	ADC $00
+	STA $0207,Y
+	LDA #$01
+	STA $0206,Y
+	ORA #$40
+	STA $0202,Y
+	LDA $055B
+	AND #$02
+	BNE loc_07_A6DD
+	LDA $00
+	ORA #$80
+	STA $0202,Y
+	ORA #$40
+	STA $0206,Y
+loc_07_A6DD:
+	RTS
+	.byte $FF, $FF, $FF, $FF, $5B, $63, $6B, $6D, $5B, $63, $6B, $6D
+dat_07_A6EA:
+	.byte $61, $5B, $63, $6B, $6D, $59, $59, $59, $59, $59, $59, $59, $59
+dat_07_A6F7:
+	.byte $6F, $08, $08, $08, $08, $04, $04, $04, $04, $08, $08, $08, $08
+dat_07_A704:
+	.byte $08, $01, $02, $04, $08, $0A, $14, $28, $50, $64, $C8, $90, $20
+dat_07_A711:
+	.byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $01, $03, $00
+sub_07_A71F:
+	LDA $05D4
+	CMP #$08
+	BCC loc_07_A72B
+	LDA #$08
+	STA $05D4
+loc_07_A72B:
+	LDX #$04
+loc_07_A72D:
+	STX $CD
+	LDA $0790,X
+	AND #$7F
+	BEQ loc_07_A74B
+	CMP #$0D
+	BCC loc_07_A746
+	LDA $0790,X
+	AND #$80
+	ORA #$0D
+	STA $0790,X
+	AND #$7F
+loc_07_A746:
+	STA $00
+	JSR sub_07_A74F
+loc_07_A74B:
+	DEX
+	BPL loc_07_A72D
+	RTS
+sub_07_A74F:
+	LDA $053F
+	ORA $0543
+	ORA $0542
+	BNE loc_07_A75E
+	LDA $CE
+	BNE loc_07_A7BB
+loc_07_A75E:
+	LDA $0795,X
+	BNE loc_07_A76D
+loc_07_A763:
+	LDA #$00
+	STA $0790,X
+	RTS
+dat_07_A769:
+	.byte $03, $01, $00, $00
+loc_07_A76D:
+	DEC $0795,X
+	CMP #$2A
+	BNE loc_07_A7A2
+	LDY $00
+	LDA $0681
+	CLC
+	ADC dat_07_A704,Y
+	STA $0681
+	LDA $0682
+	ADC dat_07_A711,Y
+	STA $0682
+	CPY #$0D
+	BNE loc_07_A7A0
+	LDA $04F2
+	ORA #$40
+	STA $04F2
+	LDX $0726
+	LDA $0734,X
+	BMI loc_07_A7A0
+	INC $0734,X
+loc_07_A7A0:
+	LDX $CD
+loc_07_A7A2:
+	LDA $0795,X
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	TAY
+	LDA $15
+	AND dat_07_A769,Y
+	BNE loc_07_A7BB
+	LDA $079A,X
+	CMP #$04
+	BCC loc_07_A7BB
+	DEC $079A,X
+loc_07_A7BB:
+	LDA $079F,X
+	SEC
+	SBC $077A
+	STA $079F,X
+	CMP #$F8
+	BCS loc_07_A763
+	LDA $079A,X
+	SEC
+	SBC $0779
+	STA $079A,X
+	CMP #$F8
+	BCS loc_07_A763
+	LDA $0790,X
+	BMI loc_07_A7F1
+	LDA $0585,X
+	CLC
+	ADC #$10
+	TAY
+	STY $04
+	CLC
+	ADC #$04
+	STA $05
+	LDA $0200,Y
+	CMP #$F8
+	BEQ loc_07_A814
+loc_07_A7F1:
+	JSR sub_00_D904
+	STY $04
+	BNE loc_07_A80E
+	LDA #$FF
+	STA $05
+	LDA $15
+	LSR A
+	BCC loc_07_A80B
+	LDA $04
+	PHA
+	LDA $05
+	STA $04
+	PLA
+	STA $05
+loc_07_A80B:
+	JMP loc_07_A814
+loc_07_A80E:
+	TYA
+	CLC
+	ADC #$04
+	STA $05
+loc_07_A814:
+	LDY $04
+	CPY #$FF
+	BEQ loc_07_A837
+	LDX $00
+	LDA loc_07_A6DD,X
+	LDX $CD
+	CMP #$FF
+	BEQ loc_07_A837
+	STA $0201,Y
+	LDA $079A,X
+	STA $0200,Y
+	LDA $079F,X
+	STA $0203,Y
+	JSR sub_07_A855
+loc_07_A837:
+	LDY $05
+	CPY #$FF
+	BEQ loc_07_A863
+	LDA $079A,X
+	STA $0200,Y
+	LDA $079F,X
+	LDX $00
+	CLC
+	ADC dat_07_A6F7,X
+	STA $0203,Y
+	LDA dat_07_A6EA,X
+	STA $0201,Y
+sub_07_A855:
+	LDA $00
+	CMP #$0D
+	LDA #$01
+	BCS loc_07_A85E
+	NOP
+loc_07_A85E:
+	STA $0202,Y
+	LDX $CD
+loc_07_A863:
+	RTS
+sub_07_A864:
+	LDX #$01
+loc_07_A866:
+	STX $CD
+	JSR sub_07_A873
+	DEX
+	BPL loc_07_A866
+loc_07_A86E:
+	RTS
+dat_07_A86F:
+	.byte $08, $18
+dat_07_A871:
+	.byte $08, $10
+sub_07_A873:
+	LDA $041A,X
+	BEQ loc_07_A86E
+	CMP #$02
+	BEQ loc_07_A87F
+	JMP loc_07_A9C6
+loc_07_A87F:
+	LDA $CE
+	BNE loc_07_A88C
+	LDA $15
+	AND #$03
+	BNE loc_07_A88C
+	INC $0423,X
+loc_07_A88C:
+	LDA $041D,X
+	PHA
+	CLC
+	SEC
+	SBC $0779
+	LDY $CE
+	BNE loc_07_A89D
+	CLC
+	ADC $0423,X
+loc_07_A89D:
+	STA $041D,X
+	PLA
+	EOR $041D,X
+	BPL loc_07_A8BE
+	LDA $0779
+	LDY $CE
+	BNE loc_07_A8B1
+	SEC
+	SBC $0423,X
+loc_07_A8B1:
+	EOR $041D,X
+	BPL loc_07_A8BE
+	LDA $042C,X
+	EOR #$08
+	STA $042C,X
+loc_07_A8BE:
+	LDA $0429,X
+	PHA
+	CLC
+	SEC
+	SBC $0779
+	LDY $CE
+	BNE loc_07_A8D5
+	INC $0426,X
+	CLC
+	ADC $0423,X
+	CLC
+	ADC #$02
+loc_07_A8D5:
+	STA $0429,X
+	PLA
+	EOR $0429,X
+	BPL loc_07_A8F9
+	LDA $0779
+	LDY $CE
+	BNE loc_07_A8EC
+	SEC
+	SBC $0423,X
+	SEC
+	SBC #$02
+loc_07_A8EC:
+	EOR $0429,X
+	BPL loc_07_A8F9
+	LDA $042C,X
+	EOR #$04
+	STA $042C,X
+loc_07_A8F9:
+	LDA $0420,X
+	SEC
+	SBC $077A
+	STA $0420,X
+	TXA
+	EOR $15
+	AND #$01
+	TAY
+	LDA dat_07_A86F,Y
+	TAY
+	CPY #$08
+	BNE loc_07_A919
+	LDA $0208
+	CMP #$F8
+	BEQ loc_07_A919
+	RTS
+loc_07_A919:
+	LDA $042C,X
+	STA $03
+	CMP #$0C
+	BCC loc_07_A930
+	LDA $CE
+	BNE loc_07_A92D
+	LDA $0423,X
+	CMP #$08
+	BMI loc_07_A930
+loc_07_A92D:
+	JMP loc_07_A9C0
+loc_07_A930:
+	LDA $03
+	AND #$08
+	BNE loc_07_A93F
+	LDA $041D,X
+	STA $0200,Y
+	STA $0204,Y
+loc_07_A93F:
+	LDA $03
+	AND #$04
+	BNE loc_07_A94E
+	LDA $0429,X
+	STA $0208,Y
+	STA $020C,Y
+loc_07_A94E:
+	LSR $03
+	BCC loc_07_A95A
+	LDA #$F8
+	STA $0200,Y
+	STA $0208,Y
+loc_07_A95A:
+	LSR $03
+	BCC loc_07_A966
+	LDA #$F8
+	STA $0204,Y
+	STA $020C,Y
+loc_07_A966:
+	LDA #$4B
+	STA $0201,Y
+	STA $0205,Y
+	STA $0209,Y
+	STA $020D,Y
+	LDA $0420,X
+	PHA
+	CLC
+	ADC $0426,X
+	CLC
+	ADC #$08
+	STA $0203,Y
+	STA $020B,Y
+	CMP #$F8
+	BCC loc_07_A991
+	LDA $042C,X
+	ORA #$01
+	STA $042C,X
+loc_07_A991:
+	PLA
+	SEC
+	SBC $0426,X
+	STA $0207,Y
+	STA $020F,Y
+	CMP #$F4
+	BCC loc_07_A9A8
+	LDA $042C,X
+	ORA #$02
+	STA $042C,X
+loc_07_A9A8:
+	LDA $055B
+	AND #$06
+	LSR A
+	LSR A
+	ROR A
+	ROR A
+	ORA #$03
+	STA $0202,Y
+	STA $0206,Y
+	STA $020A,Y
+	STA $020E,Y
+	RTS
+loc_07_A9C0:
+	LDA #$00
+	STA $041A,X
+	RTS
+loc_07_A9C6:
+	LDA $042C,X
+	BEQ loc_07_A9C0
+	LDA $CE
+	BNE loc_07_A9D2
+	DEC $042C,X
+loc_07_A9D2:
+	LDA $041D,X
+	LDY $05DC
+	BNE loc_07_A9E1
+	SEC
+	SBC $0779
+	STA $041D,X
+loc_07_A9E1:
+	CMP #$D0
+	BCS loc_07_A9C0
+	CPY #$00
+	BNE loc_07_A9F3
+	LDA $0420,X
+	SEC
+	SBC $077A
+	STA $0420,X
+loc_07_A9F3:
+	CMP #$F0
+	BCS loc_07_A9C0
+	TXA
+	EOR $15
+	AND #$01
+	TAY
+	LDA dat_07_A871,Y
+	TAY
+	LDA $0200,Y
+	CMP #$F8
+	BNE loc_07_AA46
+	LDA $0420,X
+	STA $0203,Y
+	CLC
+	ADC #$08
+	STA $0207,Y
+	LDA $041D,X
+	STA $0200,Y
+	STA $0204,Y
+	LDA $055B
+	LSR A
+	LSR A
+	LSR A
+	ROR A
+	AND #$80
+	STA $00
+	LDA #$01
+	ORA $00
+	STA $0202,Y
+	EOR #$C0
+	STA $0206,Y
+	LDA $042C,X
+	LSR A
+	LSR A
+	LSR A
+	TAX
+	LDA dat_07_AA47,X
+	STA $0201,Y
+	STA $0205,Y
+	LDX $CD
+loc_07_AA46:
+	RTS
+dat_07_AA47:
+	.byte $47, $45, $43, $41
+dat_07_AA4B:
+	.byte $49, $4F, $49, $4F
+dat_07_AA4F:
+	.byte $03, $43, $03, $03
+sub_07_AA53:
+	LDX #$03
+loc_07_AA55:
+	STX $CD
+	LDA $042F,X
+	BEQ loc_07_AA5F
+	JSR sub_07_AA63
+loc_07_AA5F:
+	DEX
+	BPL loc_07_AA55
+	RTS
+sub_07_AA63:
+	LDA $CE
+	BNE loc_07_AA93
+	INC $043F,X
+	LDA $0433,X
+	CLC
+	ADC $043B,X
+	STA $0433,X
+	LDA $043F,X
+	AND #$03
+	BNE loc_07_AA85
+	INC $043B,X
+	LDA $043B,X
+	CMP #$05
+	BEQ loc_07_AACB
+loc_07_AA85:
+	LDA $0437,X
+	SEC
+	SBC $077A
+	CMP #$F8
+	BCS loc_07_AAED
+	STA $0437,X
+loc_07_AA93:
+	LDA $CE
+	BEQ loc_07_AAA5
+	LDA $0433,X
+	SEC
+	SBC $0779
+	STA $0433,X
+	CMP #$C5
+	BCS loc_07_AAED
+loc_07_AAA5:
+	JSR sub_00_D904
+	LDA $0433,X
+	STA $0200,Y
+	LDA $0437,X
+	STA $0203,Y
+	LDA $043F,X
+	LSR A
+	LSR A
+	AND #$03
+	TAX
+	LDA dat_07_AA4B,X
+	STA $0201,Y
+	LDA dat_07_AA4F,X
+	STA $0202,Y
+	LDX $CD
+	RTS
+loc_07_AACB:
+	JSR sub_00_C494
+	LDA #$85
+	STA $0790,Y
+	LDA #$30
+	STA $0795,Y
+	LDA $0433,X
+	CMP #$C0
+	BCC loc_07_AAE1
+	LDA #$05
+loc_07_AAE1:
+	STA $079A,Y
+	LDA $0437,X
+	SEC
+	SBC #$04
+	STA $079F,Y
+loc_07_AAED:
+	LDA #$00
+	STA $042F,X
+	RTS
+sub_07_AAF3:
+	LDA $CE
+	ORA $7979
+	BNE loc_07_AB04
+	LDX #$07
+loc_07_AAFC:
+	STX $CD
+	JSR sub_07_AB05
+	DEX
+	BPL loc_07_AAFC
+loc_07_AB04:
+	RTS
+sub_07_AB05:
+	LDA $79B0,X
+	BEQ loc_07_AB04
+	PHA
+	LDA $06BC,X
+	BEQ loc_07_AB13
+	DEC $06BC,X
+loc_07_AB13:
+	LDA $79F2,X
+	BEQ loc_07_AB1B
+	DEC $79F2,X
+loc_07_AB1B:
+	PLA
+	JSR sub_63_FE5F
+	.word loc_07_AB04
+	.word loc_07_AE93
+	.word loc_07_AE93
+	.word loc_07_AE7F
+	.word loc_07_AD76
+	.word loc_07_ACA5
+	.word loc_07_ACA5
+	.word loc_07_ABAE
+	.word loc_07_ABAE
+	.word loc_07_ABAE
+	.word loc_07_ABAE
+	.word loc_07_ABAE
+	.word loc_07_ABAE
+	.word loc_07_ABAE
+	.word loc_07_ABAE
+	.word loc_07_ABAE
+	.word loc_07_ABAE
+	.word loc_07_ABAE
+	.word loc_07_ABAE
+	.word loc_07_ABAE
+	.word loc_07_ABAE
+	.word loc_07_AB5C
+	.word loc_07_AB4F
+	.word loc_07_AB4F
+loc_07_AB4F:
+	LDA #$82
+	STA $67
+	LDA #$C8
+	STA $68
+	LDA #$1E
+	JMP sub_63_FE95
+loc_07_AB5C:
+	LDA $79D0,X
+	CMP $FD
+	LDA $79C8,X
+	SBC $12
+	BNE loc_07_AB80
+	LDA $79D0,X
+	SEC
+	SBC $90
+	CMP #$38
+	BCC loc_07_AB80
+	CMP #$4C
+	BCS loc_07_AB80
+	LDY #$07
+loc_07_AB78:
+	LDA $0443,Y
+	BEQ loc_07_AB81
+	DEY
+	BPL loc_07_AB78
+loc_07_AB80:
+	RTS
+loc_07_AB81:
+	LDA $04E1
+	ORA $04F1
+	AND #$10
+	BNE loc_07_AB90
+	LDA #$02
+	STA $04F1
+loc_07_AB90:
+	LDA #$15
+	STA $0443,Y
+	LDA $79D0,X
+	SEC
+	SBC #$08
+	STA $05B5,Y
+	LDA $79C0,X
+	CLC
+	ADC #$08
+	STA $05AD,Y
+	LDA $79B8,X
+	STA $0450,Y
+	RTS
+loc_07_ABAE:
+	LDA $06BC,X
+	BNE loc_07_ABEB
+	LDA $79D0,X
+	CMP $FD
+	LDA $79C8,X
+	SBC $12
+	BNE loc_07_ABEB
+	LDA $79D0,X
+	SEC
+	SBC $FD
+	CMP #$F0
+	BCS loc_07_ABEB
+	LDA #$87
+	STA $06BC,X
+	LDA $79B0,X
+	STA $00
+	CMP #$12
+	BEQ loc_07_ABDB
+	CMP #$08
+	BNE loc_07_ABDE
+loc_07_ABDB:
+	JMP loc_07_ABEC
+loc_07_ABDE:
+	CMP #$13
+	BCC loc_07_ABE5
+	JMP loc_07_AC44
+loc_07_ABE5:
+	CLC
+	ADC #$01
+	JMP loc_07_ADF1
+loc_07_ABEB:
+	RTS
+loc_07_ABEC:
+	JSR sub_00_C448
+	LDA #$B0
+	STA $0657,X
+	INC $0470,X
+	LDY $CD
+	LDA $79C0,Y
+	STA $A3,X
+	LDA $79B8,Y
+	STA $88,X
+	LDA $00
+	CMP #$11
+	LDA #$30
+	LDY #$12
+	BCS loc_07_AC11
+	LDY #$09
+	LDA #$D0
+loc_07_AC11:
+	STY $00
+	STA $BE,X
+	EOR #$80
+	LDY $CD
+	ASL A
+	LDA $79D0,Y
+	BCS loc_07_AC22
+	SEC
+	SBC #$10
+loc_07_AC22:
+	STA $91,X
+	LDA $79C8,Y
+	SBC #$00
+	STA $76,X
+	JSR sub_07_AC99
+	JSR sub_07_AE48
+	LDA $79C0,X
+	SEC
+	SBC $0536
+	CLC
+	ADC #$04
+	STA $041D
+	ADC #$08
+	STA $041E
+	RTS
+loc_07_AC44:
+	JSR sub_00_C448
+	LDA #$50
+	STA $0657,X
+	LDA #$80
+	STA $0686,X
+	INC $0406,X
+	INC $066F,X
+	LDY $CD
+	LDA $79C0,Y
+	SEC
+	SBC #$08
+	STA $A3,X
+	LDA $79B8,Y
+	SBC #$00
+	STA $88,X
+	LDA #$D0
+	STA $D0,X
+	LDA $00
+	CMP #$14
+	LDA #$10
+	LDY #$0B
+	BCS loc_07_AC79
+	DEY
+	LDA #$F0
+loc_07_AC79:
+	STY $00
+	STA $BE,X
+	ASL A
+	LDA #$00
+	STA $01
+	LDY $CD
+	LDA #$08
+	BCC loc_07_AC8C
+	LDA #$F8
+	DEC $01
+loc_07_AC8C:
+	CLC
+	ADC $79D0,Y
+	STA $91,X
+	LDA $79C8,Y
+	ADC $01
+	STA $76,X
+sub_07_AC99:
+	LDA #$03
+	STA $0460,X
+	LDX $CD
+	JMP sub_07_AE48
+dat_07_ACA3:
+	.byte $40, $00
+loc_07_ACA5:
+	LDA $06BC,X
+	BNE loc_07_AD0E
+	TXA
+	TAY
+	LDA #$70
+	STA $06BC,Y
+	INC $06B4,X
+	LDA $06B4,X
+	AND #$03
+	BEQ loc_07_AD0E
+	JSR sub_00_C448
+	LDA $79D0,Y
+	STA $91,X
+	LDA $79C8,Y
+	STA $76,X
+	JSR sub_00_DF19
+	STY $01
+	LDY $CD
+	LDA $79B0,Y
+	LDY #$00
+	CMP #$05
+	BNE loc_07_ACD9
+	INY
+loc_07_ACD9:
+	CPY $01
+	BNE loc_07_AD13
+	LDA dat_07_ACA3,Y
+	STA $065F,X
+	LDY $CD
+	LDA $79C0,Y
+	SEC
+	SBC #$03
+	STA $A3,X
+	LDA $79B8,Y
+	SBC #$00
+	STA $88,X
+	LDY #$02
+	LDA dat_07_AD0F,Y
+	STA $0657,X
+	LDA dat_07_AD10,Y
+	STA $0460,X
+	LDA #$28
+	STA $066F,X
+	LDA #$FF
+	STA $0637,X
+loc_07_AD0C:
+	LDX $CD
+loc_07_AD0E:
+	RTS
+dat_07_AD0F:
+	.byte $6C
+dat_07_AD10:
+	.byte $02, $8D, $01
+loc_07_AD13:
+	LDA #$00
+	STA $0647,X
+	BEQ loc_07_AD0C
+	.byte $00, $08, $10, $18, $20, $28, $30, $38
+dat_07_AD22:
+	.byte $00, $0B, $10, $0B, $00, $F5, $F0, $F5, $F0, $F0, $F5, $0B, $F5, $0B, $F5, $0B
+	.byte $F5, $0B, $10, $10
+dat_07_AD36:
+	.byte $F0, $F5, $00, $0B, $10, $0B, $00, $F5, $00, $00, $F5, $F5, $0B, $0B, $F5, $F5
+	.byte $0B, $0B, $00, $00
+dat_07_AD4A:
+	.byte $08, $18, $1C, $18, $08, $F8, $F4, $F8, $F4, $F4, $F8, $08, $F8, $08, $00, $00
+	.byte $00, $00, $0C, $0C, $0C, $F4
+dat_07_AD60:
+	.byte $F3, $F7, $07, $17, $1B, $17, $07, $F7, $00, $08, $F8, $F8, $08, $08, $00, $00
+	.byte $00, $00, $00, $00, $00, $00
+loc_07_AD76:
+	LDA #$36
+	STA $071D
+	LDA $79F2,X
+	BNE loc_07_ADB4
+	LDA #$3D
+	STA $79F2,X
+	LDA $79C0,X
+	CMP $0536
+	LDA $79B8,X
+	SBC $0535
+	BNE loc_07_ADDA
+	LDA $79D0,X
+	CMP $FD
+	LDA $79C8,X
+	SBC $12
+	BNE loc_07_ADDA
+	LDA $79D0,X
+	SEC
+	SBC $FD
+	CLC
+	ADC #$20
+	CMP #$28
+	BCC loc_07_ADDA
+	LDA #$20
+	STA $06BC,X
+	INC $06B4,X
+loc_07_ADB4:
+	LDA $06BC,X
+	BEQ loc_07_ADDA
+	CMP #$1D
+	BNE loc_07_ADDB
+	LDA #$20
+	STA $055A
+	LDA $79C0,X
+	STA $0523
+	LDA $79B8,X
+	STA $0522
+	LDA $79D0,X
+	STA $0521
+	LDA $79C8,X
+	STA $0520
+loc_07_ADDA:
+	RTS
+loc_07_ADDB:
+	CMP #$01
+	BNE loc_07_AE47
+	LDA $06B4,X
+	AND #$07
+	STA $00
+	JSR sub_07_ADFB
+	LDA $06B4,X
+	CLC
+	ADC #$04
+	AND #$07
+loc_07_ADF1:
+	STA $00
+	LDA #$36
+	STA $071D
+	JMP sub_07_ADFB
+sub_07_ADFB:
+	LDY #$05
+loc_07_ADFD:
+	LDA $0443,Y
+	BEQ loc_07_AE06
+	DEY
+	BPL loc_07_ADFD
+	RTS
+loc_07_AE06:
+	LDA #$0B
+	STA $0443,Y
+	LDA $79D0,X
+	CLC
+	LDX $00
+	ADC dat_07_AD4A,X
+	STA $05B5,Y
+	LDA dat_07_AD36,X
+	STA $05BD,Y
+	LDA dat_07_AD22,X
+	STA $05C5,Y
+	LDA #$00
+	STA $02
+	LDA dat_07_AD60,X
+	BPL loc_07_AE2E
+	DEC $02
+loc_07_AE2E:
+	CLC
+	LDX $CD
+	ADC $79C0,X
+	STA $05AD,Y
+	LDA $79B8,X
+	ADC $02
+	STA $0450,Y
+	LDA #$00
+	STA $06A4,Y
+	JMP sub_07_AE48
+loc_07_AE47:
+	RTS
+sub_07_AE48:
+	LDA $04F2
+	ORA #$08
+	STA $04F2
+	JSR sub_00_CED0
+	LDA #$01
+	STA $041A
+	LDA $79D0,X
+	CLC
+	LDX $00
+	ADC dat_07_AD4A,X
+	SEC
+	SBC $FD
+	STA $0420
+	LDA dat_07_AD60,X
+	LDX $CD
+	CLC
+	ADC $79C0,X
+	SEC
+	SBC $0536
+	STA $041D
+	LDA #$1F
+	STA $042C
+	RTS
+	.byte $60, $20
+loc_07_AE7F:
+	LDA #$FC
+	STA $67
+	LDA #$C8
+	STA $68
+	LDA #$1E
+	JMP sub_63_FE95
+dat_07_AE8C:
+	.byte $18, $E8
+dat_07_AE8E:
+	.byte $40, $00
+dat_07_AE90:
+	.byte $01, $00
+loc_07_AE92:
+	RTS
+loc_07_AE93:
+	LDA $06BC,X
+	BNE loc_07_AE92
+	LDA $79C0,X
+	CMP $0536
+	LDA $79B8,X
+	SBC $0535
+	BNE loc_07_AE92
+	LDA $79D0,X
+	CMP $FD
+	LDA $79C8,X
+	SBC $12
+	BNE loc_07_AE92
+	LDA $077C,X
+	AND #$1F
+	ORA #$80
+	STA $06BC,X
+	LDA $79D0,X
+	SEC
+	SBC $FD
+	CLC
+	ADC #$10
+	CMP #$20
+	BCC loc_07_AE92
+	LDA $90
+	SBC $79D0,X
+	CLC
+	ADC #$11
+	CMP #$22
+	BCC loc_07_AE92
+	JSR sub_00_C448
+	LDY $CD
+	LDA $79B0,Y
+	LSR A
+	LDA #$78
+	BCS loc_07_AEE4
+	LDA #$79
+loc_07_AEE4:
+	STA $0657,X
+	LDA #$03
+	STA $0460,X
+	LDA $79C0,Y
+	SEC
+	SBC #$01
+	STA $A3,X
+	LDA $79B8,Y
+	SBC #$00
+	STA $88,X
+	LDA $79C8,Y
+	STA $76,X
+	LDA $79D0,Y
+	STA $91,X
+	STA $7C03,X
+	LDA #$0C
+	STA $0508,X
+	LDA #$20
+	STA $044B,X
+	JSR sub_00_DF19
+	LDA dat_07_AE8C,Y
+	STA $BE,X
+	LDA dat_07_AE8E,Y
+	STA $065F,X
+	LDA dat_07_AE90,Y
+	STA $7F,X
+	LDX $CD
+	TYA
+	CLC
+	ADC #$14
+	STA $00
+	JSR sub_07_AE48
+	RTS
+sub_07_AF31:
+	LDA $054E
+	BEQ loc_07_AF43
+	LDA #$4B
+	STA $67
+	LDA #$C9
+	STA $68
+	LDA #$1E
+	JMP sub_63_FE95
+loc_07_AF43:
+	RTS
+	.res 4284, $FF
