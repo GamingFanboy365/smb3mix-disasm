@@ -1,0 +1,9 @@
+# Never commit ROMs, patches, build output, or other projects' files.
+*.nes
+*.NES
+*.ips
+*.zip
+*.bin
+build/
+reference/
+__pycache__/
