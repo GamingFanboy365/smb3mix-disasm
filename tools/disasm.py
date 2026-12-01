@@ -255,10 +255,32 @@ class Tracer:
                         continue
                     if self.validate(bank, base + off):
                         found.append((bank, base + off))
-            if not found:
+            # Subroutines in the fixed banks that several untraced JSRs call
+            # (and whose code checks out) are taken as real.
+            calls = collections.Counter()
+            for bank in range(NBANKS):
+                if bank not in self.base:
+                    continue
+                cls = self.cls[bank]
+                data = self.prg[bank * BANK_SIZE:(bank + 1) * BANK_SIZE]
+                for off in range(BANK_SIZE - 2):
+                    if data[off] == 0x20 and cls[off] == UNK and cls[off + 1] == UNK \
+                            and cls[off + 2] == UNK:
+                        target = data[off + 1] | data[off + 2] << 8
+                        if target >= 0xE000 or 0x8000 <= target < 0xA000:
+                            calls[target] += 1
+            new_subs = []
+            for target, n in calls.items():
+                tb = 62 if target < 0xA000 else 63
+                if n >= 3 and (tb, target) not in subs and \
+                        self.cls[tb][target - self.base[tb]] == UNK and self.validate(tb, target):
+                    new_subs.append((tb, target))
+            if not found and not new_subs:
                 return
             for bank, addr in found:
                 self.add_entry(bank, addr, {}, None)
+            for bank, addr in new_subs:
+                self.add_entry(bank, addr, {}, 'sub')
             self.run()
 
     def validate(self, bank, addr, limit=4000):
