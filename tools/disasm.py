@@ -606,6 +606,94 @@ class Writer:
             f.write('\n'.join(out))
 
 
+def progress(t, cfg, prg, writer):
+    """Measure how complete the disassembly is.
+
+    Mapped: PRG bytes whose role is known - traced code, data in a range the
+    configuration gives a format for, or free space (runs of 32 or more $FF
+    bytes that nothing refers to).
+    Named: labels and RAM addresses with a real name rather than a generated
+    one (sub_/loc_/dat_ followed by bank and address)."""
+    typed = [bytearray(BANK_SIZE) for _ in range(NBANKS)]
+    for b, start, end, fmt in cfg.data:
+        base = t.base[b]
+        for a in range(start, end + 1):
+            if base <= a < base + BANK_SIZE:
+                typed[b][a - base] = 1
+    for (b, a), n in t.inline_tables.items():
+        for i in range(2 * n):
+            typed[b][a - t.base[b] + i] = 1
+    mapped = 0
+    code = 0
+    free = 0
+    per_bank = []
+    for b in range(NBANKS):
+        c = t.cls[b]
+        data = prg[b * BANK_SIZE:(b + 1) * BANK_SIZE]
+        labels = t.labels.get(b, {})
+        known = bytearray(BANK_SIZE)
+        for i in range(BANK_SIZE):
+            if c[i] in (CODE, CODECONT):
+                known[i] = 1
+                code += 1
+            elif typed[b][i]:
+                known[i] = 1
+        i = 0
+        while i < BANK_SIZE:
+            j = i
+            while j < BANK_SIZE and data[j] == 0xFF and not known[j] and \
+                    (j == i or t.base[b] + j not in labels):
+                j += 1
+            if j - i >= 32 and t.base[b] + i not in labels:
+                for k in range(i, j):
+                    known[k] = 1
+                free += j - i
+            i = max(j, i + 1)
+        n = sum(known)
+        mapped += n
+        per_bank.append(n * 100.0 / BANK_SIZE)
+    total_labels = sum(len(v) for v in t.labels.values())
+    named = sum(1 for (b, a) in writer.names if (b, a) in cfg.names and a in t.labels.get(b, {}))
+    named_ram = len(cfg.ram)
+    return dict(mapped=mapped, total=NBANKS * BANK_SIZE, code=code, free=free,
+                labels=total_labels, named=named, ram_named=named_ram, per_bank=per_bank)
+
+
+def update_readme(path, p):
+    mapped_pct = p['mapped'] * 100.0 / p['total']
+    named_pct = p['named'] * 100.0 / p['labels'] if p['labels'] else 0.0
+    overall = 0.7 * mapped_pct + 0.3 * named_pct
+    rows = []
+    for b0 in range(0, NBANKS, 8):
+        rows.append('| ' + ' | '.join(f'{b:02d}: {p["per_bank"][b]:.0f}%'
+                                      for b in range(b0, b0 + 8)) + ' |')
+    section = [
+        '<!-- progress:start (written by tools/disasm.py; do not edit by hand) -->',
+        f'**Overall: {overall:.1f}%** (70% weight on mapped bytes, 30% on named labels)',
+        '',
+        '| Measure | Done | Of | % |',
+        '|---|---:|---:|---:|',
+        f'| PRG bytes mapped (code, typed data, free space) | {p["mapped"]:,} | {p["total"]:,} | {mapped_pct:.1f}% |',
+        f'| ...of which traced code | {p["code"]:,} | | |',
+        f'| ...of which free space ($FF fill) | {p["free"]:,} | | |',
+        f'| Labels with real names | {p["named"]:,} | {p["labels"]:,} | {named_pct:.1f}% |',
+        f'| RAM addresses named | {p["ram_named"]:,} | | |',
+        '',
+        'Mapped bytes by bank:',
+        '',
+        '| | | | | | | | |',
+        '|---|---|---|---|---|---|---|---|',
+    ] + rows + ['<!-- progress:end -->']
+    text = open(path).read()
+    start = text.find('<!-- progress:start')
+    end = text.find('<!-- progress:end -->')
+    if start < 0 or end < 0:
+        sys.exit(f'{path} has no progress markers')
+    end += len('<!-- progress:end -->')
+    text = text[:start] + '\n'.join(section) + text[end:]
+    open(path, 'w').write(text)
+
+
 def write_cfg(path, base):
     lines = ['# Memory layout of Super Mario Bros. 3 Mix for tools/asm6502.py',
              '# (written by tools/disasm.py; the format is a subset of ld65\'s)', '',
@@ -630,6 +718,7 @@ def main():
     ap.add_argument('config')
     ap.add_argument('outdir')
     ap.add_argument('--report')
+    ap.add_argument('--readme', help='update the progress section of this README')
     args = ap.parse_args()
     rom = open(args.rom, 'rb').read()
     prg = rom[16:16 + NBANKS * BANK_SIZE]
@@ -652,6 +741,8 @@ def main():
     for b in range(NBANKS):
         w.write_bank(b, os.path.join(args.outdir, 'prg', f'bank{b:02d}.asm'))
     write_cfg(os.path.join(args.outdir, 'layout.cfg'), t.base)
+    if args.readme:
+        update_readme(args.readme, progress(t, cfg, prg, w))
     if args.report:
         with open(args.report, 'w') as f:
             tot_code = 0

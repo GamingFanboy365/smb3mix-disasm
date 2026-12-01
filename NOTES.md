@@ -1,0 +1,74 @@
+# Working notes
+
+How the disassembly gets done and checked, for whoever picks it up next.
+README.md has the build and the progress figures.
+
+## Rules
+
+- **CC0, written here.** Everything in this repository is original work released
+  under CC0. Other disassemblies (such as the public Super Mario Bros. 3 one)
+  and emulators (such as FamiDrive-MD) may be read as references for facts:
+  what a routine does, where a table is. Never copy their text, labels,
+  comments or code into this repository, and never add their files to it
+  (keep them outside the repository, or in `reference/`, which is gitignored).
+- **Bring your own ROM.** Never commit ROMs, IPS patches, CHR graphics or build
+  output. The build reads the CHR-ROM from the user's `baserom.nes`.
+- **Byte-exact, always.** Every change must still rebuild the original ROM
+  (`python3 tools/build.py` prints `OK`). Commit only when it does.
+- Commit and push at each milestone; updates go to `main`.
+
+## What "complete" means
+
+The disassembly exists for a native Genesis / Mega Drive port, so a byte-exact
+rebuild isn't enough. Complete means:
+
+1. Every PRG byte is classified: code, data of a known format and length, or
+   free space.
+2. Every reference is symbolic: no ROM address appears as a bare number in an
+   operand or a pointer table, so code and data can move (the source would
+   still build correctly if a byte were inserted).
+3. Every routine, table and RAM variable has a meaningful name, and the data
+   formats (levels, objects, music, maps) are documented.
+
+README's progress section measures 1 and 3; 2 is checked by the shift test
+(planned): build with an extra byte in each bank and compare behaviour.
+
+## How the source is made (for now)
+
+`tools/disasm.py` traces code from the vectors, the inline jump tables after
+`JSR $FE5F`, Mix's far-call routines (`$FE74` maps a bank at $A000, `$FE95` at
+$C000, with the bank in A and the target in $67/$68), and the entry points in
+`info/disasm.cfg`, then writes `src/prg/`. While the tracer is improving, the
+generated files are rebuilt from the configuration: add knowledge to
+`info/disasm.cfg` (entry points, names, data ranges), not to `src/prg/`. Once
+the code is fully traced, the source becomes the place to edit, and the
+generator retires.
+
+## MMC3 layout
+
+PRG mode 1: $8000-$9FFF is fixed to bank 62, $E000-$FFFF to bank 63, and banks
+0-61 are switched in at $A000 (register 7, page variable $0720) or $C000
+(register 6, page variable $071F). `JSR $FFCA` maps the bank in $0720,
+`JSR $FFD9` the one in $071F, `JSR $FFC7` both.
+
+Banks 0-29 are reworked versions of the original game's banks 0-29 at the same
+windows; banks 62 and 63 correspond to its fixed banks 30 and 31. Banks 30-45
+are new; banks 46-61 are empty ($FF).
+
+## Later: the Genesis port
+
+The port compiles the game natively instead of emulating it (an emulator
+build of Mix exceeds 4 MB and spends its time emulating the 6502 and PPU).
+Requirements carried over from the owner's other Genesis work:
+
+- **Bring your own ROM**: the port's build reads game data from the user's ROM.
+- **AtGames handhelds must work.** Their VDP differs from a Mega Drive's: a
+  frame is 246 lines, not 262; during VBlank the V counter reads $E0, then
+  $F3/$F4-$FF, then $7E/$7F (values that belong to the visible screen) for
+  VBlank's last 9 lines; the VBlank flag stays set until V $01/$02; and a read
+  of the V counter as it changes can return a mix of old and new value. So the
+  port must read the V counter until two reads agree, measure the frame's line
+  count at startup instead of assuming 262, and map counter values to lines with
+  a measured table. Write this code fresh for the port and test it on an
+  AtGames-like setup (Genesis Plus GX can be changed to behave like one).
+- Aim: a steady 60 frames a second.

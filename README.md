@@ -13,6 +13,38 @@ compact, drop the MMC3 banking and draw with the Genesis VDP directly.
 it is still unexplored. See [NOTES.md](NOTES.md) for how the work is done and
 what "complete" means here.
 
+## Progress
+
+"Complete" means every byte of the PRG-ROM is known to be code, data of a
+known format, or free space, and every routine, table and RAM variable has a
+real name, which is what a port needs. The numbers below are measured by the
+tracer each time the source is regenerated (`tools/build.py --regen`).
+
+<!-- progress:start (written by tools/disasm.py; do not edit by hand) -->
+**Overall: 32.7%** (70% weight on mapped bytes, 30% on named labels)
+
+| Measure | Done | Of | % |
+|---|---:|---:|---:|
+| PRG bytes mapped (code, typed data, free space) | 244,601 | 524,288 | 46.7% |
+| ...of which traced code | 46,019 | | |
+| ...of which free space ($FF fill) | 198,148 | | |
+| Labels with real names | 3 | 3,161 | 0.1% |
+| RAM addresses named | 0 | | |
+
+Mapped bytes by bank:
+
+| | | | | | | | |
+|---|---|---|---|---|---|---|---|
+| 00: 75% | 01: 9% | 02: 6% | 03: 0% | 04: 11% | 05: 25% | 06: 0% | 07: 97% |
+| 08: 71% | 09: 19% | 10: 38% | 11: 49% | 12: 40% | 13: 0% | 14: 7% | 15: 0% |
+| 16: 2% | 17: 6% | 18: 10% | 19: 56% | 20: 3% | 21: 1% | 22: 49% | 23: 6% |
+| 24: 38% | 25: 55% | 26: 67% | 27: 32% | 28: 50% | 29: 51% | 30: 67% | 31: 7% |
+| 32: 14% | 33: 20% | 34: 23% | 35: 22% | 36: 29% | 37: 26% | 38: 34% | 39: 41% |
+| 40: 40% | 41: 0% | 42: 0% | 43: 76% | 44: 19% | 45: 19% | 46: 100% | 47: 100% |
+| 48: 100% | 49: 100% | 50: 100% | 51: 100% | 52: 100% | 53: 100% | 54: 100% | 55: 100% |
+| 56: 100% | 57: 100% | 58: 100% | 59: 100% | 60: 100% | 61: 100% | 62: 66% | 63: 9% |
+<!-- progress:end -->
+
 ## Building (bring your own ROM)
 
 No ROM or graphics are included. You need Python 3 and your own copy of the

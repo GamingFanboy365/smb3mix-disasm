@@ -79,7 +79,8 @@ def main():
     if args.regen:
         run([sys.executable, os.path.join(TOOLS, 'disasm.py'), args.baserom,
              os.path.join(ROOT, 'info', 'disasm.cfg'), os.path.join(ROOT, 'src'),
-             '--report', os.path.join(build, 'trace-report.txt')])
+             '--report', os.path.join(build, 'trace-report.txt'),
+             '--readme', os.path.join(ROOT, 'README.md')])
 
     out = os.path.join(build, 'smb3mix.nes')
     run([sys.executable, os.path.join(TOOLS, 'asm6502.py'),
