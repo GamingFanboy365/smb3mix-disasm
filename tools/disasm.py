@@ -154,7 +154,8 @@ class Tracer:
         self.operand_target = {}                      # (bank, insn addr) -> (bank, target)
         self.unresolved = collections.Counter()       # (from bank, target) -> count
         self.conflicts = []
-        self.inline_tables = {}                       # (bank, addr) -> number of words
+        self.code_tables = {}                         # (bank, addr) -> number of entries
+        self.items = collections.defaultdict(dict)    # bank -> addr -> table item
         self.queue = collections.deque()
         self.pending = set()
         self.done_entries = set()
@@ -170,14 +171,18 @@ class Tracer:
     def byte(self, bank, addr):
         return self.prg[bank * BANK_SIZE + addr - self.base[bank]]
 
-    def resolve(self, addr, bank, state):
-        """Which bank holds `addr` when code in `bank` runs with `state`."""
+    def resolve(self, addr, bank, state, mapped=None):
+        """Which bank holds `addr` when code in `bank` runs with `state`.
+        `mapped` is a bank just mapped by a far call, which takes precedence
+        over the calling bank."""
         if addr < 0x8000:
             return None
         if 0x8000 <= addr < 0xA000:
             return 62
         if addr >= 0xE000:
             return 63
+        if mapped is not None and self.in_bank(mapped, addr):
+            return mapped
         if self.in_bank(bank, addr):
             return bank
         win = self.window(addr)
@@ -224,6 +229,84 @@ class Tracer:
             self.done_entries.add((bank, addr))
             self.trace(bank, addr, state)
 
+    def discover(self, max_rounds=20):
+        """Find code the trace didn't reach: a JSR or JMP in untraced bytes
+        whose target is a subroutine already found (in the same bank or a
+        fixed bank) is very likely real code. Trace from each one whose code
+        checks out, and repeat until nothing new turns up."""
+        for _ in range(max_rounds):
+            subs = {(b, a) for b, labs in self.labels.items() for a, k in labs.items()
+                    if k == 'sub'}
+            found = []
+            for bank in range(NBANKS):
+                if bank not in self.base:
+                    continue
+                base = self.base[bank]
+                cls = self.cls[bank]
+                data = self.prg[bank * BANK_SIZE:(bank + 1) * BANK_SIZE]
+                for off in range(BANK_SIZE - 2):
+                    if data[off] not in (0x20, 0x4C) or cls[off] != UNK:
+                        continue
+                    if cls[off + 1] != UNK or cls[off + 2] != UNK:
+                        continue
+                    target = data[off + 1] | data[off + 2] << 8
+                    tb = self.resolve(target, bank, None)
+                    if tb is None or (tb, target) not in subs:
+                        continue
+                    if self.validate(bank, base + off):
+                        found.append((bank, base + off))
+            if not found:
+                return
+            for bank, addr in found:
+                self.add_entry(bank, addr, {}, None)
+            self.run()
+
+    def validate(self, bank, addr, limit=4000):
+        """Follow code from `addr` within its bank without recording it; true
+        if it decodes everywhere and never runs into data, a BRK, or the
+        middle of traced instructions."""
+        seen = set()
+        todo = [addr]
+        steps = 0
+        base = self.base[bank]
+        cls = self.cls[bank]
+        while todo:
+            a = todo.pop()
+            while True:
+                if a in seen:
+                    break
+                if not self.in_bank(bank, a):
+                    if 0x8000 <= a and (a < 0xA000 or a >= 0xE000):
+                        break             # into a fixed bank: fine
+                    return False
+                off = a - base
+                if cls[off] == CODE:
+                    break
+                if cls[off] in (CODECONT, DATA):
+                    return False
+                d = self.decode(bank, a)
+                if d is None or d[0] == 'BRK':
+                    return False
+                mnem, mode, size, val = d
+                for i in range(1, size):
+                    if cls[off + i] in (CODE, DATA):
+                        return False
+                seen.add(a)
+                steps += 1
+                if steps > limit:
+                    return True
+                nxt = a + size
+                if mode == 'rel':
+                    todo.append((nxt + (val - 256 if val > 127 else val)) & 0xFFFF)
+                if mnem in ('RTS', 'RTI') or (mnem == 'JMP'):
+                    if mnem == 'JMP' and mode == 'abs' and self.in_bank(bank, val):
+                        todo.append(val)
+                    break
+                if mnem == 'JSR' and val in self.cfg.dispatch:
+                    break
+                a = nxt
+        return True
+
     def decode(self, bank, addr):
         if not self.in_bank(bank, addr):
             return None
@@ -244,6 +327,7 @@ class Tracer:
     def trace(self, bank, addr, state):
         cls = self.cls[bank]
         base = self.base[bank]
+        recent = []                       # instructions of this straight run
         while True:
             off = addr - base
             if not 0 <= off < BANK_SIZE:
@@ -251,6 +335,9 @@ class Tracer:
                 return
             if cls[off] == CODE:
                 return                    # joined already-traced code
+            if cls[off] == DATA:
+                self.conflicts.append((bank, addr, 'runs into a table'))
+                return
             if cls[off] == CODECONT:
                 self.conflicts.append((bank, addr, 'jumps into the middle of an instruction'))
                 self.split_overlap(bank, addr)
@@ -275,6 +362,7 @@ class Tracer:
             nxt = addr + size
             self.step_state(state, mnem, mode, val)
             via = (bank, addr, mnem)
+            recent.append((addr, mnem, mode, val))
 
             if mode == 'rel':
                 target = (nxt + (val - 256 if val > 127 else val)) & 0xFFFF
@@ -305,6 +393,8 @@ class Tracer:
                 if tb is not None:
                     self.operand_target[(bank, addr)] = (tb, val)
                     self.add_data_label(tb, val, via)
+                elif val < 0x100:
+                    self.jump_through_zp(bank, recent, val, state)
                 return
             elif mode in ('abs', 'abx', 'aby') and val >= 0x8000:
                 if mnem in WRITES or mnem in RMW:
@@ -316,6 +406,8 @@ class Tracer:
                         self.add_data_label(tb, val, via)
                     else:
                         self.unresolved[(bank, val)] += 1
+            if mnem == 'RTS':
+                self.rts_dispatch(bank, recent, state)
             if mnem in ('RTS', 'RTI'):
                 return
             addr = nxt
@@ -362,6 +454,9 @@ class Tracer:
                 st[('page', w)] = st.get(('pagevar', w))
         for r in 'AXY':
             st[r] = None
+        for k in [k for k in st if isinstance(k, tuple) and k[0] == 'mem'
+                  and k[1] not in self.cfg.page_vars]:
+            del st[k]
 
     def far_call(self, bank, addr, routine, st):
         win, lo, hi = self.cfg.farcall[routine]
@@ -371,44 +466,118 @@ class Tracer:
             self.unresolved[(bank, f'farcall@{addr:04X}')] += 1
             return
         target = lo_v | hi_v << 8
+        # The routine maps `tbank` at `win`, then jumps to the target, which
+        # can be in that bank, in the fixed banks, or in the other window.
+        st2 = dict(st)
+        st2[('page', win)] = tbank
+        st2[('pagevar', win)] = tbank
+        tb = self.resolve(target, bank, st2, mapped=tbank)
         if self.base.get(tbank) != win:
-            self.conflicts.append((bank, addr, f'far call to bank {tbank} at {target:04X}, '
-                                               f'but that bank is not set for ${win:04X}'))
+            self.conflicts.append((bank, addr, f'far call maps bank {tbank} at ${win:04X}, '
+                                               f'which the configuration puts elsewhere'))
+        self.farcalls.append((bank, addr, tbank, target, tb))
+        if tb is None:
+            self.unresolved[(bank, f'farcall {target:04X}')] += 1
             return
-        self.farcalls.append((bank, addr, tbank, target))
-        self.add_entry(tbank, target, {('page', win): tbank}, 'sub', (bank, addr, 'far'))
+        self.add_entry(tb, target, st2, 'sub', (bank, addr, 'far'))
 
     farcalls = []
 
+    def table_source(self, recent, before, reg_store=None):
+        """The ROM table an `LDA table,X/Y` in `recent` (before index `before`)
+        reads, or None."""
+        for i in range(before - 1, max(-1, before - 6), -1):
+            a, mnem, mode, val = recent[i]
+            if mnem == 'LDA' and mode in ('abx', 'aby') and val >= 0x8000:
+                return val
+            if mnem in ('LDA', 'PLA', 'TXA', 'TYA', 'JSR') or mnem in BRANCHES:
+                return None
+        return None
+
+    def rts_dispatch(self, bank, recent, state):
+        """LDA hi,X / PHA / LDA lo,X / PHA / RTS: jump to (hi:lo)+1."""
+        pushes = [i for i in range(max(0, len(recent) - 12), len(recent))
+                  if recent[i][1] == 'PHA']
+        if len(pushes) < 2:
+            return
+        hi = self.table_source(recent, pushes[-2])
+        lo = self.table_source(recent, pushes[-1])
+        if hi is None or lo is None:
+            return
+        self.code_table(bank, lo, hi, 1, state)
+
+    def jump_through_zp(self, bank, recent, zp, state):
+        """LDA lo,X / STA zp / LDA hi,X / STA zp+1 / JMP (zp)."""
+        lo = hi = None
+        for i in range(len(recent) - 1, max(-1, len(recent) - 14), -1):
+            a, mnem, mode, val = recent[i]
+            if mnem == 'STA' and mode == 'zp' and val in (zp, zp + 1):
+                src = self.table_source(recent, i)
+                if val == zp and lo is None:
+                    lo = src if src is not None else -1
+                elif val == zp + 1 and hi is None:
+                    hi = src if src is not None else -1
+        if lo is None or hi is None or lo < 0 or hi < 0:
+            return
+        self.code_table(bank, lo, hi, 0, state)
+
+    def code_table(self, bank, lo, hi, adjust, state, count=None):
+        """A table of code addresses: low bytes at `lo`, high bytes at `hi`
+        (a table of words when hi = lo + 1). Each entry is the address minus
+        `adjust` (1 for tables used with RTS). Without `count`, entries are
+        read while they look like code and don't run into other labels."""
+        tb = self.resolve(lo, bank, state)
+        if tb is None or tb != self.resolve(hi, bank, state):
+            self.unresolved[(bank, f'table {lo:04X}/{hi:04X}')] += 1
+            return
+        step = 2 if hi == lo + 1 else 1
+        key = (tb, lo)
+        if key in self.code_tables:
+            return
+        self.code_tables[key] = None
+        base = self.base[tb]
+        cls = self.cls[tb]
+        items = self.items[tb]
+        entries = []
+        i = 0
+        while count is None or i < count:
+            la, ha = lo + i * step, hi + i * step
+            if not (self.in_bank(tb, la) and self.in_bank(tb, ha)):
+                break
+            if count is None:
+                if i > 0 and (la in self.labels[tb] or ha in self.labels[tb]):
+                    break
+                if step == 1 and lo < hi and la >= hi:
+                    break
+                if any(cls[x - base] != UNK for x in (la, ha)) or la in items or ha in items:
+                    break
+            target = (self.byte(tb, la) | self.byte(tb, ha) << 8) + adjust
+            target &= 0xFFFF
+            ttb = self.resolve(target, bank, state)
+            if count is None and (ttb is None or not self.looks_like_code(ttb, target)):
+                break
+            entries.append((la, ha, ttb, target))
+            i += 1
+            if i >= 256:
+                break
+        self.add_data_label(tb, lo)
+        if step == 1:
+            self.add_data_label(tb, hi)
+        for la, ha, ttb, target in entries:
+            if step == 2:
+                items[la] = ('word', ttb, target, adjust)
+            else:
+                items[la] = ('lo', ttb, target, adjust)
+                items[ha] = ('hi', ttb, target, adjust)
+            for x in ((la, la + 1) if step == 2 else (la, ha)):
+                cls[x - base] = DATA
+        self.code_tables[key] = len(entries)
+        for la, ha, ttb, target in entries:
+            self.add_entry(ttb, target, state, 'code', (tb, la, 'table'))
+
     def inline_table(self, bank, addr, state):
-        """Words after a JSR to the dispatch routine, up to the first one that
-        is not the address of code in this bank or a fixed bank."""
-        n = 0
-        a = addr
-        starts = set()
-        while self.in_bank(bank, a + 1):
-            off = a - self.base[bank]
-            if self.cls[bank][off] in (CODE, CODECONT) or self.cls[bank][off + 1] in (CODE, CODECONT):
-                break
-            if a in starts or (a != addr and a in self.labels[bank]):
-                break
-            w = self.byte(bank, a) | self.byte(bank, a + 1) << 8
-            tb = self.resolve(w, bank, state)
-            if tb is None or not self.looks_like_code(tb, w):
-                break
-            starts.add(w)
-            n += 1
-            a += 2
-        self.inline_tables[(bank, addr)] = n
-        for i in range(n):
-            o = addr + 2 * i - self.base[bank]
-            self.cls[bank][o] = DATA
-            self.cls[bank][o + 1] = DATA
-        for i in range(n):
-            a = addr + 2 * i
-            w = self.byte(bank, a) | self.byte(bank, a + 1) << 8
-            tb = self.resolve(w, bank, state)
-            self.add_entry(tb, w, state, 'code', (bank, a, 'table'))
+        """Words after a JSR to the dispatch routine."""
+        self.code_table(bank, addr, addr + 1, 0, state)
 
     def looks_like_code(self, bank, addr, depth=24):
         """A quick check that a few instructions from `addr` decode."""
@@ -513,7 +682,7 @@ class Writer:
         out.append('')
         out.append(f'.segment "PRG{bank:02d}"')
         out.append('')
-        inl = {a: n for (b, a), n in self.t.inline_tables.items() if b == bank}
+        items = self.t.items.get(bank, {})
         overlaps = {a for (b, a) in self.t.overlaps if b == bank}
 
         def label_line(a):
@@ -557,19 +726,22 @@ class Writer:
             if a in labels or (bank, a) in self.cfg.names:
                 flush_data()
                 label_line(a)
-            if inl.get(a):
+            if a in items:
                 flush_data()
-                for i in range(inl[a]):
-                    o = off + 2 * i
-                    if i and base + o in labels:
-                        label_line(base + o)
-                    if base + o + 1 in labels:
-                        out.append(f'{self.label_of(bank, base + o + 1)} = * + 1')
-                    w = data[o] | data[o + 1] << 8
-                    tb = self.t.resolve(w, bank, None)
-                    lab = self.label_of(tb, w) if tb is not None else None
-                    out.append(f'\t.word {lab or h4(w)}')
-                off += 2 * inl[a]
+                kind, tb, target, adjust = items[a]
+                expr = self.addr_expr(tb, target, bank)
+                if adjust:
+                    expr += f' - {adjust}' if not expr.startswith('$') else ''
+                    if expr.startswith('$'):
+                        expr = h4((target - adjust) & 0xFFFF)
+                if kind == 'word':
+                    if base + off + 1 in labels:
+                        out.append(f'{self.label_of(bank, base + off + 1)} = * + 1')
+                    out.append(f'\t.word {expr}')
+                    off += 2
+                else:
+                    out.append(f'\t.{"lobytes" if kind == "lo" else "hibytes"} {expr}')
+                    off += 1
                 continue
             if cls[off] == CODE:
                 flush_data()
@@ -620,9 +792,10 @@ def progress(t, cfg, prg, writer):
         for a in range(start, end + 1):
             if base <= a < base + BANK_SIZE:
                 typed[b][a - base] = 1
-    for (b, a), n in t.inline_tables.items():
-        for i in range(2 * n):
-            typed[b][a - t.base[b] + i] = 1
+    for b, its in t.items.items():
+        for a, (kind, _, _, _) in its.items():
+            for i in range(2 if kind == 'word' else 1):
+                typed[b][a - t.base[b] + i] = 1
     mapped = 0
     code = 0
     free = 0
@@ -733,9 +906,8 @@ def main():
         t.add_entry(63, vec(o), {}, 'sub')
     for b, a in cfg.entries:
         t.add_entry(b, a, {}, 'sub')
-    for b, a, count, kind in cfg.tables:
-        pass
     t.run()
+    t.discover()
     w = Writer(t, cfg, prg)
     os.makedirs(os.path.join(args.outdir, 'prg'), exist_ok=True)
     for b in range(NBANKS):
@@ -760,7 +932,7 @@ def main():
                 f.write(f'  {b:2d} {a if isinstance(a, str) else h4(a)}: {n}\n')
             f.write('\nfar calls:\n')
             for c in t.farcalls:
-                f.write(f'  bank {c[0]} {c[1]:04X} -> bank {c[2]} {c[3]:04X}\n')
+                f.write(f'  bank {c[0]} {c[1]:04X}: maps bank {c[2]}, calls {c[3]:04X} in bank {c[4]}\n')
 
 
 if __name__ == '__main__':

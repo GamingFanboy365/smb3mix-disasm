@@ -67,7 +67,9 @@
 	.byte $FE, $3D, $22, $BE, $8A, $89, $BE, $FE, $FF, $CD, $E1, $C0, $CD, $CD, $CD, $63
 	.byte $93, $46, $6F, $FF, $B9, $D3, $29, $CE, $29, $5B, $15, $C7, $7F, $7F, $C7, $FF
 	.byte $FE, $B1, $B2, $FF, $FE, $B5, $FE, $ED, $FE, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-	.byte $03, $59, $BF, $E6, $03, $59, $BF, $E6, $20, $0E, $A4, $4C, $B7, $97
+	.byte $03, $59, $BF, $E6, $03, $59, $BF, $E6
+	JSR sub_12_A40E
+	JMP loc_62_97B7
 sub_12_A40E:
 	LDY #$00
 loc_12_A410:
@@ -628,6 +630,7 @@ loc_12_B1B3:
 	RTS
 loc_12_B1B9:
 	JSR sub_63_FE5F
+dat_12_B1BC:
 	.word loc_12_B22B
 	.word loc_12_B2E2
 	.word loc_12_B22B

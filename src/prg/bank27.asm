@@ -13,6 +13,7 @@ loc_27_A008:
 loc_27_A00E:
 	LDA $072A
 	JSR sub_63_FE5F
+dat_27_A014:
 	.word loc_27_A01C
 	.word loc_27_A043
 	.word loc_27_A094
@@ -702,6 +703,7 @@ loc_27_AAAB:
 	.byte $0F, $0F, $30, $3C, $0F, $17, $27, $36, $0F, $2A, $21, $36, $0F, $16, $30, $36
 	.byte $0F, $0F, $30, $3C, $0F, $30, $16, $36, $0F, $30, $16, $21, $0F, $30, $17, $27
 	.byte $0F, $0F, $30, $3C, $0F, $30, $16, $36, $0F, $30, $16, $21, $0F, $30, $17, $27
+dat_27_B65D:
 	.byte $0F, $0F, $30, $3C, $0F, $30, $16, $36, $0F, $30, $16, $21, $0F, $30, $17, $27
 	.byte $0F, $0F, $30, $3C, $0F, $30, $16, $36, $0F, $30, $16, $21, $0F, $30, $17, $27
 	.byte $0F, $0F, $30, $3C, $0F, $30, $16, $36, $0F, $30, $16, $21, $0F, $30, $17, $27
@@ -1045,7 +1047,7 @@ loc_27_BA3B:
 	LDA $7C13,X
 	LDY $06CC
 	BEQ loc_27_BA46
-	JSR $DF3B
+	JSR sub_00_DF3B
 loc_27_BA46:
 	STA $00
 	LDY #$00
@@ -1338,7 +1340,7 @@ loc_27_BC38:
 	TAY
 loc_27_BC5F:
 	LDA ($00),Y
-	JSR $C9AB
+	JSR sub_00_C9AB
 	PHA
 	ASL A
 	ROL A
@@ -1418,9 +1420,9 @@ loc_27_BCDF:
 	TYA
 	ASL A
 	TAX
-	LDA $C000,X
+	LDA dat_00_C000,X
 	STA $02
-	LDA $C001,X
+	LDA dat_00_C001,X
 	STA $03
 	LDX $CD
 	LDA $00
@@ -1429,7 +1431,7 @@ loc_27_BCDF:
 	TAY
 	LDA ($02),Y
 	TAY
-	LDA $C1F5,Y
+	LDA dat_00_C1F5,Y
 	CMP #$80
 	BEQ loc_27_BD67
 	STA $06
@@ -1503,7 +1505,7 @@ loc_27_BD78:
 	ORA $0667,Y
 	BNE loc_27_BDA5
 	LDX $0647,Y
-	LDA $DDB0,X
+	LDA dat_00_DDB0,X
 	BNE loc_27_BDA5
 	LDX $0657,Y
 	CPX #$E0
@@ -1513,7 +1515,7 @@ loc_27_BD78:
 	SBC #$2C
 	TAX
 loc_27_BD94:
-	LDA $C32B,X
+	LDA dat_00_C32B,X
 	STA $00
 	AND #$20
 	BNE loc_27_BDA5
@@ -1611,7 +1613,7 @@ loc_27_BE77:
 	TYA
 	TAX
 	LDA #$05
-	JSR $C46D
+	JSR sub_00_C46D
 	LDX $CD
 	LDA #$06
 	STA $0647,Y

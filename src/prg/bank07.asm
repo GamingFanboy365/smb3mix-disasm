@@ -1452,6 +1452,7 @@ loc_07_AB13:
 loc_07_AB1B:
 	PLA
 	JSR sub_63_FE5F
+dat_07_AB1F:
 	.word loc_07_AB04
 	.word loc_07_AE93
 	.word loc_07_AE93
