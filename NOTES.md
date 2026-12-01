@@ -62,7 +62,9 @@ build of Mix exceeds 4 MB and spends its time emulating the 6502 and PPU).
 Requirements carried over from the owner's other Genesis work:
 
 - **Bring your own ROM**: the port's build reads game data from the user's ROM.
-- **AtGames handhelds must work.** Their VDP differs from a Mega Drive's: a
+- **AtGames handhelds must work** (general guide:
+  [docs/atgames-genesis-compatibility.md](docs/atgames-genesis-compatibility.md)).
+  Their VDP differs from a Mega Drive's: a
   frame is 246 lines, not 262; during VBlank the V counter reads $E0, then
   $F3/$F4-$FF, then $7E/$7F (values that belong to the visible screen) for
   VBlank's last 9 lines; the VBlank flag stays set until V $01/$02; and a read
