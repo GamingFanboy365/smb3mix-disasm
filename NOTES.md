@@ -86,8 +86,14 @@ the source with one extra byte before each chosen bank's first code label
 (and one byte less of its last $FF fill), plays it and the original from the
 same input in nesemu.py, and compares the screens every frame. Banks without
 $FF fill (0 and 62) cannot be shifted this way and are skipped. So far:
-bank 4 plays the same for 2400 frames of World 1; bank 63 differs from frame
-1017, so something still reaches into it by a raw address - next to find.
+28 of the 31 banks that can be shifted play the same for 2400 frames of World
+1 (bank 10 too, once its dispatch table at $C570 was declared). Bank 63
+differs because the game itself reads its code bytes as tile data: bank 62's
+$9B49 looks up a tile-memory row pointer at $8000,Y, and for a map position
+off the map's edge the index runs past that table and the pointer lands in
+bank 63 around $F000 - so those bytes must stay put (a port must keep them,
+or handle that edge). Banks 26 and 28 still differ (from frames 1625 and 75):
+a raw reference into each remains.
 
 ## Found bugs and quirks in Mix
 

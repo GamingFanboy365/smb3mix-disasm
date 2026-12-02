@@ -228,12 +228,49 @@ LevelGen_B45_Fixed:
 dat_45_A577:
 	.word loc_45_A6DA
 	.word loc_14_C61D
-	.byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $66, $C9, $62, $C9
-	.byte $5E, $C9, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $7C, $C8
-	.byte $2E, $A8, $00, $00, $AC, $D8
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word loc_14_C966
+	.word loc_14_C962
+	.word loc_14_C95E
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C87C
+	.word loc_45_A82E
+	.word $0000
+	.word loc_14_D8AC
 sub_45_A5D1:
 	LDA Temp_00
 	STA TileMem_Ptr
@@ -553,9 +590,30 @@ loc_45_A822:
 	DEC Temp_03
 	BPL loc_45_A822
 	RTS
-	.byte $AD, $00, $07, $29, $40, $49, $40, $4A, $4A, $4A, $4A, $85, $00, $AD, $00, $07
-	.byte $29, $0F, $4A, $4A, $05, $00, $A8, $A2, $43, $AD, $2A, $7C, $39, $E4, $83, $F0
-	.byte $02, $A2, $80, $AC, $00, $07, $8A, $91, $63
+loc_45_A82E:
+	LDA TileMem_Offset
+	AND #$40
+	EOR #$40
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	STA Temp_00
+	LDA TileMem_Offset
+	AND #$0F
+	LSR A
+	LSR A
+	ORA Temp_00
+	TAY
+	LDX #$43
+	LDA $7C2A
+	AND dat_62_83E4,Y
+	BEQ loc_45_A851
+	LDX #$80
+loc_45_A851:
+	LDY TileMem_Offset
+	TXA
+	STA (TileMem_Ptr),Y
 	JSR sub_14_D2FA
 	TXA
 	STA (TileMem_Ptr),Y

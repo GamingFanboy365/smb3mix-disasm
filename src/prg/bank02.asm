@@ -3226,7 +3226,13 @@ Obj_41_Main:
 	JSR JumpTable_Dispatch
 dat_02_BB77:
 	.word loc_02_BB87
-	.byte $00, $00, $00, $00, $00, $00, $DB, $BB, $4D, $BC, $00, $00, $7D, $BC
+	.word $0000
+	.word $0000
+	.word $0000
+	.word loc_02_BBDB
+	.word loc_02_BC4D
+	.word $0000
+	.word loc_02_BC7D
 loc_02_BB87:
 	JSR sub_00_DE6B
 	LDA Temp_0E
@@ -3267,6 +3273,7 @@ loc_02_BBD2:
 	JSR sub_00_DA2A
 	JSR sub_00_D5B6
 	JMP sub_02_BD6D
+loc_02_BBDB:
 	JSR sub_00_DE96
 	LDA $D9,X
 	PHA
@@ -3327,6 +3334,7 @@ loc_02_BC4A:
 	RTS
 dat_02_BC4B:
 	.byte $2C, $2D
+loc_02_BC4D:
 	JSR sub_02_BD6D
 	JSR sub_02_BC34
 	LDA $0508,X
@@ -3352,16 +3360,17 @@ sub_02_BC73:
 	LDA #$80
 	STA $0508,X
 	RTS
+loc_02_BC7D:
 	JSR sub_02_BD6D
 	JSR sub_02_BCA7
 	LDY #$00
 	LDA $0508,X
 	BNE loc_02_BCA0
-	LDA #$12
+	LDA #<sub_30_C312
 	STA FarCall_Target
-	LDA #$C3
+	LDA #>sub_30_C312
 	STA FarCall_Target+1
-	LDA #$1E
+	LDA #.bank(sub_30_C312)
 	JSR FarCall_MapC000
 	LDA #$00
 	STA $0713

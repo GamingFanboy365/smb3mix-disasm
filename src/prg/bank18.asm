@@ -66,7 +66,9 @@ Blocks_B18:
 	.byte $58, $36, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $E7, $CF, $CF, $CF, $FE, $FE, $FE
 	.byte $FE, $FE, $AB, $AB, $77, $0B, $FE, $FE, $6B, $36, $36, $5B, $36, $5B, $FF, $FF
 	.byte $FF, $FF, $13, $08, $E3, $08, $97, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $F2
-	.byte $FB, $FF, $13, $4C, $91, $E2, $13, $4C, $91, $E2, $A0, $00
+	.byte $FB, $FF, $13, $4C, $91, $E2, $13, $4C, $91, $E2
+loc_18_A408:
+	LDY #$00
 loc_18_A40A:
 	LDA #$8A
 	JSR sub_62_9588
@@ -74,10 +76,27 @@ loc_18_A40A:
 	CPY #$F0
 	BNE loc_18_A40A
 	JMP loc_62_9644
-	.byte $99, $00, $60, $99, $F0, $60, $99, $E0, $61, $99, $D0, $62, $99, $C0, $63, $99
-	.byte $B0, $64, $99, $A0, $65, $99, $90, $66, $99, $80, $67, $99, $70, $68, $99, $60
-	.byte $69, $99, $50, $6A, $99, $40, $6B, $99, $30, $6C, $99, $20, $6D, $99, $10, $6E
-	.byte $C8, $60, $A0, $00
+sub_18_A419:
+	STA $6000,Y
+	STA $60F0,Y
+	STA $61E0,Y
+	STA $62D0,Y
+	STA $63C0,Y
+	STA $64B0,Y
+	STA $65A0,Y
+	STA $6690,Y
+	STA $6780,Y
+	STA $6870,Y
+	STA $6960,Y
+	STA $6A50,Y
+	STA $6B40,Y
+	STA $6C30,Y
+	STA $6D20,Y
+	STA $6E10,Y
+	INY
+	RTS
+loc_18_A44B:
+	LDY #$00
 loc_18_A44D:
 	LDA #$80
 	JSR sub_62_9588
@@ -117,13 +136,54 @@ dat_18_A47F:
 	.word loc_18_A71D
 	.word loc_18_A751
 	.word loc_18_A78B
-	.byte $00, $00, $00, $00, $00, $00, $AE, $A7, $AE, $A7, $17, $A8, $C2, $C9, $C2, $C9
-	.byte $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $3E, $C6, $3E, $C6
-	.byte $3E, $C6, $98, $C6, $98, $C6, $67, $C7, $67, $C7, $CC, $C7, $CC, $C7, $68, $CD
-	.byte $AC, $CD, $AC, $CD, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE
-	.byte $25, $CE, $25, $CE, $00, $00, $EE, $C6, $55, $C7, $2B, $C8, $3C, $A8, $7B, $A8
-	.byte $D9, $A8, $00, $00, $00, $00, $E1, $CE, $6E, $A7, $3B, $A9, $15, $CF, $11, $A8
-	.byte $4F, $A9, $29, $AA, $29, $AA, $8E, $C9, $21, $CE
+	.word $0000
+	.word $0000
+	.word $0000
+	.word loc_18_A7AE
+	.word loc_18_A7AE
+	.word loc_18_A817
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C63E
+	.word loc_14_C63E
+	.word loc_14_C63E
+	.word loc_14_C698
+	.word loc_14_C698
+	.word loc_14_C767
+	.word loc_14_C767
+	.word loc_14_C7CC
+	.word loc_14_C7CC
+	.word loc_14_CD68
+	.word loc_14_CDAC
+	.word loc_14_CDAC
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word $0000
+	.word loc_14_C6EE
+	.word loc_14_C755
+	.word loc_14_C82B
+	.word loc_18_A83C
+	.word loc_18_A87B
+	.word loc_18_A8D9
+	.word $0000
+	.word $0000
+	.word loc_14_CEE1
+	.word loc_18_A76E
+	.word loc_18_A93B
+	.word loc_14_CF15
+	.byte $11, $A8, $4F, $A9, $29, $AA, $29, $AA, $8E, $C9, $21, $CE
 LevelGen_B18_Fixed:
 	LDA Temp_0E
 	AND #$E0
@@ -142,11 +202,42 @@ dat_18_A508:
 	.word loc_18_A9AD
 	.word loc_18_A9AD
 	.word loc_18_AA1D
-	.byte $00, $00, $1D, $C6, $66, $C9, $30, $A8, $C3, $A9, $62, $C9, $5E, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $7C, $C8, $5D, $D1, $08, $C9, $10, $DE, $14, $DE, $18, $DE, $1C, $DE
+	.word $0000
+	.word loc_14_C61D
+	.word loc_14_C966
+	.word loc_18_A830
+	.word loc_18_A9C3
+	.word loc_14_C962
+	.word loc_14_C95E
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C87C
+	.word loc_14_D15D
+	.word loc_14_C908
+	.byte $10, $DE, $14, $DE, $18, $DE, $1C, $DE
 dat_18_A568:
 	.byte $99, $9D, $97, $B8, $B9
 dat_18_A56D:
@@ -446,8 +537,24 @@ loc_18_A765:
 	LDA #$CE
 	STA (TileMem_Ptr),Y
 	RTS
-	.byte $AD, $06, $07, $29, $0F, $AA, $AC, $00, $07, $A9, $96, $91, $63, $4C, $82, $A7
-	.byte $A9, $97, $91, $63, $C8, $CA, $D0, $F8, $A9, $98, $91, $63, $60
+loc_18_A76E:
+	LDA $0706
+	AND #$0F
+	TAX
+	LDY TileMem_Offset
+	LDA #$96
+	STA (TileMem_Ptr),Y
+	JMP loc_18_A782
+loc_18_A77E:
+	LDA #$97
+	STA (TileMem_Ptr),Y
+loc_18_A782:
+	INY
+	DEX
+	BNE loc_18_A77E
+	LDA #$98
+	STA (TileMem_Ptr),Y
+	RTS
 loc_18_A78B:
 	LDA $0706
 	AND #$0F
@@ -466,10 +573,41 @@ loc_18_A79F:
 	LDA #$95
 	STA (TileMem_Ptr),Y
 	RTS
-	.byte $8F, $E2, $90, $E2, $AD, $06, $07, $48, $38, $E9, $D0, $4A, $4A, $4A, $4A, $AA
-	.byte $68, $29, $0F, $85, $02, $AC, $00, $07, $BD, $AA, $A7, $91, $63, $4C, $CF, $A7
-	.byte $BD, $AC, $A7, $91, $63, $98, $18, $69, $10, $A8, $A5, $64, $69, $00, $85, $64
-	.byte $C6, $02, $10, $EC, $60
+dat_18_A7AA:
+	.byte $8F, $E2
+dat_18_A7AC:
+	.byte $90, $E2
+loc_18_A7AE:
+	LDA $0706
+	PHA
+	SEC
+	SBC #$D0
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	TAX
+	PLA
+	AND #$0F
+	STA Temp_02
+	LDY TileMem_Offset
+	LDA dat_18_A7AA,X
+	STA (TileMem_Ptr),Y
+	JMP loc_18_A7CF
+loc_18_A7CA:
+	LDA dat_18_A7AC,X
+	STA (TileMem_Ptr),Y
+loc_18_A7CF:
+	TYA
+	CLC
+	ADC #$10
+	TAY
+	LDA TileMem_Ptr+1
+	ADC #$00
+	STA TileMem_Ptr+1
+	DEC Temp_02
+	BPL loc_18_A7CA
+	RTS
 dat_18_A7DF:
 	.byte $50, $4C, $4C, $4C
 dat_18_A7E3:
@@ -495,7 +633,13 @@ loc_18_A7EF:
 	RTS
 	.byte $A2, $01, $D0, $04
 dat_18_A815:
-	.byte $0C, $0D, $A2, $00, $AD, $06, $07, $29, $0F, $85, $02, $AC, $00, $07
+	.byte $0C, $0D
+loc_18_A817:
+	LDX #$00
+	LDA $0706
+	AND #$0F
+	STA Temp_02
+	LDY TileMem_Offset
 loc_18_A823:
 	LDA dat_18_A815,X
 	STA (TileMem_Ptr),Y
@@ -503,8 +647,24 @@ loc_18_A823:
 	DEC Temp_02
 	BPL loc_18_A823
 	RTS
-	.byte $A0, $00, $A9, $80, $20, $19, $A4, $C0, $F0, $D0, $F7, $60, $A5, $63, $85, $00
-	.byte $A5, $64, $85, $01, $AD, $06, $07, $29, $0F, $85, $02, $AC, $00, $07, $A2, $01
+loc_18_A830:
+	LDY #$00
+loc_18_A832:
+	LDA #$80
+	JSR sub_18_A419
+	CPY #$F0
+	BNE loc_18_A832
+	RTS
+loc_18_A83C:
+	LDA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	STA Temp_01
+	LDA $0706
+	AND #$0F
+	STA Temp_02
+	LDY TileMem_Offset
+	LDX #$01
 loc_18_A850:
 	LDA Temp_02
 	STA Temp_03
@@ -531,8 +691,16 @@ dat_18_A875:
 dat_18_A877:
 	.byte $E8, $CF
 dat_18_A879:
-	.byte $E9, $EB, $A5, $63, $85, $00, $A5, $64, $85, $01, $AD, $06, $07, $29, $0F, $85
-	.byte $02, $A2, $00
+	.byte $E9, $EB
+loc_18_A87B:
+	LDA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	STA Temp_01
+	LDA $0706
+	AND #$0F
+	STA Temp_02
+	LDX #$00
 loc_18_A88C:
 	LDA Temp_02
 	STA Temp_03
@@ -575,9 +743,26 @@ dat_18_A8D3:
 dat_18_A8D5:
 	.byte $5E, $7E
 dat_18_A8D7:
-	.byte $7C, $7F, $A0, $00, $B1, $61, $85, $03, $A5, $61, $18, $69, $01, $85, $61, $A5
-	.byte $62, $69, $00, $85, $62, $A5, $63, $85, $00, $A5, $64, $85, $01, $AD, $06, $07
-	.byte $29, $0F, $85, $02, $A2, $00
+	.byte $7C, $7F
+loc_18_A8D9:
+	LDY #$00
+	LDA (Level_LayoutPtr),Y
+	STA Temp_03
+	LDA Level_LayoutPtr
+	CLC
+	ADC #$01
+	STA Level_LayoutPtr
+	LDA Level_LayoutPtr+1
+	ADC #$00
+	STA Level_LayoutPtr+1
+	LDA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	STA Temp_01
+	LDA $0706
+	AND #$0F
+	STA Temp_02
+	LDX #$00
 loc_18_A8FD:
 	LDA Temp_03
 	STA Temp_04
@@ -609,7 +794,11 @@ loc_18_A90D:
 	DEC Temp_02
 	BPL loc_18_A8FD
 	RTS
-	.byte $AD, $06, $07, $29, $0F, $AA, $AC, $00, $07
+loc_18_A93B:
+	LDA $0706
+	AND #$0F
+	TAX
+	LDY TileMem_Offset
 loc_18_A944:
 	LDA #$E2
 	STA (TileMem_Ptr),Y
@@ -663,8 +852,20 @@ loc_18_A9AD:
 	LDA dat_18_A9A9,X
 	STA (TileMem_Ptr),Y
 	RTS
-	.byte $A5, $63, $85, $00, $A5, $64, $85, $01, $A5, $0E, $29, $1F, $85, $02, $A9, $1A
-	.byte $38, $E5, $02, $85, $02, $AC, $00, $07, $A2, $EF
+loc_18_A9C3:
+	LDA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	STA Temp_01
+	LDA Temp_0E
+	AND #$1F
+	STA Temp_02
+	LDA #$1A
+	SEC
+	SBC Temp_02
+	STA Temp_02
+	LDY TileMem_Offset
+	LDX #$EF
 loc_18_A9DD:
 	LDA #$8B
 	STA (TileMem_Ptr),Y

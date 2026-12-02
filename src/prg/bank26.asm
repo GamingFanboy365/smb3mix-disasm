@@ -467,8 +467,15 @@ loc_26_A512:
 	ADC #$01
 	JSR JumpTable_Dispatch
 dat_26_A519:
-	.byte $00, $00, $76, $A5, $76, $A5, $76, $A5, $76, $A5, $76, $A5, $76, $A5, $EA, $A5
-	.byte $34, $A6
+	.word $0000
+	.word loc_26_A576
+	.word loc_26_A576
+	.word loc_26_A576
+	.word loc_26_A576
+	.word loc_26_A576
+	.word loc_26_A576
+	.word loc_26_A5EA
+	.word loc_26_A634
 dat_26_A52B:
 	.byte $00, $20, $20, $20, $20, $20, $20, $20, $20
 dat_26_A534:
@@ -525,7 +532,7 @@ loc_26_A5B6:
 	STA $D8
 	LDA Objects_XHi+3,X
 	STA $D9
-loc_26_A5C6:
+sub_26_A5C6:
 	LDA $03D0
 	CLC
 	ADC $03CE
@@ -541,16 +548,25 @@ sub_26_A5D7:
 	LDA dat_26_A540,Y
 	STA $07C6
 	RTS
-	.byte $EE, $D9, $03, $AD, $F2, $04, $09, $20, $8D, $F2, $04, $20, $C6, $A5, $4C, $5E
-	.byte $A4, $AD, $75, $79, $F0, $09
+loc_26_A5EA:
+	INC $03D9
+	LDA Sound_RequestSFX
+	ORA #$20
+	STA Sound_RequestSFX
+	JSR sub_26_A5C6
+	JMP loc_26_A45E
+	.byte $AD, $75, $79, $F0, $09
 loc_26_A600:
 	LDA $04F6
 	ORA #$80
 	STA $04F6
 	RTS
-	.byte $EE, $75, $79, $AD, $F2, $04, $09, $80, $8D, $F2, $04, $20, $C6, $A5, $4C, $5E
-	.byte $A4, $A9, $02, $8D, $9F, $04, $A9, $0C, $8D, $F5, $04, $20, $C6, $A5, $4C, $5E
-	.byte $A4
+	.byte $EE, $75, $79, $AD, $F2, $04, $09, $80, $8D, $F2, $04
+	JSR sub_26_A5C6
+	JMP loc_26_A45E
+	.byte $A9, $02, $8D, $9F, $04, $A9, $0C, $8D, $F5, $04
+	JSR sub_26_A5C6
+	JMP loc_26_A45E
 dat_26_A62A:
 	.byte $45, $46
 dat_26_A62C:
@@ -642,7 +658,7 @@ loc_26_A677:
 	LDA #$14
 	STA $03D4
 	JSR sub_26_A6EC
-	JMP loc_26_A5C6
+	JMP sub_26_A5C6
 	.byte $00, $F0
 dat_26_A6E0:
 	.byte $2B
@@ -759,9 +775,17 @@ loc_26_A7D0:
 	.byte $20, $30, $40, $50, $60, $70, $80, $A0, $06, $A5, $00, $D9, $DD, $A7, $F0, $05
 	.byte $88, $10, $F8, $A0, $07, $84, $04, $A5, $01, $0A, $0A, $0A, $0A, $85, $03, $A5
 	.byte $02, $4A, $4A, $4A, $4A, $05, $03, $A8, $AE, $26, $07, $F0, $05, $98, $18, $69
-	.byte $40, $A8, $A6, $04, $60, $8F, $A5, $9C, $A5, $6B, $A6, $52, $A7, $B8, $A7, $AF
-	.byte $AA, $21, $AC, $9A, $AC, $CA, $C9, $CC, $C9, $CE, $C9, $D0, $C9, $D2, $C9, $EF
-	.byte $C9, $F1, $C9, $F3, $C9, $0E, $0E, $0E, $0E, $0E, $0E, $0E, $0E
+	.byte $40, $A8, $A6, $04, $60
+dat_26_A812:
+	.byte $8F
+dat_26_A813:
+	.byte $A5, $9C, $A5, $6B, $A6, $52, $A7, $B8, $A7, $AF, $AA, $21, $AC, $9A, $AC
+dat_26_A822:
+	.byte $CA
+dat_26_A823:
+	.byte $C9, $CC, $C9, $CE, $C9, $D0, $C9, $D2, $C9, $EF, $C9, $F1, $C9, $F3, $C9
+dat_26_A832:
+	.byte $0E, $0E, $0E, $0E, $0E, $0E, $0E, $0E
 loc_26_A83A:
 	JSR sub_26_AB53
 loc_26_A83D:
@@ -814,7 +838,12 @@ sub_26_A8A2:
 	LDA $03C7
 	JSR JumpTable_Dispatch
 dat_26_A8A8:
-	.byte $00, $00, $B4, $A8, $E3, $A8, $96, $A9, $6F, $AA, $B5, $AA
+	.word $0000
+	.word sub_26_A8B4
+	.word loc_26_A8E3
+	.word loc_26_A996
+	.word loc_26_AA6F
+	.word loc_26_AAB5
 sub_26_A8B4:
 	LDA $06D9
 	STA Level_LayoutPtr
@@ -834,16 +863,83 @@ sub_26_A8B4:
 	EOR #$01
 	STA $03C8
 	RTS
-	.byte $AD, $D5, $06, $49, $01, $8D, $D5, $06, $F0, $77, $AD, $0A, $07, $8D, $D6, $06
-	.byte $AC, $29, $07, $B9, $32, $A8, $8D, $0A, $07, $98, $0A, $A8, $B9, $12, $A8, $85
-	.byte $61, $B9, $13, $A8, $85, $62, $B9, $22, $A8, $85, $65, $B9, $23, $A8, $85, $66
-	.byte $A6, $75, $BD, $EC, $03, $48, $29, $0F, $85, $75, $85, $12, $68, $29, $F0, $09
-	.byte $08, $85, $90, $BD, $DC, $03, $48, $48, $29, $0F, $8D, $73, $03, $C9, $03, $90
-	.byte $06, $A5, $90, $29, $F0, $85, $90, $68, $29, $80, $8D, $74, $03, $8D, $D6, $03
-	.byte $68, $29, $70, $4A, $4A, $4A, $4A, $A8, $B9, $81, $A9, $48, $29, $0F, $85, $87
-	.byte $68, $29, $F0, $85, $A2, $B9, $89, $A9, $85, $FC, $A9, $00, $85, $FD, $4C, $2C
-	.byte $AA, $AD, $D6, $06, $8D, $0A, $07, $AD, $ED, $7C, $85, $61, $AD, $EE, $7C, $85
-	.byte $62, $AD, $EF, $7C, $85, $65, $AD, $F0, $7C, $85, $66, $4C, $99, $A9
+loc_26_A8E3:
+	LDA $06D5
+	EOR #$01
+	STA $06D5
+	BEQ loc_26_A964
+	LDA Level_Tileset
+	STA $06D6
+	LDY World_Current
+	LDA dat_26_A832,Y
+	STA Level_Tileset
+	TYA
+	ASL A
+	TAY
+	LDA dat_26_A812,Y
+	STA Level_LayoutPtr
+	LDA dat_26_A813,Y
+	STA Level_LayoutPtr+1
+	LDA dat_26_A822,Y
+	STA Level_ObjectsPtr
+	LDA dat_26_A823,Y
+	STA Level_ObjectsPtr+1
+	LDX Player_XHi
+	LDA $03EC,X
+	PHA
+	AND #$0F
+	STA Player_XHi
+	STA Scroll_XHi
+	PLA
+	AND #$F0
+	ORA #$08
+	STA Player_X
+	LDA $03DC,X
+	PHA
+	PHA
+	AND #$0F
+	STA $0373
+	CMP #$03
+	BCC loc_26_A93A
+	LDA Player_X
+	AND #$F0
+	STA Player_X
+loc_26_A93A:
+	PLA
+	AND #$80
+	STA $0374
+	STA $03D6
+	PLA
+	AND #$70
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	TAY
+	LDA dat_26_A981,Y
+	PHA
+	AND #$0F
+	STA Player_YHi
+	PLA
+	AND #$F0
+	STA Player_Y
+	LDA dat_26_A989,Y
+	STA Scroll_Y
+	LDA #$00
+	STA Scroll_X
+	JMP loc_26_AA2C
+loc_26_A964:
+	LDA $06D6
+	STA Level_Tileset
+	LDA $7CED
+	STA Level_LayoutPtr
+	LDA $7CEE
+	STA Level_LayoutPtr+1
+	LDA $7CEF
+	STA Level_ObjectsPtr
+	LDA $7CF0
+	STA Level_ObjectsPtr+1
+	JMP loc_26_A999
 dat_26_A981:
 	.byte $00, $40, $70, $B0, $F0, $41, $71, $81
 dat_26_A989:
@@ -854,6 +950,7 @@ loc_26_A991:
 	BEQ loc_26_A9A6
 loc_26_A996:
 	JSR sub_26_A8B4
+loc_26_A999:
 	LDX Player_XHi
 	LDA $03D6
 	BEQ loc_26_A9AB
@@ -951,15 +1048,64 @@ sub_26_AA3E:
 	STA $E9
 	LDA Scroll_XHi
 	JMP sub_62_94E2
-	.byte $42, $A5, $42, $A5, $42, $A5, $42, $A5, $42, $A5, $42, $A5, $42, $A5, $42, $A5
-	.byte $00, $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0
-	.byte $01, $01, $01, $01, $01, $01, $01, $01, $AC, $29, $07, $B9, $67, $AA, $8D, $0A
-	.byte $07, $98, $0A, $A8, $B9, $47, $AA, $85, $61, $B9, $48, $AA, $85, $62, $B9, $57
-	.byte $AA, $85, $65, $B9, $58, $AA, $85, $66, $A9, $00, $85, $75, $85, $FD, $85, $13
-	.byte $85, $12, $8D, $D6, $03, $8D, $CC, $06, $A9, $EF, $85, $FC, $A9, $28, $85, $90
-	.byte $A9, $01, $85, $87, $8D, $73, $03, $A9, $80, $85, $A2, $4C, $2C, $AA, $A9, $00
-	.byte $85, $FD, $85, $12, $85, $13, $85, $75, $8D, $D6, $03, $A9, $20, $85, $90, $A9
-	.byte $01, $85, $87, $A9, $40, $85, $A2, $A9, $07, $8D, $0A, $07, $4C, $2C, $AA
+dat_26_AA47:
+	.byte $42
+dat_26_AA48:
+	.byte $A5, $42, $A5, $42, $A5, $42, $A5, $42, $A5, $42, $A5, $42, $A5, $42, $A5
+dat_26_AA57:
+	.byte $00
+dat_26_AA58:
+	.byte $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0
+dat_26_AA67:
+	.byte $01, $01, $01, $01, $01, $01, $01, $01
+loc_26_AA6F:
+	LDY World_Current
+	LDA dat_26_AA67,Y
+	STA Level_Tileset
+	TYA
+	ASL A
+	TAY
+	LDA dat_26_AA47,Y
+	STA Level_LayoutPtr
+	LDA dat_26_AA48,Y
+	STA Level_LayoutPtr+1
+	LDA dat_26_AA57,Y
+	STA Level_ObjectsPtr
+	LDA dat_26_AA58,Y
+	STA Level_ObjectsPtr+1
+	LDA #$00
+	STA Player_XHi
+	STA Scroll_X
+	STA $13
+	STA Scroll_XHi
+	STA $03D6
+	STA $06CC
+	LDA #$EF
+	STA Scroll_Y
+	LDA #$28
+	STA Player_X
+	LDA #$01
+	STA Player_YHi
+	STA $0373
+	LDA #$80
+	STA Player_Y
+	JMP loc_26_AA2C
+loc_26_AAB5:
+	LDA #$00
+	STA Scroll_X
+	STA Scroll_XHi
+	STA $13
+	STA Player_XHi
+	STA $03D6
+	LDA #$20
+	STA Player_X
+	LDA #$01
+	STA Player_YHi
+	LDA #$40
+	STA Player_Y
+	LDA #$07
+	STA Level_Tileset
+	JMP loc_26_AA2C
 sub_26_AAD6:
 	CLC
 loc_26_AAD7:

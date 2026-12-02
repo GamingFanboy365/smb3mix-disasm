@@ -117,6 +117,7 @@ loc_63_E2E1:
 	ADC #$02
 	STA Music_SegEnd
 	LDA Music_LoopSegment,Y
+loc_63_E2FE:
 	STA Music_SegLoop
 	LDA Music_SegFirst
 loc_63_E304:

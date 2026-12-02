@@ -779,7 +779,7 @@ loc_62_896E:
 	PLA
 	STA a:Level_LayoutPtr
 loc_62_89CC:
-	JSR sub_62_98CA
+	JSR Level_InitByTileset
 	JSR sub_63_FD4A
 	JSR sub_62_93C4
 	LDX Player_Current
@@ -2457,13 +2457,30 @@ Tileset_BlockTables:
 	.word Blocks_B22
 	.word Blocks_B14
 	.word Blocks_B22
-sub_62_98CA:
+Level_InitByTileset:
 	LDA Level_Tileset
 	JSR JumpTable_Dispatch
 dat_62_98D0:
-	.byte $00, $00, $08, $A4, $08, $A4, $08, $A4, $08, $A4, $08, $A4, $08, $A4, $08, $A4
-	.byte $4B, $A4, $0A, $A4, $08, $A4, $08, $A4, $08, $A4, $19, $A4, $08, $A4, $08, $A4
-	.byte $00, $C4, $00, $C4, $08, $C4, $00, $C4
+	.word $0000
+	.word loc_15_A408
+	.word loc_21_A408
+	.word loc_16_A408
+	.word loc_17_A408
+	.word loc_40_A408
+	.word loc_18_A408
+	.word loc_44_A408
+	.word loc_18_A44B
+	.word loc_20_A40A
+	.word loc_23_A408
+	.word loc_19_A408
+	.word loc_17_A408
+	.word loc_19_A419
+	.word loc_13_A408
+	.word loc_45_A408
+	.word loc_22_C400
+	.word loc_22_C400
+	.word loc_14_C408
+	.word loc_22_C400
 Level_VariableGenerator:
 	LDA Level_Tileset
 	JSR JumpTable_Dispatch

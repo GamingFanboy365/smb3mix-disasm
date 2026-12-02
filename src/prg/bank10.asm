@@ -279,8 +279,21 @@ loc_10_C56A:
 	LDA $072B
 	JSR JumpTable_Dispatch
 dat_10_C570:
-	.byte $8E, $C5, $2A, $C8, $36, $A7, $91, $A8, $E1, $A8, $2E, $A9, $32, $C8, $AE, $A9
-	.byte $47, $C8, $1E, $AC, $32, $C8, $6D, $C9, $B3, $C9, $7B, $CD, $3E, $A4
+	.word loc_10_C58E
+	.word loc_10_C82A
+	.word loc_11_A736
+	.word loc_11_A891
+	.word loc_11_A8E1
+	.word loc_11_A92E
+	.word loc_10_C832
+	.word loc_11_A9AE
+	.word loc_10_C847
+	.word loc_11_AC1E
+	.word loc_10_C832
+	.word loc_10_C96D
+	.word loc_10_C9B3
+	.word loc_10_CD7B
+	.word loc_11_A43E
 loc_10_C58E:
 	LDA Map_State
 	JSR JumpTable_Dispatch

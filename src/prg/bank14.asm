@@ -44,7 +44,9 @@ Blocks_B14:
 	.byte $9D, $9F, $9D, $9F, $9D, $9F, $9D, $9F, $73, $73, $71, $41, $43, $AD, $AF, $9B
 	.byte $FF, $FF, $FF, $19, $13, $13
 	.res 61, $FF
-	.byte $32, $50, $AD, $C1, $32, $50, $AD, $C1, $A0, $00
+	.byte $32, $50, $AD, $C1, $32, $50, $AD, $C1
+loc_14_C408:
+	LDY #$00
 loc_14_C40A:
 	LDA #$02
 	JSR sub_62_9588
@@ -86,8 +88,26 @@ dat_14_C447:
 	.word loc_14_C57A
 	.word loc_14_C830
 	.word loc_14_C591
-	.res 38, $00
-	.byte $3E, $C6
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word loc_14_C63E
 LevelGen_B14_Fixed:
 	LDA Temp_0E
 	AND #$E0
@@ -399,6 +419,7 @@ loc_14_C767:
 	LSR A
 	LSR A
 	TAX
+loc_14_C772:
 	LDA TileMem_Ptr
 	STA Temp_00
 	LDA TileMem_Ptr+1
@@ -494,7 +515,9 @@ loc_14_C81A:
 	LDA dat_14_C764,X
 	STA (TileMem_Ptr),Y
 	RTS
-	.byte $A2, $02, $4C, $72, $C7
+loc_14_C82B:
+	LDX #$02
+	JMP loc_14_C772
 loc_14_C830:
 	LDA $0706
 	AND #$0F

@@ -683,9 +683,13 @@ dat_42_A556:
 	.word loc_42_A5C5
 	.word loc_42_A61C
 	.word loc_42_A630
-	.byte $00, $00, $60, $A8, $FE, $E2, $06, $A9, $0F, $8D, $CF, $07, $8D, $5F, $7C, $A9
-	.byte $0F, $8D, $D0, $07, $8D, $60, $7C, $A9, $30, $8D, $D1, $07, $8D, $61, $7C, $A9
-	.byte $2A, $8D, $D2, $07, $8D, $62, $7C, $B5, $9A, $30, $93, $29, $7F
+	.word $0000
+	.word loc_42_A860
+	.word loc_63_E2FE
+	.word loc_42_A906
+	.byte $0F, $8D, $CF, $07, $8D, $5F, $7C, $A9, $0F, $8D, $D0, $07, $8D, $60, $7C, $A9
+	.byte $30, $8D, $D1, $07, $8D, $61, $7C, $A9, $2A, $8D, $D2, $07, $8D, $62, $7C, $B5
+	.byte $9A, $30, $93, $29, $7F
 	JSR JumpTable_Dispatch
 dat_42_A594:
 	.word sub_42_A688
@@ -1156,6 +1160,7 @@ sub_42_A8F2:
 	LDA dat_42_A93E
 	ASL A
 	ASL A
+loc_42_A906:
 	STA Temp_00
 	LDA dat_42_A93F
 	ORA Temp_00
@@ -3720,7 +3725,8 @@ dat_42_BD23:
 	.word loc_42_BD37
 	.word loc_42_BD5E
 	.word loc_42_BD5E
-	.byte $00, $00, $5E, $BD
+	.word $0000
+	.word loc_42_BD5E
 loc_42_BD37:
 	LDY #$07
 	LDA #$00
@@ -3770,7 +3776,8 @@ dat_42_BD7E:
 	.word loc_42_BFC1
 	.word loc_42_BFA9
 	.word loc_42_BFA9
-	.byte $00, $00, $90, $BF
+	.word $0000
+	.word loc_42_BF90
 dat_42_BD92:
 	.byte $E7, $E9, $95, $71, $D7, $D9, $D5, $71, $DB, $DD, $D5, $71
 dat_42_BD9E:
@@ -4036,6 +4043,7 @@ loc_42_BF85:
 loc_42_BF8B:
 	LDA #$04
 	STA $0540
+loc_42_BF90:
 	LDY #$04
 loc_42_BF92:
 	LDA Objects_ID,Y

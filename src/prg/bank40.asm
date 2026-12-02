@@ -68,7 +68,9 @@ Blocks_B40:
 	.byte $3F, $43, $43, $12, $12, $2C, $3A, $E7, $2C, $3A, $05, $3A, $FE, $FE, $FE, $FE
 	.byte $AB, $AB, $3A, $2C, $3B, $08, $38, $08, $38, $38, $38, $51, $50, $51, $52, $09
 	.byte $11, $08, $E3, $08, $19, $1B, $39, $3B, $FF, $FF, $FF, $FF, $FF, $FF, $FB, $FF
-	.byte $21, $54, $96, $F1, $2E, $55, $96, $F1, $A0, $00
+	.byte $21, $54, $96, $F1, $2E, $55, $96, $F1
+loc_40_A408:
+	LDY #$00
 loc_40_A40A:
 	LDA #$80
 	JSR sub_62_9588
@@ -195,11 +197,46 @@ LevelGen_B40_Fixed:
 dat_40_A5C8:
 	.word loc_40_A824
 	.word loc_40_A879
-	.byte $00, $00, $00, $00, $CB, $A7, $00, $00, $00, $00, $00, $00, $66, $C9, $62, $C9
-	.byte $5E, $C9, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $7C, $C8
+	.word $0000
+	.word $0000
+	.word loc_40_A7CB
+	.word $0000
+	.word $0000
+	.word $0000
+	.word loc_14_C966
+	.word loc_14_C962
+	.word loc_14_C95E
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C87C
 sub_40_A61C:
 	LDA Temp_00
 	STA TileMem_Ptr
@@ -434,8 +471,20 @@ loc_40_A7B7:
 	DEC Temp_03
 	BPL loc_40_A7B3
 	RTS
-	.byte $AC, $00, $07, $A9, $42, $91, $63, $98, $18, $69, $10, $A8, $A5, $64, $69, $00
-	.byte $85, $64, $A9, $43, $91, $63, $60
+loc_40_A7CB:
+	LDY TileMem_Offset
+	LDA #$42
+	STA (TileMem_Ptr),Y
+	TYA
+	CLC
+	ADC #$10
+	TAY
+	LDA TileMem_Ptr+1
+	ADC #$00
+	STA TileMem_Ptr+1
+	LDA #$43
+	STA (TileMem_Ptr),Y
+	RTS
 dat_40_A7E2:
 	.byte $81, $81, $82, $81, $81, $82, $EB, $EC, $82, $EB, $EC, $82, $ED, $EE, $82, $ED
 	.byte $EE, $82, $EF, $F0, $82, $EF, $F0, $82, $CF, $CF, $CF, $CF, $CF, $82, $81, $81

@@ -144,9 +144,23 @@ dat_23_A43C:
 	.word loc_14_CE25
 	.word loc_14_CE25
 	.word loc_14_CE25
-	.byte $00, $00, $EE, $C6, $98, $A7, $AC, $A7, $C8, $A7, $6A, $A8, $0A, $A8, $32, $A9
-	.byte $49, $A9, $73, $A9, $A6, $A9, $D8, $A9, $F1, $A9, $C1, $AB, $20, $A8, $8E, $C9
-	.byte $21, $CE
+	.word $0000
+	.word loc_14_C6EE
+	.word loc_23_A798
+	.word loc_23_A7AC
+	.word loc_23_A7C8
+	.word loc_23_A86A
+	.word loc_23_A80A
+	.word loc_23_A932
+	.word loc_23_A949
+	.word loc_23_A973
+	.word loc_23_A9A6
+	.word loc_23_A9D8
+	.word loc_23_A9F1
+	.word loc_23_ABC1
+	.word loc_23_A820
+	.word loc_14_C98E
+	.word loc_14_CE21
 LevelGen_B23_Fixed:
 	LDA Temp_0E
 	AND #$E0
@@ -583,7 +597,11 @@ loc_23_A78E:
 	DEC Temp_02
 	BPL loc_23_A789
 	RTS
-	.byte $AD, $06, $07, $29, $0F, $AA, $AC, $00, $07
+loc_23_A798:
+	LDA $0706
+	AND #$0F
+	TAX
+	LDY TileMem_Offset
 loc_23_A7A1:
 	LDA #$58
 	STA (TileMem_Ptr),Y
@@ -591,7 +609,11 @@ loc_23_A7A1:
 	DEX
 	BPL loc_23_A7A1
 	RTS
-	.byte $AD, $06, $07, $29, $0F, $AA, $AC, $00, $07
+loc_23_A7AC:
+	LDA $0706
+	AND #$0F
+	TAX
+	LDY TileMem_Offset
 loc_23_A7B5:
 	LDA #$C6
 	STA (TileMem_Ptr),Y
@@ -640,14 +662,26 @@ dat_23_A801:
 dat_23_A804:
 	.byte $5D, $7A, $7D
 dat_23_A807:
-	.byte $5E, $7B, $7E, $A5, $63, $85, $00, $A5, $64, $85, $01, $AD, $06, $07, $29, $0F
-	.byte $85, $02, $A9, $03, $85, $04, $4C, $2E, $A8
+	.byte $5E, $7B, $7E
+loc_23_A80A:
+	LDA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	STA Temp_01
+	LDA $0706
+	AND #$0F
+	STA Temp_02
+	LDA #$03
+	STA Temp_04
+	JMP loc_23_A82E
+loc_23_A820:
 	JSR sub_23_ABDD
 	LDA Temp_02
 	STA Temp_04
 	LDA $0706
 	AND #$0F
 	STA Temp_02
+loc_23_A82E:
 	LDY TileMem_Offset
 	LDX #$00
 loc_23_A833:
@@ -680,6 +714,7 @@ dat_23_A864:
 	.byte $A4, $86, $90
 dat_23_A867:
 	.byte $A5, $8E, $91
+loc_23_A86A:
 	JSR sub_23_ABDD
 	LDA $0706
 	AND #$0F
@@ -776,7 +811,11 @@ loc_23_A91A:
 	LDA dat_23_A918,X
 	STA (TileMem_Ptr),Y
 	RTS
-	.byte $AD, $06, $07, $29, $0F, $AA, $AC, $00, $07
+loc_23_A932:
+	LDA $0706
+	AND #$0F
+	TAX
+	LDY TileMem_Offset
 loc_23_A93B:
 	LDA #$C9
 	STA (TileMem_Ptr),Y
@@ -785,6 +824,7 @@ loc_23_A93B:
 	DEX
 	BPL loc_23_A93B
 	RTS
+loc_23_A949:
 	JSR sub_23_ABDD
 	LDX Temp_02
 	LDY TileMem_Offset
@@ -809,8 +849,17 @@ loc_23_A96A:
 dat_23_A96F:
 	.byte $29, $2B
 dat_23_A971:
-	.byte $28, $2A, $A5, $63, $85, $00, $A5, $64, $85, $01, $AD, $06, $07, $29, $0F, $85
-	.byte $02, $A2, $00, $AC, $00, $07
+	.byte $28, $2A
+loc_23_A973:
+	LDA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	STA Temp_01
+	LDA $0706
+	AND #$0F
+	STA Temp_02
+	LDX #$00
+	LDY TileMem_Offset
 loc_23_A987:
 	LDA Temp_02
 	STA Temp_03
@@ -828,8 +877,16 @@ loc_23_A994:
 	CPX #$02
 	BNE loc_23_A987
 	RTS
-	.byte $A5, $63, $85, $00, $A5, $64, $85, $01, $AD, $06, $07, $29, $0F, $85, $02, $A2
-	.byte $00, $AC, $00, $07
+loc_23_A9A6:
+	LDA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	STA Temp_01
+	LDA $0706
+	AND #$0F
+	STA Temp_02
+	LDX #$00
+	LDY TileMem_Offset
 loc_23_A9BA:
 	LDA Temp_02
 	STA Temp_03
@@ -846,9 +903,16 @@ loc_23_A9BE:
 	CPX #$02
 	BNE loc_23_A9BA
 	RTS
-	.byte $AD, $06, $07, $29, $0F, $AA, $AC, $00, $07, $A9, $2C, $4C, $E8, $A9
+loc_23_A9D8:
+	LDA $0706
+	AND #$0F
+	TAX
+	LDY TileMem_Offset
+	LDA #$2C
+	JMP loc_23_A9E8
 loc_23_A9E6:
 	LDA #$2D
+loc_23_A9E8:
 	STA (TileMem_Ptr),Y
 	JSR sub_14_DDE5
 	DEX
@@ -999,8 +1063,24 @@ loc_23_ABB8:
 	DEC Temp_02
 	BPL loc_23_ABA8
 	RTS
-	.byte $AD, $06, $07, $29, $0F, $AA, $AC, $00, $07, $A9, $37, $91, $63, $98, $18, $69
-	.byte $10, $A8, $A5, $64, $69, $00, $85, $64, $CA, $10, $EE, $60
+loc_23_ABC1:
+	LDA $0706
+	AND #$0F
+	TAX
+	LDY TileMem_Offset
+loc_23_ABCA:
+	LDA #$37
+	STA (TileMem_Ptr),Y
+	TYA
+	CLC
+	ADC #$10
+	TAY
+	LDA TileMem_Ptr+1
+	ADC #$00
+	STA TileMem_Ptr+1
+	DEX
+	BPL loc_23_ABCA
+	RTS
 sub_23_ABDD:
 	LDY #$00
 	LDA (Level_LayoutPtr),Y

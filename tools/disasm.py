@@ -797,8 +797,12 @@ class Tracer:
                     break
                 if any(cls[x - base] != UNK for x in (la, ha)) or la in items or ha in items:
                     break
-            target = (self.byte(tb, la) | self.byte(tb, ha) << 8) + adjust
-            target &= 0xFFFF
+            raw = self.byte(tb, la) | self.byte(tb, ha) << 8
+            if raw == 0 and adjust == 0 and step == 2:
+                entries.append((la, ha, None, 0))      # an unused slot
+                i += 1
+                continue
+            target = (raw + adjust) & 0xFFFF
             ttb = self.cfg.table_bank.get((tb, la))
             if ttb is None or not self.in_bank(ttb, target):
                 ttb = self.resolve(target, bank, state)
@@ -822,8 +826,16 @@ class Tracer:
             for x in ((la, la + 1) if step == 2 else (la, ha)):
                 cls[x - base] = DATA
         self.code_tables[key] = len(entries)
+        while entries and entries[-1][2] is None:     # nulls only count between entries
+            la, ha = entries[-1][0], entries[-1][1]
+            entries.pop()
+            for x in (la, ha):
+                if items.get(x, ('', None))[1] is None and x in items:
+                    del items[x]
+                    cls[x - base] = UNK
         for la, ha, ttb, target in entries:
-            self.add_entry(ttb, target, state, 'code', (tb, la, 'table'))
+            if ttb is not None:
+                self.add_entry(ttb, target, state, 'code', (tb, la, 'table'))
 
     def trim_table(self, bank, addr):
         """Code runs into a code table found by reading entries until they
