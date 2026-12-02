@@ -2847,26 +2847,26 @@ loc_08_B62D:
 	JMP (Temp_00)
 Player_BlockHit_Data1:
 Player_BlockHit_Data2 = * + 1
-	.word loc_08_B664
-	.word loc_08_B667
-	.word loc_08_B675
-	.word loc_08_B683
+	.word Player_BlockHit_Data1_00
+	.word Player_BlockHit_Data2_00
+	.word Player_BlockHit_Data2_01
+	.word Player_BlockHit_Data2_02
 	.word loc_08_B6A4
-	.word loc_08_B6C4
+	.word Player_BlockHit_Data2_04
 	.word Player_HitBlockAbove
-	.word loc_08_B724
-	.word loc_08_B731
-	.word loc_08_B745
-	.word loc_08_B750
-	.word loc_08_B7A1
+	.word Player_BlockHit_Data2_06
+	.word Player_BlockHit_Data2_07
+	.word Player_BlockHit_Data2_08
+	.word Player_BlockHit_Data2_09
+	.word Player_BlockHit_Data2_0A
 	.word loc_08_B68B
 	.word loc_08_B68B
 	.word loc_08_B68B
-	.word loc_08_B7E5
-loc_08_B664:
+	.word Player_BlockHit_Data2_0E
+Player_BlockHit_Data1_00:
 	LDY #$01
 	RTS
-loc_08_B667:
+Player_BlockHit_Data2_00:
 	LDA #$00
 	STA $057C
 	LDY #$05
@@ -2875,7 +2875,7 @@ loc_08_B667:
 	LDY #$02
 loc_08_B674:
 	RTS
-loc_08_B675:
+Player_BlockHit_Data2_01:
 	LDA #$00
 	STA $057C
 	LDY #$05
@@ -2884,7 +2884,7 @@ loc_08_B675:
 	LDY #$03
 loc_08_B682:
 	RTS
-loc_08_B683:
+Player_BlockHit_Data2_02:
 	LDA #$80
 	STA $057C
 	LDY #$04
@@ -2922,7 +2922,7 @@ loc_08_B6A4:
 	STA Temp_05
 loc_08_B6C3:
 	RTS
-loc_08_B6C4:
+Player_BlockHit_Data2_04:
 	LDA #$80
 	STA $057C
 	LDY #$04
@@ -2969,14 +2969,14 @@ loc_08_B6E2:
 	STY Temp_0B
 	LDY #$80
 	RTS
-loc_08_B724:
+Player_BlockHit_Data2_06:
 	LDY #$00
 	LDA Sound_RequestSFX
 	ORA #$04
 	STA Sound_RequestSFX
 	LDY #$06
 	RTS
-loc_08_B731:
+Player_BlockHit_Data2_07:
 	LDA Temp_0F
 	ORA Temp_0E
 	STA $0578
@@ -2985,13 +2985,13 @@ loc_08_B731:
 	LDA #$C8
 	STA $0506
 	JMP loc_08_B6A4
-loc_08_B745:
+Player_BlockHit_Data2_08:
 	JSR TileMem_ReadAt
 	LDA #$00
 	STA $057C
 	LDY #$07
 	RTS
-loc_08_B750:
+Player_BlockHit_Data2_09:
 	LDY #$05
 loc_08_B752:
 	LDA ExtraObj_ID,Y
@@ -3035,7 +3035,7 @@ loc_08_B791:
 	STA Block_ChangeType
 	LDY #$01
 	RTS
-loc_08_B7A1:
+Player_BlockHit_Data2_0A:
 	JSR Player_HitBlockAbove
 	BEQ loc_08_B7AA
 	LDA #$0C
@@ -3075,7 +3075,7 @@ loc_08_B7E1:
 	STA Temp_0D
 loc_08_B7E4:
 	RTS
-loc_08_B7E5:
+Player_BlockHit_Data2_0E:
 	LDY #$01
 	JSR Player_RecordTileHit
 	RTS

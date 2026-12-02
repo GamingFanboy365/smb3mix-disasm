@@ -69,7 +69,7 @@ Blocks_B19:
 	.byte $AB, $AB, $61, $62, $63, $65, $66, $67, $08, $08, $08, $FD, $FD, $FD, $08, $FF
 	.byte $5D, $08, $E3, $08, $19, $1B, $39, $3B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
 	.byte $1F, $4B, $96, $E2, $2E, $4B, $96, $EE
-loc_19_A408:
+Level_InitByTileset_Table_0B:
 	LDY #$00
 loc_19_A40A:
 	LDA #$80
@@ -78,7 +78,7 @@ loc_19_A40A:
 	CPY #$F0
 	BNE loc_19_A40A
 	JMP loc_62_9644
-loc_19_A419:
+Level_InitByTileset_Table_0D:
 	LDY #$00
 loc_19_A41B:
 	LDA #$CC

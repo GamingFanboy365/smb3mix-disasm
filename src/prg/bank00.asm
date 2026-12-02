@@ -1184,15 +1184,15 @@ Object_StateRoutines:
 	.word Object_DoNothing
 	.word Object_StateInit
 	.word Object_StateMain
-	.word loc_00_CC10
-	.word loc_00_CF4A
-	.word loc_00_CD85
-	.word loc_00_D10D
-	.word loc_00_D1C7
-	.word loc_00_CBBD
+	.word Object_StateRoutines_03
+	.word Object_StateRoutines_04
+	.word Object_StateRoutines_05
+	.word Object_StateRoutines_06
+	.word Object_StateRoutines_07
+	.word Object_StateRoutines_08
 Object_Run_Data2:
 	.byte $47, $45, $41, $43
-loc_00_CBBD:
+Object_StateRoutines_08:
 	LDA Objects_Timer,X
 	BNE loc_00_CBC5
 	JMP loc_00_D1C4
@@ -1233,7 +1233,7 @@ Objects_SharedData7:
 	.byte $02, $02, $04, $08, $10, $10
 Objects_SharedData8:
 	.byte $0A, $F6
-loc_00_CC10:
+Object_StateRoutines_03:
 	LDY Object_GroupIndex
 	LDA ObjGroup_Attr3,Y
 	AND #$10
@@ -1431,7 +1431,7 @@ loc_00_CD82:
 	RTS
 Object_Run_Data3:
 	.byte $18, $E8
-loc_00_CD85:
+Object_StateRoutines_05:
 	LDA Objects_Frozen
 	BEQ loc_00_CD8C
 	JMP loc_00_CE67
@@ -1645,7 +1645,7 @@ Objects_SharedData13:
 	.byte $00, $FF, $00, $FF, $00, $00, $FF, $00, $FF, $00, $00
 Objects_SharedData14:
 	.byte $F8, $08
-loc_00_CF4A:
+Object_StateRoutines_04:
 	LDA $F1
 	BEQ loc_00_CF51
 	JMP loc_00_D0DD
@@ -1882,7 +1882,7 @@ loc_00_D106:
 	RTS
 Objects_SharedData15:
 	.byte $FE, $0D, $0F, $02, $02, $02
-loc_00_D10D:
+Object_StateRoutines_06:
 	JSR Object_Run_Sub5
 	LDY Object_GroupIndex
 	LDA ObjGroup_Attr4,Y
@@ -1897,25 +1897,25 @@ loc_00_D10D:
 loc_00_D125:
 	JSR JumpTable_Dispatch
 Object_Run_Table:
-	.word loc_00_D13C
-	.word loc_00_D174
-	.word loc_00_D16E
-	.word loc_00_D168
-	.word loc_00_D162
-	.word loc_00_D142
-	.word loc_00_D14B
+	.word Object_Run_Table_00
+	.word Object_Run_Table_01
+	.word Object_Run_Table_02
+	.word Object_Run_Table_03
+	.word Object_Run_Table_04
+	.word Object_Run_Table_05
+	.word Object_Run_Table_06
 	.word loc_00_D151
-	.word loc_00_D15C
-	.word loc_00_D148
-loc_00_D13C:
+	.word Object_Run_Table_08
+	.word Object_Run_Table_09
+Object_Run_Table_00:
 	JSR Object_RunByType
 	JMP loc_00_D177
-loc_00_D142:
+Object_Run_Table_05:
 	JSR Object_RunMain
 	JMP loc_00_D177
-loc_00_D148:
+Object_Run_Table_09:
 	JMP Object_RunMain
-loc_00_D14B:
+Object_Run_Table_06:
 	JSR ObjGroup4_Jump
 	JMP loc_00_D177
 loc_00_D151:
@@ -1924,19 +1924,19 @@ loc_00_D151:
 	LDA #$1F
 	STA Objects_Timer,X
 	RTS
-loc_00_D15C:
+Object_Run_Table_08:
 	JSR Object_Draw
 	JMP Object_Run_Sub4
-loc_00_D162:
+Object_Run_Table_04:
 	JSR Objects_SharedSub17
 	JMP loc_00_D177
-loc_00_D168:
+Object_Run_Table_03:
 	JSR Object_DrawByFrame
 	JMP loc_00_D177
-loc_00_D16E:
+Object_Run_Table_02:
 	JSR Object_DrawMirrored
 	JMP loc_00_D177
-loc_00_D174:
+Object_Run_Table_01:
 	JSR Object_Draw
 loc_00_D177:
 	LDA Objects_Frozen
@@ -1983,7 +1983,7 @@ loc_00_D1BC:
 	PLA
 loc_00_D1C4:
 	JMP Object_Erase
-loc_00_D1C7:
+Object_StateRoutines_07:
 	LDA Objects_Timer4,X
 	BEQ loc_00_D1EA
 	JSR Object_MoveXY
@@ -2672,13 +2672,13 @@ Object_RunByType:
 	AND #$0F
 	JSR JumpTable_Dispatch
 Object_RunByType_Table:
-	.word loc_02_A67B
+	.word Object_RunByType_Table_00
 	.word Object_Draw
 	.word Object_DrawByFrame
-	.word loc_02_ADD0
+	.word Object_RunByType_Table_03
 	.word Object_DoNothing
-	.word loc_00_D717
-	.word loc_00_D81A
+	.word Object_RunByType_Table_05
+	.word Object_RunByType_Table_06
 	.word Object_DoNothing
 	.word $0000
 	.word Object_DoNothing
@@ -2686,8 +2686,8 @@ Object_RunByType_Table:
 	.word Object_DrawPalette2
 	.word Object_DoNothing
 	.word $0000
-	.word loc_02_AF65
-loc_00_D717:
+	.word Object_RunByType_Table_0E
+Object_RunByType_Table_05:
 	LDA Objects_State,X
 	CMP #$02
 	BNE loc_00_D721
@@ -2837,7 +2837,7 @@ loc_00_D80D:
 	JSR Object_DrawSpritePair
 	LDX Object_Slot
 	RTS
-loc_00_D81A:
+Object_RunByType_Table_06:
 	JSR Object_DrawPrepare
 	LDX Object_Slot
 	LDA Objects_Frame,X

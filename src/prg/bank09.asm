@@ -214,7 +214,7 @@ Mode12_Init_Table:
 	.word loc_09_A1D1
 	.word loc_09_A1D1
 	.word loc_09_A1D1
-	.word loc_09_A239
+	.word Mode12_Init_Table_03
 	.word loc_09_A1D1
 	.word loc_09_A1D1
 	.word loc_09_A1D1
@@ -222,14 +222,14 @@ Mode12_Init_Table:
 	.word loc_09_A1D1
 	.word loc_09_A1D1
 	.word loc_09_A1D1
-	.word loc_09_A1EE
+	.word Mode12_Init_Table_0B
 loc_09_A1D1:
 	RTS
 Mode12_Init_Data2:
 	.byte $44, $34, $54, $A4, $C4, $B4, $14, $34, $54, $A4, $C4, $E4, $24, $D4
 Mode12_Init_Data3:
 	.byte $C0, $20, $20, $20, $20, $C0, $70, $70, $70, $70, $70, $70, $C0, $C0
-loc_09_A1EE:
+Mode12_Init_Table_0B:
 	LDX #$0D
 loc_09_A1F0:
 	TXA
@@ -269,7 +269,7 @@ Mode12_Init_Data4:
 	.byte $10, $E8, $2C, $CC, $7C
 Mode12_Init_Data5:
 	.byte $48, $48, $B0, $B0, $30
-loc_09_A239:
+Mode12_Init_Table_03:
 	LDX #$04
 loc_09_A23B:
 	INC $6804,X
@@ -490,16 +490,16 @@ loc_09_A3E4:
 	LDA $6802,X
 	JSR JumpTable_Dispatch
 Mode12_Update_Table:
-	.word loc_09_A3F8
-	.word loc_09_A443
-	.word loc_09_A716
-	.word loc_09_A677
+	.word Mode12_Update_Table_00
+	.word Mode12_Update_Table_01
+	.word Mode12_Update_Table_02
+	.word Mode12_Update_Table_03
 Mode12_Update_Data9:
-	.word loc_09_B040
+	.word Mode12_Update_Data9_00
 	.byte $10, $E0
 Mode12_Update_Data10:
 	.byte $01, $02
-loc_09_A3F8:
+Mode12_Update_Table_00:
 	LDY $68E9,X
 	BEQ loc_09_A403
 	DEY
@@ -533,7 +533,7 @@ Mode12_Update_Data12:
 	.byte $E0, $04, $FC
 Mode12_Update_Data13:
 	.byte $00, $00, $00, $00, $00, $00, $00, $01, $00, $00, $00, $01
-loc_09_A443:
+Mode12_Update_Table_01:
 	LDA $68BB
 	BNE loc_09_A46A
 	LDA Pad_HeldNow
@@ -833,7 +833,7 @@ loc_09_A670:
 	JSR Mode12_Update_Sub14
 	JSR Mode12_Update_Sub10
 	RTS
-loc_09_A677:
+Mode12_Update_Table_03:
 	LDA Pad_HeldNow
 	AND #$0C
 	BEQ loc_09_A699
@@ -911,7 +911,7 @@ loc_09_A6FF:
 	ADC #$01
 	STA $6866,X
 	JMP Mode12_Update_Sub14
-loc_09_A716:
+Mode12_Update_Table_02:
 	LDA #$06
 	STA $6800,X
 	JSR Mode12_Update_Sub14
@@ -2044,7 +2044,7 @@ loc_09_B031:
 	CMP #$01
 	BNE loc_09_B048
 	LDY $6868,X
-loc_09_B040:
+Mode12_Update_Data9_00:
 	DEY
 	JSR sub_09_AC73
 	LDA #$00
@@ -3141,10 +3141,10 @@ loc_09_B8C8:
 Event576_Update_Table:
 	.word loc_09_BB5A
 	.word loc_09_BB5A
-	.word loc_09_BE66
-	.word loc_09_BD1F
-	.word loc_09_BCCC
-	.word loc_09_BDFC
+	.word Event576_Update_Table_02
+	.word Event576_Update_Table_03
+	.word Event576_Update_Table_04
+	.word Event576_Update_Table_05
 Event576_Update_Data1:
 	.byte $00, $04, $00, $04, $04, $04, $04, $00, $00, $00, $00, $04, $04, $04, $03, $00
 	.byte $00, $04, $00, $00, $00
@@ -3408,7 +3408,7 @@ Event576_Update_Data12:
 	.byte $FF, $01
 Event576_Update_Data13:
 	.byte $80, $C0
-loc_09_BCCC:
+Event576_Update_Table_04:
 	LDA #$81
 	STA $0581
 	LDA #$84
@@ -3450,7 +3450,7 @@ Event576_Update_Data15:
 	.byte $F8, $08
 Event576_Update_Data16:
 	.byte $7C, $EF, $CF, $EF
-loc_09_BD1F:
+Event576_Update_Table_03:
 	LDA Level_Tileset
 	CMP #$0F
 	BNE loc_09_BD30
@@ -3558,7 +3558,7 @@ Event576_Update_Data17:
 	.byte $FC, $04
 Event576_Update_Data18:
 	.byte $C4, $EA, $94, $EA, $C4, $EA, $D4, $EA, $90, $EA, $B4, $EA, $CF, $EA
-loc_09_BDFC:
+Event576_Update_Table_05:
 	JSR Event576_Update_Sub5
 	LDA Frame_Counter
 	AND #$07
@@ -3610,7 +3610,7 @@ Event576_Update_Data19 = * + 2
 loc_09_BE5D:
 	RTS
 	.byte $70, $D0, $60, $C0, $90, $30, $F0, $00
-loc_09_BE66:
+Event576_Update_Table_02:
 	INC $79AE
 	LDA #$00
 	STA $79A9

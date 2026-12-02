@@ -22,16 +22,16 @@ Obj_E1_Sub3:
 	JSR JumpTable_Dispatch
 Obj_E1_Sub3_Table:
 	.word loc_42_A065
-	.word loc_42_A034
+	.word Obj_E1_Sub3_Table_01
 	.word loc_42_A065
 	.word loc_42_A65B
-	.word loc_42_A882
+	.word Obj_E1_Sub3_Table_04
 	.word loc_42_A65B
-	.word loc_42_A066
+	.word Obj_E1_Sub3_Table_06
 	.word loc_42_A065
 	.word loc_42_A065
 	.word loc_42_A065
-loc_42_A034:
+Obj_E1_Sub3_Table_01:
 	LDY Object_Slot
 	LDX #$01
 	JSR Object_ClearVars
@@ -56,7 +56,7 @@ loc_42_A034:
 	LDX Object_Slot
 loc_42_A065:
 	RTS
-loc_42_A066:
+Obj_E1_Sub3_Table_06:
 	LDA #$06
 	STA $07C8
 	STA $7C58
@@ -133,14 +133,14 @@ Obj_E1_Sub5:
 Obj_E1_Sub5_Table:
 	.word loc_42_A11A
 	.word loc_42_A11A
-	.word loc_42_A11B
+	.word Obj_E1_Sub5_Table_02
 	.word loc_42_A11E
 	.word loc_42_A11A
 	.word loc_42_A11E
-	.word loc_42_A138
+	.word Obj_E1_Sub5_Table_06
 loc_42_A11A:
 	RTS
-loc_42_A11B:
+Obj_E1_Sub5_Table_02:
 	INC Objects_Var1,X
 	RTS
 loc_42_A11E:
@@ -157,7 +157,7 @@ loc_42_A128:
 	LDA #$78
 	STA Objects_Timer,X
 	RTS
-loc_42_A138:
+Obj_E1_Sub5_Table_06:
 	LDA #$01
 	STA Objects_Var1,X
 	LDA #$1E
@@ -167,7 +167,7 @@ loc_42_A144:
 	LDA Objects_Var1,X
 	AND #$7F
 	JSR JumpTable_Dispatch
-Obj_E1_Sub5_Table1:
+Obj_E1_Sub5_Table_06_Table1:
 	.word loc_42_A155
 	.word loc_42_A178
 	.word loc_42_A196
@@ -584,10 +584,10 @@ loc_42_A44F:
 	AND #$7F
 	JSR JumpTable_Dispatch
 Obj_E1_Sub4_Table:
-	.word loc_42_A488
+	.word Obj_E1_Sub4_Table_00
 	.word loc_42_A178
-	.word loc_42_A45C
-loc_42_A45C:
+	.word Obj_E1_Sub4_Table_02
+Obj_E1_Sub4_Table_02:
 	JSR Obj_E1_Sub6
 	LDA $04E3
 	AND #$F7
@@ -608,7 +608,7 @@ loc_42_A45C:
 	STA Objects_XVel,X
 loc_42_A487:
 	RTS
-loc_42_A488:
+Obj_E1_Sub4_Table_00:
 	JSR Obj_E1_Sub6
 	LDY Objects_Var3,X
 	LDA Objects_State,Y
@@ -1129,7 +1129,7 @@ loc_42_A879:
 	STA Objects_Var1,X
 loc_42_A881:
 	RTS
-loc_42_A882:
+Obj_E1_Sub3_Table_04:
 	LDY Object_Slot
 	LDX #$02
 	JSR Object_ClearVars
@@ -1607,20 +1607,20 @@ loc_42_AC33:
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
 Obj_F2_Sub1_Table:
-	.word loc_42_AC4A
-	.word loc_42_AC50
-	.word loc_42_AC85
-	.word loc_42_ACB0
-	.word loc_42_AD00
-	.word loc_42_AD40
-	.word loc_42_AE23
+	.word Obj_F2_Sub1_Table_00
+	.word Obj_F2_Sub1_Table_01
+	.word Obj_F2_Sub1_Table_02
+	.word Obj_F2_Sub1_Table_03
+	.word Obj_F2_Sub1_Table_04
+	.word Obj_F2_Sub1_Table_05
+	.word Obj_F2_Sub1_Table_06
 	.word Object_WaitPhase
 	.word Object_CountdownPhase
-loc_42_AC4A:
+Obj_F2_Sub1_Table_00:
 	LDA #$F0
 	STA Objects_XVel,X
 	INC Objects_Var1,X
-loc_42_AC50:
+Obj_F2_Sub1_Table_01:
 	LDA Frame_Counter
 	ASL A
 	ASL A
@@ -1645,7 +1645,7 @@ loc_42_AC50:
 	STA Sound_RequestSFX1
 loc_42_AC82:
 	JMP loc_42_ADA0
-loc_42_AC85:
+Obj_F2_Sub1_Table_02:
 	JSR Obj_F2_Sub3
 	LDY #$82
 	LDA Objects_YVel,X
@@ -1667,7 +1667,7 @@ loc_42_ACA9:
 	JMP loc_42_ADA0
 Obj_F2_Data1:
 	.byte $00, $01, $02, $01
-loc_42_ACB0:
+Obj_F2_Sub1_Table_03:
 	JSR Obj_F2_Sub3
 	LDA a:Objects_Collision,X
 	AND #$FB
@@ -1709,7 +1709,7 @@ loc_42_ACE2:
 	INC Objects_Var1,X
 loc_42_ACFD:
 	JMP loc_42_ADA0
-loc_42_AD00:
+Obj_F2_Sub1_Table_04:
 	JSR Obj_F2_Sub3
 	LDA Frame_Counter
 	LSR A
@@ -1739,7 +1739,7 @@ loc_42_AD24:
 	STA Objects_Timer,X
 loc_42_AD3D:
 	JMP loc_42_ADA0
-loc_42_AD40:
+Obj_F2_Sub1_Table_05:
 	LDA #$00
 	STA Objects_XVel,X
 	JSR Obj_F2_Sub3
@@ -1853,7 +1853,7 @@ loc_42_AE14:
 	STA Objects_Var1,X
 loc_42_AE22:
 	RTS
-loc_42_AE23:
+Obj_F2_Sub1_Table_06:
 	LDA $1E
 	CMP #$03
 	BNE loc_42_AE36
@@ -2037,11 +2037,11 @@ Obj_E0_Sub3:
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
 Obj_E0_Sub3_Table:
-	.word loc_42_AFC7
-	.word loc_42_AFE3
+	.word Obj_E0_Sub3_Table_00
+	.word Obj_E0_Sub3_Table_01
 	.word Object_WaitPhase
 	.word Object_CountdownPhase
-	.word loc_42_B1A2
+	.word Obj_E0_Sub3_Table_04
 loc_42_AF8B:
 	LDA #<Obj_E0_Sub1
 	STA FarCall_Target
@@ -2071,7 +2071,7 @@ loc_42_AFBF:
 	INC Objects_Var1,X
 loc_42_AFC6:
 	RTS
-loc_42_AFC7:
+Obj_E0_Sub3_Table_00:
 	JSR Object_CalcOffscreenH
 	JSR Object_CalcOffscreenV
 	JSR Object_IsOffscreen
@@ -2088,7 +2088,7 @@ Objects_SharedData91:
 	.byte $40, $00
 Obj_E0_Data5:
 	.byte $F0, $10
-loc_42_AFE3:
+Obj_E0_Sub3_Table_01:
 	LDA #<Obj_E0_Sub1
 	STA FarCall_Target
 	LDA #>Obj_E0_Sub1
@@ -2316,7 +2316,7 @@ loc_42_B19C:
 	BPL loc_42_B156
 	LDX Object_Slot
 	RTS
-loc_42_B1A2:
+Obj_E0_Sub3_Table_04:
 	LDA #<Obj_E0_Sub1
 	STA FarCall_Target
 	LDA #>Obj_E0_Sub1
@@ -2469,20 +2469,20 @@ loc_42_B2C7:
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
 Obj_E2_Sub7_Table:
-	.word loc_42_B2E5
+	.word Obj_E2_Sub7_Table_00
 	.word loc_42_B2EC
 	.word loc_42_B30C
 	.word loc_42_B2EC
 	.word loc_42_B30C
 	.word loc_42_B22B
-	.word loc_42_B39F
-	.word loc_42_B3CB
-	.word loc_42_B427
+	.word Obj_E2_Sub7_Table_06
+	.word Obj_E2_Sub7_Table_07
+	.word Obj_E2_Sub7_Table_08
 loc_42_B2E2:
 	RTS
 Obj_E2_Data2:
 	.byte $F8, $08
-loc_42_B2E5:
+Obj_E2_Sub7_Table_00:
 	INC Objects_Var1,X
 Obj_E2_Sub8:
 	LDA #$78
@@ -2578,7 +2578,7 @@ Obj_E2_Sub11:
 	RTS
 Obj_E2_Data5:
 	.byte $20, $15, $0A
-loc_42_B39F:
+Obj_E2_Sub7_Table_06:
 	LDA Objects_SpriteAttr2,X
 	ORA #$20
 	STA Objects_SpriteAttr2,X
@@ -2598,7 +2598,7 @@ loc_42_B39F:
 	INC Objects_Var1,X
 loc_42_B3CA:
 	RTS
-loc_42_B3CB:
+Obj_E2_Sub7_Table_07:
 	LDA Frame_Counter
 	AND #$0F
 	BNE loc_42_B426
@@ -2641,7 +2641,7 @@ loc_42_B3CB:
 	STA Sound_RequestSFX1
 loc_42_B426:
 	RTS
-loc_42_B427:
+Obj_E2_Sub7_Table_08:
 	LDA #$F0
 	STA Objects_YVel,X
 	JSR Object_MoveYCapped
@@ -2690,18 +2690,18 @@ loc_42_B47F:
 	AND #$7F
 	JSR JumpTable_Dispatch
 Obj_E1_Table:
-	.word loc_42_B49C
-	.word loc_42_B4C6
-	.word loc_42_B555
-	.word loc_42_B57B
-	.word loc_42_B505
-	.word loc_42_B527
+	.word Obj_E1_Table_00
+	.word Obj_E1_Table_01
+	.word Obj_E1_Table_02
+	.word Obj_E1_Table_03
+	.word Obj_E1_Table_04
+	.word Obj_E1_Table_05
 	.word loc_42_A1AE
-	.word loc_42_B72C
-	.word loc_42_B73C
-	.word loc_42_B81B
-	.word loc_42_B83E
-loc_42_B49C:
+	.word Obj_E1_Table_07
+	.word Obj_E1_Table_08
+	.word Obj_E1_Table_09
+	.word Obj_E1_Table_0A
+Obj_E1_Table_00:
 	JSR Obj_E1_Sub20
 	JSR Obj_E1_Sub19
 	JSR Obj_E1_Sub18
@@ -2722,7 +2722,7 @@ loc_42_B4C0:
 	STA $0762,X
 loc_42_B4C5:
 	RTS
-loc_42_B4C6:
+Obj_E1_Table_01:
 	JSR Obj_E1_Sub20
 	LDA #$FF
 	STA Objects_ScreenX,X
@@ -2752,7 +2752,7 @@ loc_42_B500:
 	LDA #$04
 	STA Objects_Var1,X
 	RTS
-loc_42_B505:
+Obj_E1_Table_04:
 	JSR Obj_E1_Sub20
 	LDA Player_InAir
 	BNE loc_42_B526
@@ -2769,7 +2769,7 @@ loc_42_B505:
 	STA Objects_YVel,X
 loc_42_B526:
 	RTS
-loc_42_B527:
+Obj_E1_Table_05:
 	LDA #$FF
 	STA $7C21
 	LDA #$02
@@ -2793,7 +2793,7 @@ Obj_E1_Data20:
 	.byte $00, $00
 Obj_E1_Data21:
 	.byte $C0, $20
-loc_42_B555:
+Obj_E1_Table_02:
 	JSR Obj_E1_Sub20
 	LDA Player_InAir
 	BNE loc_42_B57A
@@ -2811,7 +2811,7 @@ loc_42_B555:
 	STA Objects_Frame,X
 loc_42_B57A:
 	RTS
-loc_42_B57B:
+Obj_E1_Table_03:
 	LDA #$00
 	STA Objects_Var1,X
 	RTS
@@ -3019,7 +3019,7 @@ Obj_E1_Sub21:
 	STA Objects_Var1,X
 	LDX Object_Slot
 	RTS
-loc_42_B72C:
+Obj_E1_Table_07:
 	LDA #$FF
 	STA $7C21
 	DEC Objects_Var5,X
@@ -3028,7 +3028,7 @@ loc_42_B72C:
 	STA $0560
 loc_42_B73B:
 	RTS
-loc_42_B73C:
+Obj_E1_Table_08:
 	LDA #$FF
 	STA $0544
 	LDA #$40
@@ -3140,7 +3140,7 @@ Obj_E1_Sub25:
 	JSR Obj_E1_Sub6
 	LDA #$01
 	JMP Obj_E1_Sub8
-loc_42_B81B:
+Obj_E1_Table_09:
 	LDA #$FF
 	STA $7C21
 	JSR Obj_E1_Sub25
@@ -3158,7 +3158,7 @@ loc_42_B83A:
 	JSR Obj_E1_Sub24
 loc_42_B83D:
 	RTS
-loc_42_B83E:
+Obj_E1_Table_0A:
 	LDA #$FF
 	STA $7C21
 	JSR Obj_E1_Sub25
@@ -3274,13 +3274,13 @@ Obj_F5_Sub4:
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
 Obj_F5_Sub4_Table:
-	.word loc_42_B9AB
-	.word loc_42_BA6A
-	.word loc_42_BA80
-	.word loc_42_BA87
-	.word loc_42_BC36
-	.word loc_42_BC45
-	.word loc_42_BC98
+	.word Obj_F5_Sub4_Table_00
+	.word Obj_F5_Sub4_Table_01
+	.word Obj_F5_Sub4_Table_02
+	.word Obj_F5_Sub4_Table_03
+	.word Obj_F5_Sub4_Table_04
+	.word Obj_F5_Sub4_Table_05
+	.word Obj_F5_Sub4_Table_06
 Obj_F5_Sub5:
 	LDA Objects_ScreenX,X
 	CLC
@@ -3335,7 +3335,7 @@ loc_42_B9A8:
 	RTS
 Obj_F5_Data6:
 	.byte $E9, $17
-loc_42_B9AB:
+Obj_F5_Sub4_Table_00:
 	LDA #$00
 	STA Objects_Frame,X
 	JSR Object_PlayerDistX
@@ -3427,7 +3427,7 @@ loc_42_BA61:
 	STA Objects_Var5,X
 loc_42_BA69:
 	RTS
-loc_42_BA6A:
+Obj_F5_Sub4_Table_01:
 	LDA $0762,X
 	BNE loc_42_BA7B
 	LDA Random_Bytes+1
@@ -3441,11 +3441,11 @@ loc_42_BA7B:
 	LDA #$00
 	STA Objects_Var1,X
 	RTS
-loc_42_BA80:
+Obj_F5_Sub4_Table_02:
 	LDA #$FF
 	STA Objects_Timer,X
 	INC Objects_Var1,X
-loc_42_BA87:
+Obj_F5_Sub4_Table_03:
 	LDA #$01
 	STA Objects_Frame,X
 	LDA $04E3
@@ -3685,14 +3685,14 @@ Obj_F5_Sub9:
 	INY
 loc_42_BC35:
 	RTS
-loc_42_BC36:
+Obj_F5_Sub4_Table_04:
 	LDA #$40
 	STA Objects_Timer,X
 	JSR Obj_F5_Sub10
 	INC Objects_Var1,X
 	LDA #$01
 	STA Objects_Frame,X
-loc_42_BC45:
+Obj_F5_Sub4_Table_05:
 	LDA Objects_Timer,X
 	BNE loc_42_BC4E
 	LDA #$00
@@ -3732,7 +3732,7 @@ Obj_F5_Sub10:
 	STA Objects_Frame,X
 	LDX Object_Slot
 	RTS
-loc_42_BC98:
+Obj_F5_Sub4_Table_06:
 	LDA $04E2
 	CMP #$08
 	BEQ loc_42_BCA4
@@ -3798,15 +3798,15 @@ Obj_F7_Sub1:
 Obj_F7_Sub1_Table:
 	.word Obj_F7_Reset
 	.word loc_42_BD5E
-	.word loc_42_BD6F
-	.word loc_42_BD5F
+	.word Obj_F7_Sub1_Table_02
+	.word Obj_F7_Sub1_Table_03
 	.word loc_42_BD5E
-	.word loc_42_BD37
+	.word Obj_F7_Sub1_Table_05
 	.word loc_42_BD5E
 	.word loc_42_BD5E
 	.word $0000
 	.word loc_42_BD5E
-loc_42_BD37:
+Obj_F7_Sub1_Table_05:
 	LDY #$07
 	LDA #$00
 loc_42_BD3B:
@@ -3829,7 +3829,7 @@ Obj_F7_Reset:
 	STA Objects_Var2,X
 loc_42_BD5E:
 	RTS
-loc_42_BD5F:
+Obj_F7_Sub1_Table_03:
 	JSR Obj_F7_Reset
 	LDA #$09
 	STA Objects_Var2,X
@@ -3837,7 +3837,7 @@ loc_42_BD5F:
 	STA Objects_Var6,X
 	STA Objects_Timer2,X
 	RTS
-loc_42_BD6F:
+Obj_F7_Sub1_Table_02:
 	LDA #$01
 	STA Objects_XHi,X
 	LDA #$D0
@@ -3847,16 +3847,16 @@ Obj_F7_Sub2:
 	LDA World_Current
 	JSR JumpTable_Dispatch
 Obj_F7_Sub2_Table:
-	.word loc_42_BEB1
+	.word Obj_F7_Sub2_Table_00
 	.word loc_42_BFA9
-	.word loc_42_BF8B
-	.word loc_42_BDB6
+	.word Obj_F7_Sub2_Table_02
+	.word Obj_F7_Sub2_Table_03
 	.word loc_42_BFA9
-	.word loc_42_BFC1
+	.word Obj_F7_Sub2_Table_05
 	.word loc_42_BFA9
 	.word loc_42_BFA9
 	.word $0000
-	.word loc_42_BF90
+	.word Obj_F7_Sub2_Table_09
 Obj_F7_Data1:
 	.byte $E7, $E9, $95, $71, $D7, $D9, $D5, $71, $DB, $DD, $D5, $71
 Obj_F7_Data2:
@@ -3865,7 +3865,7 @@ Obj_F7_Data3:
 	.byte $00, $00, $00, $40, $00, $40, $00, $00
 Obj_F7_Data4:
 	.byte $01, $01, $01, $02, $01, $01, $01, $01
-loc_42_BDB6:
+Obj_F7_Sub2_Table_03:
 	JSR Obj_F7_Sub5
 	LDA #$FD
 	STA CHRBank_Regs+5
@@ -3996,7 +3996,7 @@ loc_42_BEAD:
 loc_42_BEAF:
 	CLC
 	RTS
-loc_42_BEB1:
+Obj_F7_Sub2_Table_00:
 	LDA #$FD
 	STA CHRBank_Regs+4
 Obj_F7_Sub5:
@@ -4119,10 +4119,10 @@ loc_42_BF85:
 	LDA #$80
 	STA Objects_Timer,X
 	RTS
-loc_42_BF8B:
+Obj_F7_Sub2_Table_02:
 	LDA #$04
 	STA Player_HurtTimer
-loc_42_BF90:
+Obj_F7_Sub2_Table_09:
 	LDY #$04
 loc_42_BF92:
 	LDA Objects_ID,Y
@@ -4150,7 +4150,7 @@ loc_42_BFB6:
 	LDA #$00
 	STA Player_HurtTimer
 	JMP Obj_F7_Sub6
-loc_42_BFC1:
+Obj_F7_Sub2_Table_05:
 	JSR Obj_F7_Sub5
 	LDA #$FD
 	STA CHRBank_Regs+5

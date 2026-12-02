@@ -73,7 +73,7 @@ Blocks_B13:
 	.byte $77, $77, $2B, $31, $FE, $FE, $25, $27, $FE, $77, $63, $FF, $E3, $FF, $2F, $77
 	.byte $77, $71, $71, $77, $2F, $7F, $FE, $FF, $FB, $FF, $1C, $5F, $99, $E2, $2E, $5F
 	.byte $A6, $F0
-loc_13_A408:
+Level_InitByTileset_Table_0E:
 	LDY #$00
 loc_13_A40A:
 	LDA #$02

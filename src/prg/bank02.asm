@@ -105,7 +105,7 @@ ObjGroup2_AttrWords:
 	.word Object_DoNothing
 	.word Player_Hurt
 	.word Object_DoNothing
-	.word loc_02_B72B
+	.word ObjGroup2_AttrWords_1B
 	.word Object_DoNothing
 	.word Object_DoNothing
 	.word Object_DoNothing
@@ -297,13 +297,13 @@ loc_02_A36C:
 	LDA Objects_Var5,X
 	JSR JumpTable_Dispatch
 Obj_47_Main_Table:
-	.word loc_02_A393
-	.word loc_02_A396
-	.word loc_02_A3A9
-	.word loc_02_A3DC
-loc_02_A393:
+	.word Obj_47_Main_Table_00
+	.word Obj_47_Main_Table_01
+	.word Obj_47_Main_Table_02
+	.word Obj_47_Main_Table_03
+Obj_47_Main_Table_00:
 	JMP loc_02_A42D
-loc_02_A396:
+Obj_47_Main_Table_01:
 	INC $03D3
 	LDA Objects_Y,X
 	STA Temp_00
@@ -312,7 +312,7 @@ loc_02_A396:
 	STA Temp_01
 	JSR Effect42F_Spawn
 	JMP loc_02_A42D
-loc_02_A3A9:
+Obj_47_Main_Table_02:
 	LDA Player_X
 	AND #$10
 	STA $0583
@@ -336,7 +336,7 @@ loc_02_A3B8:
 	LDA Objects_YHi,X
 	STA a:Objects_YHi,Y
 	JMP loc_02_A42D
-loc_02_A3DC:
+Obj_47_Main_Table_03:
 	LDA Sound_RequestSFX3
 	ORA #$01
 	STA Sound_RequestSFX3
@@ -675,7 +675,7 @@ loc_02_A672:
 	LDA Frame_Counter
 	LSR A
 	ROL Objects_Frame,X
-loc_02_A67B:
+Object_RunByType_Table_00:
 	JSR Object_IsOffscreen
 	BNE loc_02_A6AA
 	JSR Object_CalcScreenPos
@@ -1634,7 +1634,7 @@ loc_02_ADC7:
 	JSR Objects_SharedSub50
 	JSR Object_PlayerInteract
 	JSR Object_DeleteIfOffscreen
-loc_02_ADD0:
+Object_RunByType_Table_03:
 	JSR Object_DrawPrepare
 	LDA Temp_02
 	BPL loc_02_ADE6
@@ -1841,7 +1841,7 @@ loc_02_AF4F:
 	JSR Object_HitTestPlayer
 loc_02_AF62:
 	JSR Object_DeleteIfOffscreen
-loc_02_AF65:
+Object_RunByType_Table_0E:
 	JSR Object_DrawPrepare
 	LDX Object_Slot
 	LDA Objects_ID,X
@@ -2285,10 +2285,10 @@ Obj_34_Sub1:
 	LDA Objects_Var2,X
 	JSR JumpTable_Dispatch
 Obj_34_Sub1_Table:
-	.word loc_02_B2F3
-	.word loc_02_B305
-	.word loc_02_B4E0
-	.word loc_02_B558
+	.word Obj_34_Sub1_Table_00
+	.word Obj_34_Sub1_Table_01
+	.word Obj_34_Sub1_Table_02
+	.word Obj_34_Sub1_Table_03
 Obj_34_Data3:
 	.byte $94, $90, $90, $90, $90, $90, $90, $90, $90, $90, $90, $90, $90, $90, $90, $90
 	.byte $96, $92, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE
@@ -2296,7 +2296,7 @@ Obj_34_Data3:
 	.byte $91, $91, $97
 Obj_34_Data4:
 	.byte $00, $11, $11, $11, $11, $11, $11, $22
-loc_02_B2F3:
+Obj_34_Sub1_Table_00:
 	LDA #$FF
 	STA $0544
 	LDA #$81
@@ -2305,7 +2305,7 @@ loc_02_B2F3:
 	STA CHRBank_Regs+1
 	INC Objects_Var2,X
 	RTS
-loc_02_B305:
+Obj_34_Sub1_Table_01:
 	LDX PPU_BufferLen
 	LDA $070B
 	STA PPU_Buffer,X
@@ -2393,7 +2393,7 @@ Message_PtrHi_B2:
 	.hibytes Message_B2_1
 	.hibytes Message_B2_2
 	.hibytes Message_B2_3
-loc_02_B4E0:
+Obj_34_Sub1_Table_02:
 	LDA Objects_Timer,X
 	BNE loc_02_B557
 	LDA Objects_Var5,X
@@ -2451,7 +2451,7 @@ loc_02_B552:
 	STA Objects_Timer,X
 loc_02_B557:
 	RTS
-loc_02_B558:
+Obj_34_Sub1_Table_03:
 	LDA Objects_Var1,X
 	CMP #$01
 	BEQ loc_02_B571
@@ -2694,7 +2694,7 @@ loc_02_B710:
 	STA Objects_XHi,X
 	JSR Object_CalcOffscreenH
 	JMP Object_CalcScreenPos
-loc_02_B72B:
+ObjGroup2_AttrWords_1B:
 	LDA Objects_Var1,X
 	BNE loc_02_B751
 	LDA Temp_0B
@@ -3295,15 +3295,15 @@ Obj_41_Main:
 	LDA Objects_Collision,X
 	JSR JumpTable_Dispatch
 Obj_41_Main_Table:
-	.word loc_02_BB87
+	.word Obj_41_Main_Table_00
 	.word $0000
 	.word $0000
 	.word $0000
-	.word loc_02_BBDB
-	.word loc_02_BC4D
+	.word Obj_41_Main_Table_04
+	.word Obj_41_Main_Table_05
 	.word $0000
-	.word loc_02_BC7D
-loc_02_BB87:
+	.word Obj_41_Main_Table_07
+Obj_41_Main_Table_00:
 	JSR Object_OffsetFromPlayerX
 	LDA Temp_0E
 	CMP #$01
@@ -3343,7 +3343,7 @@ loc_02_BBD2:
 	JSR Object_HitTestPlayer
 	JSR Object_DeleteIfOffscreen
 	JMP Object_DrawPalette2
-loc_02_BBDB:
+Obj_41_Main_Table_04:
 	JSR Object_MoveYCapped
 	LDA Objects_Collision,X
 	PHA
@@ -3404,7 +3404,7 @@ loc_02_BC4A:
 	RTS
 Obj_41_Data2:
 	.byte $2C, $2D
-loc_02_BC4D:
+Obj_41_Main_Table_05:
 	JSR Object_DrawPalette2
 	JSR Obj_41_Sub1
 	LDA Objects_Timer,X
@@ -3430,7 +3430,7 @@ Obj_41_Sub2:
 	LDA #$80
 	STA Objects_Timer,X
 	RTS
-loc_02_BC7D:
+Obj_41_Main_Table_07:
 	JSR Object_DrawPalette2
 	JSR Obj_41_Sub3
 	LDY #$00

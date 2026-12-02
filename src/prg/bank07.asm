@@ -1457,8 +1457,8 @@ Level_UpdateExtras_Table:
 	.word loc_07_AB04
 	.word loc_07_AE93
 	.word loc_07_AE93
-	.word loc_07_AE7F
-	.word loc_07_AD76
+	.word Level_UpdateExtras_Table_03
+	.word Level_UpdateExtras_Table_04
 	.word loc_07_ACA5
 	.word loc_07_ACA5
 	.word loc_07_ABAE
@@ -1475,7 +1475,7 @@ Level_UpdateExtras_Table:
 	.word loc_07_ABAE
 	.word loc_07_ABAE
 	.word loc_07_ABAE
-	.word loc_07_AB5C
+	.word Level_UpdateExtras_Table_15
 	.word loc_07_AB4F
 	.word loc_07_AB4F
 loc_07_AB4F:
@@ -1485,7 +1485,7 @@ loc_07_AB4F:
 	STA FarCall_Target+1
 	LDA #.bank(Level_UpdateExtras_Sub30)
 	JMP FarCall_MapC000
-loc_07_AB5C:
+Level_UpdateExtras_Table_15:
 	LDA $79D0,X
 	CMP Scroll_X
 	LDA $79C8,X
@@ -1724,7 +1724,7 @@ Level_UpdateExtras_Data25:
 Level_UpdateExtras_Data26:
 	.byte $F3, $F7, $07, $17, $1B, $17, $07, $F7, $00, $08, $F8, $F8, $08, $08, $00, $00
 	.byte $00, $00, $00, $00, $00, $00
-loc_07_AD76:
+Level_UpdateExtras_Table_04:
 	LDA #$36
 	STA CHRBank_Regs+4
 	LDA $79F2,X
@@ -1848,7 +1848,7 @@ Level_UpdateExtras_Sub19:
 	RTS
 Level_UpdateExtras_Data27:
 	.byte $60, $20
-loc_07_AE7F:
+Level_UpdateExtras_Table_03:
 	LDA #<Level_UpdateExtras_Sub32
 	STA FarCall_Target
 	LDA #>Level_UpdateExtras_Sub32

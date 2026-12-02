@@ -45,9 +45,9 @@ Objects_UpdateAll_Sub5:
 	LDA $7F
 	JSR JumpTable_Dispatch
 Objects_UpdateAll_Table:
-	.word loc_24_A0A7
-	.word loc_24_A20A
-	.word loc_24_A261
+	.word Objects_UpdateAll_Table_00
+	.word Objects_UpdateAll_Table_01
+	.word Objects_UpdateAll_Table_02
 Objects_UpdateAll_Data3:
 	.byte $94
 	.res 20, $90
@@ -58,7 +58,7 @@ Objects_UpdateAll_Data3:
 	.byte $97
 Objects_UpdateAll_Data4:
 	.byte $00, $16, $16, $16, $16, $16, $16, $2C
-loc_24_A0A7:
+Objects_UpdateAll_Table_00:
 	LDA $0508
 	BNE loc_24_A119
 	LDA $0774
@@ -127,7 +127,7 @@ Objects_UpdateAll_Data5:
 	.byte $D1, $D0, $D2, $DA, $FE, $D5, $CB, $DE, $DC, $FE, $BB, $D8, $CD, $CD, $DB, $D4
 	.byte $FE, $FE, $FE, $FE, $BA, $DE, $DE, $DF, $D0, $E9
 	.res 54, $FE
-loc_24_A20A:
+Objects_UpdateAll_Table_01:
 	LDA $0508
 	BNE loc_24_A260
 	LDY $070D
@@ -167,7 +167,7 @@ loc_24_A25B:
 	STA $0508
 loc_24_A260:
 	RTS
-loc_24_A261:
+Objects_UpdateAll_Table_02:
 	LDA Pad_PressedNow
 	BPL loc_24_A273
 	LDA $05B6
@@ -1749,56 +1749,56 @@ Ending_Text:
 	.byte $FE, $CD, $DE, $FE, $CD, $D7, $D4, $00, $BC, $CE, $CC, $D7, $CB, $DE, $DE, $DC
 	.byte $FE, $BA, $D8, $DD, $D6, $D3, $DE, $DC, $FE, $D0, $DD, $D3, $FE, $D6, $D0, $DB
 	.byte $D0, $88, $8C, $EA, $FF
-dat_24_AF63:
+Ending_TextPointer_Data1_00:
 	.byte $C2, $DF, $D4, $D2, $D8, $D0, $DB, $FE, $CD, $D7, $D0, $DD, $DA, $CC, $FE, $CD
 	.byte $DE, $FE, $BC, $B5, $B6, $B6, $FE, $D5, $DE, $CB, $00, $CD, $D7, $D4, $FE, $CE
 	.byte $CC, $D4, $D5, $CE, $DB, $FE, $CC, $DF, $CB, $D8, $CD, $D4, $FE, $D0, $CB, $D2
 	.byte $D7, $D8, $CF, $D4, $CC, $E9, $00, $D7, $CD, $CD, $DF, $FB, $FA, $FA, $DC, $D5
 	.byte $D6, $D6, $E9, $DD, $D4, $CD, $FF
-dat_24_AFAA:
+Ending_TextPointer_Data1_01:
 	.byte $C2, $DF, $D4, $D2, $D8, $D0, $DB, $FE, $CD, $D7, $D0, $DD, $DA, $CC, $FE, $CD
 	.byte $DE, $FE, $C5, $B6, $BC, $CE, $CC, $D8, $D2, $FE, $D5, $DE, $CB, $00, $CD, $D7
 	.byte $D4, $FE, $BC, $B8, $B3, $B8, $CC, $FE, $DC, $CE, $CC, $D8, $D2, $FE, $81, $D0
 	.byte $CC, $FE, $D1, $D0, $CC, $D4, $D3, $FE, $DE, $DD, $E9, $00, $D7, $CD, $CD, $DF
 	.byte $FB, $FA, $FA, $CF, $D6, $DC, $CE, $CC, $D8, $D2, $E9, $D2, $DE, $DC, $FF
-dat_24_AFF9:
+Ending_TextPointer_Data1_02:
 	.byte $C3, $D7, $D0, $DD, $DA, $CC, $FE, $CD, $DE, $FE, $DC, $8C, $FE, $D1, $CB, $DE
 	.byte $CD, $D7, $D4, $CB, $FE, $AB, $C9, $8C, $D3, $D4, $DB, $CC, $DA, $D8, $AB, $00
 	.byte $D5, $DE, $CB, $FE, $CD, $D7, $D4, $FE, $81, $DE, $CB, $DA, $FE, $D7, $D4, $FE
 	.byte $D3, $D8, $D3, $FE, $DE, $DD, $FE, $DD, $D4, $81, $00, $CC, $DF, $CB, $D8, $CD
 	.byte $D4, $CC, $EA, $FF
-dat_24_B03D:
+Ending_TextPointer_Data1_03:
 	.byte $C3, $D7, $D0, $DD, $DA, $CC, $FE, $CD, $DE, $FE, $DC, $8C, $FE, $CC, $D8, $CC
 	.byte $CD, $D4, $CB, $FE, $AB, $BB, $D0, $D3, $8C, $00, $BF, $D4, $DE, $DD, $8C, $AB
 	.byte $FE, $D5, $DE, $CB, $FE, $CD, $D7, $D4, $FE, $DF, $DB, $D0, $8C, $CD, $D7, $CB
 	.byte $DE, $CE, $D6, $D7, $00, $D0, $DD, $D3, $FE, $D1, $CE, $D6, $FE, $D5, $D8, $DD
 	.byte $D3, $D8, $DD, $D6, $FE, $DC, $D8, $CC, $CC, $D8, $DE, $DD, $EA, $FF
-dat_24_B08B:
+Ending_TextPointer_Data1_04:
 	.byte $C3, $D7, $D0, $DD, $DA, $CC, $FE, $CD, $DE, $FE, $DC, $8C, $FE, $C8, $DE, $CE
 	.byte $C3, $CE, $D1, $D4, $FE, $CF, $D8, $D4, $81, $D4, $CB, $CC, $00, $D0, $DD, $D3
 	.byte $FE, $CC, $CE, $D1, $CC, $D2, $CB, $D8, $D1, $D4, $CB, $CC, $FE, $81, $D7, $DE
 	.byte $FE, $D7, $D0, $CF, $D4, $00, $D2, $D7, $D4, $D4, $CB, $D4, $D3, $FE, $DC, $D4
 	.byte $FE, $DE, $DD, $FE, $D0, $DB, $DB, $FE, $CD, $D7, $D8, $CC, $FE, $CD, $D8, $DC
 	.byte $D4, $EA, $FF
-dat_24_B0DE:
+Ending_TextPointer_Data1_05:
 	.byte $B0, $DD, $D3, $FE, $DE, $D5, $FE, $D2, $DE, $CE, $CB, $CC, $D4, $9A, $FE, $D0
 	.byte $FE, $CF, $D4, $CB, $8C, $FE, $CC, $DF, $D4, $D2, $D8, $D0, $DB, $00, $CD, $D7
 	.byte $D0, $DD, $DA, $CC, $FE, $CD, $DE, $FE, $8C, $DE, $CE, $9A, $FE, $CD, $D7, $D4
 	.byte $FE, $DF, $DB, $D0, $8C, $D4, $CB, $EA, $FF
-dat_24_B117:
+Ending_TextPointer_Data1_06:
 	.byte $C2, $CE, $DF, $D4, $CB, $FE, $BC, $D0, $CB, $D8, $DE, $FE, $B1, $CB, $DE, $CC
 	.byte $E9, $FE, $F3, $BC, $D8, $88, $00, $D1, $8C, $FE, $C2, $DE, $CE, $CD, $D7, $D1
 	.byte $D8, $CB, $D3, $FE, $F2, $F0, $F1, $F4, $FF
 Ending_TextOffsets:
 Ending_TextPointer_Data1 = * + 1
 	.word Ending_Text - Ending_Text
-	.word dat_24_AF63 - Ending_Text
-	.word dat_24_AFAA - Ending_Text
-	.word dat_24_AFF9 - Ending_Text
-	.word dat_24_B03D - Ending_Text
-	.word dat_24_B08B - Ending_Text
-	.word dat_24_B0DE - Ending_Text
-	.word dat_24_B117 - Ending_Text
+	.word Ending_TextPointer_Data1_00 - Ending_Text
+	.word Ending_TextPointer_Data1_01 - Ending_Text
+	.word Ending_TextPointer_Data1_02 - Ending_Text
+	.word Ending_TextPointer_Data1_03 - Ending_Text
+	.word Ending_TextPointer_Data1_04 - Ending_Text
+	.word Ending_TextPointer_Data1_05 - Ending_Text
+	.word Ending_TextPointer_Data1_06 - Ending_Text
 Ending_WorldNames:
 	.byte $C6, $BE, $C1, $BB, $B3, $FE, $F1, $00, $BC, $CE, $CC, $D7, $CB, $DE, $DE, $DC
 	.byte $FE, $BA, $D8, $DD, $D6, $D3, $DE, $DC, $FF, $C6, $BE, $C1, $BB, $B3, $FE, $F2
@@ -1813,19 +1813,19 @@ Ending_WorldNames:
 	.byte $CB, $D4, $D0, $CD, $D4, $CB, $FE, $B6, $D0, $DB, $D0, $88, $8C, $FE, $FF, $C6
 	.byte $BE, $C1, $BB, $B3, $FE, $F8, $00, $FE, $B1, $DE, $81, $CC, $D4, $CB, $AB, $CC
 	.byte $FE, $B6, $D0, $DB, $D0, $88, $8C, $FF, $00
-TitleScreen_Sub15_Data1:
+TitleScreen_Table_07_Data1:
 	.byte $19, $32, $4B, $64, $7D, $96, $AF
 dat_24_B220:
 	.byte $21
 dat_24_B221:
 	.byte $2B, $41, $2B, $61, $2B, $81, $2B
-TitleScreen_Sub15_Data2:
+TitleScreen_Table_07_Data2:
 	.byte $2C
-TitleScreen_Sub15_Data3:
+TitleScreen_Table_07_Data3:
 	.byte $2B, $48, $2B, $61, $2B, $81, $2B
-TitleScreen_Sub15_Data4:
+TitleScreen_Table_07_Data4:
 	.byte $80
-TitleScreen_Sub15_Data5:
+TitleScreen_Table_07_Data5:
 	.byte $00, $E0, $01, $40, $03, $50, $05, $E0, $06, $70, $08, $F0, $0A, $FF, $FF
 dat_24_B240:
 	.byte $00, $80
@@ -2232,42 +2232,42 @@ TitleScreen_Sub15:
 	TYA
 	JSR JumpTable_Dispatch
 TitleScreen_Table:
-	.word loc_24_B5C0
-	.word loc_24_B5C6
-	.word loc_24_B5CC
-	.word loc_24_B5D2
-	.word loc_24_B5D8
-	.word loc_24_B5DE
-	.word loc_24_B5E4
-	.word loc_24_B5EA
+	.word TitleScreen_Table_00
+	.word TitleScreen_Table_01
+	.word TitleScreen_Table_02
+	.word TitleScreen_Table_03
+	.word TitleScreen_Table_04
+	.word TitleScreen_Table_05
+	.word TitleScreen_Table_06
+	.word TitleScreen_Table_07
 loc_24_B5B5:
 	LDY Temp_09
 	STY Temp_00
 	LDY Temp_0A
 	STY Temp_01
 	JMP TitleScreen_Sub13
-loc_24_B5C0:
+TitleScreen_Table_00:
 	LDA $04EE
 	JMP loc_24_B5B5
-loc_24_B5C6:
+TitleScreen_Table_01:
 	LDA Music_Segment
 	JMP loc_24_B5B5
-loc_24_B5CC:
+TitleScreen_Table_02:
 	LDA $04FE
 	JMP loc_24_B5B5
-loc_24_B5D2:
+TitleScreen_Table_03:
 	LDA Music_Sq1Pos
 	JMP loc_24_B5B5
-loc_24_B5D8:
+TitleScreen_Table_04:
 	LDA Music_TriPos
 	JMP loc_24_B5B5
-loc_24_B5DE:
+TitleScreen_Table_05:
 	LDA Music_NoisePos
 	JMP loc_24_B5B5
-loc_24_B5E4:
+TitleScreen_Table_06:
 	LDA Music_DMCPos
 	JMP loc_24_B5B5
-loc_24_B5EA:
+TitleScreen_Table_07:
 	RTS
 loc_24_B5EB:
 	LDA Pad_PressedNow
@@ -2638,9 +2638,9 @@ loc_24_B892:
 	STA $A2
 	LDA #$04
 	STA CHRBank_Regs+3
-	LDA TitleScreen_Sub15_Data2
+	LDA TitleScreen_Table_07_Data2
 	STA $05F1
-	LDA TitleScreen_Sub15_Data3
+	LDA TitleScreen_Table_07_Data3
 	STA $05F2
 	LDA #$00
 	STA $05F3
@@ -2670,7 +2670,7 @@ loc_24_B8C8:
 	CMP #$40
 	BCC loc_24_B907
 	BNE loc_24_B8EF
-	JSR TitleScreen_Sub15_Sub1
+	JSR TitleScreen_Table_07_Sub1
 loc_24_B8EF:
 	LDA Frame_Counter
 	AND #$03
@@ -2696,35 +2696,35 @@ loc_24_B907:
 	STA Scroll_XHi
 	CMP #$0B
 	BNE loc_24_B921
-	JSR TitleScreen_Sub15_Sub2
+	JSR TitleScreen_Table_07_Sub2
 loc_24_B921:
 	LDA $05F4
 	ASL A
 	TAY
-	LDA TitleScreen_Sub15_Data4,Y
+	LDA TitleScreen_Table_07_Data4,Y
 	CMP Scroll_X
 	BNE loc_24_B951
-	LDA TitleScreen_Sub15_Data5,Y
+	LDA TitleScreen_Table_07_Data5,Y
 	CMP Scroll_XHi
 	BNE loc_24_B951
 	INC $05F4
-	LDA TitleScreen_Sub15_Data2
+	LDA TitleScreen_Table_07_Data2
 	STA $05F1
-	LDA TitleScreen_Sub15_Data3
+	LDA TitleScreen_Table_07_Data3
 	STA $05F2
 	LDA #$00
 	STA $05F3
 	TYA
 	LSR A
 	TAY
-	LDA TitleScreen_Sub15_Data1,Y
+	LDA TitleScreen_Table_07_Data1,Y
 	STA $05F0
 loc_24_B951:
 	LDA #$00
 	STA $5B
 	JSR Title_ScrollDraw
 	JMP loc_24_B8B2
-TitleScreen_Sub15_Sub1:
+TitleScreen_Table_07_Sub1:
 	LDA #$E1
 	JSR sub_24_B9A1
 	LDA Scroll_X
@@ -2739,7 +2739,7 @@ TitleScreen_Sub15_Sub1:
 	LDA #$01
 	STA $88,X
 	RTS
-TitleScreen_Sub15_Sub2:
+TitleScreen_Table_07_Sub2:
 	LDA #$09
 	JSR sub_24_B9A1
 	LDA Scroll_X

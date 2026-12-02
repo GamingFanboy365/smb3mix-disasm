@@ -69,7 +69,7 @@ Blocks_B21:
 	.byte $FE, $FE, $AB, $AB, $4A, $4B, $03, $43, $53, $36, $33, $37, $FF, $FF, $FF, $FF
 	.byte $FF, $FF, $53, $08, $E3, $08, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FE
 	.byte $FB, $FF, $14, $5A, $A8, $E2, $14, $5A, $A8, $E2
-loc_21_A408:
+Level_InitByTileset_Table_02:
 	LDY #$06
 	LDA (Level_LayoutPtr),Y
 	AND #$10

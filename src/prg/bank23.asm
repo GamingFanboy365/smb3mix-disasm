@@ -69,7 +69,7 @@ Blocks_B23:
 	.byte $34, $35, $2D, $2D, $2F, $3F, $2B, $2D, $2B, $2D, $0F, $2F, $63, $08, $E3, $08
 	.byte $1F, $3F, $46, $47, $32, $30, $32, $34, $35, $4E, $59, $FF, $24, $5C, $9C, $E2
 	.byte $24, $5C, $A6, $E2
-loc_23_A408:
+Level_InitByTileset_Table_0A:
 	LDY #$00
 loc_23_A40A:
 	LDA #$06

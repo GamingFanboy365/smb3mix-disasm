@@ -24,13 +24,13 @@ PPUStringPtrs:
 	.word dat_26_A06F
 	.word PPUString_StatusFrame2300
 	.word $07B0
-	.word dat_22_D07D
-	.word dat_22_CA15
-	.word dat_22_CA22
-	.word dat_22_CA2F
-	.word dat_22_CA3C
-	.word dat_22_CA49
-	.word dat_22_DE57
+	.word PPUString22_07
+	.word PPUString22_08
+	.word PPUString22_09
+	.word PPUString22_0A
+	.word PPUString22_0B
+	.word PPUString22_0C
+	.word PPUString22_0D
 	.word dat_10_C000
 	.word dat_10_C1F3
 	.word dat_10_C2C4
@@ -879,7 +879,7 @@ loc_62_8A21:
 	LDA #$00
 	STA MMC3_MIRRORING
 	JSR Reset_Main_Sub6
-	JSR sub_22_CF37
+	JSR Bonus_InitSprites
 	LDA #$07
 	JSR DrawPPUString
 	LDA #$05
@@ -2634,24 +2634,24 @@ Level_InitByTileset:
 	JSR JumpTable_Dispatch
 Level_InitByTileset_Table:
 	.word $0000
-	.word loc_15_A408
-	.word loc_21_A408
-	.word loc_16_A408
+	.word Level_InitByTileset_Table_01
+	.word Level_InitByTileset_Table_02
+	.word Level_InitByTileset_Table_03
 	.word loc_17_A408
-	.word loc_40_A408
-	.word loc_18_A408
-	.word loc_44_A408
-	.word loc_18_A44B
-	.word loc_20_A40A
-	.word loc_23_A408
-	.word loc_19_A408
+	.word Level_InitByTileset_Table_05
+	.word Level_InitByTileset_Table_06
+	.word Level_InitByTileset_Table_07
+	.word Level_InitByTileset_Table_08
+	.word Level_InitByTileset_Table_09
+	.word Level_InitByTileset_Table_0A
+	.word Level_InitByTileset_Table_0B
 	.word loc_17_A408
-	.word loc_19_A419
-	.word loc_13_A408
-	.word loc_45_A408
+	.word Level_InitByTileset_Table_0D
+	.word Level_InitByTileset_Table_0E
+	.word Level_InitByTileset_Table_0F
 	.word loc_22_C400
 	.word loc_22_C400
-	.word loc_14_C408
+	.word Level_InitByTileset_Table_12
 	.word loc_22_C400
 Level_VariableGenerator:
 	LDA Level_Tileset
@@ -3308,7 +3308,7 @@ loc_62_9D8D:
 	STA Temp_01
 Player_SharedSub2:
 	LDA Temp_01
-loc_62_9D99:
+LevelGen_V00_B18_Data1_00:
 	AND #$C0
 	CLC
 	ROL A

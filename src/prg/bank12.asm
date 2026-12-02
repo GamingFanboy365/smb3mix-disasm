@@ -659,9 +659,9 @@ loc_12_B1B9:
 	JSR JumpTable_Dispatch
 Map_InitWorld_Table:
 	.word loc_12_B22B
-	.word loc_12_B2E2
+	.word Map_InitWorld_Table_01
 	.word loc_12_B22B
-	.word loc_12_B231
+	.word Map_InitWorld_Table_03
 	.word loc_12_B22B
 	.word loc_12_B31B
 	.word loc_12_B31B
@@ -716,7 +716,7 @@ loc_12_B22B:
 	LDA #$70
 	STA $04EB
 	RTS
-loc_12_B231:
+Map_InitWorld_Table_03:
 	LDY Player_Current
 	LDA Player_SavedPower,Y
 	ORA #$80
@@ -788,14 +788,14 @@ Unused_SetLevelPtrs3:
 	LDA #$0A
 	STA Level_Tileset
 	RTS
-loc_12_B2E2:
+Map_InitWorld_Table_01:
 	LDA #<Area_17_BBAA_Layout
 	STA Level_LayoutPtr
 	LDA #>Area_17_BBAA_Layout
 	STA Level_LayoutPtr+1
 	LDA #<Objects_DF7B
 	STA Level_ObjectsPtr
-Unused_SetLevelPtrs3_Data5:
+Map_InitWorld_Table_01_Data1:
 Map_InitWorld_Data2 = * + 1
 	LDA #>Objects_DF7B
 	STA Level_ObjectsPtr+1
@@ -815,7 +815,7 @@ loc_12_B31B:
 	PHA
 	ASL A
 	TAY
-	LDA Unused_SetLevelPtrs3_Data5,Y
+	LDA Map_InitWorld_Table_01_Data1,Y
 	STA Level_LayoutPtr
 	LDA Map_InitWorld_Data2,Y
 	STA Level_LayoutPtr+1

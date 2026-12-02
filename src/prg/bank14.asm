@@ -46,7 +46,7 @@ Blocks_B14:
 	.res 61, $FF
 Tileset_LoadThresholds_Data1_11:
 	.byte $32, $50, $AD, $C1, $32, $50, $AD, $C1
-loc_14_C408:
+Level_InitByTileset_Table_12:
 	LDY #$00
 loc_14_C40A:
 	LDA #$02

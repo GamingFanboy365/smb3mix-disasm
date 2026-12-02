@@ -67,7 +67,7 @@ Blocks_B18:
 	.byte $FE, $FE, $AB, $AB, $77, $0B, $FE, $FE, $6B, $36, $36, $5B, $36, $5B, $FF, $FF
 	.byte $FF, $FF, $13, $08, $E3, $08, $97, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $F2
 	.byte $FB, $FF, $13, $4C, $91, $E2, $13, $4C, $91, $E2
-loc_18_A408:
+Level_InitByTileset_Table_06:
 	LDY #$00
 loc_18_A40A:
 	LDA #$8A
@@ -95,7 +95,7 @@ LevelGen_F0C_B18_Sub1:
 	STA $6E10,Y
 	INY
 	RTS
-loc_18_A44B:
+Level_InitByTileset_Table_08:
 	LDY #$00
 loc_18_A44D:
 	LDA #$80
@@ -247,7 +247,7 @@ LevelGen_B18_Fixed_Table:
 	.word LevelGen_F45_B13
 	.word LevelGen_F46_B13
 LevelGen_V00_B18_Data1:
-	.word loc_62_9D99
+	.word LevelGen_V00_B18_Data1_00
 	.byte $97, $B8, $B9
 LevelGen_V00_B18_Data2:
 	.byte $A3, $A8, $A1, $A3, $A8

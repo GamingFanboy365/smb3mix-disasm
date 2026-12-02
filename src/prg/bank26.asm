@@ -327,11 +327,11 @@ StatusBar_Update_Table:
 	.word loc_26_A39C
 	.word loc_26_A39C
 	.word loc_26_A39C
-	.word loc_26_A3F1
-	.word loc_26_A40D
+	.word StatusBar_Update_Table_04
+	.word StatusBar_Update_Table_05
 	.word loc_26_A39C
 	.word loc_26_A39C
-loc_26_A3F1:
+StatusBar_Update_Table_04:
 	LDA $03CC
 	AND #$08
 	BNE loc_26_A40C
@@ -344,7 +344,7 @@ loc_26_A3F1:
 	STA PPU_Buffer+22,X
 loc_26_A40C:
 	RTS
-loc_26_A40D:
+StatusBar_Update_Table_05:
 	LDA $03CC
 	AND #$08
 	BNE loc_26_A43B
@@ -896,12 +896,12 @@ Level_SwitchArea:
 	JSR JumpTable_Dispatch
 Level_SwitchArea_Table:
 	.word $0000
-	.word sub_26_A8B4
-	.word loc_26_A8E3
-	.word loc_26_A996
-	.word loc_26_AA6F
-	.word loc_26_AAB5
-sub_26_A8B4:
+	.word Level_SwitchArea_Table_03_Sub1
+	.word Level_SwitchArea_Table_02
+	.word Level_SwitchArea_Table_03
+	.word Level_SwitchArea_Table_04
+	.word Level_SwitchArea_Table_05
+Level_SwitchArea_Table_03_Sub1:
 	LDA Level_NextLayout
 	STA Level_LayoutPtr
 	STA $7CED
@@ -920,7 +920,7 @@ sub_26_A8B4:
 	EOR #$01
 	STA $03C8
 	RTS
-loc_26_A8E3:
+Level_SwitchArea_Table_02:
 	LDA $06D5
 	EOR #$01
 	STA $06D5
@@ -1005,8 +1005,8 @@ loc_26_A991:
 	LDA #$00
 	TAY
 	BEQ loc_26_A9A6
-loc_26_A996:
-	JSR sub_26_A8B4
+Level_SwitchArea_Table_03:
+	JSR Level_SwitchArea_Table_03_Sub1
 loc_26_A999:
 	LDX Player_XHi
 	LDA Level_IsVertical
@@ -1115,7 +1115,7 @@ Level_SwitchArea_Data11:
 	.byte $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0
 Level_SwitchArea_Data12:
 	.byte $01, $01, $01, $01, $01, $01, $01, $01
-loc_26_AA6F:
+Level_SwitchArea_Table_04:
 	LDY World_Current
 	LDA Level_SwitchArea_Data12,Y
 	STA Level_Tileset
@@ -1147,7 +1147,7 @@ loc_26_AA6F:
 	LDA #$80
 	STA Player_Y
 	JMP loc_26_AA2C
-loc_26_AAB5:
+Level_SwitchArea_Table_05:
 	LDA #$00
 	STA Scroll_X
 	STA Scroll_XHi
@@ -1529,11 +1529,11 @@ NMI_Mode00_Sub4:
 	LDA Objects_Var3+4
 	JSR JumpTable_Dispatch
 NMI_Mode00_Table:
-	.word loc_26_ADC3
-	.word loc_26_AE46
-	.word loc_26_AE04
-	.word loc_26_AE97
-loc_26_ADC3:
+	.word NMI_Mode00_Table_00
+	.word NMI_Mode00_Table_01
+	.word NMI_Mode00_Table_02
+	.word NMI_Mode00_Table_03
+NMI_Mode00_Table_00:
 	LDX $0460
 	LDA NMI_Mode00_Data2,X
 	LDX Objects_Var3+4
@@ -1564,7 +1564,7 @@ loc_26_ADEE:
 	STA Objects_Var3,X
 loc_26_AE03:
 	RTS
-loc_26_AE04:
+NMI_Mode00_Table_02:
 	LDX $0460
 	LDA NMI_Mode00_Data2,X
 	LDX Objects_Var3+4
@@ -1595,7 +1595,7 @@ loc_26_AE30:
 	STA Objects_Var3,X
 loc_26_AE45:
 	RTS
-loc_26_AE46:
+NMI_Mode00_Table_01:
 	LDX $0460
 	LDA NMI_Mode00_Data3,X
 	LDX Objects_Var3+4
@@ -1632,7 +1632,7 @@ loc_26_AE7B:
 	STA Objects_Var3,X
 loc_26_AE96:
 	RTS
-loc_26_AE97:
+NMI_Mode00_Table_03:
 	LDX $0460
 	LDA NMI_Mode00_Data2,X
 	LDX Objects_Var3+4

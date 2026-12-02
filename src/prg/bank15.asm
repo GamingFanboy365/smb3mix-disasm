@@ -69,7 +69,7 @@ Blocks_B15:
 	.byte $AB, $AB, $17, $19, $59, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
 	.byte $65, $08, $E3, $08, $61, $63, $61, $63, $0C, $0D, $FF, $FF, $FF, $FF, $FB, $FF
 	.byte $25, $53, $A0, $E2, $2D, $56, $AD, $F0
-loc_15_A408:
+Level_InitByTileset_Table_01:
 	LDY #$00
 loc_15_A40A:
 	LDA #$80

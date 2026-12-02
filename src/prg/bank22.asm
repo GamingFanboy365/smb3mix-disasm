@@ -64,6 +64,7 @@ loc_22_C40E:
 	CPY #$F0
 	BNE loc_22_C40E
 	JMP loc_62_9644
+Bonus_Layouts:
 	.word dat_22_C429
 	.word dat_22_C442
 	.word dat_22_C458
@@ -356,7 +357,7 @@ loc_22_C668:
 	BPL loc_22_C662
 	RTS
 ; No caller found.
-sub_22_C67F:
+Unused_22_C67F:
 	TYA
 	CLC
 	ADC #$10
@@ -366,7 +367,7 @@ sub_22_C67F:
 	STA TileMem_Ptr+1
 	RTS
 ; No caller found.
-sub_22_C68B:
+Unused_22_C68B:
 	LDA Temp_05
 	STA TileMem_Ptr+1
 	LDY TileMem_Offset
@@ -406,40 +407,40 @@ loc_22_C6A1:
 loc_22_C6C9:
 	STY TileMem_Offset
 	RTS
-; No caller found.
-sub_22_C6CD:
+; By $0434: one of four sprite sets.
+Bonus_DrawSprites:
 	LDA $0434
 	JSR JumpTable_Dispatch
-dat_22_C6D3:
-	.word loc_22_C6DB
-	.word loc_22_C6DF
-	.word loc_22_C6E8
-	.word loc_22_C6EC
-loc_22_C6DB:
-	JSR sub_22_C706
+Bonus_DrawSprites_Table:
+	.word Bonus_DrawSprites_Table_00
+	.word Bonus_DrawSprites_Table_01
+	.word Bonus_DrawSprites_Table_02
+	.word Bonus_DrawSprites_Table_03
+Bonus_DrawSprites_Table_00:
+	JSR Bonus_DrawSpriteSetA
 	RTS
-loc_22_C6DF:
-	JSR sub_22_C744
+Bonus_DrawSprites_Table_01:
+	JSR Bonus_DrawSpriteSetB
 	LDA #$3F
-	JSR sub_22_C7C4
+	JSR Bonus_DrawSpriteSetD
 	RTS
-loc_22_C6E8:
-	JSR sub_22_C744
+Bonus_DrawSprites_Table_02:
+	JSR Bonus_DrawSpriteSetB
 	RTS
-loc_22_C6EC:
-	JSR sub_22_C784
+Bonus_DrawSprites_Table_03:
+	JSR Bonus_DrawSpriteSetC
 	RTS
-dat_22_C6F0:
+Bonus_DrawSpriteSetA_Data1:
 	.byte $60, $60, $60, $60, $70, $70, $70, $70, $80, $80, $80
-dat_22_C6FB:
+Bonus_DrawSpriteSetA_Data2:
 	.byte $C0, $C8, $D0, $D8, $C0, $C8, $D0, $D8, $C0, $C8, $D0
-sub_22_C706:
+Bonus_DrawSpriteSetA:
 	LDA #$95
 	STA Temp_0A
 	LDY #$00
 	LDX #$0A
 loc_22_C70E:
-	LDA dat_22_C6F0,X
+	LDA Bonus_DrawSpriteSetA_Data1,X
 	STA Sprite_RAM+16,Y
 	INY
 	LDA Temp_0A
@@ -448,7 +449,7 @@ loc_22_C70E:
 	LDA #$00
 	STA Sprite_RAM+16,Y
 	INY
-	LDA dat_22_C6FB,X
+	LDA Bonus_DrawSpriteSetA_Data2,X
 	STA Sprite_RAM+16,Y
 	INY
 	DEC Temp_0A
@@ -456,17 +457,17 @@ loc_22_C70E:
 	DEX
 	BPL loc_22_C70E
 	RTS
-dat_22_C730:
+Bonus_DrawSpriteSetB_Data1:
 	.byte $60, $60, $60, $70, $70, $70, $70, $80, $80, $80
-dat_22_C73A:
+Bonus_DrawSpriteSetB_Data2:
 	.byte $C0, $C8, $D0, $C0, $C8, $D0, $D8, $C8, $D0, $D8
-sub_22_C744:
+Bonus_DrawSpriteSetB:
 	LDA #$A9
 	STA Temp_0A
 	LDY #$00
 	LDX #$09
 loc_22_C74C:
-	LDA dat_22_C730,X
+	LDA Bonus_DrawSpriteSetB_Data1,X
 	STA Sprite_RAM+16,Y
 	INY
 	LDA Temp_0A
@@ -475,7 +476,7 @@ loc_22_C74C:
 	LDA #$00
 	STA Sprite_RAM+16,Y
 	INY
-	LDA dat_22_C73A,X
+	LDA Bonus_DrawSpriteSetB_Data2,X
 	STA Sprite_RAM+16,Y
 	INY
 	DEC Temp_0A
@@ -483,17 +484,17 @@ loc_22_C74C:
 	DEX
 	BPL loc_22_C74C
 	RTS
-dat_22_C76E:
+Bonus_DrawSpriteSetC_Data1:
 	.byte $60, $60, $60, $70, $70, $70, $70, $80, $80, $80, $80
-dat_22_C779:
+Bonus_DrawSpriteSetC_Data2:
 	.byte $C0, $C8, $D0, $C0, $C8, $D0, $D8, $C0, $C8, $D0, $D8
-sub_22_C784:
+Bonus_DrawSpriteSetC:
 	LDA #$BF
 	STA Temp_0A
 	LDY #$00
 	LDX #$0A
 loc_22_C78C:
-	LDA dat_22_C76E,X
+	LDA Bonus_DrawSpriteSetC_Data1,X
 	STA Sprite_RAM+16,Y
 	INY
 	LDA Temp_0A
@@ -502,7 +503,7 @@ loc_22_C78C:
 	LDA #$00
 	STA Sprite_RAM+16,Y
 	INY
-	LDA dat_22_C779,X
+	LDA Bonus_DrawSpriteSetC_Data2,X
 	STA Sprite_RAM+16,Y
 	INY
 	DEC Temp_0A
@@ -510,19 +511,19 @@ loc_22_C78C:
 	DEX
 	BPL loc_22_C78C
 	RTS
-dat_22_C7AE:
+Bonus_DrawSpriteSetD_Data1:
 	.byte $70, $70, $70, $70, $80, $80, $80, $80
-dat_22_C7B6:
+Bonus_DrawSpriteSetD_Data2:
 	.byte $70, $78, $80, $88, $70, $78, $80, $88
-dat_22_C7BE:
+Bonus_DrawSpriteSetD_Data3:
 	.byte $40, $00
-dat_22_C7C0:
+Bonus_DrawSpriteSetD_Data4:
 	.byte $21, $25, $23, $27
-sub_22_C7C4:
+Bonus_DrawSpriteSetD:
 	STA Temp_0A
 	LDX #$07
 loc_22_C7C8:
-	LDA dat_22_C7AE,X
+	LDA Bonus_DrawSpriteSetD_Data1,X
 	STA Sprite_RAM+16,Y
 	INY
 	LDA Temp_0A
@@ -531,7 +532,7 @@ loc_22_C7C8:
 	LDA #$00
 	STA Sprite_RAM+16,Y
 	INY
-	LDA dat_22_C7B6,X
+	LDA Bonus_DrawSpriteSetD_Data2,X
 	STA Sprite_RAM+16,Y
 	INY
 	DEC Temp_0A
@@ -542,7 +543,7 @@ loc_22_C7C8:
 	CMP #$02
 	BCC loc_22_C839
 	LDX ExtraObj_ID
-	LDA dat_22_C7C0,X
+	LDA Bonus_DrawSpriteSetD_Data4,X
 	STA Temp_0A
 	LDA $0426
 	STA Temp_0B
@@ -554,7 +555,7 @@ loc_22_C7FF:
 	LDA Temp_0A
 	STA Sprite_RAM+16,Y
 	INY
-	LDA dat_22_C7BE,X
+	LDA Bonus_DrawSpriteSetD_Data3,X
 	STA Sprite_RAM+16,Y
 	INY
 	LDA Temp_0B
@@ -577,19 +578,19 @@ loc_22_C7FF:
 	STA $0427
 loc_22_C839:
 	RTS
-dat_22_C83A:
+Bonus_QueueNextString_Data1:
 	.byte $56, $80, $BD, $06, $06, $48, $8B, $CA
-dat_22_C842:
+Bonus_QueueNextString_Data2:
 	.byte $CA, $CA, $CA, $CB, $CB, $CB, $CB, $CB
-dat_22_C84A:
+Bonus_ResetCursor_Data1:
 	.byte $D2, $DC, $E8, $09, $09, $09, $09, $76
-dat_22_C852:
+Bonus_ResetCursor_Data2:
 	.byte $CB, $CB, $CB, $CC, $CC, $CC, $CC, $CC
-	JSR sub_22_C6CD
+	JSR Bonus_DrawSprites
 	LDA $0440
 	CMP #$04
 	BMI loc_22_C867
-	JSR sub_22_CD14
+	JSR Bonus_DrawCursor
 loc_22_C867:
 	LDA $0440
 	CMP #$07
@@ -609,8 +610,8 @@ loc_22_C87E:
 loc_22_C887:
 	LDA $0440
 	JSR JumpTable_Dispatch
-dat_22_C88D:
-	.word sub_22_C8A3
+Bonus_DrawSpriteSetD_Table1:
+	.word Bonus_QueueNextString
 	.word loc_22_C911
 	.word loc_22_CCB9
 	.word loc_22_CE0B
@@ -621,7 +622,8 @@ dat_22_C88D:
 	.word loc_22_C8FA
 	.word loc_22_CA02
 	.word loc_22_DEA9
-sub_22_C8A3:
+; PPU string $08 + $0428 next ($0428 counts up to 4).
+Bonus_QueueNextString:
 	LDA $0428
 	CLC
 	ADC #$08
@@ -633,18 +635,18 @@ sub_22_C8A3:
 	STA $070F
 	INC $0440
 	LDY $0442
-	LDA dat_22_C83A,Y
+	LDA Bonus_QueueNextString_Data1,Y
 	STA TileMem_Ptr
-	LDA dat_22_C842,Y
+	LDA Bonus_QueueNextString_Data2,Y
 	STA TileMem_Ptr+1
 	CPY #$03
-	BEQ sub_22_C8F0
+	BEQ Bonus_ResetCursor
 	CPY #$04
-	BEQ sub_22_C8F0
+	BEQ Bonus_ResetCursor
 	CPY #$05
-	BEQ sub_22_C8F0
+	BEQ Bonus_ResetCursor
 	CPY #$06
-	BEQ sub_22_C8F0
+	BEQ Bonus_ResetCursor
 	CPY #$01
 	BEQ loc_22_C8DF
 	CPY #$02
@@ -654,10 +656,10 @@ loc_22_C8DF:
 	STA Music_Request
 	LDA #$07
 	STA $0440
-	JSR sub_22_C8F0
+	JSR Bonus_ResetCursor
 	INC $0680
 	RTS
-sub_22_C8F0:
+Bonus_ResetCursor:
 	LDA #$F8
 	STA $C7
 	LDA #$00
@@ -754,9 +756,9 @@ loc_22_C9AB:
 	STA $0440
 loc_22_C9B0:
 	RTS
-dat_22_C9B1:
+Bonus_ResetCursor_Data3:
 	.byte $28, $28, $29
-dat_22_C9B4:
+Bonus_ResetCursor_Data4:
 	.byte $CA, $EA, $0A
 loc_22_C9B7:
 	LDA #$28
@@ -765,17 +767,17 @@ loc_22_C9B7:
 	STA $05E8
 	INC $0440
 	LDY $042A
-	LDA dat_22_C84A,Y
+	LDA Bonus_ResetCursor_Data1,Y
 	STA TileMem_Ptr
-	LDA dat_22_C852,Y
+	LDA Bonus_ResetCursor_Data2,Y
 	STA TileMem_Ptr+1
 	LDX PPU_BufferLen
 	LDY #$02
 loc_22_C9D6:
-	LDA dat_22_C9B1,Y
+	LDA Bonus_ResetCursor_Data3,Y
 	STA PPU_Buffer,X
 	INX
-	LDA dat_22_C9B4,Y
+	LDA Bonus_ResetCursor_Data4,Y
 	STA PPU_Buffer,X
 	INX
 	LDA #$52
@@ -801,20 +803,20 @@ loc_22_CA02:
 	CMP #$60
 	BNE loc_22_CA13
 loc_22_CA10:
-	JSR sub_22_CA14
+	JSR Return_22_CA14
 loc_22_CA13:
 	RTS
-sub_22_CA14:
+Return_22_CA14:
 	RTS
-dat_22_CA15:
+PPUString22_08:
 	.byte $28, $A4, $01, $94, $28, $A5, $58, $90, $28, $BD, $01, $96, $00
-dat_22_CA22:
+PPUString22_09:
 	.byte $28, $C4, $01, $92, $28, $C5, $58, $FE, $28, $DD, $01, $93, $00
-dat_22_CA2F:
+PPUString22_0A:
 	.byte $28, $E4, $01, $92, $28, $E5, $58, $FE, $28, $FD, $01, $93, $00
-dat_22_CA3C:
+PPUString22_0B:
 	.byte $29, $04, $01, $92, $29, $05, $58, $FE, $29, $1D, $01, $93, $00
-dat_22_CA49:
+PPUString22_0C:
 	.byte $29, $24, $01, $95, $29, $25, $58, $91, $29, $3D, $01, $97, $00
 BonusGame_Messages:
 	.byte $9D, $B5, $DD, $C2, $DD, $BF, $D6, $FE, $9D, $00, $9E, $B5, $DD, $C2, $DD, $BF
@@ -852,9 +854,9 @@ BonusGame_Messages:
 	.byte $8C, $DC, $BC, $C9, $FE, $9E, $B5, $B1, $00, $B4, $C4, $BB, $DD, $FE, $B5, $E5
 	.byte $C3, $DD, $DF, $00, $9E, $CE, $B1, $FE, $B0, $C2, $C2, $B9, $DD, $D6, $DC, $FF
 	.byte $9E, $FE, $D2, $C3, $DD, $D9, $FF
-dat_22_CC7D:
+Bonus_PosTableA:
 	.byte $50, $40, $80, $60
-dat_22_CC81:
+Bonus_PosTableB:
 	.byte $50, $A0, $40, $A0
 Reset_Main_Sub5:
 	LDA ExtraObj_ID
@@ -867,12 +869,12 @@ Reset_Main_Sub5:
 	INC Temp_00
 loc_22_CC97:
 	LDX Temp_00
-	LDA dat_22_CC7D,X
+	LDA Bonus_PosTableA,X
 	STA $7983,Y
-	LDA dat_22_CC81,X
+	LDA Bonus_PosTableB,X
 	AND #$F0
 	STA $7987,Y
-	LDA dat_22_CC81,X
+	LDA Bonus_PosTableB,X
 	AND #$0F
 	STA $7985,Y
 	LDA #$01
@@ -896,7 +898,7 @@ loc_22_CCB9:
 loc_22_CCD2:
 	LDA Pad_PressedNow
 	AND #$80
-	BEQ sub_22_CD14
+	BEQ Bonus_DrawCursor
 	LDA #$00
 	STA $0680
 	STA $070F
@@ -917,7 +919,7 @@ loc_22_CCEE:
 loc_22_CCFE:
 	LDA #$04
 	STA $0440
-	JMP sub_22_CD14
+	JMP Bonus_DrawCursor
 loc_22_CD06:
 	LDX $7997
 	CPX #$02
@@ -926,7 +928,7 @@ loc_22_CD06:
 	STX $0681
 loc_22_CD11:
 	INC $0440
-sub_22_CD14:
+Bonus_DrawCursor:
 	LDA $C7
 	STA Sprite_RAM+248
 	STA Sprite_RAM+252
@@ -945,10 +947,10 @@ sub_22_CD14:
 	ADC #$08
 	STA Sprite_RAM+255
 	RTS
-dat_22_CD3E:
+Unused_22_CD48_Data1:
 	.byte $CB, $DE, $E5, $BB, $E7, $FE, $B3, $E5, $FF, $60
 ; No caller found.
-sub_22_CD48:
+Unused_22_CD48:
 	LDA $070F
 	BNE loc_22_CDA7
 	INC $070E
@@ -957,7 +959,7 @@ sub_22_CD48:
 	BNE loc_22_CDA7
 loc_22_CD57:
 	LDX $070D
-	LDA dat_22_CD3E,X
+	LDA Unused_22_CD48_Data1,X
 	BNE loc_22_CD6A
 	LDA #$55
 	STA $070C
@@ -1067,7 +1069,7 @@ loc_22_CE1F:
 loc_22_CE29:
 	LDA a:Objects_YHi+3
 	JSR JumpTable_Dispatch
-dat_22_CE2F:
+Unused_22_CD48_Table1:
 	.word loc_22_CE33
 	.word loc_22_CE65
 loc_22_CE33:
@@ -1100,15 +1102,15 @@ loc_22_CE49:
 loc_22_CE65:
 	LDY $7997
 loc_22_CE68:
-	JSR sub_22_CE9C
-	JSR sub_22_CE8E
+	JSR Bonus_EntityMoveYCapped
+	JSR Bonus_EntityMoveX
 	LDA $060F,Y
 	CLC
 	ADC #$02
 	STA $060F,Y
 	DEY
 	BPL loc_22_CE68
-	JSR sub_22_CED7
+	JSR Bonus_DrawEntities
 	LDY $7997
 loc_22_CE80:
 	LDA $0615,Y
@@ -1119,25 +1121,25 @@ loc_22_CE80:
 	INC $0440
 loc_22_CE8D:
 	RTS
-sub_22_CE8E:
+Bonus_EntityMoveX:
 	TYA
 	CLC
 	ADC #$06
 	TAY
-	JSR sub_22_CEAA
+	JSR Bonus_EntityMove
 	TYA
 	SEC
 	SBC #$06
 	TAY
 	RTS
-sub_22_CE9C:
+Bonus_EntityMoveYCapped:
 	LDA $060F,Y
-	BMI sub_22_CEAA
+	BMI Bonus_EntityMove
 	CMP #$40
-	BMI sub_22_CEAA
+	BMI Bonus_EntityMove
 	LDA #$40
 	STA $060F,Y
-sub_22_CEAA:
+Bonus_EntityMove:
 	LDA $060F,Y
 	ASL A
 	ASL A
@@ -1164,7 +1166,7 @@ loc_22_CEC3:
 	ADC Temp_01
 	STA $0615,Y
 	RTS
-sub_22_CED7:
+Bonus_DrawEntities:
 	LDY $7997
 loc_22_CEDA:
 	TYA
@@ -1203,10 +1205,10 @@ loc_22_CF0B:
 	STA Level_ExitRequest
 loc_22_CF1E:
 	RTS
-dat_22_CF1F:
+Bonus_InitSprites_Data1:
 	.byte $0F, $03, $00, $08, $0F, $05, $00, $F0, $0F, $0B, $00, $F8, $AF, $09, $00, $08
 	.byte $AF, $07, $00, $F0, $AF, $0B, $00, $F8
-sub_22_CF37:
+Bonus_InitSprites:
 	LDA #$1F
 	STA Temp_00
 	LDY #$60
@@ -1241,7 +1243,7 @@ loc_22_CF3D:
 	BPL loc_22_CF3D
 	LDY #$17
 loc_22_CF7F:
-	LDA dat_22_CF1F,Y
+	LDA Bonus_InitSprites_Data1,Y
 	STA Sprite_RAM+112,Y
 	DEY
 	BPL loc_22_CF7F
@@ -1353,7 +1355,7 @@ NMI_Mode40_Data1:
 	.byte $01
 NMI_Mode40_Data2:
 	.byte $03, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $BE, $07
-dat_22_D07D:
+PPUString22_07:
 	.byte $20, $20, $60, $FC, $20, $40, $60, $FC, $20, $61, $5E, $A1, $22, $E0, $60, $FF
 	.byte $26, $E0, $60, $FF, $23, $C8, $20, $55, $55, $D5, $F5, $F5, $75, $55, $55, $55
 	.byte $55, $DD, $FF, $FF, $77, $55, $55, $55, $55, $DD, $FF, $FF, $77, $95, $A5, $55
@@ -1371,14 +1373,14 @@ loc_22_D0EE:
 	LDA Objects_Var4+4
 	JSR JumpTable_Dispatch
 LevelGen_F07_B22_Table:
-	.word loc_22_D0F8
-	.word loc_22_D100
-loc_22_D0F8:
+	.word LevelGen_F07_B22_Table_00
+	.word LevelGen_F07_B22_Table_01
+LevelGen_F07_B22_Table_00:
 	LDA #$18
 	STA $16
 	INC Objects_Var4+4
 	RTS
-loc_22_D100:
+LevelGen_F07_B22_Table_01:
 	INC Objects_Var4+3
 	LDA #$00
 	STA $0419
@@ -1386,7 +1388,7 @@ loc_22_D100:
 loc_22_D109:
 	LDA Objects_Var4+5
 	JSR JumpTable_Dispatch
-LevelGen_F07_B22_Sub1_Table2:
+LevelGen_F07_B22_Table_01_Table1:
 	.word loc_22_D119
 	.word loc_22_D141
 	.word loc_22_D2FF
@@ -1407,7 +1409,7 @@ loc_22_D119:
 	LDA #$30
 	STA $79FB
 	INC Objects_Var4+5
-	JMP sub_22_CF37
+	JMP Bonus_InitSprites
 loc_22_D141:
 	LDA Pad_PressedNow
 	AND #$C0
@@ -1783,8 +1785,8 @@ loc_22_D416:
 	RTS
 TileBlockPtrs_B22:
 	.word TileBlockPtrs_B22_00
-	.word dat_22_D4E0
-	.word dat_22_D588
+	.word TileBlock_B22_1
+	.word TileBlock_B22_2
 TileBlockPtrs_B22_00:
 	.byte $FE, $FE, $FE, $FE, $FE, $9D, $9E, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE
 	.byte $AC, $AD, $AE, $AF, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $BC, $FC, $FC, $BF
@@ -1797,7 +1799,7 @@ TileBlockPtrs_B22_00:
 	.byte $FC, $FC, $F3, $E4, $F2, $FC, $FC, $F9, $DC, $DD, $DE, $DF, $FC, $FC, $FC, $F4
 	.byte $E5, $FC, $E7, $E8, $DA, $FE, $FE, $DB, $E9, $EA, $FC, $EC, $F5, $F6, $F7, $FE
 	.byte $FE, $FE, $FE, $FE, $FE, $FA, $FB, $EF
-dat_22_D4E0:
+TileBlock_B22_1:
 	.byte $FC, $FC, $FC, $0A, $0B, $0C, $0D, $0E, $0F, $FC, $FC, $FC, $FC, $FC, $1C, $1D
 	.byte $FD, $FD, $06, $FE, $1E, $1F, $FC, $FC, $FC, $13, $14, $15, $16, $17, $FE, $FE
 	.byte $18, $00, $01, $FC, $26, $2A, $FE, $FE, $FE, $FE, $FE, $FE, $2C, $FD, $2D, $2E
@@ -1809,7 +1811,7 @@ dat_22_D4E0:
 	.byte $FC, $71, $FC, $FC, $FC, $FC, $7A, $FC, $FC, $FC, $FC, $FC, $FC, $7B, $FC, $FC
 	.byte $FC, $FC, $68, $FC, $8C, $8D, $8E, $8F, $FC, $76, $FC, $FC, $FC, $FC, $89, $8A
 	.byte $8B, $8B, $8B, $8B, $87, $88, $FC, $FC
-dat_22_D588:
+TileBlock_B22_2:
 	.byte $FE, $FE, $02, $03, $04, $05, $05, $07, $08, $09, $FE, $FE, $10, $11, $12, $FD
 	.byte $FD, $FD, $FD, $FD, $FD, $19, $1A, $1B, $20, $21, $22, $23, $24, $25, $25, $27
 	.byte $28, $29, $FD, $2B, $30, $FD, $32, $FC, $34, $FC, $FC, $37, $FC, $39, $FD, $3B
@@ -2004,22 +2006,22 @@ loc_22_D75D:
 	LDA #$00
 	STA $0435
 	RTS
-dat_22_D77A:
+Bonus_DrawSpriteRow_Data1:
 	.byte $8B, $8D, $8D, $8B, $8F, $8F, $8B, $8D, $8D, $8B
-dat_22_D784:
+Bonus_DrawSpriteRow_Data2:
 	.byte $01, $01, $01, $41, $01, $01, $81, $81, $81, $C1
-dat_22_D78E:
+Bonus_CardX:
 	.byte $18, $38, $58, $78, $98, $B8, $18, $38, $58, $78, $98, $B8, $18, $38, $58, $78
 	.byte $98, $B8
-dat_22_D7A0:
+Bonus_CardY:
 	.byte $20, $20, $20, $20, $20, $20, $50, $50, $50, $50, $50, $50, $80, $80, $80, $80
 	.byte $80, $80
-dat_22_D7B2:
+Bonus_CardTable1:
 	.byte $01, $01, $01, $03, $03
-dat_22_D7B7:
+Bonus_CardTable2:
 	.byte $BD, $BD, $BF, $BF, $B1, $B1, $B1, $B1, $B5, $B5, $B5, $B5, $B7, $B7, $B7, $B7
 	.byte $B7, $B7, $B7, $B7
-dat_22_D7CB:
+Bonus_CardTable3:
 	.byte $10, $0C, $08, $04, $00
 Reset_Main_Sub7_Data1:
 	.byte $00, $01, $01, $00, $06, $00, $07, $00, $00, $06, $01, $01, $07, $01, $00, $00
@@ -2030,21 +2032,21 @@ Reset_Main_Sub7_Data1:
 	.byte $01, $00, $06, $02, $07, $04, $05, $05, $02, $02
 Reset_Main_Sub7_Data2:
 	.byte $00, $00, $12, $24, $36, $36, $48
-dat_22_D831:
+Bonus_CardPPUHi:
 	.byte $20, $20, $20, $20, $20, $20, $21, $21, $21, $21, $21, $21, $22, $22, $22, $22
 	.byte $22, $22
-dat_22_D843:
+Bonus_CardPPULo:
 	.byte $A3, $A7, $AB, $AF, $B3, $B7, $63, $67, $6B, $6F, $73, $77, $23, $27, $2B, $2F
 	.byte $33, $37
-dat_22_D855:
+Bonus_CardTiles:
 	.byte $58, $5A, $59, $5B, $5C, $5E, $5D, $5F, $4C, $4D, $4E, $4F, $44, $45, $54, $55
 	.byte $46, $47, $56, $57, $48, $49, $4A, $4B, $40, $41, $50, $51, $42, $43, $52, $53
-dat_22_D875:
+Bonus_CardTable4:
 	.byte $FF, $FE, $FE, $FE, $FD, $FE, $FF, $FF
-dat_22_D87D:
+Bonus_CardFaceTiles:
 	.byte $C9, $CA, $CB, $CC, $CD, $CE, $D9, $DA, $DB, $DC, $DD, $DE, $E1, $E2, $E3, $E4
 	.byte $E5, $E6
-dat_22_D88F:
+Unused_22_DB31_Data1:
 	.byte $7F, $BF, $FF, $7F, $7F, $AD, $3E, $04, $F0, $0B, $EE, $D3, $03, $A9, $0A, $8D
 	.byte $81, $06, $CE, $3E, $04, $AD, $34, $04
 	JSR JumpTable_Dispatch
@@ -2229,9 +2231,9 @@ loc_22_DA08:
 	DEY
 	BPL loc_22_DA08
 	LDY Temp_0A
-	LDA dat_22_D831,Y
+	LDA Bonus_CardPPUHi,Y
 	STA Effect42F_Active
-	LDA dat_22_D843,Y
+	LDA Bonus_CardPPULo,Y
 	STA $042E
 	LDY #$00
 	LDX #$03
@@ -2261,19 +2263,19 @@ loc_22_DA23:
 	ASL A
 	ASL A
 	TAY
-	LDA dat_22_D855,Y
+	LDA Bonus_CardTiles,Y
 	STA PPU_Buffer+11
 	INY
-	LDA dat_22_D855,Y
+	LDA Bonus_CardTiles,Y
 	STA PPU_Buffer+12
 	INY
-	LDA dat_22_D855,Y
+	LDA Bonus_CardTiles,Y
 	STA PPU_Buffer+18
 	INY
-	LDA dat_22_D855,Y
+	LDA Bonus_CardTiles,Y
 	STA PPU_Buffer+19
 	LDY Temp_0B
-	LDA dat_22_D875,Y
+	LDA Bonus_CardTable4,Y
 	STA Temp_0C
 	LDA Temp_0A
 	CMP #$06
@@ -2293,7 +2295,7 @@ loc_22_DA8E:
 	LDX Temp_0A
 	LDA #$23
 	STA PPU_Buffer+28
-	LDA dat_22_D87D,X
+	LDA Bonus_CardFaceTiles,X
 	STA PPU_Buffer+29
 	LDA #$01
 	STA PPU_Buffer+30
@@ -2317,9 +2319,9 @@ loc_22_DAC0:
 	DEY
 	BPL loc_22_DAC0
 	LDY Temp_0A
-	LDA dat_22_D831,Y
+	LDA Bonus_CardPPUHi,Y
 	STA Effect42F_Active
-	LDA dat_22_D843,Y
+	LDA Bonus_CardPPULo,Y
 	STA $042E
 	LDY #$00
 	LDX #$03
@@ -2345,7 +2347,7 @@ loc_22_DADB:
 	LDX Temp_0A
 	LDA #$23
 	STA PPU_Buffer+28
-	LDA dat_22_D87D,X
+	LDA Bonus_CardFaceTiles,X
 	STA PPU_Buffer+29
 	LDA #$01
 	STA PPU_Buffer+30
@@ -2362,7 +2364,7 @@ loc_22_DADB:
 	STA Sprite_RAM+56
 	RTS
 ; No caller found.
-sub_22_DB31:
+Unused_22_DB31:
 	LDY #$00
 	LDA #$01
 	STA Temp_0A
@@ -2382,11 +2384,11 @@ loc_22_DB42:
 	LDA #$02
 	STA PPU_Buffer,Y
 	INY
-	LDA dat_22_D855,X
+	LDA Bonus_CardTiles,X
 	STA PPU_Buffer,Y
 	INY
 	INX
-	LDA dat_22_D855,X
+	LDA Bonus_CardTiles,X
 	STA PPU_Buffer,Y
 	INY
 	INX
@@ -2413,7 +2415,7 @@ loc_22_DB42:
 	AND #$01
 	BEQ loc_22_DBA5
 	INC $043C
-	LDA dat_22_D88F,X
+	LDA Unused_22_DB31_Data1,X
 	LSR A
 	LSR A
 	LSR A
@@ -2425,7 +2427,7 @@ loc_22_DBA5:
 	CLC
 	ADC #$08
 	STA $043B
-	LDA dat_22_D88F,X
+	LDA Unused_22_DB31_Data1,X
 loc_22_DBB1:
 	LDX $043C
 	AND $0437,X
@@ -2443,9 +2445,9 @@ loc_22_DBC6:
 	DEY
 	BPL loc_22_DBC6
 	LDY Temp_0A
-	LDA dat_22_D831,Y
+	LDA Bonus_CardPPUHi,Y
 	STA Effect42F_Active
-	LDA dat_22_D843,Y
+	LDA Bonus_CardPPULo,Y
 	STA $042E
 	LDA #$1C
 	STA PPU_BufferLen
@@ -2569,14 +2571,14 @@ loc_22_DCC1:
 	STA $0428
 loc_22_DCD1:
 	RTS
-sub_22_DCD2:
+Bonus_DrawSpriteRow:
 	LDA $0427
 	STA Sprite_RAM+4,Y
 	INY
-	LDA dat_22_D77A,X
+	LDA Bonus_DrawSpriteRow_Data1,X
 	STA Sprite_RAM+4,Y
 	INY
-	LDA dat_22_D784,X
+	LDA Bonus_DrawSpriteRow_Data2,X
 	STA Sprite_RAM+4,Y
 	INY
 	LDA $0426
@@ -2586,15 +2588,15 @@ sub_22_DCD2:
 	RTS
 Reset_Main_Sub7_Sub7:
 	LDX $0428
-	LDA dat_22_D78E,X
+	LDA Bonus_CardX,X
 	STA $0426
 	STA $042A
-	LDA dat_22_D7A0,X
+	LDA Bonus_CardY,X
 	STA $0427
 	LDX #$00
 	LDY #$00
 loc_22_DD06:
-	JSR sub_22_DCD2
+	JSR Bonus_DrawSpriteRow
 	LDA $0426
 	CLC
 	ADC #$08
@@ -2607,12 +2609,12 @@ loc_22_DD06:
 	STA $0427
 	LDA $042A
 	STA $0426
-	JSR sub_22_DCD2
+	JSR Bonus_DrawSpriteRow
 	LDA $0426
 	CLC
 	ADC #$18
 	STA $0426
-	JSR sub_22_DCD2
+	JSR Bonus_DrawSpriteRow
 	LDA $0427
 	CLC
 	ADC #$10
@@ -2620,7 +2622,7 @@ loc_22_DD06:
 	LDA $042A
 	STA $0426
 loc_22_DD43:
-	JSR sub_22_DCD2
+	JSR Bonus_DrawSpriteRow
 	LDA $0426
 	CLC
 	ADC #$08
@@ -2631,12 +2633,12 @@ loc_22_DD43:
 	RTS
 Reset_Main_Sub7_Sub8:
 	LDX Temp_0A
-	LDA dat_22_D78E,X
+	LDA Bonus_CardX,X
 	CLC
 	ADC #$08
 	STA $0426
 	STA $042A
-	LDA dat_22_D7A0,X
+	LDA Bonus_CardY,X
 	CLC
 	ADC #$08
 	STA $0427
@@ -2652,7 +2654,7 @@ loc_22_DD73:
 	LDA #$00
 	STX Temp_0A
 	LDX $0436
-	LDA dat_22_D7B2,X
+	LDA Bonus_CardTable1,X
 	STA Sprite_RAM+4,Y
 	LDX Temp_0A
 	INY
@@ -2688,11 +2690,11 @@ loc_22_DDBD:
 Reset_Main_Sub7_Sub8_Sub1:
 	STX Temp_0A
 	LDX $0436
-	LDA dat_22_D7CB,X
+	LDA Bonus_CardTable3,X
 	CLC
 	ADC Temp_0A
 	TAX
-	LDA dat_22_D7B7,X
+	LDA Bonus_CardTable2,X
 	LDX Temp_0A
 	RTS
 Reset_Main_Sub7_Sub9:
@@ -2722,7 +2724,7 @@ Reset_Main_Sub7_Sub4_Data1:
 Reset_Main_Sub7_Sub3_Data1:
 	.byte $00, $00, $04, $66, $FD, $FD, $67, $00, $00, $04, $66, $2E, $2F, $67, $00, $00
 	.byte $04, $66, $3E, $3F, $67, $00, $00, $04, $66, $FD, $FD, $67
-dat_22_DE57:
+PPUString22_0D:
 	.byte $20, $00, $62, $98, $20, $20, $62, $98, $20, $40, $D4, $98, $20, $41, $D4, $98
 	.byte $20, $5E, $D4, $98, $20, $5F, $D4, $98, $23, $C0, $10, $3F, $0F, $0F, $0F, $0F
 	.byte $0F, $0F, $CF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $23, $D0, $10
@@ -2732,7 +2734,7 @@ dat_22_DE57:
 loc_22_DEA9:
 	LDA #$20
 	STA Music_RequestB
-	JSR sub_22_C8A3
+	JSR Bonus_QueueNextString
 	INC $0680
 	LDA $0440
 	CMP #$0B

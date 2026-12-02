@@ -1440,7 +1440,9 @@ def name_by_owner(t, cfg):
             if kind in ('word', 'lo') and tb is not None:
                 pointed[(tb, target)].append((b, la, kind))
     for (tb, ta), srcs in sorted(pointed.items()):
-        if (tb, ta) in cfg.names or ta not in t.labels.get(tb, {}) or t.refs.get((tb, ta)):
+        if (tb, ta) in cfg.names or ta not in t.labels.get(tb, {}) or \
+                any(t.in_bank(v[0], v[1]) and t.cls[v[0]][v[1] - t.base[v[0]]] == CODE
+                    for v in t.refs.get((tb, ta), [])):
             continue
         tables = set()
         for b, la, kind in srcs:

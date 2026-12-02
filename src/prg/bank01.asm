@@ -89,8 +89,8 @@ ObjGroup1_AttrWords:
 	.word Object_DoNothing
 	.word $0400
 	.word Object_DoNothing
-	.word loc_01_A4F5
-	.word loc_01_A5B0
+	.word ObjGroup1_AttrWords_0B
+	.word ObjGroup1_AttrWords_0C
 	.word ObjGroup1_AttrRoutine
 	.word Object_DoNothing
 	.word Object_DoNothing
@@ -103,17 +103,17 @@ ObjGroup1_AttrWords:
 	.word Object_DoNothing
 	.word Object_DoNothing
 	.word $0400
-	.word loc_01_A802
+	.word ObjGroup1_AttrWords_19
 	.word Object_DoNothing
-	.word loc_01_A8F5
-	.word Object_DoNothing
-	.word Object_DoNothing
-	.word loc_01_A9C2
+	.word ObjGroup1_AttrWords_1B
 	.word Object_DoNothing
 	.word Object_DoNothing
-	.word loc_01_B964
+	.word ObjGroup1_AttrWords_1E
 	.word Object_DoNothing
-	.word loc_01_B6D2
+	.word Object_DoNothing
+	.word ObjGroup1_AttrWords_21
+	.word Object_DoNothing
+	.word ObjGroup1_AttrWords_23
 ObjGroup1_Attr1:
 	.byte $00, $34, $34, $34, $34, $39, $10, $12, $16, $39, $12, $12, $10, $11, $33, $00
 	.byte $00, $00, $00, $00, $00, $00, $13, $27, $39, $12, $13, $10, $16, $13, $11, $12
@@ -502,7 +502,7 @@ loc_01_A4E9:
 	JSR Object_DrawMirrored
 	JSR Object_DeleteIfOffscreen
 	JMP Objects_SharedSub28
-loc_01_A4F5:
+ObjGroup1_AttrWords_0B:
 	LDA #$0D
 	JSR ScorePopup_Spawn
 	LDA #$00
@@ -596,9 +596,9 @@ loc_01_A5A3:
 	JSR Object_DrawMirrored
 	JSR Object_DeleteIfOffscreen
 	JMP Objects_SharedSub28
-Obj_0C_Main_Data1:
+ObjGroup1_AttrWords_0C_Data1:
 	.byte $00, $05, $04, $06
-loc_01_A5B0:
+ObjGroup1_AttrWords_0C:
 	LDA Objects_Frame,X
 	BNE loc_01_A5D4
 	LDA $055D
@@ -616,7 +616,7 @@ loc_01_A5C7:
 	JMP loc_01_A68A
 loc_01_A5D4:
 	TAY
-	LDA Obj_0C_Main_Data1,Y
+	LDA ObjGroup1_AttrWords_0C_Data1,Y
 	CMP Player_Power
 	BEQ loc_01_A5F9
 	TAY
@@ -916,7 +916,7 @@ loc_01_A7ED:
 	STA Objects_XVel,X
 loc_01_A7FF:
 	JMP Objects_SharedSub28
-loc_01_A802:
+ObjGroup1_AttrWords_19:
 	LDA Player_Power
 	CMP #$02
 	BEQ loc_01_A816
@@ -1032,7 +1032,7 @@ loc_01_A8EF:
 	STA Objects_XVel,X
 	DEC Objects_TimerHold+6,X
 	RTS
-loc_01_A8F5:
+ObjGroup1_AttrWords_1B:
 	LDY #$10
 	LDA Player_X
 	CMP Objects_X,X
@@ -1144,7 +1144,7 @@ loc_01_A9B9:
 	JSR Object_DrawMirrored
 	JSR Object_DeleteIfOffscreen
 	JMP Objects_SharedSub28
-loc_01_A9C2:
+ObjGroup1_AttrWords_1E:
 	LDA Player_Power
 	CMP #$03
 	BNE loc_01_A9CD
@@ -1343,22 +1343,22 @@ loc_01_AB29:
 	JSR JumpTable_Dispatch
 Obj_09_Main_Table:
 	.word loc_01_AD6B
-	.word loc_01_AB4E
-	.word loc_01_AB5F
-	.word loc_01_AB87
-	.word loc_01_ABAC
-	.word loc_01_ABC4
-	.word loc_01_ABD4
-	.word loc_01_AC1E
-	.word loc_01_AC28
-	.word loc_01_ACA1
+	.word Obj_09_Main_Table_01
+	.word Obj_09_Main_Table_02
+	.word Obj_09_Main_Table_03
+	.word Obj_09_Main_Table_04
+	.word Obj_09_Main_Table_05
+	.word Obj_09_Main_Table_06
+	.word Obj_09_Main_Table_07
+	.word Obj_09_Main_Table_08
+	.word Obj_09_Main_Table_09
 	.word loc_01_B390
 	.word loc_01_B43A
 	.word loc_01_B46A
-	.word loc_01_ACB3
-	.word loc_01_ACD3
-	.word loc_01_ACEE
-loc_01_AB4E:
+	.word Obj_09_Main_Table_0D
+	.word Obj_09_Main_Table_0E
+	.word Obj_09_Main_Table_0F
+Obj_09_Main_Table_01:
 	LDA #$40
 	STA Objects_Timer,X
 	LDA #$03
@@ -1368,7 +1368,7 @@ loc_01_AB58:
 	RTS
 Obj_09_Data1:
 	.byte $00, $00, $03, $02
-loc_01_AB5F:
+Obj_09_Main_Table_02:
 	JSR Objects_SharedSub34
 	LDA Objects_Timer,X
 	PHA
@@ -1392,7 +1392,7 @@ loc_01_AB7C:
 	LDA #$40
 	STA Objects_Timer,X
 	RTS
-loc_01_AB87:
+Obj_09_Main_Table_03:
 	LDA #$01
 	STA Objects_Frame,X
 	LDA Objects_Timer,X
@@ -1412,7 +1412,7 @@ loc_01_ABA6:
 	LDA #$30
 	STA Objects_Timer,X
 	RTS
-loc_01_ABAC:
+Obj_09_Main_Table_04:
 	JSR Object_MoveXY
 	LDA Objects_YVel,X
 	BMI loc_01_ABB7
@@ -1427,7 +1427,7 @@ loc_01_ABB7:
 	INC Objects_Var1,X
 loc_01_ABC3:
 	RTS
-loc_01_ABC4:
+Obj_09_Main_Table_05:
 	LDA Player_X
 	CLC
 	ADC #$0C
@@ -1437,7 +1437,7 @@ loc_01_ABC4:
 	STA Objects_YVel,X
 	INC Objects_Var1,X
 	RTS
-loc_01_ABD4:
+Obj_09_Main_Table_06:
 	LDA #$02
 	STA Objects_Var2,X
 	JSR Objects_SharedSub36
@@ -1473,14 +1473,14 @@ loc_01_AC0C:
 	STA Objects_Var1,X
 loc_01_AC1D:
 	RTS
-loc_01_AC1E:
+Obj_09_Main_Table_07:
 	LDA Objects_Timer,X
 	BNE loc_01_AC27
 	LDA #$01
 	STA Objects_Var1,X
 loc_01_AC27:
 	RTS
-loc_01_AC28:
+Obj_09_Main_Table_08:
 	LDA #$06
 	STA Objects_Frame,X
 	LDA $04E3
@@ -1538,7 +1538,7 @@ Obj_09_Sub1:
 	LDA #$1F
 	STA ExtraObj_Var1,Y
 	RTS
-loc_01_ACA1:
+Obj_09_Main_Table_09:
 	LDA Player_X
 	CLC
 	ADC #$18
@@ -1549,7 +1549,7 @@ loc_01_ACA1:
 	LDA #$06
 	STA Objects_Var1,X
 	RTS
-loc_01_ACB3:
+Obj_09_Main_Table_0D:
 	LDA Objects_Timer,X
 	BNE loc_01_ACD2
 	LDA #<Objects_SharedSub91
@@ -1565,7 +1565,7 @@ loc_01_ACB3:
 	STA a:Level_ExitRequest
 loc_01_ACD2:
 	RTS
-loc_01_ACD3:
+Obj_09_Main_Table_0E:
 	LDA #$06
 	STA Objects_Frame,X
 	JSR Object_MoveXY
@@ -1579,7 +1579,7 @@ loc_01_ACD3:
 	STA Objects_Timer,X
 loc_01_ACED:
 	RTS
-loc_01_ACEE:
+Obj_09_Main_Table_0F:
 	LDA #$07
 	LDY Objects_Timer,X
 	BNE loc_01_ACF7
@@ -1639,11 +1639,11 @@ Obj_05_Sub1:
 	JSR JumpTable_Dispatch
 Obj_05_Sub1_Table:
 	.word loc_01_AD6B
-	.word loc_01_ADB4
+	.word Obj_05_Sub1_Table_01
 	.word loc_01_B390
 	.word loc_01_B43A
 	.word loc_01_B46A
-	.word loc_01_B492
+	.word Obj_05_Sub1_Table_05
 	.word loc_01_AD57
 loc_01_AD6B:
 	JSR Objects_SharedSub39
@@ -1682,7 +1682,7 @@ loc_01_AD9D:
 	INC Objects_Var1,X
 loc_01_ADB3:
 	RTS
-loc_01_ADB4:
+Obj_05_Sub1_Table_01:
 	JSR Obj_05_Sub4
 	LDA $055B
 	AND #$1F
@@ -1700,15 +1700,15 @@ loc_01_ADD3:
 	LDA Objects_Var2,X
 	JSR JumpTable_Dispatch
 Obj_05_Table:
-	.word loc_01_ADEA
-	.word loc_01_AEE3
-	.word loc_01_AF6A
-	.word loc_01_AF9C
+	.word Obj_05_Table_00
+	.word Obj_05_Table_01
+	.word Obj_05_Table_02
+	.word Obj_05_Table_03
 Obj_05_Data1:
 	.byte $08, $05, $04, $05, $08
 Obj_05_Data2:
 	.byte $40, $40, $00, $00, $00
-loc_01_ADEA:
+Obj_05_Table_00:
 	JSR Obj_05_Sub3
 	LDA $79FF
 	AND #$1F
@@ -1834,7 +1834,7 @@ loc_01_AEDC:
 	RTS
 Obj_05_Data5:
 	.byte $00, $80
-loc_01_AEE3:
+Obj_05_Table_01:
 	LDA Objects_X,X
 	CMP #$C0
 	BCC loc_01_AEED
@@ -1904,7 +1904,7 @@ loc_01_AF3E:
 	STA Objects_Var2,X
 loc_01_AF69:
 	RTS
-loc_01_AF6A:
+Obj_05_Table_02:
 	LDA #$00
 	STA $79FE
 	LDA #$06
@@ -1932,7 +1932,7 @@ loc_01_AF94:
 	STA Objects_YVel,X
 loc_01_AF99:
 	JMP loc_01_AF3E
-loc_01_AF9C:
+Obj_05_Table_03:
 	JSR Objects_SharedSub36
 	LDA Objects_YVel,X
 	CMP #$40
@@ -2500,7 +2500,7 @@ loc_01_B485:
 	INC Objects_Var1,X
 loc_01_B491:
 	RTS
-loc_01_B492:
+Obj_05_Sub1_Table_05:
 	LDA #$FF
 	STA $0544
 	LDA Player_ScreenX
@@ -2799,7 +2799,7 @@ loc_01_B6B5:
 	BPL loc_01_B6B5
 loc_01_B6D1:
 	RTS
-loc_01_B6D2:
+ObjGroup1_AttrWords_23:
 	LDA Player_Power
 	BNE loc_01_B6DC
 	JSR ObjGroup1_AttrRoutine
@@ -3134,7 +3134,7 @@ loc_01_B93A:
 	JSR Object_DrawSpritePair
 	LDX Object_Slot
 	RTS
-loc_01_B964:
+ObjGroup1_AttrWords_21:
 	LDA $04E2
 	AND #$06
 	BNE loc_01_B970
@@ -3218,11 +3218,11 @@ Obj_0E_Main_Table:
 	.word loc_01_BA97
 	.word loc_01_BAB3
 	.word loc_01_BB2A
-	.word loc_01_BB92
-	.word loc_01_BBA3
-	.word loc_01_BBDA
-	.word loc_01_BC69
-	.word loc_01_BC76
+	.word Obj_0E_Main_Table_04
+	.word Obj_0E_Main_Table_05
+	.word Obj_0E_Main_Table_06
+	.word Obj_0E_Main_Table_07
+	.word Obj_0E_Main_Table_08
 loc_01_BA04:
 	LDA #$00
 	STA $0788,X
@@ -3435,7 +3435,7 @@ Objects_SharedSub44:
 loc_01_BB8E:
 	STA Objects_Frame,X
 	RTS
-loc_01_BB92:
+Obj_0E_Main_Table_04:
 	JSR Objects_SharedSub43
 	LDA a:Objects_Collision,X
 	AND #$04
@@ -3445,7 +3445,7 @@ loc_01_BB92:
 	INC Objects_Var1,X
 loc_01_BBA2:
 	RTS
-loc_01_BBA3:
+Obj_0E_Main_Table_05:
 	JSR Objects_SharedSub44
 	LDA $0762,X
 	BNE loc_01_BBD6
@@ -3475,7 +3475,7 @@ loc_01_BBD6:
 loc_01_BBD7:
 	INC Objects_Var1,X
 	RTS
-loc_01_BBDA:
+Obj_0E_Main_Table_06:
 	LDA #$01
 	STA $05D3
 	LDA Frame_Counter
@@ -3544,7 +3544,7 @@ Obj_0E_Sub1:
 	LDA #$08
 	STA Sound_RequestSFX
 	RTS
-loc_01_BC69:
+Obj_0E_Main_Table_07:
 	JSR Objects_SharedSub1
 	BNE loc_01_BC75
 	LDA #$40
@@ -3552,7 +3552,7 @@ loc_01_BC69:
 	INC Objects_Var1,X
 loc_01_BC75:
 	RTS
-loc_01_BC76:
+Obj_0E_Main_Table_08:
 	DEC Objects_Var5,X
 	BNE loc_01_BC75
 	LDA World_Current

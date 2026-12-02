@@ -392,10 +392,10 @@ loc_11_A435:
 	STA $8B
 loc_11_A43B:
 	JMP Map_DrawNextCard
-loc_11_A43E:
+Map_StartMusic_Table_0E:
 	LDA $072E
 	JSR JumpTable_Dispatch
-Map_StartMusic_Sub5_Table1:
+Map_StartMusic_Table_0E_Table1:
 	.word loc_11_A44A
 	.word loc_11_A465
 	.word loc_11_A477
@@ -775,7 +775,7 @@ loc_11_A72E:
 	LDA #$80
 	STA Sound_RequestSFX3
 	JMP loc_11_A6C4
-loc_11_A736:
+Map_StartMusic_Table_02:
 	LDX Player_Current
 	LDA $C5
 	BEQ loc_11_A740
@@ -1004,7 +1004,7 @@ loc_11_A8D6:
 	STA Sound_RequestSFX3
 	JSR Map_SharedSub3
 	JMP Map_DrawNextCard
-loc_11_A8E1:
+Map_StartMusic_Table_04:
 	LDX Player_Current
 	LDA $7983,X
 	STA $75,X
@@ -1043,7 +1043,7 @@ loc_11_A923:
 	STA Sound_RequestSFX3
 	INC $072B
 	JMP loc_11_A8D6
-loc_11_A92E:
+Map_StartMusic_Table_05:
 	LDX Player_Current
 	LDA $98
 	AND #$01
@@ -1097,7 +1097,7 @@ Map_StartMusic_Data21:
 	.byte $67, $EB, $6A, $65, $50, $5F, $5E, $E6, $69, $EC
 Map_StartMusic_Data22:
 	.byte $60, $EE, $5A, $63, $41, $41, $5D, $E8, $59, $ED
-loc_11_A9AE:
+Map_StartMusic_Table_07:
 	LDA $7978
 	BEQ loc_11_A9B8
 	INC $7973
@@ -1419,7 +1419,7 @@ loc_11_ABFF:
 	STA Sprite_RAM+117
 	STA Sprite_RAM+121
 	RTS
-loc_11_AC1E:
+Map_StartMusic_Table_09:
 	LDA a:$008B
 	BNE loc_11_AC6F
 	LDY dat_10_D4D0
@@ -1929,7 +1929,7 @@ loc_11_B01E:
 	JSR JumpTable_Dispatch
 Map_ObjectCheck_Table:
 	.word loc_11_AD12
-	.word loc_11_B0DA
+	.word Map_ObjectCheck_Table_01
 	.word loc_11_B05A
 	.word loc_11_B05A
 	.word loc_11_B05A
@@ -1994,7 +1994,7 @@ loc_11_B0BB:
 Map_ObjectCheck_Data1:
 	.byte $08, $0C, $11, $4C, $08, $08, $00, $00, $08, $4C, $11, $0C, $08, $08, $00, $00
 	.byte $05, $08, $08, $08, $08, $08, $08, $14, $88, $54, $08, $08, $08, $08
-loc_11_B0DA:
+Map_ObjectCheck_Table_01:
 	LDX Temp_0C
 	LDA Music_Segment
 	CMP #$0E

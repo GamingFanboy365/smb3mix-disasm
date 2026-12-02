@@ -1003,11 +1003,11 @@ loc_05_A899:
 	AND #$03
 	JSR JumpTable_Dispatch
 Obj_A0_Main_Table:
-	.word loc_05_A92F
-	.word loc_05_A8AE
-	.word loc_05_A8E6
-	.word loc_05_A8C9
-loc_05_A8AE:
+	.word Obj_A0_Main_Table_00
+	.word Obj_A0_Main_Table_01
+	.word Obj_A0_Main_Table_02
+	.word Obj_A0_Main_Table_03
+Obj_A0_Main_Table_01:
 	LDA Objects_Var1,X
 	SEC
 	SBC $0774,X
@@ -1022,7 +1022,7 @@ loc_05_A8AE:
 	BCS loc_05_A91F
 	LDA #$F0
 	BNE loc_05_A8E1
-loc_05_A8C9:
+Obj_A0_Main_Table_03:
 	LDA Objects_Y,X
 	CLC
 	ADC #$01
@@ -1039,7 +1039,7 @@ loc_05_A8C9:
 loc_05_A8E1:
 	STA Objects_YVel,X
 	JMP Object_MoveY
-loc_05_A8E6:
+Obj_A0_Main_Table_02:
 	LDA Objects_Var6,X
 	BPL loc_05_A903
 	LDA Objects_SpriteAttr,X
@@ -1078,7 +1078,7 @@ loc_05_A92B:
 	STA Objects_Timer,X
 loc_05_A92E:
 	RTS
-loc_05_A92F:
+Obj_A0_Main_Table_00:
 	LDA Objects_Var6,X
 	BPL loc_05_A94C
 	LDA Objects_SpriteAttr,X
@@ -1260,14 +1260,14 @@ loc_05_AA73:
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
 Obj_AD_Main_Table:
-	.word loc_05_AA8D
+	.word Obj_AD_Main_Table_00
 	.word loc_05_AAA5
-	.word loc_05_AAB5
-	.word loc_05_AACA
-	.word loc_05_AAD2
-	.word loc_05_AAE2
-	.word loc_05_AB07
-loc_05_AA8D:
+	.word Obj_AD_Main_Table_02
+	.word Obj_AD_Main_Table_03
+	.word Obj_AD_Main_Table_04
+	.word Obj_AD_Main_Table_05
+	.word Obj_AD_Main_Table_06
+Obj_AD_Main_Table_00:
 	LDA Objects_Timer,X
 	BNE loc_05_AAB4
 	JSR Obj_AD_Sub1
@@ -1289,7 +1289,7 @@ loc_05_AAA5:
 	STA Objects_Timer,X
 loc_05_AAB4:
 	RTS
-loc_05_AAB5:
+Obj_AD_Main_Table_02:
 	LDA #$00
 	JSR Obj_AD_Sub2
 	LDA Objects_Timer,X
@@ -1302,12 +1302,12 @@ loc_05_AAB5:
 	DEC Objects_YHi,X
 loc_05_AAC9:
 	RTS
-loc_05_AACA:
+Obj_AD_Main_Table_03:
 	LDA #$01
 Obj_AD_Sub2:
 	STA Objects_Frame,X
 	JMP loc_05_AAA5
-loc_05_AAD2:
+Obj_AD_Main_Table_04:
 	LDA #$02
 	JSR Obj_AD_Sub2
 	LDA Objects_Timer,X
@@ -1316,7 +1316,7 @@ loc_05_AAD2:
 	JSR Obj_AD_Sub4
 loc_05_AAE1:
 	RTS
-loc_05_AAE2:
+Obj_AD_Main_Table_05:
 	LDA Objects_Timer,X
 	BNE loc_05_AAFB
 	LDA Objects_Var2,X
@@ -1338,7 +1338,7 @@ loc_05_AB01:
 	LDA #$00
 	STA Objects_Frame,X
 	RTS
-loc_05_AB07:
+Obj_AD_Main_Table_06:
 	LDA Objects_Timer,X
 	BNE loc_05_AB12
 	LDA #$06
@@ -1728,14 +1728,14 @@ loc_05_ADCD:
 	LDA Objects_Var4,X
 	JSR JumpTable_Dispatch
 Obj_AF_Main_Table:
-	.word loc_05_ADE5
-	.word loc_05_ADF4
+	.word Obj_AF_Main_Table_00
+	.word Obj_AF_Main_Table_01
 	.word loc_05_AE87
-	.word loc_05_AE28
-	.word loc_05_AE0D
+	.word Obj_AF_Main_Table_03
+	.word Obj_AF_Main_Table_04
 	.word loc_05_AE87
-	.word loc_05_AE5A
-loc_05_ADE5:
+	.word Obj_AF_Main_Table_06
+Obj_AF_Main_Table_00:
 	LDA #$00
 	STA Objects_Frame,X
 	LDA Objects_X,X
@@ -1744,7 +1744,7 @@ loc_05_ADE5:
 	JSR Obj_AF_Sub1
 loc_05_ADF3:
 	RTS
-loc_05_ADF4:
+Obj_AF_Main_Table_01:
 	JSR Obj_AF_Sub2
 	LDA Objects_Timer,X
 	BNE loc_05_AE0C
@@ -1758,7 +1758,7 @@ loc_05_AE07:
 	STA Objects_Timer,X
 loc_05_AE0C:
 	RTS
-loc_05_AE0D:
+Obj_AF_Main_Table_04:
 	JSR Obj_AF_Sub2
 	LDA Objects_Timer,X
 	BNE loc_05_AE23
@@ -1772,7 +1772,7 @@ loc_05_AE23:
 	RTS
 Obj_AF_Data3:
 	.byte $40, $60, $80, $A0
-loc_05_AE28:
+Obj_AF_Main_Table_03:
 	JSR Object_MoveX
 	JSR Object_MoveY
 	DEC Objects_YVel,X
@@ -1797,7 +1797,7 @@ loc_05_AE4D:
 	STA Objects_Timer,X
 loc_05_AE59:
 	RTS
-loc_05_AE5A:
+Obj_AF_Main_Table_06:
 	JSR Object_MoveX
 	JSR Object_MoveY
 	DEC Objects_YVel,X
@@ -3467,25 +3467,25 @@ Objects_Update_Sub6:
 	JSR JumpTable_Dispatch
 Objects_Update_Table:
 	.word Object_DoNothing
-	.word loc_05_BB0C
-	.word loc_05_BB67
-	.word loc_05_BA24
-	.word loc_05_BBCF
-	.word loc_05_BC24
-	.word loc_05_BA33
-	.word loc_05_BAB2
-	.word loc_05_BA29
-loc_05_BA24:
+	.word Objects_Update_Table_01
+	.word Objects_Update_Table_02
+	.word Objects_Update_Table_03
+	.word Objects_Update_Table_04
+	.word Objects_Update_Table_05
+	.word Objects_Update_Table_06
+	.word Objects_Update_Table_07
+	.word Objects_Update_Table_08
+Objects_Update_Table_03:
 	LDA #$00
 	STA $7C1C
-loc_05_BA29:
+Objects_Update_Table_08:
 	LDA #$00
 	STA $055C
 loc_05_BA2E:
 	RTS
 Objects_Update_Data8:
 	.byte $FC, $F8, $FA, $F8
-loc_05_BA33:
+Objects_Update_Table_06:
 	LDA $055B
 	AND #$3F
 	BNE loc_05_BA2E
@@ -3553,7 +3553,7 @@ loc_05_BAB0:
 ; No caller found.
 Unused_Rts_05_BAB1:
 	RTS
-loc_05_BAB2:
+Objects_Update_Table_07:
 	LDY $7C1D
 	BEQ loc_05_BAC5
 	DEC $7C1D
@@ -3602,7 +3602,7 @@ Objects_Update_Data9:
 	.byte $10, $18, $20, $28
 Objects_Update_Data10:
 	.byte $18, $1A, $1C, $1E
-loc_05_BB0C:
+Objects_Update_Table_01:
 	LDA $055B
 	AND #$3F
 	BNE loc_05_BB62
@@ -3653,7 +3653,7 @@ Objects_Update_Data11:
 	.byte $00, $FF
 Objects_Update_Data12:
 	.byte $08, $F0
-loc_05_BB67:
+Objects_Update_Table_02:
 	INC $7C1D
 	LDA $7C1D
 	CMP #$AA
@@ -3706,7 +3706,7 @@ Objects_Update_Data13:
 	.byte $00, $FF
 Objects_Update_Data14:
 	.byte $08, $F8
-loc_05_BBCF:
+Objects_Update_Table_04:
 	LDA $055B
 	AND #$3F
 	BNE loc_05_BBF5
@@ -3753,7 +3753,7 @@ Objects_Update_Data16:
 	.byte $40, $00
 Objects_Update_Data17:
 	.byte $01, $00
-loc_05_BC24:
+Objects_Update_Table_05:
 	LDA $055B
 	AND #$7F
 	BNE loc_05_BBF5

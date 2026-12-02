@@ -320,25 +320,25 @@ loc_10_C56A:
 	LDA $072B
 	JSR JumpTable_Dispatch
 Map_StartMusic_Table:
-	.word loc_10_C58E
-	.word loc_10_C82A
-	.word loc_11_A736
+	.word Map_StartMusic_Table_00
+	.word Map_StartMusic_Table_01
+	.word Map_StartMusic_Table_02
 	.word loc_11_A891
-	.word loc_11_A8E1
-	.word loc_11_A92E
+	.word Map_StartMusic_Table_04
+	.word Map_StartMusic_Table_05
 	.word loc_10_C832
-	.word loc_11_A9AE
-	.word loc_10_C847
-	.word loc_11_AC1E
+	.word Map_StartMusic_Table_07
+	.word Map_StartMusic_Table_08
+	.word Map_StartMusic_Table_09
 	.word loc_10_C832
-	.word loc_10_C96D
-	.word loc_10_C9B3
+	.word Map_StartMusic_Table_0B
+	.word Map_StartMusic_Table_0C
 	.word loc_10_CD7B
-	.word loc_11_A43E
-loc_10_C58E:
+	.word Map_StartMusic_Table_0E
+Map_StartMusic_Table_00:
 	LDA Map_State
 	JSR JumpTable_Dispatch
-Map_StartMusic_Table1:
+Map_StartMusic_Table_00_Table1:
 	.word loc_10_C59A
 	.word loc_10_C5DE
 	.word loc_10_C74E
@@ -677,7 +677,7 @@ loc_10_C824:
 	INC Map_State
 loc_10_C827:
 	JMP Map_DrawNextCard
-loc_10_C82A:
+Map_StartMusic_Table_01:
 	LDA #$0D
 	STA $072B
 	JMP Map_DrawNextCard
@@ -692,7 +692,7 @@ loc_10_C83C:
 	INC $072B
 loc_10_C844:
 	JMP Map_DrawNextCard
-loc_10_C847:
+Map_StartMusic_Table_08:
 	LDA $20
 	BEQ loc_10_C84E
 	JMP loc_10_C92C
@@ -833,7 +833,7 @@ Map_StartMusic_Sub2:
 	STA $16
 	DEC $0711
 	RTS
-loc_10_C96D:
+Map_StartMusic_Table_0B:
 	LDA $7973
 	BEQ loc_10_C97A
 	LDA #$0C
@@ -869,7 +869,7 @@ loc_10_C991:
 	BPL loc_10_C991
 loc_10_C9B2:
 	RTS
-loc_10_C9B3:
+Map_StartMusic_Table_0C:
 	LDA #$00
 	STA $0713
 	LDA $7956
@@ -936,7 +936,7 @@ Unused_10_CA39:
 	LDA Map_State
 	JSR JumpTable_Dispatch
 Unused_10_CA39_Table:
-	.word loc_10_CCF0
+	.word Unused_10_CA39_Table_00
 	.word loc_10_CD7B
 ; Draws part of the world map by Map_DrawStage; bank 62's map setup calls it until that is 0.
 Map_DrawStep:
@@ -947,9 +947,9 @@ Map_DrawStep_Table:
 	.word loc_10_CA59
 	.word loc_10_CB3B
 	.word loc_10_CB3B
-	.word loc_10_CBF6
+	.word Map_DrawStep_Table_04
 	.word loc_10_CC03
-	.word loc_10_CC9B
+	.word Map_DrawStep_Table_06
 Map_DrawStep_Data1:
 	.byte $00, $0E
 loc_10_CA59:
@@ -1144,7 +1144,7 @@ loc_10_CBC2:
 	STA $20
 loc_10_CBF3:
 	JMP Map_InitSprites
-loc_10_CBF6:
+Map_DrawStep_Table_04:
 	LDA #$00
 	STA $20
 	INC Map_DrawStage
@@ -1231,7 +1231,7 @@ loc_10_CC8E:
 	LDA #$0B
 	STA MMC3_BANK_DATA
 	JMP Map_InitSprites
-loc_10_CC9B:
+Map_DrawStep_Table_06:
 	LDA Scroll_X
 	LSR A
 	LSR A
@@ -1279,7 +1279,7 @@ loc_10_CCC2:
 	STA $20
 loc_10_CCED:
 	JMP Map_InitSprites
-loc_10_CCF0:
+Unused_10_CA39_Table_00:
 	INC Map_State
 	JMP Map_DrawNextCard
 ; No caller found.

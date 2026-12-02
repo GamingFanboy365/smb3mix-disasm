@@ -81,7 +81,7 @@ ObjGroup41_AttrWords:
 	.word $0400
 	.word Object_DoNothing
 	.word $0400
-	.word loc_41_B031
+	.word ObjGroup41_AttrWords_08
 	.word Object_DoNothing
 	.word Object_DoNothing
 	.word Object_DoNothing
@@ -90,7 +90,7 @@ ObjGroup41_AttrWords:
 	.word Object_DoNothing
 	.word Object_DoNothing
 	.word ObjGroup41_AttrFarStub
-	.word loc_41_BB07
+	.word ObjGroup41_AttrWords_11
 	.word Object_DoNothing
 	.word Object_DoNothing
 	.word Object_DoNothing
@@ -878,10 +878,10 @@ loc_41_A7E9:
 	LDA Objects_Var2,X
 	JSR JumpTable_Dispatch
 Obj_E7_Main_Table:
-	.word loc_41_A7F7
-	.word loc_41_A826
-	.word loc_41_A936
-loc_41_A7F7:
+	.word Obj_E7_Main_Table_00
+	.word Obj_E7_Main_Table_01
+	.word Obj_E7_Main_Table_02
+Obj_E7_Main_Table_00:
 	LDA #$F8
 	STA Objects_YVel,X
 	JSR Objects_SharedSub93
@@ -914,7 +914,7 @@ Obj_E7_Data11:
 	.byte $FF, $01
 Obj_E7_Data12:
 	.byte $40, $00
-loc_41_A826:
+Obj_E7_Main_Table_01:
 	JSR Objects_SharedSub93
 	LDA Obj_E7_Data1,Y
 	STA CHRBank_Regs
@@ -1049,7 +1049,7 @@ Obj_E7_Sub2:
 	LDA #$17
 	STA ExtraObj_Var1,Y
 	RTS
-loc_41_A936:
+Obj_E7_Main_Table_02:
 	LDA #$00
 	STA Objects_XVel,X
 	STA Objects_YVel,X
@@ -1139,8 +1139,8 @@ loc_41_A9D7:
 	JSR JumpTable_Dispatch
 Obj_E6_Main_Table:
 	.word Obj_E6_Step
-	.word loc_41_AA05
-	.word loc_41_AAB7
+	.word Obj_E6_Main_Table_01
+	.word Obj_E6_Main_Table_02
 	.word loc_41_A9EF
 	.word loc_41_A9EF
 loc_41_A9EA:
@@ -1161,7 +1161,7 @@ loc_41_A9FA:
 	STA Objects_Var2,X
 	LDA #$1E
 	STA Objects_Timer,X
-loc_41_AA05:
+Obj_E6_Main_Table_01:
 	JSR Obj_E6_Step
 	LDA Objects_SpriteAttr,X
 	AND #$40
@@ -1258,7 +1258,7 @@ loc_41_AAB4:
 	STA Objects_XVel,X
 loc_41_AAB6:
 	RTS
-loc_41_AAB7:
+Obj_E6_Main_Table_02:
 	LDA $7BF4,X
 	STA Objects_SpriteAttr2,X
 	LDA $0541
@@ -1706,10 +1706,10 @@ loc_41_AE1D:
 Obj_E8_Sub2:
 	JSR JumpTable_Dispatch
 Obj_E8_Sub2_Table:
-	.word loc_41_AE29
-	.word loc_41_AEC8
-	.word loc_41_AEF5
-loc_41_AE29:
+	.word Obj_E8_Sub2_Table_00
+	.word Obj_E8_Sub2_Table_01
+	.word Obj_E8_Sub2_Table_02
+Obj_E8_Sub2_Table_00:
 	LDY #$03
 loc_41_AE2B:
 	LDA Objects_State,Y
@@ -1795,7 +1795,7 @@ loc_41_AEA6:
 	STA Objects_Timer,X
 loc_41_AEC7:
 	RTS
-loc_41_AEC8:
+Obj_E8_Sub2_Table_01:
 	LDA $1E
 	CMP #$03
 	BNE loc_41_AEE7
@@ -1820,7 +1820,7 @@ loc_41_AEE7:
 	INC Objects_Var3,X
 loc_41_AEF4:
 	RTS
-loc_41_AEF5:
+Obj_E8_Sub2_Table_02:
 	LDA Objects_Timer,X
 	BNE loc_41_AF18
 	LDA World_Current
@@ -1986,7 +1986,7 @@ loc_41_B000:
 	JSR Object_DrawSpritePair
 	LDX Object_Slot
 	RTS
-loc_41_B031:
+ObjGroup41_AttrWords_08:
 	LDA Player_ScreenY
 	CLC
 	ADC #$18
@@ -2364,14 +2364,14 @@ Obj_ED_Main:
 	JSR JumpTable_Dispatch
 Obj_ED_Main_Table:
 	.word loc_41_B4BA
-	.word loc_41_B2FE
-	.word loc_41_B312
-	.word loc_41_B3A1
-	.word loc_41_B49D
-	.word loc_41_B4B1
+	.word Obj_ED_Main_Table_01
+	.word Obj_ED_Main_Table_02
+	.word Obj_ED_Main_Table_03
+	.word Obj_ED_Main_Table_04
+	.word Obj_ED_Main_Table_05
 loc_41_B2FD:
 	RTS
-loc_41_B2FE:
+Obj_ED_Main_Table_01:
 	LDA #$00
 	STA Temp_00
 	STA Temp_01
@@ -2381,7 +2381,7 @@ loc_41_B2FE:
 	JSR Obj_ED_Sub3
 	INC Objects_Var2,X
 	JMP loc_41_B349
-loc_41_B312:
+Obj_ED_Main_Table_02:
 	JSR Objects_SharedSub6
 	JSR Obj_ED_Sub2
 	BCC loc_41_B332
@@ -2463,7 +2463,7 @@ Obj_ED_Data1:
 	.byte $80, $40
 loc_41_B39E:
 	JMP Object_Delete
-loc_41_B3A1:
+Obj_ED_Main_Table_03:
 	LDA Objects_Var6,X
 	BMI loc_41_B39E
 	LDA #$20
@@ -2590,7 +2590,7 @@ Obj_ED_Sub5:
 	ROR A
 	STA Temp_08
 	RTS
-loc_41_B49D:
+Obj_ED_Main_Table_04:
 	LDA #$00
 	STA Temp_00
 	STA Temp_01
@@ -2601,7 +2601,7 @@ loc_41_B49D:
 	LDA #$02
 	STA Objects_Var2,X
 	RTS
-loc_41_B4B1:
+Obj_ED_Main_Table_05:
 	JSR Obj_ED_Sub6
 	BCS loc_41_B4BA
 	LDA #$02
@@ -2653,15 +2653,15 @@ loc_41_B517:
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
 Obj_EE_Main_Table:
-	.word loc_41_B583
-	.word loc_41_B5A8
-	.word loc_41_B6B3
-	.word loc_41_B6D0
-	.word loc_41_B549
-	.word loc_41_B567
-	.word loc_41_B52F
+	.word Obj_EE_Main_Table_00
+	.word Obj_EE_Main_Table_01
+	.word Obj_EE_Main_Table_02
+	.word Obj_EE_Main_Table_03
+	.word Obj_EE_Main_Table_04
+	.word Obj_EE_Main_Table_05
+	.word Obj_EE_Main_Table_06
 	.word loc_41_B53C
-loc_41_B52F:
+Obj_EE_Main_Table_06:
 	LDA #<Object_WaitPhase
 	STA FarCall_Target
 	LDA #>Object_WaitPhase
@@ -2675,7 +2675,7 @@ loc_41_B53C:
 	STA FarCall_Target+1
 	LDA #.bank(Object_CountdownPhase)
 	JMP FarCall_MapA000
-loc_41_B549:
+Obj_EE_Main_Table_04:
 	LDA #$01
 	STA Objects_Frame,X
 	LDA #$00
@@ -2691,7 +2691,7 @@ loc_41_B549:
 	INC Objects_Var1,X
 loc_41_B566:
 	RTS
-loc_41_B567:
+Obj_EE_Main_Table_05:
 	LDA Objects_YHi,X
 	BEQ loc_41_B566
 	LDA Objects_Y,X
@@ -2706,7 +2706,7 @@ loc_41_B567:
 loc_41_B580:
 	INC Objects_Var1,X
 	RTS
-loc_41_B583:
+Obj_EE_Main_Table_00:
 	LDA Objects_Timer,X
 	BNE loc_41_B5A7
 	LDA #$10
@@ -2725,7 +2725,7 @@ loc_41_B583:
 	INC Objects_Var1,X
 loc_41_B5A7:
 	RTS
-loc_41_B5A8:
+Obj_EE_Main_Table_01:
 	LDA Objects_Timer,X
 	BNE loc_41_B5A7
 	LDA #$80
@@ -2858,7 +2858,7 @@ loc_41_B6B0:
 	RTS
 Obj_EE_Data2:
 	.byte $40, $C0
-loc_41_B6B3:
+Obj_EE_Main_Table_02:
 	LDA Objects_Timer,X
 	BNE loc_41_B6CF
 	LDA Objects_X,X
@@ -2875,7 +2875,7 @@ loc_41_B6B3:
 	STA Objects_Frame,X
 loc_41_B6CF:
 	RTS
-loc_41_B6D0:
+Obj_EE_Main_Table_03:
 	LDA Objects_X,X
 	CMP #$08
 	BCS loc_41_B6DE
@@ -3010,13 +3010,13 @@ loc_41_B7CE:
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
 Obj_EF_Main_Table:
-	.word loc_41_B7DF
-	.word loc_41_B80C
-	.word loc_41_B8B2
-	.word loc_41_B8E4
-	.word loc_41_B9F1
-	.word loc_41_BA10
-loc_41_B7DF:
+	.word Obj_EF_Main_Table_00
+	.word Obj_EF_Main_Table_01
+	.word Obj_EF_Main_Table_02
+	.word Obj_EF_Main_Table_03
+	.word Obj_EF_Main_Table_04
+	.word Obj_EF_Main_Table_05
+Obj_EF_Main_Table_00:
 	LDA Objects_Timer,X
 	BNE loc_41_B7E9
 	LDA #$80
@@ -3041,7 +3041,7 @@ loc_41_B806:
 loc_41_B807:
 	LDY #$02
 	JMP Obj_EF_Sub5
-loc_41_B80C:
+Obj_EF_Main_Table_01:
 	LDA Objects_Timer,X
 	BEQ loc_41_B867
 	CMP #$20
@@ -3126,7 +3126,7 @@ Obj_EF_Sub4:
 	RTS
 Obj_EF_Data2:
 	.byte $E8, $18, $FC, $04
-loc_41_B8B2:
+Obj_EF_Main_Table_02:
 	LDA Objects_Timer,X
 	BEQ loc_41_B8D4
 	JSR Obj_EF_Sub2
@@ -3154,7 +3154,7 @@ loc_41_B8D4:
 	STA Objects_XVel,X
 	INC Objects_Var1,X
 	RTS
-loc_41_B8E4:
+Obj_EF_Main_Table_03:
 	JSR Object_MoveXY
 	LDA a:Objects_Collision,X
 	AND #$04
@@ -3295,7 +3295,7 @@ loc_41_B9ED:
 	RTS
 loc_41_B9EE:
 	JMP Player_Hurt
-loc_41_B9F1:
+Obj_EF_Main_Table_04:
 	LDA #$02
 	STA Objects_Frame,X
 	LDA #$00
@@ -3311,7 +3311,7 @@ loc_41_B9F1:
 	STA Objects_Timer,X
 loc_41_BA0F:
 	RTS
-loc_41_BA10:
+Obj_EF_Main_Table_05:
 	JSR Obj_EF_Sub1
 	LDA Objects_Timer,X
 	BNE loc_41_BA0F
@@ -3443,7 +3443,7 @@ loc_41_BAFD:
 	STA Objects_SpriteAttr,X
 loc_41_BB06:
 	RTS
-loc_41_BB07:
+ObjGroup41_AttrWords_11:
 	LDA Objects_Timer,X
 	BNE loc_41_BB3D
 	LDA Objects_Var2,X
@@ -3502,17 +3502,17 @@ loc_41_BB6C:
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
 Obj_F3_Main_Table:
-	.word loc_41_BBAA
-	.word loc_41_BBBF
+	.word Obj_F3_Main_Table_00
+	.word Obj_F3_Main_Table_01
 	.word loc_41_BD41
 	.word loc_41_BD4D
-	.word loc_41_BD68
-	.word loc_41_BD7E
-	.word loc_41_BDB3
-	.word loc_41_BDC8
+	.word Obj_F3_Main_Table_04
+	.word Obj_F3_Main_Table_05
+	.word Obj_F3_Main_Table_06
+	.word Obj_F3_Main_Table_07
 	.word loc_41_BD41
 	.word loc_41_BD4D
-	.word loc_41_BDDE
+	.word Obj_F3_Main_Table_0A
 loc_41_BB8B:
 	RTS
 Obj_F3_Data1:
@@ -3523,7 +3523,7 @@ Obj_F3_Data3:
 	.byte $00, $10, $F0, $20, $E0, $30, $D0, $40, $C0, $50, $B0, $60, $A0
 Obj_F3_Data4:
 	.byte $00, $00, $FF, $00, $FF, $00, $FF, $00, $FF, $00, $FF, $00, $FF
-loc_41_BBAA:
+Obj_F3_Main_Table_00:
 	LDA Objects_Timer,X
 	BNE loc_41_BBBE
 	LDA Objects_Var6,X
@@ -3534,7 +3534,7 @@ loc_41_BBAA:
 	INC Objects_Var1,X
 loc_41_BBBE:
 	RTS
-loc_41_BBBF:
+Obj_F3_Main_Table_01:
 	LDY Objects_Var6,X
 	LDA Player_X
 	CLC
@@ -3744,7 +3744,7 @@ loc_41_BD60:
 	INC Objects_Var1,X
 loc_41_BD67:
 	RTS
-loc_41_BD68:
+Obj_F3_Main_Table_04:
 	LDA Objects_Timer,X
 	PHA
 	AND #$07
@@ -3758,7 +3758,7 @@ loc_41_BD73:
 	INC Objects_Var1,X
 loc_41_BD7D:
 	RTS
-loc_41_BD7E:
+Obj_F3_Main_Table_05:
 	JSR Object_PlayerInteract
 	JSR Object_PlayerDistX
 	LDA Objects_SharedData90,Y
@@ -3782,7 +3782,7 @@ loc_41_BD7E:
 	INC Objects_Var1,X
 loc_41_BDB2:
 	RTS
-loc_41_BDB3:
+Obj_F3_Main_Table_06:
 	JSR Object_PlayerInteract
 	LDA Objects_Timer,X
 	BNE loc_41_BDB2
@@ -3792,7 +3792,7 @@ loc_41_BDB3:
 	STA Objects_Timer,X
 	INC Objects_Var1,X
 	RTS
-loc_41_BDC8:
+Obj_F3_Main_Table_07:
 	LDA Objects_Timer,X
 	PHA
 	AND #$07
@@ -3806,7 +3806,7 @@ loc_41_BDD3:
 	INC Objects_Var1,X
 loc_41_BDDD:
 	RTS
-loc_41_BDDE:
+Obj_F3_Main_Table_0A:
 	LDA #$00
 	STA Objects_Var1,X
 	RTS

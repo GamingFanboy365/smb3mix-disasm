@@ -71,7 +71,7 @@ Blocks_B20:
 	.byte $2C, $54, $A7, $E2, $2E, $55, $AD, $E2
 Level_InitByTileset_Data1:
 	.byte $56, $80
-loc_20_A40A:
+Level_InitByTileset_Table_09:
 	LDY #$06
 	LDA (Level_LayoutPtr),Y
 	LDY #$00

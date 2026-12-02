@@ -281,9 +281,9 @@ loc_04_A3CA:
 	JSR JumpTable_Dispatch
 Obj_82_Main_Table:
 	.word loc_04_A3D9
-	.word loc_04_A3EE
+	.word Obj_82_Main_Table_01
 	.word loc_04_A3D9
-	.word loc_04_A3EA
+	.word Obj_82_Main_Table_03
 loc_04_A3D9:
 	LDA Objects_Timer4,X
 	BNE loc_04_A3E5
@@ -294,10 +294,10 @@ loc_04_A3E5:
 	LDA #$00
 	STA Objects_XVel,X
 	RTS
-loc_04_A3EA:
+Obj_82_Main_Table_03:
 	LDA #$F8
 	BNE loc_04_A3F0
-loc_04_A3EE:
+Obj_82_Main_Table_01:
 	LDA #$08
 loc_04_A3F0:
 	STA Objects_XVel,X
@@ -662,11 +662,11 @@ loc_04_A69E:
 	AND #$03
 	JSR JumpTable_Dispatch
 Obj_87_Main_Table:
-	.word loc_04_A6AD
+	.word Obj_87_Main_Table_00
 	.word loc_04_A6C0
-	.word loc_04_A6CF
+	.word Obj_87_Main_Table_02
 	.word loc_04_A6C0
-loc_04_A6AD:
+Obj_87_Main_Table_00:
 	LDA Objects_Var5,X
 	BNE loc_04_A6B9
 	INC Objects_Var2,X
@@ -684,7 +684,7 @@ loc_04_A6C0:
 	STA Objects_Var5,X
 loc_04_A6CC:
 	JMP loc_04_A6F8
-loc_04_A6CF:
+Obj_87_Main_Table_02:
 	LDA Objects_Var5,X
 	BNE loc_04_A6DB
 	INC Objects_Var2,X
@@ -878,11 +878,11 @@ loc_04_A82C:
 	AND #$03
 	JSR JumpTable_Dispatch
 Obj_86_Main_Table:
-	.word loc_04_A83B
+	.word Obj_86_Main_Table_00
 	.word loc_04_A84E
-	.word loc_04_A860
+	.word Obj_86_Main_Table_02
 	.word loc_04_A84E
-loc_04_A83B:
+Obj_86_Main_Table_00:
 	LDA Objects_Var5,X
 	BNE loc_04_A847
 	INC Objects_Var2,X
@@ -901,7 +901,7 @@ loc_04_A84E:
 loc_04_A85A:
 	JSR Object_DetectCollisions
 	JMP Object_PlayerInteract
-loc_04_A860:
+Obj_86_Main_Table_02:
 	LDA Objects_Var5,X
 	BNE loc_04_A86C
 	INC Objects_Var2,X
@@ -1434,10 +1434,10 @@ loc_04_AC56:
 	LDA Objects_Var2,X
 	JSR JumpTable_Dispatch
 Obj_74_Main_Table:
-	.word loc_04_AC6B
-	.word loc_04_ACB9
-	.word loc_04_ACE5
-loc_04_AC6B:
+	.word Obj_74_Main_Table_00
+	.word Obj_74_Main_Table_01
+	.word Obj_74_Main_Table_02
+Obj_74_Main_Table_00:
 	INC Objects_Var1,X
 	LDY #$08
 	LDA Objects_SpriteAttr,X
@@ -1479,7 +1479,7 @@ loc_04_ACAF:
 	JSR Object_FlipH
 loc_04_ACB8:
 	RTS
-loc_04_ACB9:
+Obj_74_Main_Table_01:
 	INC Objects_Var3,X
 	INC Objects_Var3,X
 	INC Objects_Var3,X
@@ -1501,7 +1501,7 @@ loc_04_ACDB:
 loc_04_ACDF:
 	JSR Object_MoveY
 	JMP loc_04_AD10
-loc_04_ACE5:
+Obj_74_Main_Table_02:
 	LDY Objects_Timer,X
 	BNE loc_04_ACF3
 	LDA #$00
@@ -2604,11 +2604,11 @@ loc_04_B534:
 	AND #$03
 	JSR JumpTable_Dispatch
 Obj_7D_Main_Table:
-	.word loc_04_B595
-	.word loc_04_B54A
-	.word loc_04_B582
-	.word loc_04_B565
-loc_04_B54A:
+	.word Obj_7D_Main_Table_00
+	.word Obj_7D_Main_Table_01
+	.word Obj_7D_Main_Table_02
+	.word Obj_7D_Main_Table_03
+Obj_7D_Main_Table_01:
 	LDA Objects_Var1,X
 	SEC
 	SBC $0774,X
@@ -2623,7 +2623,7 @@ loc_04_B54A:
 	BCS loc_04_B587
 	LDA #$F0
 	BNE loc_04_B57D
-loc_04_B565:
+Obj_7D_Main_Table_03:
 	LDA Objects_Y,X
 	CLC
 	ADC #$01
@@ -2640,7 +2640,7 @@ loc_04_B565:
 loc_04_B57D:
 	STA Objects_YVel,X
 	JMP Object_MoveY
-loc_04_B582:
+Obj_7D_Main_Table_02:
 	LDA Objects_Timer,X
 	BNE loc_04_B5A6
 loc_04_B587:
@@ -2652,7 +2652,7 @@ loc_04_B587:
 	STA Objects_Timer,X
 loc_04_B594:
 	RTS
-loc_04_B595:
+Obj_7D_Main_Table_00:
 	LDA Objects_Timer,X
 	BNE loc_04_B5A6
 	JSR Object_PlayerDistX
@@ -3000,10 +3000,10 @@ Obj_89_Main:
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
 Obj_89_Main_Table:
-	.word loc_04_B820
-	.word loc_04_B86F
-	.word loc_04_B93B
-loc_04_B820:
+	.word Obj_89_Main_Table_00
+	.word Obj_89_Main_Table_01
+	.word Obj_89_Main_Table_02
+Obj_89_Main_Table_00:
 	LDA Objects_Timer,X
 	BNE loc_04_B86E
 	LDA Random_Bytes+1,X
@@ -3049,7 +3049,7 @@ loc_04_B85B:
 	BNE loc_04_B86E
 loc_04_B86E:
 	RTS
-loc_04_B86F:
+Obj_89_Main_Table_01:
 	LDA Objects_Timer,X
 	BNE loc_04_B892
 	LDA Random_Bytes+1,X
@@ -3164,7 +3164,7 @@ Obj_89_Data5:
 	.byte $1F, $0F
 Obj_89_Data6:
 	.byte $10, $20
-loc_04_B93B:
+Obj_89_Main_Table_02:
 	JSR Object_PlayerDistX
 	LDA Temp_0F
 	ADC #$60
@@ -3621,10 +3621,10 @@ Obj_8C_Sub1:
 	LDA Objects_Var2,X
 	JSR JumpTable_Dispatch
 Obj_8C_Sub1_Table:
-	.word loc_04_BCAA
+	.word Obj_8C_Sub1_Table_00
 	.word loc_04_BCC5
 	.word loc_04_BCC5
-loc_04_BCAA:
+Obj_8C_Sub1_Table_00:
 	INC Objects_Var1,X
 	LDA Objects_Var1,X
 	AND #$08
@@ -3696,11 +3696,11 @@ Obj_8E_Main:
 	LDA Objects_Var2,X
 	JSR JumpTable_Dispatch
 Obj_8E_Main_Table:
-	.word loc_04_BD2D
-	.word loc_04_BD45
-	.word loc_04_BD60
+	.word Obj_8E_Main_Table_00
+	.word Obj_8E_Main_Table_01
+	.word Obj_8E_Main_Table_02
 	.word Object_Delete
-loc_04_BD2D:
+Obj_8E_Main_Table_00:
 	JSR Obj_8E_Sub1
 	JSR Object_MoveXY
 	LDA a:Objects_Collision,X
@@ -3712,7 +3712,7 @@ loc_04_BD2D:
 	STA Sound_RequestSFX3
 loc_04_BD44:
 	RTS
-loc_04_BD45:
+Obj_8E_Main_Table_01:
 	JSR Obj_8E_Sub1
 	LDA Objects_Timer,X
 	BNE loc_04_BD5F
@@ -3725,7 +3725,7 @@ loc_04_BD45:
 	INC a:Objects_Var2,X
 loc_04_BD5F:
 	RTS
-loc_04_BD60:
+Obj_8E_Main_Table_02:
 	JSR Obj_8E_Sub1
 	LDA Objects_Timer,X
 	BNE loc_04_BD5F

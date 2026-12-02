@@ -69,7 +69,7 @@ Blocks_B44:
 	.byte $AB, $AB, $3A, $2C, $3B, $08, $38, $08, $38, $38, $38, $51, $50, $41, $41, $09
 	.byte $11, $08, $E3, $08, $19, $1B, $39, $3B, $FF, $FF, $FF, $FF, $FF, $FF, $FB, $FF
 	.byte $20, $5A, $9A, $ED, $2A, $5A, $9C, $ED
-loc_44_A408:
+Level_InitByTileset_Table_07:
 	LDY #$00
 loc_44_A40A:
 	LDA #$80

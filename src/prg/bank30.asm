@@ -448,11 +448,11 @@ loc_30_C337:
 Player_Update_Data53:
 Player_Update_Data54 = * + 1
 	.word loc_30_C36B
-	.word loc_30_C35F
-	.word loc_30_C36C
-	.word loc_30_C373
-	.word loc_30_C37A
-	.word loc_30_C381
+	.word Player_Update_Data54_00
+	.word Player_Update_Data54_01
+	.word Player_Update_Data54_02
+	.word Player_Update_Data54_03
+	.word Player_Update_Data54_04
 	.word Player_Update_Sub44_Sub1
 	.word Player_Update_Sub44_Sub2
 Player_Update_Sub37:
@@ -466,7 +466,7 @@ Player_Update_Sub37:
 	LDA #$00
 	STA $0538
 	JMP (Temp_00)
-loc_30_C35F:
+Player_Update_Data54_00:
 	LDY Player_Power
 	LDA ObjGroup_Init,Y
 	AND #$02
@@ -474,19 +474,19 @@ loc_30_C35F:
 	INC $0538
 loc_30_C36B:
 	RTS
-loc_30_C36C:
+Player_Update_Data54_01:
 	LDA #$83
 	LDY #$01
 	JMP loc_30_C5EA
-loc_30_C373:
+Player_Update_Data54_02:
 	LDA #$82
 	LDY #$02
 	JMP loc_30_C5EA
-loc_30_C37A:
+Player_Update_Data54_03:
 	LDA #$80
 	LDY #$03
 	JMP loc_30_C5EA
-loc_30_C381:
+Player_Update_Data54_04:
 	LDA #$81
 	LDY #$04
 	JMP loc_30_C5EA

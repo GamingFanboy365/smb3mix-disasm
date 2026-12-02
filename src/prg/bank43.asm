@@ -2364,10 +2364,10 @@ loc_43_B255:
 	LDA ExtraObj_SpawnIndex,X
 	JSR JumpTable_Dispatch
 ExtraObj_Update_Table:
-	.word loc_43_B268
-	.word loc_43_B29F
-	.word loc_43_B2CC
-loc_43_B268:
+	.word ExtraObj_Update_Table_00
+	.word ExtraObj_Update_Table_01
+	.word ExtraObj_Update_Table_02
+ExtraObj_Update_Table_00:
 	JSR ExtraObj_Update_Sub8
 	BCC loc_43_B273
 	INC ExtraObj_SpawnIndex,X
@@ -2393,7 +2393,7 @@ loc_43_B273:
 	STA Objects_Var4,Y
 loc_43_B29E:
 	RTS
-loc_43_B29F:
+ExtraObj_Update_Table_01:
 	JSR ExtraObj_Update_Sub8
 	LDA $056E
 	BNE loc_43_B2B8
@@ -2413,7 +2413,7 @@ loc_43_B2B8:
 	STA Sound_RequestSFX
 	INC ExtraObj_SpawnIndex,X
 	RTS
-loc_43_B2CC:
+ExtraObj_Update_Table_02:
 	JSR ExtraObj_Update_Sub8
 	LDA $06AC,X
 	BNE loc_43_B2D7
