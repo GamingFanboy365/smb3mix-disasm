@@ -116,7 +116,7 @@ loc_42_A0E3:
 	BMI loc_42_A144
 	LDA World_Current
 	JSR JumpTable_Dispatch
-dat_42_A0F2:
+Obj_E1_Sub4_Table1:
 	.word loc_42_A065
 	.word loc_42_A4C2
 	.word loc_42_A44F
@@ -167,7 +167,7 @@ loc_42_A144:
 	LDA Objects_Var1,X
 	AND #$7F
 	JSR JumpTable_Dispatch
-dat_42_A14B:
+Obj_E1_Sub5_Table1:
 	.word loc_42_A155
 	.word loc_42_A178
 	.word loc_42_A196
@@ -701,8 +701,8 @@ loc_42_A525:
 	BMI loc_42_A522
 	AND #$7F
 	JSR JumpTable_Dispatch
-dat_42_A556:
-	.word sub_42_A688
+Obj_E1_Sub10_Table1:
+	.word Obj_E1_Step
 	.word loc_42_A665
 	.word loc_42_A749
 	.word loc_42_A5A6
@@ -729,8 +729,8 @@ loc_42_A568:
 	BMI loc_42_A522
 	AND #$7F
 	JSR JumpTable_Dispatch
-dat_42_A594:
-	.word sub_42_A688
+Obj_E1_Sub10_Table2:
+	.word Obj_E1_Step
 	.word loc_42_A665
 	.word loc_42_A749
 	.word loc_42_A798
@@ -846,7 +846,7 @@ loc_42_A65B:
 	STA Objects_Var1,X
 	RTS
 loc_42_A665:
-	JSR sub_42_A688
+	JSR Obj_E1_Step
 	LDA #$FF
 	STA Objects_ScreenX,X
 	STA Objects_ScreenY,X
@@ -868,7 +868,7 @@ loc_42_A684:
 	BPL loc_42_A678
 loc_42_A687:
 	RTS
-sub_42_A688:
+Obj_E1_Step:
 	JSR Obj_E1_Sub16
 	JSR Obj_E1_Sub14
 	LDA Objects_Timer,X
@@ -1564,7 +1564,7 @@ Obj_F0_Sub7:
 	LDA Obj_F0_Data11,Y
 	STA Temp_09
 	RTS
-sub_42_ABEA:
+ObjGroup41_AttrRoutine:
 	LDA Objects_Var2,X
 	ASL A
 	TAY
@@ -1614,8 +1614,8 @@ Obj_F2_Sub1_Table:
 	.word loc_42_AD00
 	.word loc_42_AD40
 	.word loc_42_AE23
-	.word sub_42_B100
-	.word sub_42_B10D
+	.word Object_WaitPhase
+	.word Object_CountdownPhase
 loc_42_AC4A:
 	LDA #$F0
 	STA Objects_XVel,X
@@ -1756,7 +1756,7 @@ loc_42_AD5C:
 	JMP loc_42_ADA0
 Obj_F2_Sub2:
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData88,Y
+	LDA Objects_SharedData91,Y
 	STA Objects_SpriteAttr,X
 	LDA Obj_F2_Data2,Y
 	STA Objects_XVel,X
@@ -2039,8 +2039,8 @@ Obj_E0_Sub3:
 Obj_E0_Sub3_Table:
 	.word loc_42_AFC7
 	.word loc_42_AFE3
-	.word sub_42_B100
-	.word sub_42_B10D
+	.word Object_WaitPhase
+	.word Object_CountdownPhase
 	.word loc_42_B1A2
 loc_42_AF8B:
 	LDA #<Obj_E0_Sub1
@@ -2084,7 +2084,7 @@ loc_42_AFDC:
 	RTS
 Obj_E0_Data4:
 	.byte $40, $C0
-Objects_SharedData88:
+Objects_SharedData91:
 	.byte $40, $00
 Obj_E0_Data5:
 	.byte $F0, $10
@@ -2147,7 +2147,7 @@ loc_42_B051:
 	JSR Objects_SharedSub19
 loc_42_B05F:
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData88,Y
+	LDA Objects_SharedData91,Y
 	STA Objects_SpriteAttr,X
 	JSR Obj_E0_Sub4
 	RTS
@@ -2231,7 +2231,7 @@ loc_42_B0ED:
 	LDA #$03
 	STA Objects_SpriteAttr2,X
 	RTS
-sub_42_B100:
+Object_WaitPhase:
 	JSR Objects_SharedSub1
 	BNE loc_42_B10C
 	LDA #$40
@@ -2239,7 +2239,7 @@ sub_42_B100:
 	INC Objects_Var1,X
 loc_42_B10C:
 	RTS
-sub_42_B10D:
+Object_CountdownPhase:
 	DEC Objects_Var5,X
 	BNE loc_42_B10C
 	LDA World_Current
@@ -2247,7 +2247,7 @@ sub_42_B10D:
 	BNE Objects_SharedSub99
 	LDY #$04
 loc_42_B11B:
-	LDA Objects_SharedData89,Y
+	LDA Object_CountdownPhase_Data1,Y
 	CMP Objects_ID,X
 	BEQ loc_42_B126
 	DEY
@@ -2262,7 +2262,7 @@ loc_42_B126:
 	LDA #.bank(Objects_SharedSub96)
 	JSR FarCall_MapA000
 	JMP Object_Delete
-Objects_SharedData89:
+Object_CountdownPhase_Data1:
 	.byte $E0, $E4, $00, $EE, $F2
 Objects_SharedSub99:
 	LDA #<Objects_SharedSub91
@@ -2841,7 +2841,7 @@ loc_42_B5AB:
 	RTS
 Obj_E1_Sub19:
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData88,Y
+	LDA Objects_SharedData91,Y
 	STA Objects_SpriteAttr,X
 	RTS
 Obj_E1_Sub20:
@@ -3339,7 +3339,7 @@ loc_42_B9AB:
 	LDA #$00
 	STA Objects_Frame,X
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData88,Y
+	LDA Objects_SharedData91,Y
 	STA Objects_SpriteAttr,X
 	LDA Objects_Var5,X
 	AND #$02
@@ -3796,7 +3796,7 @@ Obj_F7_Sub1:
 	LDA World_Current
 	JSR JumpTable_Dispatch
 Obj_F7_Sub1_Table:
-	.word sub_42_BD4C
+	.word Obj_F7_Reset
 	.word loc_42_BD5E
 	.word loc_42_BD6F
 	.word loc_42_BD5F
@@ -3815,11 +3815,11 @@ loc_42_BD3B:
 	DEY
 	DEY
 	BPL loc_42_BD3B
-	JSR sub_42_BD4C
+	JSR Obj_F7_Reset
 	LDA #$05
 	STA Objects_Var2,X
 	RTS
-sub_42_BD4C:
+Obj_F7_Reset:
 	LDA #$FF
 	STA $7B4C
 	STA $7B4D
@@ -3830,7 +3830,7 @@ sub_42_BD4C:
 loc_42_BD5E:
 	RTS
 loc_42_BD5F:
-	JSR sub_42_BD4C
+	JSR Obj_F7_Reset
 	LDA #$09
 	STA Objects_Var2,X
 	LDA #$7F

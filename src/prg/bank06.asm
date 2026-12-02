@@ -345,7 +345,8 @@ Objects_CD93:
 	.byte $D7, $64, $00, $48, $67, $15, $FF
 Lvl_W4_01_Objects:
 	.byte $00, $2B, $08, $16, $6D, $15, $14
-dat_06_CDE1:
+; The ending's object list: part of World 4-1's, from its third record.
+Objects_EndingScene:
 	.byte $6D, $17, $14, $6D, $19, $14, $E6, $1E, $13, $6E, $46, $16, $6E, $4D, $15, $6E
 	.byte $72, $12, $6E, $76, $15, $6E, $8A, $14, $A0, $C1, $16, $41, $E8, $10, $FF
 Objects_CE00:

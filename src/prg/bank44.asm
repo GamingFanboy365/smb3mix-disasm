@@ -721,9 +721,9 @@ loc_44_A8C7:
 	BNE loc_44_A8C7
 	RTS
 LevelGen_F03_B44:
-	CMP dat_14_CDCD
+	CMP LevelGen_F03_B44_Data2
 	CMP LevelGen_F03_B44_Data1
-	CMP dat_14_CDCD
+	CMP LevelGen_F03_B44_Data2
 	LDA TileMem_Ptr
 	STA Temp_00
 	LDA TileMem_Ptr+1

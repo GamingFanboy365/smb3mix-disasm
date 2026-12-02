@@ -91,7 +91,7 @@ ObjGroup1_AttrWords:
 	.word Object_DoNothing
 	.word loc_01_A4F5
 	.word loc_01_A5B0
-	.word sub_01_A666
+	.word ObjGroup1_AttrRoutine
 	.word Object_DoNothing
 	.word Object_DoNothing
 	.word Object_DoNothing
@@ -215,7 +215,7 @@ loc_01_A28A:
 loc_01_A29E:
 	JMP Object_Draw
 ; No caller found.
-sub_01_A2A1:
+Unused_Rts_01_A2A1:
 	RTS
 Obj_06_Init:
 	LDA Gravity_Inverted
@@ -596,7 +596,7 @@ loc_01_A5A3:
 	JSR Object_DrawMirrored
 	JSR Object_DeleteIfOffscreen
 	JMP Objects_SharedSub28
-dat_01_A5AC:
+Obj_0C_Main_Data1:
 	.byte $00, $05, $04, $06
 loc_01_A5B0:
 	LDA Objects_Frame,X
@@ -616,7 +616,7 @@ loc_01_A5C7:
 	JMP loc_01_A68A
 loc_01_A5D4:
 	TAY
-	LDA dat_01_A5AC,Y
+	LDA Obj_0C_Main_Data1,Y
 	CMP Player_Power
 	BEQ loc_01_A5F9
 	TAY
@@ -634,7 +634,7 @@ loc_01_A5E5:
 	STA $0564
 	BNE loc_01_A5FC
 loc_01_A5F9:
-	JSR sub_01_A695
+	JSR Sound_PlaySFX20
 loc_01_A5FC:
 	JMP loc_01_A68A
 Obj_0B_Init:
@@ -692,10 +692,10 @@ Objects_SharedSub28:
 	JSR Object_HitTestPlayer
 loc_01_A665:
 	RTS
-sub_01_A666:
+ObjGroup1_AttrRoutine:
 	LDA #$01
 	STA Temp_00
-	JSR sub_01_A695
+	JSR Sound_PlaySFX20
 	LDA Player_Power
 	BNE loc_01_A68A
 	LDA #$02
@@ -715,7 +715,7 @@ loc_01_A68A:
 	LDA #$00
 	STA Objects_State,X
 	RTS
-sub_01_A695:
+Sound_PlaySFX20:
 	LDA Sound_RequestSFX
 	ORA #$20
 	STA Sound_RequestSFX
@@ -927,7 +927,7 @@ loc_01_A802:
 	LDA Player_Power
 	STA $F3
 loc_01_A816:
-	JSR sub_01_A695
+	JSR Sound_PlaySFX20
 	LDA #$00
 	STA Objects_State,X
 	STA $0570
@@ -1148,7 +1148,7 @@ loc_01_A9C2:
 	LDA Player_Power
 	CMP #$03
 	BNE loc_01_A9CD
-	JSR sub_01_A695
+	JSR Sound_PlaySFX20
 	BNE loc_01_A9E3
 loc_01_A9CD:
 	LDA Sound_RequestSFX
@@ -2802,7 +2802,7 @@ loc_01_B6D1:
 loc_01_B6D2:
 	LDA Player_Power
 	BNE loc_01_B6DC
-	JSR sub_01_A666
+	JSR ObjGroup1_AttrRoutine
 	JMP loc_01_B6E1
 loc_01_B6DC:
 	LDA #$80

@@ -856,7 +856,7 @@ dat_22_CC7D:
 	.byte $50, $40, $80, $60
 dat_22_CC81:
 	.byte $50, $A0, $40, $A0
-sub_22_CC85:
+Reset_Main_Sub5:
 	LDA ExtraObj_ID
 	ASL A
 	STA Temp_00
@@ -878,9 +878,9 @@ loc_22_CC97:
 	LDA #$01
 	STA $0713
 	RTS
-dat_22_CCB5:
+Reset_Main_Sub5_Data1:
 	.byte $00, $01
-dat_22_CCB7:
+Reset_Main_Sub5_Data2:
 	.byte $05, $06
 loc_22_CCB9:
 	INC $0680
@@ -910,9 +910,9 @@ loc_22_CCD2:
 loc_22_CCEE:
 	LDA $7997
 	AND #$01
-	CMP dat_22_CCB5,Y
+	CMP Reset_Main_Sub5_Data1,Y
 	BNE loc_22_CCFE
-	LDA dat_22_CCB7,Y
+	LDA Reset_Main_Sub5_Data2,Y
 	STA $0680
 loc_22_CCFE:
 	LDA #$04
@@ -1364,7 +1364,7 @@ dat_22_D07D:
 LevelGen_F07_B22_Sub1:
 	LDA Objects_Var4+3
 	JSR JumpTable_Dispatch
-dat_22_D0EA:
+LevelGen_F07_B22_Sub1_Table1:
 	.word loc_22_D0EE
 	.word loc_22_D109
 loc_22_D0EE:
@@ -1386,7 +1386,7 @@ loc_22_D100:
 loc_22_D109:
 	LDA Objects_Var4+5
 	JSR JumpTable_Dispatch
-dat_22_D10F:
+LevelGen_F07_B22_Sub1_Table2:
 	.word loc_22_D119
 	.word loc_22_D141
 	.word loc_22_D2FF
@@ -1462,7 +1462,7 @@ loc_22_D1A5:
 LevelGen_F07_B22_Sub2:
 	LDA Objects_Var4+6,X
 	JSR JumpTable_Dispatch
-dat_22_D1B2:
+LevelGen_F07_B22_Sub2_Table1:
 	.word loc_22_D1BE
 	.word loc_22_D1D9
 	.word loc_22_D1E4
@@ -1655,7 +1655,7 @@ loc_22_D316:
 	STA NMI_Mode
 	LDA #$00
 	STA $03D8
-dat_22_D329:
+LevelGen_F07_B22_Sub2_Data1:
 	RTS
 	.byte $01, $F3, $F5, $01, $F7
 loc_22_D32F:
@@ -1709,7 +1709,7 @@ loc_22_D38C:
 	LDA #$84
 	STA Sprite_RAM+251
 	LDY $0470
-	LDA dat_22_D329,Y
+	LDA LevelGen_F07_B22_Sub2_Data1,Y
 	STA Sprite_RAM+241
 	LDA #$AB
 	STA Sprite_RAM+245
@@ -1821,11 +1821,11 @@ dat_22_D588:
 	.byte $A8, $A9, $AA, $AB, $B0, $B1, $FE, $B3, $B1, $B5, $B6, $B7, $B8, $B9, $BA, $BB
 	.byte $FC, $C1, $FE, $C3, $C4, $C5, $C6, $C7, $C8, $C9, $CA, $FC, $FC, $FC, $D2, $D3
 	.byte $D4, $D5, $D6, $D7, $D8, $D9, $FC, $FC
-sub_22_D630:
+Reset_Main_Sub6:
 	LDY #$20
-	JSR sub_22_D637
+	JSR Reset_Main_Sub6_Sub1
 	LDY #$24
-sub_22_D637:
+Reset_Main_Sub6_Sub1:
 	LDA #$80
 	STA Temp_00
 loc_22_D63B:
@@ -1940,10 +1940,10 @@ loc_22_D6FC:
 	RTS
 loc_22_D6FD:
 	JMP loc_22_D66F
-sub_22_D700:
+Reset_Main_Sub7:
 	LDA $0441
 	JSR JumpTable_Dispatch
-dat_22_D706:
+Reset_Main_Sub7_Table1:
 	.word loc_22_D70C
 	.word loc_22_D730
 	.word loc_22_D74E
@@ -1951,16 +1951,16 @@ loc_22_D70C:
 	LDA #$00
 	STA $073E
 	LDX World_Current
-	LDA dat_22_D82A,X
+	LDA Reset_Main_Sub7_Data2,X
 	TAX
 	LDY #$11
 loc_22_D71A:
-	LDA dat_22_D7D0,X
+	LDA Reset_Main_Sub7_Data1,X
 	STA $6800,Y
 	INX
 	DEY
 	BPL loc_22_D71A
-	JSR sub_22_D9C3
+	JSR Reset_Main_Sub7_Sub1
 	INC $0441
 	LDA #$11
 	STA $0428
@@ -1971,10 +1971,10 @@ loc_22_D730:
 	LDA $6800,Y
 	AND #$80
 	BNE loc_22_D742
-	JSR sub_22_DABE
+	JSR Reset_Main_Sub7_Sub3
 	JMP loc_22_D745
 loc_22_D742:
-	JSR sub_22_DA06
+	JSR Reset_Main_Sub7_Sub2
 loc_22_D745:
 	DEC $0428
 	BPL loc_22_D74D
@@ -2021,14 +2021,14 @@ dat_22_D7B7:
 	.byte $B7, $B7, $B7, $B7
 dat_22_D7CB:
 	.byte $10, $0C, $08, $04, $00
-dat_22_D7D0:
+Reset_Main_Sub7_Data1:
 	.byte $00, $01, $01, $00, $06, $00, $07, $00, $00, $06, $01, $01, $07, $01, $00, $00
 	.byte $01, $00, $07, $04, $04, $06, $01, $01, $00, $04, $01, $00, $06, $00, $07, $04
 	.byte $00, $00, $01, $00, $00, $04, $01, $00, $06, $02, $07, $04, $00, $00, $02, $02
 	.byte $07, $02, $02, $06, $02, $01, $07, $04, $03, $03, $02, $02, $07, $02, $03, $06
 	.byte $03, $01, $00, $04, $01, $00, $06, $02, $07, $02, $03, $06, $03, $01, $00, $04
 	.byte $01, $00, $06, $02, $07, $04, $05, $05, $02, $02
-dat_22_D82A:
+Reset_Main_Sub7_Data2:
 	.byte $00, $00, $12, $24, $36, $36, $48
 dat_22_D831:
 	.byte $20, $20, $20, $20, $20, $20, $21, $21, $21, $21, $21, $21, $22, $22, $22, $22
@@ -2048,7 +2048,7 @@ dat_22_D88F:
 	.byte $7F, $BF, $FF, $7F, $7F, $AD, $3E, $04, $F0, $0B, $EE, $D3, $03, $A9, $0A, $8D
 	.byte $81, $06, $CE, $3E, $04, $AD, $34, $04
 	JSR JumpTable_Dispatch
-dat_22_D8AA:
+Reset_Main_Sub7_Table2:
 	.word loc_22_D8BE
 	.word loc_22_D8C5
 	.word loc_22_D904
@@ -2060,8 +2060,8 @@ dat_22_D8AA:
 	.word loc_22_D904
 	.word loc_22_D986
 loc_22_D8BE:
-	JSR sub_22_DC50
-	JSR sub_22_DCF0
+	JSR Reset_Main_Sub7_Sub6
+	JSR Reset_Main_Sub7_Sub7
 	RTS
 loc_22_D8C5:
 	LDY $0428
@@ -2072,7 +2072,7 @@ loc_22_D8C5:
 	STA $0436
 	LDA $0428
 	STA Temp_0A
-	JSR sub_22_DBC4
+	JSR Reset_Main_Sub7_Sub4
 	LDA #$00
 	STA $042D
 	INC $0434
@@ -2099,12 +2099,12 @@ loc_22_D904:
 loc_22_D90D:
 	LDA $0428
 	STA Temp_0A
-	JSR sub_22_DD57
+	JSR Reset_Main_Sub7_Sub8
 	DEC $0436
 	BPL loc_22_D925
 	LDA $0428
 	STA Temp_0A
-	JSR sub_22_DA06
+	JSR Reset_Main_Sub7_Sub2
 	INC $0434
 loc_22_D925:
 	LDA #$04
@@ -2112,7 +2112,7 @@ loc_22_D925:
 	RTS
 loc_22_D92B:
 	INC Effect42F_Active+1
-	JSR sub_22_DC0D
+	JSR Reset_Main_Sub7_Sub5
 	RTS
 loc_22_D932:
 	LDY $0428
@@ -2123,7 +2123,7 @@ loc_22_D932:
 	STA $0434
 	INC $073E
 	INC $043D
-	JSR sub_22_DDE0
+	JSR Reset_Main_Sub7_Sub9
 	LDA $073E
 	CMP #$07
 	BNE loc_22_D962
@@ -2185,7 +2185,7 @@ loc_22_D9C0:
 	INC Level_ExitRequest
 loc_22_D9C2:
 	RTS
-sub_22_D9C3:
+Reset_Main_Sub7_Sub1:
 	LDA #$02
 	STA Temp_0A
 loc_22_D9C7:
@@ -2221,10 +2221,10 @@ loc_22_D9E7:
 	DEC Temp_0A
 	BPL loc_22_D9C7
 	RTS
-sub_22_DA06:
+Reset_Main_Sub7_Sub2:
 	LDY #$1B
 loc_22_DA08:
-	LDA dat_22_DE02,Y
+	LDA Reset_Main_Sub7_Sub2_Data1,Y
 	STA PPU_Buffer,Y
 	DEY
 	BPL loc_22_DA08
@@ -2309,10 +2309,10 @@ loc_22_DA8E:
 	STA Sprite_RAM+52
 	STA Sprite_RAM+56
 	RTS
-sub_22_DABE:
+Reset_Main_Sub7_Sub3:
 	LDY #$1B
 loc_22_DAC0:
-	LDA dat_22_DE3B,Y
+	LDA Reset_Main_Sub7_Sub3_Data1,Y
 	STA PPU_Buffer,Y
 	DEY
 	BPL loc_22_DAC0
@@ -2435,10 +2435,10 @@ loc_22_DBB1:
 	LDA #$00
 	STA PPU_Buffer,Y
 	RTS
-sub_22_DBC4:
+Reset_Main_Sub7_Sub4:
 	LDY #$1C
 loc_22_DBC6:
-	LDA dat_22_DE1E,Y
+	LDA Reset_Main_Sub7_Sub4_Data1,Y
 	STA PPU_Buffer,Y
 	DEY
 	BPL loc_22_DBC6
@@ -2471,7 +2471,7 @@ loc_22_DBE6:
 	DEX
 	BPL loc_22_DBE6
 	RTS
-sub_22_DC0D:
+Reset_Main_Sub7_Sub5:
 	LDY $0428
 	LDA $6800,Y
 	ORA #$80
@@ -2503,7 +2503,7 @@ loc_22_DC3C:
 	ORA #$40
 	STA $6800,Y
 	RTS
-sub_22_DC50:
+Reset_Main_Sub7_Sub6:
 	LDA $042B
 	BEQ loc_22_DC59
 	DEC $042B
@@ -2584,7 +2584,7 @@ sub_22_DCD2:
 	INY
 	INX
 	RTS
-sub_22_DCF0:
+Reset_Main_Sub7_Sub7:
 	LDX $0428
 	LDA dat_22_D78E,X
 	STA $0426
@@ -2629,7 +2629,7 @@ loc_22_DD43:
 	BCC loc_22_DD43
 	STY $042C
 	RTS
-sub_22_DD57:
+Reset_Main_Sub7_Sub8:
 	LDX Temp_0A
 	LDA dat_22_D78E,X
 	CLC
@@ -2646,7 +2646,7 @@ loc_22_DD73:
 	LDA $0427
 	STA Sprite_RAM+4,Y
 	INY
-	JSR sub_22_DDCE
+	JSR Reset_Main_Sub7_Sub8_Sub1
 	STA Sprite_RAM+4,Y
 	INY
 	LDA #$00
@@ -2685,7 +2685,7 @@ loc_22_DDBD:
 	ORA #$40
 	STA Sprite_RAM+58
 	RTS
-sub_22_DDCE:
+Reset_Main_Sub7_Sub8_Sub1:
 	STX Temp_0A
 	LDX $0436
 	LDA dat_22_D7CB,X
@@ -2695,7 +2695,7 @@ sub_22_DDCE:
 	LDA dat_22_D7B7,X
 	LDX Temp_0A
 	RTS
-sub_22_DDE0:
+Reset_Main_Sub7_Sub9:
 	LDY $0428
 	LDA $6800,Y
 	AND #$0F
@@ -2713,13 +2713,13 @@ loc_22_DDF8:
 	STA Sound_RequestSFX6
 loc_22_DE01:
 	RTS
-dat_22_DE02:
+Reset_Main_Sub7_Sub2_Data1:
 	.byte $00, $00, $04, $64, $FE, $FE, $65, $00, $00, $04, $64, $00, $00, $65, $00, $00
 	.byte $04, $64, $00, $00, $65, $00, $00, $04, $64, $FE, $FE, $65
-dat_22_DE1E:
+Reset_Main_Sub7_Sub4_Data1:
 	.byte $00, $00, $04, $FF, $FF, $FF, $FF, $00, $00, $04, $FF, $FF, $FF, $FF, $00, $00
 	.byte $04, $FF, $FF, $FF, $FF, $00, $00, $04, $FF, $FF, $FF, $FF, $00
-dat_22_DE3B:
+Reset_Main_Sub7_Sub3_Data1:
 	.byte $00, $00, $04, $66, $FD, $FD, $67, $00, $00, $04, $66, $2E, $2F, $67, $00, $00
 	.byte $04, $66, $3E, $3F, $67, $00, $00, $04, $66, $FD, $FD, $67
 dat_22_DE57:

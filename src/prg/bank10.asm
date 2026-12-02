@@ -149,9 +149,8 @@ loc_10_C3F1:
 	ADC #$08
 	STA PPU_BufferLen
 	RTS
-sub_10_C41C:
+Reset_Main_Sub1:
 	LDA #$29
-dat_10_C41F = * + 1
 dat_10_C420 = * + 2
 	STA PPU_Buffer
 	LDA Scroll_X
@@ -339,7 +338,7 @@ Map_StartMusic_Table:
 loc_10_C58E:
 	LDA Map_State
 	JSR JumpTable_Dispatch
-dat_10_C594:
+Map_StartMusic_Table1:
 	.word loc_10_C59A
 	.word loc_10_C5DE
 	.word loc_10_C74E
@@ -2452,7 +2451,7 @@ sub_10_D684:
 	ADC #$01
 	STA TileMem_Ptr+1
 	RTS
-sub_10_D692:
+Reset_Main_Sub2:
 	LDX World_Current
 	LDA #$00
 	STA $7C29

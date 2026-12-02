@@ -331,13 +331,13 @@ loc_62_857A:
 	LDA #.bank(sub_12_A457)
 	STA Page_A000
 	JSR MapPage_A000
-	LDA #<sub_11_B778
+	LDA #<Reset_Main_Sub4
 	STA FarCall_Target
-	LDA #>sub_11_B778
+	LDA #>Reset_Main_Sub4
 	STA FarCall_Target+1
-	LDA #.bank(sub_11_B778)
+	LDA #.bank(Reset_Main_Sub4)
 	JSR FarCall_MapA000
-	JSR sub_10_D692
+	JSR Reset_Main_Sub2
 	JSR sub_12_A457
 	JSR Tileset_LoadThresholds
 	LDA $05D2
@@ -441,7 +441,7 @@ loc_62_867C:
 	CLC
 	ADC Temp_00
 	JSR DrawPPUString
-	JSR sub_10_C41C
+	JSR Reset_Main_Sub1
 	LDA #$00
 	JSR DrawPPUString
 	LDX World_Current
@@ -464,10 +464,10 @@ loc_62_86AE:
 	STA Scroll_Y
 	LDA #$C0
 	STA NMI_Mode
-	LDA #.bank(sub_11_B6D2)
+	LDA #.bank(Reset_Main_Sub3)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_11_B6D2
+	JSR Reset_Main_Sub3
 	LDA #$00
 	STA $7955
 	LDA #.bank(LoadLevelPalettes)
@@ -484,10 +484,10 @@ loc_62_86AE:
 loc_62_86EA:
 	JSR DrawPPUStringNow
 	JSR Sprites_HideAll
-	LDA #.bank(sub_11_B6D2)
+	LDA #.bank(Reset_Main_Sub3)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_11_B6D2
+	JSR Reset_Main_Sub3
 	LDA StatusBar_Step
 	BNE loc_62_8705
 	LDA $05D2
@@ -742,7 +742,7 @@ loc_62_8904:
 	TAX
 	LDA Layout_B14_Ptrs,X
 	STA Level_LayoutPtr
-	LDA Layout_B14_Ptrs+1,X
+	LDA Reset_Main_Data1,X
 	STA Level_LayoutPtr+1
 	JMP loc_62_8933
 loc_62_891E:
@@ -878,7 +878,7 @@ loc_62_8A21:
 	STY CHRBank_Regs+5
 	LDA #$00
 	STA MMC3_MIRRORING
-	JSR sub_22_D630
+	JSR Reset_Main_Sub6
 	JSR sub_22_CF37
 	LDA #$07
 	JSR DrawPPUString
@@ -939,7 +939,7 @@ loc_62_8AA5:
 	LDA #$0D
 	JSR DrawPPUString
 loc_62_8AC9:
-	JSR sub_22_D700
+	JSR Reset_Main_Sub7
 	LDA $5E
 	JSR DrawPPUString
 	LDA $0441
@@ -1024,10 +1024,10 @@ loc_62_8B77:
 	LDA #$19
 	STA Page_C000
 loc_62_8B95:
-	LDA #.bank(sub_26_B4FD)
+	LDA #.bank(Reset_Main_Sub8)
 	STA Page_A000
 	JSR MapPage_Both
-	JSR sub_26_B4FD
+	JSR Reset_Main_Sub8
 	LDX Player_Current
 	LDA $073A
 	BNE loc_62_8BD1
@@ -1064,7 +1064,7 @@ loc_62_8BDC:
 	LDA Level_Tileset
 	CMP #$13
 	BNE loc_62_8BFE
-	LDA #.bank(sub_22_CC85)
+	LDA #.bank(Reset_Main_Sub5)
 	STA Page_C000
 	JSR MapPage_Both
 loc_62_8BFE:
@@ -1144,7 +1144,7 @@ loc_62_8C97:
 	LDA $0442
 	CMP #$07
 	BNE loc_62_8CB2
-	JSR sub_22_CC85
+	JSR Reset_Main_Sub5
 loc_62_8CB2:
 	SEC
 	SBC #$03
@@ -1334,10 +1334,10 @@ loc_62_8E05:
 	JSR Level_UpdateExtras
 	LDA $0576
 	BEQ loc_62_8E4F
-	LDA #.bank(sub_09_B8A6)
+	LDA #.bank(Level_CallPause_Sub1)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_09_B8A6
+	JSR Level_CallPause_Sub1
 loc_62_8E4F:
 	LDA Level_ExitRequest
 	BEQ loc_62_8E60
@@ -1452,10 +1452,10 @@ loc_62_8F2A:
 	JSR MapPage_A000
 	JSR Map_RestorePlayers
 	JSR sub_11_B4D8
-	LDA #.bank(sub_27_A980)
+	LDA #.bank(MapTitleScreenBanks_Sub2)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_27_A980
+	JSR MapTitleScreenBanks_Sub2
 	LDA #$EF
 	STA Scroll_Y
 	LDA #$00
@@ -1470,12 +1470,12 @@ loc_62_8F2A:
 	JSR sub_26_AB9C
 	LDA #$5E
 	STA CHRBank_Regs+1
-	LDA #.bank(sub_27_A000)
+	LDA #.bank(MapTitleScreenBanks_Sub1)
 	STA Page_A000
 	JSR MapPage_A000
 loc_62_8F88:
 	JSR DrawPPUStringNow
-	JSR sub_27_A000
+	JSR MapTitleScreenBanks_Sub1
 	LDA Level_ExitRequest
 	BEQ loc_62_8F88
 	LDY #$06
@@ -1847,7 +1847,7 @@ loc_62_9281:
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_AB9C
-	LDA #.bank(sub_09_A12C)
+	LDA #.bank(Level_UpdateCHRBanks_Sub1)
 	STA Page_A000
 	JSR MapPage_A000
 loc_62_92CF:
@@ -1862,7 +1862,7 @@ loc_62_92CF:
 	STA $04EB
 loc_62_92E6:
 	JSR Sprites_HideAll
-	JSR sub_09_A12C
+	JSR Level_UpdateCHRBanks_Sub1
 	LDA a:Level_ExitRequest
 	BEQ loc_62_92CF
 	LDA #.bank(sub_26_ABF2)

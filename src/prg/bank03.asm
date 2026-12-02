@@ -615,7 +615,7 @@ loc_03_A627:
 loc_03_A630:
 	RTS
 Obj_68_Sub1:
-	JSR sub_03_B385
+	JSR Object_FaceMotion
 	LDA Objects_Frame,X
 	CMP #$02
 	BCC loc_03_A643
@@ -743,7 +743,7 @@ Obj_50_Main:
 	JSR Object_Draw
 	LDA Objects_Frozen
 	BNE loc_03_A732
-	JSR sub_03_B385
+	JSR Object_FaceMotion
 loc_03_A727:
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
@@ -2128,7 +2128,7 @@ Obj_64_Init:
 	STA Objects_XVel,X
 Obj_64_Main:
 	JSR Object_DeleteIfOffscreen
-	JSR sub_03_B385
+	JSR Object_FaceMotion
 	JSR Object_Draw
 	LDA Objects_Frozen
 	BNE loc_03_B223
@@ -2340,7 +2340,8 @@ loc_03_B345:
 	DEC Temp_00
 	BPL loc_03_B345
 	RTS
-sub_03_B385:
+; Flips the sprite to face the way the object moves (unchanged when still).
+Object_FaceMotion:
 	LDA Objects_SpriteAttr,X
 	AND #$BF
 	LDY Objects_XVel,X
@@ -2941,7 +2942,7 @@ loc_03_B7B5:
 	JMP loc_03_B7C0
 loc_03_B7C0:
 	JMP loc_03_B44D
-	JSR sub_03_B385
+	JSR Object_FaceMotion
 Objects_SharedSub69:
 	LDA Objects_Var5,X
 	BEQ loc_03_B7DD
@@ -2952,7 +2953,7 @@ Objects_SharedSub69:
 	JMP loc_03_B559
 loc_03_B7D4:
 	JSR JumpTable_Dispatch
-dat_03_B7D7:
+Objects_SharedSub69_Table1:
 	.word loc_03_B7DD
 	.word loc_03_B804
 	.word loc_03_B817
@@ -2987,7 +2988,7 @@ loc_03_B811:
 	PLA
 	JMP loc_03_B44D
 ; No caller found.
-sub_03_B816:
+Unused_Rts_03_B816:
 	RTS
 loc_03_B817:
 	LDA Objects_Timer2,X
@@ -3998,7 +3999,7 @@ loc_03_BF99:
 loc_03_BFC4:
 	RTS
 ; No caller found.
-sub_03_BFC5:
+Unused_03_BFC5:
 	LDA $799C
 	CMP #$04
 	BNE loc_03_BFE0

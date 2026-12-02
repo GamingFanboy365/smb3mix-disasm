@@ -1108,9 +1108,9 @@ loc_05_A94C:
 	BCS loc_05_A91F
 loc_05_A968:
 	RTS
-Objects_SharedData79:
+Objects_SharedData82:
 	.byte $0B, $05
-Objects_SharedData80:
+Objects_SharedData83:
 	.byte $0B, $0E
 Obj_A0_Sub1:
 	LDY #$00
@@ -1150,13 +1150,13 @@ Objects_SharedSub80:
 	INX
 loc_05_A9B1:
 	LDY Temp_00
-	LDA Objects_SharedData79,X
+	LDA Objects_SharedData82,X
 	LSR Temp_05
 	BCC loc_05_A9BD
 	JSR Math_Negate
 loc_05_A9BD:
 	STA ExtraObj_XVel,Y
-	LDA Objects_SharedData80,X
+	LDA Objects_SharedData83,X
 	LSR Temp_06
 	BCC loc_05_A9CA
 	JSR Math_Negate
@@ -2381,10 +2381,10 @@ loc_05_B292:
 	STA Objects_Var1,X
 loc_05_B2A3:
 	RTS
-Objects_SharedData81:
+Objects_SharedData84:
 	.byte $18, $18, $17, $17, $16, $15, $14, $13, $11, $0F, $0D, $0B, $09, $07, $05, $02
 	.byte $00
-Objects_SharedData82:
+Objects_SharedData85:
 	.byte $00, $01, $01, $02, $FF, $FF, $FE, $00, $FF, $FF, $FE, $01, $01, $02
 Obj_90_Data1:
 	.byte $01, $FF
@@ -2559,7 +2559,7 @@ loc_05_B3D8:
 	AND #$03
 	BNE loc_05_B3F2
 loc_05_B3E2:
-	LDA Objects_SharedData82,Y
+	LDA Objects_SharedData85,Y
 	LDY Player_YVel
 	BPL loc_05_B3ED
 	JSR Math_Negate
@@ -2671,7 +2671,7 @@ Objects_SharedSub84:
 	LDA $C6,X
 	AND #$0F
 	TAY
-	LDA Objects_SharedData81,Y
+	LDA Objects_SharedData84,Y
 	STA Temp_09
 	TYA
 	EOR #$FF
@@ -2679,7 +2679,7 @@ Objects_SharedSub84:
 	CLC
 	ADC #$01
 	TAY
-	LDA Objects_SharedData81,Y
+	LDA Objects_SharedData84,Y
 	STA Temp_08
 	LDA $C6,X
 	AND #$10
@@ -2832,7 +2832,7 @@ loc_05_B5B5:
 	CMP #$C2
 	BCS loc_05_B5C3
 	LDA Temp_0C
-	AND Objects_SharedData85,X
+	AND Objects_SharedData88,X
 	BEQ loc_05_B5CA
 loc_05_B5C3:
 	LDA #$F8
@@ -2884,11 +2884,11 @@ loc_05_B603:
 	STA $C6,X
 loc_05_B60A:
 	RTS
-Objects_SharedData83:
+Objects_SharedData86:
 	.byte $05, $03, $01, $01, $03, $05
-Objects_SharedData84:
+Objects_SharedData87:
 	.byte $80, $40, $20, $10, $08, $04, $02
-Objects_SharedData85:
+Objects_SharedData88:
 	.byte $80, $40, $20, $02, $04, $08, $10
 Objects_SharedSub88:
 	LDA #$00
@@ -2919,12 +2919,12 @@ loc_05_B644:
 	LDA Temp_0A
 	SBC Scroll_XHi
 	BEQ loc_05_B655
-	LDA Objects_SharedData84,Y
+	LDA Objects_SharedData87,Y
 	ORA Temp_0C
 	STA Temp_0C
 loc_05_B655:
 	STX Temp_0E
-	LDX Objects_SharedData83,Y
+	LDX Objects_SharedData86,Y
 	LDA Temp_00,X
 	PHA
 	CLC
@@ -3551,7 +3551,7 @@ loc_05_BA80:
 loc_05_BAB0:
 	RTS
 ; No caller found.
-sub_05_BAB1:
+Unused_Rts_05_BAB1:
 	RTS
 loc_05_BAB2:
 	LDY $7C1D

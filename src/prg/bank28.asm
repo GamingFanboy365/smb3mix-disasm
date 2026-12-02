@@ -74,6 +74,7 @@ loc_28_A083:
 	STA Sound_RequestSFX6
 MusicB_SegmentPtrs = * + 2
 	STA Sound_Pause
+Sound_Update_Sub1_Data1:
 	RTS
 	.word MusicSegB_001
 	.word MusicSegB_002

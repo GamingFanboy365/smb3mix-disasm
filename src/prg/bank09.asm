@@ -142,7 +142,7 @@ loc_09_A10D:
 	PLA
 	TAX
 	RTS
-sub_09_A12C:
+Level_UpdateCHRBanks_Sub1:
 	LDX Player_Current
 	LDA Pad_Pressed,X
 	AND #$10
@@ -186,10 +186,10 @@ loc_09_A171:
 loc_09_A17A:
 	LDA a:Player_XHi
 	JSR JumpTable_Dispatch
-dat_09_A180:
+Level_UpdateCHRBanks_Sub1_Table1:
 	.word loc_09_A190
 	.word loc_09_A256
-dat_09_A184:
+Level_UpdateCHRBanks_Sub1_Data1:
 	.byte $00, $01, $02, $00, $03, $04, $05, $00, $00, $01, $05, $00
 loc_09_A190:
 	LDY #$00
@@ -206,11 +206,11 @@ loc_09_A194:
 	STA $692D
 	INC a:Player_XHi
 	LDY $0478
-	LDA dat_09_A184,Y
+	LDA Level_UpdateCHRBanks_Sub1_Data1,Y
 	STA $699C
 	TYA
 	JSR JumpTable_Dispatch
-dat_09_A1B9:
+Level_UpdateCHRBanks_Sub1_Table2:
 	.word loc_09_A1D1
 	.word loc_09_A1D1
 	.word loc_09_A1D1
@@ -225,9 +225,9 @@ dat_09_A1B9:
 	.word loc_09_A1EE
 loc_09_A1D1:
 	RTS
-dat_09_A1D2:
+Level_UpdateCHRBanks_Sub1_Data2:
 	.byte $44, $34, $54, $A4, $C4, $B4, $14, $34, $54, $A4, $C4, $E4, $24, $D4
-dat_09_A1E0:
+Level_UpdateCHRBanks_Sub1_Data3:
 	.byte $C0, $20, $20, $20, $20, $C0, $70, $70, $70, $70, $70, $70, $C0, $C0
 loc_09_A1EE:
 	LDX #$0D
@@ -243,9 +243,9 @@ loc_09_A1F0:
 loc_09_A1FE:
 	JSR sub_09_A21C
 	TAY
-	LDA dat_09_A1D2,Y
+	LDA Level_UpdateCHRBanks_Sub1_Data2,Y
 	STA $682B,X
-	LDA dat_09_A1E0,Y
+	LDA Level_UpdateCHRBanks_Sub1_Data3,Y
 	STA $681A,X
 	LDA #$01
 	STA $6809,X
@@ -3117,7 +3117,7 @@ loc_09_B895:
 	STA $692F
 	RTS
 	.byte $80, $B7, $85, $00, $A5, $AB, $A4
-sub_09_B8A6:
+Level_CallPause_Sub1:
 	LDA $0542
 	ORA $053F
 	ORA Objects_Frozen
@@ -3137,7 +3137,7 @@ loc_09_B8BD:
 loc_09_B8C8:
 	LDA $799C
 	JSR JumpTable_Dispatch
-dat_09_B8CE:
+Level_CallPause_Sub1_Table1:
 	.word loc_09_BB5A
 	.word loc_09_BB5A
 	.word loc_09_BE66

@@ -293,7 +293,7 @@ loc_63_E457:
 	TAY
 	LDA MusicB_SegmentPtrs,Y
 	STA Temp_00
-	LDA MusicB_SegmentPtrs+1,Y
+	LDA Sound_Update_Sub1_Data1,Y
 	STA Temp_01
 	LDA #$00
 	TAY
@@ -1098,7 +1098,7 @@ NMI_Gameplay:
 	STA MMC3_BANK_DATA
 	JSR sub_26_B2DA
 	JSR sub_26_B291
-	JSR sub_26_B3E4
+	JSR NMI_Gameplay_Sub3
 	JSR MMC3_RestorePages
 	LDA $5E
 	BNE loc_63_F517
@@ -1178,7 +1178,7 @@ loc_63_F58D:
 	STA MMC3_BANK_DATA
 	JSR sub_26_B38D
 	JSR sub_26_B291
-	JSR sub_26_B3E4
+	JSR NMI_Gameplay_Sub3
 	JSR MMC3_RestorePages
 	LDA $5E
 	BNE loc_63_F5C3
@@ -1224,10 +1224,10 @@ loc_63_F604:
 	BEQ loc_63_F625
 	CMP #$01
 	BNE loc_63_F622
-	JSR sub_26_AC19
+	JSR NMI_Gameplay_Sub1
 	JMP loc_63_F625
 loc_63_F622:
-	JSR sub_26_AD39
+	JSR NMI_Gameplay_Sub2
 loc_63_F625:
 	LDA PPUSTATUS
 	LDA $13
@@ -1277,7 +1277,7 @@ loc_63_F676:
 	STA MMC3_BANK_DATA
 	JSR sub_26_B2DA
 	JSR sub_26_B291
-	JSR sub_26_B3E4
+	JSR NMI_Gameplay_Sub3
 	JSR MMC3_RestorePages
 	LDA $5E
 	BNE loc_63_F6AC
@@ -1769,9 +1769,9 @@ loc_63_FA50:
 	LDA #$00
 	STA $0378
 	JMP loc_63_F8A6
-dat_63_FAD2:
+IRQ_Gameplay_Data1:
 	.byte $02, $02, $02, $06
-dat_63_FAD6:
+IRQ_Gameplay_Data2:
 	.byte $34, $34, $34, $00
 loc_63_FADA:
 	STA MMC3_IRQ_DISABLE
@@ -1779,11 +1779,11 @@ loc_63_FADA:
 	LDY $0378
 	CPY #$03
 	BEQ loc_63_FAF0
-	LDA dat_63_FAD6,Y
+	LDA IRQ_Gameplay_Data2,Y
 	STA MMC3_IRQ_LATCH
 	STA MMC3_IRQ_ENABLE
 loc_63_FAF0:
-	LDX dat_63_FAD2,Y
+	LDX IRQ_Gameplay_Data1,Y
 loc_63_FAF3:
 	NOP
 	DEX

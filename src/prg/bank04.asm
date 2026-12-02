@@ -108,8 +108,8 @@ ObjGroup4_Attr5:
 	.byte $57, $57, $57, $57, $65, $73, $81, $81, $81, $03, $93, $93, $89, $89, $3B, $3B
 	.byte $47, $33, $3B, $33, $57, $D5, $D5, $AD, $9F, $A5, $B9, $C9, $93, $0F, $15, $15
 	.byte $1B, $21, $ED, $2D
-sub_04_A1B0:
-dat_04_A1B1 = * + 1
+ObjGroup4_Jump:
+Objects_SharedData75 = * + 1
 	JMP loc_04_B349
 	.byte $BB, $BD, $BB, $BF, $F3, $F5, $B9, $BB, $B9, $BB, $B9, $BB, $91, $93, $9D, $9F
 	.byte $9D, $9F, $81, $83, $85, $87, $81, $83, $8D, $8F, $89, $8B, $89, $8B, $9D, $9F
@@ -218,7 +218,7 @@ loc_04_A33B:
 loc_04_A350:
 	JMP Object_Draw
 ; No caller found.
-sub_04_A353:
+Unused_Rts_04_A353:
 	RTS
 Obj_75_Sub1:
 	JSR ExtraObj_FindSlot
@@ -255,7 +255,7 @@ loc_04_A399:
 	LDA Random_Bytes+1,X
 	STA Objects_Var7,X
 	RTS
-Objects_SharedData75:
+Objects_SharedData76:
 	.byte $40, $00
 Obj_82_Main:
 	JSR Object_DeleteIfOffscreen
@@ -273,7 +273,7 @@ loc_04_A3BB:
 	AND #$0F
 	BNE loc_04_A3CA
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData75,Y
+	LDA Objects_SharedData76,Y
 	STA Objects_SpriteAttr,X
 loc_04_A3CA:
 	LDA Objects_Var1,X
@@ -430,8 +430,8 @@ loc_04_A4CB:
 	PLA
 	STA Objects_Y,X
 	JSR Object_CalcScreenPos
-	JMP sub_04_ABC3
-Objects_SharedData76:
+	JMP Object_InteractOrStand
+Objects_SharedData77:
 	.byte $12, $EE
 Objects_SharedSub76:
 	LDA Objects_OffscreenH,X
@@ -454,7 +454,7 @@ loc_04_A4FF:
 	STA ExtraObj_XVel,Y
 	STY Temp_00
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData76,Y
+	LDA Objects_SharedData77,Y
 	LDY Temp_00
 	STA ExtraObj_YVel,Y
 	LDA #$00
@@ -544,7 +544,7 @@ loc_04_A5B7:
 	AND #$01
 	STA Objects_Frame,X
 	JSR Objects_SharedSub78
-	JMP sub_04_B6CB
+	JMP Object_DrawOffsetB
 Obj_87_Init:
 	LDA Random_Bytes+1,X
 	STA Objects_Var7,X
@@ -920,9 +920,9 @@ loc_04_A870:
 	JSR Object_LandOnFloor
 loc_04_A882:
 	RTS
-dat_04_A883:
+Objects_SharedData78:
 	.byte $20, $80
-dat_04_A885:
+Objects_SharedData79:
 	.byte $10, $00
 Obj_86_Sub1:
 	LDA Objects_X,X
@@ -956,11 +956,11 @@ loc_04_A8AA:
 	INY
 loc_04_A8C0:
 	LDA Object_LastCollision
-	AND dat_04_A883,Y
+	AND Objects_SharedData78,Y
 	BNE loc_04_A92A
 	LDA Objects_ScreenX,X
 	CLC
-	ADC dat_04_A885,Y
+	ADC Objects_SharedData79,Y
 	STA Temp_01
 	LDY Objects_SpriteOffset,X
 	LDA Temp_01
@@ -1059,7 +1059,7 @@ loc_04_A988:
 	BEQ loc_04_A991
 	JSR Object_TurnAround
 loc_04_A991:
-	JSR sub_04_B6C5
+	JSR Object_DrawOffsetA
 	LDA Sprite_RAM+6,Y
 	ORA #$80
 	STA Sprite_RAM+6,Y
@@ -1176,7 +1176,7 @@ loc_04_AA60:
 	PLA
 	STA Objects_XVel,X
 loc_04_AA74:
-	JSR sub_04_B6C5
+	JSR Object_DrawOffsetA
 	LDA #$F6
 	STA Temp_00
 	LDA Objects_Timer,X
@@ -1345,16 +1345,16 @@ loc_04_ABB8:
 loc_04_ABBA:
 	LDA Objects_Collision,X
 	AND #$03
-	BEQ sub_04_ABC3
+	BEQ Object_InteractOrStand
 	JSR Object_FlipH
-sub_04_ABC3:
+Object_InteractOrStand:
 	LDA Objects_ID,X
 	CMP #$8A
 	BEQ loc_04_ABCE
 	CMP #$8B
 	BNE loc_04_ABD3
 loc_04_ABCE:
-	JSR sub_04_BC2D
+	JSR Object_StandOnTest
 	BCS loc_04_ABD6
 loc_04_ABD3:
 	JMP Object_PlayerInteract
@@ -1369,7 +1369,7 @@ loc_04_ABD6:
 loc_04_ABE7:
 	RTS
 Objects_SharedSub77:
-	JSR sub_04_B6C5
+	JSR Object_DrawOffsetA
 	LDY Objects_SpriteOffset,X
 	LDA Sprite_RAM,Y
 	CMP #$F8
@@ -1430,7 +1430,7 @@ loc_04_AC56:
 	TYA
 	STA Objects_Frame,X
 	JSR Objects_SharedSub77
-	JSR sub_04_ABC3
+	JSR Object_InteractOrStand
 	LDA Objects_Var2,X
 	JSR JumpTable_Dispatch
 Obj_74_Main_Table:
@@ -1594,7 +1594,7 @@ loc_04_AD87:
 loc_04_AD96:
 	STA Objects_Frame,X
 	JSR Objects_SharedSub78
-	JMP sub_04_B6CB
+	JMP Object_DrawOffsetB
 Obj_8F_Main_Data1:
 	.byte $01, $FF
 Obj_8F_Main_Data2:
@@ -1620,7 +1620,7 @@ loc_04_ADC5:
 	LDA Objects_ID,X
 	CMP #$8F
 	BEQ loc_04_AE2B
-	JMP sub_04_B6CB
+	JMP Object_DrawOffsetB
 loc_04_ADCF:
 	JSR Objects_SharedSub13
 	LDA Objects_Frozen
@@ -1779,7 +1779,7 @@ loc_04_AEFB:
 	DEC Objects_Var1,X
 	LDA #$03
 	STA Objects_Frame,X
-	JSR sub_04_B6C5
+	JSR Object_DrawOffsetA
 	JMP loc_04_AF3B
 loc_04_AF0C:
 	LDA #$00
@@ -1789,7 +1789,7 @@ loc_04_AF0C:
 	CLC
 	ADC #$08
 	STA Objects_SpriteOffset,X
-	JSR sub_04_B6CB
+	JSR Object_DrawOffsetB
 	LDA Objects_Var7,X
 	BEQ loc_04_AF36
 	LDY Objects_SpriteOffset,X
@@ -1834,7 +1834,7 @@ Obj_77_Init:
 	STA $7BF9,X
 	RTS
 Obj_6D_Main:
-	JSR sub_04_BCEE
+	JSR Object_Check799C
 	JSR Object_DeleteIfOffscreen
 	LDA Objects_Var1,X
 	LSR A
@@ -1842,11 +1842,11 @@ Obj_6D_Main:
 	LSR A
 	AND #$01
 	STA Objects_Frame,X
-	JSR sub_04_B1EE
+	JSR Object_DrawMaybeBehind
 	LDA Objects_Frozen
 	BNE loc_04_AFC6
 	INC Objects_Var1,X
-	JSR sub_04_B158
+	JSR Object_SkipOddFrame
 	LDA #$08
 	LDY Objects_SpriteAttr,X
 	BNE loc_04_AF99
@@ -1875,14 +1875,14 @@ loc_04_AFBF:
 loc_04_AFC3:
 	JSR Object_LandOnFloor
 loc_04_AFC6:
-	JMP sub_04_ABC3
-Objects_SharedData77:
+	JMP Object_InteractOrStand
+Objects_SharedData80:
 	.byte $01, $FF
-Objects_SharedData78:
+Objects_SharedData81:
 	.byte $10, $F0
 Obj_80_Main:
 	JSR Objects_SharedSub15
-	JSR sub_04_B23C
+	JSR Object_DrawLower
 	LDA Objects_Frozen
 	BNE loc_04_B01F
 	LDY #$40
@@ -1914,9 +1914,9 @@ loc_04_AFE5:
 	TAY
 	LDA Objects_XVel,X
 	CLC
-	ADC Objects_SharedData77,Y
+	ADC Objects_SharedData80,Y
 	STA Objects_XVel,X
-	CMP Objects_SharedData78,Y
+	CMP Objects_SharedData81,Y
 	BNE loc_04_B01F
 	INC Objects_Var3,X
 	LDA #$30
@@ -1932,7 +1932,7 @@ loc_04_B029:
 	JMP Object_PlayerContact
 Obj_6F_Main:
 	JSR Object_DeleteIfOffscreen
-	JSR sub_04_B23C
+	JSR Object_DrawLower
 	LDA Objects_Frozen
 	BNE loc_04_B06F
 	INC Objects_Var1,X
@@ -1954,9 +1954,9 @@ Obj_6F_Main:
 	TAY
 	LDA Objects_YVel,X
 	CLC
-	ADC Objects_SharedData77,Y
+	ADC Objects_SharedData80,Y
 	STA Objects_YVel,X
-	CMP Objects_SharedData78,Y
+	CMP Objects_SharedData81,Y
 	BNE loc_04_B06F
 	INC Objects_Var3,X
 	LDA #$30
@@ -1971,11 +1971,11 @@ Goomba_Main_Data2:
 	.byte $F8, $08, $FA, $06, $FB, $05, $F0, $10, $F4, $0C, $F7, $09
 ; Objects $6C and $72 (the Goomba).
 Goomba_Main:
-	JSR sub_04_BCEE
+	JSR Object_Check799C
 	JSR Object_DeleteIfOffscreen
 	LDA Objects_Frozen
 	BEQ loc_04_B095
-	JMP sub_04_B1EE
+	JMP Object_DrawMaybeBehind
 loc_04_B095:
 	LDA Objects_SpriteAttr,X
 	ASL A
@@ -2021,14 +2021,14 @@ loc_04_B0D8:
 	DEC Objects_Var5,X
 	JSR Object_MoveX
 	INC Objects_Var1,X
-	JSR sub_04_B1EE
+	JSR Object_DrawMaybeBehind
 	JMP Object_PlayerContact
 loc_04_B0EB:
-	JSR sub_04_B1EE
+	JSR Object_DrawMaybeBehind
 	JSR Object_MoveXY
 	LDA $07A6
 	STA Objects_Var7+5,X
-	JSR sub_04_B158
+	JSR Object_SkipOddFrame
 	LDY $07A6
 	INY
 	INY
@@ -2078,11 +2078,11 @@ loc_04_B14B:
 	BEQ loc_04_B154
 	JSR Object_FlipH
 loc_04_B154:
-	JMP sub_04_ABC3
+	JMP Object_InteractOrStand
 ; No caller found.
-sub_04_B157:
+Unused_Rts_04_B157:
 	RTS
-sub_04_B158:
+Object_SkipOddFrame:
 	TXA
 	CLC
 	ADC Frame_Counter
@@ -2158,31 +2158,32 @@ loc_04_B1E0:
 	LDX Object_Slot
 loc_04_B1E5:
 	RTS
-dat_04_B1E6:
+Object_DrawLower_Data1:
 	.byte $06, $05
-dat_04_B1E8:
+Object_DrawLower_Data2:
 	.byte $C7
-dat_04_B1E9:
+Object_DrawLower_Data3:
 	.byte $C9, $C7, $F9, $FB, $F9
-sub_04_B1EE:
+; Draws behind the background while Objects_Var5 is set.
+Object_DrawMaybeBehind:
 	LDA Objects_Var5,X
-	BEQ sub_04_B204
+	BEQ Object_DrawSpecial
 	LDA Objects_SpriteAttr,X
 	PHA
 	ORA #$20
 	STA Objects_SpriteAttr,X
-	JSR sub_04_B204
+	JSR Object_DrawSpecial
 	PLA
 	STA Objects_SpriteAttr,X
 	RTS
-sub_04_B204:
+Object_DrawSpecial:
 	LDA Objects_ID,X
 	CMP #$2B
 	BEQ loc_04_B1E5
 	CMP #$85
 	BEQ loc_04_B226
 	CMP #$70
-	BCC sub_04_B23C
+	BCC Object_DrawLower
 	CMP #$8A
 	BEQ loc_04_B226
 	CMP #$8B
@@ -2191,28 +2192,28 @@ sub_04_B204:
 	BEQ loc_04_B229
 	CMP #$7A
 	BCC loc_04_B22C
-	JMP sub_04_A1B0
+	JMP ObjGroup4_Jump
 loc_04_B226:
 	JMP Object_Draw
 loc_04_B229:
-	JMP sub_04_B6C5
+	JMP Object_DrawOffsetA
 loc_04_B22C:
 	LDY Object_GroupIndex
 	LDA ObjGroup4_Attr3,Y
 	AND #$10
 	BNE loc_04_B239
-	JMP sub_04_B6CB
+	JMP Object_DrawOffsetB
 loc_04_B239:
-	JMP sub_04_B6C5
-sub_04_B23C:
+	JMP Object_DrawOffsetA
+Object_DrawLower:
 	LDA Objects_SpriteOffset,X
 	CLC
 	ADC #$08
 	STA Objects_SpriteOffset,X
 	LDY Objects_Frame,X
-	LDA dat_04_B1E6,Y
+	LDA Object_DrawLower_Data1,Y
 	TAY
-	JSR sub_04_B6CD
+	JSR Object_DrawOffsetC
 	NOP
 	LDA Objects_SpriteAttr,X
 	STA Temp_01
@@ -2335,16 +2336,16 @@ loc_04_B333:
 	BEQ loc_04_B33A
 	INX
 loc_04_B33A:
-	LDA dat_04_B1E8,X
+	LDA Object_DrawLower_Data2,X
 	STA Sprite_RAM+9,Y
-	LDA dat_04_B1E9,X
+	LDA Object_DrawLower_Data3,X
 	STA Sprite_RAM+13,Y
 	LDX Object_Slot
 	RTS
 loc_04_B349:
 	LDA Objects_ID,X
 	CMP #$7C
-	BNE sub_04_B36D
+	BNE Object_DrawShifted
 	LDA Objects_SpriteAttr,X
 	PHA
 	AND #$BF
@@ -2357,11 +2358,11 @@ loc_04_B349:
 	ASL A
 	ORA Temp_00
 	STA Objects_SpriteAttr,X
-	JSR sub_04_B36D
+	JSR Object_DrawShifted
 	PLA
 	STA Objects_SpriteAttr,X
 	RTS
-sub_04_B36D:
+Object_DrawShifted:
 	LDA Objects_X,X
 	PHA
 	LDA Objects_XHi,X
@@ -2409,7 +2410,7 @@ loc_04_B3A4:
 	INY
 loc_04_B3C0:
 	LDA Object_LastCollision
-	AND dat_04_A883,Y
+	AND Objects_SharedData78,Y
 	BNE loc_04_B421
 	SEC
 	LDA Objects_Timer3,X
@@ -2419,7 +2420,7 @@ loc_04_B3CF:
 	LDA Objects_ScreenX,X
 	SBC #$00
 	CLC
-	ADC dat_04_A885,Y
+	ADC Objects_SharedData79,Y
 	STA Temp_01
 	LDY Objects_SpriteOffset,X
 	LDA Temp_01
@@ -2694,11 +2695,11 @@ loc_04_B5CA:
 	INY
 loc_04_B5E0:
 	LDA Object_LastCollision
-	AND dat_04_A883,Y
+	AND Objects_SharedData78,Y
 	BNE loc_04_B647
 	LDA Objects_ScreenX,X
 	CLC
-	ADC dat_04_A885,Y
+	ADC Objects_SharedData79,Y
 	STA Temp_01
 	LDY Objects_SpriteOffset,X
 	LDA Temp_01
@@ -2744,7 +2745,7 @@ loc_04_B631:
 loc_04_B647:
 	RTS
 ; No caller found.
-sub_04_B648:
+Unused_04_B648:
 	STA Temp_01
 	TXA
 	PHA
@@ -2825,13 +2826,13 @@ loc_04_B6C0:
 	PLA
 	TAX
 	RTS
-sub_04_B6C5:
+Object_DrawOffsetA:
 	LDY #$00
 	LDA #$80
 	BNE loc_04_B6CF
-sub_04_B6CB:
+Object_DrawOffsetB:
 	LDY #$00
-sub_04_B6CD:
+Object_DrawOffsetC:
 	LDA #$00
 loc_04_B6CF:
 	STA Temp_08
@@ -2883,16 +2884,16 @@ loc_04_B721:
 	CLC
 	ADC ObjGroup4_Attr5,X
 	TAX
-	LDA sub_04_A1B0,X
+	LDA ObjGroup4_Jump,X
 	BIT Temp_00
 	BVS loc_04_B743
 	STA Sprite_RAM+1,Y
-	LDA dat_04_A1B1,X
+	LDA Objects_SharedData75,X
 	STA Sprite_RAM+5,Y
 	JMP loc_04_B74C
 loc_04_B743:
 	STA Sprite_RAM+5,Y
-	LDA dat_04_A1B1,X
+	LDA Objects_SharedData75,X
 	STA Sprite_RAM+1,Y
 loc_04_B74C:
 	LDX Object_Slot
@@ -2933,7 +2934,7 @@ Obj_89_Init:
 	STA Objects_Var4,X
 	RTS
 ; No caller found.
-sub_04_B7A0:
+Unused_04_B7A0:
 	LDY #$01
 loc_04_B7A2:
 	LDA $0691,Y
@@ -3273,7 +3274,7 @@ loc_04_B9F9:
 loc_04_B9FE:
 	RTS
 Obj_89_Sub2:
-	JSR sub_04_B6CB
+	JSR Object_DrawOffsetB
 	CLC
 	TYA
 	ADC #$14
@@ -3548,8 +3549,8 @@ loc_04_BC16:
 	EOR #$01
 	STA Objects_Frame,X
 loc_04_BC2A:
-	JMP sub_04_B6CB
-sub_04_BC2D:
+	JMP Object_DrawOffsetB
+Object_StandOnTest:
 	JSR Object_HitTestPlayer1
 	BCC loc_04_BC44
 	LDA Player_ScreenY
@@ -3559,14 +3560,15 @@ sub_04_BC2D:
 	BCS loc_04_BC44
 	LDA Player_YVel
 	BMI loc_04_BC42
-	JSR sub_04_BC46
+	JSR Player_StandOnObject
 loc_04_BC42:
 	SEC
 	RTS
 loc_04_BC44:
 	CLC
 	RTS
-sub_04_BC46:
+; Puts the player on top of the object (landed).
+Player_StandOnObject:
 	LDA Objects_Y,X
 	SEC
 	SBC #$1C
@@ -3599,7 +3601,7 @@ Obj_8C_Main:
 	JSR Object_DeleteIfOffscreen
 	JSR Object_MoveXY
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData75,Y
+	LDA Objects_SharedData76,Y
 	STA Objects_SpriteAttr,X
 	LDA Objects_Collision,X
 	AND #$04
@@ -3661,7 +3663,7 @@ loc_04_BCC5:
 	INC Objects_Var2,X
 loc_04_BCED:
 	RTS
-sub_04_BCEE:
+Object_Check799C:
 	LDA a:Objects_Collision,X
 	BPL loc_04_BD0E
 	LDA $799C
@@ -3796,7 +3798,7 @@ loc_04_BDE5:
 	STA Objects_SpriteAttr,X
 	JSR Object_MoveXY
 loc_04_BDF0:
-	JMP sub_04_B6C5
+	JMP Object_DrawOffsetA
 Obj_85_Init:
 	LDA #$F8
 	STA CHRBank_Regs+4

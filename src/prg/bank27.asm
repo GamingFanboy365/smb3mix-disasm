@@ -3,7 +3,7 @@
 
 .segment "PRG27"
 
-sub_27_A000:
+MapTitleScreenBanks_Sub1:
 	LDA $0711
 	BEQ loc_27_A008
 	DEC $0711
@@ -13,7 +13,7 @@ loc_27_A008:
 loc_27_A00E:
 	LDA Map_State
 	JSR JumpTable_Dispatch
-dat_27_A014:
+MapTitleScreenBanks_Sub1_Table1:
 	.word loc_27_A01C
 	.word loc_27_A043
 	.word loc_27_A094
@@ -62,7 +62,7 @@ loc_27_A050:
 	JMP loc_27_A0A7
 loc_27_A073:
 	RTS
-dat_27_A074:
+MapTitleScreenBanks_Sub1_Data1:
 	.byte $0F, $0F, $30, $3C, $0F, $10, $35, $30, $0F, $00, $10, $30, $0F, $1B, $2C, $3C
 	.byte $0F, $30, $16, $0F, $0F, $16, $25, $30, $0F, $30, $21, $0F, $0F, $30, $27, $0F
 loc_27_A094:
@@ -72,7 +72,7 @@ loc_27_A094:
 	BNE loc_27_A0D2
 	JMP loc_27_B9A4
 loc_27_A09F:
-	JSR sub_27_B9AE
+	JSR MapTitleScreenBanks_Sub1_Sub4
 	LDA $0402
 	BNE loc_27_A0D2
 loc_27_A0A7:
@@ -80,11 +80,11 @@ loc_27_A0A7:
 	STA CHRBank_Regs+1
 	LDY #$1F
 loc_27_A0AE:
-	LDA dat_27_A074,Y
+	LDA MapTitleScreenBanks_Sub1_Data1,Y
 	STA $7C43,Y
 	DEY
 	BPL loc_27_A0AE
-	JSR sub_27_B92C
+	JSR MapTitleScreenBanks_Sub1_Sub2
 	LDA #$18
 	STA Scroll_Y
 	LDA #$01
@@ -98,9 +98,9 @@ loc_27_A0CC:
 	INC Map_State
 loc_27_A0D2:
 	RTS
-dat_27_A0D3:
+MapTitleScreenBanks_Sub1_Data2:
 	.byte $83, $87, $89, $A3, $A7
-dat_27_A0D8:
+MapTitleScreenBanks_Sub1_Data3:
 	.byte $A9, $78, $83, $01, $38, $68, $97, $01, $38, $78, $81, $01, $30, $78, $85, $01
 	.byte $40, $88, $91, $01, $30, $88, $93, $01, $38, $88, $95, $01, $40
 loc_27_A0F5:
@@ -118,7 +118,7 @@ loc_27_A0F5:
 loc_27_A10E:
 	LDY #$1C
 loc_27_A110:
-	LDA dat_27_A0D8,Y
+	LDA MapTitleScreenBanks_Sub1_Data3,Y
 	STA Sprite_RAM+159,Y
 	TYA
 	AND #$03
@@ -131,12 +131,12 @@ loc_27_A110:
 loc_27_A126:
 	DEY
 	BNE loc_27_A110
-	JSR sub_27_B964
+	JSR MapTitleScreenBanks_Sub1_Sub3
 	LDA $0402
 	BNE loc_27_A19F
 	LDA $0711
 	BEQ loc_27_A139
-	JSR sub_27_A1A2
+	JSR MapTitleScreenBanks_Sub1_Sub1
 loc_27_A139:
 	LDA Pad_PressedNow
 	BPL loc_27_A182
@@ -188,13 +188,13 @@ loc_27_A18F:
 	INY
 	INY
 loc_27_A199:
-	LDA dat_27_A0D3,Y
+	LDA MapTitleScreenBanks_Sub1_Data2,Y
 	STA Sprite_RAM+161
 loc_27_A19F:
 	RTS
 dat_27_A1A0:
 	.byte $0F, $16
-sub_27_A1A2:
+MapTitleScreenBanks_Sub1_Sub1:
 	LDA $0711
 	LSR A
 	AND #$01
@@ -371,7 +371,7 @@ Text_WorldClear:
 	.byte $C6, $DE, $CB, $DB, $D3, $FE, $F0, $FE, $B2, $DB, $D4, $D0, $CB, $EA, $FF
 Text_TheEnd:
 	.byte $C3, $B7, $B4, $FE, $B4, $BD, $B3, $FF
-sub_27_A980:
+MapTitleScreenBanks_Sub2:
 	LDA World_Current
 	ASL A
 	TAX
@@ -432,7 +432,7 @@ loc_27_A9E6:
 	LDA Temp_00
 	CMP dat_27_A1E3
 	BNE loc_27_A9F7
-	JSR sub_27_AA48
+	JSR MapTitleScreenBanks_Sub2_Sub1
 loc_27_A9F7:
 	LDY #$00
 	LDA $0787
@@ -479,7 +479,7 @@ loc_27_AA40:
 	BNE loc_27_AA18
 loc_27_AA47:
 	RTS
-sub_27_AA48:
+MapTitleScreenBanks_Sub2_Sub1:
 	LDX #$00
 	LDA Story_LineAddrHi,X
 	STA PPUADDR
@@ -493,7 +493,7 @@ sub_27_AA48:
 	STA Temp_01
 	LDA $045F
 	STA Temp_00
-	JSR sub_27_AA92
+	JSR MapTitleScreenBanks_Sub2_Sub1_Sub1
 	LDA #$FE
 	STA PPUDATA
 	LDA #$7A
@@ -504,13 +504,13 @@ sub_27_AA48:
 	STA Temp_01
 	LDA $0460
 	STA Temp_00
-	JSR sub_27_AA92
+	JSR MapTitleScreenBanks_Sub2_Sub1_Sub1
 	RTS
 dat_27_AA89:
 	.byte $00, $00, $00
 dat_27_AA8C:
 	.byte $01, $0A, $64, $0F, $42, $3F
-sub_27_AA92:
+MapTitleScreenBanks_Sub2_Sub1_Sub1:
 	LDX #$02
 loc_27_AA94:
 	LDA Temp_00
@@ -949,7 +949,7 @@ loc_27_B910:
 	STA $7C5D
 loc_27_B92B:
 	RTS
-sub_27_B92C:
+MapTitleScreenBanks_Sub1_Sub2:
 	CLC
 loc_27_B92D:
 	LDA #$3F
@@ -980,7 +980,7 @@ loc_27_B94E:
 	LDA #$06
 	STA $5E
 	RTS
-sub_27_B964:
+MapTitleScreenBanks_Sub1_Sub3:
 	LDA $0401
 	BEQ loc_27_B96C
 	DEC $0401
@@ -1023,7 +1023,7 @@ loc_27_B9A4:
 	JMP loc_27_B92D
 loc_27_B9AD:
 	RTS
-sub_27_B9AE:
+MapTitleScreenBanks_Sub1_Sub4:
 	LDA $0403
 	BNE loc_27_B9E4
 	LDA $0401
@@ -1561,7 +1561,7 @@ loc_27_BD78:
 	ORA Objects_OffscreenV,Y
 	BNE loc_27_BDA5
 	LDX Objects_State,Y
-	LDA dat_14_DDB0,X
+	LDA Level_UpdateExtras_Sub24_Data1,X
 	BNE loc_27_BDA5
 	LDX Objects_ID,Y
 	CPX #$E0

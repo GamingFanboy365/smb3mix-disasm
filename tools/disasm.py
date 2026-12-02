@@ -26,6 +26,7 @@ import collections
 import os
 import re
 import fnmatch
+import bisect
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -1454,6 +1455,44 @@ def name_by_owner(t, cfg):
             name = f'{n}_{i:02X}'
             if name not in cfg.names.values():
                 cfg.names[(tb, ta)] = name
+    # Last: a label every reference to which comes from inside one routine
+    # (the nearest routine entry before the referring code, if it is
+    # named) takes that routine's name. Inline dispatch tables count as
+    # referred to from the JSR before them.
+    entries = {b: sorted(a for a, k in t.labels[b].items()
+                         if k == 'sub' or (b, a) in cfg.names and t.in_bank(b, a) and
+                         t.cls[b][a - t.base[b]] == CODE) for b in t.labels}
+
+    def enclosing(b, a):
+        e = entries.get(b, [])
+        i = bisect.bisect_right(e, a) - 1
+        if i < 0:
+            return None
+        return cfg.names.get((b, e[i]))
+    counts = collections.Counter()
+    for (b, a), n in cfg.names.items():
+        m = re.match(r'(.+)_(Data|Sub|Table)(\d+)$', n)
+        if m:
+            counts[(m.group(1), m.group(2))] = max(counts[(m.group(1), m.group(2))], int(m.group(3)))
+    for b in sorted(t.labels):
+        for a in sorted(t.labels[b]):
+            if (b, a) in cfg.names or t.labels[b][a] not in ('data', 'sub'):
+                continue
+            vias = [(v[0], v[1]) for v in t.refs.get((b, a), []) if t.in_bank(v[0], v[1]) and
+                    t.cls[v[0]][v[1] - t.base[v[0]]] == CODE]
+            d = t.decode(b, a - 3) if t.in_bank(b, a - 3) else None
+            if not vias and d and d[0] == 'JSR' and d[3] in cfg.dispatch:
+                vias = [(b, a - 3)]
+            owners = {enclosing(vb, va) for vb, va in vias}
+            if len(owners) != 1 or None in owners:
+                continue
+            o = owners.pop()
+            part = 'Sub' if t.labels[b][a] == 'sub' else ('Table' if t.cls[b][a - t.base[b]] == DATA and
+                                                           a in t.items[b] and t.items[b][a][0] == 'word' else 'Data')
+            counts[(o, part)] += 1
+            name = f'{o}_{part}{counts[(o, part)]}'
+            if name not in cfg.names.values():
+                cfg.names[(b, a)] = name
     # for the report: how many unnamed labels each unnamed routine would
     # name if it were named (labels reached from it and no other routine)
     subs = [(b, a) for b in t.labels for a, k in t.labels[b].items()

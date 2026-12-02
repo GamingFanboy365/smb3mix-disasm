@@ -813,11 +813,11 @@ loc_00_C8BF:
 	BPL loc_00_C8EE
 	LDA Temp_02
 	PHA
-	LDA #<sub_30_C285
+	LDA #<Spawn_CheckRow_Sub1
 	STA FarCall_Target
-	LDA #>sub_30_C285
+	LDA #>Spawn_CheckRow_Sub1
 	STA FarCall_Target+1
-	LDA #.bank(sub_30_C285)
+	LDA #.bank(Spawn_CheckRow_Sub1)
 	JSR FarCall_MapC000
 	PLA
 	STA Temp_02
@@ -1295,7 +1295,7 @@ Objects_SharedSub9:
 	STA Objects_Frame,X
 	LDA $0470,X
 	BEQ loc_00_CC92
-	JSR sub_04_A1B0
+	JSR ObjGroup4_Jump
 Objects_SharedSub10:
 	LDA Objects_Timer4,X
 	CMP #$60
@@ -1576,7 +1576,7 @@ loc_00_CEA3:
 	STA $0762,X
 	JMP Object_DrawMirrored
 loc_00_CEAC:
-	JMP sub_04_A1B0
+	JMP ObjGroup4_Jump
 ; Object state 6 (falling off the screen), its position kept in $79E2/$79E3.
 Object_KnockOut:
 	LDA #$06
@@ -1916,7 +1916,7 @@ loc_00_D142:
 loc_00_D148:
 	JMP Object_RunMain
 loc_00_D14B:
-	JSR sub_04_A1B0
+	JSR ObjGroup4_Jump
 	JMP loc_00_D177
 loc_00_D151:
 	LDA #$08
@@ -1999,7 +1999,7 @@ loc_00_D1DA:
 	BNE loc_00_D1E7
 	JMP Object_DrawMirrored
 loc_00_D1E7:
-	JMP sub_04_A1B0
+	JMP ObjGroup4_Jump
 loc_00_D1EA:
 	JMP Object_Erase
 Object_MoveXY_Data1:
@@ -2683,7 +2683,7 @@ Object_RunByType_Table:
 	.word $0000
 	.word Object_DoNothing
 	.word Object_DrawMirrored
-	.word sub_02_BD6D
+	.word Object_DrawPalette2
 	.word Object_DoNothing
 	.word $0000
 	.word loc_02_AF65

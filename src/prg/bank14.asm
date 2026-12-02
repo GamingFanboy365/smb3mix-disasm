@@ -123,6 +123,7 @@ LevelGen_B14_Fixed_Table:
 	.word LevelGen_F02_B14
 	.word LevelGen_F03_B14
 Layout_B14_Ptrs:
+Reset_Main_Data1 = * + 1
 	.word LevelGen_F04_B14
 	.word LevelGen_F04_B14
 	.word LevelGen_F04_B14
@@ -1318,7 +1319,7 @@ LevelGen_V21_B13:
 	LDY TileMem_Offset
 loc_14_CDCA:
 	LDA LevelGen_V21_B13_Data1,X
-dat_14_CDCD:
+LevelGen_F03_B44_Data2:
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_03
@@ -3338,7 +3339,7 @@ LevelGen_SharedSub3:
 	LDY Temp_0F
 	LDA LevelGen_Param
 	AND #$F0
-dat_14_DDB0:
+Level_UpdateExtras_Sub24_Data1:
 	BEQ loc_14_DDBE
 	LDA LevelGen_Param
 	AND #$0F

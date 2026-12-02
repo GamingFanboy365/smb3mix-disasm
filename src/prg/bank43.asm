@@ -102,7 +102,7 @@ loc_43_A0B5:
 loc_43_A0D8:
 	LDA ExtraObj_ID,X
 	JSR JumpTable_Dispatch
-dat_43_A0DE:
+ExtraObj_Update_Table1:
 	.word loc_43_A028
 	.word loc_43_A892
 	.word loc_43_AB0B
@@ -196,7 +196,7 @@ ExtraObj_Update_Sub1:
 	STA Sprite_RAM+2,Y
 	JMP ExtraObj_Update_Sub8
 ; No caller found.
-sub_43_A19A:
+Unused_Rts_43_A19A:
 	RTS
 ExtraObj_Update_Data3:
 	.byte $01, $FF
@@ -276,7 +276,7 @@ loc_43_A237:
 loc_43_A23A:
 	LDA ExtraObj_Var1,X
 	JSR JumpTable_Dispatch
-dat_43_A240:
+Unused_Rts_43_A19A_Table1:
 	.word loc_43_A244
 	.word loc_43_A28F
 loc_43_A244:
@@ -395,7 +395,7 @@ loc_43_A322:
 	LDA Objects_Frozen
 	BNE loc_43_A347
 	INC ExtraObj_SpawnIndex,X
-	JSR sub_43_A509
+	JSR ExtraObj_MoveAccel
 	LDA ExtraObj_ID,X
 	CMP #$13
 	BNE loc_43_A347
@@ -637,7 +637,7 @@ loc_43_A4DF:
 	LDA #$01
 	STA Sprite_RAM+2,Y
 	RTS
-sub_43_A509:
+ExtraObj_MoveAccel:
 	JSR ExtraObj_MoveY
 	JSR ExtraObj_MoveX
 	LDA ExtraObj_XVel,X
@@ -658,7 +658,7 @@ loc_43_A523:
 	STA CHRBank_Regs+4
 	LDA Objects_Frozen
 	BNE loc_43_A53D
-	JSR sub_43_A509
+	JSR ExtraObj_MoveAccel
 	JSR ExtraObj_Update_Sub2
 	LDA ExtraObj_Var1,X
 	BNE loc_43_A53D
@@ -848,10 +848,10 @@ loc_43_A686:
 	STA Sprite_RAM+2,Y
 	JMP ExtraObj_Update_Sub8
 ; No caller found.
-sub_43_A6A7:
+Unused_Rts_43_A6A7:
 	RTS
 loc_43_A6A8:
-	JSR sub_43_A509
+	JSR ExtraObj_MoveAccel
 	JSR ExtraObj_Update_Sub12
 	LDA #$02
 	STA Sprite_RAM+2,Y
@@ -894,7 +894,7 @@ loc_43_A6F6:
 	LDA ExtraObj_Var1,X
 	AND #$01
 	BEQ loc_43_A707
-	JSR sub_43_A509
+	JSR ExtraObj_MoveAccel
 	JMP loc_43_A70A
 loc_43_A707:
 	JSR ExtraObj_MoveY
@@ -955,7 +955,7 @@ loc_43_A772:
 	JMP loc_43_A806
 loc_43_A77A:
 	BPL loc_43_A782
-	JSR sub_43_A509
+	JSR ExtraObj_MoveAccel
 	JMP loc_43_A834
 loc_43_A782:
 	LDY $0541
@@ -1176,7 +1176,7 @@ loc_43_A929:
 	JMP ExtraObj_Update_Sub6
 loc_43_A92C:
 	INC ExtraObj_SpawnIndex,X
-	JSR sub_43_A509
+	JSR ExtraObj_MoveAccel
 ExtraObj_Update_Sub6:
 	JSR ExtraObj_Update_Sub12
 	BEQ loc_43_A938
@@ -1550,7 +1550,7 @@ loc_43_ABE2:
 	BEQ loc_43_AC17
 	CMP #$12
 	BEQ loc_43_AC17
-	JSR sub_43_A509
+	JSR ExtraObj_MoveAccel
 	LDA ExtraObj_XVel,X
 	CMP #$30
 	BPL loc_43_AC04
@@ -1563,7 +1563,7 @@ loc_43_AC04:
 	JSR ExtraObj_Update_Sub13
 loc_43_AC0E:
 	JMP loc_43_AC1D
-	JSR sub_43_A509
+	JSR ExtraObj_MoveAccel
 	JMP loc_43_AC1D
 loc_43_AC17:
 	JSR ExtraObj_MoveY
@@ -2058,7 +2058,7 @@ loc_43_AFF1:
 	BNE loc_43_B066
 	LDA ExtraObj_Y,X
 	JSR JumpTable_Dispatch
-dat_43_B006:
+ExtraObj_Update_Sub18_Table1:
 	.word loc_43_B038
 	.word loc_43_B038
 	.word loc_43_B045
@@ -2167,7 +2167,7 @@ loc_43_B0C2:
 	LDA #$EE
 	STA ExtraObj_Var1,X
 loc_43_B0DA:
-	JSR sub_43_A509
+	JSR ExtraObj_MoveAccel
 	JMP ExtraObj_Update_Sub19
 loc_43_B0E0:
 	LDA Objects_TimerHold,Y

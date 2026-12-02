@@ -1108,10 +1108,11 @@ Player_Update_Data40:
 	.word loc_63_F808
 Player_Update_Data41:
 	.word loc_63_F808
+Player_Update_Sub30_Data1:
 	.byte $00, $01
-dat_29_C9AD:
+Player_Update_Sub30_Data2:
 	.byte $01, $FF
-dat_29_C9AF:
+Player_Update_Sub30_Data3:
 	.byte $00, $FF
 loc_29_C9B1:
 	LDA #$08
@@ -1129,10 +1130,10 @@ loc_29_C9C8:
 loc_29_C9C9:
 	LDA #$83
 	STA $0567
-	JSR sub_29_CDF1
+	JSR Player_Update_Sub30_Sub2
 	LDA $0500
 	BNE loc_29_C9D9
-	JMP sub_29_CE0E
+	JMP Player_Update_Sub30_Sub3
 loc_29_C9D9:
 	CMP #$20
 	LDA Player_SpriteOffset
@@ -1153,7 +1154,7 @@ loc_29_C9E4:
 	JSR Player_MoveY
 	PLA
 	STA $0567
-	JSR sub_29_CDF1
+	JSR Player_Update_Sub30_Sub2
 	LDA $0500
 	BNE loc_29_CA15
 	LDA #$00
@@ -1174,7 +1175,7 @@ loc_29_CA21:
 	LDA Frame_Counter
 	LSR A
 	BCC loc_29_CA42
-	LDA Player_Update_Data41+2,Y
+	LDA Player_Update_Sub30_Data1,Y
 	STA $5B
 	LDA Scroll_X
 	LDX Scroll_XHi
@@ -1183,9 +1184,9 @@ loc_29_CA21:
 	BCC loc_29_CA42
 loc_29_CA35:
 	CLC
-	ADC dat_29_C9AD,Y
+	ADC Player_Update_Sub30_Data2,Y
 	STA Scroll_X
-	LDA dat_29_C9AF,Y
+	LDA Player_Update_Sub30_Data3,Y
 	ADC Scroll_XHi
 	STA Scroll_XHi
 loc_29_CA42:
@@ -1195,7 +1196,7 @@ loc_29_CA42:
 	STA Sprite_RAM+8,X
 	LDA $0500
 	BNE loc_29_CA55
-	JSR sub_29_CE0E
+	JSR Player_Update_Sub30_Sub3
 loc_29_CA55:
 	RTS
 loc_29_CA56:
@@ -1205,7 +1206,7 @@ loc_29_CA56:
 	STA $EF
 	LDY #$01
 	JMP loc_29_CA21
-dat_29_CA64:
+Player_Update_Sub30_Data4:
 	.byte $1F, $00
 loc_29_CA66:
 	LDA Level_IsVertical
@@ -1245,7 +1246,7 @@ loc_29_CA9C:
 	STA $0373
 	JMP Player_Event567
 loc_29_CAA8:
-	LDA dat_29_CA64,X
+	LDA Player_Update_Sub30_Data4,X
 	STA Temp_09
 	LDA #$08
 	STA Temp_0A
@@ -1268,13 +1269,13 @@ loc_29_CAC5:
 	INC Player_YHi
 loc_29_CAD0:
 	RTS
-dat_29_CAD1:
+Player_Update_Sub30_Data5:
 	.byte $1E
-dat_29_CAD2:
+Player_Update_Sub30_Data6:
 	.byte $12, $02, $12, $1E, $02, $02, $02, $1E, $0E, $1E, $02, $02, $0E, $02, $02
-dat_29_CAE1:
+Player_Update_Sub30_Data7:
 	.byte $02, $FE, $02, $FE
-dat_29_CAE5:
+Player_Update_Sub30_Data8:
 	.byte $02, $03, $01, $00
 loc_29_CAE9:
 	LDA $0567
@@ -1285,7 +1286,7 @@ loc_29_CAE9:
 	CPY #$02
 	BMI loc_29_CB12
 	LDX #$12
-	LDA dat_29_CAE1,Y
+	LDA Player_Update_Sub30_Data7,Y
 	BPL loc_29_CB0A
 	LDA Player_ScreenY
 	CMP #$68
@@ -1299,7 +1300,7 @@ loc_29_CB0A:
 	LDA #$00
 	BCS loc_29_CB15
 loc_29_CB12:
-	LDA dat_29_CAE1,Y
+	LDA Player_Update_Sub30_Data7,Y
 loc_29_CB15:
 	CLC
 	ADC Player_X,X
@@ -1318,7 +1319,7 @@ loc_29_CB20:
 	STA Player_X
 	LDA #$01
 	STA $5B
-	LDA dat_29_CAE1,Y
+	LDA Player_Update_Sub30_Data7,Y
 	BPL loc_29_CB3D
 	DEC $5B
 	DEC $0535
@@ -1347,9 +1348,9 @@ loc_29_CB5E:
 	LDX #$01
 	TAY
 loc_29_CB68:
-	LDA dat_29_CAD1,Y
+	LDA Player_Update_Sub30_Data5,Y
 	STA Temp_09
-	LDA dat_29_CAD2,Y
+	LDA Player_Update_Sub30_Data6,Y
 	STA Temp_0A
 	JSR Player_DetectTiles
 	STA Temp_00
@@ -1393,7 +1394,7 @@ loc_29_CBA9:
 	ADC #$10
 	STA Player_X
 loc_29_CBB8:
-	LDA dat_29_CAE5,Y
+	LDA Player_Update_Sub30_Data8,Y
 	EOR Gravity_Inverted
 	CLC
 	ADC #$01
@@ -1458,14 +1459,14 @@ loc_29_CC1C:
 	JSR Sprites_HideAll
 	LDX #$00
 	STX $03FD
-	JSR sub_29_CD95
+	JSR Player_Update_Sub30_Sub1
 	LDY #$05
 loc_29_CC38:
 	LDA Slope_Ptr
 	CLC
 	ADC #$10
 	STA Sprite_RAM,X
-	LDA dat_29_CD12,Y
+	LDA Player_Update_Sub30_Data12,Y
 	STA Sprite_RAM+1,X
 	LDA #$01
 	STA Sprite_RAM+2,X
@@ -1479,13 +1480,13 @@ loc_29_CC38:
 	BPL loc_29_CC38
 	LDY #$04
 loc_29_CC5A:
-	LDA dat_29_CD0D,Y
+	LDA Player_Update_Sub30_Data11,Y
 	STA Sprite_RAM,X
-	LDA dat_29_CD03,Y
+	LDA Player_Update_Sub30_Data9,Y
 	STA Sprite_RAM+1,X
 	LDA #$01
 	STA Sprite_RAM+2,X
-	LDA dat_29_CD08,Y
+	LDA Player_Update_Sub30_Data10,Y
 	STA Sprite_RAM+3,X
 	INX
 	INX
@@ -1560,13 +1561,13 @@ loc_29_CCFD:
 	STA $7957
 loc_29_CD02:
 	RTS
-dat_29_CD03:
+Player_Update_Sub30_Data9:
 	.byte $0D, $0B, $1D, $1F, $2F
-dat_29_CD08:
+Player_Update_Sub30_Data10:
 	.byte $68, $70, $78, $68, $70
-dat_29_CD0D:
+Player_Update_Sub30_Data11:
 	.byte $75, $75, $75, $85, $85
-dat_29_CD12:
+Player_Update_Sub30_Data12:
 	.byte $01, $03, $05, $07, $09, $0B
 dat_29_CD18:
 	.byte $21, $23, $25, $27, $29, $2B, $2D, $31, $33, $35, $37, $39, $3B, $3D, $3F
@@ -1625,7 +1626,7 @@ loc_29_CD80:
 	LDA $F1
 	CMP #$04
 	BNE loc_29_CD97
-sub_29_CD95:
+Player_Update_Sub30_Sub1:
 	LDY #$0E
 loc_29_CD97:
 	LDA Slope_Ptr
@@ -1677,7 +1678,7 @@ sub_29_CDCF:
 	INC Player_Y
 	INC Player_Y
 	RTS
-sub_29_CDF1:
+Player_Update_Sub30_Sub2:
 	LDA $0567
 	EOR Gravity_Inverted
 	JMP loc_29_CDFD
@@ -1691,7 +1692,7 @@ loc_29_CDFD:
 	JSR Player_MoveY
 	JSR Player_Update_Sub25
 	JMP sub_29_C36D
-sub_29_CE0E:
+Player_Update_Sub30_Sub3:
 	LDA #$00
 	STA $0567
 	STA Player_XVel

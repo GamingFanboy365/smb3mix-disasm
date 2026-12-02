@@ -732,7 +732,7 @@ Unused_SetLevelPtrs1:
 	LDY #$00
 	STY $0443
 	STY $0434
-	LDA dat_10_C41F,Y
+	LDA Reset_Main_Sub1+3,Y
 	STA Level_LayoutPtr
 	LDA dat_10_C420,Y
 	STA Level_LayoutPtr+1
@@ -794,7 +794,7 @@ loc_12_B2E2:
 	STA Level_LayoutPtr+1
 	LDA #<Objects_DF7B
 	STA Level_ObjectsPtr
-dat_12_B2EE:
+Unused_SetLevelPtrs3_Data5:
 Map_InitWorld_Data2 = * + 1
 	LDA #>Objects_DF7B
 	STA Level_ObjectsPtr+1
@@ -814,7 +814,7 @@ loc_12_B31B:
 	PHA
 	ASL A
 	TAY
-	LDA dat_12_B2EE,Y
+	LDA Unused_SetLevelPtrs3_Data5,Y
 	STA Level_LayoutPtr
 	LDA Map_InitWorld_Data2,Y
 	STA Level_LayoutPtr+1
@@ -850,7 +850,7 @@ loc_12_B33D:
 	LDA (Temp_06),Y
 	ASL A
 	TAY
-	LDA dat_10_C41F,Y
+	LDA Reset_Main_Sub1+3,Y
 	STA Level_LayoutPtr
 	LDA dat_10_C420,Y
 	STA Level_LayoutPtr+1

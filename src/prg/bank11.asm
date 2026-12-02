@@ -284,7 +284,7 @@ Map_StartMusic_Sub6:
 	LDA $8B
 	AND #$7F
 	JSR JumpTable_Dispatch
-dat_11_A36A:
+Map_StartMusic_Sub6_Table1:
 	.word $0000
 	.word loc_11_A380
 	.word loc_11_A3A3
@@ -394,7 +394,7 @@ loc_11_A43B:
 loc_11_A43E:
 	LDA $072E
 	JSR JumpTable_Dispatch
-dat_11_A444:
+Map_StartMusic_Sub7_Table1:
 	.word loc_11_A44A
 	.word loc_11_A465
 	.word loc_11_A477
@@ -2162,7 +2162,7 @@ loc_11_B238:
 Map_StartMusic_Sub10:
 	LDA a:$008B
 	JSR JumpTable_Dispatch
-dat_11_B241:
+Map_StartMusic_Sub10_Table1:
 	.word loc_11_B261
 	.word loc_11_A3A3
 	.word loc_11_B2EF
@@ -2730,7 +2730,7 @@ dat_11_B6A6:
 	.byte $14, $14, $14, $14, $0F, $0F, $0F, $0F
 dat_11_B6CE:
 	.byte $14, $70, $72, $74
-sub_11_B6D2:
+Reset_Main_Sub3:
 	LDX World_Current
 	CPX #$08
 	BNE loc_11_B6DD
@@ -2823,7 +2823,7 @@ loc_11_B774:
 loc_11_B775:
 	LDX #$00
 	RTS
-sub_11_B778:
+Reset_Main_Sub4:
 	JSR sub_11_B747
 	LDA Temp_00
 	CMP $7D4C,X

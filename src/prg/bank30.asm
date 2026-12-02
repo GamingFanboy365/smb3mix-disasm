@@ -346,7 +346,7 @@ loc_30_C27D:
 	PLA
 	TAX
 	RTS
-sub_30_C285:
+Spawn_CheckRow_Sub1:
 	LDA $0559
 	BNE loc_30_C2E1
 	LDA $799C
@@ -410,7 +410,7 @@ loc_30_C2ED:
 	BEQ loc_30_C311
 	TYA
 	TAX
-	LDA dat_30_C41A,X
+	LDA Objects_SharedSub90_Data1,X
 	STA $0681
 loc_30_C2FA:
 	DEC $05CE,X
@@ -453,8 +453,8 @@ Player_Update_Data54 = * + 1
 	.word loc_30_C373
 	.word loc_30_C37A
 	.word loc_30_C381
-	.word sub_30_C388
-	.word sub_30_C394
+	.word Player_Update_Sub44_Sub1
+	.word Player_Update_Sub44_Sub2
 Player_Update_Sub37:
 	LDA $0538
 	ASL A
@@ -490,14 +490,14 @@ loc_30_C381:
 	LDA #$81
 	LDY #$04
 	JMP loc_30_C5EA
-sub_30_C388:
+Player_Update_Sub44_Sub1:
 	LDA #$01
 	STA $0548
 	STA $03D8
 	LSR A
 	STA Scroll_Y
 	RTS
-sub_30_C394:
+Player_Update_Sub44_Sub2:
 	LDA #$04
 	STA $0548
 	LDA #$40
@@ -560,7 +560,7 @@ loc_30_C40B:
 	STA PPU_BufferLen
 	LDA #$3F
 	STA PPU_Buffer,X
-dat_30_C41A:
+Objects_SharedSub90_Data1:
 	LDA #$11
 	STA PPU_Buffer+1,X
 	LDA #$03
@@ -820,12 +820,12 @@ Player_Update_Sub44:
 	LDA #$00
 	STA Player_XVel
 	STA $0538
-	JSR sub_30_C394
+	JSR Player_Update_Sub44_Sub2
 loc_30_C61F:
 	LDA $0538
 	CMP #$06
 	BNE loc_30_C629
-	JSR sub_30_C388
+	JSR Player_Update_Sub44_Sub1
 loc_30_C629:
 	JSR Player_Event567
 	RTS
@@ -1226,7 +1226,7 @@ Level_UpdateExtras_Sub33:
 loc_30_C958:
 	LDA $054E
 	JSR JumpTable_Dispatch
-dat_30_C95E:
+Level_UpdateExtras_Sub33_Table1:
 	.word $0000
 	.word loc_30_C974
 	.word loc_30_CA3A

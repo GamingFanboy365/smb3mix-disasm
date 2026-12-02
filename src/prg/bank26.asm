@@ -26,7 +26,7 @@ loc_26_A078:
 loc_26_A082:
 	LDA StatusBar_Step
 	JSR JumpTable_Dispatch
-dat_26_A088:
+StatusBar_Update_Table1:
 	.word loc_26_A092
 	.word loc_26_A0BF
 	.word loc_26_A108
@@ -477,7 +477,7 @@ loc_26_A512:
 	CLC
 	ADC #$01
 	JSR JumpTable_Dispatch
-dat_26_A519:
+StatusBar_Update_Sub4_Table1:
 	.word $0000
 	.word loc_26_A576
 	.word loc_26_A576
@@ -1331,7 +1331,7 @@ loc_26_AC07:
 	RTS
 dat_26_AC13:
 	.byte $40, $40, $20, $00, $00, $00
-sub_26_AC19:
+NMI_Gameplay_Sub1:
 	LDA PPUSTATUS
 	LDX Objects_Var3+4
 	LDA ExtraObj_ID+4,X
@@ -1380,7 +1380,7 @@ loc_26_AC73:
 	DEY
 	BPL loc_26_AC47
 loc_26_AC7F:
-	JSR sub_26_ACB0
+	JSR NMI_Gameplay_Sub1_Sub1
 	INC Objects_Var3+4
 	LDA Objects_Var3+4
 	AND #$03
@@ -1403,10 +1403,10 @@ loc_26_ACA7:
 	BPL loc_26_ACA7
 loc_26_ACAF:
 	RTS
-sub_26_ACB0:
+NMI_Gameplay_Sub1_Sub1:
 	LDA Objects_Var3+4
 	JSR JumpTable_Dispatch
-dat_26_ACB6:
+NMI_Gameplay_Sub1_Sub1_Table1:
 	.word loc_26_ACBE
 	.word loc_26_AD03
 	.word loc_26_ACEE
@@ -1468,7 +1468,7 @@ loc_26_AD1E:
 	DEC ExtraObj_ID+3
 	DEC ExtraObj_ID+3
 	RTS
-sub_26_AD39:
+NMI_Gameplay_Sub2:
 	LDA PPUSTATUS
 	LDA Objects_Var3+4
 	AND #$02
@@ -1514,7 +1514,7 @@ loc_26_AD90:
 	DEY
 	BPL loc_26_AD90
 loc_26_AD99:
-	JSR sub_26_ADB5
+	JSR NMI_Gameplay_Sub2_Sub1
 	INC Objects_Var3+4
 	LDA Objects_Var3+4
 	AND #$03
@@ -1525,10 +1525,10 @@ dat_26_ADAB:
 	.byte $20, $00, $00, $00, $28
 dat_26_ADB0:
 	.byte $23, $00, $00, $00, $2A
-sub_26_ADB5:
+NMI_Gameplay_Sub2_Sub1:
 	LDA Objects_Var3+4
 	JSR JumpTable_Dispatch
-dat_26_ADBB:
+NMI_Gameplay_Sub2_Sub1_Table1:
 	.word loc_26_ADC3
 	.word loc_26_AE46
 	.word loc_26_AE04
@@ -2312,7 +2312,7 @@ loc_26_B3D3:
 	STA $03B1
 loc_26_B3E3:
 	RTS
-sub_26_B3E4:
+NMI_Gameplay_Sub3:
 	LDY $036C
 	BEQ loc_26_B38C
 	LDA PPUSTATUS
@@ -2428,7 +2428,7 @@ loc_26_B4F3:
 	ADC #$21
 	STA PPU_BufferLen
 	RTS
-sub_26_B4FD:
+Reset_Main_Sub8:
 	LDY #$00
 	LDA (Level_ObjectsPtr),Y
 	STA $7A6C,Y

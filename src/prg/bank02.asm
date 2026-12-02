@@ -2008,7 +2008,7 @@ loc_02_B09F:
 	STA Objects_XVel,X
 	JMP loc_02_B0ED
 ; No caller found.
-sub_02_B0A5:
+Unused_Jmp_02_B0A5:
 	JMP loc_02_B0A8
 loc_02_B0A8:
 	JSR Object_DrawByFrame
@@ -2355,28 +2355,28 @@ loc_02_B32D:
 	INC Objects_Var2,X
 loc_02_B36F:
 	RTS
-dat_02_B370:
+Message_B2_1:
 	.byte $FE, $C3, $D7, $D0, $DD, $DA, $FE, $8C, $DE, $CE, $EA, $FE, $FE, $FE, $FE, $FE
 	.byte $BF, $D4, $D0, $D2, $D4, $FE, $D7, $D0, $CC, $FE, $D0, $CD, $FE, $FE, $FE, $DB
 	.byte $D0, $CC, $CD, $FE, $CB, $D4, $CD, $CE, $CB, $DD, $D4, $D3, $FE, $FE, $CD, $DE
 	.byte $FE, $DE, $CE, $CB, $FE, $D5, $D0, $D8, $CB, $FE, $FE, $FE, $FE, $BC, $CE, $CC
 	.byte $D7, $CB, $DE, $DE, $DC, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $BA, $D8, $DD, $D6
 	.byte $D3, $DE, $DC, $EA, $FE, $FE, $FE, $FE, $FE, $FE
-dat_02_B3CA:
+Message_B2_0:
 	.byte $BE, $DD, $D4, $FE, $CD, $DE, $DE, $CD, $FE, $DE, $DD, $FE, $FE, $FE, $FE, $CD
 	.byte $D7, $D8, $CC, $FE, $81, $D7, $D8, $CC, $CD, $DB, $D4, $FE, $FE, $FE, $81, $D8
 	.byte $DB, $DB, $FE, $CC, $D4, $DD, $D3, $FE, $8C, $DE, $CE, $FE, $FE, $CD, $DE, $FE
 	.byte $D0, $FE, $D5, $D0, $CB, $E5, $D0, $81, $D0, $8C, $FE, $FE, $DB, $D0, $DD, $D3
 	.byte $EA
 	.res 25, $FE
-dat_02_B424:
+Message_B2_2:
 	.byte $FE, $C3, $D7, $D4, $8C, $FE, $D7, $D0, $CF, $D4, $FE, $FE, $FE, $FE, $FE, $FE
 	.byte $CD, $D0, $DA, $D4, $DD, $FE, $8C, $DE, $CE, $CB, $FE, $FE, $FE, $FE, $FE, $CC
 	.byte $DF, $D4, $D2, $D8, $D0, $DB, $FE, $DE, $DD, $D4, $FE, $CD, $DE, $FE, $CD, $D7
 	.byte $D4, $FE, $D2, $D4, $DD, $CD, $D4, $CB, $FE, $DE, $D5, $FE, $FE, $CD, $D7, $D4
 	.byte $FE, $CE, $DD, $D8, $CF, $D4, $CB, $CC, $D4, $EA, $FE, $FE, $C6, $D4, $FE, $DC
 	.byte $CE, $CC, $CD, $FE, $D6, $DE, $EA, $FE, $FE, $FE
-dat_02_B47E:
+Message_B2_3:
 	.byte $FE, $C3, $D7, $D0, $DD, $DA, $FE, $8C, $DE, $CE, $9A, $FE, $FE, $FE, $FE, $FE
 	.byte $D7, $D4, $CB, $DE, $EA, $FE, $B1, $CE, $CD, $FE, $FE, $FE, $FE, $FE, $FE, $DE
 	.byte $CE, $CB, $FE, $BF, $CB, $D8, $DD, $D2, $D4, $CC, $CC, $FE, $FE, $FE, $D8, $CC
@@ -2384,15 +2384,15 @@ dat_02_B47E:
 	.byte $CD, $DB, $D4, $EA
 	.res 22, $FE
 Message_PtrLo_B2:
-	.lobytes dat_02_B3CA
-	.lobytes dat_02_B370
-	.lobytes dat_02_B424
-	.lobytes dat_02_B47E
+	.lobytes Message_B2_0
+	.lobytes Message_B2_1
+	.lobytes Message_B2_2
+	.lobytes Message_B2_3
 Message_PtrHi_B2:
-	.hibytes dat_02_B3CA
-	.hibytes dat_02_B370
-	.hibytes dat_02_B424
-	.hibytes dat_02_B47E
+	.hibytes Message_B2_0
+	.hibytes Message_B2_1
+	.hibytes Message_B2_2
+	.hibytes Message_B2_3
 loc_02_B4E0:
 	LDA Objects_Timer,X
 	BNE loc_02_B557
@@ -3216,9 +3216,9 @@ loc_02_BACD:
 	CPY Temp_00
 	CLC
 	BNE loc_02_BAC8
-	LDA dat_02_BAE1,Y
+	LDA Objects_SharedSub57_Data1,Y
 	STA Player_XVel
-dat_02_BAE1:
+Objects_SharedSub57_Data1:
 	RTS
 	.byte $04, $FC
 Obj_41_Init:
@@ -3342,7 +3342,7 @@ loc_02_BBC8:
 loc_02_BBD2:
 	JSR Object_HitTestPlayer
 	JSR Object_DeleteIfOffscreen
-	JMP sub_02_BD6D
+	JMP Object_DrawPalette2
 loc_02_BBDB:
 	JSR Object_MoveYCapped
 	LDA Objects_Collision,X
@@ -3388,7 +3388,7 @@ loc_02_BC08:
 	LDA #$C0
 	STA Player_YVel
 loc_02_BC31:
-	JSR sub_02_BD6D
+	JSR Object_DrawPalette2
 Obj_41_Sub1:
 	JSR Obj_41_Sub3
 	LDA #$41
@@ -3405,7 +3405,7 @@ loc_02_BC4A:
 Obj_41_Data2:
 	.byte $2C, $2D
 loc_02_BC4D:
-	JSR sub_02_BD6D
+	JSR Object_DrawPalette2
 	JSR Obj_41_Sub1
 	LDA Objects_Timer,X
 	CMP #$1E
@@ -3431,7 +3431,7 @@ Obj_41_Sub2:
 	STA Objects_Timer,X
 	RTS
 loc_02_BC7D:
-	JSR sub_02_BD6D
+	JSR Object_DrawPalette2
 	JSR Obj_41_Sub3
 	LDY #$00
 	LDA Objects_Timer,X
@@ -3548,7 +3548,7 @@ loc_02_BD42:
 	LDA #$01
 	STA Sound_RequestSFX6
 	RTS
-sub_02_BD6D:
+Object_DrawPalette2:
 	JSR Object_Draw
 	LDX Object_Slot
 	LDA Objects_Frame,X
