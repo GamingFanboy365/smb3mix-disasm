@@ -214,7 +214,7 @@ loc_62_84EE:
 	LDA #$91
 loc_62_84FE:
 	STA CHRBank_Regs+5
-	JSR sub_62_9362
+	JSR MapTilesetBanks
 	LDX Player_Current
 	LDA #$0C
 	CPX #$00
@@ -259,7 +259,7 @@ loc_62_8553:
 	JSR sub_63_FD5D
 	JSR sub_63_FD6F
 	LDA #$01
-	STA ObjGroup_Init
+	STA MMC3_MIRRORING
 	LDX Player_Current
 	LDA $0742,X
 	STA $03DA
@@ -275,7 +275,7 @@ loc_62_857A:
 	STY $0598
 	LDA #$00
 	STA $070F
-	JSR sub_62_9362
+	JSR MapTilesetBanks
 	JSR sub_10_D122
 	LDA #$0C
 	STA Page_A000
@@ -685,13 +685,13 @@ loc_62_88F9:
 loc_62_8904:
 	LDA #$12
 	STA Level_Tileset
-	JSR sub_62_9362
+	JSR MapTilesetBanks
 	LDA $0478
 	ASL A
 	TAX
-	LDA $C48E,X
+	LDA dat_14_C48E,X
 	STA Level_LayoutPtr
-	LDA $C48F,X
+	LDA dat_14_C48F,X
 	STA Level_LayoutPtr+1
 	JMP loc_62_8933
 loc_62_891E:
@@ -769,7 +769,7 @@ loc_62_896E:
 	LDA (Level_LayoutPtr),Y
 	AND #$0F
 	STA Level_Tileset
-	JSR sub_62_9362
+	JSR MapTilesetBanks
 	PLA
 	STA a:Level_ObjectsPtr+1
 	PLA
@@ -826,7 +826,7 @@ loc_62_8A21:
 	INY
 	STY CHRBank_Regs+5
 	LDA #$00
-	STA ObjGroup_Init
+	STA MMC3_MIRRORING
 	JSR $D630
 	JSR sub_22_CF37
 	LDA #$07
@@ -862,7 +862,7 @@ loc_62_8A21:
 	LDA #$C0
 	STA NMI_Mode
 	LDA #$01
-	STA ObjGroup_Init
+	STA MMC3_MIRRORING
 	LDA #$80
 	STA Music_RequestB
 	JMP loc_62_8EBF
@@ -936,13 +936,13 @@ loc_62_8B37:
 	LDA #$00
 	STA $03D8
 	LDA #$01
-	STA ObjGroup_Init
+	STA MMC3_MIRRORING
 	LDA #$02
 	LDX #$C0
 	LDY $03D6
 	BEQ loc_62_8B53
 	LDA #$00
-	STA ObjGroup_Init
+	STA MMC3_MIRRORING
 	LDA #$01
 	LDX #$80
 loc_62_8B53:
@@ -1346,7 +1346,7 @@ loc_62_8EC6:
 	STA PPUMASK
 loc_62_8ED0:
 	LDA #$01
-	STA ObjGroup_Init
+	STA MMC3_MIRRORING
 	LDX Player_Current
 	LDA $073A
 	BEQ loc_62_8EE8
@@ -1562,7 +1562,7 @@ loc_62_90A2:
 	STX CHRBank_Regs+4
 	INX
 	STX CHRBank_Regs+5
-	JSR sub_62_9362
+	JSR MapTilesetBanks
 	JSR sub_62_9067
 	JSR sub_10_D122
 	LDA #$0C
@@ -1834,7 +1834,8 @@ loc_62_9343:
 	JMP loc_62_8ED0
 	.byte $AC, $2C, $07, $C0, $01, $F0, $0C, $88, $B9, $34, $07, $10, $05, $88, $10, $F8
 	.byte $30, $01, $60, $A9, $00, $8D, $75, $79, $60
-sub_62_9362:
+; Maps Tileset_BankC000/A000 of Level_Tileset at $C000 and $A000.
+MapTilesetBanks:
 	LDY Level_Tileset
 	LDA Tileset_BankC000,Y
 	STA Page_C000
@@ -1858,7 +1859,7 @@ sub_62_9374:
 	STA $0300
 	STA $0301
 loc_62_9395:
-	JMP sub_62_9362
+	JMP MapTilesetBanks
 dat_62_9398:
 	.byte $00
 dat_62_9399:
@@ -2558,7 +2559,7 @@ loc_62_99B6:
 	LDA #$FF
 	STA $5C
 	STA $5D
-	JMP sub_62_9362
+	JMP MapTilesetBanks
 loc_62_99C4:
 	LDA #$00
 	STA $5B
@@ -2750,7 +2751,7 @@ loc_62_9B0E:
 	STA $037A
 	LDA #$20
 	STA $0379
-	JMP sub_62_9362
+	JMP MapTilesetBanks
 dat_62_9B28:
 	.byte $F1, $01
 dat_62_9B2A:

@@ -1451,9 +1451,9 @@ loc_27_BCDF:
 	TYA
 	ASL A
 	TAX
-	LDA $C000,X
+	LDA dat_00_C000,X
 	STA Temp_02
-	LDA $C001,X
+	LDA dat_00_C001,X
 	STA Temp_03
 	LDX $CD
 	LDA Temp_00
@@ -1462,7 +1462,7 @@ loc_27_BCDF:
 	TAY
 	LDA (Temp_02),Y
 	TAY
-	LDA $C1F5,Y
+	LDA dat_00_C1F5,Y
 	CMP #$80
 	BEQ loc_27_BD67
 	STA Temp_06
@@ -1546,7 +1546,7 @@ loc_27_BD78:
 	SBC #$2C
 	TAX
 loc_27_BD94:
-	LDA $C32B,X
+	LDA dat_00_C32B,X
 	STA Temp_00
 	AND #$20
 	BNE loc_27_BDA5

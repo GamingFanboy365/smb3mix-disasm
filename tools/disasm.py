@@ -879,7 +879,7 @@ class Writer:
         # absolute forms
         tgt = self.t.operand_target.get((bank, addr))
         rc = self.cfg.romconst
-        if val >= 0x8000 and mnem not in ('JSR', 'JMP') and \
+        if val >= 0x8000 and mnem in READS and \
                 (tgt is None or tgt[0] is None or not self.label_of(tgt[0], val)) \
                 and (val in rc or (val - 1) in rc):
             v = rc[val] if val in rc else f'{rc[val - 1]}+1'
