@@ -148,7 +148,7 @@ dat_62_83E0:
 	.byte $10, $20, $40, $80
 dat_62_83E4:
 	.byte $01, $02, $04, $08, $10, $20, $40, $80
-dat_62_83EC:
+Map_WorldMusic:
 	.byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $20
 ; Continues RESET: waits for VBlank, clears PRG-RAM $6000-$7DFF ($7E00-$7FFF, the battery-backed save, is kept), sets up CHR banks, runs the title screen.
 Reset_Main:
@@ -200,10 +200,10 @@ loc_62_840B:
 loc_62_8460:
 	LDA #.bank(sub_10_D122)
 	STA Page_C000
-	LDA #.bank(sub_11_A2A9)
+	LDA #.bank(Map_PlacePlayers)
 	STA Page_A000
 	JSR MapPage_Both
-	JSR sub_11_A2A9
+	JSR Map_PlacePlayers
 	LDA #$00
 	STA $072B
 	STA $0479
@@ -444,7 +444,7 @@ loc_62_867C:
 	LDA #$00
 	JSR DrawPPUString
 	LDX World_Current
-	LDY dat_62_83EC,X
+	LDY Map_WorldMusic,X
 	LDA #$00
 	CPX #$09
 	BNE loc_62_86A1
@@ -505,7 +505,7 @@ loc_62_871E:
 	LDA #$0B
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_10_C491
+	JSR Map_StartMusic
 	LDA $072B
 	CMP #$02
 	BCC loc_62_873B

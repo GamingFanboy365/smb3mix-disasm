@@ -25,6 +25,7 @@ import argparse
 import collections
 import os
 import re
+import fnmatch
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -83,6 +84,7 @@ class Config:
         self.page_set = {}         # routine address -> window it maps from page var
         self.data = []             # (bank, start, end, fmt)
         self.ram = {}              # address -> name
+        self.ram_plain = collections.defaultdict(list)  # bank -> name patterns written as numbers there
         self.ram_in = {}           # (bank, address) -> name used in that bank only (None: a number)
         self.ram_part = {}         # address inside a multi-byte variable -> NAME+n
         self.romconst = {}         # ROM address -> name, for operands whose bank varies
@@ -190,6 +192,8 @@ class Config:
                     self.romconst_banks |= {int(x) for x in w[1:]}
                 elif k == 'romconst':  # romconst ADDR NAME: a ROM address used in several banks
                     self.romconst[int(w[1], 16)] = w[2]
+                elif k == 'ramplain':  # ramplain BANK PATTERN...: RAM names (fnmatch) not used in that bank
+                    self.ram_plain[int(w[1])] += w[2:]
                 elif k == 'ramin':    # ramin BANK ADDR NAME|-: a RAM name for one bank only
                     self.ram_in[(int(w[1]), int(w[2], 16))] = None if w[3] == '-' else w[3]
                 elif k == 'ram':      # ram ADDR NAME [SIZE]
@@ -1091,9 +1095,11 @@ class Writer:
             return HW_NAMES[addr]
         if addr in MMC3_NAMES and (mnem in WRITES or mnem in RMW):
             return MMC3_NAMES[addr]
-        if addr in self.cfg.ram:
-            return self.cfg.ram[addr]
-        return self.cfg.ram_part.get(addr)
+        n = self.cfg.ram.get(addr) or self.cfg.ram_part.get(addr)
+        if n and bank in self.cfg.ram_plain and \
+                any(fnmatch.fnmatchcase(n.split('+')[0], pat) for pat in self.cfg.ram_plain[bank]):
+            return None
+        return n
 
     def operand(self, bank, addr, mnem, mode, size, val):
         if mode == 'imp':

@@ -489,7 +489,7 @@ loc_12_B062:
 	LDA Map_InitWorld_Data6,Y
 	STA Temp_09
 	LDX Player_Current
-	LDY Objects_XHi+1,X
+	LDY $77,X
 	LDA (Temp_08),Y
 	TAY
 	LDA #$00
@@ -498,7 +498,7 @@ loc_12_B062:
 loc_12_B0A8:
 	LDA (Temp_00),Y
 	AND #$F0
-	CMP Player_XHi,X
+	CMP $75,X
 	BEQ loc_12_B0BA
 	INY
 	BNE loc_12_B0A8
@@ -512,13 +512,13 @@ loc_12_B0BA:
 	STA Temp_03
 	LDA #$00
 	STA Temp_0E
-	LDA Objects_XHi+3,X
+	LDA $79,X
 	LSR A
 	LSR A
 	LSR A
 	LSR A
 	STA Temp_08
-	LDA Objects_XHi+1,X
+	LDA $77,X
 	ASL A
 	ASL A
 	ASL A
@@ -730,7 +730,7 @@ Unused_SetLevelPtrs1:
 	LDA #$02
 	STA $0442
 	LDY #$00
-	STY ExtraObj_ID
+	STY $0443
 	STY $0434
 	LDA dat_10_C41F,Y
 	STA Level_LayoutPtr
@@ -829,11 +829,11 @@ loc_12_B31B:
 	RTS
 loc_12_B33D:
 	LDY Player_Current
-	LDA a:Player_XHi,Y
+	LDA a:$0075,Y
 	STA $797B,Y
-	LDA a:Objects_XHi+1,Y
+	LDA a:$0077,Y
 	STA $797D,Y
-	LDA a:Objects_XHi+3,Y
+	LDA a:$0079,Y
 	STA $797F,Y
 	LDA World_Current
 	STA $7981,Y
@@ -843,7 +843,7 @@ loc_12_B33D:
 	LDA (Temp_04),Y
 	STA $0442
 	LDA (Temp_06),Y
-	STA ExtraObj_ID
+	STA $0443
 	INY
 	LDA (Temp_04),Y
 	STA $0434
