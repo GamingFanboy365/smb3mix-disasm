@@ -59,7 +59,17 @@ screenshots (`FRAME shot file.png`) to see where the game is.
     python3 tools/cdl2info.py build/cdl info/cdl.txt --base info/disasm.cfg
     python3 tools/build.py --regen
 
-Several runs into the same `build/cdl` prefix add up.
+Several runs into the same `build/cdl` prefix add up, and `cdl2info.py`
+merges any number of logs.
+
+`tools/emu_scripts.py` writes the scripts in `info/emu/`. Most of them use
+the game's debug menu: on the title screen enter Up Up Down Down Left Right
+Left Right B A, press Start and hold A through the next screen. Its Compl
+World item picks the world a game starts in, so `worldN.txt` plays World N
+directly; `ending.txt`, `ending2.txt` and `soundtest.txt` run its other
+items. `furb_cli` (an accurate emulator the owner supplied, run only as an
+outside reference) agrees with `nesemu.py` on the World 1 map, apart from
+scratch RAM, the stack and sound state.
 
 ## MMC3 layout
 
