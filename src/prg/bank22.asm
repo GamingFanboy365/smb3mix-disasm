@@ -93,33 +93,33 @@ LevelGen_B22_Variable:
 	TXA
 	JSR JumpTable_Dispatch
 dat_22_C492:
-	.word loc_22_C65B
+	.word LevelGen_V00_B22
 LevelGen_B22_Fixed:
 	LDA LevelGen_Param
 	JSR JumpTable_Dispatch
 dat_22_C49A:
-	.word loc_22_C572
-	.word loc_22_C5AD
-	.word loc_22_C5D0
-	.word loc_22_C611
-	.word loc_22_C4AE
-	.word loc_22_C517
-	.word loc_22_C638
-LevelGen_B22_Fixed_Data1:
-LevelGen_B22_Fixed_Data2 = * + 1
-	.word loc_22_CFCE
-LevelGen_B22_Fixed_Data3:
+	.word LevelGen_F00_B22
+	.word LevelGen_F01_B22
+	.word LevelGen_F02_B22
+	.word LevelGen_F03_B22
+	.word LevelGen_F04_B22
+	.word LevelGen_F05_B22
+	.word LevelGen_F06_B22
+LevelGen_F04_B22_Data1:
+LevelGen_F04_B22_Data2 = * + 1
+	.word LevelGen_F07_B22
+LevelGen_F04_B22_Data3:
 	.byte $D0, $D1, $D2, $D3
-loc_22_C4AE:
+LevelGen_F04_B22:
 	LDA #$00
 	STA Temp_00
 loc_22_C4B2:
 	LDX Temp_00
-	LDA LevelGen_B22_Fixed_Data1,X
+	LDA LevelGen_F04_B22_Data1,X
 	STA Temp_01
-	LDA LevelGen_B22_Fixed_Data2,X
+	LDA LevelGen_F04_B22_Data2,X
 	STA Temp_02
-	LDA LevelGen_B22_Fixed_Data3,X
+	LDA LevelGen_F04_B22_Data3,X
 	STA Temp_03
 	TXA
 	CLC
@@ -148,19 +148,19 @@ loc_22_C4D2:
 	CMP #$06
 	BNE loc_22_C4B2
 	RTS
-LevelGen_B22_Fixed_Data4:
+LevelGen_F05_B22_Data1:
 	.byte $00, $80, $00, $80, $00, $10, $80, $10, $03, $10, $23, $10, $80, $14, $23, $00
 	.byte $23, $80, $13, $01, $21, $00, $23, $10, $80, $23, $10, $00, $21, $10, $21, $00
 	.byte $FF
-LevelGen_B22_Fixed_Data5:
+LevelGen_F05_B22_Data2:
 	.byte $CD, $40, $0A
-loc_22_C517:
+LevelGen_F05_B22:
 	LDY TileMem_Offset
 	LDX #$00
 	STX Temp_0B
 loc_22_C51E:
 	LDX Temp_0B
-	LDA LevelGen_B22_Fixed_Data4,X
+	LDA LevelGen_F05_B22_Data1,X
 	STA Temp_00
 	CMP #$FF
 	BNE loc_22_C52A
@@ -185,22 +185,22 @@ loc_22_C53D:
 	AND #$0F
 	STA Temp_0A
 loc_22_C548:
-	LDA LevelGen_B22_Fixed_Data5,X
+	LDA LevelGen_F05_B22_Data2,X
 	STA (TileMem_Ptr),Y
 	INY
 	DEC Temp_0A
 	BPL loc_22_C548
 	INC Temp_0B
 	JMP loc_22_C51E
-LevelGen_B22_Fixed_Data6:
+LevelGen_F00_B22_Data1:
 	.byte $41, $42, $43, $44, $85, $86, $87, $88, $49, $4A, $4B, $4C, $8D, $8E, $8F, $90
 	.byte $40, $40, $51, $52, $53, $54, $55, $56
-LevelGen_B22_Fixed_Data7:
+LevelGen_F00_B22_Data2:
 	.byte $00, $08, $10
-loc_22_C572:
+LevelGen_F00_B22:
 	LDY Player_Current
 	LDX Player_Character,Y
-	LDA LevelGen_B22_Fixed_Data7,X
+	LDA LevelGen_F00_B22_Data2,X
 	TAX
 	LDA #$00
 	STA Temp_02
@@ -209,7 +209,7 @@ loc_22_C583:
 	LDA #$01
 	STA Temp_00
 loc_22_C587:
-	LDA LevelGen_B22_Fixed_Data6,X
+	LDA LevelGen_F00_B22_Data1,X
 	STA (TileMem_Ptr),Y
 	INY
 	INX
@@ -225,16 +225,16 @@ loc_22_C587:
 	CMP #$08
 	BNE loc_22_C583
 	RTS
-LevelGen_B22_Fixed_Data8:
+LevelGen_F01_B22_Data1:
 	.byte $4B, $4C, $4D, $4E, $4F, $50, $51, $52
-loc_22_C5AD:
+LevelGen_F01_B22:
 	LDX #$00
 	LDY TileMem_Offset
 loc_22_C5B2:
 	LDA #$01
 	STA Temp_00
 loc_22_C5B6:
-	LDA LevelGen_B22_Fixed_Data8,X
+	LDA LevelGen_F01_B22_Data1,X
 	STA (TileMem_Ptr),Y
 	INY
 	INX
@@ -248,7 +248,7 @@ loc_22_C5B6:
 	CPX #$08
 	BNE loc_22_C5B2
 	RTS
-loc_22_C5D0:
+LevelGen_F02_B22:
 	LDY TileMem_Offset
 	LDA #$C1
 	STA (TileMem_Ptr),Y
@@ -287,16 +287,16 @@ loc_22_C5FF:
 	LDA #$C8
 	STA (TileMem_Ptr),Y
 	RTS
-LevelGen_B22_Fixed_Data9:
+LevelGen_F03_B22_Data1:
 	.byte $C9, $CA, $CB, $CC
-loc_22_C611:
+LevelGen_F03_B22:
 	LDX #$00
 	LDY TileMem_Offset
 loc_22_C616:
 	LDA #$01
 	STA Temp_00
 loc_22_C61A:
-	LDA LevelGen_B22_Fixed_Data9,X
+	LDA LevelGen_F03_B22_Data1,X
 	STA (TileMem_Ptr),Y
 	INY
 	INX
@@ -310,16 +310,16 @@ loc_22_C61A:
 	CPX #$04
 	BNE loc_22_C616
 	RTS
-LevelGen_B22_Fixed_Data10:
+LevelGen_F06_B22_Data1:
 	.byte $87, $88, $89, $8A
-loc_22_C638:
+LevelGen_F06_B22:
 	LDX #$00
 	LDY TileMem_Offset
 loc_22_C63D:
 	LDA #$01
 	STA Temp_00
 loc_22_C641:
-	LDA LevelGen_B22_Fixed_Data10,X
+	LDA LevelGen_F06_B22_Data1,X
 	STA (TileMem_Ptr),Y
 	INY
 	INX
@@ -333,7 +333,7 @@ loc_22_C641:
 	CPX #$04
 	BNE loc_22_C63D
 	RTS
-loc_22_C65B:
+LevelGen_V00_B22:
 	LDA #$01
 	STA Temp_00
 	LDY TileMem_Offset
@@ -397,7 +397,7 @@ loc_22_C6A1:
 	TAY
 	INY
 	INY
-	LDA dat_62_8001,Y
+	LDA TileMem_ScreenPtrs+1,Y
 	STA Temp_04
 	INC Temp_04
 	LDA TileMem_Offset
@@ -1275,7 +1275,7 @@ loc_22_CF89:
 	LDA $16
 	ORA #$18
 	STA PPUMASK
-loc_22_CFCE:
+LevelGen_F07_B22:
 	LDA #$A8
 	STA PPUCTRL
 	LDA PPUSTATUS
@@ -1323,7 +1323,7 @@ loc_22_D036:
 	INX
 	DEY
 	BNE loc_22_D036
-	JSR LevelGen_B22_Fixed_Sub1
+	JSR LevelGen_F07_B22_Sub1
 	LDA #$47
 	STA MMC3_BANK_SELECT
 	LDA #$1A
@@ -1361,7 +1361,7 @@ dat_22_D07D:
 	.byte $C8, $20, $55, $55, $D5, $F5, $F5, $75, $55, $55, $55, $55, $DD, $FF, $FF, $77
 	.byte $55, $55, $A5, $65, $DD, $FF, $FF, $77, $55, $55, $AA, $66, $DD, $FF, $FF, $77
 	.byte $55, $55, $27, $E8, $48, $55, $00
-LevelGen_B22_Fixed_Sub1:
+LevelGen_F07_B22_Sub1:
 	LDA Objects_Var4+3
 	JSR JumpTable_Dispatch
 dat_22_D0EA:
@@ -1455,11 +1455,11 @@ loc_22_D19B:
 	BEQ loc_22_D1A5
 	DEC $0412,X
 loc_22_D1A5:
-	JSR LevelGen_B22_Fixed_Sub2
+	JSR LevelGen_F07_B22_Sub2
 	DEX
 	BPL loc_22_D19B
 	RTS
-LevelGen_B22_Fixed_Sub2:
+LevelGen_F07_B22_Sub2:
 	LDA Objects_Var4+6,X
 	JSR JumpTable_Dispatch
 dat_22_D1B2:
@@ -1539,11 +1539,11 @@ loc_22_D225:
 	INC Objects_Var4+6,X
 loc_22_D24C:
 	JMP loc_22_D1BE
-LevelGen_B22_Fixed_Data11:
+LevelGen_F07_B22_Data1:
 	.byte $00
-LevelGen_B22_Fixed_Data12:
+LevelGen_F07_B22_Data2:
 	.byte $02, $01, $01, $02, $00, $03, $03
-LevelGen_B22_Fixed_Data13:
+LevelGen_F07_B22_Data3:
 	.byte $02, $03, $02, $05
 loc_22_D25B:
 	LDA $0412,X
@@ -1571,15 +1571,15 @@ loc_22_D25B:
 	LDX #$01
 loc_22_D28D:
 	LDA Objects_Var4+1,X
-	CMP LevelGen_B22_Fixed_Data11,Y
+	CMP LevelGen_F07_B22_Data1,Y
 	BEQ loc_22_D29A
-	CMP LevelGen_B22_Fixed_Data12,Y
+	CMP LevelGen_F07_B22_Data2,Y
 	BNE loc_22_D2BA
 loc_22_D29A:
 	DEX
 	BPL loc_22_D28D
 	LDY Objects_Var4
-	LDA LevelGen_B22_Fixed_Data13,Y
+	LDA LevelGen_F07_B22_Data3,Y
 	STA $0470
 	LDA #$04
 	STA Objects_Var4+5
@@ -1640,7 +1640,7 @@ loc_22_D2FF:
 	INC Objects_Var4+6
 	JMP sub_26_AB53
 loc_22_D30A:
-	JSR LevelGen_B22_Fixed_Sub3
+	JSR LevelGen_F07_B22_Sub3
 	LDA $0402
 	BNE loc_22_D315
 	INC Objects_Var4+5
@@ -1720,7 +1720,7 @@ loc_22_D38C:
 	STA Sprite_RAM+246
 	STA Sprite_RAM+250
 	RTS
-LevelGen_B22_Fixed_Sub3:
+LevelGen_F07_B22_Sub3:
 	LDA $0401
 	BEQ loc_22_D3CE
 	DEC $0401

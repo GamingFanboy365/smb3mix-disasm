@@ -78,7 +78,7 @@ loc_15_A40A:
 	CPY #$F0
 	BNE loc_15_A40A
 	JMP loc_62_9644
-LevelGen_B15_Variable_Data24:
+LevelGen_B15_Variable_Data1:
 	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69
 LevelGen_B15_Variable:
 	LDA Temp_0E
@@ -95,64 +95,64 @@ LevelGen_B15_Variable:
 	LSR A
 	LSR A
 	CLC
-	ADC LevelGen_B15_Variable_Data24,X
+	ADC LevelGen_B15_Variable_Data1,X
 	TAX
 	DEX
 	TXA
 	JSR JumpTable_Dispatch
 dat_15_A43C:
-	.word loc_14_CF87
-	.word loc_14_CF87
-	.word loc_14_CF87
-	.word loc_14_CF87
-	.word loc_14_D09A
-	.word loc_14_D09A
-	.word loc_14_D09A
-	.word loc_14_D09A
-	.word loc_14_D18B
-	.word loc_14_D19F
-	.word loc_14_CEC8
-	.word loc_14_D20E
-	.word loc_14_D20E
-	.word loc_14_D2AB
-	.word loc_14_D1AF
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C63E
-	.word loc_14_C63E
-	.word loc_14_C63E
-	.word loc_14_C698
-	.word loc_14_C698
-	.word loc_14_C767
-	.word loc_14_C767
-	.word loc_14_C7CC
-	.word loc_14_C7CC
-	.word loc_14_CD68
-	.word loc_14_CDAC
-	.word loc_14_CDAC
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_15_A52A
-	.word loc_14_C6EE
-	.word loc_14_CEC2
-	.word loc_15_A505
-	.word loc_15_A526
-	.word loc_14_C98E
-	.word loc_14_CE21
+	.word LevelGen_V00_B15
+	.word LevelGen_V00_B15
+	.word LevelGen_V00_B15
+	.word LevelGen_V00_B15
+	.word LevelGen_V04_B15
+	.word LevelGen_V04_B15
+	.word LevelGen_V04_B15
+	.word LevelGen_V04_B15
+	.word LevelGen_V08_B15
+	.word LevelGen_V09_B15
+	.word LevelGen_V0A_B15
+	.word LevelGen_V0B_B15
+	.word LevelGen_V0B_B15
+	.word LevelGen_V0D_B15
+	.word LevelGen_V0E_B15
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V17_B13
+	.word LevelGen_V17_B13
+	.word LevelGen_V17_B13
+	.word LevelGen_V1A_B13
+	.word LevelGen_V1A_B13
+	.word LevelGen_V1C_B13
+	.word LevelGen_V1C_B13
+	.word LevelGen_V1E_B13
+	.word LevelGen_V1E_B13
+	.word LevelGen_V20_B13
+	.word LevelGen_V21_B13
+	.word LevelGen_V21_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V2D_B15
+	.word LevelGen_V2C_B13
+	.word LevelGen_V2F_B15
+	.word LevelGen_V30_B15
+	.word LevelGen_V31_B15
+	.word LevelGen_V51_B13
+	.word LevelGen_V52_B13
 LevelGen_B15_Fixed:
 	LDA Temp_0E
 	AND #$E0
@@ -162,49 +162,49 @@ LevelGen_B15_Fixed:
 	TAX
 	JSR JumpTable_Dispatch
 dat_15_A4B1:
-	.word loc_14_CA57
-	.word loc_14_CA5E
-	.word loc_14_CA65
-	.word loc_14_D118
-	.word loc_14_C61D
-	.word loc_14_C606
-	.word loc_14_D15D
-	.word loc_14_CF0D
-	.word loc_14_C966
-	.word loc_14_C962
-	.word loc_14_C95E
-	.word loc_14_C908
-	.word loc_14_DE10
-	.word loc_14_DE14
-	.word loc_14_DE18
-	.word loc_14_DE1C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C87C
-loc_15_A505:
+	.word LevelGen_F2A_B13
+	.word LevelGen_F2B_B13
+	.word LevelGen_F2C_B13
+	.word LevelGen_F03_B15
+	.word LevelGen_F0F_B13
+	.word LevelGen_F05_B15
+	.word LevelGen_F06_B15
+	.word LevelGen_F07_B15
+	.word LevelGen_F0C_B13
+	.word LevelGen_F0D_B13
+	.word LevelGen_F0E_B13
+	.word LevelGen_F47_B13
+	.word LevelGen_F43_B13
+	.word LevelGen_F44_B13
+	.word LevelGen_F45_B13
+	.word LevelGen_F46_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F29_B13
+LevelGen_V30_B15:
 	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
@@ -221,10 +221,10 @@ loc_15_A516:
 	LDA #$D4
 	STA (TileMem_Ptr),Y
 	RTS
-loc_15_A526:
+LevelGen_V31_B15:
 	LDA #$66
 	BNE loc_15_A52C
-loc_15_A52A:
+LevelGen_V2D_B15:
 	LDA #$5F
 loc_15_A52C:
 	STA Temp_04

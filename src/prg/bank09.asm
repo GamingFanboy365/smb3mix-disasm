@@ -3521,9 +3521,9 @@ loc_09_BD96:
 	ADC #$00
 	ASL A
 	TAY
-	LDA dat_62_8000,Y
+	LDA TileMem_ScreenPtrs,Y
 	STA Temp_00
-	LDA dat_62_8001,Y
+	LDA TileMem_ScreenPtrs+1,Y
 	CLC
 	ADC Temp_02
 	STA Temp_01

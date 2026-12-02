@@ -1380,12 +1380,12 @@ loc_27_BC38:
 	STA Temp_06
 	ASL A
 	TAY
-	LDA dat_62_8000,Y
+	LDA TileMem_ScreenPtrs,Y
 	STA Temp_00
 	LDA Temp_03
 	AND #$01
 	CLC
-	ADC dat_62_8001,Y
+	ADC TileMem_ScreenPtrs+1,Y
 	STA Temp_01
 	LDA Temp_04
 	LSR A

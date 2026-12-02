@@ -122,67 +122,67 @@ LevelGen_B17_Variable:
 	TXA
 	JSR JumpTable_Dispatch
 dat_17_A464:
-	.word loc_17_A555
-	.word loc_17_A5B5
-	.word loc_17_A5B5
-	.word loc_17_A607
-	.word loc_17_A63B
-	.word loc_17_A668
-	.word loc_17_A668
-	.word loc_14_CADF
-	.word loc_14_CAF1
-	.word loc_14_CB0B
-	.word loc_14_CB2B
-	.word loc_17_A754
-	.word loc_14_CB4D
-	.word loc_14_CB7F
-	.word loc_17_A6B7
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C63E
-	.word loc_14_C63E
-	.word loc_14_C63E
-	.word loc_14_C698
-	.word loc_14_C698
-	.word loc_14_C767
-	.word loc_14_C767
-	.word loc_14_C7CC
-	.word loc_14_C7CC
-	.word loc_14_CD68
-	.word loc_14_CDAC
-	.word loc_14_CDAC
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_C61C
-	.word loc_14_C6EE
-	.word loc_17_A6F4
-	.word loc_17_A6F4
-	.word loc_17_A6F4
-	.word loc_14_CF15
-	.word loc_14_CEEC
-	.word loc_14_CEEC
-	.word loc_14_CEE1
-	.word loc_17_A719
-	.word loc_14_CEC8
-	.word loc_17_A7F1
-	.word loc_17_A573
-	.word loc_17_A832
-	.word loc_17_A856
-	.word loc_17_A874
-	.word loc_14_C98E
-	.word loc_14_CE21
+	.word LevelGen_V00_B17
+	.word LevelGen_V01_B17
+	.word LevelGen_V01_B17
+	.word LevelGen_V03_B17
+	.word LevelGen_V04_B17
+	.word LevelGen_V05_B17
+	.word LevelGen_V05_B17
+	.word LevelGen_V07_B17
+	.word LevelGen_V08_B17
+	.word LevelGen_V09_B17
+	.word LevelGen_V0A_B17
+	.word LevelGen_V0B_B17
+	.word LevelGen_V0C_B17
+	.word LevelGen_V0D_B17
+	.word LevelGen_V0E_B17
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V17_B13
+	.word LevelGen_V17_B13
+	.word LevelGen_V17_B13
+	.word LevelGen_V1A_B13
+	.word LevelGen_V1A_B13
+	.word LevelGen_V1C_B13
+	.word LevelGen_V1C_B13
+	.word LevelGen_V1E_B13
+	.word LevelGen_V1E_B13
+	.word LevelGen_V20_B13
+	.word LevelGen_V21_B13
+	.word LevelGen_V21_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V4A_B13
+	.word LevelGen_V2C_B13
+	.word LevelGen_V2D_B17
+	.word LevelGen_V2D_B17
+	.word LevelGen_V2D_B17
+	.word LevelGen_V30_B17
+	.word LevelGen_V31_B17
+	.word LevelGen_V31_B17
+	.word LevelGen_V33_B17
+	.word LevelGen_V34_B17
+	.word LevelGen_V0A_B15
+	.word LevelGen_V36_B17
+	.word LevelGen_V37_B17
+	.word LevelGen_V38_B17
+	.word LevelGen_V39_B17
+	.word LevelGen_V3A_B17
+	.word LevelGen_V51_B13
+	.word LevelGen_V52_B13
 LevelGen_B17_Fixed:
 	LDA Temp_0E
 	AND #$E0
@@ -192,63 +192,64 @@ LevelGen_B17_Fixed:
 	TAX
 	JSR JumpTable_Dispatch
 dat_17_A4EB:
-	.word loc_17_A78E
-	.word loc_17_A796
-	.word loc_17_A7A5
-	.word loc_17_A7AE
-	.word loc_17_A7D5
-	.word loc_14_C61D
-	.word loc_17_A545
-	.word loc_17_A545
-	.word loc_14_D15D
-	.word loc_14_C966
-	.word loc_14_C962
-	.word loc_14_C95E
-	.word loc_14_DE10
-	.word loc_14_DE14
-	.word loc_14_DE18
-	.word loc_14_DE1C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C87C
-	.word loc_14_C908
-	.word loc_14_D8A8
-LevelGen_B17_Fixed_Data1:
+	.word LevelGen_F00_B17
+	.word LevelGen_F01_B17
+	.word LevelGen_F02_B17
+	.word LevelGen_F03_B17
+	.word LevelGen_F04_B17
+	.word LevelGen_F0F_B13
+	.word LevelGen_F06_B17
+	.word LevelGen_F06_B17
+	.word LevelGen_F06_B15
+	.word LevelGen_F0C_B13
+	.word LevelGen_F0D_B13
+	.word LevelGen_F0E_B13
+	.word LevelGen_F43_B13
+	.word LevelGen_F44_B13
+	.word LevelGen_F45_B13
+	.word LevelGen_F46_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F29_B13
+	.word LevelGen_F47_B13
+	.word LevelGen_F49_B13
+LevelGen_F06_B17_Data1:
 	.byte $80, $D0
-loc_17_A545:
+; Level generator F06 of bank 17, F07 of bank 17.
+LevelGen_F06_B17:
 	LDA LevelGen_Param
 	SEC
 	SBC #$06
 	TAX
 	LDY TileMem_Offset
-	LDA LevelGen_B17_Fixed_Data1,X
+	LDA LevelGen_F06_B17_Data1,X
 	STA (TileMem_Ptr),Y
 	RTS
-loc_17_A555:
-	JSR LevelGen_B17_Variable_Sub1
+LevelGen_V00_B17:
+	JSR sub_17_A804
 	LDY TileMem_Offset
 	LDA #$57
 	STA (TileMem_Ptr),Y
@@ -263,9 +264,9 @@ loc_17_A566:
 	LDA #$4F
 	STA (TileMem_Ptr),Y
 	RTS
-LevelGen_B17_Variable_Data2:
+LevelGen_V37_B17_Data1:
 	.byte $50, $BD
-loc_17_A573:
+LevelGen_V37_B17:
 	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
@@ -273,7 +274,7 @@ loc_17_A573:
 	STA Temp_00
 	LDA TileMem_Ptr+1
 	STA Temp_01
-	JSR LevelGen_B17_Variable_Sub1
+	JSR sub_17_A804
 	STX Temp_03
 	LDX #$01
 	LDY TileMem_Offset
@@ -281,12 +282,12 @@ loc_17_A58C:
 	LDA Temp_03
 	STA Temp_04
 loc_17_A590:
-	LDA LevelGen_B17_Variable_Data2,X
+	LDA LevelGen_V37_B17_Data1,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_04
 	BNE loc_17_A590
-	JSR LevelGen_B17_Variable_Sub2
+	JSR sub_17_A817
 	CPX #$00
 	BEQ loc_17_A5A4
 	DEX
@@ -294,13 +295,14 @@ loc_17_A5A4:
 	DEC Temp_02
 	BPL loc_17_A58C
 	RTS
-LevelGen_B17_Variable_Data3:
+LevelGen_V01_B17_Data1:
 	.byte $5C, $50, $8E, $50
-LevelGen_B17_Variable_Data4:
+LevelGen_V01_B17_Data2:
 	.byte $5D, $51, $8F, $53
-LevelGen_B17_Variable_Data5:
+LevelGen_V01_B17_Data3:
 	.byte $5E, $52, $90, $54
-loc_17_A5B5:
+; Level generator V01 of bank 17, V02 of bank 17.
+LevelGen_V01_B17:
 	LDA TileMem_Ptr
 	STA Temp_00
 	LDA TileMem_Ptr+1
@@ -316,17 +318,17 @@ loc_17_A5CA:
 	AND #$0F
 	STA Temp_02
 	LDY TileMem_Offset
-	LDA LevelGen_B17_Variable_Data3,X
+	LDA LevelGen_V01_B17_Data1,X
 	STA (TileMem_Ptr),Y
 	JMP loc_17_A5E1
 loc_17_A5DC:
-	LDA LevelGen_B17_Variable_Data4,X
+	LDA LevelGen_V01_B17_Data2,X
 	STA (TileMem_Ptr),Y
 loc_17_A5E1:
 	JSR TileMem_StepRight
 	DEC Temp_02
 	BNE loc_17_A5DC
-	LDA LevelGen_B17_Variable_Data5,X
+	LDA LevelGen_V01_B17_Data3,X
 	STA (TileMem_Ptr),Y
 	LDA TileMem_Offset
 	CLC
@@ -342,7 +344,7 @@ loc_17_A5E1:
 	AND #$01
 	BNE loc_17_A5CA
 	RTS
-loc_17_A607:
+LevelGen_V03_B17:
 	LDA TileMem_Ptr
 	STA Temp_00
 	LDA TileMem_Ptr+1
@@ -361,7 +363,7 @@ loc_17_A61A:
 	LDA Level_Tileset
 	CMP #$0C
 	BNE loc_17_A63A
-	JSR LevelGen_B17_Variable_Sub2
+	JSR sub_17_A817
 	LDX Temp_02
 loc_17_A630:
 	LDA #$25
@@ -371,7 +373,7 @@ loc_17_A630:
 	BPL loc_17_A630
 loc_17_A63A:
 	RTS
-loc_17_A63B:
+LevelGen_V04_B17:
 	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
@@ -389,13 +391,14 @@ loc_17_A650:
 	LDA #$84
 	STA (TileMem_Ptr),Y
 	RTS
-LevelGen_B17_Variable_Data6:
+LevelGen_V05_B17_Data1:
 	.byte $9A, $87, $22, $0E
-LevelGen_B17_Variable_Data7:
+LevelGen_V05_B17_Data2:
 	.byte $9B, $88, $23, $0F
-LevelGen_B17_Variable_Data8:
+LevelGen_V05_B17_Data3:
 	.byte $9C, $89, $24, $10
-loc_17_A668:
+; Level generator V05 of bank 17, V06 of bank 17.
+LevelGen_V05_B17:
 	LDA TileMem_Ptr
 	STA Temp_00
 	LDA TileMem_Ptr+1
@@ -414,32 +417,32 @@ loc_17_A67D:
 	LDA (TileMem_Ptr),Y
 	CMP #$80
 	BNE loc_17_A6B0
-	LDA LevelGen_B17_Variable_Data6,X
+	LDA LevelGen_V05_B17_Data1,X
 	STA (TileMem_Ptr),Y
 	JMP loc_17_A69A
 loc_17_A695:
-	LDA LevelGen_B17_Variable_Data7,X
+	LDA LevelGen_V05_B17_Data2,X
 	STA (TileMem_Ptr),Y
 loc_17_A69A:
 	JSR TileMem_StepRight
 	DEC Temp_02
 	BNE loc_17_A695
-	LDA LevelGen_B17_Variable_Data8,X
+	LDA LevelGen_V05_B17_Data3,X
 	STA (TileMem_Ptr),Y
-	JSR LevelGen_B17_Variable_Sub2
+	JSR sub_17_A817
 	TXA
 	ORA #$01
 	TAX
 	JMP loc_17_A67D
 loc_17_A6B0:
 	RTS
-LevelGen_B17_Variable_Data9:
+LevelGen_V0E_B17_Data1:
 	.byte $02, $1F
-LevelGen_B17_Variable_Data10:
+LevelGen_V0E_B17_Data2:
 	.byte $06, $20
-LevelGen_B17_Variable_Data11:
+LevelGen_V0E_B17_Data3:
 	.byte $07, $21
-loc_17_A6B7:
+LevelGen_V0E_B17:
 	LDA TileMem_Ptr
 	STA Temp_00
 	LDA TileMem_Ptr+1
@@ -452,26 +455,27 @@ loc_17_A6B7:
 loc_17_A6CB:
 	LDA Temp_02
 	STA Temp_03
-	LDA LevelGen_B17_Variable_Data9,X
+	LDA LevelGen_V0E_B17_Data1,X
 	STA (TileMem_Ptr),Y
 	JMP loc_17_A6DC
 loc_17_A6D7:
-	LDA LevelGen_B17_Variable_Data10,X
+	LDA LevelGen_V0E_B17_Data2,X
 	STA (TileMem_Ptr),Y
 loc_17_A6DC:
 	JSR TileMem_StepRight
 	DEC Temp_03
 	BNE loc_17_A6D7
-	LDA LevelGen_B17_Variable_Data11,X
+	LDA LevelGen_V0E_B17_Data3,X
 	STA (TileMem_Ptr),Y
-	JSR LevelGen_B17_Variable_Sub2
+	JSR sub_17_A817
 	INX
 	CPX #$02
 	BNE loc_17_A6CB
 	RTS
-LevelGen_B17_Variable_Data12:
+LevelGen_V2D_B17_Data1:
 	.byte $3A, $56, $55
-loc_17_A6F4:
+; Level generator V2D of bank 17, V2E of bank 17, V2F of bank 17.
+LevelGen_V2D_B17:
 	LDA LevelGen_Param
 	PHA
 	SEC
@@ -486,17 +490,17 @@ loc_17_A6F4:
 	STA Temp_02
 	LDY TileMem_Offset
 loc_17_A708:
-	LDA LevelGen_B17_Variable_Data12,X
+	LDA LevelGen_V2D_B17_Data1,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_02
 	BPL loc_17_A708
 	RTS
-LevelGen_B17_Variable_Data13:
+LevelGen_V34_B17_Data1:
 	.byte $36, $38
-LevelGen_B17_Variable_Data14:
+LevelGen_V34_B17_Data2:
 	.byte $37, $39
-loc_17_A719:
+LevelGen_V34_B17:
 	LDA TileMem_Ptr
 	STA Temp_00
 	LDA TileMem_Ptr+1
@@ -510,26 +514,26 @@ loc_17_A72D:
 	LDA Temp_02
 	STA Temp_03
 loc_17_A731:
-	LDA LevelGen_B17_Variable_Data13,X
+	LDA LevelGen_V34_B17_Data1,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
-	LDA LevelGen_B17_Variable_Data14,X
+	LDA LevelGen_V34_B17_Data2,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_03
 	BPL loc_17_A731
-	JSR LevelGen_B17_Variable_Sub2
+	JSR sub_17_A817
 	INX
 	CPX #$02
 	BNE loc_17_A72D
 	RTS
-LevelGen_B17_Variable_Data15:
+LevelGen_V0B_B17_Data1:
 	.byte $08, $0B
-LevelGen_B17_Variable_Data16:
+LevelGen_V0B_B17_Data2:
 	.byte $09, $0C
-LevelGen_B17_Variable_Data17:
+LevelGen_V0B_B17_Data3:
 	.byte $0A, $0D
-loc_17_A754:
+LevelGen_V0B_B17:
 	LDA TileMem_Ptr
 	STA Temp_00
 	LDA TileMem_Ptr+1
@@ -542,29 +546,29 @@ loc_17_A754:
 loc_17_A768:
 	LDA Temp_02
 	STA Temp_03
-	LDA LevelGen_B17_Variable_Data15,X
+	LDA LevelGen_V0B_B17_Data1,X
 	STA (TileMem_Ptr),Y
 	JMP loc_17_A779
 loc_17_A774:
-	LDA LevelGen_B17_Variable_Data16,X
+	LDA LevelGen_V0B_B17_Data2,X
 	STA (TileMem_Ptr),Y
 loc_17_A779:
 	JSR TileMem_StepRight
 	DEC Temp_03
 	BNE loc_17_A774
-	LDA LevelGen_B17_Variable_Data17,X
+	LDA LevelGen_V0B_B17_Data3,X
 	STA (TileMem_Ptr),Y
-	JSR LevelGen_B17_Variable_Sub2
+	JSR sub_17_A817
 	INX
 	CPX #$02
 	BNE loc_17_A768
 	RTS
-loc_17_A78E:
+LevelGen_F00_B17:
 	LDY TileMem_Offset
 	LDA #$C3
 	STA (TileMem_Ptr),Y
 	RTS
-loc_17_A796:
+LevelGen_F01_B17:
 	LDY TileMem_Offset
 	LDA #$C0
 	STA (TileMem_Ptr),Y
@@ -572,25 +576,25 @@ loc_17_A796:
 	LDA #$C2
 	STA (TileMem_Ptr),Y
 	RTS
-loc_17_A7A5:
+LevelGen_F02_B17:
 	LDX #$00
 	JMP loc_17_A7B0
-LevelGen_B17_Fixed_Data2:
+dat_17_A7AA:
 	.byte $C5, $C7
-LevelGen_B17_Fixed_Data3:
+dat_17_A7AC:
 	.byte $C4, $C6
-loc_17_A7AE:
+LevelGen_F03_B17:
 	LDX #$01
 loc_17_A7B0:
 	LDY TileMem_Offset
-	LDA LevelGen_B17_Fixed_Data2,X
+	LDA dat_17_A7AA,X
 	STA (TileMem_Ptr),Y
 	JMP loc_17_A7C6
 loc_17_A7BB:
 	LDA (TileMem_Ptr),Y
 	CMP #$80
 	BNE loc_17_A7D4
-	LDA LevelGen_B17_Fixed_Data3,X
+	LDA dat_17_A7AC,X
 	STA (TileMem_Ptr),Y
 loc_17_A7C6:
 	TYA
@@ -603,7 +607,7 @@ loc_17_A7C6:
 	JMP loc_17_A7BB
 loc_17_A7D4:
 	RTS
-loc_17_A7D5:
+LevelGen_F04_B17:
 	LDY TileMem_Offset
 loc_17_A7D8:
 	LDA (TileMem_Ptr),Y
@@ -621,8 +625,8 @@ loc_17_A7D8:
 	JMP loc_17_A7D8
 loc_17_A7F0:
 	RTS
-loc_17_A7F1:
-	JSR LevelGen_B17_Variable_Sub1
+LevelGen_V36_B17:
+	JSR sub_17_A804
 	LDY TileMem_Offset
 loc_17_A7F7:
 	LDA #$66
@@ -632,7 +636,7 @@ loc_17_A7F7:
 	CPX #$FF
 	BNE loc_17_A7F7
 	RTS
-LevelGen_B17_Variable_Sub1:
+sub_17_A804:
 	LDY #$00
 	LDA (Level_LayoutPtr),Y
 	TAX
@@ -644,7 +648,7 @@ LevelGen_B17_Variable_Sub1:
 	ADC #$00
 	STA Level_LayoutPtr+1
 	RTS
-LevelGen_B17_Variable_Sub2:
+sub_17_A817:
 	LDA Temp_00
 	STA TileMem_Ptr
 	LDA Temp_01
@@ -659,7 +663,7 @@ LevelGen_B17_Variable_Sub2:
 	STA TileMem_Ptr+1
 	STA Temp_01
 	RTS
-loc_17_A832:
+LevelGen_V38_B17:
 	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
@@ -677,7 +681,7 @@ loc_17_A843:
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	RTS
-loc_17_A856:
+LevelGen_V39_B17:
 	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
@@ -689,11 +693,11 @@ loc_17_A856:
 loc_17_A868:
 	LDA #$80
 	STA (TileMem_Ptr),Y
-	JSR LevelGen_B17_Variable_Sub2
+	JSR sub_17_A817
 	DEC Temp_02
 	BPL loc_17_A868
 	RTS
-loc_17_A874:
+LevelGen_V3A_B17:
 	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
@@ -701,7 +705,7 @@ loc_17_A874:
 	STA Temp_00
 	LDA TileMem_Ptr+1
 	STA Temp_01
-	JSR LevelGen_B17_Variable_Sub1
+	JSR sub_17_A804
 	INX
 	STX Temp_03
 	LDY TileMem_Offset
@@ -714,7 +718,7 @@ loc_17_A890:
 	JSR TileMem_StepRight
 	DEC Temp_04
 	BNE loc_17_A890
-	JSR LevelGen_B17_Variable_Sub2
+	JSR sub_17_A817
 	DEC Temp_02
 	BPL loc_17_A88C
 	RTS

@@ -1159,11 +1159,11 @@ loc_11_AA12:
 	LDA $77,X
 	ASL A
 	TAY
-	LDA dat_62_8000,Y
+	LDA TileMem_ScreenPtrs,Y
 	CLC
 	ADC #$F0
 	STA TileMem_Ptr
-	LDA dat_62_8001,Y
+	LDA TileMem_ScreenPtrs+1,Y
 	ADC #$00
 	STA TileMem_Ptr+1
 	LDA $79,X
@@ -1840,11 +1840,11 @@ LevelGen_B11_Variable_Sub1:
 	ADC LevelGen_B11_Variable_Data3,X
 	ASL A
 	TAX
-	LDA dat_62_8000,X
+	LDA TileMem_ScreenPtrs,X
 	CLC
 	ADC #$F0
 	STA TileMem_Ptr
-	LDA dat_62_8001,X
+	LDA TileMem_ScreenPtrs+1,X
 	ADC #$00
 	STA TileMem_Ptr+1
 	LDA Temp_03

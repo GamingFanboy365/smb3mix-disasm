@@ -1211,9 +1211,9 @@ Obj_1F_Sub1:
 	LDA Objects_XHi,X
 	ASL A
 	TAY
-	LDA dat_62_8000,Y
+	LDA TileMem_ScreenPtrs,Y
 	STA Temp_00
-	LDA dat_62_8001,Y
+	LDA TileMem_ScreenPtrs+1,Y
 	STA Temp_01
 	LDA Objects_YHi,X
 	BEQ loc_01_AA49

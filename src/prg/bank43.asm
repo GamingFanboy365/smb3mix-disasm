@@ -1777,12 +1777,12 @@ ExtraObj_Update_Sub13:
 	ADC #$00
 	ASL A
 	TAY
-	LDA dat_62_8000,Y
+	LDA TileMem_ScreenPtrs,Y
 	STA Temp_00
 	PLA
 	AND #$01
 	CLC
-	ADC dat_62_8001,Y
+	ADC TileMem_ScreenPtrs+1,Y
 	STA Temp_01
 	LDA Temp_04
 	LSR A

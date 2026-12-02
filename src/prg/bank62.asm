@@ -3,13 +3,12 @@
 
 .segment "PRG62"
 
-dat_62_8000:
+TileMem_ScreenPtrs:
 	.byte $00
-dat_62_8001:
 	.byte $60
-LevelGen_B40_Fixed_Data2:
+LevelGen_F00_B40_Data2:
 	.byte $B0
-LevelGen_B40_Fixed_Data3:
+LevelGen_F00_B40_Data3:
 	.byte $61, $60, $63, $10, $65, $C0, $66, $70, $68, $20, $6A, $D0, $6B, $80, $6D, $30
 	.byte $6F, $E0, $70, $90, $72, $40, $74, $F0, $75, $A0, $77
 dat_62_801E:
@@ -2516,9 +2515,9 @@ loc_62_980E:
 	DEX
 	DEX
 loc_62_9814:
-	LDA dat_62_8000,X
+	LDA TileMem_ScreenPtrs,X
 	STA TileMem_Ptr
-	LDA dat_62_8001,X
+	LDA TileMem_ScreenPtrs+1,X
 	STA TileMem_Ptr+1
 	STA Temp_04
 	INC Temp_04
@@ -2897,9 +2896,9 @@ loc_62_9ACF:
 	LSR A
 	LSR A
 	TAY
-	LDA dat_62_8000,Y
+	LDA TileMem_ScreenPtrs,Y
 	STA Temp_0E
-	LDA dat_62_8001,Y
+	LDA TileMem_ScreenPtrs+1,Y
 	STA Temp_0F
 	LDA #$1A
 	STA Temp_00
@@ -2961,9 +2960,9 @@ loc_62_9B41:
 	LSR A
 	LSR A
 	TAY
-	LDA dat_62_8000,Y
+	LDA TileMem_ScreenPtrs,Y
 	STA Temp_0E
-	LDA dat_62_8001,Y
+	LDA TileMem_ScreenPtrs+1,Y
 	STA Temp_0F
 	LDX Temp_01
 	LDA Temp_00
@@ -3272,9 +3271,9 @@ sub_62_9D4F:
 	AND #$0F
 	ASL A
 	TAX
-	LDA dat_62_8000,X
+	LDA TileMem_ScreenPtrs,X
 	STA TileMem_Ptr
-	LDA dat_62_8001,X
+	LDA TileMem_ScreenPtrs+1,X
 	STA TileMem_Ptr+1
 	LDA Temp_0C
 	BEQ loc_62_9D75

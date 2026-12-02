@@ -822,9 +822,9 @@ loc_00_C8EE:
 loc_00_C8EF:
 	ASL A
 	TAY
-	LDA dat_62_8000,Y
+	LDA TileMem_ScreenPtrs,Y
 	STA Temp_00
-	LDA dat_62_8001,Y
+	LDA TileMem_ScreenPtrs+1,Y
 	ADC Temp_02
 	STA Temp_01
 	LDA $04A5
@@ -3672,9 +3672,9 @@ loc_00_DE44:
 	LDA Temp_0E
 	ASL A
 	TAY
-	LDA dat_62_8000,Y
+	LDA TileMem_ScreenPtrs,Y
 	STA Temp_00
-	LDA dat_62_8001,Y
+	LDA TileMem_ScreenPtrs+1,Y
 	STA Temp_01
 	LDA Temp_0C
 	BEQ loc_00_DE58

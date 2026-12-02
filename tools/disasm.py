@@ -1253,6 +1253,46 @@ class Writer:
             f.write('\n'.join(out))
 
 
+def name_generators(t, cfg):
+    """The level generators: each tileset bank's LevelGen_Bnn_Variable and
+    _Fixed dispatch on a generator id; their entries are named by kind and
+    id (LevelGen_V04_B13: variable-size generator 4 of the tileset in bank
+    13), and a comment lists every tileset and id that uses a shared one."""
+    uses = collections.defaultdict(list)
+    for (b, a), n in sorted(cfg.names.items()):
+        m = re.match(r'LevelGen_B(\d+)_(Variable|Fixed)$', n)
+        if not m:
+            continue
+        x = a
+        for _ in range(40):
+            d = t.decode(b, x)
+            if d is None:
+                break
+            if d[0] == 'JSR' and d[3] in cfg.dispatch:
+                x += 3
+                i = 0
+                while x in t.items[b] and t.items[b][x][0] == 'word':
+                    it = t.items[b][x]
+                    if it[1] is not None:
+                        uses[(it[1], it[2])].append((int(m.group(1)), m.group(2)[0], i))
+                    x += 2
+                    i += 1
+                break
+            x += d[2]
+    taken = set(cfg.names.values())
+    for (tb, ta), us in sorted(uses.items(), key=lambda kv: kv[1][0]):
+        if (tb, ta) in cfg.names or tb in FIXED:
+            continue
+        bank, kind, i = us[0]
+        name = f'LevelGen_{kind}{i:02X}_B{bank}'
+        if name in taken:
+            continue
+        taken.add(name)
+        cfg.names[(tb, ta)] = name
+        if len(us) > 1:
+            cfg.comments.setdefault((tb, ta), 'Level generator ' + ', '.join(
+                f'{k}{j:02X} of bank {b2}' for b2, k, j in us) + '.')
+
 def name_by_owner(t, cfg):
     """Routines and tables that only one owner's code uses get the owner's
     name: first each object (from its Init/Main routines, within its bank,
@@ -1822,6 +1862,7 @@ def main():
                 p += 3 + (1 if c & 0x40 else c & 0x3F)
             if t.in_bank(eb, p):
                 cfg.data.append((eb, start, p, 'ppustring'))
+    name_generators(t, cfg)
     name_by_owner(t, cfg)
     w = Writer(t, cfg, prg)
     os.makedirs(os.path.join(args.outdir, 'prg'), exist_ok=True)

@@ -101,66 +101,66 @@ LevelGen_B23_Variable:
 	TXA
 	JSR JumpTable_Dispatch
 dat_23_A43C:
-	.word loc_23_A535
-	.word loc_23_A56B
-	.word loc_23_A56B
-	.word loc_23_A57E
-	.word loc_23_A5B7
-	.word loc_23_A5F1
-	.word loc_23_A661
-	.word loc_23_A67C
-	.word loc_23_A698
-	.word loc_23_A6B8
-	.word loc_23_A6DB
-	.word loc_23_A6EF
-	.word loc_23_A72C
-	.word loc_23_A76D
-	.word loc_23_A76D
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C9C2
-	.word loc_14_C63E
-	.word loc_14_C63E
-	.word loc_14_C63E
-	.word loc_14_C698
-	.word loc_14_C698
-	.word loc_14_C767
-	.word loc_14_C767
-	.word loc_14_C7CC
-	.word loc_14_C7CC
-	.word loc_14_CD68
-	.word loc_14_CDAC
-	.word loc_14_CDAC
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
-	.word loc_14_CE25
+	.word LevelGen_V00_B23
+	.word LevelGen_V01_B23
+	.word LevelGen_V01_B23
+	.word LevelGen_V03_B23
+	.word LevelGen_V04_B23
+	.word LevelGen_V05_B23
+	.word LevelGen_V06_B23
+	.word LevelGen_V07_B23
+	.word LevelGen_V08_B23
+	.word LevelGen_V09_B23
+	.word LevelGen_V0A_B23
+	.word LevelGen_V0B_B23
+	.word LevelGen_V0C_B23
+	.word LevelGen_V0D_B23
+	.word LevelGen_V0D_B23
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V0F_B13
+	.word LevelGen_V17_B13
+	.word LevelGen_V17_B13
+	.word LevelGen_V17_B13
+	.word LevelGen_V1A_B13
+	.word LevelGen_V1A_B13
+	.word LevelGen_V1C_B13
+	.word LevelGen_V1C_B13
+	.word LevelGen_V1E_B13
+	.word LevelGen_V1E_B13
+	.word LevelGen_V20_B13
+	.word LevelGen_V21_B13
+	.word LevelGen_V21_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
+	.word LevelGen_V23_B13
 	.word $0000
-	.word loc_14_C6EE
-	.word loc_23_A798
-	.word loc_23_A7AC
-	.word loc_23_A7C8
-	.word loc_23_A86A
-	.word loc_23_A80A
-	.word loc_23_A932
-	.word loc_23_A949
-	.word loc_23_A973
-	.word loc_23_A9A6
-	.word loc_23_A9D8
-	.word loc_23_A9F1
-	.word loc_23_ABC1
-	.word loc_23_A820
-	.word loc_14_C98E
-	.word loc_14_CE21
+	.word LevelGen_V2C_B13
+	.word LevelGen_V2D_B23
+	.word LevelGen_V2E_B23
+	.word LevelGen_V2F_B23
+	.word LevelGen_V30_B23
+	.word LevelGen_V31_B23
+	.word LevelGen_V32_B23
+	.word LevelGen_V33_B23
+	.word LevelGen_V34_B23
+	.word LevelGen_V35_B23
+	.word LevelGen_V36_B23
+	.word LevelGen_V37_B23
+	.word LevelGen_V38_B23
+	.word LevelGen_V39_B23
+	.word LevelGen_V51_B13
+	.word LevelGen_V52_B13
 LevelGen_B23_Fixed:
 	LDA Temp_0E
 	AND #$E0
@@ -170,97 +170,98 @@ LevelGen_B23_Fixed:
 	TAX
 	JSR JumpTable_Dispatch
 dat_23_A4C1:
-	.word loc_23_A8B1
-	.word loc_23_A8B1
-	.word loc_23_A8B1
-	.word loc_23_A8B1
-	.word loc_23_A8B1
-	.word loc_23_A8B1
-	.word loc_23_A8B1
-	.word loc_23_A8B1
-	.word loc_23_A8B1
-	.word loc_23_A8B1
-	.word loc_23_A8D5
-	.word loc_23_A8DA
-	.word loc_23_A903
-	.word loc_23_A908
-	.word loc_23_A911
-	.word loc_23_AA0E
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C90C
-	.word loc_14_C87C
-	.word loc_23_A91A
-	.word loc_23_A91A
-	.word loc_23_AA24
-	.word loc_23_AA88
-	.word loc_23_AB2F
-	.word loc_23_AB59
-	.word loc_23_AB60
-	.word loc_23_AB8D
-	.word loc_23_AB8D
-	.word loc_14_C966
-	.word loc_14_C962
-	.word loc_14_C95E
-LevelGen_B23_Variable_Data2:
-	.word loc_63_F9E2
-LevelGen_B23_Variable_Data3:
-	.word loc_63_FAE3
-LevelGen_B23_Variable_Data4:
-	.word loc_63_FBE4
-LevelGen_B23_Variable_Data5:
-	.word loc_63_FCE5
-loc_23_A535:
+	.word LevelGen_F00_B23
+	.word LevelGen_F00_B23
+	.word LevelGen_F00_B23
+	.word LevelGen_F00_B23
+	.word LevelGen_F00_B23
+	.word LevelGen_F00_B23
+	.word LevelGen_F00_B23
+	.word LevelGen_F00_B23
+	.word LevelGen_F00_B23
+	.word LevelGen_F00_B23
+	.word LevelGen_F0A_B23
+	.word LevelGen_F0B_B23
+	.word LevelGen_F0C_B23
+	.word LevelGen_F0D_B23
+	.word LevelGen_F0E_B23
+	.word LevelGen_F0F_B23
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F10_B13
+	.word LevelGen_F29_B13
+	.word LevelGen_F2A_B23
+	.word LevelGen_F2A_B23
+	.word LevelGen_F2C_B23
+	.word LevelGen_F2D_B23
+	.word LevelGen_F2E_B23
+	.word LevelGen_F2F_B23
+	.word LevelGen_F30_B23
+	.word LevelGen_F31_B23
+	.word LevelGen_F31_B23
+	.word LevelGen_F0C_B13
+	.word LevelGen_F0D_B13
+	.word LevelGen_F0E_B13
+dat_23_A52D:
+	.byte $E2, $F9
+dat_23_A52F:
+	.byte $E3, $FA
+dat_23_A531:
+	.byte $E4, $FB
+dat_23_A533:
+	.byte $E5, $FC
+LevelGen_V00_B23:
 	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 	LDX #$00
 loc_23_A53E:
 	LDY TileMem_Offset
-	LDA LevelGen_B23_Variable_Data2,X
+	LDA dat_23_A52D,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_02
 	BEQ loc_23_A565
 loc_23_A54D:
-	LDA LevelGen_B23_Variable_Data3,X
+	LDA dat_23_A52F,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_02
 	BEQ loc_23_A565
-	LDA LevelGen_B23_Variable_Data4,X
+	LDA dat_23_A531,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_02
 	BNE loc_23_A54D
 loc_23_A565:
-	LDA LevelGen_B23_Variable_Data5,X
+	LDA dat_23_A533,X
 	STA (TileMem_Ptr),Y
 	RTS
-loc_23_A56B:
-	JSR LevelGen_B23_Variable_Sub2
+; Level generator V01 of bank 23, V02 of bank 23.
+LevelGen_V01_B23:
+	JSR sub_23_ABDD
 	LDX #$00
 	LDA LevelGen_Param
 	SEC
@@ -271,11 +272,11 @@ loc_23_A56B:
 	LSR A
 	TAX
 	JMP loc_23_A53E
-loc_23_A57E:
+LevelGen_V03_B23:
 	LDA LevelGen_Param
 	AND #$0F
 	TAX
-LevelGen_B23_Variable_Sub1:
+sub_23_A584:
 	LDY TileMem_Offset
 	LDA #$E6
 	STA (TileMem_Ptr),Y
@@ -308,7 +309,7 @@ loc_23_A5B2:
 	LDA #$E9
 	STA (TileMem_Ptr),Y
 	RTS
-loc_23_A5B7:
+LevelGen_V04_B23:
 	LDA TileMem_Ptr
 	STA Temp_00
 	LDA TileMem_Ptr+1
@@ -318,7 +319,7 @@ loc_23_A5B7:
 	STA Temp_02
 loc_23_A5C6:
 	LDX #$02
-	JSR LevelGen_B23_Variable_Sub1
+	JSR sub_23_A584
 	LDA Temp_00
 	STA TileMem_Ptr
 	LDA Temp_01
@@ -333,15 +334,15 @@ loc_23_A5C6:
 	DEC Temp_02
 	BPL loc_23_A5C6
 	RTS
-LevelGen_B23_Variable_Data6:
+LevelGen_V05_B23_Data1:
 	.byte $EA, $EB
-LevelGen_B23_Variable_Data7:
+LevelGen_V05_B23_Data2:
 	.byte $EC, $ED
-LevelGen_B23_Variable_Data8:
+LevelGen_V05_B23_Data3:
 	.byte $EE, $EF
-LevelGen_B23_Variable_Data9:
+LevelGen_V05_B23_Data4:
 	.byte $F4, $F5
-loc_23_A5F1:
+LevelGen_V05_B23:
 	LDA TileMem_Ptr
 	STA Temp_00
 	LDA TileMem_Ptr+1
@@ -354,7 +355,7 @@ loc_23_A602:
 	LDA Temp_02
 	STA Temp_03
 	LDY TileMem_Offset
-	LDA LevelGen_B23_Variable_Data6,X
+	LDA LevelGen_V05_B23_Data1,X
 	STA (TileMem_Ptr),Y
 	TYA
 	CLC
@@ -366,7 +367,7 @@ loc_23_A602:
 	DEC Temp_03
 	BEQ loc_23_A645
 loc_23_A61D:
-	LDA LevelGen_B23_Variable_Data7,X
+	LDA LevelGen_V05_B23_Data2,X
 	STA (TileMem_Ptr),Y
 	TYA
 	CLC
@@ -377,7 +378,7 @@ loc_23_A61D:
 	STA TileMem_Ptr+1
 	DEC Temp_03
 	BEQ loc_23_A645
-	LDA LevelGen_B23_Variable_Data8,X
+	LDA LevelGen_V05_B23_Data3,X
 	STA (TileMem_Ptr),Y
 	TYA
 	CLC
@@ -389,7 +390,7 @@ loc_23_A61D:
 	DEC Temp_03
 	BNE loc_23_A61D
 loc_23_A645:
-	LDA LevelGen_B23_Variable_Data9,X
+	LDA LevelGen_V05_B23_Data4,X
 	STA (TileMem_Ptr),Y
 	LDA Temp_00
 	STA TileMem_Ptr
@@ -402,7 +403,7 @@ loc_23_A645:
 	CPX #$02
 	BNE loc_23_A602
 	RTS
-loc_23_A661:
+LevelGen_V06_B23:
 	LDA LevelGen_Param
 	AND #$0F
 	TAX
@@ -418,7 +419,7 @@ loc_23_A675:
 	DEX
 	BPL loc_23_A671
 	RTS
-loc_23_A67C:
+LevelGen_V07_B23:
 	LDA LevelGen_Param
 	AND #$0F
 	TAX
@@ -435,7 +436,7 @@ loc_23_A693:
 	LDA #$9D
 	STA (TileMem_Ptr),Y
 	RTS
-loc_23_A698:
+LevelGen_V08_B23:
 	LDA LevelGen_Param
 	AND #$0F
 	TAX
@@ -455,7 +456,7 @@ loc_23_A6A1:
 	LDA #$9C
 	STA (TileMem_Ptr),Y
 	RTS
-loc_23_A6B8:
+LevelGen_V09_B23:
 	LDA LevelGen_Param
 	AND #$0F
 	TAX
@@ -477,7 +478,7 @@ loc_23_A6CC:
 	DEX
 	BPL loc_23_A6C8
 	RTS
-loc_23_A6DB:
+LevelGen_V0A_B23:
 	LDA LevelGen_Param
 	AND #$0F
 	TAX
@@ -489,7 +490,7 @@ loc_23_A6E4:
 	DEX
 	BPL loc_23_A6E4
 	RTS
-loc_23_A6EF:
+LevelGen_V0B_B23:
 	LDA LevelGen_Param
 	AND #$0F
 	TAX
@@ -527,7 +528,7 @@ loc_23_A727:
 loc_23_A729:
 	STA (TileMem_Ptr),Y
 	RTS
-loc_23_A72C:
+LevelGen_V0C_B23:
 	LDA LevelGen_Param
 	AND #$0F
 	TAX
@@ -565,11 +566,12 @@ loc_23_A764:
 loc_23_A766:
 	STA (TileMem_Ptr),Y
 	RTS
-LevelGen_B23_Variable_Data10:
+LevelGen_V0D_B23_Data1:
 	.byte $57, $5A
-LevelGen_B23_Variable_Data11:
+LevelGen_V0D_B23_Data2:
 	.byte $59, $5B
-loc_23_A76D:
+; Level generator V0D of bank 23, V0E of bank 23.
+LevelGen_V0D_B23:
 	LDA LevelGen_Param
 	PHA
 	SEC
@@ -583,11 +585,11 @@ loc_23_A76D:
 	AND #$0F
 	STA Temp_02
 	LDY TileMem_Offset
-	LDA LevelGen_B23_Variable_Data10,X
+	LDA LevelGen_V0D_B23_Data1,X
 	STA (TileMem_Ptr),Y
 	JMP loc_23_A78E
 loc_23_A789:
-	LDA LevelGen_B23_Variable_Data11,X
+	LDA LevelGen_V0D_B23_Data2,X
 	STA (TileMem_Ptr),Y
 loc_23_A78E:
 	TYA
@@ -597,7 +599,7 @@ loc_23_A78E:
 	DEC Temp_02
 	BPL loc_23_A789
 	RTS
-loc_23_A798:
+LevelGen_V2D_B23:
 	LDA LevelGen_Param
 	AND #$0F
 	TAX
@@ -609,7 +611,7 @@ loc_23_A7A1:
 	DEX
 	BPL loc_23_A7A1
 	RTS
-loc_23_A7AC:
+LevelGen_V2E_B23:
 	LDA LevelGen_Param
 	AND #$0F
 	TAX
@@ -623,11 +625,11 @@ loc_23_A7B5:
 	LDA #$C7
 	STA (TileMem_Ptr),Y
 	RTS
-LevelGen_B23_Variable_Data12:
+LevelGen_V2F_B23_Data1:
 	.byte $33, $35
-LevelGen_B23_Variable_Data13:
+LevelGen_V2F_B23_Data2:
 	.byte $34, $36
-loc_23_A7C8:
+LevelGen_V2F_B23:
 	LDA TileMem_Ptr
 	STA Temp_00
 	LDA TileMem_Ptr+1
@@ -641,12 +643,12 @@ loc_23_A7DC:
 	LDA Temp_02
 	STA Temp_03
 loc_23_A7E0:
-	LDA LevelGen_B23_Variable_Data12,X
+	LDA LevelGen_V2F_B23_Data1,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_03
 	BMI loc_23_A7F8
-	LDA LevelGen_B23_Variable_Data13,X
+	LDA LevelGen_V2F_B23_Data2,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_03
@@ -657,13 +659,13 @@ loc_23_A7F8:
 	CPX #$02
 	BNE loc_23_A7DC
 	RTS
-LevelGen_B23_Variable_Data14:
+dat_23_A801:
 	.byte $5C, $79, $7C
-LevelGen_B23_Variable_Data15:
+dat_23_A804:
 	.byte $5D, $7A, $7D
-LevelGen_B23_Variable_Data16:
+dat_23_A807:
 	.byte $5E, $7B, $7E
-loc_23_A80A:
+LevelGen_V31_B23:
 	LDA TileMem_Ptr
 	STA Temp_00
 	LDA TileMem_Ptr+1
@@ -674,8 +676,8 @@ loc_23_A80A:
 	LDA #$03
 	STA Temp_04
 	JMP loc_23_A82E
-loc_23_A820:
-	JSR LevelGen_B23_Variable_Sub2
+LevelGen_V39_B23:
+	JSR sub_23_ABDD
 	LDA Temp_02
 	STA Temp_04
 	LDA LevelGen_Param
@@ -687,17 +689,17 @@ loc_23_A82E:
 loc_23_A833:
 	LDA Temp_02
 	STA Temp_03
-	LDA LevelGen_B23_Variable_Data14,X
+	LDA dat_23_A801,X
 	STA (TileMem_Ptr),Y
 	JMP loc_23_A844
 loc_23_A83F:
-	LDA LevelGen_B23_Variable_Data15,X
+	LDA dat_23_A804,X
 	STA (TileMem_Ptr),Y
 loc_23_A844:
 	JSR TileMem_StepRight
 	DEC Temp_03
 	BNE loc_23_A83F
-	LDA LevelGen_B23_Variable_Data16,X
+	LDA dat_23_A807,X
 	STA (TileMem_Ptr),Y
 	JSR sub_23_ABF9
 	LDX #$01
@@ -708,14 +710,14 @@ loc_23_A844:
 loc_23_A85E:
 	BPL loc_23_A833
 	RTS
-LevelGen_B23_Variable_Data17:
+LevelGen_V30_B23_Data1:
 	.byte $A3, $8D, $8F
-LevelGen_B23_Variable_Data18:
+LevelGen_V30_B23_Data2:
 	.byte $A4, $86, $90
-LevelGen_B23_Variable_Data19:
+LevelGen_V30_B23_Data3:
 	.byte $A5, $8E, $91
-loc_23_A86A:
-	JSR LevelGen_B23_Variable_Sub2
+LevelGen_V30_B23:
+	JSR sub_23_ABDD
 	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_04
@@ -724,17 +726,17 @@ loc_23_A86A:
 loc_23_A879:
 	LDA Temp_02
 	STA Temp_03
-	LDA LevelGen_B23_Variable_Data17,X
+	LDA LevelGen_V30_B23_Data1,X
 	STA (TileMem_Ptr),Y
 	JMP loc_23_A88A
 loc_23_A885:
-	LDA LevelGen_B23_Variable_Data18,X
+	LDA LevelGen_V30_B23_Data2,X
 	STA (TileMem_Ptr),Y
 loc_23_A88A:
 	JSR TileMem_StepRight
 	DEC Temp_03
 	BNE loc_23_A885
-	LDA LevelGen_B23_Variable_Data19,X
+	LDA LevelGen_V30_B23_Data3,X
 	STA (TileMem_Ptr),Y
 	JSR sub_23_ABF9
 	LDX #$01
@@ -745,21 +747,22 @@ loc_23_A88A:
 loc_23_A8A4:
 	BPL loc_23_A879
 	RTS
-LevelGen_B23_Fixed_Data1:
+LevelGen_F00_B23_Data1:
 	.byte $83, $A6, $A7, $F6, $C8, $84, $24, $25, $26, $27
-loc_23_A8B1:
+; Level generator F00 of bank 23, F01 of bank 23, F02 of bank 23, F03 of bank 23, F04 of bank 23, F05 of bank 23, F06 of bank 23, F07 of bank 23, F08 of bank 23, F09 of bank 23.
+LevelGen_F00_B23:
 	LDX LevelGen_Param
 	LDY TileMem_Offset
-	LDA LevelGen_B23_Fixed_Data1,X
+	LDA LevelGen_F00_B23_Data1,X
 	STA (TileMem_Ptr),Y
 	RTS
-LevelGen_B23_Fixed_Data2:
+dat_23_A8BD:
 	.byte $9A, $9B, $92, $93, $94, $95, $9A, $9B, $96, $97, $98, $99, $A8, $AA, $A9, $AB
 	.byte $AC, $BE, $BD, $BF, $4F, $51, $52, $54
-loc_23_A8D5:
+LevelGen_F0A_B23:
 	LDX #$00
 	JMP loc_23_A8DC
-loc_23_A8DA:
+LevelGen_F0B_B23:
 	LDX #$06
 loc_23_A8DC:
 	LDA #$06
@@ -771,7 +774,7 @@ loc_23_A8E0:
 	STA Temp_01
 	LDY TileMem_Offset
 loc_23_A8EB:
-	LDA LevelGen_B23_Fixed_Data2,X
+	LDA dat_23_A8BD,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_02
@@ -783,35 +786,36 @@ loc_23_A8EB:
 	LDA Temp_02
 	BNE loc_23_A8EB
 	RTS
-loc_23_A903:
+LevelGen_F0C_B23:
 	LDX #$0C
 	JMP loc_23_A90A
-loc_23_A908:
+LevelGen_F0D_B23:
 	LDX #$10
 loc_23_A90A:
 	LDA #$04
 	STA Temp_02
 	JMP loc_23_A8E0
-loc_23_A911:
+LevelGen_F0E_B23:
 	LDX #$14
 	JMP loc_23_A90A
-LevelGen_B23_Fixed_Data3:
+LevelGen_F2A_B23_Data1:
 	.byte $F7, $C0
-LevelGen_B23_Fixed_Data4:
+LevelGen_F2A_B23_Data2:
 	.byte $F8, $C2
-loc_23_A91A:
+; Level generator F2A of bank 23, F2B of bank 23.
+LevelGen_F2A_B23:
 	LDY TileMem_Offset
 	LDA LevelGen_Param
 	SEC
 	SBC #$0A
 	TAX
-	LDA LevelGen_B23_Fixed_Data3,X
+	LDA LevelGen_F2A_B23_Data1,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
-	LDA LevelGen_B23_Fixed_Data4,X
+	LDA LevelGen_F2A_B23_Data2,X
 	STA (TileMem_Ptr),Y
 	RTS
-loc_23_A932:
+LevelGen_V32_B23:
 	LDA LevelGen_Param
 	AND #$0F
 	TAX
@@ -824,8 +828,8 @@ loc_23_A93B:
 	DEX
 	BPL loc_23_A93B
 	RTS
-loc_23_A949:
-	JSR LevelGen_B23_Variable_Sub2
+LevelGen_V33_B23:
+	JSR sub_23_ABDD
 	LDX Temp_02
 	LDY TileMem_Offset
 	LDA #$F6
@@ -846,11 +850,11 @@ loc_23_A96A:
 	LDA #$FE
 	STA (TileMem_Ptr),Y
 	RTS
-LevelGen_B23_Variable_Data20:
+dat_23_A96F:
 	.byte $29, $2B
-LevelGen_B23_Variable_Data21:
+dat_23_A971:
 	.byte $28, $2A
-loc_23_A973:
+LevelGen_V34_B23:
 	LDA TileMem_Ptr
 	STA Temp_00
 	LDA TileMem_Ptr+1
@@ -863,10 +867,10 @@ loc_23_A973:
 loc_23_A987:
 	LDA Temp_02
 	STA Temp_03
-	LDA LevelGen_B23_Variable_Data20,X
+	LDA dat_23_A96F,X
 	JMP loc_23_A994
 loc_23_A991:
-	LDA LevelGen_B23_Variable_Data21,X
+	LDA dat_23_A971,X
 loc_23_A994:
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
@@ -877,7 +881,7 @@ loc_23_A994:
 	CPX #$02
 	BNE loc_23_A987
 	RTS
-loc_23_A9A6:
+LevelGen_V35_B23:
 	LDA TileMem_Ptr
 	STA Temp_00
 	LDA TileMem_Ptr+1
@@ -891,19 +895,19 @@ loc_23_A9BA:
 	LDA Temp_02
 	STA Temp_03
 loc_23_A9BE:
-	LDA LevelGen_B23_Variable_Data21,X
+	LDA dat_23_A971,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_03
 	BNE loc_23_A9BE
-	LDA LevelGen_B23_Variable_Data20,X
+	LDA dat_23_A96F,X
 	STA (TileMem_Ptr),Y
 	JSR sub_23_ABF9
 	INX
 	CPX #$02
 	BNE loc_23_A9BA
 	RTS
-loc_23_A9D8:
+LevelGen_V36_B23:
 	LDA LevelGen_Param
 	AND #$0F
 	TAX
@@ -918,7 +922,7 @@ loc_23_A9E8:
 	DEX
 	BPL loc_23_A9E6
 	RTS
-loc_23_A9F1:
+LevelGen_V37_B23:
 	LDA LevelGen_Param
 	AND #$0F
 	TAX
@@ -935,7 +939,7 @@ loc_23_AA01:
 	LDA #$BE
 	STA (TileMem_Ptr),Y
 	RTS
-loc_23_AA0E:
+LevelGen_F0F_B23:
 	LDA #$0E
 	STA Temp_00
 	LDY TileMem_Offset
@@ -949,17 +953,17 @@ loc_23_AA15:
 	DEC Temp_00
 	BPL loc_23_AA15
 	RTS
-loc_23_AA24:
+LevelGen_F2C_B23:
 	LDX #$00
 	JMP loc_23_AA8A
-LevelGen_B23_Fixed_Data5:
+dat_23_AA29:
 	.byte $06, $06, $06, $C3, $06, $06, $FF, $06, $06, $FD, $E3, $E5, $06, $FF, $2C, $2D
 	.byte $E2, $E4, $FE, $06, $FF, $06, $FD, $E4, $E3, $E4, $E5, $FF, $06, $AC, $A3, $A3
 	.byte $A3, $BE, $FF, $06, $06, $06, $06, $06, $C3, $06, $BD, $06, $06, $06, $FF, $06
 	.byte $06, $06, $FD, $E3, $E4, $E3, $E5, $06, $06, $06, $FF, $2C, $2D, $2D, $E2, $E3
 	.byte $E4, $E3, $FE, $06, $06, $06, $FF, $06, $FD, $E3, $E4, $E3, $E4, $E3, $E4, $E3
 	.byte $E4, $FE, $FF, $06, $AC, $A3, $A3, $A3, $A3, $A3, $A3, $A3, $BE, $06, $FF
-loc_23_AA88:
+LevelGen_F2D_B23:
 	LDX #$23
 loc_23_AA8A:
 	LDA TileMem_Ptr
@@ -971,7 +975,7 @@ loc_23_AA8A:
 loc_23_AA96:
 	LDY TileMem_Offset
 loc_23_AA99:
-	LDA LevelGen_B23_Fixed_Data5,X
+	LDA dat_23_AA29,X
 	CMP #$FF
 	BEQ loc_23_AAA9
 	STA (TileMem_Ptr),Y
@@ -984,7 +988,7 @@ loc_23_AAA9:
 	DEC Temp_03
 	BPL loc_23_AA96
 	RTS
-LevelGen_B23_Fixed_Data6:
+LevelGen_F2E_B23_Data1:
 	.byte $F6, $E3, $E4, $E3, $E4, $E3, $E4, $E3, $E4, $E3, $E4, $E3, $E4, $E3, $E4, $E3
 	.byte $E4, $E3, $E4, $E3, $E4, $E3, $E4, $E5, $FF, $06, $F6, $E3, $E4, $E3, $E4, $E3
 	.byte $E4, $E3, $E4, $E3, $E4, $E3, $E4, $E3, $E4, $E3, $E4, $E3, $E4, $E3, $E4, $E3
@@ -993,7 +997,7 @@ LevelGen_B23_Fixed_Data6:
 	.byte $E3, $E4, $E3, $E4, $E3, $E4, $E3, $E4, $E3, $E4, $E3, $E4, $E3, $E4, $E3, $E4
 	.byte $E3, $E4, $E5, $FF, $06, $06, $06, $06, $06, $C0, $C2, $FA, $FB, $FA, $FB, $FA
 	.byte $FB, $FA, $FB, $FA, $FB, $FA, $FB, $FA, $FB, $FA, $FB, $FC, $FF
-loc_23_AB2F:
+LevelGen_F2E_B23:
 	LDA TileMem_Ptr
 	STA Temp_00
 	LDA TileMem_Ptr+1
@@ -1003,7 +1007,7 @@ loc_23_AB2F:
 	LDA #$04
 	STA Temp_02
 loc_23_AB40:
-	LDA LevelGen_B23_Fixed_Data6,X
+	LDA LevelGen_F2E_B23_Data1,X
 	CMP #$FF
 	BEQ loc_23_AB50
 	STA (TileMem_Ptr),Y
@@ -1016,26 +1020,27 @@ loc_23_AB50:
 	DEC Temp_02
 	BPL loc_23_AB40
 	RTS
-loc_23_AB59:
+LevelGen_F2F_B23:
 	LDX #$00
 	JMP loc_23_AB62
-LevelGen_B23_Fixed_Data7:
+dat_23_AB5E:
 	.byte $FD, $C3
-loc_23_AB60:
+LevelGen_F30_B23:
 	LDX #$01
 loc_23_AB62:
 	LDY TileMem_Offset
-	LDA LevelGen_B23_Fixed_Data7,X
+	LDA dat_23_AB5E,X
 	STA (TileMem_Ptr),Y
 	RTS
-LevelGen_B23_Fixed_Data8:
+LevelGen_F31_B23_Data1:
 	.byte $06, $06, $C3, $06, $A6, $FF, $F6, $E3, $E4, $E3, $E5, $FF, $06, $06, $06, $E6
 	.byte $06, $FF, $06, $FD, $E3, $E5, $A6, $FF, $F6, $E3, $E4, $E3, $E5, $FF
-LevelGen_B23_Fixed_Data9:
+LevelGen_F31_B23_Data2:
 	.byte $00, $0C
-LevelGen_B23_Fixed_Data10:
+LevelGen_F31_B23_Data3:
 	.byte $01, $02
-loc_23_AB8D:
+; Level generator F31 of bank 23, F32 of bank 23.
+LevelGen_F31_B23:
 	LDA TileMem_Ptr
 	STA Temp_00
 	LDA TileMem_Ptr+1
@@ -1044,13 +1049,13 @@ loc_23_AB8D:
 	SEC
 	SBC #$01
 	TAX
-	LDA LevelGen_B23_Fixed_Data10,X
+	LDA LevelGen_F31_B23_Data3,X
 	STA Temp_02
-	LDA LevelGen_B23_Fixed_Data9,X
+	LDA LevelGen_F31_B23_Data2,X
 	TAX
 	LDY TileMem_Offset
 loc_23_ABA8:
-	LDA LevelGen_B23_Fixed_Data8,X
+	LDA LevelGen_F31_B23_Data1,X
 	CMP #$FF
 	BEQ loc_23_ABB8
 	STA (TileMem_Ptr),Y
@@ -1063,7 +1068,7 @@ loc_23_ABB8:
 	DEC Temp_02
 	BPL loc_23_ABA8
 	RTS
-loc_23_ABC1:
+LevelGen_V38_B23:
 	LDA LevelGen_Param
 	AND #$0F
 	TAX
@@ -1081,7 +1086,7 @@ loc_23_ABCA:
 	DEX
 	BPL loc_23_ABCA
 	RTS
-LevelGen_B23_Variable_Sub2:
+sub_23_ABDD:
 	LDY #$00
 	LDA (Level_LayoutPtr),Y
 	STA Temp_02

@@ -1668,7 +1668,6 @@ loc_63_F9DE:
 	NOP
 	DEX
 	BNE loc_63_F9DE
-loc_63_F9E2:
 	LDA #$10
 	STA PPUMASK
 	LDA PPUSTATUS
@@ -1769,22 +1768,21 @@ loc_63_FA50:
 	LDA #$00
 	STA $0378
 	JMP loc_63_F8A6
-LevelGen_B23_Fixed_Data11:
+dat_63_FAD2:
 	.byte $02, $02, $02, $06
-LevelGen_B23_Fixed_Data12:
+dat_63_FAD6:
 	.byte $34, $34, $34, $00
 loc_63_FADA:
 	STA MMC3_IRQ_DISABLE
 	STA MMC3_IRQ_ENABLE
 	LDY $0378
-loc_63_FAE3:
 	CPY #$03
 	BEQ loc_63_FAF0
-	LDA LevelGen_B23_Fixed_Data12,Y
+	LDA dat_63_FAD6,Y
 	STA MMC3_IRQ_LATCH
 	STA MMC3_IRQ_ENABLE
 loc_63_FAF0:
-	LDX LevelGen_B23_Fixed_Data11,Y
+	LDX dat_63_FAD2,Y
 loc_63_FAF3:
 	NOP
 	DEX
@@ -1970,14 +1968,15 @@ Objects_Update_Data22:
 	.byte $F0, $E0, $D0, $C0, $B0, $A0, $90, $80, $70, $60, $50, $40, $30, $20, $10
 StatusBar_DrawCard_Data1:
 	.byte $FE, $2E, $E2
+StatusBar_DrawCard_Data2:
 	.byte $FE, $2F, $E3
-dat_63_FCA5:
+StatusBar_DrawCard_Data3:
 	.byte $FE, $3E, $E4
-dat_63_FCA8:
+StatusBar_DrawCard_Data4:
 	.byte $FE, $3F, $E6
-dat_63_FCAB:
+StatusBar_DrawCard_Data5:
 	.byte $36, $39, $3C
-dat_63_FCAE:
+StatusBar_DrawCard_Data6:
 	.byte $56, $59, $5C
 StatusBar_DrawCards:
 	LDA #$00
@@ -2010,12 +2009,11 @@ loc_63_FCDC:
 	LDY PPU_BufferLen
 	LDA StatusBar_DrawCard_Data1,X
 	STA PPU_Buffer+3,Y
-loc_63_FCE5:
-	LDA StatusBar_DrawCard_Data1+3,X
+	LDA StatusBar_DrawCard_Data2,X
 	STA PPU_Buffer+4,Y
-	LDA dat_63_FCA5,X
+	LDA StatusBar_DrawCard_Data3,X
 	STA PPU_Buffer+8,Y
-	LDA dat_63_FCA8,X
+	LDA StatusBar_DrawCard_Data4,X
 	STA PPU_Buffer+9,Y
 	LDX #$00
 	LDA Temp_02
@@ -2023,9 +2021,9 @@ loc_63_FCE5:
 	SEC
 	SBC Temp_02
 	TAX
-	LDA dat_63_FCAB,X
+	LDA StatusBar_DrawCard_Data5,X
 	STA PPU_Buffer+1,Y
-	LDA dat_63_FCAE,X
+	LDA StatusBar_DrawCard_Data6,X
 	STA PPU_Buffer+6,Y
 	LDA #$2B
 	LDX Level_IsVertical

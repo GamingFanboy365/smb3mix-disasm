@@ -401,9 +401,9 @@ sub_10_C5FA:
 	LSR A
 	LSR A
 	TAY
-	LDA dat_62_8000,Y
+	LDA TileMem_ScreenPtrs,Y
 	STA TileMem_Ptr
-	LDA dat_62_8001,Y
+	LDA TileMem_ScreenPtrs+1,Y
 	STA TileMem_Ptr+1
 	INC TileMem_Ptr+1
 	LDA $23
@@ -783,11 +783,11 @@ loc_10_C88F:
 	AND #$0F
 	ASL A
 	TAY
-	LDA dat_62_8000,Y
+	LDA TileMem_ScreenPtrs,Y
 	CLC
 	ADC #$F0
 	STA Temp_0E
-	LDA dat_62_8001,Y
+	LDA TileMem_ScreenPtrs+1,Y
 	ADC #$00
 	STA Temp_0F
 	LDA Map_StartMusic_Data9,X
@@ -963,11 +963,11 @@ loc_10_CA59:
 	LSR A
 	LSR A
 	TAY
-	LDA dat_62_8000,Y
+	LDA TileMem_ScreenPtrs,Y
 	CLC
 	ADC #$F0
 	STA TileMem_Ptr
-	LDA dat_62_8001,Y
+	LDA TileMem_ScreenPtrs+1,Y
 	ADC #$00
 	STA TileMem_Ptr+1
 	PLA
@@ -1166,9 +1166,9 @@ loc_10_CC03:
 	LSR A
 	LSR A
 	TAY
-	LDA dat_62_8000,Y
+	LDA TileMem_ScreenPtrs,Y
 	STA TileMem_Ptr
-	LDA dat_62_8001,Y
+	LDA TileMem_ScreenPtrs+1,Y
 	STA TileMem_Ptr+1
 	INC TileMem_Ptr+1
 	LDA $24
@@ -1764,9 +1764,9 @@ Map_StartMusic_Sub3:
 	LDA $77,X
 	ASL A
 	TAY
-	LDA dat_62_8000,Y
+	LDA TileMem_ScreenPtrs,Y
 	STA TileMem_Ptr
-	LDA dat_62_8001,Y
+	LDA TileMem_ScreenPtrs+1,Y
 	STA TileMem_Ptr+1
 	INC TileMem_Ptr+1
 	LDA $79,X
@@ -1959,9 +1959,9 @@ sub_10_D2ED:
 	ADC dat_10_D2E5,Y
 	ASL A
 	TAX
-	LDA dat_62_8000,X
+	LDA TileMem_ScreenPtrs,X
 	STA TileMem_Ptr
-	LDA dat_62_8001,X
+	LDA TileMem_ScreenPtrs+1,X
 	STA TileMem_Ptr+1
 	INC TileMem_Ptr+1
 	LDA Temp_0F

@@ -53,9 +53,9 @@ loc_07_A051:
 	BCS loc_07_A08C
 	ASL A
 	TAY
-	LDA dat_62_8000,Y
+	LDA TileMem_ScreenPtrs,Y
 	STA Temp_00
-	LDA dat_62_8001,Y
+	LDA TileMem_ScreenPtrs+1,Y
 	CLC
 	ADC Temp_02
 	STA Temp_01
@@ -719,12 +719,12 @@ loc_07_A550:
 	LDA $04AF,X
 	ASL A
 	TAY
-	LDA dat_62_8000,Y
+	LDA TileMem_ScreenPtrs,Y
 	STA Temp_00
 	PLA
 	AND #$01
 	CLC
-	ADC dat_62_8001,Y
+	ADC TileMem_ScreenPtrs+1,Y
 	STA Temp_01
 	LDA Temp_04
 	LSR A

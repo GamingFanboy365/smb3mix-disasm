@@ -1771,9 +1771,9 @@ loc_29_CE9F:
 	LDA $0520
 	ASL A
 	TAX
-	LDA dat_62_8000,X
+	LDA TileMem_ScreenPtrs,X
 	STA TileMem_Ptr
-	LDA dat_62_8001,X
+	LDA TileMem_ScreenPtrs+1,X
 	STA TileMem_Ptr+1
 	LDA #$00
 	STA Temp_06

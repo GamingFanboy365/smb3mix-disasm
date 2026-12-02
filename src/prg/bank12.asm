@@ -111,11 +111,11 @@ loc_12_A45C:
 	INX
 	CPX #$40
 	BNE loc_12_A45C
-	LDA dat_62_8000
+	LDA TileMem_ScreenPtrs
 	CLC
 	ADC #$10
 	STA TileMem_Ptr
-	LDA dat_62_8001
+	LDA TileMem_ScreenPtrs+1
 	ADC #$01
 	STA TileMem_Ptr+1
 	LDA World_Current
@@ -177,9 +177,9 @@ loc_12_A4D8:
 	STA Level_PaletteIndex
 	LDA dat_12_A427,Y
 	STA $0739
-	LDA dat_62_8000
+	LDA TileMem_ScreenPtrs
 	STA TileMem_Ptr
-	LDA dat_62_8001
+	LDA TileMem_ScreenPtrs+1
 	STA TileMem_Ptr+1
 	INC TileMem_Ptr+1
 	LDY #$00
