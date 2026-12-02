@@ -477,6 +477,10 @@ class Tracer:
                 if tb is not None and tb != bank and tb not in FIXED and \
                         not self.looks_like_code(tb, val):
                     tb = self.other_code_bank(tb, val)
+                if tb is None and 0xA000 <= val < 0xE000:
+                    # unknown bank: the one bank for that window with a
+                    # subroutine already known at the target
+                    tb = self.other_code_bank(None, val)
                 self.operand_target[(bank, addr)] = (tb, val)
                 if tb is None:
                     self.unresolved[(bank, val)] += 1
@@ -570,6 +574,15 @@ class Tracer:
             # Only immediates count: memory can change behind the code's back
             # (an interrupt handler, or a wait loop polling a variable).
             st[regs[mnem]] = val if mode == 'imm' else None
+        elif mnem in ('STA', 'STX', 'STY') and mode == 'abs' and val in (0x8000, 0x8001):
+            # Direct MMC3 bank switching (PRG mode 1: register 6 is $C000,
+            # register 7 is $A000).
+            r = st.get(mnem[2])
+            if val == 0x8000:
+                st['mmc3_sel'] = None if r is None else r & 7
+            elif st.get('mmc3_sel') in (6, 7):
+                win = 0xC000 if st['mmc3_sel'] == 6 else 0xA000
+                st[('page', win)] = r
         elif mnem in ('STA', 'STX', 'STY') and mode in ('zp', 'abs'):
             r = st.get(mnem[2])
             st[('mem', val)] = r

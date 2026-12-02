@@ -737,7 +737,7 @@ loc_30_C5DF:
 loc_30_C5EA:
 	STA $0567
 	STY $0373
-	JMP $A1F3
+	JMP sub_08_A1F3
 sub_30_C5F3:
 	JSR sub_30_C348
 	LDA #$00

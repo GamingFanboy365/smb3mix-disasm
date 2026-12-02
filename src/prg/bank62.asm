@@ -527,7 +527,7 @@ loc_62_87B5:
 	LDA #$00
 	STA $072B
 	STA $0785
-	JSR $CE9F
+	JSR sub_10_CE9F
 	JMP loc_62_848A
 loc_62_87CC:
 	JSR sub_62_9539
@@ -838,9 +838,9 @@ loc_62_8A21:
 	LDA #$1A
 	STA MMC3_BANK_DATA
 	JSR sub_63_FCB1
-	JSR $B448
-	JSR $B079
-	JSR $B02B
+	JSR sub_26_B448
+	JSR sub_26_B079
+	JSR sub_26_B02B
 	LDA #$00
 	JSR sub_62_9374
 	LDA #$C0
@@ -897,9 +897,9 @@ loc_62_8AC9:
 	LDA #$05
 	JSR sub_62_9374
 	JSR sub_63_FCB1
-	JSR $B448
-	JSR $B079
-	JSR $B02B
+	JSR sub_26_B448
+	JSR sub_26_B079
+	JSR sub_26_B02B
 	LDA #$00
 	JSR sub_62_9374
 	LDA #$C0
@@ -1084,7 +1084,7 @@ loc_62_8C80:
 	STA $04EB
 loc_62_8C97:
 	JSR $C85A
-	JSR $B0F0
+	JSR sub_26_B0F0
 	LDA $14
 	BEQ loc_62_8C80
 	LDA #$28
@@ -1564,7 +1564,7 @@ loc_62_90A2:
 	STX CHRBank_Regs+5
 	JSR sub_62_9362
 	JSR sub_62_9067
-	JSR $D122
+	JSR sub_10_D122
 	LDA #$0C
 	STA Page_A000
 	JSR MapPage_A000
@@ -1609,7 +1609,7 @@ loc_62_9103:
 	JSR sub_62_996E
 	LDA $0598
 	BEQ loc_62_9146
-	JSR $C469
+	JSR sub_10_C469
 loc_62_9146:
 	LDY Player_Current
 	LDA $0722,Y
@@ -1619,7 +1619,7 @@ loc_62_9146:
 	STA Scroll_XHi
 	JSR sub_62_94E2
 loc_62_9158:
-	JSR $CA43
+	JSR sub_10_CA43
 	LDA #$00
 	JSR sub_62_9374
 	LDA $03C9
@@ -1629,7 +1629,7 @@ loc_62_9158:
 	LDA #$0B
 	STA Page_A000
 	JSR MapPage_A000
-	JSR $C393
+	JSR sub_10_C393
 	LDX #$12
 	LDA Scroll_X
 	BEQ loc_62_917D

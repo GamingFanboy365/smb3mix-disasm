@@ -1078,7 +1078,7 @@ loc_27_BA3B:
 	LDA $7C13,X
 	LDY $06CC
 	BEQ loc_27_BA46
-	JSR $DF3B
+	JSR sub_00_DF3B
 loc_27_BA46:
 	STA Temp_00
 	LDY #$00
@@ -1371,7 +1371,7 @@ loc_27_BC38:
 	TAY
 loc_27_BC5F:
 	LDA (Temp_00),Y
-	JSR $C9AB
+	JSR sub_00_C9AB
 	PHA
 	ASL A
 	ROL A
@@ -1644,7 +1644,7 @@ loc_27_BE77:
 	TYA
 	TAX
 	LDA #$05
-	JSR $C46D
+	JSR sub_00_C46D
 	LDX $CD
 	LDA #$06
 	STA Objects_State,Y

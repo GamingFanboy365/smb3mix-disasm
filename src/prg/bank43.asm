@@ -397,7 +397,7 @@ loc_43_A391:
 	BMI loc_43_A3A6
 	JSR sub_43_A9F9
 	INC $03D3
-	JSR $C494
+	JSR sub_00_C494
 	LDA #$89
 	JMP loc_43_A5C6
 loc_43_A3A6:
@@ -673,7 +673,7 @@ loc_43_A5BD:
 loc_43_A5C0:
 	RTS
 loc_43_A5C1:
-	JSR $C494
+	JSR sub_00_C494
 	LDA #$85
 loc_43_A5C6:
 	CLC
@@ -1111,7 +1111,7 @@ loc_43_A919:
 	CMP Temp_02
 	BEQ loc_43_A929
 	LDA $05C5,X
-	JSR $DF3B
+	JSR sub_00_DF3B
 	STA $05C5,X
 	INC $058D,X
 loc_43_A929:
@@ -1275,7 +1275,7 @@ loc_43_AA43:
 sub_43_AA45:
 	PHA
 	STY Temp_0E
-	JSR $C494
+	JSR sub_00_C494
 	PLA
 	STA $0790,Y
 	LDA $05AD,X
