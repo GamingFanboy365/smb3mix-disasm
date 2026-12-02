@@ -14,7 +14,7 @@ dat_07_A01B:
 sub_07_A01D:
 	LDA $F1
 	BNE loc_07_A08C
-	LDA $03D6
+	LDA Level_IsVertical
 	BEQ loc_07_A029
 	JMP loc_07_A124
 loc_07_A029:
@@ -187,7 +187,7 @@ loc_07_A159:
 	LDY Level_Tileset
 	CPY #$08
 	BNE loc_07_A123
-	LDY $D8
+	LDY Player_InAir
 	BNE loc_07_A123
 	LDY $07AE
 	BNE loc_07_A123
@@ -226,7 +226,7 @@ loc_07_A193:
 	STA Objects_Var2,X
 	LDA #$FF
 	STA Objects_Var1,X
-	LDA $03D6
+	LDA Level_IsVertical
 	BNE loc_07_A1E4
 	LDA Player_Y
 	AND #$F0
@@ -284,7 +284,7 @@ loc_07_A206:
 dat_07_A20E:
 	.byte $26, $2A, $22, $36
 sub_07_A212:
-	LDX $0300
+	LDX PPU_BufferLen
 	LDA $7C28
 	BEQ loc_07_A26D
 	PHA
@@ -298,30 +298,30 @@ sub_07_A212:
 	STA $7C28
 loc_07_A22B:
 	LDA #$3F
-	STA $0301,X
+	STA PPU_Buffer,X
 	LDA #$04
-	STA $0302,X
+	STA PPU_Buffer+1,X
 	LDA #$08
-	STA $0303,X
+	STA PPU_Buffer+2,X
 	LDA dat_07_A20E,Y
-	STA $0305,X
-	STA $0306,X
-	STA $0307,X
-	STA $0309,X
+	STA PPU_Buffer+4,X
+	STA PPU_Buffer+5,X
+	STA PPU_Buffer+6,X
+	STA PPU_Buffer+8,X
 	LDA $07B7
-	STA $0304,X
+	STA PPU_Buffer+3,X
 	LDA $07BB
-	STA $0308,X
+	STA PPU_Buffer+7,X
 	LDA $07BD
-	STA $030A,X
+	STA PPU_Buffer+9,X
 	LDA $07BE
-	STA $030B,X
+	STA PPU_Buffer+10,X
 	LDA #$00
-	STA $030C,X
+	STA PPU_Buffer+11,X
 	TXA
 	CLC
 	ADC #$0B
-	STA $0300
+	STA PPU_BufferLen
 loc_07_A26D:
 	RTS
 loc_07_A26E:
@@ -332,25 +332,25 @@ loc_07_A26E:
 loc_07_A278:
 	LDA $07C3
 loc_07_A27B:
-	STA $0304,X
+	STA PPU_Buffer+3,X
 	LDA #$10
-	STA $0302,X
+	STA PPU_Buffer+1,X
 	LDA $07C4
-	STA $0305,X
+	STA PPU_Buffer+4,X
 	LDA $07C5
-	STA $0306,X
+	STA PPU_Buffer+5,X
 	LDA $07C6
-	STA $0307,X
+	STA PPU_Buffer+6,X
 	LDA #$3F
-	STA $0301,X
+	STA PPU_Buffer,X
 	LDA #$04
-	STA $0303,X
+	STA PPU_Buffer+2,X
 	LDA #$00
-	STA $0308,X
+	STA PPU_Buffer+7,X
 	TXA
 	CLC
 	ADC #$07
-	STA $0300
+	STA PPU_BufferLen
 	RTS
 sub_07_A2AC:
 	JSR sub_07_A212
@@ -374,7 +374,7 @@ sub_07_A2AC:
 	STA FarCall_Target+1
 	LDA #.bank(sub_27_B9FC)
 	JSR FarCall_MapA000
-	LDA $ED
+	LDA Player_Power
 	CMP #$06
 	BEQ loc_07_A2EF
 	CMP #$04
@@ -447,9 +447,9 @@ loc_07_A364:
 	BPL loc_07_A364
 	RTS
 loc_07_A36D:
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA #$20
-	STA $04F1
+	STA Sound_RequestSFX1
 	LDA #$0B
 	STA $0503
 	LDA Player_X
@@ -460,7 +460,7 @@ loc_07_A36D:
 	ADC #$00
 	STA $05E5,X
 	LDA #$01
-	LDY $ED
+	LDY Player_Power
 	CPY #$06
 	SEC
 	BNE loc_07_A393
@@ -561,7 +561,7 @@ loc_07_A433:
 	ADC #$05
 	LDX $0565
 	BNE loc_07_A457
-	LDX a:$00ED
+	LDX a:Player_Power
 	BNE loc_07_A45A
 loc_07_A457:
 	CLC
@@ -637,7 +637,7 @@ loc_07_A4C6:
 	INY
 loc_07_A4CE:
 	LDA #$00
-	LDX $ED
+	LDX Player_Power
 	BNE loc_07_A4D6
 	LDA #$08
 loc_07_A4D6:
@@ -685,7 +685,7 @@ loc_07_A510:
 	BNE loc_07_A52B
 	DEC $04A9,X
 loc_07_A52B:
-	LDA $03D6
+	LDA Level_IsVertical
 	BEQ loc_07_A550
 	LDA $04AC,X
 	CLC
@@ -1507,11 +1507,11 @@ loc_07_AB80:
 	RTS
 loc_07_AB81:
 	LDA $04E1
-	ORA $04F1
+	ORA Sound_RequestSFX1
 	AND #$10
 	BNE loc_07_AB90
 	LDA #$02
-	STA $04F1
+	STA Sound_RequestSFX1
 loc_07_AB90:
 	LDA #$15
 	STA ExtraObj_ID,Y
@@ -1524,7 +1524,7 @@ loc_07_AB90:
 	ADC #$08
 	STA ExtraObj_Y,Y
 	LDA $79B8,X
-	STA $0450,Y
+	STA Objects_Var3+5,Y
 	RTS
 loc_07_ABAE:
 	LDA $06BC,X
@@ -1608,7 +1608,7 @@ loc_07_AC44:
 	STA Objects_ID,X
 	LDA #$80
 	STA Objects_Timer4,X
-	INC $0406,X
+	INC Objects_Var4,X
 	INC $066F,X
 	LDY Object_Slot
 	LDA $79C0,Y
@@ -1815,7 +1815,7 @@ loc_07_AE2E:
 	STA ExtraObj_Y,Y
 	LDA $79B8,X
 	ADC Temp_02
-	STA $0450,Y
+	STA Objects_Var3+5,Y
 	LDA #$00
 	STA $06A4,Y
 	JMP sub_07_AE48
@@ -1918,7 +1918,7 @@ loc_07_AEE4:
 	LDA #$0C
 	STA Objects_Timer,X
 	LDA #$20
-	STA $044B,X
+	STA Objects_Var3,X
 	JSR Object_PlayerDistX
 	LDA dat_07_AE8C,Y
 	STA Objects_XVel,X

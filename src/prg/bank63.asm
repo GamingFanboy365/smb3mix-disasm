@@ -1102,8 +1102,8 @@ NMI_Gameplay:
 	LDA $5E
 	BNE loc_63_F517
 	LDA #$00
-	STA $0300
-	STA $0301
+	STA PPU_BufferLen
+	STA PPU_Buffer
 loc_63_F517:
 	LDA #$00
 	STA $5E
@@ -1182,8 +1182,8 @@ loc_63_F58D:
 	LDA $5E
 	BNE loc_63_F5C3
 	LDA #$00
-	STA $0300
-	STA $0301
+	STA PPU_BufferLen
+	STA PPU_Buffer
 loc_63_F5C3:
 	LDA #$00
 	STA $5E
@@ -1281,8 +1281,8 @@ loc_63_F676:
 	LDA $5E
 	BNE loc_63_F6AC
 	LDA #$00
-	STA $0300
-	STA $0301
+	STA PPU_BufferLen
+	STA PPU_Buffer
 loc_63_F6AC:
 	LDA #$00
 	STA $5E
@@ -1345,8 +1345,8 @@ NMI_TitleScreen:
 	LDA $5E
 	BNE loc_63_F73C
 	LDA #$00
-	STA $0300
-	STA $0301
+	STA PPU_BufferLen
+	STA PPU_Buffer
 loc_63_F73C:
 	LDA #$00
 	STA $5E
@@ -1421,7 +1421,7 @@ IRQ_Data1 = * + 1
 	.word loc_63_FB73 - 1
 ; IRQ_Mode $00: the map and levels.
 IRQ_Gameplay:
-	LDA $03D6
+	LDA Level_IsVertical
 	BEQ loc_63_F7CA
 	JMP loc_63_F8BA
 loc_63_F7CA:
@@ -1510,7 +1510,7 @@ loc_63_F856:
 	LDA #$4B
 	STA MMC3_BANK_DATA
 loc_63_F892:
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	ORA $13
 	STA PPUCTRL
 	LDA PPUSTATUS
@@ -1607,7 +1607,7 @@ loc_63_F92A:
 loc_63_F966:
 	LDA #$18
 	STA PPUMASK
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	ORA #$01
 	STA PPUCTRL
 	LDA PPUSTATUS
@@ -1697,7 +1697,7 @@ loc_63_F9FA:
 	STA MMC3_BANK_DATA
 loc_63_FA22:
 	LDA PPUSTATUS
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	ORA $13
 	STA PPUCTRL
 	LDA Scroll_X
@@ -1758,7 +1758,7 @@ loc_63_FA50:
 	STA MMC3_BANK_DATA
 	LDA #$18
 	STA PPUMASK
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	ORA $13
 	STA PPUCTRL
 	LDA PPUSTATUS
@@ -1821,7 +1821,7 @@ loc_63_FB37:
 	BEQ loc_63_FB5A
 	LDA $0403,Y
 	AND #$01
-	ORA $FF
+	ORA PPUCTRL_Shadow
 	STA PPUCTRL
 	LDA $0400,Y
 	STA PPUSCROLL
@@ -1831,7 +1831,7 @@ loc_63_FB37:
 	STY $0378
 	JMP loc_63_F8A9
 loc_63_FB5A:
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	ORA $13
 	STA PPUCTRL
 	LDA #$00
@@ -1872,7 +1872,7 @@ loc_63_FB83:
 	LDA #$7E
 	STA MMC3_BANK_DATA
 	LDA PPUSTATUS
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	ORA $13
 	STA PPUCTRL
 	LDA Scroll_X
@@ -1938,7 +1938,7 @@ loc_63_FBE6:
 	STA MMC3_BANK_DATA
 	LDA #$18
 	STA PPUMASK
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	ORA $13
 	STA PPUCTRL
 	LDA PPUSTATUS
@@ -2006,16 +2006,16 @@ StatusBar_DrawCard:
 loc_63_FCDA:
 	LDX #$02
 loc_63_FCDC:
-	LDY $0300
+	LDY PPU_BufferLen
 	LDA StatusBar_DrawCard_Data1,X
-	STA $0304,Y
+	STA PPU_Buffer+3,Y
 loc_63_FCE5:
 	LDA StatusBar_DrawCard_Data1+3,X
-	STA $0305,Y
+	STA PPU_Buffer+4,Y
 	LDA dat_63_FCA5,X
-	STA $0309,Y
+	STA PPU_Buffer+8,Y
 	LDA dat_63_FCA8,X
-	STA $030A,Y
+	STA PPU_Buffer+9,Y
 	LDX #$00
 	LDA Temp_02
 	STX Temp_02
@@ -2023,11 +2023,11 @@ loc_63_FCE5:
 	SBC Temp_02
 	TAX
 	LDA dat_63_FCAB,X
-	STA $0302,Y
+	STA PPU_Buffer+1,Y
 	LDA dat_63_FCAE,X
-	STA $0307,Y
+	STA PPU_Buffer+6,Y
 	LDA #$2B
-	LDX $03D6
+	LDX Level_IsVertical
 	BEQ loc_63_FD16
 	LDA #$27
 loc_63_FD16:
@@ -2039,18 +2039,18 @@ loc_63_FD16:
 loc_63_FD21:
 	LDA #$23
 loc_63_FD23:
-	STA $0301,Y
-	STA $0306,Y
+	STA PPU_Buffer,Y
+	STA PPU_Buffer+5,Y
 	LDA #$02
-	STA $0303,Y
-	STA $0308,Y
+	STA PPU_Buffer+2,Y
+	STA PPU_Buffer+7,Y
 	LDA #$00
-	STA $030B,Y
+	STA PPU_Buffer+10,Y
 	TYA
 	CLC
 loc_63_FD38:
 	ADC #$0A
-	STA $0300
+	STA PPU_BufferLen
 	RTS
 sub_63_FD3E:
 	TAX
@@ -2084,8 +2084,8 @@ PPU_ResetScroll:
 	RTS
 PPU_ClearNametables:
 	LDA #$00
-	STA $0300
-	STA $0301
+	STA PPU_BufferLen
+	STA PPU_Buffer
 sub_63_FD77:
 	JSR sub_63_FD85
 	LDA #$20

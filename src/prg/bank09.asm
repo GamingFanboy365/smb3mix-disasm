@@ -124,10 +124,10 @@ sub_09_A106:
 	TXA
 	PHA
 	LDY #$00
-	LDX $0300
+	LDX PPU_BufferLen
 loc_09_A10D:
 	LDA dat_09_A0F9,Y
-	STA $0301,X
+	STA PPU_Buffer,X
 	INX
 	INY
 	CPY #$05
@@ -138,7 +138,7 @@ loc_09_A10D:
 	ADC $6930,Y
 	STA Sprite_RAM+253,X
 	DEX
-	STX $0300
+	STX PPU_BufferLen
 	PLA
 	TAX
 	RTS
@@ -661,9 +661,9 @@ loc_09_A523:
 loc_09_A528:
 	LDA #$12
 	STA $68B7,X
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA #$04
-	STA $04F1
+	STA Sound_RequestSFX1
 	LDA #$C8
 	JMP loc_09_A569
 dat_09_A53A:
@@ -671,9 +671,9 @@ dat_09_A53A:
 loc_09_A548:
 	LDA Pad_PressedNow
 	BPL loc_09_A56C
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA #$01
-	STA $04F1
+	STA Sound_RequestSFX1
 	LDA #$01
 	STA $68F8,X
 	LDA $6846,X
@@ -826,9 +826,9 @@ loc_09_A660:
 	STA $6800,X
 	CMP #$02
 	BNE loc_09_A670
-	LDA $04F3
+	LDA Sound_RequestSFX3
 	ORA #$80
-	STA $04F3
+	STA Sound_RequestSFX3
 loc_09_A670:
 	JSR sub_09_A96E
 	JSR sub_09_A76D
@@ -1037,9 +1037,9 @@ loc_09_A803:
 	BEQ loc_09_A882
 	LDA #$0C
 	STA $68B5,X
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA #$08
-	STA $04F1
+	STA Sound_RequestSFX1
 	LDY Temp_02
 	LDA #$00
 	STA $6000,Y
@@ -1131,7 +1131,7 @@ loc_09_A8DF:
 loc_09_A8E7:
 	RTS
 sub_09_A8E8:
-	LDY $0300
+	LDY PPU_BufferLen
 	LDA #$08
 	STA Temp_03
 	LDA Temp_02
@@ -1146,25 +1146,25 @@ sub_09_A8E8:
 	AND #$1F
 	CLC
 	ADC Temp_04
-	STA $0302,Y
+	STA PPU_Buffer+1,Y
 	CLC
 	ADC #$20
-	STA $0306,Y
+	STA PPU_Buffer+5,Y
 	LDA Temp_03
-	STA $0301,Y
-	STA $0305,Y
+	STA PPU_Buffer,Y
+	STA PPU_Buffer+4,Y
 	LDA #$42
-	STA $0303,Y
-	STA $0307,Y
+	STA PPU_Buffer+2,Y
+	STA PPU_Buffer+6,Y
 	LDA #$FF
-	STA $0304,Y
-	STA $0308,Y
+	STA PPU_Buffer+3,Y
+	STA PPU_Buffer+7,Y
 	LDA #$00
-	STA $0309,Y
+	STA PPU_Buffer+8,Y
 	TYA
 	CLC
 	ADC #$08
-	STA $0300
+	STA PPU_BufferLen
 	RTS
 sub_09_A931:
 	LDA Temp_01
@@ -1344,9 +1344,9 @@ loc_09_AA63:
 	BEQ loc_09_AA87
 	LDA dat_09_AA44,Y
 	STA $68B7
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA dat_09_AA47,Y
-	STA $04F1
+	STA Sound_RequestSFX1
 loc_09_AA87:
 	LDA dat_09_AA42,Y
 	AND $6836
@@ -1358,9 +1358,9 @@ loc_09_AA87:
 	BEQ loc_09_AAAB
 	LDA dat_09_AA45,Y
 	STA $68B8
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA dat_09_AA48,Y
-	STA $04F1
+	STA Sound_RequestSFX1
 loc_09_AAAB:
 	RTS
 loc_09_AAAC:
@@ -2016,9 +2016,9 @@ sub_09_AFE6:
 	LDA $68BC
 	BEQ loc_09_B071
 loc_09_AFFC:
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA #$04
-	STA $04F1
+	STA Sound_RequestSFX1
 	LDA #$00
 	STA $68CF,X
 	STA $697E,X
@@ -2506,9 +2506,9 @@ loc_09_B3F0:
 	LDX $6910
 	RTS
 loc_09_B3F4:
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA #$08
-	STA $04F1
+	STA Sound_RequestSFX1
 	LDA $6846,Y
 	LDY #$00
 	CMP #$00
@@ -2993,7 +2993,7 @@ sub_09_B7BE:
 	STA Temp_0E
 	STA Temp_0F
 loc_09_B7C8:
-	LDY $0300
+	LDY PPU_BufferLen
 	LDA #$08
 	STA Temp_03
 	LDA $690A,X
@@ -3009,30 +3009,30 @@ loc_09_B7C8:
 	AND #$1F
 	CLC
 	ADC Temp_04
-	STA $0302,Y
+	STA PPU_Buffer+1,Y
 	CLC
 	ADC #$20
-	STA $0307,Y
+	STA PPU_Buffer+6,Y
 	LDA Temp_03
-	STA $0301,Y
-	STA $0306,Y
+	STA PPU_Buffer,Y
+	STA PPU_Buffer+5,Y
 	LDA #$02
-	STA $0303,Y
-	STA $0308,Y
+	STA PPU_Buffer+2,Y
+	STA PPU_Buffer+7,Y
 	LDA Temp_0C
-	STA $0304,Y
+	STA PPU_Buffer+3,Y
 	LDA Temp_0D
-	STA $0305,Y
+	STA PPU_Buffer+4,Y
 	LDA Temp_0E
-	STA $0309,Y
+	STA PPU_Buffer+8,Y
 	LDA Temp_0F
-	STA $030A,Y
+	STA PPU_Buffer+9,Y
 	LDA #$00
-	STA $030B,Y
+	STA PPU_Buffer+10,Y
 	TYA
 	CLC
 	ADC #$0A
-	STA $0300
+	STA PPU_BufferLen
 	RTS
 sub_09_B81E:
 	TXA
@@ -3332,7 +3332,7 @@ loc_09_BC22:
 sub_09_BC46:
 	LDA #$01
 	STA $05DC
-	LDY $D8
+	LDY Player_InAir
 	BNE loc_09_BC66
 	LDA $799D
 	CMP #$13
@@ -3502,7 +3502,7 @@ loc_09_BD84:
 sub_09_BD8B:
 	STA $03D8
 	LDA #$06
-	LDY $ED
+	LDY Player_Power
 	BNE loc_09_BD96
 	LDA #$12
 loc_09_BD96:
@@ -3594,7 +3594,7 @@ sub_09_BE3B:
 	TAY
 	LDA $0565
 	BNE loc_09_BE50
-	LDA $ED
+	LDA Player_Power
 	BEQ loc_09_BE50
 	INY
 loc_09_BE50:

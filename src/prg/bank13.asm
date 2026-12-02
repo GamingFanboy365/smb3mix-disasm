@@ -99,7 +99,7 @@ LevelGen_B13_Variable:
 	LSR A
 	LSR A
 	TAX
-	LDA $0706
+	LDA LevelGen_Param
 	LSR A
 	LSR A
 	LSR A
@@ -199,7 +199,7 @@ LevelGen_B13_Fixed:
 	AND #$E0
 	LSR A
 	CLC
-	ADC $0706
+	ADC LevelGen_Param
 	TAX
 	JSR JumpTable_Dispatch
 dat_13_A4FB:

@@ -4,7 +4,7 @@
 .segment "PRG30"
 
 Object_Run_Sub8:
-	LDA $ED
+	LDA Player_Power
 	CMP #$04
 	BEQ loc_30_C00C
 	LDA #$00
@@ -84,7 +84,7 @@ loc_30_C080:
 	STA FarCall_Target+1
 	LDA #.bank(Object_Run_Sub3)
 	JSR FarCall_MapC000
-	LDA a:$00D9,X
+	LDA a:Objects_Collision,X
 	AND #$04
 	BEQ loc_30_C0AE
 	LDA #<sub_00_C51B
@@ -94,7 +94,7 @@ loc_30_C080:
 	LDA #.bank(sub_00_C51B)
 	JSR FarCall_MapC000
 loc_30_C0AE:
-	LDA a:$00D9,X
+	LDA a:Objects_Collision,X
 	AND #$03
 	BEQ loc_30_C0C4
 loc_30_C0B5:
@@ -144,7 +144,7 @@ loc_30_C112:
 	RTS
 loc_30_C113:
 	LDA #$F8
-	LDY $ED
+	LDY Player_Power
 	BEQ loc_30_C11E
 	LDY $0565
 	BEQ loc_30_C120
@@ -191,9 +191,9 @@ loc_30_C153:
 	LDA Objects_TimerHold,X
 	CMP #$FF
 	BEQ loc_30_C1A2
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA #$08
-	STA $04F1
+	STA Sound_RequestSFX1
 	LDA #$FF
 	STA Objects_TimerHold,X
 	LDA #$0C
@@ -244,7 +244,7 @@ loc_30_C1BC:
 	SBC #$00
 	STA Player_YHi
 	LDY #$00
-	STY $D8
+	STY Player_InAir
 	LDA Objects_TimerHold,X
 	CMP #$FF
 	BNE loc_30_C1E4
@@ -335,7 +335,7 @@ loc_30_C224:
 	LDA $E6
 	CMP #$01
 	BMI loc_30_C27D
-	LDA a:$00D8
+	LDA a:Player_InAir
 	BNE loc_30_C27D
 	DEC $0558
 loc_30_C27D:
@@ -385,9 +385,9 @@ sub_30_C285:
 	LDA $E5
 	CMP $7CE3,Y
 	BCC loc_30_C2D4
-	LDA $D9,X
+	LDA Objects_Collision,X
 	AND #$7F
-	STA $D9,X
+	STA Objects_Collision,X
 loc_30_C2D4:
 	PLA
 	STA $04A2
@@ -467,7 +467,7 @@ sub_30_C348:
 	STA $0538
 	JMP (Temp_00)
 loc_30_C35F:
-	LDY $ED
+	LDY Player_Power
 	LDA ObjGroup_Init,Y
 	AND #$02
 	BNE loc_30_C36B
@@ -502,7 +502,7 @@ sub_30_C394:
 	STA $0548
 	LDA #$40
 	STA $EF
-	STA $D8
+	STA Player_InAir
 	LDA #$90
 	STA Player_YVel
 	STA Player_X
@@ -543,7 +543,7 @@ sub_30_C3F1:
 	LDY #$07
 	LDA $0570
 	BNE loc_30_C40B
-	LDA $ED
+	LDA Player_Power
 	TAY
 	CMP #$02
 	BPL loc_30_C40B
@@ -553,32 +553,32 @@ sub_30_C3F1:
 	BCC loc_30_C40B
 	LDY #$07
 loc_30_C40B:
-	LDX $0300
+	LDX PPU_BufferLen
 	TXA
 	CLC
 	ADC #$06
-	STA $0300
+	STA PPU_BufferLen
 	LDA #$3F
-	STA $0301,X
+	STA PPU_Buffer,X
 dat_30_C41A:
 	LDA #$11
-	STA $0302,X
+	STA PPU_Buffer+1,X
 	LDA #$03
-	STA $0303,X
+	STA PPU_Buffer+2,X
 	LDA #$00
-	STA $0307,X
+	STA PPU_Buffer+6,X
 	TYA
 	ASL A
 	ASL A
 	TAY
 	LDA dat_30_C3D2,Y
-	STA $0304,X
+	STA PPU_Buffer+3,X
 	STA $07C4
 	LDA dat_30_C3D3,Y
-	STA $0305,X
+	STA PPU_Buffer+4,X
 	STA $07C5
 	LDA dat_30_C3D4,Y
-	STA $0306,X
+	STA PPU_Buffer+5,X
 	STA $07C6
 	RTS
 sub_30_C449:
@@ -588,7 +588,7 @@ sub_30_C449:
 	LDA $79E0
 	BNE loc_30_C490
 	STA Temp_00
-	LDA $ED
+	LDA Player_Power
 	BEQ loc_30_C45F
 	LDA $0565
 	BEQ loc_30_C463
@@ -624,7 +624,7 @@ loc_30_C490:
 	BMI loc_30_C4A8
 	LDA #$00
 	STA Player_YVel
-	LDY $D8
+	LDY Player_InAir
 	BEQ loc_30_C49E
 	STA Player_XVel
 loc_30_C49E:
@@ -673,9 +673,9 @@ sub_30_C4E0:
 	TAX
 loc_30_C4EE:
 	STX $0567
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA #$10
-	STA $04F1
+	STA Sound_RequestSFX1
 	LDA #$04
 	CPY #$03
 	BEQ loc_30_C519
@@ -719,7 +719,7 @@ loc_30_C53C:
 	LDA Player_Y
 	CPX #$04
 	BNE loc_30_C55D
-	LDY $ED
+	LDY Player_Power
 	BNE loc_30_C55D
 	CLC
 	ADC #$10
@@ -728,7 +728,7 @@ loc_30_C553:
 	LDA Player_Y
 	CPX #$06
 	BNE loc_30_C55D
-	LDY $ED
+	LDY Player_Power
 	BEQ loc_30_C561
 loc_30_C55D:
 	CLC
@@ -750,8 +750,8 @@ sub_30_C571:
 	LDA #$28
 	STA Player_SpriteOffset
 	LDX Player_Current
-	LDA $0742,X
-	STA $ED
+	LDA Player_SavedPower,X
+	STA Player_Power
 	JSR sub_30_C3F1
 	LDA #$40
 	STA $EF
@@ -781,7 +781,7 @@ loc_30_C5A5:
 loc_30_C5BD:
 	JSR sub_30_C3B3
 sub_30_C5C0:
-	LDA $03D6
+	LDA Level_IsVertical
 	BEQ loc_30_C5DF
 	LDY Player_YHi
 	LDA dat_63_FC7F,Y
@@ -873,7 +873,7 @@ sub_30_C661:
 	BEQ loc_30_C69E
 	CMP #$50
 	BEQ loc_30_C69E
-	LDA $D8
+	LDA Player_InAir
 	BNE loc_30_C696
 	LDA $0603
 	CMP #$4F
@@ -994,7 +994,7 @@ loc_30_C751:
 	LDA Player_X
 	STA $053A
 	LDA #$00
-	STA $D8
+	STA Player_InAir
 	STA $05D4
 	RTS
 loc_30_C770:
@@ -1067,7 +1067,7 @@ loc_30_C7F1:
 	AND #$01
 	BNE loc_30_C825
 	LDA #$01
-	STA $04F3
+	STA Sound_RequestSFX3
 loc_30_C822:
 	INC $066F,X
 loc_30_C825:
@@ -1311,7 +1311,7 @@ loc_30_C9B1:
 	STA $0423
 loc_30_CA19:
 	LDA #$01
-	STA $04F3
+	STA Sound_RequestSFX3
 loc_30_CA1E:
 	LDA $054D
 	CLC
@@ -1392,7 +1392,7 @@ loc_30_CA9C:
 	STA $0522
 	LDA $0677,X
 	STA $0523
-	LDA $044B,X
+	LDA Objects_Var3,X
 	STA $0520
 	LDA $076A,X
 	STA $0521
@@ -1405,7 +1405,7 @@ loc_30_CACC:
 	AND #$F0
 	STA $0677,X
 	LDA $054C
-	STA $044B,X
+	STA Objects_Var3,X
 	LDA $054D
 	AND #$F0
 	STA $076A,X
@@ -1745,7 +1745,7 @@ loc_30_CDD1:
 sub_30_CDD7:
 	JSR sub_30_CDC4
 	LDA #$04
-	STA $04F3
+	STA Sound_RequestSFX3
 	LDA #$10
 	STA $05E7
 	LDA $0521
@@ -1755,7 +1755,7 @@ sub_30_CDD7:
 	AND #$F0
 	STA ExtraObj_Y,Y
 	LDA $0522
-	STA $0450,Y
+	STA Objects_Var3+5,Y
 	LDA #$16
 	STA ExtraObj_ID,Y
 	LDA #$20
@@ -1823,7 +1823,7 @@ loc_30_CE34:
 	LDA Objects_Y,X
 	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
-	STA $0450,Y
+	STA Objects_Var3+5,Y
 	LDA #$1F
 	STA $06A4,Y
 	RTS

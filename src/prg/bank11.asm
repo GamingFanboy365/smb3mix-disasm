@@ -637,7 +637,7 @@ loc_11_A60A:
 	INC Objects_XVel+7
 loc_11_A61D:
 	LDA #$80
-	STA $04F3
+	STA Sound_RequestSFX3
 	LDA Objects_X+7
 	AND #$01
 	BEQ loc_11_A63E
@@ -723,7 +723,7 @@ loc_11_A69F:
 	INC Map_State
 loc_11_A6C4:
 	LDA #$80
-	STA $04F3
+	STA Sound_RequestSFX3
 	JSR sub_11_A6CF
 	JMP sub_10_CE86
 sub_11_A6CF:
@@ -772,7 +772,7 @@ loc_11_A71D:
 	JMP loc_11_A678
 loc_11_A72E:
 	LDA #$80
-	STA $04F3
+	STA Sound_RequestSFX3
 	JMP loc_11_A6C4
 loc_11_A736:
 	LDX Player_Current
@@ -890,7 +890,7 @@ loc_11_A7FC:
 	LDA Objects_X+6
 	BEQ loc_11_A859
 	LDA #$80
-	STA $04F3
+	STA Sound_RequestSFX3
 	LDA Objects_X+7
 	AND #$01
 	BNE loc_11_A821
@@ -1000,7 +1000,7 @@ loc_11_A8C7:
 	INC $072B
 loc_11_A8D6:
 	LDA #$80
-	STA $04F3
+	STA Sound_RequestSFX3
 	JSR sub_11_A6CF
 	JMP sub_10_CE86
 loc_11_A8E1:
@@ -1039,7 +1039,7 @@ loc_11_A91F:
 	STA Objects_XHi+3,X
 loc_11_A923:
 	LDA #$80
-	STA $04F3
+	STA Sound_RequestSFX3
 	INC $072B
 	JMP loc_11_A8D6
 loc_11_A92E:
@@ -1322,34 +1322,34 @@ loc_11_AB45:
 	JMP sub_11_AFBE
 sub_11_AB48:
 	JSR sub_62_949D
-	LDX $0300
+	LDX PPU_BufferLen
 	LDA Temp_0E
-	STA $0301,X
-	STA $0306,X
+	STA PPU_Buffer,X
+	STA PPU_Buffer+5,X
 	LDA Temp_0F
-	STA $0302,X
+	STA PPU_Buffer+1,X
 	CLC
 	ADC #$20
-	STA $0307,X
+	STA PPU_Buffer+6,X
 	LDA #$02
-	STA $0303,X
-	STA $0308,X
+	STA PPU_Buffer+2,X
+	STA PPU_Buffer+7,X
 	JSR sub_10_D578
-	LDX $0300
+	LDX PPU_BufferLen
 	LDA Temp_00
-	STA $0304,X
+	STA PPU_Buffer+3,X
 	LDA Temp_01
-	STA $0309,X
+	STA PPU_Buffer+8,X
 	LDA Temp_02
-	STA $0305,X
+	STA PPU_Buffer+4,X
 	LDA Temp_03
-	STA $030A,X
+	STA PPU_Buffer+9,X
 	LDA #$00
-	STA $030B,X
-	LDA $0300
+	STA PPU_Buffer+10,X
+	LDA PPU_BufferLen
 	CLC
 	ADC #$0A
-	STA $0300
+	STA PPU_BufferLen
 	RTS
 sub_11_AB92:
 	LDA Temp_00
@@ -1473,7 +1473,7 @@ loc_11_AC82:
 	CPY #$86
 	BNE loc_11_AC95
 	LDA #$08
-	STA $04F3
+	STA Sound_RequestSFX3
 	LDA #$00
 loc_11_AC95:
 	STA $0711
@@ -1659,7 +1659,7 @@ loc_11_AE1B:
 	AND #$0F
 	BNE loc_11_AE2D
 	LDA #$10
-	STA $04F3
+	STA Sound_RequestSFX3
 loc_11_AE2D:
 	LDX $052D,Y
 	LDA $0500,Y

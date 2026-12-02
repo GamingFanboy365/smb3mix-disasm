@@ -32,7 +32,7 @@ sub_43_A029:
 	ADC $7953
 	STA ExtraObj_Y,X
 	BCC loc_43_A050
-	INC $0450,X
+	INC Objects_Var3+5,X
 loc_43_A050:
 	LDY Objects_Frozen
 	BNE loc_43_A05C
@@ -62,7 +62,7 @@ loc_43_A081:
 	CLC
 	ADC #$10
 	PHA
-	LDA $0450,X
+	LDA Objects_Var3+5,X
 	ADC #$00
 	STA Temp_00
 	PLA
@@ -83,7 +83,7 @@ loc_43_A081:
 loc_43_A0B2:
 	JMP ExtraObj_Delete
 loc_43_A0B5:
-	LDA $03D6
+	LDA Level_IsVertical
 	BNE loc_43_A0D8
 	TXA
 	CLC
@@ -307,7 +307,7 @@ loc_43_A244:
 	CLC
 	ADC #$10
 	STA Player_XVel
-	LDA $03D6
+	LDA Level_IsVertical
 	BNE loc_43_A28A
 	ROL A
 	ROL A
@@ -339,7 +339,7 @@ loc_43_A29A:
 	STA $0520
 	LDA ExtraObj_Y,X
 	STA $0523
-	LDA $0450,X
+	LDA Objects_Var3+5,X
 	STA $0522
 	LDA dat_43_A28B,Y
 	STA $055A
@@ -366,7 +366,7 @@ loc_43_A2E5:
 	STA FarCall_Target+1
 	LDA #.bank(sub_08_BEAE)
 	JSR FarCall_MapA000
-	LDA $03D6
+	LDA Level_IsVertical
 	BNE loc_43_A321
 	LDA #$00
 	STA Temp_01
@@ -615,7 +615,7 @@ loc_43_A4CD:
 	BEQ loc_43_A4DF
 	DEC ExtraObj_Y,X
 	BNE loc_43_A4DF
-	DEC $0450,X
+	DEC Objects_Var3+5,X
 loc_43_A4DF:
 	LDA $055B
 	AND #$0C
@@ -680,7 +680,7 @@ loc_43_A53D:
 	ORA $0579
 	BNE loc_43_A5C0
 	LDY #$00
-	LDA $ED
+	LDA Player_Power
 	BEQ loc_43_A56E
 	LDA $0565
 	BNE loc_43_A56E
@@ -719,9 +719,9 @@ loc_43_A5A1:
 	STA ExtraObj_XVel,X
 	LDA #$D0
 	STA Player_YVel
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA #$08
-	STA $04F1
+	STA Sound_RequestSFX1
 	JMP loc_43_A5C1
 loc_43_A5BD:
 	JMP loc_43_A9CD
@@ -763,8 +763,8 @@ loc_43_A5FE:
 	ADC ExtraObj_Y,X
 	STA ExtraObj_Y,X
 	TYA
-	ADC $0450,X
-	STA $0450,X
+	ADC Objects_Var3+5,X
+	STA Objects_Var3+5,X
 loc_43_A60C:
 	RTS
 dat_43_A60D:
@@ -1001,7 +1001,7 @@ loc_43_A7D1:
 	CLC
 	LDY $0565
 	BNE loc_43_A7DB
-	LDY $ED
+	LDY Player_Power
 	BNE loc_43_A7DF
 loc_43_A7DB:
 	LSR A
@@ -1012,7 +1012,7 @@ loc_43_A7DF:
 	STA ExtraObj_Y,X
 	LDA Player_YHi
 	ADC #$00
-	STA $0450,X
+	STA Objects_Var3+5,X
 	LDA ExtraObj_SpawnIndex,X
 	AND #$1F
 	CMP #$10
@@ -1240,7 +1240,7 @@ sub_43_A996:
 	LDA $06CC
 	ASL A
 	TAY
-	LDA $ED
+	LDA Player_Power
 	BEQ loc_43_A9AC
 	LDA $0565
 	BNE loc_43_A9AC
@@ -1300,7 +1300,7 @@ loc_43_AA0E:
 	RTS
 loc_43_AA14:
 	LDA #$08
-	STA $04F1
+	STA Sound_RequestSFX1
 loc_43_AA19:
 	LDA #$16
 	STA ExtraObj_ID,X
@@ -1451,9 +1451,9 @@ loc_43_AB21:
 	LDA $04E3
 	AND #$04
 	BNE loc_43_AB33
-	LDA $04F3
+	LDA Sound_RequestSFX3
 	ORA #$04
-	STA $04F3
+	STA Sound_RequestSFX3
 loc_43_AB33:
 	LDA $058D,X
 	BMI loc_43_AB64
@@ -1613,7 +1613,7 @@ loc_43_AC51:
 loc_43_AC6A:
 	STA Sprite_RAM+2,Y
 	LDX Object_Slot
-	LDA $ED
+	LDA Player_Power
 	CMP #$06
 	BNE loc_43_AC8B
 	LDA $0565
@@ -1750,8 +1750,8 @@ loc_43_AD5C:
 	ADC ExtraObj_Y,X
 	STA ExtraObj_Y,X
 	TYA
-	ADC $0450,X
-	STA $0450,X
+	ADC Objects_Var3+5,X
+	STA Objects_Var3+5,X
 	RTS
 sub_43_AD6B:
 	LDA #$01
@@ -1762,7 +1762,7 @@ sub_43_AD6B:
 	STA Temp_05
 	AND #$F0
 	STA Temp_02
-	LDA $0450,X
+	LDA Objects_Var3+5,X
 	ADC #$00
 	PHA
 	LDA ExtraObj_X,X
@@ -1859,9 +1859,9 @@ loc_43_AE1B:
 	STA $06A4,X
 	RTS
 loc_43_AE21:
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA #$02
-	STA $04F1
+	STA Sound_RequestSFX1
 	JMP loc_43_AA19
 sub_43_AE2C:
 	LDA ExtraObj_X,X
@@ -1883,7 +1883,7 @@ sub_43_AE45:
 	SEC
 	SBC Player_Y
 	STA Temp_0E
-	LDA $0450,X
+	LDA Objects_Var3+5,X
 	SBC Player_YHi
 	STA Temp_0F
 	LSR A
@@ -2195,7 +2195,7 @@ loc_43_B107:
 	STA ExtraObj_Y,X
 	LDA a:Objects_YHi,Y
 	SBC #$00
-	STA $0450,X
+	STA Objects_Var3+5,X
 	LDA a:Objects_X,Y
 	STA Temp_00
 	LDA a:Objects_XHi,Y
@@ -2235,7 +2235,7 @@ loc_43_B14A:
 	LDA #$03
 	STA $7C0D,Y
 loc_43_B16F:
-	LDA $ED
+	LDA Player_Power
 	CMP #$04
 	BNE loc_43_B17E
 	LDY ExtraObj_SpawnIndex,X
@@ -2303,9 +2303,9 @@ sub_43_B1E5:
 	PHA
 	LDA #$CC
 	STA ExtraObj_XVel,X
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA #$08
-	STA $04F1
+	STA Sound_RequestSFX1
 	LDY ExtraObj_SpawnIndex,X
 	LDA $066F,Y
 	SEC
@@ -2382,7 +2382,7 @@ loc_43_B273:
 	CMP #$04
 	BCS loc_43_B29E
 	LDA #$08
-	STA $04F1
+	STA Sound_RequestSFX1
 	LDA #$50
 	STA $06AC,X
 	INC ExtraObj_SpawnIndex,X
@@ -2390,7 +2390,7 @@ loc_43_B273:
 	STA ExtraObj_XVel,X
 	LDY $06A4,X
 	LDA #$FF
-	STA $0406,Y
+	STA Objects_Var4,Y
 loc_43_B29E:
 	RTS
 loc_43_B29F:

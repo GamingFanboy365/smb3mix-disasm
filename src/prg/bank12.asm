@@ -716,11 +716,11 @@ loc_12_B22B:
 	RTS
 loc_12_B231:
 	LDY Player_Current
-	LDA $0742,Y
+	LDA Player_SavedPower,Y
 	ORA #$80
 	STA $7956
 	LDA #$00
-	STA $0742,Y
+	STA Player_SavedPower,Y
 	RTS
 ; Unused: nothing calls this. Its table at $C41F (bank 10) lands inside code.
 Unused_SetLevelPtrs1:

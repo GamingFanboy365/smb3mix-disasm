@@ -148,7 +148,7 @@ loc_39_C17C:
 	STA $04E0
 	BNE loc_39_C18E
 loc_39_C186:
-	LSR $04F1
+	LSR Sound_RequestSFX1
 	BCS loc_39_C18E
 	JMP loc_39_C2C3
 loc_39_C18E:
@@ -222,20 +222,20 @@ loc_39_C205:
 loc_39_C207:
 	JMP loc_39_C186
 sub_39_C20A:
-	LDY $04F1
+	LDY Sound_RequestSFX1
 	BEQ loc_39_C22F
 	BMI loc_39_C1AD
-	LSR $04F1
+	LSR Sound_RequestSFX1
 	BCS loc_39_C1B4
-	LSR $04F1
+	LSR Sound_RequestSFX1
 	BCS loc_39_C1E8
-	LSR $04F1
+	LSR Sound_RequestSFX1
 	BCS loc_39_C261
-	LSR $04F1
+	LSR Sound_RequestSFX1
 	BCS loc_39_C286
-	LSR $04F1
+	LSR Sound_RequestSFX1
 	BCS loc_39_C255
-	LSR $04F1
+	LSR Sound_RequestSFX1
 	BCS loc_39_C1DF
 loc_39_C22F:
 	LDA $04E1
@@ -257,7 +257,7 @@ loc_39_C248:
 	LDA $04E1
 	CMP #$40
 	BEQ loc_39_C207
-	LSR $04F1
+	LSR Sound_RequestSFX1
 	BCS loc_39_C25B
 	RTS
 loc_39_C255:
@@ -640,20 +640,20 @@ sub_39_C5D0:
 loc_39_C5DA:
 	LDA $04E3
 	BMI loc_39_C587
-	LDY $04F3
+	LDY Sound_RequestSFX3
 	BEQ loc_39_C604
 	BMI loc_39_C57F
-	LSR $04F3
+	LSR Sound_RequestSFX3
 	BCS loc_39_C59B
-	LSR $04F3
+	LSR Sound_RequestSFX3
 	BCS loc_39_C61C
-	LSR $04F3
+	LSR Sound_RequestSFX3
 	BCS loc_39_C64F
-	LSR $04F3
+	LSR Sound_RequestSFX3
 	BCS loc_39_C66E
-	LSR $04F3
+	LSR Sound_RequestSFX3
 	BCS loc_39_C630
-	LSR $04F3
+	LSR Sound_RequestSFX3
 	BCS loc_39_C680
 loc_39_C604:
 	LDA $04E3

@@ -106,7 +106,7 @@ LevelGen_B20_Variable:
 	LSR A
 	LSR A
 	TAX
-	LDA $0706
+	LDA LevelGen_Param
 	LSR A
 	LSR A
 	LSR A
@@ -184,7 +184,7 @@ LevelGen_B20_Fixed:
 	AND #$E0
 	LSR A
 	CLC
-	ADC $0706
+	ADC LevelGen_Param
 	TAX
 	JSR JumpTable_Dispatch
 dat_20_A4DF:
@@ -236,7 +236,7 @@ dat_20_A4DF:
 	.word loc_14_DE18
 	.word loc_14_DE1C
 loc_20_A53D:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -259,7 +259,7 @@ loc_20_A560:
 	STA Temp_01
 	LDX #$00
 	STX Temp_03
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_04
 LevelGen_B20_Variable_Sub2:
@@ -298,7 +298,7 @@ loc_20_A5B3:
 	STA Temp_01
 	LDX #$00
 	STX Temp_03
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_04
 LevelGen_B20_Variable_Sub3:
@@ -339,7 +339,7 @@ loc_20_A618:
 	STA Temp_01
 	LDX #$00
 	STX Temp_03
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_04
 LevelGen_B20_Variable_Sub4:
@@ -373,7 +373,7 @@ loc_20_A64B:
 	BNE LevelGen_B20_Variable_Sub4
 	RTS
 loc_20_A661:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -411,7 +411,7 @@ loc_20_A697:
 	BPL loc_20_A66A
 	RTS
 loc_20_A69E:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -434,7 +434,7 @@ loc_20_A6C1:
 	STA Temp_01
 	LDX #$00
 	STX Temp_03
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_04
 loc_20_A6D4:
@@ -473,7 +473,7 @@ loc_20_A714:
 	STA Temp_01
 	LDX #$00
 	STX Temp_03
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_04
 loc_20_A727:
@@ -514,7 +514,7 @@ loc_20_A779:
 	STA Temp_01
 	LDX #$00
 	STX Temp_03
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_04
 loc_20_A78C:
@@ -548,7 +548,7 @@ loc_20_A7AC:
 	BNE loc_20_A78C
 	RTS
 loc_20_A7C2:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -590,7 +590,7 @@ loc_20_A7FD:
 	STA Temp_07
 	LDA #$00
 	STA Temp_08
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_03
 loc_20_A810:
@@ -644,7 +644,7 @@ loc_20_A860:
 	STA Temp_07
 	LDA #$00
 	STA Temp_08
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 loc_20_A873:
@@ -697,7 +697,7 @@ loc_20_A8BF:
 	STA Temp_07
 	LDA #$00
 	STA Temp_08
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 loc_20_A8D2:
@@ -751,7 +751,7 @@ loc_20_A920:
 	STA Temp_07
 	LDA #$00
 	STA Temp_08
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 loc_20_A933:
@@ -799,7 +799,7 @@ loc_20_A97C:
 	BPL loc_20_A933
 	RTS
 loc_20_A981:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -817,7 +817,7 @@ loc_20_A992:
 	STA (TileMem_Ptr),Y
 	RTS
 loc_20_A9A1:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -841,7 +841,7 @@ loc_20_A9B5:
 LevelGen_B20_Variable_Data5:
 	.byte $93, $7E, $7D, $7F
 loc_20_A9C8:
-	LDA $0706
+	LDA LevelGen_Param
 	PHA
 	SEC
 	SBC #$20
@@ -869,7 +869,7 @@ LevelGen_B20_Variable_Data6:
 loc_20_A9EF:
 	LDX #$01
 loc_20_A9F1:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 	LDY TileMem_Offset
@@ -887,7 +887,7 @@ loc_20_A9FB:
 	BPL loc_20_A9FB
 	RTS
 loc_20_AA10:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -903,7 +903,7 @@ loc_20_AA24:
 	STA Temp_00
 	LDA TileMem_Ptr+1
 	STA Temp_01
-	LDX $0706
+	LDX LevelGen_Param
 	INX
 	TXA
 	AND #$0F
@@ -945,7 +945,7 @@ loc_20_AA42:
 	STA Temp_00
 	LDA TileMem_Ptr+1
 	STA Temp_01
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 	LDY TileMem_Offset
@@ -993,7 +993,7 @@ loc_20_AA92:
 	BPL loc_20_AA83
 	RTS
 loc_20_AACD:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -1011,7 +1011,7 @@ loc_20_AAD6:
 	BPL loc_20_AAD6
 	RTS
 loc_20_AAE9:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -1023,7 +1023,7 @@ loc_20_AAF2:
 	BPL loc_20_AAF2
 	RTS
 loc_20_AAFD:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -1564,7 +1564,7 @@ loc_20_AE9E:
 LevelGen_B20_Fixed_Data3:
 	.byte $E2, $C8
 loc_20_AEAD:
-	LDA $0706
+	LDA LevelGen_Param
 	SEC
 	SBC #$07
 	TAX
@@ -1669,7 +1669,7 @@ loc_20_AF46:
 	STA Temp_00
 	LDA TileMem_Ptr+1
 	STA Temp_01
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 	LDY TileMem_Offset

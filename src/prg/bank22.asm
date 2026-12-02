@@ -83,7 +83,7 @@ dat_22_C471:
 dat_22_C47B:
 	.byte $00, $00, $00, $00, $00, $00, $09, $0F, $00, $FF
 LevelGen_B22_Variable:
-	LDA $0706
+	LDA LevelGen_Param
 	LSR A
 	LSR A
 	LSR A
@@ -95,7 +95,7 @@ LevelGen_B22_Variable:
 dat_22_C492:
 	.word loc_22_C65B
 LevelGen_B22_Fixed:
-	LDA $0706
+	LDA LevelGen_Param
 	JSR JumpTable_Dispatch
 dat_22_C49A:
 	.word loc_22_C572
@@ -338,7 +338,7 @@ loc_22_C65B:
 	STA Temp_00
 	LDY TileMem_Offset
 loc_22_C662:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 loc_22_C668:
@@ -708,20 +708,20 @@ loc_22_C927:
 loc_22_C94B:
 	CMP #$FF
 	BEQ loc_22_C97B
-	LDX $0300
-	STA $0304,X
+	LDX PPU_BufferLen
+	STA PPU_Buffer+3,X
 	LDA $05E7
-	STA $0301,X
+	STA PPU_Buffer,X
 	LDA $05E8
-	STA $0302,X
+	STA PPU_Buffer+1,X
 	LDA #$01
-	STA $0303,X
+	STA PPU_Buffer+2,X
 	LDA #$00
-	STA $0305,X
-	LDA $0300
+	STA PPU_Buffer+4,X
+	LDA PPU_BufferLen
 	CLC
 	ADC #$04
-	STA $0300
+	STA PPU_BufferLen
 	INC $05E8
 	INC $070D
 loc_22_C97A:
@@ -769,29 +769,29 @@ loc_22_C9B7:
 	STA TileMem_Ptr
 	LDA dat_22_C852,Y
 	STA TileMem_Ptr+1
-	LDX $0300
+	LDX PPU_BufferLen
 	LDY #$02
 loc_22_C9D6:
 	LDA dat_22_C9B1,Y
-	STA $0301,X
+	STA PPU_Buffer,X
 	INX
 	LDA dat_22_C9B4,Y
-	STA $0301,X
+	STA PPU_Buffer,X
 	INX
 	LDA #$52
-	STA $0301,X
+	STA PPU_Buffer,X
 	INX
 	LDA #$FE
-	STA $0301,X
+	STA PPU_Buffer,X
 	INX
 	DEY
 	BPL loc_22_C9D6
 	LDA #$00
-	STA $0301,X
-	LDA $0300
+	STA PPU_Buffer,X
+	LDA PPU_BufferLen
 	CLC
 	ADC #$0C
-	STA $0300
+	STA PPU_BufferLen
 	RTS
 loc_22_CA02:
 	LDA $0434
@@ -973,20 +973,20 @@ loc_22_CD6A:
 	INC $070F
 	RTS
 loc_22_CD7C:
-	LDY $0300
-	STA $0304,Y
+	LDY PPU_BufferLen
+	STA PPU_Buffer+3,Y
 	LDA $070B
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	LDA $070C
-	STA $0302,Y
+	STA PPU_Buffer+1,Y
 	LDA #$01
-	STA $0303,Y
+	STA PPU_Buffer+2,Y
 	LDA #$00
-	STA $0305,Y
-	LDA $0300
+	STA PPU_Buffer+4,Y
+	LDA PPU_BufferLen
 	CLC
 	ADC #$04
-	STA $0300
+	STA PPU_BufferLen
 	INC $070C
 	INC $070D
 loc_22_CDA7:
@@ -1263,8 +1263,8 @@ loc_22_CF89:
 	JSR sub_26_B291
 	LDA #$00
 	STA $5E
-	STA $0300
-	STA $0301
+	STA PPU_BufferLen
+	STA PPU_Buffer
 	LDA PPUSTATUS
 	LDX #$3F
 	STX PPUADDR
@@ -1362,13 +1362,13 @@ dat_22_D07D:
 	.byte $55, $55, $A5, $65, $DD, $FF, $FF, $77, $55, $55, $AA, $66, $DD, $FF, $FF, $77
 	.byte $55, $55, $27, $E8, $48, $55, $00
 LevelGen_B22_Fixed_Sub1:
-	LDA $0409
+	LDA Objects_Var4+3
 	JSR JumpTable_Dispatch
 dat_22_D0EA:
 	.word loc_22_D0EE
 	.word loc_22_D109
 loc_22_D0EE:
-	LDA $040A
+	LDA Objects_Var4+4
 	JSR JumpTable_Dispatch
 dat_22_D0F4:
 	.word loc_22_D0F8
@@ -1376,15 +1376,15 @@ dat_22_D0F4:
 loc_22_D0F8:
 	LDA #$18
 	STA $16
-	INC $040A
+	INC Objects_Var4+4
 	RTS
 loc_22_D100:
-	INC $0409
+	INC Objects_Var4+3
 	LDA #$00
 	STA $0419
 	RTS
 loc_22_D109:
-	LDA $040B
+	LDA Objects_Var4+5
 	JSR JumpTable_Dispatch
 dat_22_D10F:
 	.word loc_22_D119
@@ -1394,8 +1394,8 @@ dat_22_D10F:
 	.word loc_22_D32F
 loc_22_D119:
 	LDA #$00
-	STA $040C
-	STA $040D
+	STA Objects_Var4+6
+	STA Objects_Var4+7
 	STA $040E
 	STA $0470
 	LDA #$70
@@ -1406,27 +1406,27 @@ loc_22_D119:
 	STA $0411
 	LDA #$30
 	STA $79FB
-	INC $040B
+	INC Objects_Var4+5
 	JMP sub_22_CF37
 loc_22_D141:
 	LDA Pad_PressedNow
 	AND #$C0
 	BEQ loc_22_D199
-	LDA $040C
+	LDA Objects_Var4+6
 	BNE loc_22_D15C
-	INC $040C
+	INC Objects_Var4+6
 	LDA Random_Bytes+1
 	AND #$0F
 	ORA #$20
 	STA $0412
 	JMP loc_22_D191
 loc_22_D15C:
-	LDA $040D
+	LDA Objects_Var4+7
 	BNE loc_22_D178
-	LDA $040C
+	LDA Objects_Var4+6
 	CMP #$02
 	BCC loc_22_D178
-	INC $040D
+	INC Objects_Var4+7
 	LDA Random_Bytes+2
 	AND #$1F
 	ORA #$20
@@ -1435,7 +1435,7 @@ loc_22_D15C:
 loc_22_D178:
 	LDA $040E
 	BNE loc_22_D199
-	LDA $040D
+	LDA Objects_Var4+7
 	CMP #$02
 	BCC loc_22_D199
 	INC $040E
@@ -1460,7 +1460,7 @@ loc_22_D1A5:
 	BPL loc_22_D19B
 	RTS
 LevelGen_B22_Fixed_Sub2:
-	LDA $040C,X
+	LDA Objects_Var4+6,X
 	JSR JumpTable_Dispatch
 dat_22_D1B2:
 	.word loc_22_D1BE
@@ -1478,15 +1478,15 @@ loc_22_D1BE:
 	STA $79FA
 	NOP
 	NOP
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA #$40
-	STA $04F1
+	STA Sound_RequestSFX1
 loc_22_D1D6:
 	JMP loc_22_D3F7
 loc_22_D1D9:
 	LDA $0412,X
 	BNE loc_22_D1BE
-	INC $040C,X
+	INC Objects_Var4+6,X
 	JMP loc_22_D1BE
 loc_22_D1E4:
 	LDA $040F,X
@@ -1494,7 +1494,7 @@ loc_22_D1E4:
 	ADC #$3F
 	CMP #$7F
 	BCS loc_22_D1F4
-	INC $040C,X
+	INC Objects_Var4+6,X
 	JMP loc_22_D1BE
 loc_22_D1F4:
 	CPX #$02
@@ -1525,7 +1525,7 @@ loc_22_D225:
 	AND #$7C
 	BNE loc_22_D24C
 	LDA #$04
-	STA $04F1
+	STA Sound_RequestSFX1
 	LDA #$12
 	STA $0412,X
 	LDA $0400,X
@@ -1536,7 +1536,7 @@ loc_22_D225:
 	LDA $0403,X
 	ADC #$00
 	STA $0403,X
-	INC $040C,X
+	INC Objects_Var4+6,X
 loc_22_D24C:
 	JMP loc_22_D1BE
 LevelGen_B22_Fixed_Data11:
@@ -1560,17 +1560,17 @@ loc_22_D25B:
 	ASL Temp_00
 	ROL A
 	AND #$03
-	STA $0406,X
+	STA Objects_Var4,X
 	CPX #$02
 	BNE loc_22_D2BF
 	LDA #$50
 	STA $0412,X
-	LDA $0406
+	LDA Objects_Var4
 	ASL A
 	TAY
 	LDX #$01
 loc_22_D28D:
-	LDA $0407,X
+	LDA Objects_Var4+1,X
 	CMP LevelGen_B22_Fixed_Data11,Y
 	BEQ loc_22_D29A
 	CMP LevelGen_B22_Fixed_Data12,Y
@@ -1578,13 +1578,13 @@ loc_22_D28D:
 loc_22_D29A:
 	DEX
 	BPL loc_22_D28D
-	LDY $0406
+	LDY Objects_Var4
 	LDA LevelGen_B22_Fixed_Data13,Y
 	STA $0470
 	LDA #$04
-	STA $040B
+	STA Objects_Var4+5
 	LDA #$F0
-	STA $040C
+	STA Objects_Var4+6
 	LDA #$00
 	STA $0412
 	LDX $19
@@ -1596,7 +1596,7 @@ loc_22_D2BA:
 	STA $04F6
 loc_22_D2BF:
 	LDX $19
-	INC $040C,X
+	INC Objects_Var4+6,X
 	RTS
 loc_22_D2C5:
 	LDY #$10
@@ -1622,7 +1622,7 @@ loc_22_D2DE:
 	BEQ loc_22_D2F1
 	DEC $0419
 	LDA #$00
-	STA $040B
+	STA Objects_Var4+5
 loc_22_D2F1:
 	RTS
 loc_22_D2F2:
@@ -1630,20 +1630,20 @@ loc_22_D2F2:
 	PLA
 loc_22_D2F4:
 	LDA #$02
-	STA $040B
+	STA Objects_Var4+5
 	LDA #$00
-	STA $040C
+	STA Objects_Var4+6
 	RTS
 loc_22_D2FF:
-	LDA $040C
+	LDA Objects_Var4+6
 	BNE loc_22_D30A
-	INC $040C
+	INC Objects_Var4+6
 	JMP sub_26_AB53
 loc_22_D30A:
 	JSR LevelGen_B22_Fixed_Sub3
 	LDA $0402
 	BNE loc_22_D315
-	INC $040B
+	INC Objects_Var4+5
 loc_22_D315:
 	RTS
 loc_22_D316:
@@ -1671,11 +1671,11 @@ loc_22_D32F:
 loc_22_D346:
 	LDA $04E2
 	BNE loc_22_D36B
-	LDA $040D
+	LDA Objects_Var4+7
 	BEQ loc_22_D36B
 	LDA #$A0
 	STA $0412
-	DEC $040D
+	DEC Objects_Var4+7
 	LDA Sound_RequestSFX
 	ORA #$40
 	STA Sound_RequestSFX
@@ -1686,19 +1686,19 @@ loc_22_D346:
 loc_22_D36B:
 	JMP loc_22_D38C
 loc_22_D36E:
-	DEC $040C
-	DEC $040C
-	DEC $040C
-	DEC $040C
-	LDA $040C
+	DEC Objects_Var4+6
+	DEC Objects_Var4+6
+	DEC Objects_Var4+6
+	DEC Objects_Var4+6
+	LDA Objects_Var4+6
 	CMP #$60
 	BCS loc_22_D38C
 	LDA $0470
-	STA $040D
+	STA Objects_Var4+7
 	LDA #$50
 	STA $0412
 loc_22_D38C:
-	LDA $040C
+	LDA Objects_Var4+6
 	STA Sprite_RAM+240
 	STA Sprite_RAM+244
 	STA Sprite_RAM+248
@@ -2225,7 +2225,7 @@ sub_22_DA06:
 	LDY #$1B
 loc_22_DA08:
 	LDA dat_22_DE02,Y
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	DEY
 	BPL loc_22_DA08
 	LDY Temp_0A
@@ -2237,10 +2237,10 @@ loc_22_DA08:
 	LDX #$03
 loc_22_DA23:
 	LDA $042F
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	LDA $042E
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	TYA
 	CLC
 	ADC #$06
@@ -2262,16 +2262,16 @@ loc_22_DA23:
 	ASL A
 	TAY
 	LDA dat_22_D855,Y
-	STA $030C
+	STA PPU_Buffer+11
 	INY
 	LDA dat_22_D855,Y
-	STA $030D
+	STA PPU_Buffer+12
 	INY
 	LDA dat_22_D855,Y
-	STA $0313
+	STA PPU_Buffer+18
 	INY
 	LDA dat_22_D855,Y
-	STA $0314
+	STA PPU_Buffer+19
 	LDY Temp_0B
 	LDA dat_22_D875,Y
 	STA Temp_0C
@@ -2292,17 +2292,17 @@ loc_22_DA84:
 loc_22_DA8E:
 	LDX Temp_0A
 	LDA #$23
-	STA $031D
+	STA PPU_Buffer+28
 	LDA dat_22_D87D,X
-	STA $031E
+	STA PPU_Buffer+29
 	LDA #$01
-	STA $031F
+	STA PPU_Buffer+30
 	LDA Temp_0C
-	STA $0320
+	STA PPU_Buffer+31
 	LDA #$00
-	STA $0321
+	STA PPU_Buffer+32
 	LDA #$20
-	STA $0300
+	STA PPU_BufferLen
 	LDA #$F8
 	STA Sprite_RAM+44
 	STA Sprite_RAM+48
@@ -2313,7 +2313,7 @@ sub_22_DABE:
 	LDY #$1B
 loc_22_DAC0:
 	LDA dat_22_DE3B,Y
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	DEY
 	BPL loc_22_DAC0
 	LDY Temp_0A
@@ -2325,10 +2325,10 @@ loc_22_DAC0:
 	LDX #$03
 loc_22_DADB:
 	LDA $042F
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	LDA $042E
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	TYA
 	CLC
 	ADC #$06
@@ -2344,17 +2344,17 @@ loc_22_DADB:
 	BPL loc_22_DADB
 	LDX Temp_0A
 	LDA #$23
-	STA $031D
+	STA PPU_Buffer+28
 	LDA dat_22_D87D,X
-	STA $031E
+	STA PPU_Buffer+29
 	LDA #$01
-	STA $031F
+	STA PPU_Buffer+30
 	LDA #$FF
-	STA $0320
+	STA PPU_Buffer+31
 	LDA #$00
-	STA $0321
+	STA PPU_Buffer+32
 	LDA #$20
-	STA $0300
+	STA PPU_BufferLen
 	LDA #$F8
 	STA Sprite_RAM+44
 	STA Sprite_RAM+48
@@ -2374,20 +2374,20 @@ sub_22_DB31:
 	TAX
 loc_22_DB42:
 	LDA $0432
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	LDA $0433
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	LDA #$02
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	LDA dat_22_D855,X
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	INX
 	LDA dat_22_D855,X
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	INX
 	LDA $0433
@@ -2401,13 +2401,13 @@ loc_22_DB42:
 	BPL loc_22_DB42
 	LDX Temp_0B
 	LDA #$23
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	LDA $043B
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	LDA #$01
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	LDA $043D
 	AND #$01
@@ -2430,16 +2430,16 @@ loc_22_DBB1:
 	LDX $043C
 	AND $0437,X
 	STA $0437,X
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	LDA #$00
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	RTS
 sub_22_DBC4:
 	LDY #$1C
 loc_22_DBC6:
 	LDA dat_22_DE1E,Y
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	DEY
 	BPL loc_22_DBC6
 	LDY Temp_0A
@@ -2448,15 +2448,15 @@ loc_22_DBC6:
 	LDA dat_22_D843,Y
 	STA $042E
 	LDA #$1C
-	STA $0300
+	STA PPU_BufferLen
 	LDY #$00
 	LDX #$03
 loc_22_DBE6:
 	LDA $042F
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	LDA $042E
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	TYA
 	CLC
 	ADC #$06

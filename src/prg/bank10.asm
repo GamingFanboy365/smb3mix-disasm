@@ -128,41 +128,41 @@ loc_10_C3EF:
 	LDY #$00
 loc_10_C3F1:
 	LDA dat_10_C3D8,X
-	STA $0304,Y
+	STA PPU_Buffer+3,Y
 	INX
 	INY
 	CPY #$06
 	BNE loc_10_C3F1
 	LDA #$29
-	STA $0301
+	STA PPU_Buffer
 	LDA #$05
-	STA $0303
+	STA PPU_Buffer+2
 	LDA Scroll_X
 	LSR A
 	LSR A
 	LSR A
 	CLC
 	ADC #$2A
-	STA $0302
-	LDA $0300
+	STA PPU_Buffer+1
+	LDA PPU_BufferLen
 	CLC
 	ADC #$08
-	STA $0300
+	STA PPU_BufferLen
 	RTS
 sub_10_C41C:
 	LDA #$29
 dat_10_C41F = * + 1
 dat_10_C420 = * + 2
-	STA $0301
+	STA PPU_Buffer
 	LDA Scroll_X
 	LSR A
 	LSR A
 	LSR A
 	CLC
 	EOR #$52
-	STA $0302
+	STA PPU_Buffer+1
 	LDA #$01
-	STA $0303
+	STA PPU_Buffer+2
 	LDY World_Current
 	CPY #$09
 	BNE loc_10_C43C
@@ -173,27 +173,27 @@ loc_10_C43C:
 	TYA
 	ORA #$F0
 loc_10_C440:
-	STA $0304
+	STA PPU_Buffer+3
 	LDA #$29
-	STA $0305
+	STA PPU_Buffer+4
 	LDA Scroll_X
 	LSR A
 	LSR A
 	LSR A
 	EOR #$B4
-	STA $0306
+	STA PPU_Buffer+5
 	LDA #$02
-	STA $0307
+	STA PPU_Buffer+6
 	LDA $0494
-	STA $0308
+	STA PPU_Buffer+7
 	LDA $0495
-	STA $0309
+	STA PPU_Buffer+8
 	LDA #$00
-	STA $030A
+	STA PPU_Buffer+9
 	RTS
 sub_10_C469:
 	LDA PPUSTATUS
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	AND #$FB
 	STA PPUCTRL
 	LDY #$02
@@ -367,7 +367,7 @@ loc_10_C5C1:
 	DEY
 	BPL loc_10_C5C1
 	LDX Player_Current
-	LDY $0742,X
+	LDY Player_SavedPower,X
 	LDA dat_10_C5B8,Y
 	STA Sprite_RAM+133
 	CLC
@@ -428,13 +428,13 @@ loc_10_C63D:
 	LDY #$15
 loc_10_C644:
 	LDA dat_10_C5E4,Y
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	DEY
 	BPL loc_10_C644
 	LDX Object_Slot
-	STX $0302
+	STX PPU_Buffer+1
 	INX
-	STX $030D
+	STX PPU_Buffer+12
 	JMP loc_10_C6B6
 loc_10_C659:
 	LDA a:$0020
@@ -473,51 +473,51 @@ loc_10_C660:
 	LDX #$12
 loc_10_C69D:
 	LDA $037B,X
-	STA $0304,X
+	STA PPU_Buffer+3,X
 	DEX
 	BPL loc_10_C69D
 	LDA #$29
-	STA $0301
-	STA $030C
+	STA PPU_Buffer
+	STA PPU_Buffer+11
 	LDA #$88
-	STA $0303
-	STA $030E
+	STA PPU_Buffer+2
+	STA PPU_Buffer+13
 loc_10_C6B6:
 	LDX Object_Slot
-	STX $0302
+	STX PPU_Buffer+1
 	INX
-	STX $030D
+	STX PPU_Buffer+12
 	LDA #$2B
-	STA $0317
-	STA $031B
+	STA PPU_Buffer+22
+	STA PPU_Buffer+26
 	LDA Objects_Frozen
-	STA $0318
+	STA PPU_Buffer+23
 	CLC
 	ADC #$08
-	STA $031C
+	STA PPU_Buffer+27
 	LDA #$01
-	STA $0319
-	STA $031D
+	STA PPU_Buffer+24
+	STA PPU_Buffer+28
 	LDA $CC
 	AND #$06
 	LSR A
 	TAX
 	LDA $25,X
-	STA $031A
+	STA PPU_Buffer+25
 	LDA $29,X
-	STA $031E
+	STA PPU_Buffer+29
 	LDA $CC
 	AND #$01
 	BNE loc_10_C6FE
 	LDA $25,X
 	AND #$33
-	STA $031A
+	STA PPU_Buffer+25
 	LDA $29,X
 	AND #$33
-	STA $031E
+	STA PPU_Buffer+29
 loc_10_C6FE:
 	LDA #$00
-	STA $031F
+	STA PPU_Buffer+30
 	LDX $20
 	INX
 	TXA
@@ -727,29 +727,29 @@ loc_10_C88F:
 	STA Sound_RequestSFX
 	LDA #$01
 	STA $20
-	LDY $0300
+	LDY PPU_BufferLen
 	LDX $0741
 	LDA dat_10_C86B,X
 	STA Temp_0A
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	LDA dat_10_C86F,X
 	STA Temp_0B
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	LDA #$02
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	LDA $0741
 	ASL A
 	ASL A
 	TAX
 	LDA dat_10_C873,X
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INX
 	INY
 	LDA dat_10_C873,X
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INX
 	INY
 	LDA Temp_0B
@@ -759,24 +759,24 @@ loc_10_C88F:
 	LDA Temp_0A
 	ADC #$00
 	STA Temp_0A
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	LDA Temp_0B
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	LDA #$02
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	LDA dat_10_C873,X
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	INX
 	LDA dat_10_C873,X
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	LDA #$00
-	STA $0301,Y
-	STY $0300
+	STA PPU_Buffer,Y
+	STY PPU_BufferLen
 	LDX $0741
 	LDA dat_10_C887,X
 	AND #$0F
@@ -875,7 +875,7 @@ loc_10_C9B3:
 	BPL loc_10_C9DC
 	LDX Player_Current
 	AND #$7F
-	STA $0742,X
+	STA Player_SavedPower,X
 	STA $03DA
 	CMP #$02
 	BCC loc_10_C9DC
@@ -1050,7 +1050,7 @@ loc_10_CB3B:
 	LDY #$0C
 loc_10_CB44:
 	LDA dat_10_CB22,Y
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	DEY
 	BPL loc_10_CB44
 	LDX $20
@@ -1063,9 +1063,9 @@ loc_10_CB44:
 	LDY #$02
 	LDX #$00
 loc_10_CB5D:
-	LDA $0302,X
+	LDA PPU_Buffer+1,X
 	EOR Temp_00
-	STA $0302,X
+	STA PPU_Buffer+1,X
 	INX
 	INX
 	INX
@@ -1074,13 +1074,13 @@ loc_10_CB5D:
 	BPL loc_10_CB5D
 	LDY $20
 	LDA dat_10_CB2F,Y
-	STA $0304
+	STA PPU_Buffer+3
 	LDA dat_10_CB32,Y
-	STA $0308
+	STA PPU_Buffer+7
 	LDA dat_10_CB35,Y
-	STA $030C
+	STA PPU_Buffer+11
 	LDA #$0C
-	STA $0300
+	STA PPU_BufferLen
 	INC $20
 	LDA $20
 	CMP #$03
@@ -1098,7 +1098,7 @@ loc_10_CB97:
 	LDX #$31
 loc_10_CBA1:
 	LDA dat_10_CAF0,X
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	DEX
 	DEY
 	BPL loc_10_CBA1
@@ -1117,13 +1117,13 @@ loc_10_CBA1:
 	BEQ loc_10_CBC2
 	LDY #$06
 loc_10_CBC2:
-	LDA $0302,X
+	LDA PPU_Buffer+1,X
 	EOR Temp_00
-	STA $0302,X
+	STA PPU_Buffer+1,X
 	LDA $0461,Y
 	AND dat_10_CAD8,Y
 	ORA dat_10_CAE4,Y
-	STA $0304,X
+	STA PPU_Buffer+3,X
 	INX
 	INX
 	INX
@@ -1132,7 +1132,7 @@ loc_10_CBC2:
 	DEC Temp_01
 	BPL loc_10_CBC2
 	LDA #$18
-	STA $0300
+	STA PPU_BufferLen
 	INC $20
 	LDA $20
 	AND #$01
@@ -1244,7 +1244,7 @@ loc_10_CC9B:
 	LDX #$31
 loc_10_CCAE:
 	LDA dat_10_CAF0,X
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	DEX
 	DEY
 	BPL loc_10_CCAE
@@ -1254,11 +1254,11 @@ loc_10_CCAE:
 	BEQ loc_10_CCC2
 	LDY #$06
 loc_10_CCC2:
-	LDA $0302,X
+	LDA PPU_Buffer+1,X
 	EOR Temp_00
-	STA $0302,X
+	STA PPU_Buffer+1,X
 	LDA $0461,Y
-	STA $0304,X
+	STA PPU_Buffer+3,X
 	INX
 	INX
 	INX
@@ -1267,7 +1267,7 @@ loc_10_CCC2:
 	CPY #$0C
 	BNE loc_10_CCC2
 	LDA #$18
-	STA $0300
+	STA PPU_BufferLen
 	INC $20
 	LDA $20
 	AND #$01
@@ -1332,7 +1332,7 @@ loc_10_CD9D:
 	AND #$0F
 	BEQ loc_10_CDA8
 	LDA #$02
-	STA $04F1
+	STA Sound_RequestSFX1
 loc_10_CDA8:
 	JSR sub_10_D174
 	AND #$C0
@@ -1345,7 +1345,7 @@ loc_10_CDA8:
 	LDA $04F6
 	BEQ loc_10_CDBF
 	LDA #$00
-	STA $04F1
+	STA Sound_RequestSFX1
 loc_10_CDBF:
 	LDX Player_Current
 	LDA Objects_XHi+5,X
@@ -1907,7 +1907,7 @@ loc_10_D2A3:
 	AND #$0F
 	BEQ loc_10_D2AF
 	LDA #$02
-	STA $04F1
+	STA Sound_RequestSFX1
 loc_10_D2AF:
 	RTS
 ; No caller found.
@@ -2036,16 +2036,16 @@ loc_10_D38F:
 	LDA Temp_0E
 	STA ExtraObj_ID+4
 	LDA Temp_0F
-	STA $044B
+	STA Objects_Var3
 	JSR sub_10_D41D
 	LDA ExtraObj_ID+4
-	STA $0451
-	LDA $044B
+	STA Objects_Var3+6
+	LDA Objects_Var3
 	STA $0453
 	JSR sub_10_D3BD
 	LDA #$00
-	STA $0301,Y
-	STY $0300
+	STA PPU_Buffer,Y
+	STY PPU_BufferLen
 	RTS
 sub_10_D3BD:
 	LDA $045B
@@ -2060,16 +2060,16 @@ loc_10_D3C9:
 loc_10_D3CD:
 	STA Temp_05
 	STX Temp_06
-	LDY $0300
+	LDY PPU_BufferLen
 	LDX #$05
-	LDA $0451
-	STA $0301,Y
+	LDA Objects_Var3+6
+	STA PPU_Buffer,Y
 	INY
 	LDA $0453
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	LDA Temp_02
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 loc_10_D3EA:
 	LDA $045E
@@ -2079,15 +2079,15 @@ loc_10_D3EA:
 loc_10_D3F3:
 	JSR sub_10_D433
 loc_10_D3F6:
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	LDA $0453
 	CLC
 	ADC Temp_05
 	STA $0453
-	LDA $0451
+	LDA Objects_Var3+6
 	ADC #$00
-	STA $0451
+	STA Objects_Var3+6
 	TXA
 	AND #$01
 	BNE loc_10_D419

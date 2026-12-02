@@ -67,9 +67,9 @@ loc_28_A083:
 	STA Music_RequestB
 	STA $04F0
 	LDA #$00
-	STA $04F1
+	STA Sound_RequestSFX1
 	STA Sound_RequestSFX
-	STA $04F3
+	STA Sound_RequestSFX3
 	STA $04F6
 MusicB_SegmentPtrs = * + 2
 	STA $04F7

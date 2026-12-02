@@ -195,7 +195,7 @@ loc_62_840B:
 	STA IRQ_Mode
 	LDA #$A8
 	STA PPUCTRL
-	STA $FF
+	STA PPUCTRL_Shadow
 	JSR TitleScreen
 loc_62_8460:
 	LDA #.bank(sub_10_D122)
@@ -311,7 +311,7 @@ loc_62_8553:
 	LDA #$01
 	STA MMC3_MIRRORING
 	LDX Player_Current
-	LDA $0742,X
+	LDA Player_SavedPower,X
 	STA $03DA
 	LDY #$00
 	LDA World_Current
@@ -347,7 +347,7 @@ loc_62_857A:
 loc_62_85B3:
 	LDA #$28
 	STA PPUCTRL
-	STA $FF
+	STA PPUCTRL_Shadow
 	LDY Player_Current
 	LDA $0722,Y
 	STA $E9
@@ -596,7 +596,7 @@ loc_62_87CC:
 	STA $7981,X
 	LDA #$00
 	STA $20
-	STA $044F
+	STA Objects_Var3+4
 	STA NMI_Mode
 	STA Map_State
 	JSR sub_62_93FC
@@ -607,13 +607,13 @@ loc_62_87CC:
 	LDA #$2A
 	STA ExtraObj_ID+5
 	LDA #$00
-	STA $044B
-	STA $044E
+	STA Objects_Var3
+	STA Objects_Var3+3
 	LDA #$1F
-	STA $044D
+	STA Objects_Var3+2
 	STA ExtraObj_ID+2
 	LDA #$E0
-	STA $044C
+	STA Objects_Var3+1
 	LDA #$17
 	STA ExtraObj_ID+3
 	LDX #$03
@@ -622,15 +622,15 @@ loc_62_882D:
 	AND #$0F
 	ASL A
 	CLC
-	ADC $044B,X
-	STA $044B,X
+	ADC Objects_Var3,X
+	STA Objects_Var3,X
 	DEX
 	BPL loc_62_882D
-	LDA $044D
+	LDA Objects_Var3+2
 	AND #$1F
-	STA $044D
+	STA Objects_Var3+2
 	LDA #$30
-	STA $0450
+	STA Objects_Var3+5
 	LDA #$04
 	STA $04F6
 loc_62_884E:
@@ -639,16 +639,16 @@ loc_62_884E:
 	BNE loc_62_884E
 	LDA #$A8
 	STA PPUCTRL
-	STA $FF
+	STA PPUCTRL_Shadow
 loc_62_885C:
 	JSR DrawPPUStringNow
 	LDA #$01
 	STA $20
-	LDX $044F
+	LDX Objects_Var3+4
 	TXA
 	AND #$02
 	BEQ loc_62_888F
-	LDA $044B,X
+	LDA Objects_Var3,X
 	ASL A
 	ASL A
 	ASL A
@@ -671,7 +671,7 @@ loc_62_8886:
 	BNE loc_62_8878
 	JMP loc_62_88B5
 loc_62_888F:
-	LDA $044B,X
+	LDA Objects_Var3,X
 	AND #$C0
 	STA Temp_00
 	LDA ExtraObj_ID+4,X
@@ -694,7 +694,7 @@ loc_62_88AF:
 	DEX
 	BNE loc_62_88A1
 loc_62_88B5:
-	DEC $0450
+	DEC Objects_Var3+5
 	BMI loc_62_88BD
 	JMP loc_62_885C
 loc_62_88BD:
@@ -703,7 +703,7 @@ loc_62_88BD:
 	JSR DrawPPUStringNow
 	INC $7955
 	LDA #$28
-	STA $FF
+	STA PPUCTRL_Shadow
 	STA PPUCTRL
 	LDA #$00
 	STA PPUMASK
@@ -989,7 +989,7 @@ loc_62_8B37:
 	STA MMC3_MIRRORING
 	LDA #$02
 	LDX #$C0
-	LDY $03D6
+	LDY Level_IsVertical
 	BEQ loc_62_8B53
 	LDA #$00
 	STA MMC3_MIRRORING
@@ -1082,7 +1082,7 @@ loc_62_8BFE:
 	LDA #$00
 	STA $20
 	LDX #$C0
-	LDA $03D6
+	LDA Level_IsVertical
 	BEQ loc_62_8C2E
 	LDX #$80
 loc_62_8C2E:
@@ -1139,7 +1139,7 @@ loc_62_8C97:
 	BEQ loc_62_8C80
 	LDA #$28
 	STA PPUCTRL
-	STA $FF
+	STA PPUCTRL_Shadow
 	LDA $0442
 	CMP #$07
 	BNE loc_62_8CB2
@@ -1233,7 +1233,7 @@ loc_62_8D63:
 	RTS
 sub_62_8D68:
 	LDY $5B
-	LDA $03D6
+	LDA Level_IsVertical
 	BEQ loc_62_8D7A
 	LDA Scroll_Y
 	AND #$F0
@@ -1340,8 +1340,8 @@ loc_62_8E4F:
 	LDA $14
 	BEQ loc_62_8E60
 	LDX Player_Current
-	LDA $ED
-	STA $0742,X
+	LDA Player_Power
+	STA Player_SavedPower,X
 	LDA #$00
 	STA $07AF
 loc_62_8E60:
@@ -1417,7 +1417,7 @@ loc_62_8EE8:
 	BEQ loc_62_8F1D
 	JSR MapTitleScreenBanks
 	LDA #$A8
-	STA $FF
+	STA PPUCTRL_Shadow
 	LDA #$20
 	STA NMI_Mode
 	JMP loc_24_B24E
@@ -1429,7 +1429,7 @@ MapTitleScreenBanks:
 	JMP MapPage_Both
 loc_62_8F1D:
 	LDA #$28
-	STA $FF
+	STA PPUCTRL_Shadow
 	STA PPUCTRL
 	JMP loc_62_8FD9
 loc_62_8F27:
@@ -1608,7 +1608,7 @@ loc_62_90A2:
 	JSR PPU_ClearNametables
 	LDA #$28
 	STA PPUCTRL
-	STA $FF
+	STA PPUCTRL_Shadow
 	LDA #$14
 	STA CHRBank_Regs
 	LDA #$16
@@ -1633,7 +1633,7 @@ loc_62_90A2:
 	STA Objects_XHi+7,X
 	LDA #$28
 	STA PPUCTRL
-	STA $FF
+	STA PPUCTRL_Shadow
 	LDY #$00
 	LDA World_Current
 	CMP #$07
@@ -1882,7 +1882,7 @@ loc_62_92E6:
 	JSR sub_63_FD3E
 	LDA #$A8
 	STA PPUCTRL
-	STA $FF
+	STA PPUCTRL_Shadow
 	JSR sub_62_9067
 	LDA #$00
 	STA a:$0014
@@ -1937,8 +1937,8 @@ DrawPPUString:
 	JSR sub_26_B291
 	PLA
 	BNE loc_62_9395
-	STA $0300
-	STA $0301
+	STA PPU_BufferLen
+	STA PPU_Buffer
 loc_62_9395:
 	JMP MapTilesetBanks
 Tileset_ThresholdPtrs:
@@ -1996,31 +1996,31 @@ Unused_9407:
 	CLC
 	ADC $0456
 	STA $0453
-	LDA $0451
+	LDA Objects_Var3+6
 	ADC #$00
-	STA $0451
+	STA Objects_Var3+6
 	LDA $0460
 	CMP #$04
 	BEQ loc_62_9456
 	LDA $045F
 	CMP #$FF
 	BNE loc_62_9456
-	LDY $044F
+	LDY Objects_Var3+4
 	LDA ExtraObj_ID+4,Y
 	CMP #$28
 	BCS loc_62_9456
-	LDA $0451
+	LDA Objects_Var3+6
 	CMP #$23
 	BCC loc_62_9456
 	LDA $0453
 	CMP #$C0
 	BCC loc_62_9456
 	LDA #$28
-	STA $0451
+	STA Objects_Var3+6
 	LDA $0453
 	AND #$1F
 	STA $0453
-	LDA $044F
+	LDA Objects_Var3+4
 	AND #$02
 	BEQ loc_62_9456
 	STX $045F
@@ -2031,14 +2031,14 @@ sub_62_9457:
 	LDA $0453
 	AND #$C0
 	STA $0454
-	LDA $0451
+	LDA Objects_Var3+6
 	AND #$0F
-	STA $0452
+	STA Objects_Var3+7
 	CLC
-	ROR $0452
+	ROR Objects_Var3+7
 	ROR $0454
 	CLC
-	ROR $0452
+	ROR Objects_Var3+7
 	ROR $0454
 	LDA $0453
 	AND #$1F
@@ -2111,7 +2111,7 @@ loc_62_94D5:
 	TAY
 	RTS
 sub_62_94E2:
-	LDY $03D6
+	LDY Level_IsVertical
 	BNE loc_62_94F9
 	LDX #$03
 loc_62_94E9:
@@ -2361,7 +2361,7 @@ loc_62_96F8:
 loc_62_96FD:
 	LDA (Level_LayoutPtr),Y
 	AND #$10
-	STA $03D6
+	STA Level_IsVertical
 	BEQ loc_62_972C
 	LDX $03C7
 	BNE loc_62_9715
@@ -2454,7 +2454,7 @@ loc_62_9799:
 	STA Temp_0F
 	INY
 	LDA (Level_LayoutPtr),Y
-	STA $0706
+	STA LevelGen_Param
 	INY
 	TYA
 	CLC
@@ -2472,7 +2472,7 @@ loc_62_97B7:
 	JMP loc_62_9799
 loc_62_97C9:
 	JSR sub_62_97E0
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$F0
 	BEQ loc_62_97D9
 	JSR Level_VariableGenerator
@@ -2500,7 +2500,7 @@ sub_62_97E0:
 	LSR A
 	LSR A
 	TAX
-	LDA $03D6
+	LDA Level_IsVertical
 	BEQ loc_62_980E
 	TXA
 	LSR A
@@ -2705,7 +2705,7 @@ dat_62_995A:
 	.byte $0C, $0F, $15, $10, $11, $28, $12, $2C, $12, $14, $17, $13, $11, $13, $0D, $2D
 	.byte $16, $16, $0E, $16
 sub_62_996E:
-	LDA $03D6
+	LDA Level_IsVertical
 	BNE loc_62_99C4
 	LDX $5B
 	LDA Scroll_X
@@ -2795,7 +2795,7 @@ loc_62_9A1A:
 	STA $5C
 	RTS
 sub_62_9A27:
-	LDA $03D6
+	LDA Level_IsVertical
 	BNE loc_62_9A66
 	LDX $5B
 	LDA Scroll_X

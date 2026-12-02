@@ -89,7 +89,7 @@ LevelGen_B23_Variable:
 	LSR A
 	LSR A
 	TAX
-	LDA $0706
+	LDA LevelGen_Param
 	LSR A
 	LSR A
 	LSR A
@@ -166,7 +166,7 @@ LevelGen_B23_Fixed:
 	AND #$E0
 	LSR A
 	CLC
-	ADC $0706
+	ADC LevelGen_Param
 	TAX
 	JSR JumpTable_Dispatch
 dat_23_A4C1:
@@ -233,7 +233,7 @@ LevelGen_B23_Variable_Data4:
 LevelGen_B23_Variable_Data5:
 	.word loc_63_FCE5
 loc_23_A535:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 	LDX #$00
@@ -262,7 +262,7 @@ loc_23_A565:
 loc_23_A56B:
 	JSR LevelGen_B23_Variable_Sub2
 	LDX #$00
-	LDA $0706
+	LDA LevelGen_Param
 	SEC
 	SBC #$20
 	LSR A
@@ -272,7 +272,7 @@ loc_23_A56B:
 	TAX
 	JMP loc_23_A53E
 loc_23_A57E:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 LevelGen_B23_Variable_Sub1:
@@ -313,7 +313,7 @@ loc_23_A5B7:
 	STA Temp_00
 	LDA TileMem_Ptr+1
 	STA Temp_01
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 loc_23_A5C6:
@@ -346,7 +346,7 @@ loc_23_A5F1:
 	STA Temp_00
 	LDA TileMem_Ptr+1
 	STA Temp_01
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 	LDX #$00
@@ -403,7 +403,7 @@ loc_23_A645:
 	BNE loc_23_A602
 	RTS
 loc_23_A661:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -419,7 +419,7 @@ loc_23_A675:
 	BPL loc_23_A671
 	RTS
 loc_23_A67C:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -436,7 +436,7 @@ loc_23_A693:
 	STA (TileMem_Ptr),Y
 	RTS
 loc_23_A698:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -456,7 +456,7 @@ loc_23_A6A1:
 	STA (TileMem_Ptr),Y
 	RTS
 loc_23_A6B8:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -478,7 +478,7 @@ loc_23_A6CC:
 	BPL loc_23_A6C8
 	RTS
 loc_23_A6DB:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -490,7 +490,7 @@ loc_23_A6E4:
 	BPL loc_23_A6E4
 	RTS
 loc_23_A6EF:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -528,7 +528,7 @@ loc_23_A729:
 	STA (TileMem_Ptr),Y
 	RTS
 loc_23_A72C:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -570,7 +570,7 @@ LevelGen_B23_Variable_Data10:
 LevelGen_B23_Variable_Data11:
 	.byte $59, $5B
 loc_23_A76D:
-	LDA $0706
+	LDA LevelGen_Param
 	PHA
 	SEC
 	SBC #$E0
@@ -598,7 +598,7 @@ loc_23_A78E:
 	BPL loc_23_A789
 	RTS
 loc_23_A798:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -610,7 +610,7 @@ loc_23_A7A1:
 	BPL loc_23_A7A1
 	RTS
 loc_23_A7AC:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -633,7 +633,7 @@ loc_23_A7C8:
 	LDA TileMem_Ptr+1
 	STA Temp_01
 	LDX #$00
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 	LDY TileMem_Offset
@@ -668,7 +668,7 @@ loc_23_A80A:
 	STA Temp_00
 	LDA TileMem_Ptr+1
 	STA Temp_01
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 	LDA #$03
@@ -678,7 +678,7 @@ loc_23_A820:
 	JSR LevelGen_B23_Variable_Sub2
 	LDA Temp_02
 	STA Temp_04
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 loc_23_A82E:
@@ -716,7 +716,7 @@ LevelGen_B23_Variable_Data19:
 	.byte $A5, $8E, $91
 loc_23_A86A:
 	JSR LevelGen_B23_Variable_Sub2
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_04
 	LDY TileMem_Offset
@@ -748,7 +748,7 @@ loc_23_A8A4:
 LevelGen_B23_Fixed_Data1:
 	.byte $83, $A6, $A7, $F6, $C8, $84, $24, $25, $26, $27
 loc_23_A8B1:
-	LDX $0706
+	LDX LevelGen_Param
 	LDY TileMem_Offset
 	LDA LevelGen_B23_Fixed_Data1,X
 	STA (TileMem_Ptr),Y
@@ -801,7 +801,7 @@ LevelGen_B23_Fixed_Data4:
 	.byte $F8, $C2
 loc_23_A91A:
 	LDY TileMem_Offset
-	LDA $0706
+	LDA LevelGen_Param
 	SEC
 	SBC #$0A
 	TAX
@@ -812,7 +812,7 @@ loc_23_A91A:
 	STA (TileMem_Ptr),Y
 	RTS
 loc_23_A932:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -855,7 +855,7 @@ loc_23_A973:
 	STA Temp_00
 	LDA TileMem_Ptr+1
 	STA Temp_01
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 	LDX #$00
@@ -882,7 +882,7 @@ loc_23_A9A6:
 	STA Temp_00
 	LDA TileMem_Ptr+1
 	STA Temp_01
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 	LDX #$00
@@ -904,7 +904,7 @@ loc_23_A9BE:
 	BNE loc_23_A9BA
 	RTS
 loc_23_A9D8:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -919,7 +919,7 @@ loc_23_A9E8:
 	BPL loc_23_A9E6
 	RTS
 loc_23_A9F1:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset
@@ -1040,7 +1040,7 @@ loc_23_AB8D:
 	STA Temp_00
 	LDA TileMem_Ptr+1
 	STA Temp_01
-	LDA $0706
+	LDA LevelGen_Param
 	SEC
 	SBC #$01
 	TAX
@@ -1064,7 +1064,7 @@ loc_23_ABB8:
 	BPL loc_23_ABA8
 	RTS
 loc_23_ABC1:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset

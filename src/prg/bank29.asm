@@ -306,7 +306,7 @@ sub_29_C36D:
 	LDY Player_Current
 	LDA Player_Character,Y
 	TAY
-	LDA $ED
+	LDA Player_Power
 	CLC
 	ADC dat_29_C36A,Y
 	TAY
@@ -501,7 +501,7 @@ loc_29_C527:
 	LDA $056D
 	BEQ loc_29_C578
 	LDY #$F4
-	LDA $ED
+	LDA Player_Power
 	BNE loc_29_C534
 	LDY #$F4
 loc_29_C534:
@@ -515,7 +515,7 @@ loc_29_C534:
 	ADC #$08
 	STA Temp_00
 loc_29_C546:
-	LDA $D8
+	LDA Player_InAir
 	BEQ loc_29_C55D
 	LDA Player_YVel
 	BPL loc_29_C550
@@ -738,7 +738,7 @@ loc_29_C6EE:
 	LSR A
 	LSR A
 	TAX
-	LDY $ED
+	LDY Player_Power
 	BNE loc_29_C706
 	STX Temp_00
 	LDA #$0B
@@ -778,7 +778,7 @@ loc_29_C72F:
 loc_29_C743:
 	LDA #$14
 	STA Player_XVel
-	LDA $D8
+	LDA Player_InAir
 	BNE loc_29_C751
 	DEC $0547
 	JMP sub_29_C964
@@ -796,21 +796,21 @@ loc_29_C756:
 	BEQ loc_29_C784
 loc_29_C766:
 	TAY
-	LDA $ED
+	LDA Player_Power
 	PHA
 	TYA
 	AND #$08
 	BEQ loc_29_C773
 	LDA $F3
-	STA $ED
+	STA Player_Power
 loc_29_C773:
-	LDY $ED
+	LDY Player_Power
 	LDA dat_08_A07F,Y
 	STA $EE
 	JSR sub_08_A378
 	JSR sub_29_C36D
 	PLA
-	STA $ED
+	STA Player_Power
 	RTS
 loc_29_C784:
 	LDA #$00
@@ -886,7 +886,7 @@ loc_29_C7ED:
 	BMI sub_29_C807
 	INC $0548
 sub_29_C807:
-	LDY $ED
+	LDY Player_Power
 	LDA dat_08_A07F,Y
 	STA $EE
 	JMP sub_29_C36D
@@ -934,7 +934,7 @@ loc_29_C84B:
 	BCC loc_29_C861
 	INC Player_YHi
 loc_29_C861:
-	LDY $ED
+	LDY Player_Power
 	LDA dat_08_A07F,Y
 	STA $EE
 	JSR sub_29_C36D
@@ -1021,7 +1021,7 @@ dat_29_C90A:
 	.byte $01, $F7, $F7, $F7, $03, $F7, $F7
 loc_29_C911:
 	LDY Objects_SpriteOffset+5
-	LDX $ED
+	LDX Player_Power
 	LDA $EF
 	PHP
 	LDA dat_29_C903,X
@@ -1069,7 +1069,7 @@ sub_29_C964:
 	AND #$02
 	BEQ loc_29_C975
 	JSR sub_08_BF0A
-	LDY $ED
+	LDY Player_Power
 	LDA dat_08_A071,Y
 	JMP loc_29_C995
 loc_29_C975:
@@ -1085,7 +1085,7 @@ loc_29_C975:
 	LSR A
 	STA Temp_00
 sub_29_C98B:
-	LDA $ED
+	LDA Player_Power
 	ASL A
 	ASL A
 	ORA Temp_00
@@ -1143,7 +1143,7 @@ loc_29_C9E3:
 loc_29_C9E4:
 	LDA #$82
 	STA $0567
-	STA $D8
+	STA Player_InAir
 	LDA #$30
 	STA Player_YVel
 	LDA $0567
@@ -1208,7 +1208,7 @@ loc_29_CA56:
 dat_29_CA64:
 	.byte $1F, $00
 loc_29_CA66:
-	LDA $03D6
+	LDA Level_IsVertical
 	BNE loc_29_CAE9
 	LDA #$FE
 	LDX #$01
@@ -1579,7 +1579,7 @@ sub_29_CD36:
 	BNE loc_29_CD5C
 	BEQ loc_29_CD5A
 loc_29_CD42:
-	LDA $03D6
+	LDA Level_IsVertical
 	BNE loc_29_CD4D
 	LDA Player_YHi
 	CMP #$02
@@ -1696,7 +1696,7 @@ sub_29_CE0E:
 	STA $0567
 	STA Player_XVel
 	STA Player_YVel
-	STA $D8
+	STA Player_InAir
 	RTS
 dat_29_CE1A:
 	.byte $47, $45, $43, $41
@@ -1743,7 +1743,7 @@ loc_29_CE5B:
 	BCS loc_29_CE32
 	RTS
 sub_29_CE69:
-	LDA $03D6
+	LDA Level_IsVertical
 	BEQ loc_29_CE9F
 	LDA $0523
 	LDY $0522
@@ -1957,15 +1957,15 @@ loc_29_D061:
 	LDA #$42
 	STA (TileMem_Ptr),Y
 	LDY #$00
-	LDX $0300
+	LDX PPU_BufferLen
 loc_29_D06A:
 	LDA dat_29_D044,Y
-	STA $0301,X
+	STA PPU_Buffer,X
 	INX
 	INY
 	CPY #$09
 	BNE loc_29_D06A
-	LDX $0300
+	LDX PPU_BufferLen
 	LDA Temp_05
 	ASL A
 	ADC #$00
@@ -1978,8 +1978,8 @@ loc_29_D06A:
 	BEQ loc_29_D08C
 	ORA #$08
 loc_29_D08C:
-	STA $0301,X
-	STA $0305,X
+	STA PPU_Buffer,X
+	STA PPU_Buffer+4,X
 	PLA
 	AND #$F0
 	STA Temp_01
@@ -1988,14 +1988,14 @@ loc_29_D08C:
 	LSR A
 	LSR A
 	ORA Temp_01
-	STA $0302,X
+	STA PPU_Buffer+1,X
 	CLC
 	ADC #$01
-	STA $0306,X
-	LDA $0300
+	STA PPU_Buffer+5,X
+	LDA PPU_BufferLen
 	CLC
 	ADC #$08
-	STA $0300
+	STA PPU_BufferLen
 	RTS
 dat_29_D0B2:
 	.byte $00, $1D, $3A, $57, $74, $91, $98, $9F, $A6
@@ -2039,12 +2039,12 @@ loc_29_D1BC:
 loc_29_D1BD:
 	LDY dat_29_D0B2,X
 	STX Temp_0A
-	LDX $0300
+	LDX PPU_BufferLen
 	LDA #$1D
 	STA Temp_00
 loc_29_D1C9:
 	LDA dat_29_D0BB,Y
-	STA $0301,X
+	STA PPU_Buffer,X
 	INX
 	INY
 	DEC Temp_00
@@ -2088,19 +2088,19 @@ loc_29_D206:
 loc_29_D210:
 	TXA
 	CLC
-	ADC $0300
+	ADC PPU_BufferLen
 	TAX
 	LDA Temp_08
-	STA $0301,X
-	STA $0308,X
+	STA PPU_Buffer,X
+	STA PPU_Buffer+7,X
 	PLA
 	AND #$F0
 	ORA Temp_07
 	STA Temp_03
-	STA $0302,X
+	STA PPU_Buffer+1,X
 	CLC
 	ADC #$20
-	STA $0309,X
+	STA PPU_Buffer+8,X
 	LDY Temp_04
 	LDX Temp_0A
 	LDA dat_29_D180,X
@@ -2121,10 +2121,10 @@ loc_29_D210:
 	LDA Temp_02
 	CMP #$02
 	BNE loc_29_D1DF
-	LDA $0300
+	LDA PPU_BufferLen
 	CLC
 	ADC #$1C
-	STA $0300
+	STA PPU_BufferLen
 	LDA #$00
 	STA $055A
 	INC $0377
@@ -2195,26 +2195,26 @@ loc_29_D2C3:
 	JSR sub_29_D307
 	LDA Temp_03
 	JSR sub_29_D307
-	LDX $0300
+	LDX PPU_BufferLen
 	LSR Temp_05
 	LDA #$23
 	CLC
 	ADC Temp_05
-	STA $0301,X
+	STA PPU_Buffer,X
 	LDA Temp_04
 	CLC
 	ADC #$C0
-	STA $0302,X
+	STA PPU_Buffer+1,X
 	LDA #$01
-	STA $0303,X
+	STA PPU_Buffer+2,X
 	LDA Temp_00
-	STA $0304,X
+	STA PPU_Buffer+3,X
 	LDA #$00
-	STA $0305,X
+	STA PPU_Buffer+4,X
 	TXA
 	CLC
 	ADC #$04
-	STA $0300
+	STA PPU_BufferLen
 	RTS
 sub_29_D307:
 	LSR Temp_00
@@ -2246,12 +2246,12 @@ loc_29_D3BD:
 	TAX
 	LDY dat_29_D312,X
 	STX Temp_0A
-	LDX $0300
+	LDX PPU_BufferLen
 	LDA #$37
 	STA Temp_00
 loc_29_D3D0:
 	LDA dat_29_D315,Y
-	STA $0301,X
+	STA PPU_Buffer,X
 	INX
 	INY
 	DEC Temp_00
@@ -2289,19 +2289,19 @@ loc_29_D407:
 	TAX
 	TXA
 	CLC
-	ADC $0300
+	ADC PPU_BufferLen
 	TAX
 	LDA Temp_08
-	STA $0301,X
-	STA $030A,X
+	STA PPU_Buffer,X
+	STA PPU_Buffer+9,X
 	PLA
 	AND #$F0
 	ORA Temp_07
 	STA Temp_03
-	STA $0302,X
+	STA PPU_Buffer+1,X
 	CLC
 	ADC #$20
-	STA $030B,X
+	STA PPU_Buffer+10,X
 	LDA Temp_04
 	CLC
 	ADC #$10
@@ -2310,10 +2310,10 @@ loc_29_D407:
 	LDA Temp_02
 	CMP #$03
 	BNE loc_29_D3E0
-	LDA $0300
+	LDA PPU_BufferLen
 	CLC
 	ADC #$36
-	STA $0300
+	STA PPU_BufferLen
 	LDA #$00
 	STA $055A
 	INC $0377
@@ -2331,35 +2331,35 @@ loc_29_D44E:
 	ADC #$00
 	STA $0522
 	JSR sub_29_CE69
-	LDX $0300
+	LDX PPU_BufferLen
 	LDA $036C
-	STA $0301,X
+	STA PPU_Buffer,X
 	LDA $036D
-	STA $0302,X
+	STA PPU_Buffer+1,X
 	LDA #$02
-	STA $0303,X
+	STA PPU_Buffer+2,X
 	LDA $036E
-	STA $0304,X
+	STA PPU_Buffer+3,X
 	LDA $036F
-	STA $0305,X
+	STA PPU_Buffer+4,X
 	LDA $036C
-	STA $0306,X
+	STA PPU_Buffer+5,X
 	LDA $036D
 	CLC
 	ADC #$20
-	STA $0307,X
+	STA PPU_Buffer+6,X
 	LDA #$02
-	STA $0308,X
+	STA PPU_Buffer+7,X
 	LDA $0370
-	STA $0309,X
+	STA PPU_Buffer+8,X
 	LDA $0371
-	STA $030A,X
+	STA PPU_Buffer+9,X
 	LDA #$00
-	STA $030B,X
+	STA PPU_Buffer+10,X
 	TXA
 	CLC
 	ADC #$0A
-	STA $0300
+	STA PPU_BufferLen
 	PLA
 	STA $0522
 	PLA
@@ -2401,9 +2401,9 @@ loc_29_D4FD:
 	BNE sub_29_D503
 	STY $03C6
 sub_29_D503:
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA #$40
-	STA $04F1
+	STA Sound_RequestSFX1
 	RTS
 loc_29_D50C:
 	LDA $03C6
@@ -2470,7 +2470,7 @@ loc_29_D58F:
 	ORA $0538
 	BNE loc_29_D5B5
 	LDY $EC
-	LDA $ED
+	LDA Player_Power
 	BNE loc_29_D5B0
 	INY
 	INY
@@ -2505,11 +2505,11 @@ loc_29_D5D4:
 	LDA $0502
 	BEQ loc_29_D5E7
 	LDY #$00
-	LDA $ED
+	LDA Player_Power
 	BNE loc_29_D5E7
 	INY
 loc_29_D5E7:
-	LDA $ED
+	LDA Player_Power
 	BNE loc_29_D5EF
 	INY
 	INY
@@ -2531,7 +2531,7 @@ loc_29_D5F4:
 loc_29_D60A:
 	DEC $0546
 	LDA #$05
-	LDY $ED
+	LDY Player_Power
 	BNE loc_29_D615
 	LDA #$32
 loc_29_D615:
@@ -2540,7 +2540,7 @@ loc_29_D617:
 	LDA $056D
 	BEQ loc_29_D62C
 	LDY #$56
-	LDA $ED
+	LDA Player_Power
 	BEQ loc_29_D62A
 	LDY #$54
 	CMP #$03
@@ -2554,7 +2554,7 @@ loc_29_D62C:
 	LDA #$00
 	STA $0507
 	LDY #$42
-	LDA $ED
+	LDA Player_Power
 	BEQ loc_29_D63E
 	LDY #$2D
 loc_29_D63E:
@@ -2565,7 +2565,7 @@ loc_29_D643:
 	BEQ loc_29_D677
 	DEC $7C22
 	LDY #$00
-	LDA $ED
+	LDA Player_Power
 	BEQ loc_29_D65D
 	LDY #$04
 	CMP #$05
@@ -2593,7 +2593,7 @@ loc_29_D65D:
 loc_29_D677:
 	LDA $7C21
 	BEQ loc_29_D683
-	LDY $ED
+	LDY Player_Power
 	LDA dat_29_D579,Y
 	STA $EE
 loc_29_D683:
@@ -2604,7 +2604,7 @@ loc_29_D683:
 	STA $0507
 	DEC $05E7
 	LDY #$02
-	LDA $ED
+	LDA Player_Power
 	BEQ loc_29_D69F
 	LDY #$00
 	CMP #$03

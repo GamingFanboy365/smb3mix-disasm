@@ -53,22 +53,22 @@ loc_26_A0BA:
 dat_26_A0BB:
 	.byte $00, $60, $20, $40
 loc_26_A0BF:
-	LDX $0300
+	LDX PPU_BufferLen
 	LDA $03CB
-	STA $0301,X
+	STA PPU_Buffer,X
 	LDY $03CC
 	LDA dat_26_A0BB,Y
-	STA $0302,X
+	STA PPU_Buffer+1,X
 	LDA #$60
-	STA $0303,X
+	STA PPU_Buffer+2,X
 	LDA #$FC
-	STA $0304,X
+	STA PPU_Buffer+3,X
 	LDA #$00
-	STA $0305,X
-	LDA $0300
+	STA PPU_Buffer+4,X
+	LDA PPU_BufferLen
 	CLC
 	ADC #$04
-	STA $0300
+	STA PPU_BufferLen
 	INY
 	TYA
 	AND #$03
@@ -85,29 +85,29 @@ loc_26_A0FF:
 dat_26_A100:
 	.byte $3F, $00, $04, $0F, $0F, $30, $3C, $00
 loc_26_A108:
-	LDX $0300
+	LDX PPU_BufferLen
 	LDY #$00
 loc_26_A10D:
 	LDA dat_26_A100,Y
-	STA $0301,X
+	STA PPU_Buffer,X
 	INX
 	INY
 	CPY #$08
 	BNE loc_26_A10D
 	LDY #$3C
-	LDX $0300
+	LDX PPU_BufferLen
 	LDA $05D2
 	BEQ loc_26_A125
 	LDY #$36
 loc_26_A125:
 	TYA
-	STA $0307,X
+	STA PPU_Buffer+6,X
 	STA $07B6
 	STA $7C46
-	LDA $0300
+	LDA PPU_BufferLen
 	CLC
 	ADC #$07
-	STA $0300
+	STA PPU_BufferLen
 	INC $03CD
 	RTS
 StatusBar_Strings1:
@@ -161,11 +161,11 @@ loc_26_A2B3:
 	STA Temp_0C
 	LDA StatusBar_PieceStart,Y
 	TAY
-	LDX $0300
+	LDX PPU_BufferLen
 	STX Temp_08
 loc_26_A2D3:
 	LDA (Temp_0E),Y
-	STA $0301,X
+	STA PPU_Buffer,X
 	INX
 	INY
 	CPY Temp_0C
@@ -180,10 +180,10 @@ loc_26_A2E9:
 loc_26_A2EC:
 	LDA dat_26_A322,Y
 	CLC
-	ADC $0300
+	ADC PPU_BufferLen
 	STA Temp_0C
 	DEX
-	STX $0300
+	STX PPU_BufferLen
 	LDA $03CC
 	AND #$07
 	TAX
@@ -264,7 +264,7 @@ loc_26_A381:
 	LDX Temp_0C
 loc_26_A383:
 	LDA (Temp_0E),Y
-	STA $0301,X
+	STA PPU_Buffer,X
 	INX
 	INY
 	TYA
@@ -300,12 +300,12 @@ loc_26_A3B2:
 	LDA Temp_00
 	CLC
 	ADC #$F0
-	STA $0301,X
+	STA PPU_Buffer,X
 	INX
 	LDA Temp_01
 	CLC
 	ADC #$F0
-	STA $0301,X
+	STA PPU_Buffer,X
 	INX
 	INY
 	LDA Temp_0C
@@ -337,9 +337,9 @@ loc_26_A3F1:
 	JSR sub_26_AFC5
 	LDX Temp_08
 	LDA $0492
-	STA $0316,X
+	STA PPU_Buffer+21,X
 	LDA $0493
-	STA $0317,X
+	STA PPU_Buffer+22,X
 loc_26_A40C:
 	RTS
 loc_26_A40D:
@@ -350,15 +350,15 @@ loc_26_A40D:
 	JSR sub_26_AF84
 	LDX Temp_08
 	LDA $0494
-	STA $0309,X
+	STA PPU_Buffer+8,X
 	LDA $0495
-	STA $030A,X
+	STA PPU_Buffer+9,X
 	JSR sub_26_B0F0
 	LDX Temp_08
 	LDY #$00
 loc_26_A42F:
 	LDA $0496,Y
-	STA $030C,X
+	STA PPU_Buffer+11,X
 	INX
 	INY
 	CPY #$06
@@ -378,7 +378,7 @@ dat_26_A444:
 loc_26_A446:
 	LDA $03D4
 	BNE loc_26_A43B
-	LDA $DA
+	LDA Objects_Collision+1
 	BEQ loc_26_A452
 	JMP loc_26_A4D3
 loc_26_A452:
@@ -532,15 +532,15 @@ loc_26_A592:
 	BNE loc_26_A5B3
 	LDA #$03
 loc_26_A5B3:
-	STA $0742,X
+	STA Player_SavedPower,X
 loc_26_A5B6:
 	LDA #$14
 	STA $03D4
 	LDX Player_Current
 	LDA Player_XHi,X
-	STA $D8
+	STA Player_InAir
 	LDA Objects_XHi+3,X
-	STA $D9
+	STA Objects_Collision
 sub_26_A5C6:
 	LDA $03D0
 	CLC
@@ -624,13 +624,13 @@ loc_26_A64B:
 	ASL A
 	ASL A
 	ASL A
-	STA $D9
+	STA Objects_Collision
 	STA Temp_02
 	TYA
 	AND #$F0
 	CLC
 	ADC #$10
-	STA $D8
+	STA Player_InAir
 	STA Temp_00
 	LDY #$04
 loc_26_A66B:
@@ -643,37 +643,37 @@ loc_26_A677:
 	LDA $7DD7
 	ORA dat_62_83E4,Y
 	STA $7DD7
-	LDX $D9
-	LDA $D8
+	LDX Objects_Collision
+	LDA Player_InAir
 	JSR sub_62_949D
 	PLA
 	TAX
-	LDY $0300
+	LDY PPU_BufferLen
 	LDA Temp_0E
-	STA $0301,Y
-	STA $0306,Y
+	STA PPU_Buffer,Y
+	STA PPU_Buffer+5,Y
 	LDA Temp_0F
-	STA $0302,Y
+	STA PPU_Buffer+1,Y
 	CLC
 	ADC #$01
-	STA $0307,Y
+	STA PPU_Buffer+6,Y
 	LDA #$82
-	STA $0303,Y
-	STA $0308,Y
+	STA PPU_Buffer+2,Y
+	STA PPU_Buffer+7,Y
 	LDA dat_26_A62C,X
-	STA $0304,Y
+	STA PPU_Buffer+3,Y
 	LDA dat_26_A62E,X
-	STA $0305,Y
+	STA PPU_Buffer+4,Y
 	LDA dat_26_A630,X
-	STA $0309,Y
+	STA PPU_Buffer+8,Y
 	LDA dat_26_A632,X
-	STA $030A,Y
+	STA PPU_Buffer+9,Y
 	LDA #$00
-	STA $030B,Y
+	STA PPU_Buffer+10,Y
 	TYA
 	CLC
 	ADC #$0A
-	STA $0300
+	STA PPU_BufferLen
 	LDA Sound_RequestSFX
 	ORA #$02
 	STA Sound_RequestSFX
@@ -687,7 +687,7 @@ dat_26_A6E0:
 dat_26_A6E1:
 	.byte $3D, $2B, $39, $2B, $35, $2B, $31, $2D, $2F, $2D, $2F
 sub_26_A6EC:
-	LDA $D8
+	LDA Player_InAir
 	SEC
 	SBC #$08
 	STA Sprite_RAM+96
@@ -701,7 +701,7 @@ sub_26_A6EC:
 	STA Sprite_RAM+120
 	STA Sprite_RAM+124
 	LDY #$00
-	LDA $D9
+	LDA Objects_Collision
 	SEC
 	SBC Scroll_X
 	SEC
@@ -756,7 +756,7 @@ dat_26_A779:
 	.byte $9B
 loc_26_A78A:
 	LDY #$C8
-	LDA $DA
+	LDA Objects_Collision+1
 	BEQ loc_26_A798
 	LDA Frame_Counter
 	AND #$18
@@ -962,7 +962,7 @@ loc_26_A93A:
 	PLA
 	AND #$80
 	STA $0374
-	STA $03D6
+	STA Level_IsVertical
 	PLA
 	AND #$70
 	LSR A
@@ -1006,7 +1006,7 @@ loc_26_A996:
 	JSR sub_26_A8B4
 loc_26_A999:
 	LDX Player_XHi
-	LDA $03D6
+	LDA Level_IsVertical
 	BEQ loc_26_A9AB
 	LDY Player_YHi
 	BMI loc_26_A991
@@ -1045,7 +1045,7 @@ loc_26_A9DB:
 	PLA
 	AND #$80
 	STA $0374
-	STA $03D6
+	STA Level_IsVertical
 	PLA
 	AND #$70
 	LSR A
@@ -1132,7 +1132,7 @@ loc_26_AA6F:
 	STA Scroll_X
 	STA $13
 	STA Scroll_XHi
-	STA $03D6
+	STA Level_IsVertical
 	STA $06CC
 	LDA #$EF
 	STA Scroll_Y
@@ -1150,7 +1150,7 @@ loc_26_AAB5:
 	STA Scroll_XHi
 	STA $13
 	STA Player_XHi
-	STA $03D6
+	STA Level_IsVertical
 	LDA #$20
 	STA Player_X
 	LDA #$01
@@ -1290,7 +1290,7 @@ loc_26_ABBF:
 	BNE loc_26_ABBF
 	LDA #$A8
 	STA PPUCTRL
-	STA $FF
+	STA PPUCTRL_Shadow
 	LDA #$18
 	STA $16
 	LDA Level_Tileset
@@ -1317,7 +1317,7 @@ loc_26_ABF5:
 	BNE loc_26_ABF5
 	LDA #$A8
 	STA PPUCTRL
-	STA $FF
+	STA PPUCTRL_Shadow
 	LDA #$18
 	STA $16
 loc_26_AC07:
@@ -1330,35 +1330,35 @@ dat_26_AC13:
 	.byte $40, $40, $20, $00, $00, $00
 sub_26_AC19:
 	LDA PPUSTATUS
-	LDX $044F
+	LDX Objects_Var3+4
 	LDA ExtraObj_ID+4,X
-	STA $0451
-	LDA $044B,X
+	STA Objects_Var3+6
+	LDA Objects_Var3,X
 	STA $0453
-	LDA $044F
+	LDA Objects_Var3+4
 	AND #$02
 	BEQ loc_26_AC3E
 	LDY ExtraObj_ID+3
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	ORA #$04
-	STA $FF
+	STA PPUCTRL_Shadow
 	JMP loc_26_AC47
 loc_26_AC3E:
 	LDY ExtraObj_ID+2
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	AND #$FB
-	STA $FF
+	STA PPUCTRL_Shadow
 loc_26_AC47:
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	STA PPUCTRL
-	LDA $0451
+	LDA Objects_Var3+6
 	STA PPUADDR
 	LDA $0453
 	STA PPUADDR
 loc_26_AC58:
 	LDA #$FF
 	STA PPUDATA
-	LDA $044F
+	LDA Objects_Var3+4
 	AND #$02
 	BNE loc_26_AC6E
 	INC $0453
@@ -1378,14 +1378,14 @@ loc_26_AC73:
 	BPL loc_26_AC47
 loc_26_AC7F:
 	JSR sub_26_ACB0
-	INC $044F
-	LDA $044F
+	INC Objects_Var3+4
+	LDA Objects_Var3+4
 	AND #$03
-	STA $044F
-	LDY $0450
+	STA Objects_Var3+4
+	LDY Objects_Var3+5
 	CPY #$06
 	BCS loc_26_ACAF
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	AND #$04
 	BNE loc_26_ACAF
 	LDX #$1F
@@ -1401,7 +1401,7 @@ loc_26_ACA7:
 loc_26_ACAF:
 	RTS
 sub_26_ACB0:
-	LDA $044F
+	LDA Objects_Var3+4
 	JSR JumpTable_Dispatch
 dat_26_ACB6:
 	.word loc_26_ACBE
@@ -1409,44 +1409,44 @@ dat_26_ACB6:
 	.word loc_26_ACEE
 	.word loc_26_AD1E
 loc_26_ACBE:
-	LDX $044F
-	LDA $044B,X
+	LDX Objects_Var3+4
+	LDA Objects_Var3,X
 	AND #$1F
 	CMP #$1F
 	BEQ loc_26_ACDC
-	LDA $044B,X
+	LDA Objects_Var3,X
 	CLC
 	ADC #$21
-	STA $044B,X
+	STA Objects_Var3,X
 	LDA ExtraObj_ID+4,X
 	ADC #$00
 	STA ExtraObj_ID+4,X
 	RTS
 loc_26_ACDC:
-	LDA $044B,X
+	LDA Objects_Var3,X
 	CLC
 	ADC #$01
-	STA $044B,X
+	STA Objects_Var3,X
 	LDA ExtraObj_ID+4,X
 	ADC #$00
 	STA ExtraObj_ID+4,X
 	RTS
 loc_26_ACEE:
-	LDX $044F
-	LDA $044B,X
+	LDX Objects_Var3+4
+	LDA Objects_Var3,X
 	CLC
 	ADC #$1F
-	STA $044B,X
+	STA Objects_Var3,X
 	LDA ExtraObj_ID+4,X
 	ADC #$00
 	STA ExtraObj_ID+4,X
 	RTS
 loc_26_AD03:
-	LDX $044F
-	LDA $044B,X
+	LDX Objects_Var3+4
+	LDA Objects_Var3,X
 	SEC
 	SBC #$1F
-	STA $044B,X
+	STA Objects_Var3,X
 	LDA ExtraObj_ID+4,X
 	SBC #$00
 	STA ExtraObj_ID+4,X
@@ -1454,11 +1454,11 @@ loc_26_AD03:
 	DEC ExtraObj_ID+2
 	RTS
 loc_26_AD1E:
-	LDX $044F
-	LDA $044B,X
+	LDX Objects_Var3+4
+	LDA Objects_Var3,X
 	CLC
 	ADC #$21
-	STA $044B,X
+	STA Objects_Var3,X
 	LDA ExtraObj_ID+4,X
 	ADC #$00
 	STA ExtraObj_ID+4,X
@@ -1467,26 +1467,26 @@ loc_26_AD1E:
 	RTS
 sub_26_AD39:
 	LDA PPUSTATUS
-	LDA $044F
+	LDA Objects_Var3+4
 	AND #$02
 	BEQ loc_26_AD4F
 	LDY ExtraObj_ID+3
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	ORA #$04
-	STA $FF
+	STA PPUCTRL_Shadow
 	JMP loc_26_AD58
 loc_26_AD4F:
 	LDY ExtraObj_ID+2
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	AND #$FB
-	STA $FF
+	STA PPUCTRL_Shadow
 loc_26_AD58:
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	STA PPUCTRL
-	LDX $044F
+	LDX Objects_Var3+4
 	LDA ExtraObj_ID+4,X
 	STA PPUADDR
-	LDA $044B,X
+	LDA Objects_Var3,X
 	STA PPUADDR
 loc_26_AD6C:
 	LDA a:$0025,Y
@@ -1501,7 +1501,7 @@ loc_26_AD7D:
 	STA $045F
 	LDA #$28
 	STA PPUADDR
-	LDA $044B,X
+	LDA Objects_Var3,X
 	AND #$1F
 	STA PPUADDR
 	DEY
@@ -1512,18 +1512,18 @@ loc_26_AD90:
 	BPL loc_26_AD90
 loc_26_AD99:
 	JSR sub_26_ADB5
-	INC $044F
-	LDA $044F
+	INC Objects_Var3+4
+	LDA Objects_Var3+4
 	AND #$03
-	STA $044F
-	INC $0450
+	STA Objects_Var3+4
+	INC Objects_Var3+5
 	RTS
 dat_26_ADAB:
 	.byte $20, $00, $00, $00, $28
 dat_26_ADB0:
 	.byte $23, $00, $00, $00, $2A
 sub_26_ADB5:
-	LDA $044F
+	LDA Objects_Var3+4
 	JSR JumpTable_Dispatch
 dat_26_ADBB:
 	.word loc_26_ADC3
@@ -1533,19 +1533,19 @@ dat_26_ADBB:
 loc_26_ADC3:
 	LDX $0460
 	LDA dat_26_ADAB,X
-	LDX $044F
+	LDX Objects_Var3+4
 	CMP ExtraObj_ID+4,X
 	BNE loc_26_ADDA
-	LDA $044B,X
+	LDA Objects_Var3,X
 	CMP #$20
 	BCS loc_26_ADDA
 	BCC loc_26_ADEE
 loc_26_ADDA:
-	LDX $044F
-	LDA $044B,X
+	LDX Objects_Var3+4
+	LDA Objects_Var3,X
 	SEC
 	SBC #$21
-	STA $044B,X
+	STA Objects_Var3,X
 	LDA ExtraObj_ID+4,X
 	SBC #$00
 	STA ExtraObj_ID+4,X
@@ -1555,28 +1555,28 @@ loc_26_ADEE:
 	BNE loc_26_AE03
 	LDA #$23
 	STA ExtraObj_ID+4,X
-	LDA $044B,X
+	LDA Objects_Var3,X
 	SEC
 	SBC #$40
-	STA $044B,X
+	STA Objects_Var3,X
 loc_26_AE03:
 	RTS
 loc_26_AE04:
 	LDX $0460
 	LDA dat_26_ADAB,X
-	LDX $044F
+	LDX Objects_Var3+4
 	CMP ExtraObj_ID+4,X
 	BNE loc_26_AE1F
-	LDA $044B,X
+	LDA Objects_Var3,X
 	CMP #$1E
 	BNE loc_26_AE1F
-	INC $044B,X
+	INC Objects_Var3,X
 	JMP loc_26_AE30
 loc_26_AE1F:
-	LDA $044B,X
+	LDA Objects_Var3,X
 	SEC
 	SBC #$1F
-	STA $044B,X
+	STA Objects_Var3,X
 	LDA ExtraObj_ID+4,X
 	SBC #$00
 	STA ExtraObj_ID+4,X
@@ -1586,30 +1586,30 @@ loc_26_AE30:
 	BNE loc_26_AE45
 	LDA #$23
 	STA ExtraObj_ID+4,X
-	LDA $044B,X
+	LDA Objects_Var3,X
 	SEC
 	SBC #$40
-	STA $044B,X
+	STA Objects_Var3,X
 loc_26_AE45:
 	RTS
 loc_26_AE46:
 	LDX $0460
 	LDA dat_26_ADB0,X
-	LDX $044F
+	LDX Objects_Var3+4
 	CMP ExtraObj_ID+4,X
 	BNE loc_26_AE64
 	LDA $0460
 	CMP #$04
 	BCC loc_26_AE7B
-	LDA $044B,X
+	LDA Objects_Var3,X
 	CMP #$E0
 	BCC loc_26_AE64
 	BCS loc_26_AE7B
 loc_26_AE64:
-	LDA $044B,X
+	LDA Objects_Var3,X
 	CLC
 	ADC #$1F
-	STA $044B,X
+	STA Objects_Var3,X
 	LDA ExtraObj_ID+4,X
 	ADC #$00
 	STA ExtraObj_ID+4,X
@@ -1619,35 +1619,35 @@ loc_26_AE7B:
 	LDA ExtraObj_ID+4,X
 	CMP #$23
 	BNE loc_26_AE96
-	LDA $044B,X
+	LDA Objects_Var3,X
 	CMP #$C0
 	BCC loc_26_AE96
 	LDA #$28
 	STA ExtraObj_ID+4,X
-	LDA $044B,X
+	LDA Objects_Var3,X
 	AND #$1F
-	STA $044B,X
+	STA Objects_Var3,X
 loc_26_AE96:
 	RTS
 loc_26_AE97:
 	LDX $0460
 	LDA dat_26_ADAB,X
-	LDX $044F
+	LDX Objects_Var3+4
 	CMP ExtraObj_ID+4,X
 	BNE loc_26_AEB8
-	LDA $044B,X
+	LDA Objects_Var3,X
 	CMP #$02
 	BNE loc_26_AEB8
-	DEC $044B,X
+	DEC Objects_Var3,X
 	LDA $0460
 	CMP #$04
 	BCC loc_26_AECC
 	BEQ loc_26_AECF
 loc_26_AEB8:
-	LDA $044B,X
+	LDA Objects_Var3,X
 	SEC
 	SBC #$21
-	STA $044B,X
+	STA Objects_Var3,X
 	LDA ExtraObj_ID+4,X
 	SBC #$00
 	STA ExtraObj_ID+4,X
@@ -1660,10 +1660,10 @@ loc_26_AECF:
 	BNE loc_26_AEE4
 	LDA #$23
 	STA ExtraObj_ID+4,X
-	LDA $044B,X
+	LDA Objects_Var3,X
 	SEC
 	SBC #$40
-	STA $044B,X
+	STA Objects_Var3,X
 loc_26_AEE4:
 	RTS
 sub_26_AEE5:
@@ -1712,32 +1712,32 @@ loc_26_AF3A:
 	RTS
 ; No caller found.
 sub_26_AF46:
-	LDX $0300
+	LDX PPU_BufferLen
 	LDA #$2B
-	LDY $03D6
+	LDY Level_IsVertical
 	BEQ loc_26_AF52
 	LDA #$27
 loc_26_AF52:
-	STA $0301,X
+	STA PPU_Buffer,X
 	LDA #$51
-	STA $0302,X
+	STA PPU_Buffer+1,X
 	LDA #$03
-	STA $0303,X
+	STA PPU_Buffer+2,X
 	LDA $05CE
 	ORA #$F0
-	STA $0304,X
+	STA PPU_Buffer+3,X
 	LDA $05CF
 	ORA #$F0
-	STA $0305,X
+	STA PPU_Buffer+4,X
 	LDA $05D0
 	ORA #$F0
-	STA $0306,X
+	STA PPU_Buffer+5,X
 	LDA #$00
-	STA $0307,X
+	STA PPU_Buffer+6,X
 	TXA
 	CLC
 	ADC #$06
-	STA $0300
+	STA PPU_BufferLen
 	RTS
 sub_26_AF84:
 	LDA $F1
@@ -1818,7 +1818,7 @@ loc_26_B006:
 	INY
 	JMP loc_26_B006
 loc_26_B011:
-	LDX $0300
+	LDX PPU_BufferLen
 	CLC
 	ADC #$F0
 	STA $0493
@@ -1834,7 +1834,7 @@ loc_26_B01F:
 	RTS
 sub_26_B02B:
 	LDX World_Current
-	LDY $0300
+	LDY PPU_BufferLen
 	CPX #$09
 	BNE loc_26_B039
 	LDA #$F0
@@ -1844,11 +1844,11 @@ loc_26_B039:
 	TXA
 	ORA #$F0
 loc_26_B03D:
-	STA $0304,Y
+	STA PPU_Buffer+3,Y
 	LDA #$00
-	STA $0305,Y
+	STA PPU_Buffer+4,Y
 	LDX #$27
-	LDA $03D6
+	LDA Level_IsVertical
 	BNE loc_26_B05B
 	LDX #$2B
 	LDA Level_Tileset
@@ -1860,15 +1860,15 @@ loc_26_B059:
 	LDX #$23
 loc_26_B05B:
 	TXA
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	LDA #$26
-	STA $0302,Y
+	STA PPU_Buffer+1,Y
 	LDA #$01
-	STA $0303,Y
-	LDA $0300
+	STA PPU_Buffer+2,Y
+	LDA PPU_BufferLen
 	CLC
 	ADC #$04
-	STA $0300
+	STA PPU_BufferLen
 	RTS
 dat_26_B073:
 	.byte $74, $75, $76, $77, $60, $61
@@ -1884,19 +1884,19 @@ loc_26_B086:
 	TAX
 	LDA #$01
 	STA Temp_0E
-	LDY $0300
+	LDY PPU_BufferLen
 loc_26_B08F:
 	LDA dat_26_B073,X
-	STA $0304,Y
+	STA PPU_Buffer+3,Y
 	INX
 	INY
 	DEC Temp_0E
 	BPL loc_26_B08F
 	LDA #$00
-	STA $0304,Y
-	LDY $0300
+	STA PPU_Buffer+3,Y
+	LDY PPU_BufferLen
 	LDX #$27
-	LDA $03D6
+	LDA Level_IsVertical
 	BNE loc_26_B0B9
 	LDX #$2B
 	LDA Level_Tileset
@@ -1908,15 +1908,15 @@ loc_26_B0B7:
 	LDX #$23
 loc_26_B0B9:
 	TXA
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	LDA #$42
-	STA $0302,Y
+	STA PPU_Buffer+1,Y
 	LDA #$02
-	STA $0303,Y
-	LDA $0300
+	STA PPU_Buffer+2,Y
+	LDA PPU_BufferLen
 	CLC
 	ADC #$05
-	STA $0300
+	STA PPU_BufferLen
 	RTS
 dat_26_B0D1:
 	.byte $2B, $48, $06, $00, $00, $00, $00, $00, $00, $00
@@ -2000,27 +2000,27 @@ loc_26_B177:
 	RTS
 ; No caller found.
 sub_26_B180:
-	LDX $0300
+	LDX PPU_BufferLen
 	LDY #$00
 loc_26_B185:
 	LDA dat_26_B0D1,Y
-	STA $0301,X
+	STA PPU_Buffer,X
 	INX
 	INY
 	CPY #$0A
 	BNE loc_26_B185
-	LDX $0300
+	LDX PPU_BufferLen
 	LDY #$00
 loc_26_B196:
 	LDA $0496,Y
-	STA $0304,X
+	STA PPU_Buffer+3,X
 	INX
 	INY
 	CPY #$06
 	BNE loc_26_B196
-	LDY $0300
+	LDY PPU_BufferLen
 	LDX #$27
-	LDA $03D6
+	LDA Level_IsVertical
 	BNE loc_26_B1B9
 	LDA Level_Tileset
 	CMP #$10
@@ -2031,12 +2031,12 @@ loc_26_B1B7:
 	LDX #$23
 loc_26_B1B9:
 	TXA
-	STA $0301,Y
+	STA PPU_Buffer,Y
 loc_26_B1BD:
 	TYA
 	CLC
 	ADC #$09
-	STA $0300
+	STA PPU_BufferLen
 	RTS
 	.byte $2B, $28, $08, $EF, $EF, $EF, $EF, $EF, $EF, $3C, $3D, $00
 sub_26_B1D1:
@@ -2152,13 +2152,13 @@ sub_26_B291:
 	LDA ($69),Y
 	ASL A
 	PHA
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	ORA #$04
 	BCS loc_26_B2B0
 	AND #$FB
 loc_26_B2B0:
 	STA PPUCTRL
-	STA $FF
+	STA PPUCTRL_Shadow
 	PLA
 	ASL A
 	BCC loc_26_B2BC
@@ -2194,7 +2194,7 @@ sub_26_B2DA:
 	STA PPUADDR
 	LDA $037A
 	STA PPUADDR
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	ORA #$04
 	STA PPUCTRL
 loc_26_B2F7:
@@ -2241,7 +2241,7 @@ loc_26_B32C:
 loc_26_B352:
 	LDA $03B1
 	BEQ loc_26_B38C
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	STA PPUCTRL
 	LDX #$00
 	LDY $03B2
@@ -2277,7 +2277,7 @@ sub_26_B38D:
 	STA PPUADDR
 	LDA $037A
 	STA PPUADDR
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	AND #$FB
 	STA PPUCTRL
 loc_26_B3AA:
@@ -2292,7 +2292,7 @@ loc_26_B3AA:
 loc_26_B3BB:
 	LDA $03B1
 	BEQ loc_26_B3E3
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	STA PPUCTRL
 	LDX #$00
 	LDA $03B1
@@ -2313,7 +2313,7 @@ sub_26_B3E4:
 	LDY $036C
 	BEQ loc_26_B38C
 	LDA PPUSTATUS
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	AND #$FB
 	STA PPUCTRL
 	LDA $036D
@@ -2346,7 +2346,7 @@ sub_26_B448:
 	JSR sub_26_B0F0
 	JSR sub_26_AEE5
 	LDX #$00
-	LDY $0300
+	LDY PPU_BufferLen
 	BEQ loc_26_B464
 	STX $7954
 	JMP loc_26_B478
@@ -2362,51 +2362,51 @@ loc_26_B464:
 	RTS
 loc_26_B478:
 	LDA dat_26_B426,X
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	INY
 	INX
 	CPX #$22
 	BNE loc_26_B478
-	LDY $0300
+	LDY PPU_BufferLen
 	LDX #$00
 loc_26_B489:
 	LDA $048A,X
-	STA $0304,Y
+	STA PPU_Buffer+3,Y
 	INY
 	INX
 	CPX #$08
 	BNE loc_26_B489
-	LDY $0300
+	LDY PPU_BufferLen
 	LDA $0492
-	STA $030E,Y
+	STA PPU_Buffer+13,Y
 	LDA $0493
-	STA $030F,Y
-	LDY $0300
+	STA PPU_Buffer+14,Y
+	LDY PPU_BufferLen
 	LDA $0494
-	STA $0313,Y
+	STA PPU_Buffer+18,Y
 	LDA $0495
-	STA $0314,Y
-	LDY $0300
+	STA PPU_Buffer+19,Y
+	LDY PPU_BufferLen
 	LDX #$00
 loc_26_B4B8:
 	LDA $0496,X
-	STA $0316,Y
+	STA PPU_Buffer+21,Y
 	INY
 	INX
 	CPX #$06
 	BNE loc_26_B4B8
-	LDY $0300
+	LDY PPU_BufferLen
 	LDX #$00
 loc_26_B4C9:
 	LDA $049C,X
-	STA $031F,Y
+	STA PPU_Buffer+30,Y
 	INY
 	INX
 	CPX #$03
 	BNE loc_26_B4C9
-	LDY $0300
+	LDY PPU_BufferLen
 	LDX #$27
-	LDA $03D6
+	LDA Level_IsVertical
 	BNE loc_26_B4EC
 	LDA Level_Tileset
 	CMP #$10
@@ -2417,13 +2417,13 @@ loc_26_B4EA:
 	LDX #$23
 loc_26_B4EC:
 	TXA
-	STA $0301,Y
-	STA $0310,Y
+	STA PPU_Buffer,Y
+	STA PPU_Buffer+15,Y
 loc_26_B4F3:
-	LDA $0300
+	LDA PPU_BufferLen
 	CLC
 	ADC #$21
-	STA $0300
+	STA PPU_BufferLen
 	RTS
 sub_26_B4FD:
 	LDY #$00

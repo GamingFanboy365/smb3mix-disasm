@@ -64,11 +64,11 @@ loc_24_A0A7:
 	LDA $0774
 	CMP #$5A
 	BCC loc_24_A119
-	LDX $0300
+	LDX PPU_BufferLen
 	LDA $070B
-	STA $0301,X
+	STA PPU_Buffer,X
 	LDA $070C
-	STA $0302,X
+	STA PPU_Buffer+1,X
 	CLC
 	ADC #$20
 	STA $070C
@@ -76,24 +76,24 @@ loc_24_A0A7:
 	INC $070B
 loc_24_A0CD:
 	LDA #$16
-	STA $0303,X
+	STA PPU_Buffer+2,X
 	STA Temp_00
 	LDY $070D
 	LDA Objects_UpdateAll_Data4,Y
 	TAY
 loc_24_A0DB:
 	LDA Objects_UpdateAll_Data3,Y
-	STA $0304,X
+	STA PPU_Buffer+3,X
 	INY
 	INX
 	DEC Temp_00
 	BNE loc_24_A0DB
 	LDA #$00
-	STA $0304,X
+	STA PPU_Buffer+3,X
 	INX
 	INX
 	INX
-	STX $0300
+	STX PPU_BufferLen
 	INC $070D
 	LDA $070D
 	CMP #$08
@@ -132,20 +132,20 @@ loc_24_A20A:
 	BNE loc_24_A260
 	LDY $070D
 	LDA Objects_UpdateAll_Data5,Y
-	LDY $0300
-	STA $0304,Y
+	LDY PPU_BufferLen
+	STA PPU_Buffer+3,Y
 	LDA $070B
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	LDA #$01
-	STA $0303,Y
+	STA PPU_Buffer+2,Y
 	LSR A
-	STA $0305,Y
+	STA PPU_Buffer+4,Y
 	TYA
 	CLC
 	ADC #$04
-	STA $0300
+	STA PPU_BufferLen
 	LDA $070C
-	STA $0302,Y
+	STA PPU_Buffer+1,Y
 	INC $070D
 	INC $070C
 	AND #$1F
@@ -253,7 +253,7 @@ loc_24_A3A6:
 	STA Temp_04
 	TYA
 	ASL A
-	ORA $0406
+	ORA Objects_Var4
 	PHA
 	TAY
 	LDX Objects_UpdateAll_Data9,Y
@@ -348,7 +348,7 @@ loc_24_A46F:
 	BCC loc_24_A43D
 	RTS
 loc_24_A47B:
-	LDY $D9
+	LDY Objects_Collision
 	LDA Temp_00
 	CLC
 	ADC Objects_UpdateAll_Data14,Y
@@ -390,9 +390,9 @@ loc_24_A4C7:
 	AND #$07
 	TAY
 	LDA Objects_UpdateAll_Data21,Y
-	STA $0406
+	STA Objects_Var4
 	LDA Objects_UpdateAll_Data22,Y
-	STA $D9
+	STA Objects_Collision
 	RTS
 Objects_UpdateAll_Data23:
 	.byte $01
@@ -432,7 +432,7 @@ sub_24_A512:
 	BEQ loc_24_A51E
 	LDA #$01
 loc_24_A51E:
-	STA $0406
+	STA Objects_Var4
 	RTS
 loc_24_A522:
 	JSR sub_24_A512
@@ -478,7 +478,7 @@ loc_24_A55C:
 	STY PPUADDR
 	STA PPUADDR
 	LDA PPUDATA
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	ORA $13
 	STA PPUCTRL
 	LDA PPUSTATUS
@@ -503,13 +503,13 @@ loc_24_A591:
 	LDA ($69),Y
 	ASL A
 	PHA
-	LDA $FF
+	LDA PPUCTRL_Shadow
 	ORA #$04
 	BCS loc_24_A5AA
 	AND #$FB
 loc_24_A5AA:
 	STA PPUCTRL
-	STA $FF
+	STA PPUCTRL_Shadow
 	PLA
 	ASL A
 	BCC loc_24_A5B6
@@ -561,7 +561,7 @@ loc_24_A5ED:
 	STA Random_Bytes
 	LDA #$28
 	STA PPUCTRL
-	STA $FF
+	STA PPUCTRL_Shadow
 	LDA #$01
 	ASL A
 	TAY
@@ -588,7 +588,7 @@ loc_24_A63A:
 	BNE loc_24_A63A
 	LDA #$A8
 	STA PPUCTRL
-	STA $FF
+	STA PPUCTRL_Shadow
 	LDA #$1E
 	STA $16
 loc_24_A64C:
@@ -769,15 +769,15 @@ loc_24_A78D:
 	STA Objects_Y+4
 	LDY Objects_ScreenX+3
 	LDA TitleScreen_Data2,Y
-	STA $0304
+	STA PPU_Buffer+3
 	LDA #$3F
-	STA $0301
+	STA PPU_Buffer
 	LDA #$0E
-	STA $0302
+	STA PPU_Buffer+1
 	LDA #$01
-	STA $0303
+	STA PPU_Buffer+2
 	LDA #$00
-	STA $0305
+	STA PPU_Buffer+4
 	INC Objects_ScreenX+3
 	LDA Objects_ScreenX+3
 	AND #$07
@@ -955,7 +955,7 @@ loc_24_A909:
 	RTS
 loc_24_A913:
 	LDA #$22
-	STA $0301
+	STA PPU_Buffer
 	LDA Objects_Y+3
 	SEC
 	SBC #$01
@@ -963,20 +963,20 @@ loc_24_A913:
 	ROR A
 	ROR A
 	ROR A
-	STA $0302
+	STA PPU_Buffer+1
 	LDY #$21
 loc_24_A926:
 	LDA TitleScreen_Data4,Y
-	STA $0303,Y
+	STA PPU_Buffer+2,Y
 	DEY
 	BPL loc_24_A926
 	LDA Objects_Y+3
 	CLC
 	ADC #$1A
-	STA $0312
+	STA PPU_Buffer+17
 	JSR TitleScreen_Sub8
 	LDA #$22
-	STA $0300
+	STA PPU_BufferLen
 	LDA #$57
 	STA $5E
 	JSR sub_24_A537
@@ -1004,7 +1004,7 @@ TitleScreen_Sub8:
 	CMP Temp_05
 	BNE loc_24_A99D
 	LDA #$16
-	STA $0314
+	STA PPU_Buffer+19
 	LDY #$00
 	LDA (Temp_00),Y
 	INY
@@ -1014,11 +1014,11 @@ TitleScreen_Sub8:
 loc_24_A97C:
 	CLC
 	ADC #$1B
-	STA $0315
+	STA PPU_Buffer+20
 	LDA #$FC
-	STA $0316
+	STA PPU_Buffer+21
 	LDA #$8C
-	STA $0317
+	STA PPU_Buffer+22
 	LDA (Temp_00),Y
 	INY
 	PHA
@@ -1066,7 +1066,7 @@ loc_24_A9CB:
 	LDA $0683
 	CLC
 	ADC #$1A
-	STA $0318,Y
+	STA PPU_Buffer+23,Y
 	LDA #$00
 	STA $0683
 	INY
@@ -1172,20 +1172,20 @@ loc_24_AA99:
 	CPY #$FF
 	BNE loc_24_AA99
 	LDA #$10
-	STA $04F1
+	STA Sound_RequestSFX1
 	LDA #$22
-	STA $0301
+	STA PPU_Buffer
 	LDA $7DD9
 	LSR A
 	ROR A
 	ROR A
 	ROR A
 	ORA #$10
-	STA $0302
+	STA PPU_Buffer+1
 	LDY #$08
 loc_24_AAB8:
 	LDA TitleScreen_Data7,Y
-	STA $0303,Y
+	STA PPU_Buffer+2,Y
 	DEY
 	BPL loc_24_AAB8
 	LDA #$57
@@ -1249,8 +1249,8 @@ loc_24_AB1E:
 	BCC loc_24_AB1E
 loc_24_AB29:
 	LDA #$00
-	STA $0742
-	STA $0743
+	STA Player_SavedPower
+	STA Player_SavedPower+1
 	STA $7C29
 	INC $072C
 	INC Title_State
@@ -1285,7 +1285,7 @@ loc_24_AB74:
 	TYA
 	STA $0734,X
 	LDA #$00
-	STA $0742,X
+	STA Player_SavedPower,X
 	DEX
 	BPL loc_24_AB74
 	LDA $03C1
@@ -1354,7 +1354,7 @@ loc_24_ABF2:
 	LDA #$A1
 	STA Objects_Var2+5,X
 	LDA #$01
-	STA $04F1
+	STA Sound_RequestSFX1
 	LDA Objects_ScreenX
 	ORA Temp_07
 	STA Objects_ScreenX
@@ -1979,21 +1979,21 @@ loc_24_B36C:
 	CMP #$FF
 	BEQ loc_24_B3A9
 	PHA
-	LDY $0300
+	LDY PPU_BufferLen
 	LDA $05F2
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	LDA $05F1
-	STA $0302,Y
+	STA PPU_Buffer+1,Y
 	LDA #$01
-	STA $0303,Y
+	STA PPU_Buffer+2,Y
 	PLA
-	STA $0304,Y
+	STA PPU_Buffer+3,Y
 	LDA #$00
-	STA $0305,Y
+	STA PPU_Buffer+4,Y
 	TYA
 	CLC
 	ADC #$05
-	STA $0300
+	STA PPU_BufferLen
 	LDA $05F1
 	CLC
 	ADC #$01
@@ -2095,7 +2095,7 @@ loc_24_B429:
 	JSR PPU_ClearNametables
 	LDA #$A8
 	STA PPUCTRL
-	STA $FF
+	STA PPUCTRL_Shadow
 	LDA #$1E
 	STA $16
 	LDA #$56
@@ -2173,13 +2173,13 @@ dat_24_B520:
 TitleScreen_Sub13:
 	PHA
 	PHA
-	LDY $0300
+	LDY PPU_BufferLen
 	LDA Temp_00
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	LDA Temp_01
-	STA $0302,Y
+	STA PPU_Buffer+1,Y
 	LDA #$02
-	STA $0303,Y
+	STA PPU_Buffer+2,Y
 	PLA
 	AND #$F0
 	LSR A
@@ -2188,36 +2188,36 @@ TitleScreen_Sub13:
 	LSR A
 	TAX
 	LDA TitleScreen_Data12,X
-	STA $0304,Y
+	STA PPU_Buffer+3,Y
 	PLA
 	AND #$0F
 	TAX
 	LDA TitleScreen_Data12,X
-	STA $0305,Y
+	STA PPU_Buffer+4,Y
 	LDA #$00
-	STA $0306,Y
+	STA PPU_Buffer+5,Y
 	TYA
 	CLC
 	ADC #$05
-	STA $0300
+	STA PPU_BufferLen
 	RTS
 TitleScreen_Sub14:
 	PHA
-	LDY $0300
+	LDY PPU_BufferLen
 	LDA Temp_00
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	LDA Temp_01
-	STA $0302,Y
+	STA PPU_Buffer+1,Y
 	LDA #$01
-	STA $0303,Y
+	STA PPU_Buffer+2,Y
 	PLA
-	STA $0304,Y
+	STA PPU_Buffer+3,Y
 	LDA #$00
-	STA $0305,Y
+	STA PPU_Buffer+4,Y
 	TYA
 	CLC
 	ADC #$04
-	STA $0300
+	STA PPU_BufferLen
 	RTS
 TitleScreen_Data15:
 	.byte $82, $86, $8B, $90, $94, $98, $9C, $00
@@ -2379,7 +2379,7 @@ loc_24_B6A1:
 loc_24_B6AE:
 	CPY #$47
 	BCC loc_24_B6B6
-	STA $04F3
+	STA Sound_RequestSFX3
 	RTS
 loc_24_B6B6:
 	CPY #$3C
@@ -2389,7 +2389,7 @@ loc_24_B6B6:
 loc_24_B6BE:
 	CPY #$34
 	BCC loc_24_B6C6
-	STA $04F1
+	STA Sound_RequestSFX1
 	RTS
 loc_24_B6C6:
 	CPY #$06
@@ -2437,31 +2437,31 @@ loc_24_B708:
 	CLC
 	ADC Temp_00
 	TAX
-	LDY $0300
+	LDY PPU_BufferLen
 	LDA #$21
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	LDA #$F0
-	STA $0302,Y
+	STA PPU_Buffer+1,Y
 	LDA #$06
-	STA $0303,Y
+	STA PPU_Buffer+2,Y
 	LDA TitleScreen_Data17,X
-	STA $0304,Y
+	STA PPU_Buffer+3,Y
 	LDA TitleScreen_Data18,X
-	STA $0305,Y
+	STA PPU_Buffer+4,Y
 	LDA TitleScreen_Data19,X
-	STA $0306,Y
+	STA PPU_Buffer+5,Y
 	LDA TitleScreen_Data20,X
-	STA $0307,Y
+	STA PPU_Buffer+6,Y
 	LDA TitleScreen_Data21,X
-	STA $0308,Y
+	STA PPU_Buffer+7,Y
 	LDA TitleScreen_Data22,X
-	STA $0309,Y
+	STA PPU_Buffer+8,Y
 	LDA #$00
-	STA $030A,Y
+	STA PPU_Buffer+9,Y
 	TYA
 	CLC
 	ADC #$09
-	STA $0300
+	STA PPU_BufferLen
 loc_24_B756:
 	RTS
 loc_24_B757:

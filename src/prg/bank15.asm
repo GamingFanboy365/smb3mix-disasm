@@ -89,7 +89,7 @@ LevelGen_B15_Variable:
 	LSR A
 	LSR A
 	TAX
-	LDA $0706
+	LDA LevelGen_Param
 	LSR A
 	LSR A
 	LSR A
@@ -158,7 +158,7 @@ LevelGen_B15_Fixed:
 	AND #$E0
 	LSR A
 	CLC
-	ADC $0706
+	ADC LevelGen_Param
 	TAX
 	JSR JumpTable_Dispatch
 dat_15_A4B1:
@@ -205,7 +205,7 @@ dat_15_A4B1:
 	.word loc_14_C90C
 	.word loc_14_C87C
 loc_15_A505:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 	LDY TileMem_Offset
@@ -228,7 +228,7 @@ loc_15_A52A:
 	LDA #$5F
 loc_15_A52C:
 	STA Temp_04
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	TAX
 	LDY TileMem_Offset

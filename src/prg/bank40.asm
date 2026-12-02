@@ -160,7 +160,7 @@ LevelGen_B40_Variable:
 	LSR A
 	LSR A
 	TAX
-	LDA $0706
+	LDA LevelGen_Param
 	LSR A
 	LSR A
 	LSR A
@@ -231,7 +231,7 @@ LevelGen_B40_Fixed:
 	AND #$E0
 	LSR A
 	CLC
-	ADC $0706
+	ADC LevelGen_Param
 	TAX
 	JSR JumpTable_Dispatch
 dat_40_A5C8:
@@ -293,7 +293,7 @@ LevelGen_B40_Variable_Sub1:
 	STA Temp_01
 	RTS
 loc_40_A637:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 	PHA
@@ -331,7 +331,7 @@ loc_40_A673:
 	BPL loc_40_A673
 	RTS
 loc_40_A682:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 	LDY TileMem_Offset
@@ -352,7 +352,7 @@ loc_40_A69F:
 	STA Temp_01
 	LDA #$00
 	STA Temp_02
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_03
 loc_40_A6B2:
@@ -416,7 +416,7 @@ loc_40_A713:
 	STA Temp_01
 	LDA #$00
 	STA Temp_02
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_03
 loc_40_A726:
@@ -494,7 +494,7 @@ loc_40_A78E:
 	STA Temp_00
 	LDA TileMem_Ptr+1
 	STA Temp_01
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_03
 	LDY TileMem_Offset

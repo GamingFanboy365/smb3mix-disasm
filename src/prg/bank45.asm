@@ -191,7 +191,7 @@ LevelGen_B45_Variable:
 	LSR A
 	LSR A
 	TAX
-	LDA $0706
+	LDA LevelGen_Param
 	LSR A
 	LSR A
 	LSR A
@@ -262,7 +262,7 @@ LevelGen_B45_Fixed:
 	AND #$E0
 	LSR A
 	CLC
-	ADC $0706
+	ADC LevelGen_Param
 	TAX
 	JSR JumpTable_Dispatch
 dat_45_A577:
@@ -349,7 +349,7 @@ loc_45_A60A:
 	LDA #$01
 	CPX #$01
 	BNE loc_45_A618
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 loc_45_A618:
 	STA Temp_03
@@ -434,7 +434,7 @@ loc_45_A69F:
 LevelGen_B45_Variable_Data5:
 	.byte $81, $82, $83, $83
 loc_45_A6A7:
-	LDA $0706
+	LDA LevelGen_Param
 	LSR A
 	LSR A
 	LSR A
@@ -446,7 +446,7 @@ loc_45_A6A7:
 	STA Temp_00
 	LDA TileMem_Ptr+1
 	STA Temp_01
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 	STA Temp_04
@@ -468,7 +468,7 @@ loc_45_A6DA:
 	STA (TileMem_Ptr),Y
 	RTS
 loc_45_A6E2:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
 	LDY TileMem_Offset
@@ -509,7 +509,7 @@ loc_45_A70D:
 	STA Temp_00
 	LDA TileMem_Ptr+1
 	STA Temp_01
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_03
 	LDY TileMem_Offset
@@ -539,7 +539,7 @@ loc_45_A752:
 	STA Temp_00
 	LDA TileMem_Ptr+1
 	STA Temp_01
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_03
 loc_45_A763:
@@ -597,7 +597,7 @@ LevelGen_B45_Variable_Data8:
 loc_45_A7BE:
 	LDX #$01
 loc_45_A7C0:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_03
 	LDY TileMem_Offset
@@ -609,7 +609,7 @@ loc_45_A7CA:
 	BPL loc_45_A7CA
 	RTS
 loc_45_A7D7:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	ASL A
 	CLC
@@ -635,7 +635,7 @@ loc_45_A7F8:
 	BPL loc_45_A7E8
 	RTS
 loc_45_A802:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_03
 	LDY TileMem_Offset
@@ -647,7 +647,7 @@ loc_45_A80C:
 	BPL loc_45_A80C
 	RTS
 loc_45_A818:
-	LDA $0706
+	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_03
 	LDY TileMem_Offset

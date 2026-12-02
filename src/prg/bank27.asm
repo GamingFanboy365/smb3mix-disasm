@@ -200,21 +200,21 @@ sub_27_A1A2:
 	AND #$01
 	TAY
 	LDA dat_27_A1A0,Y
-	LDY $0300
-	STA $0304,Y
+	LDY PPU_BufferLen
+	STA PPU_Buffer+3,Y
 	LDA #$3F
-	STA $0301,Y
+	STA PPU_Buffer,Y
 	LDA #$10
-	STA $0302,Y
+	STA PPU_Buffer+1,Y
 	LDA #$01
-	STA $0303,Y
+	STA PPU_Buffer+2,Y
 	LSR A
-	STA $0305,Y
+	STA PPU_Buffer+4,Y
 	INY
 	INY
 	INY
 	INY
-	STY $0300
+	STY PPU_BufferLen
 	RTS
 	.byte $15, $0E, $07, $00
 Story_TextPtrs:
@@ -911,7 +911,7 @@ loc_27_B8D6:
 	BCS loc_27_B910
 	LDX Player_Current
 	LDY #$08
-	LDA $0742,X
+	LDA Player_SavedPower,X
 loc_27_B8E2:
 	CMP LoadLevelPalettes_Data4,Y
 	BEQ loc_27_B8EC
@@ -1264,7 +1264,7 @@ loc_27_BB61:
 	LDA $7C0D,X
 	CMP #$02
 	BNE loc_27_BBA5
-	LDA $ED
+	LDA Player_Power
 	CMP #$06
 	BNE sub_27_BBCF
 	LDA $055B
@@ -1318,7 +1318,7 @@ sub_27_BBCF:
 loc_27_BBD4:
 	RTS
 sub_27_BBD5:
-	LDA $03D6
+	LDA Level_IsVertical
 	BEQ loc_27_BC01
 	LDA Temp_0C
 	CLC
@@ -1546,9 +1546,9 @@ loc_27_BD53:
 	BCS loc_27_BD75
 	BCC loc_27_BD42
 loc_27_BD67:
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA #$02
-	STA $04F1
+	STA Sound_RequestSFX1
 	JMP sub_27_BBCF
 loc_27_BD72:
 	JMP loc_27_BCC6
@@ -1623,7 +1623,7 @@ loc_27_BE27:
 	BMI loc_27_BE88
 	BPL loc_27_BE4E
 loc_27_BE2D:
-	LDA $ED
+	LDA Player_Power
 	CMP #$04
 	BNE loc_27_BE48
 	LDA Objects_ID,Y
@@ -1644,9 +1644,9 @@ loc_27_BE48:
 	AND #$40
 	BNE loc_27_BE89
 loc_27_BE4E:
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA #$08
-	STA $04F1
+	STA Sound_RequestSFX1
 	LDA $7C23,Y
 	BEQ loc_27_BE62
 	SEC
@@ -1654,7 +1654,7 @@ loc_27_BE4E:
 	STA $7C23,Y
 	RTS
 loc_27_BE62:
-	LDA $ED
+	LDA Player_Power
 	CMP #$04
 	BEQ loc_27_BE8C
 	LDA #$CC
@@ -1756,9 +1756,9 @@ sub_27_BF14:
 	LDA $04E3
 	AND #$04
 	BNE loc_27_BF23
-	LDA $04F3
+	LDA Sound_RequestSFX3
 	ORA #$04
-	STA $04F3
+	STA Sound_RequestSFX3
 loc_27_BF23:
 	LDA $05E3,X
 	PHA

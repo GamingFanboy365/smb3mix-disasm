@@ -217,16 +217,16 @@ dat_08_A1EE:
 sub_08_A1F3:
 	LDA $0567
 	BEQ loc_08_A24B
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA #$10
-	STA $04F1
+	STA Sound_RequestSFX1
 	LDA Player_X
 	STA Objects_Var2+5
 	LDA Player_Y
 	AND #$F0
 	STA Objects_Var2+6
 	DEC Objects_Var2+6
-	LDA $03D6
+	LDA Level_IsVertical
 	BNE loc_08_A21B
 	LDA Scroll_Y
 	STA Camera_Y
@@ -283,7 +283,7 @@ loc_08_A27B:
 	AND #$0F
 	TAY
 	DEY
-	STY $ED
+	STY Player_Power
 loc_08_A281:
 	LDA #$00
 	STA $056E
@@ -305,7 +305,7 @@ loc_08_A289:
 	BNE loc_08_A2CA
 loc_08_A2A9:
 	LDA #$00
-	STA $ED
+	STA Player_Power
 	JSR sub_00_DC58
 	LDX Player_Current
 	LDA $0734,X
@@ -357,7 +357,7 @@ loc_08_A30F:
 	LDA Player_ScreenX
 	CMP #$F8
 	BCC loc_08_A327
-	LDA $03D6
+	LDA Level_IsVertical
 	ORA $0547
 	BNE loc_08_A327
 	JSR sub_00_DC58
@@ -480,7 +480,7 @@ loc_08_A482:
 sub_08_A483:
 	LDA $EF
 	STA $0562
-	LDA $D8
+	LDA Player_InAir
 	STA $0502
 	LDA $0547
 	BNE loc_08_A49A
@@ -500,13 +500,13 @@ loc_08_A4A2:
 	STA Pad_PressedNow
 loc_08_A4AD:
 	LDA $7A6D
-	LDY $ED
+	LDY Player_Power
 	BEQ loc_08_A4C8
 	LDA $0684
 	ORA $0538
 	ORA $056D
 	BNE loc_08_A4C8
-	LDA $D8
+	LDA Player_InAir
 	BEQ loc_08_A4D6
 	LDA $056B
 	BEQ loc_08_A4CF
@@ -534,7 +534,7 @@ loc_08_A4ED:
 	STY $0565
 loc_08_A4F0:
 	LDY #$14
-	LDA $ED
+	LDA Player_Power
 	BEQ loc_08_A4FD
 	LDA $0565
 	BNE loc_08_A4FD
@@ -575,7 +575,7 @@ loc_08_A534:
 	LDA Temp_00
 	CMP $7CE7,Y
 	BCC loc_08_A55F
-	LDA $D8
+	LDA Player_InAir
 	ORA $056B
 	ORA $0567
 	BNE loc_08_A55F
@@ -601,7 +601,7 @@ loc_08_A55F:
 loc_08_A570:
 	LDA $056B
 	BEQ loc_08_A5D9
-	LDA $D8
+	LDA Player_InAir
 	BNE loc_08_A57D
 	BCS loc_08_A5D9
 	BCC loc_08_A5BD
@@ -688,7 +688,7 @@ loc_08_A5FE:
 	LDA Pad_PressedNow
 	AND #$08
 	BEQ loc_08_A631
-	LDA $D8
+	LDA Player_InAir
 	BNE loc_08_A631
 	LDY #$01
 	LDA $0375
@@ -722,7 +722,7 @@ loc_08_A631:
 	LDA Pad_HeldNow
 	AND #$0C
 	BEQ loc_08_A656
-	LDY $D8
+	LDY Player_InAir
 	BNE loc_08_A660
 	AND #$08
 	BNE loc_08_A660
@@ -751,7 +751,7 @@ loc_08_A66E:
 	AND #$08
 	BEQ loc_08_A69F
 	LDY #$10
-	LDA $ED
+	LDA Player_Power
 	BEQ loc_08_A68D
 	LDY #$00
 loc_08_A68D:
@@ -762,7 +762,7 @@ loc_08_A68D:
 	JSR sub_08_A7C0
 	BNE loc_08_A6A1
 	LDY #$F0
-	STY $D8
+	STY Player_InAir
 loc_08_A69F:
 	STY Player_YVel
 loc_08_A6A1:
@@ -785,7 +785,7 @@ loc_08_A6B1:
 	INC $055E
 	JMP loc_08_AA33
 loc_08_A6C5:
-	LDA $D8
+	LDA Player_InAir
 	BNE loc_08_A6D2
 	LDA Pad_HeldNow
 	AND #$0C
@@ -825,7 +825,7 @@ loc_08_A70A:
 loc_08_A70D:
 	STA Temp_02
 	STY $0569
-	LDA $D8
+	LDA Player_InAir
 	BEQ loc_08_A741
 	LDA Player_YHi
 	BPL loc_08_A722
@@ -834,7 +834,7 @@ loc_08_A70D:
 	LDA Player_YVel
 	BMI loc_08_A741
 loc_08_A722:
-	LDA $03D6
+	LDA Level_IsVertical
 	BNE loc_08_A73E
 	LDA $06CC
 	BEQ loc_08_A73E
@@ -851,7 +851,7 @@ loc_08_A73E:
 	JSR sub_08_BF0A
 loc_08_A741:
 	JSR sub_08_AC1B
-	LDA $ED
+	LDA Player_Power
 	LDY $056B
 	BEQ loc_08_A74E
 	CLC
@@ -904,7 +904,7 @@ loc_08_A79C:
 	BCS loc_08_A7BF
 	LDA $0404
 	BNE loc_08_A7BF
-	LDA $D8
+	LDA Player_InAir
 	BEQ loc_08_A7BF
 	LDA #$40
 	LDY $0564
@@ -997,7 +997,7 @@ loc_08_A85C:
 	LDA Pad_HeldNow
 	AND #$0C
 	BEQ loc_08_A888
-	STA $D8
+	STA Player_InAir
 	LSR A
 	LSR A
 	LSR A
@@ -1014,7 +1014,7 @@ loc_08_A874:
 loc_08_A879:
 	CMP #$E1
 	BCC loc_08_A883
-	LDY $D8
+	LDY Player_InAir
 	BNE loc_08_A883
 	LDA #$E0
 loc_08_A883:
@@ -1056,7 +1056,7 @@ loc_08_A8B6:
 	STY Player_XVel
 	JMP loc_08_A8C3
 loc_08_A8BB:
-	LDA $D8
+	LDA Player_InAir
 	BNE loc_08_A8C3
 	LDA #$15
 	BNE loc_08_A8F9
@@ -1078,9 +1078,9 @@ loc_08_A8D2:
 	LDA Frame_Counter
 	AND dat_08_A83B,Y
 	BNE loc_08_A8E6
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA #$04
-	STA $04F1
+	STA Sound_RequestSFX1
 loc_08_A8E6:
 	LDA dat_08_A83D,X
 	CLC
@@ -1129,7 +1129,7 @@ loc_08_A93D:
 	LDY #$18
 	BIT Pad_HeldNow
 	BVC loc_08_A95E
-	LDA $D8
+	LDA Player_InAir
 	ORA $0538
 	BNE loc_08_A953
 	LDA Temp_02
@@ -1158,7 +1158,7 @@ loc_08_A960:
 	TAY
 	BNE loc_08_A979
 loc_08_A973:
-	LDA $ED
+	LDA Player_Power
 	ASL A
 	ASL A
 	ASL A
@@ -1174,7 +1174,7 @@ sub_08_A981:
 	LDA Pad_HeldNow
 	AND #$03
 	BNE loc_08_A993
-	LDA $D8
+	LDA Player_InAir
 	BNE loc_08_A9DC
 	LDA Player_XVel
 	BEQ loc_08_A9DC
@@ -1190,7 +1190,7 @@ loc_08_A993:
 	CMP Temp_0D
 	BEQ loc_08_A9DC
 	BMI loc_08_A9A8
-	LDA $D8
+	LDA Player_InAir
 	BNE loc_08_A9DC
 	DEY
 loc_08_A9A8:
@@ -1227,7 +1227,7 @@ sub_08_A9DD:
 	LDY #$38
 	LDA #$08
 	STA Temp_0D
-	LDA $D8
+	LDA Player_InAir
 	BEQ loc_08_A9EF
 	LDA #$18
 	STA Temp_0D
@@ -1236,10 +1236,10 @@ sub_08_A9DD:
 	INY
 	INY
 loc_08_A9EF:
-	LDA $D8
+	LDA Player_InAir
 	PHA
 	LDA #$00
-	STA $D8
+	STA Player_InAir
 	JSR sub_08_A981
 	LDA $03D1
 	BEQ loc_08_AA10
@@ -1256,7 +1256,7 @@ loc_08_AA0E:
 	STA Player_XVel
 loc_08_AA10:
 	PLA
-	STA $D8
+	STA Player_InAir
 	RTS
 dat_08_AA14:
 	.byte $D0, $CE, $CC, $CA, $CA, $CA
@@ -1271,15 +1271,15 @@ loc_08_AA22:
 	BEQ loc_08_AA95
 	LDA $0404
 	BNE loc_08_AA33
-	LDA $D8
+	LDA Player_InAir
 	BNE loc_08_AA95
 loc_08_AA33:
 	LDA #$01
-	LDX $ED
+	LDX Player_Power
 	BNE loc_08_AA3B
 	LDA #$80
 loc_08_AA3B:
-	STA $04F1
+	STA Sound_RequestSFX1
 	LDA $0541
 	BEQ loc_08_AA5E
 	LDA $03C6
@@ -1287,11 +1287,11 @@ loc_08_AA3B:
 	BEQ loc_08_AA5E
 	LDA $0684
 	BNE loc_08_AA5E
-	LDA $ED
+	LDA Player_Power
 	BEQ loc_08_AA5E
 	CMP #$04
 	BEQ loc_08_AA5E
-	STA $D8
+	STA Player_InAir
 	LDA #$00
 	STA $0404
 loc_08_AA5E:
@@ -1309,14 +1309,14 @@ loc_08_AA65:
 	SBC dat_08_A430,X
 	STA Player_YVel
 	LDA #$01
-	STA $D8
+	STA Player_InAir
 	LDA #$00
 	STA a:$00F0
 	STA $0404
 	LDA $03C6
 	CMP #$7F
 	BNE loc_08_AA95
-	LDY $ED
+	LDY Player_Power
 	CPY #$05
 	BEQ loc_08_AA95
 	LDA $0564
@@ -1324,9 +1324,9 @@ loc_08_AA65:
 	LDA #$80
 	STA $0564
 loc_08_AA95:
-	LDA $D8
+	LDA Player_InAir
 	BNE loc_08_AAAC
-	LDY $ED
+	LDY Player_Power
 	LDA dat_08_A000,Y
 	AND #$01
 	BNE loc_08_AB20
@@ -1362,7 +1362,7 @@ loc_08_AACD:
 	BEQ loc_08_AAD9
 	DEC $F0
 loc_08_AAD9:
-	LDX $ED
+	LDX Player_Power
 	LDA dat_08_A000,X
 	AND #$01
 	BEQ loc_08_AAF0
@@ -1418,7 +1418,7 @@ loc_08_AB35:
 	JMP loc_08_AAB7
 sub_08_AB3D:
 	LDA #$10
-	LDY $ED
+	LDY Player_Power
 	CPY #$05
 	BNE loc_08_AB47
 	LDA #$08
@@ -1431,13 +1431,13 @@ dat_08_AB4C:
 sub_08_AB50:
 	LDA Pad_PressedNow
 	BPL loc_08_AB85
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA #$04
-	STA $04F1
+	STA Sound_RequestSFX1
 	LDA $03D1
 	BEQ loc_08_AB6B
 	LDY #$01
-	LDA $D8
+	LDA Player_InAir
 	BNE loc_08_AB72
 	LDY #$03
 	BNE loc_08_AB72
@@ -1448,10 +1448,10 @@ loc_08_AB6B:
 	LSR A
 	TAY
 loc_08_AB72:
-	LDA $D8
+	LDA Player_InAir
 	BNE loc_08_AB7D
 	LDA dat_08_AB48,Y
-	STA $D8
+	STA Player_InAir
 	BNE loc_08_AB83
 loc_08_AB7D:
 	LDA Player_YVel
@@ -1460,7 +1460,7 @@ loc_08_AB7D:
 loc_08_AB83:
 	STA Player_YVel
 loc_08_AB85:
-	LDA $D8
+	LDA Player_InAir
 	BEQ loc_08_ABB7
 	LDA Player_YVel
 	BMI loc_08_AB93
@@ -1492,7 +1492,7 @@ loc_08_ABAE:
 loc_08_ABB7:
 	RTS
 sub_08_ABB8:
-	LDA $D8
+	LDA Player_InAir
 	BEQ loc_08_ABF5
 	LDA Pad_PressedNow
 	BPL loc_08_ABD3
@@ -1519,7 +1519,7 @@ loc_08_ABD3:
 	STA $EC
 loc_08_ABE6:
 	LDY $EC
-	LDA $ED
+	LDA Player_Power
 	BNE loc_08_ABF0
 	INY
 	INY
@@ -1538,7 +1538,7 @@ loc_08_ABF6:
 	BNE loc_08_ABC5
 	LDA #$05
 loc_08_AC04:
-	LDY $ED
+	LDY Player_Power
 	BNE loc_08_AC0B
 	CLC
 	ADC #$06
@@ -1596,7 +1596,7 @@ loc_08_AC53:
 loc_08_AC66:
 	STY $EF
 loc_08_AC68:
-	LDA $ED
+	LDA Player_Power
 	ASL A
 	ASL A
 	ORA $EC
@@ -1613,21 +1613,21 @@ loc_08_AC68:
 	LDA $0569
 	AND Pad_HeldNow
 	BEQ loc_08_ACA0
-	LDY $ED
+	LDY Player_Power
 	BEQ loc_08_AC8F
 	LDY #$01
 loc_08_AC8F:
-	LDA $D8
+	LDA Player_InAir
 	BNE loc_08_ACA0
-	LDA $04F3
+	LDA Sound_RequestSFX3
 	ORA #$80
-	STA $04F3
+	STA Sound_RequestSFX3
 	LDA dat_08_A033,Y
 	STA $EE
 loc_08_ACA0:
 	LDA $0565
 	BEQ loc_08_ACB2
-	LDY $ED
+	LDY Player_Power
 	LDA dat_08_A000,Y
 	AND #$01
 	TAY
@@ -1636,7 +1636,7 @@ loc_08_ACA0:
 loc_08_ACB2:
 	LDA $0538
 	BEQ loc_08_ACD0
-	LDA $D8
+	LDA Player_InAir
 	BNE loc_08_ACC1
 	LDA Pad_HeldNow
 	AND #$0B
@@ -1646,7 +1646,7 @@ loc_08_ACC1:
 	STA $0538
 sub_08_ACC6:
 	LDA #$31
-	LDY $ED
+	LDY Player_Power
 	BNE loc_08_ACCE
 	LDA #$33
 loc_08_ACCE:
@@ -1656,7 +1656,7 @@ loc_08_ACD0:
 sub_08_ACD1:
 	LDA $0561
 	BEQ loc_08_ACF2
-	LDA $ED
+	LDA Player_Power
 	ASL A
 	CLC
 	ADC $057E
@@ -1680,13 +1680,13 @@ sub_08_ACF3:
 	BCS loc_08_AD73
 	LDA $0404
 	BNE loc_08_AD73
-	LDA $D8
+	LDA Player_InAir
 	BEQ loc_08_AD73
 	LDA $0565
 	BNE loc_08_AD56
 	LDA Pad_HeldNow
 	BPL loc_08_AD2D
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	CMP #$01
 	BEQ loc_08_AD23
 	LDA $0564
@@ -1717,7 +1717,7 @@ loc_08_AD3D:
 	CLC
 	ADC #$03
 loc_08_AD44:
-	LDY $ED
+	LDY Player_Power
 	CPY #$05
 	BNE loc_08_AD4D
 	CLC
@@ -1752,7 +1752,7 @@ sub_08_AD74:
 	BCS loc_08_AD99
 	LDA $0404
 	BNE loc_08_AD99
-	LDA $D8
+	LDA Player_InAir
 	BEQ loc_08_AD99
 	LDA $0565
 	BNE loc_08_AD99
@@ -1788,7 +1788,7 @@ loc_08_ADBB:
 	LSR A
 	LSR A
 	TAY
-	LDA $D8
+	LDA Player_InAir
 	BEQ loc_08_ADCC
 	INY
 	INY
@@ -1818,7 +1818,7 @@ sub_08_ADE9:
 	BEQ loc_08_ADFD
 	LSR A
 	LSR A
-	LDY $D8
+	LDY Player_InAir
 	BEQ loc_08_ADF7
 	CLC
 	ADC #$03
@@ -1832,7 +1832,7 @@ sub_08_ADFE:
 	LDA a:Player_ScreenX
 	ORA a:Player_ScreenY
 	BEQ loc_08_ADFD
-	LDA $03D6
+	LDA Level_IsVertical
 	BEQ loc_08_AE0E
 	JMP loc_08_AF92
 loc_08_AE0E:
@@ -1981,7 +1981,7 @@ sub_08_AF00:
 	PLA
 	STA Scroll_Y
 	STA Camera_Y
-	LDA $D8
+	LDA Player_InAir
 	BEQ loc_08_AF2C
 	LDA $0561
 	ORA $05DE
@@ -2165,7 +2165,7 @@ dat_08_B0FD:
 sub_08_B112:
 	LDA #$00
 	STA $7C1B
-	LDA $03D6
+	LDA Level_IsVertical
 	BEQ loc_08_B11F
 	JMP loc_08_B1C7
 loc_08_B11F:
@@ -2317,7 +2317,7 @@ loc_08_B226:
 	JMP loc_08_B887
 loc_08_B229:
 	LDY #$46
-	LDA $ED
+	LDA Player_Power
 	BEQ loc_08_B236
 	LDA $0565
 	BNE loc_08_B236
@@ -2386,7 +2386,7 @@ loc_08_B281:
 	LDY #$FF
 	INX
 loc_08_B29F:
-	LDA $ED
+	LDA Player_Power
 	BNE loc_08_B2A5
 	INX
 	INX
@@ -2424,7 +2424,7 @@ loc_08_B2D0:
 	STA $053B
 	LDA Player_YVel
 	BPL loc_08_B309
-	LDA $D8
+	LDA Player_InAir
 	BEQ loc_08_B309
 	LDY #$00
 	JSR sub_08_B391
@@ -2459,11 +2459,11 @@ loc_08_B309:
 	LDA $0601
 	CMP $7CE3,X
 	BCS loc_08_B32C
-	LDA $D8
+	LDA Player_InAir
 	BNE loc_08_B375
 	STA Player_YVel
 	LDA #$01
-	STA $D8
+	STA Player_InAir
 	JMP loc_08_B375
 loc_08_B32C:
 	LDA $7C1B
@@ -2498,7 +2498,7 @@ loc_08_B363:
 	DEC Player_Y
 loc_08_B365:
 	LDA #$00
-	STA $D8
+	STA Player_InAir
 	STA Player_YVel
 	LDA $0541
 	BNE loc_08_B375
@@ -2589,7 +2589,7 @@ loc_08_B40B:
 	CMP $055A
 	BEQ loc_08_B43C
 	JSR sub_08_BE92
-	LDA $03D6
+	LDA Level_IsVertical
 	BNE loc_08_B427
 	LDA #$10
 	STA $7C20
@@ -2744,9 +2744,9 @@ loc_08_B58C:
 	LDY Temp_05
 	ORA dat_08_B4FC,Y
 	STA $0572
-	LDA $04F1
+	LDA Sound_RequestSFX1
 	ORA #$02
-	STA $04F1
+	STA Sound_RequestSFX1
 	LDA #$02
 	STA Temp_0B
 	CPX #$02
@@ -2861,7 +2861,7 @@ loc_08_B667:
 	LDA #$00
 	STA $057C
 	LDY #$05
-	LDA $ED
+	LDA Player_Power
 	BEQ loc_08_B674
 	LDY #$02
 loc_08_B674:
@@ -2870,7 +2870,7 @@ loc_08_B675:
 	LDA #$00
 	STA $057C
 	LDY #$05
-	LDA $ED
+	LDA Player_Power
 	BEQ loc_08_B682
 	LDY #$03
 loc_08_B682:
@@ -2883,7 +2883,7 @@ loc_08_B683:
 loc_08_B68B:
 	LDA #$00
 	STA $057C
-	LDA $ED
+	LDA Player_Power
 	BEQ loc_08_B6A1
 	TYA
 	LSR A
@@ -2926,14 +2926,14 @@ sub_08_B6D4:
 	JSR sub_08_B7BE
 	CPX #$04
 	BEQ loc_08_B6E2
-	LDA $ED
+	LDA Player_Power
 	BNE loc_08_B6E2
 	LDY #$01
 	RTS
 loc_08_B6E2:
-	LDA $04F3
+	LDA Sound_RequestSFX3
 	ORA #$01
-	STA $04F3
+	STA Sound_RequestSFX3
 	JSR sub_00_CED0
 	LDA #$02
 	STA $041A
@@ -3011,7 +3011,7 @@ loc_08_B776:
 	SBC #$00
 	CPY #$00
 	BMI loc_08_B785
-	STA $0450,Y
+	STA Objects_Var3+5,Y
 loc_08_B785:
 	STA $0522
 	LDA Temp_0F
@@ -3157,7 +3157,7 @@ loc_08_B887:
 	LDY #$26
 	LDA $0565
 	BNE loc_08_B894
-	LDA $ED
+	LDA Player_Power
 	BEQ loc_08_B894
 	LDY #$06
 loc_08_B894:
@@ -3202,7 +3202,7 @@ loc_08_B8D0:
 	CMP #$08
 	BEQ loc_08_B880
 loc_08_B8D5:
-	LDY $D8
+	LDY Player_InAir
 	BNE loc_08_B8E2
 	LDY $799A
 	BNE loc_08_B8E2
@@ -3228,7 +3228,7 @@ loc_08_B8FD:
 	CMP #$04
 	BNE loc_08_B942
 loc_08_B901:
-	LDX $ED
+	LDX Player_Power
 	BEQ loc_08_B90D
 	LDX #$01
 	LDA $0565
@@ -3305,7 +3305,7 @@ loc_08_B979:
 	STA Player_YHi
 loc_08_B98A:
 	LDA dat_08_BBDC,X
-	LDY $ED
+	LDY Player_Power
 	BEQ loc_08_B994
 	CLC
 	ADC #$20
@@ -3398,7 +3398,7 @@ loc_08_BA22:
 	LDA $060B
 	CMP #$00
 	BNE loc_08_BA53
-	LDA $D8
+	LDA Player_InAir
 	BNE loc_08_BA52
 	LDX #$04
 	LDY #$40
@@ -3421,11 +3421,11 @@ loc_08_BA45:
 	BEQ loc_08_BA52
 	LDA #$00
 	STA Player_YVel
-	INC $D8
+	INC Player_InAir
 loc_08_BA52:
 	RTS
 loc_08_BA53:
-	LDX $ED
+	LDX Player_Power
 	BEQ loc_08_BA5F
 	LDX #$01
 	LDA $0565
@@ -3519,7 +3519,7 @@ loc_08_BAD3:
 	SBC #$00
 	STA Temp_0C
 loc_08_BAEF:
-	LDA $D8
+	LDA Player_InAir
 	BEQ loc_08_BB14
 	LDA Player_YVel
 	CMP #$E4
@@ -3544,7 +3544,7 @@ loc_08_BB0B:
 	BMI loc_08_BB0A
 loc_08_BB14:
 	LDA #$00
-	STA $D8
+	STA Player_InAir
 	STA Player_YVel
 	STA $05D4
 	LDA $06CC
@@ -3594,7 +3594,7 @@ loc_08_BB65:
 	BNE loc_08_BB86
 	TXA
 	BEQ loc_08_BBB3
-	LDY $ED
+	LDY Player_Power
 	LDA dat_08_A000,Y
 	AND #$02
 	BNE loc_08_BBB3
@@ -3685,10 +3685,10 @@ sub_08_BC15:
 	LDY $0556
 	LDA dat_08_BBFC,Y
 	STA Temp_0F
-	LDA $D8
+	LDA Player_InAir
 	BNE loc_08_BC73
 	LDA $0603
-	LDY $03D6
+	LDY Level_IsVertical
 	BEQ loc_08_BC3C
 	LDY #$02
 	CMP #$9E
@@ -3729,7 +3729,7 @@ loc_08_BC70:
 loc_08_BC73:
 	LDX #$02
 	LDA $0601
-	LDY $D8
+	LDY Player_InAir
 	BEQ loc_08_BC8D
 	LDY $0563
 	BEQ loc_08_BC70
@@ -3762,7 +3762,7 @@ loc_08_BC9F:
 	BCC loc_08_BCC3
 loc_08_BCB1:
 	LDA #$B4
-	LDY $03D6
+	LDY Level_IsVertical
 	BEQ loc_08_BCBA
 	LDA #$92
 loc_08_BCBA:
@@ -3788,11 +3788,11 @@ loc_08_BCC3:
 	LDA $0567
 	BNE loc_08_BD1A
 	LDY #$00
-	LDA $D8
+	LDA Player_InAir
 	ORA $0559
 	BNE loc_08_BCEE
 	INY
-	LDA $ED
+	LDA Player_Power
 	BNE loc_08_BCEE
 	INY
 loc_08_BCEE:
@@ -3825,7 +3825,7 @@ loc_08_BCFF:
 	RTS
 loc_08_BD1A:
 	LDY $0556
-	LDA $D8
+	LDA Player_InAir
 	BNE loc_08_BD45
 	LDA $055D
 	BNE loc_08_BD45
@@ -3895,7 +3895,7 @@ loc_08_BD91:
 loc_08_BD94:
 	LDA #$00
 	STA $057F
-	LDA $ED
+	LDA Player_Power
 	CMP #$04
 	BEQ loc_08_BDF8
 	LDA $0559
@@ -3912,7 +3912,7 @@ loc_08_BDB7:
 	LDA $0556
 	CMP #$0B
 	BNE loc_08_BDF8
-	LDA $D8
+	LDA Player_InAir
 	BNE loc_08_BDF8
 	LDX #$01
 loc_08_BDC4:
@@ -3995,11 +3995,11 @@ loc_08_BE46:
 	BNE loc_08_BE5C
 loc_08_BE51:
 	LDA #$01
-	LDX $ED
+	LDX Player_Power
 	BNE loc_08_BE59
 	LDA #$80
 loc_08_BE59:
-	STA $04F1
+	STA Sound_RequestSFX1
 loc_08_BE5C:
 	STY Player_YVel
 	LDA Player_XVel
@@ -4017,7 +4017,7 @@ loc_08_BE67:
 loc_08_BE72:
 	RTS
 sub_08_BE73:
-	LDY $ED
+	LDY Player_Power
 	BEQ loc_08_BE79
 	LDY #$02
 loc_08_BE79:
