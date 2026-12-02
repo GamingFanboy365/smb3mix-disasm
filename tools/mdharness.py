@@ -2,7 +2,7 @@
 """mdharness.py - run a Genesis ROM headless, for testing the port.
 
     mdharness.py ROM FRAMES [--shot FRAME:FILE.png ...] [--ram FRAME:FILE.bin ...]
-                 [--input SCRIPT]
+                 [--input SCRIPT] [--core atgames|PATH]
 
 Loads the ROM into the Genesis Plus GX libretro core (the distribution's
 libretro-genesisplusgx package) through a minimal libretro front end, runs it
@@ -20,6 +20,9 @@ import sys
 import zlib
 
 CORE = '/usr/lib/x86_64-linux-gnu/libretro/genesis_plus_gx_libretro.so'
+# built by tools/gpgx_atgames.py: the same core acting like an AtGames handheld
+ATGAMES_CORE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            'build', 'cores', 'atgames.so')
 
 RETRO_ENVIRONMENT_GET_CAN_DUPE = 3
 RETRO_ENVIRONMENT_SET_PIXEL_FORMAT = 10
@@ -52,8 +55,8 @@ STATE = C.CFUNCTYPE(C.c_int16, C.c_uint, C.c_uint, C.c_uint, C.c_uint)
 
 
 class MD:
-    def __init__(self, rom_path, workdir=None):
-        self.lib = C.CDLL(CORE)
+    def __init__(self, rom_path, workdir=None, core=CORE):
+        self.lib = C.CDLL(core)
         self.held = set()
         self.pixfmt = 0
         self.frame = None
@@ -143,7 +146,7 @@ def write_png(path, rows, w, h):
 def main():
     args = sys.argv[1:]
     rom, frames = args[0], int(args[1])
-    shots, rams, script = {}, {}, {}
+    shots, rams, script, core = {}, {}, {}, CORE
     i = 2
     while i < len(args):
         if args[i] == '--shot':
@@ -152,13 +155,15 @@ def main():
         elif args[i] == '--ram':
             f, p = args[i + 1].split(':', 1)
             rams[int(f)] = p
+        elif args[i] == '--core':
+            core = {'atgames': ATGAMES_CORE}.get(args[i + 1], args[i + 1])
         elif args[i] == '--input':
             for line in open(args[i + 1]):
                 w = line.split()
                 if w and not w[0].startswith('#'):
                     script[int(w[0])] = [] if w[1:] == ['-'] else w[1:]
         i += 2
-    md = MD(rom)
+    md = MD(rom, core=core)
     held = []
     for f in range(frames):
         held = script.get(f, held)

@@ -247,4 +247,10 @@ Requirements carried over from the owner's other Genesis work:
   about half a Mega Drive's and uploads must be prioritised and spread over
   frames; and the status bar split uses line interrupts counted from the
   top of the screen.
+- Testing: `tools/mdharness.py` runs the port headless in the Genesis Plus
+  GX libretro core (Ubuntu's `libretro-genesisplusgx`), and with
+  `--core atgames` in a copy changed to act like an AtGames handheld, built
+  by `tools/gpgx_atgames.py` from Ubuntu's source package (`apt-get source
+  libretro-genesisplusgx`, with deb-src enabled) into `build/cores/`. The
+  port must behave the same on both.
 - Aim: a steady 60 frames a second.
