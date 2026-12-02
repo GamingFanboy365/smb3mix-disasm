@@ -764,7 +764,7 @@ loc_01_A6E1:
 	STA Objects_YHi,X
 loc_01_A6EE:
 	JSR Object_DrawMirrored
-	LDA $0567
+	LDA Player_PipeState
 	BNE loc_01_A732
 	LDY #$00
 	JSR Object_IsOffscreen
@@ -2458,11 +2458,11 @@ loc_01_B43A:
 	LDA $1E
 	CMP #$03
 	BNE loc_01_B452
-	LDA #<sub_30_CE05
+	LDA #<Level_Event544
 	STA FarCall_Target
-	LDA #>sub_30_CE05
+	LDA #>Level_Event544
 	STA FarCall_Target+1
-	LDA #.bank(sub_30_CE05)
+	LDA #.bank(Level_Event544)
 	JMP FarCall_MapC000
 loc_01_B452:
 	LDA World_Current
@@ -3493,11 +3493,11 @@ loc_01_BBEB:
 	LDA $1E
 	CMP #$03
 	BNE loc_01_BC0C
-	LDA #<sub_30_CE05
+	LDA #<Level_Event544
 	STA FarCall_Target
-	LDA #>sub_30_CE05
+	LDA #>Level_Event544
 	STA FarCall_Target+1
-	LDA #.bank(sub_30_CE05)
+	LDA #.bank(Level_Event544)
 	JMP FarCall_MapC000
 loc_01_BC0C:
 	LDA World_Current

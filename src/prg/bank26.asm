@@ -3,7 +3,7 @@
 
 .segment "PRG26"
 
-dat_26_A000:
+PPUString26_03:
 	.byte $20, $E6, $05, $F1, $FC, $9D, $9C, $9E, $21, $26, $05, $F2, $FC, $9D, $9C, $9E
 	.byte $21, $66, $05, $F3, $FC, $9D, $9C, $9E, $21, $A6, $05, $F4, $FC, $9D, $9C, $9E
 	.byte $21, $E6, $05, $F5, $FC, $9D, $9C, $9E, $22, $26, $05, $F6, $FC, $9D, $9C, $9E
@@ -11,13 +11,13 @@ dat_26_A000:
 	.byte $21, $14, $02, $F0, $F3, $22, $14, $03, $F1, $FC, $F2, $3F, $00, $20, $0F, $0F
 	.byte $30, $0F, $0F, $0F, $0F, $0F, $0F, $0F, $0F, $0F, $0F, $0F, $0F, $0F, $0F, $16
 	.byte $30, $0F, $0F, $0F, $30, $0F, $0F, $0F, $30, $0F, $0F, $0F, $30, $0F, $00
-dat_26_A06F:
+PPUString26_04:
 	.byte $00
 ; Draws the status bar a piece at a time, StatusBar_Step choosing the piece.
 StatusBar_Update:
 	LDA $03D4
 	BEQ loc_26_A078
-	JSR StatusBar_Update_Sub5
+	JSR StatusBar_Update_Sub3
 loc_26_A078:
 	LDA $05D2
 	BEQ loc_26_A082
@@ -48,7 +48,7 @@ loc_26_A092:
 	LDA $03CE
 	CLC
 	ADC #$01
-	JMP StatusBar_Update_Sub4
+	JMP Palette_SetFlashColor
 loc_26_A0BA:
 	RTS
 StatusBar_Update_Data1:
@@ -335,8 +335,8 @@ StatusBar_Update_Table_04:
 	LDA $03CC
 	AND #$08
 	BNE loc_26_A40C
-	JSR sub_26_B02B
-	JSR sub_26_AFC5
+	JSR StatusBar_DrawWorld
+	JSR StatusBar_DrawPlayer
 	LDX Temp_08
 	LDA $0492
 	STA PPU_Buffer+21,X
@@ -348,14 +348,14 @@ StatusBar_Update_Table_05:
 	LDA $03CC
 	AND #$08
 	BNE loc_26_A43B
-	JSR sub_26_B079
-	JSR sub_26_AF84
+	JSR StatusBar_DrawCharacter
+	JSR StatusBar_DrawLives
 	LDX Temp_08
 	LDA $0494
 	STA PPU_Buffer+8,X
 	LDA $0495
 	STA PPU_Buffer+9,X
-	JSR sub_26_B0F0
+	JSR Score_Add
 	LDX Temp_08
 	LDY #$00
 loc_26_A42F:
@@ -396,7 +396,7 @@ loc_26_A45E:
 	LDA #$00
 	STA StatusBar_Step
 	JMP loc_26_A092
-StatusBar_Update_Sub3:
+Inventory_UseItem_Sub1:
 	LDA #$0C
 	STA $03CC
 	LDA #$03
@@ -438,7 +438,7 @@ loc_26_A4BD:
 	ADC $03CE
 	CLC
 	ADC #$01
-	JSR StatusBar_Update_Sub4
+	JSR Palette_SetFlashColor
 	JMP loc_26_A4E0
 loc_26_A4CD:
 	LDA Pad_PressedNow
@@ -453,11 +453,11 @@ loc_26_A4D3:
 	JMP loc_26_A502
 loc_26_A4E0:
 	JMP loc_26_A78A
-StatusBar_Update_Data12:
+Palette_FlashColors:
 	.byte $16, $16, $2A, $2A, $2A, $16, $2A, $16, $27, $18, $07, $17, $27, $27
-StatusBar_Update_Sub4:
+Palette_SetFlashColor:
 	TAX
-	LDA StatusBar_Update_Data12,X
+	LDA Palette_FlashColors,X
 	STA $07D1
 	LDA #$36
 	STA $07B6
@@ -477,7 +477,7 @@ loc_26_A512:
 	CLC
 	ADC #$01
 	JSR JumpTable_Dispatch
-StatusBar_Update_Sub4_Table1:
+Item_Routines:
 	.word $0000
 	.word loc_26_A576
 	.word loc_26_A576
@@ -485,17 +485,17 @@ StatusBar_Update_Sub4_Table1:
 	.word loc_26_A576
 	.word loc_26_A576
 	.word loc_26_A576
-	.word loc_26_A5EA
-	.word loc_26_A634
-StatusBar_Update_Data13:
+	.word Item_Routines_07
+	.word Item_Routines_08
+StatusBar_Update_Data12:
 	.byte $00, $20, $20, $20, $20, $20, $20, $20, $20
-StatusBar_Update_Data14:
+StatusBar_Update_Data13:
 	.byte $00, $01, $02, $03, $04, $05, $06, $07, $08, $FF
-dat_26_A53E:
+Palette_SetThree_Data1:
 	.byte $16
-dat_26_A53F:
+Palette_SetThree_Data2:
 	.byte $36
-dat_26_A540:
+Palette_SetThree_Data3:
 	.byte $0F, $FF, $27, $36, $16, $FF, $17, $36, $0F, $FF, $21, $31, $02, $FF, $30, $36
 	.byte $0F, $FF, $30, $36, $0F, $FF, $30, $36, $0F, $FF, $16, $36, $0F, $FF, $16, $36
 	.byte $0F, $FF, $1A, $36, $0F, $FF, $16, $36, $0F, $FF, $00, $36, $0F, $FF, $00, $36
@@ -520,12 +520,12 @@ loc_26_A590:
 	ASL A
 loc_26_A592:
 	TAY
-	JSR sub_26_A5D7
+	JSR Palette_SetThree
 	LDA #$06
 	STA $5E
-	LDA StatusBar_Update_Data13,X
+	LDA StatusBar_Update_Data12,X
 	STA Sound_RequestSFX
-	LDA StatusBar_Update_Data14,X
+	LDA StatusBar_Update_Data13,X
 	LDX Player_Current
 	STA $03DA
 	CMP #$07
@@ -543,65 +543,66 @@ loc_26_A5B6:
 	STA Player_InAir
 	LDA Objects_XHi+3,X
 	STA Objects_Collision
-sub_26_A5C6:
+; Takes one of the chosen item ($7C2D + $03D0 + $03CE) and redraws.
+Inventory_UseItem:
 	LDA $03D0
 	CLC
 	ADC $03CE
 	TAX
 	DEC $7C2D,X
-	JSR StatusBar_Update_Sub3
+	JSR Inventory_UseItem_Sub1
 	JMP loc_26_A78A
-sub_26_A5D7:
-	LDA dat_26_A53E,Y
+Palette_SetThree:
+	LDA Palette_SetThree_Data1,Y
 	STA $07C4
-	LDA dat_26_A53F,Y
+	LDA Palette_SetThree_Data2,Y
 	STA $07C5
-	LDA dat_26_A540,Y
+	LDA Palette_SetThree_Data3,Y
 	STA $07C6
 	RTS
-loc_26_A5EA:
+Item_Routines_07:
 	INC $03D9
 	LDA Sound_RequestSFX
 	ORA #$20
 	STA Sound_RequestSFX
-	JSR sub_26_A5C6
+	JSR Inventory_UseItem
 	JMP loc_26_A45E
 ; No caller found.
-sub_26_A5FB:
+Unused_26_A5FB:
 	LDA $7975
-	BEQ sub_26_A609
+	BEQ Inventory_UseItemA
 loc_26_A600:
 	LDA Sound_RequestSFX6
 	ORA #$80
 	STA Sound_RequestSFX6
 	RTS
 ; No caller found.
-sub_26_A609:
+Inventory_UseItemA:
 	INC $7975
 	LDA Sound_RequestSFX
 	ORA #$80
 	STA Sound_RequestSFX
-	JSR sub_26_A5C6
+	JSR Inventory_UseItem
 	JMP loc_26_A45E
 ; No caller found.
-sub_26_A61A:
+Inventory_UseItemB:
 	LDA #$02
 	STA $049F
 	LDA #$0C
 	STA Music_Request
-	JSR sub_26_A5C6
+	JSR Inventory_UseItem
 	JMP loc_26_A45E
-StatusBar_Update_Data15:
+StatusBar_Update_Data14:
 	.byte $45, $46
-StatusBar_Update_Data16:
+StatusBar_Update_Data15:
 	.byte $FE, $FE
-StatusBar_Update_Data17:
+StatusBar_Update_Data16:
 	.byte $E1, $FE
-StatusBar_Update_Data18:
+StatusBar_Update_Data17:
 	.byte $FE, $C0
-StatusBar_Update_Data19:
+StatusBar_Update_Data18:
 	.byte $E1, $C0
-loc_26_A634:
+Item_Routines_08:
 	LDA #$03
 	STA Temp_00
 loc_26_A638:
@@ -619,7 +620,7 @@ loc_26_A64B:
 	LSR Temp_01
 	PHA
 	TAX
-	LDA StatusBar_Update_Data15,X
+	LDA StatusBar_Update_Data14,X
 	STA (TileMem_Ptr),Y
 	TYA
 	ASL A
@@ -662,13 +663,13 @@ loc_26_A677:
 	LDA #$82
 	STA PPU_Buffer+2,Y
 	STA PPU_Buffer+7,Y
-	LDA StatusBar_Update_Data16,X
+	LDA StatusBar_Update_Data15,X
 	STA PPU_Buffer+3,Y
-	LDA StatusBar_Update_Data17,X
+	LDA StatusBar_Update_Data16,X
 	STA PPU_Buffer+4,Y
-	LDA StatusBar_Update_Data18,X
+	LDA StatusBar_Update_Data17,X
 	STA PPU_Buffer+8,Y
-	LDA StatusBar_Update_Data19,X
+	LDA StatusBar_Update_Data18,X
 	STA PPU_Buffer+9,Y
 	LDA #$00
 	STA PPU_Buffer+10,Y
@@ -681,14 +682,14 @@ loc_26_A677:
 	STA Sound_RequestSFX
 	LDA #$14
 	STA $03D4
-	JSR StatusBar_Update_Sub5
-	JMP sub_26_A5C6
+	JSR StatusBar_Update_Sub3
+	JMP Inventory_UseItem
 	.byte $00, $F0
-StatusBar_Update_Data20:
+StatusBar_Update_Data19:
 	.byte $2B
-StatusBar_Update_Data21:
+StatusBar_Update_Data20:
 	.byte $3D, $2B, $39, $2B, $35, $2B, $31, $2D, $2F, $2D, $2F
-StatusBar_Update_Sub5:
+StatusBar_Update_Sub3:
 	LDA Player_InAir
 	SEC
 	SBC #$08
@@ -735,12 +736,12 @@ loc_26_A716:
 	AND #$1C
 	LSR A
 	TAY
-	LDA StatusBar_Update_Data20,Y
+	LDA StatusBar_Update_Data19,Y
 	STA Sprite_RAM+97
 	STA Sprite_RAM+109
 	STA Sprite_RAM+113
 	STA Sprite_RAM+125
-	LDA StatusBar_Update_Data21,Y
+	LDA StatusBar_Update_Data20,Y
 	STA Sprite_RAM+101
 	STA Sprite_RAM+105
 	STA Sprite_RAM+117
@@ -751,9 +752,9 @@ loc_26_A716:
 	JMP loc_26_A45E
 loc_26_A777:
 	RTS
-StatusBar_Update_Data22:
+StatusBar_Update_Sub3_Data1:
 	.byte $01
-StatusBar_Update_Data23:
+StatusBar_Update_Sub3_Data2:
 	.byte $01, $85, $85, $87, $87, $9D, $9F, $81, $81, $83, $83, $8B, $8B, $A9, $A9, $99
 	.byte $9B
 loc_26_A78A:
@@ -779,9 +780,9 @@ loc_26_A798:
 	TXA
 	ASL A
 	TAX
-	LDA StatusBar_Update_Data22,X
+	LDA StatusBar_Update_Sub3_Data1,X
 	STA Sprite_RAM+1
-	LDA StatusBar_Update_Data23,X
+	LDA StatusBar_Update_Sub3_Data2,X
 	STA Sprite_RAM+5
 	LDA Sprite_RAM+1
 	CMP Sprite_RAM+5
@@ -796,14 +797,14 @@ loc_26_A7D0:
 	ADC #$08
 	STA Sprite_RAM+7
 	RTS
-dat_26_A7DD:
+Item_Lookup_Data1:
 	.byte $20, $30, $40, $50, $60, $70, $80
 ; No caller found.
-sub_26_A7E4:
+Item_Lookup:
 	LDY #$06
 	LDA Temp_00
 loc_26_A7E8:
-	CMP dat_26_A7DD,Y
+	CMP Item_Lookup_Data1,Y
 	BEQ loc_26_A7F2
 	DEY
 	BPL loc_26_A7E8
@@ -843,10 +844,10 @@ Level_SwitchArea_Data4:
 Level_SwitchArea_Data5:
 	.byte $0E, $0E, $0E, $0E, $0E, $0E, $0E, $0E
 loc_26_A83A:
-	JSR sub_26_AB53
+	JSR Palette_Apply
 loc_26_A83D:
 	JSR DrawPPUStringNow
-	JSR sub_26_AB5D
+	JSR Palette_Fade
 	LDA $0402
 	BNE loc_26_A83D
 	LDA #$18
@@ -1163,7 +1164,8 @@ Level_SwitchArea_Table_05:
 	LDA #$07
 	STA Level_Tileset
 	JMP loc_26_AA2C
-sub_26_AAD6:
+; Queues the 32 colours at $7C43 for the NMI (carry set: as they are; clear: darkened by $30).
+Palette_QueueAll:
 	CLC
 loc_26_AAD7:
 	LDA #$3F
@@ -1194,7 +1196,7 @@ loc_26_AAF8:
 	LDA #$06
 	STA $5E
 	RTS
-sub_26_AB0F:
+Palette_FadeStep:
 	LDA $0401
 	BEQ loc_26_AB17
 	DEC $0401
@@ -1232,14 +1234,14 @@ loc_26_AB4D:
 	LDA #$00
 	STA $0400
 	RTS
-sub_26_AB53:
+Palette_Apply:
 	LDA $0403
 	BNE loc_26_AB5C
 	SEC
 	JMP loc_26_AAD7
 loc_26_AB5C:
 	RTS
-sub_26_AB5D:
+Palette_Fade:
 	LDA $0403
 	BNE loc_26_AB93
 	LDA $0401
@@ -1273,8 +1275,8 @@ loc_26_AB93:
 	STA $0400
 	STA $0403
 	RTS
-sub_26_AB9C:
-	JSR sub_26_AAD6
+Palette_LoadAndReset:
+	JSR Palette_QueueAll
 	LDA #$00
 	STA PPUADDR
 	STA PPUADDR
@@ -1308,12 +1310,12 @@ loc_26_ABDD:
 	STA CHRBank_Regs+1
 loc_26_ABE6:
 	JSR DrawPPUStringNow
-	JSR sub_26_AB0F
+	JSR Palette_FadeStep
 	LDA $0402
 	BNE loc_26_ABE6
 	RTS
-sub_26_ABF2:
-	JSR sub_26_AB53
+Palette_ApplyWait:
+	JSR Palette_Apply
 loc_26_ABF5:
 	LDA PPUSTATUS
 	AND #$80
@@ -1325,7 +1327,7 @@ loc_26_ABF5:
 	STA $16
 loc_26_AC07:
 	JSR DrawPPUStringNow
-	JSR sub_26_AB5D
+	JSR Palette_Fade
 	LDA $0402
 	BNE loc_26_AC07
 	RTS
@@ -1669,7 +1671,7 @@ loc_26_AECF:
 	STA Objects_Var3,X
 loc_26_AEE4:
 	RTS
-sub_26_AEE5:
+StatusBar_DrawMeter:
 	LDA Level_Tileset
 	BEQ loc_26_AF38
 	CMP #$10
@@ -1714,7 +1716,7 @@ loc_26_AF3A:
 	BPL loc_26_AF3A
 	RTS
 ; No caller found.
-sub_26_AF46:
+Unused_26_AF46:
 	LDX PPU_BufferLen
 	LDA #$2B
 	LDY Level_IsVertical
@@ -1742,7 +1744,7 @@ loc_26_AF52:
 	ADC #$06
 	STA PPU_BufferLen
 	RTS
-sub_26_AF84:
+StatusBar_DrawLives:
 	LDA $F1
 	CMP #$04
 	BEQ loc_26_AF96
@@ -1780,7 +1782,7 @@ loc_26_AFBE:
 	ADC #$F0
 	STA $0494
 	RTS
-sub_26_AFC5:
+StatusBar_DrawPlayer:
 	LDA #$0F
 	LDX Player_Current
 	BEQ loc_26_AFCF
@@ -1835,7 +1837,7 @@ loc_26_B01F:
 	LDA #$00
 	STA $03D3
 	RTS
-sub_26_B02B:
+StatusBar_DrawWorld:
 	LDX World_Current
 	LDY PPU_BufferLen
 	CPX #$09
@@ -1873,9 +1875,9 @@ loc_26_B05B:
 	ADC #$04
 	STA PPU_BufferLen
 	RTS
-dat_26_B073:
+StatusBar_DrawCharacter_Data1:
 	.byte $74, $75, $76, $77, $60, $61
-sub_26_B079:
+StatusBar_DrawCharacter:
 	LDA Player_Current
 	TAX
 	LDA Player_Character,X
@@ -1889,7 +1891,7 @@ loc_26_B086:
 	STA Temp_0E
 	LDY PPU_BufferLen
 loc_26_B08F:
-	LDA dat_26_B073,X
+	LDA StatusBar_DrawCharacter_Data1,X
 	STA PPU_Buffer+3,Y
 	INX
 	INY
@@ -1921,17 +1923,18 @@ loc_26_B0B9:
 	ADC #$05
 	STA PPU_BufferLen
 	RTS
-dat_26_B0D1:
+Unused_26_B180_Data1:
 	.byte $2B, $48, $06, $00, $00, $00, $00, $00, $00, $00
-dat_26_B0DB:
+Score_Add_Data1:
 	.byte $00, $00, $00, $00, $00, $01
-dat_26_B0E1:
+Score_Add_Data2:
 	.byte $00, $00, $00, $03, $27, $86
-dat_26_B0E7:
+Score_Add_Data3:
 	.byte $01, $0A, $64, $E8, $10, $A0
-dat_26_B0ED:
+Score_Add_Data4:
 	.byte $0F, $42, $3F
-sub_26_B0F0:
+; Adds $0681/$0682 to the score at $0716/$0717.
+Score_Add:
 	LDA $0717
 	CLC
 	ADC $0681
@@ -1950,13 +1953,13 @@ sub_26_B0F0:
 loc_26_B115:
 	LDA Temp_00
 	SEC
-	SBC dat_26_B0E7,X
+	SBC Score_Add_Data3,X
 	STA Temp_00
 	LDA Temp_01
-	SBC dat_26_B0E1,X
+	SBC Score_Add_Data2,X
 	STA Temp_01
 	LDA Temp_02
-	SBC dat_26_B0DB,X
+	SBC Score_Add_Data1,X
 	STA Temp_02
 	BCC loc_26_B133
 	INC $0683
@@ -1964,13 +1967,13 @@ loc_26_B115:
 loc_26_B133:
 	LDA Temp_00
 	CLC
-	ADC dat_26_B0E7,X
+	ADC Score_Add_Data3,X
 	STA Temp_00
 	LDA Temp_01
-	ADC dat_26_B0E1,X
+	ADC Score_Add_Data2,X
 	STA Temp_01
 	LDA Temp_02
-	ADC dat_26_B0DB,X
+	ADC Score_Add_Data1,X
 	STA Temp_02
 	LDA $0683
 	CLC
@@ -1986,7 +1989,7 @@ loc_26_B133:
 	BCC loc_26_B177
 	LDX #$02
 loc_26_B164:
-	LDA dat_26_B0ED,X
+	LDA Score_Add_Data4,X
 	STA $0715,X
 	DEX
 	BPL loc_26_B164
@@ -2002,11 +2005,11 @@ loc_26_B177:
 	STA $0682
 	RTS
 ; No caller found.
-sub_26_B180:
+Unused_26_B180:
 	LDX PPU_BufferLen
 	LDY #$00
 loc_26_B185:
-	LDA dat_26_B0D1,Y
+	LDA Unused_26_B180_Data1,Y
 	STA PPU_Buffer,X
 	INX
 	INY
@@ -2042,7 +2045,7 @@ loc_26_B1BD:
 	STA PPU_BufferLen
 	RTS
 	.byte $2B, $28, $08, $EF, $EF, $EF, $EF, $EF, $EF, $3C, $3D, $00
-sub_26_B1D1:
+StatusBar_DrawPart1:
 	LDA Level_Tileset
 	BNE loc_26_B1D9
 	JMP loc_26_B216
@@ -2142,7 +2145,8 @@ loc_26_B268:
 	STA $0491
 loc_26_B290:
 	RTS
-sub_26_B291:
+; In the NMI: writes the PPU update strings at ($69) until a $00.
+PPU_DrawStrings:
 	LDY #$00
 	LDA ($69),Y
 	BEQ loc_26_B290
@@ -2187,8 +2191,8 @@ loc_26_B2C2:
 	LDA $6A
 	ADC #$00
 	STA $6A
-	JMP sub_26_B291
-sub_26_B2DA:
+	JMP PPU_DrawStrings
+PPU_DrawQueuedColumn:
 	LDA PPUSTATUS
 	LDA $0379
 	BEQ loc_26_B352
@@ -2271,7 +2275,7 @@ loc_26_B382:
 	STA $03B1
 loc_26_B38C:
 	RTS
-sub_26_B38D:
+PPU_DrawQueuedRow:
 	LDA PPUSTATUS
 	LDA $0379
 	BEQ loc_26_B3BB
@@ -2338,16 +2342,16 @@ NMI_SharedSub1:
 	LDA #$00
 	STA $036C
 	RTS
-dat_26_B426:
+StatusBar_DrawAll_Data1:
 	.byte $2B, $28, $0C, $EF, $EF, $EF, $EF, $EF, $EF, $AE, $AF, $FE, $EC, $F0, $F0, $2B
 	.byte $45, $0F, $FE, $F0, $FE, $F0, $F0, $F0, $F0, $F0, $F0, $F0, $FE, $ED, $F0, $F0
 	.byte $F0, $00
-sub_26_B448:
-	JSR sub_26_B1D1
-	JSR sub_26_AFC5
-	JSR sub_26_AF84
-	JSR sub_26_B0F0
-	JSR sub_26_AEE5
+StatusBar_DrawAll:
+	JSR StatusBar_DrawPart1
+	JSR StatusBar_DrawPlayer
+	JSR StatusBar_DrawLives
+	JSR Score_Add
+	JSR StatusBar_DrawMeter
 	LDX #$00
 	LDY PPU_BufferLen
 	BEQ loc_26_B464
@@ -2364,7 +2368,7 @@ loc_26_B464:
 	STA $5E
 	RTS
 loc_26_B478:
-	LDA dat_26_B426,X
+	LDA StatusBar_DrawAll_Data1,X
 	STA PPU_Buffer,Y
 	INY
 	INX

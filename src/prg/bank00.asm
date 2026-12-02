@@ -1656,7 +1656,7 @@ loc_00_CF51:
 loc_00_CF58:
 	JMP loc_00_D018
 Objects_SharedSub11:
-	LDA $0567
+	LDA Player_PipeState
 	BNE loc_00_CF58
 	LDA Sound_RequestSFX1
 	ORA #$08
@@ -1753,7 +1753,7 @@ loc_00_D011:
 loc_00_D018:
 	LDA #$01
 	STA $0684
-	LDA $0567
+	LDA Player_PipeState
 	BEQ loc_00_D026
 	LDY #$0A
 	BNE loc_00_D043
@@ -1833,7 +1833,7 @@ loc_00_D09B:
 	JSR Objects_SharedSub23
 	BCC loc_00_D0DD
 	LDA Objects_Timer2,X
-	ORA $0567
+	ORA Player_PipeState
 	BNE loc_00_D0DD
 	LDA Sound_RequestSFX1
 	ORA #$08

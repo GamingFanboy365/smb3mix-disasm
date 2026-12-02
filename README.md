@@ -9,9 +9,13 @@ game there (for example with FamiDrive-MD) makes a ROM well over the console's
 and data fully understood, a port can translate only the code, keep the data
 compact, drop the MMC3 banking and draw with the Genesis VDP directly.
 
-**Status: work in progress.** The source rebuilds the exact ROM, but much of
-it is still unexplored. See [NOTES.md](NOTES.md) for how the work is done and
-what "complete" means here.
+**Status: every byte classified, every routine and table named.** The
+source rebuilds the exact ROM, and with every bank that can be moved shifted
+by a byte it still plays the same in the test scripts. Many names are
+provisional, though: about 2,000 say whose code a routine or table is (`Obj_29_Sub3`,
+`Objects_SharedSub12`) rather than what it does, objects are known by id, and
+only part of RAM is named. See [NOTES.md](NOTES.md) for how the work is done,
+what "complete" means here, and what is left to make the names better.
 
 ## Progress
 
@@ -23,7 +27,7 @@ Lookup tables are counted from their label to the next label (at most 256
 bytes), since only their start is known for certain; they are listed apart.
 
 <!-- progress:start (written by tools/disasm.py; do not edit by hand) -->
-**Overall: 99.0%** (70% weight on mapped bytes, 30% on named labels)
+**Overall: 100.0%** (70% weight on mapped bytes, 30% on named labels)
 
 | Measure | Done | Of | % |
 |---|---:|---:|---:|
@@ -31,8 +35,8 @@ bytes), since only their start is known for certain; they are listed apart.
 | ...of which traced code | 140,994 | | |
 | ...of which free space ($FF fill) | 196,906 | | |
 | ...of which lookup tables (read as table,X/Y; end taken at the next label) | 13,956 | | |
-| Routines and tables with real names (branch targets inside routines not counted) | 5,219 | 5,388 | 96.8% |
-| RAM addresses named | 150 | | |
+| Routines and tables with real names (branch targets inside routines not counted) | 5,395 | 5,395 | 100.0% |
+| RAM addresses named | 151 | | |
 
 Mapped bytes by bank:
 

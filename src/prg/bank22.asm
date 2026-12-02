@@ -65,23 +65,23 @@ loc_22_C40E:
 	BNE loc_22_C40E
 	JMP loc_62_9644
 Bonus_Layouts:
-	.word dat_22_C429
-	.word dat_22_C442
-	.word dat_22_C458
-	.word dat_22_C471
-	.word dat_22_C47B
-dat_22_C429:
+	.word Bonus_Layout0
+	.word Bonus_Layout1
+	.word Bonus_Layout2
+	.word Bonus_Layout3
+	.word Bonus_Layout4
+Bonus_Layout0:
 	.byte $00, $00, $00, $00, $00, $00, $09, $0F, $C0, $11, $01, $05, $10, $00, $02, $14
 	.byte $02, $00, $16, $05, $04, $18, $01, $1D, $FF
-dat_22_C442:
+Bonus_Layout1:
 	.byte $00, $00, $00, $00, $00, $00, $09, $0F, $00, $11, $01, $05, $10, $00, $02, $14
 	.byte $02, $00, $18, $01, $1D, $FF
-dat_22_C458:
+Bonus_Layout2:
 	.byte $00, $00, $00, $00, $00, $00, $09, $0F, $00, $11, $01, $05, $10, $00, $02, $14
 	.byte $01, $00, $16, $07, $06, $18, $01, $1D, $FF
-dat_22_C471:
+Bonus_Layout3:
 	.byte $00, $00, $00, $00, $00, $00, $09, $0F, $00, $FF
-dat_22_C47B:
+Bonus_Layout4:
 	.byte $00, $00, $00, $00, $00, $00, $09, $0F, $00, $FF
 LevelGen_B22_Variable:
 	LDA LevelGen_Param
@@ -1262,7 +1262,7 @@ NMI_Mode40:
 	STA $69
 	LDA NMI_Mode40_Data2,X
 	STA $6A
-	JSR sub_26_B291
+	JSR PPU_DrawStrings
 	LDA #$00
 	STA $5E
 	STA PPU_BufferLen
@@ -1330,7 +1330,7 @@ loc_22_D036:
 	STA MMC3_BANK_SELECT
 	LDA #$1A
 	STA MMC3_BANK_DATA
-	JSR sub_26_B448
+	JSR StatusBar_DrawAll
 	LDA #$47
 	STA MMC3_BANK_SELECT
 	LDA #$1C
@@ -1640,7 +1640,7 @@ loc_22_D2FF:
 	LDA Objects_Var4+6
 	BNE loc_22_D30A
 	INC Objects_Var4+6
-	JMP sub_26_AB53
+	JMP Palette_Apply
 loc_22_D30A:
 	JSR LevelGen_F07_B22_Sub3
 	LDA $0402

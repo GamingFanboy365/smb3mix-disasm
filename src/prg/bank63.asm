@@ -681,22 +681,22 @@ loc_63_E77E:
 Sound_EnvelopePtrs:
 Sound_EnvelopeValue_Data1 = * + 1
 	.word Sound_EnvelopePtrs_00
-	.word dat_28_A3E8
+	.word Envelope_A3E8
 	.word Sound_EnvelopeValue_Data1_01
 	.word Sound_EnvelopeValue_Data1_02
 	.word Sound_EnvelopeValue_Data1_03
 	.word Sound_EnvelopeValue_Data1_04
-	.word dat_28_A3E8
+	.word Envelope_A3E8
 	.word Sound_EnvelopeValue_Data1_06
 Sound_EnvelopePtrsShort:
 Sound_EnvelopeValue_Data2 = * + 1
 	.word Sound_EnvelopePtrsShort_00
-	.word dat_28_A428
+	.word Envelope_A428
 	.word Sound_EnvelopeValue_Data2_01
 	.word Sound_EnvelopeValue_Data2_02
 	.word Sound_EnvelopeValue_Data2_03
 	.word Sound_EnvelopeValue_Data2_04
-	.word dat_28_A428
+	.word Envelope_A428
 	.word Sound_EnvelopeValue_Data2_06
 Sound_EnvelopeValue:
 	PHA
@@ -1096,8 +1096,8 @@ NMI_Gameplay:
 	STA MMC3_BANK_SELECT
 	LDA #$1A
 	STA MMC3_BANK_DATA
-	JSR sub_26_B2DA
-	JSR sub_26_B291
+	JSR PPU_DrawQueuedColumn
+	JSR PPU_DrawStrings
 	JSR NMI_SharedSub1
 	JSR MMC3_RestorePages
 	LDA $5E
@@ -1176,8 +1176,8 @@ NMI_Mode80:
 	STA MMC3_BANK_SELECT
 	LDA #$1A
 	STA MMC3_BANK_DATA
-	JSR sub_26_B38D
-	JSR sub_26_B291
+	JSR PPU_DrawQueuedRow
+	JSR PPU_DrawStrings
 	JSR NMI_SharedSub1
 	JSR MMC3_RestorePages
 	LDA $5E
@@ -1275,8 +1275,8 @@ NMI_Mode60:
 	STA MMC3_BANK_SELECT
 	LDA #$1A
 	STA MMC3_BANK_DATA
-	JSR sub_26_B2DA
-	JSR sub_26_B291
+	JSR PPU_DrawQueuedColumn
+	JSR PPU_DrawStrings
 	JSR NMI_SharedSub1
 	JSR MMC3_RestorePages
 	LDA $5E
@@ -1342,7 +1342,7 @@ NMI_TitleScreen:
 	STA MMC3_BANK_SELECT
 	LDA #$1A
 	STA MMC3_BANK_DATA
-	JSR sub_26_B291
+	JSR PPU_DrawStrings
 	LDA $5E
 	BNE loc_63_F73C
 	LDA #$00
@@ -1959,11 +1959,11 @@ MMC3_RestorePages:
 	LDA Page_A000
 	STA MMC3_BANK_DATA
 	RTS
-Player_Update_Data70:
+Player_Update_Data62:
 	.byte $00
 Objects_Update_Data21:
 	.byte $00, $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E
-Player_Update_Data71:
+Player_Update_Data63:
 	.byte $00
 Objects_Update_Data22:
 	.byte $F0, $E0, $D0, $C0, $B0, $A0, $90, $80, $70, $60, $50, $40, $30, $20, $10
@@ -1991,7 +1991,7 @@ loc_63_FCB9:
 	DEC Temp_01
 	BPL loc_63_FCB9
 	RTS
-Player_Update_Sub49:
+Player_Update_Sub47:
 	TAY
 	LDA #$01
 	STA Player_Cards,Y

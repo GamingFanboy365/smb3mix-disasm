@@ -566,11 +566,11 @@ loc_02_A5C7:
 	PHA
 	TYA
 	PHA
-	LDA #<sub_26_B02B
+	LDA #<StatusBar_DrawWorld
 	STA FarCall_Target
-	LDA #>sub_26_B02B
+	LDA #>StatusBar_DrawWorld
 	STA FarCall_Target+1
-	LDA #.bank(sub_26_B02B)
+	LDA #.bank(StatusBar_DrawWorld)
 	JSR FarCall_MapA000
 	PLA
 	TAY

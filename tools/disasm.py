@@ -1584,7 +1584,14 @@ def progress(t, cfg, prg, writer):
     # the goal is a name for every routine, table and variable.
     total_labels = sum(1 for b, v in t.labels.items() for a in v
                        if (b, a) in cfg.names or not writer.label_of(b, a).startswith('loc_'))
-    named = sum(1 for (b, a) in writer.names if (b, a) in cfg.names and a in t.labels.get(b, {}))
+    # a label counts as named when the source writes it with a real name
+    # (its own, or an offset from a named label such as Table+1)
+    gen = re.compile(r'(sub|loc|dat)_\d\d_[0-9A-F]{4}')
+    named = sum(1 for b, v in t.labels.items() for a in v
+                if ((b, a) in cfg.names or not writer.label_of(b, a).startswith('loc_'))
+                and not gen.match(writer.label_of(b, a)))
+    t.unnamed_counted = sorted((b, a, writer.label_of(b, a)) for b, v in t.labels.items() for a in v
+                               if not writer.label_of(b, a).startswith('loc_') and gen.match(writer.label_of(b, a)))
     named_ram = len(cfg.ram)
     return dict(mapped=mapped, total=NBANKS * BANK_SIZE, code=code, free=free, tables=tables,
                 labels=total_labels, named=named, ram_named=named_ram, per_bank=per_bank,
@@ -2034,6 +2041,9 @@ def main():
                     i = j
             for n, b, s0, e0 in sorted(runs, key=lambda r: (-r[0], r[1], r[2])):
                 f.write(f'  {b:2d} {s0:04X}-{e0:04X}: {n}\n')
+            f.write('\nroutines and tables still without a real name:\n')
+            for b, a, n in getattr(t, 'unnamed_counted', []):
+                f.write(f'  bank {b} {a:04X}: {n}\n')
             f.write('\nunnamed routines by the tables only they read (naming one names those too):\n')
             for g, (b, a) in getattr(t, 'name_gain', [])[:60]:
                 if g:

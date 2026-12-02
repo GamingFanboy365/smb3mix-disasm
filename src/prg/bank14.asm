@@ -2820,14 +2820,14 @@ loc_14_D889:
 	CMP #$FF
 	BNE loc_14_D889
 	RTS
-; No caller found.
-sub_14_D89A:
+; Requests song $0E and then loops forever (nothing calls it).
+Unused_14_D89A:
 	LDA #$0E
 	STA Music_Request
 loc_14_D89F:
 	JMP loc_14_D89F
 ; No caller found.
-sub_14_D8A2:
+Return_14_D8A2:
 	RTS
 LevelGen_SharedData30:
 	.byte $80, $02, $86, $C0, $00
@@ -2952,7 +2952,7 @@ LevelGen_F30_B13_Data1_58:
 	.byte $A9, $AB, $AB, $AB, $AB, $AB
 LevelGen_F30_B13_Data1_03:
 	.byte $33, $A8, $A8, $A0
-dat_14_D952:
+LevelGen_ColumnA:
 	.byte $86, $86, $9A, $A6
 LevelGen_F30_B13_Data1_62:
 	.byte $86, $86, $A7, $AC
@@ -2968,7 +2968,7 @@ LevelGen_F30_B13_Data1_72:
 	.byte $86, $9D, $AB, $AB, $AB, $AB
 LevelGen_F30_B13_Data1_05:
 	.byte $26, $AB, $AB, $AB, $AB, $A0
-dat_14_D97C:
+LevelGen_ColumnB:
 	.byte $26, $AB, $AB, $AB, $AB, $AB
 LevelGen_F30_B13_Data1_08:
 	.byte $26, $AB, $AB, $AB, $AB, $A1
@@ -3048,7 +3048,7 @@ LevelGen_F30_B13_Data1_39:
 LevelGen_F30_B13_Data1_37:
 	.byte $9E, $AB, $A2
 	.byte $86, $86, $86
-dat_14_D9E4:
+LevelGen_ColumnC:
 	.byte $9A, $AB, $AB, $AB, $AB, $AB
 LevelGen_F30_B13_Data1_3F:
 	.byte $A7, $A2
@@ -3082,15 +3082,15 @@ LevelGen_F30_B13_Data1_46:
 	.byte $A9, $A5
 LevelGen_F30_B13_Data1_4E:
 	.byte $86, $86, $86, $86, $9F, $BF
-dat_14_DA2E:
+LevelGen_ColumnD:
 	.byte $86, $86
 LevelGen_F30_B13_Data1_73:
 	.byte $86, $F7, $F8, $AB, $AB, $AB
-dat_14_DA36:
+LevelGen_ColumnE:
 	.byte $86, $86
-dat_14_DA38:
+LevelGen_ColumnF:
 	.byte $86, $C2, $C3, $E3, $AB, $AB
-dat_14_DA3E:
+LevelGen_ColumnG:
 	.byte $86, $86
 LevelGen_F30_B13_Data1_79:
 	.byte $86, $F5, $F6, $AB, $AB, $AB
@@ -3107,8 +3107,8 @@ LevelGen_F30_B13_Data1 = * + 1
 	.word LevelGen_F30_B13_Data1_03
 	.word LevelGen_F30_B13_Data1_04
 	.word LevelGen_F30_B13_Data1_05
-	.word dat_14_D97C
-	.word dat_14_D97C
+	.word LevelGen_ColumnB
+	.word LevelGen_ColumnB
 	.word LevelGen_F30_B13_Data1_08
 	.word LevelGen_F30_B13_Data1_09
 	.word LevelGen_F30_B13_Data1_0A
@@ -3132,14 +3132,14 @@ LevelGen_F30_B13_Data1 = * + 1
 	.word LevelGen_F30_B13_Data1_1C
 	.word LevelGen_F30_B13_Data1_1D
 	.word LevelGen_F30_B13_Data1_1E
-	.word dat_14_D952
-	.word dat_14_D952
-	.word dat_14_D952
-	.word dat_14_D952
-	.word dat_14_D952
-	.word dat_14_D952
-	.word dat_14_D952
-	.word dat_14_D952
+	.word LevelGen_ColumnA
+	.word LevelGen_ColumnA
+	.word LevelGen_ColumnA
+	.word LevelGen_ColumnA
+	.word LevelGen_ColumnA
+	.word LevelGen_ColumnA
+	.word LevelGen_ColumnA
+	.word LevelGen_ColumnA
 	.word LevelGen_F30_B13_Data1_14+1
 	.word LevelGen_F30_B13_Data1_14+1
 	.word LevelGen_F30_B13_Data1_14+1
@@ -3187,8 +3187,8 @@ LevelGen_F30_B13_Data1 = * + 1
 	.word LevelGen_F30_B13_Data1_53
 	.word LevelGen_F30_B13_Data1_54
 	.word LevelGen_F30_B13_Data1_55
-	.word dat_14_D9E4
-	.word dat_14_D9E4
+	.word LevelGen_ColumnC
+	.word LevelGen_ColumnC
 	.word LevelGen_F30_B13_Data1_58
 	.word LevelGen_F30_B13_Data1_59
 	.word LevelGen_F30_B13_Data1_5A
@@ -3204,29 +3204,29 @@ LevelGen_F30_B13_Data1 = * + 1
 	.word LevelGen_F30_B13_Data1_14+1
 	.word LevelGen_F30_B13_Data1_14+1
 	.word LevelGen_F30_B13_Data1_14+1
-	.word dat_14_DA2E
-	.word dat_14_DA36
-	.word dat_14_DA3E
+	.word LevelGen_ColumnD
+	.word LevelGen_ColumnE
+	.word LevelGen_ColumnG
 	.word LevelGen_F30_B13_Data1_37+3
-	.word dat_14_DA2E
-	.word dat_14_DA36
-	.word dat_14_DA3E
+	.word LevelGen_ColumnD
+	.word LevelGen_ColumnE
+	.word LevelGen_ColumnG
 	.word LevelGen_F30_B13_Data1_37+3
-	.word dat_14_DA2E
-	.word dat_14_DA36
+	.word LevelGen_ColumnD
+	.word LevelGen_ColumnE
 	.word LevelGen_F30_B13_Data1_71
 	.word LevelGen_F30_B13_Data1_72
 	.word LevelGen_F30_B13_Data1_73
-	.word dat_14_DA38
+	.word LevelGen_ColumnF
 	.word LevelGen_F30_B13_Data1_75
-	.word dat_14_D9E4
+	.word LevelGen_ColumnC
 	.word LevelGen_F30_B13_Data1_77
-	.word dat_14_DA38
+	.word LevelGen_ColumnF
 	.word LevelGen_F30_B13_Data1_79
 	.word LevelGen_F30_B13_Data1_7A
 	.word LevelGen_F30_B13_Data1_7B
-	.word dat_14_DA36
-	.word dat_14_DA3E
+	.word LevelGen_ColumnE
+	.word LevelGen_ColumnG
 	.word LevelGen_F30_B13_Data1_37+3
 ; Level generator F30 of bank 13, F31 of bank 13, F32 of bank 13, F33 of bank 13, F34 of bank 13, F35 of bank 13, F36 of bank 13, F37 of bank 13, F38 of bank 13, F39 of bank 13, F3A of bank 13, F3B of bank 13, F3C of bank 13, F3D of bank 13, F3E of bank 13, F3F of bank 13, F30 of bank 16, F31 of bank 16, F32 of bank 16, F33 of bank 16, F34 of bank 16, F35 of bank 16, F36 of bank 16, F37 of bank 16, F38 of bank 16, F39 of bank 16, F3A of bank 16, F3B of bank 16, F3C of bank 16, F3D of bank 16, F3E of bank 16, F3F of bank 16.
 LevelGen_F30_B13:

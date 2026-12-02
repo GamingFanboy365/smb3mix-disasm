@@ -735,7 +735,7 @@ Unused_SetLevelPtrs1:
 	STY $0434
 	LDA Reset_Main_Sub1+3,Y
 	STA Level_LayoutPtr
-	LDA dat_10_C420,Y
+	LDA Unused_Table_10_C420,Y
 	STA Level_LayoutPtr+1
 	LDA #$03
 	STA Map_State
@@ -853,7 +853,7 @@ loc_12_B33D:
 	TAY
 	LDA Reset_Main_Sub1+3,Y
 	STA Level_LayoutPtr
-	LDA dat_10_C420,Y
+	LDA Unused_Table_10_C420,Y
 	STA Level_LayoutPtr+1
 	LDA #$03
 	STA Map_State

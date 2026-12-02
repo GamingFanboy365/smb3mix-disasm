@@ -3,14 +3,14 @@
 
 .segment "PRG10"
 
-dat_10_C000:
+PPUString10_0E:
 	.byte $29, $08, $01, $A0, $29, $09, $4E, $A1, $29, $17, $01, $A2, $29, $28, $C6, $E6
 	.byte $29, $29, $4E, $FE, $29, $37, $C6, $E7, $29, $49, $4E, $FE, $29, $69, $4E, $FE
 	.byte $29, $89, $4E, $FE, $29, $A9, $4E, $FE, $29, $C9, $4E, $FE, $29, $E8, $01, $E3
 	.byte $29, $E9, $4E, $E4, $29, $F7, $01, $E5, $29, $4C, $05, $D8, $F0, $E9, $EC, $EE
 	.byte $29, $AA, $05, $BA, $BC, $E9, $FC, $F0, $29, $B3, $01, $FB, $2B, $D2, $44, $00
 	.byte $2B, $DA, $44, $00, $00
-dat_10_C055:
+PPUString10_11:
 	.byte $29, $18, $01, $A0, $29, $19, $47, $A1, $29, $00, $47, $A1, $29, $07, $01, $A2
 	.byte $29, $38, $C6, $E6, $29, $39, $47, $FE, $29, $20, $47, $FE, $29, $27, $C6, $E7
 	.byte $29, $59, $47, $FE, $29, $40, $47, $FE, $29, $79, $47, $FE, $29, $60, $47, $FE
@@ -19,14 +19,14 @@ dat_10_C055:
 	.byte $29, $E0, $47, $E4, $29, $E7, $01, $E5, $29, $5C, $04, $D8, $F0, $E9, $EC, $29
 	.byte $40, $01, $EE, $29, $BA, $05, $BA, $BC, $E9, $FC, $F0, $29, $A3, $01, $FB, $2B
 	.byte $D0, $42, $00, $2B, $D6, $44, $00, $2B, $DE, $42, $00, $00
-dat_10_C0D1:
+PPUString10_15:
 	.byte $29, $08, $01, $A0, $29, $09, $4E, $A1, $29, $17, $01, $A2, $29, $28, $C6, $E6
 	.byte $29, $29, $4E, $FE, $29, $37, $C6, $E7, $29, $49, $4E, $FE, $29, $69, $4E, $FE
 	.byte $29, $89, $4E, $FE, $29, $A9, $4E, $FE, $29, $C9, $4E, $FE, $29, $E8, $01, $E3
 	.byte $29, $E9, $4E, $E4, $29, $F7, $01, $E5, $29, $6B, $0A, $EB, $BC, $BA, $E8, $FE
 	.byte $F0, $6A, $E8, $E9, $6B, $29, $AF, $08, $ED, $F0, $DB, $EA, $FC, $DB, $DA, $E8
 	.byte $29, $CF, $03, $E8, $DB, $EE, $2B, $D2, $44, $00, $2B, $DA, $44, $00, $00
-dat_10_C130:
+PPUString10_16:
 	.byte $29, $18, $01, $A0, $29, $19, $47, $A1, $29, $00, $47, $A1, $29, $07, $01, $A2
 	.byte $29, $38, $C6, $E6, $29, $39, $47, $FE, $29, $20, $47, $FE, $29, $27, $C6, $E7
 	.byte $29, $59, $47, $FE, $29, $40, $47, $FE, $29, $79, $47, $FE, $29, $60, $47, $FE
@@ -36,19 +36,19 @@ dat_10_C130:
 	.byte $60, $05, $F0, $6A, $E8, $E9, $6B, $29, $A0, $07, $F0, $DB, $EA, $FC, $DB, $DA
 	.byte $E8, $29, $BF, $01, $ED, $29, $C0, $02, $DB, $EE, $29, $DF, $01, $E8, $2B, $D0
 	.byte $42, $00, $2B, $D6, $44, $00, $2B, $DE, $42, $00, $00
-dat_10_C1BB:
+PPUString10_2B:
 	.byte $28, $84, $84, $A0, $E6, $E6, $E3, $28, $85, $56, $A1, $28, $9B, $84, $A2, $E7
 	.byte $E7, $E5, $28, $A5, $16, $FE, $D8, $E8, $EC, $ED, $F0, $BA, $E8, $FE, $EA, $F0
 	.byte $FE, $FD, $EA, $BC, $E9, $FE, $E9, $F0, $BC, $EE, $FE, $28, $C5, $56, $FE, $28
 	.byte $E5, $56, $E4, $2B, $C9, $46, $00, $00
-dat_10_C1F3:
+PPUString10_0F:
 	.byte $29, $08, $01, $A0, $29, $09, $4E, $A1, $29, $17, $01, $A2, $29, $28, $C6, $E6
 	.byte $29, $29, $4E, $FE, $29, $37, $C6, $E7, $29, $49, $4E, $FE, $29, $69, $4E, $FE
 	.byte $29, $89, $4E, $FE, $29, $A9, $4E, $FE, $29, $C9, $4E, $FE, $29, $E8, $01, $E3
 	.byte $29, $E9, $4E, $E4, $29, $F7, $01, $E5, $29, $4C, $05, $D8, $F0, $E9, $EC, $EE
 	.byte $29, $AA, $05, $EC, $DA, $FC, $EB, $FC, $29, $B3, $01, $FB, $2B, $D2, $44, $00
 	.byte $2B, $DA, $44, $00, $00
-dat_10_C248:
+PPUString10_12:
 	.byte $29, $18, $01, $A0, $29, $19, $47, $A1, $29, $00, $47, $A1, $29, $07, $01, $A2
 	.byte $29, $38, $C6, $E6, $29, $39, $47, $FE, $29, $20, $47, $FE, $29, $27, $C6, $E7
 	.byte $29, $59, $47, $FE, $29, $40, $47, $FE, $29, $79, $47, $FE, $29, $60, $47, $FE
@@ -57,14 +57,14 @@ dat_10_C248:
 	.byte $29, $E0, $47, $E4, $29, $E7, $01, $E5, $29, $5C, $04, $D8, $F0, $E9, $EC, $29
 	.byte $40, $01, $EE, $29, $BA, $05, $EC, $DA, $FC, $EB, $FC, $29, $A3, $01, $FB, $2B
 	.byte $D0, $42, $00, $2B, $D6, $44, $00, $2B, $DE, $42, $00, $00
-dat_10_C2C4:
+PPUString10_10:
 	.byte $29, $08, $01, $A0, $29, $09, $4E, $A1, $29, $17, $01, $A2, $29, $28, $C6, $E6
 	.byte $29, $29, $4E, $FE, $29, $37, $C6, $E7, $29, $49, $4E, $FE, $29, $69, $4E, $FE
 	.byte $29, $89, $4E, $FE, $29, $A9, $4E, $FE, $29, $C9, $4E, $FE, $29, $E8, $01, $E3
 	.byte $29, $E9, $4E, $E4, $29, $F7, $01, $E5, $29, $4C, $05, $D8, $F0, $E9, $EC, $EE
 	.byte $29, $AA, $04, $FD, $F0, $BC, $EE, $29, $B3, $01, $FB, $2B, $D2, $44, $00, $2B
 	.byte $DA, $44, $00, $00
-dat_10_C318:
+PPUString10_13:
 	.byte $29, $18, $01, $A0, $29, $19, $47, $A1, $29, $00, $47, $A1, $29, $07, $01, $A2
 	.byte $29, $38, $C6, $E6, $29, $39, $47, $FE, $29, $20, $47, $FE, $29, $27, $C6, $E7
 	.byte $29, $59, $47, $FE, $29, $40, $47, $FE, $29, $79, $47, $FE, $29, $60, $47, $FE
@@ -151,7 +151,7 @@ loc_10_C3F1:
 	RTS
 Reset_Main_Sub1:
 	LDA #$29
-dat_10_C420 = * + 2
+Unused_Table_10_C420 = * + 2
 	STA PPU_Buffer
 	LDA Scroll_X
 	LSR A
@@ -883,11 +883,11 @@ Map_StartMusic_Table_0C:
 	ASL A
 	ASL A
 	TAY
-	LDA #<sub_26_A5D7
+	LDA #<Palette_SetThree
 	STA FarCall_Target
-	LDA #>sub_26_A5D7
+	LDA #>Palette_SetThree
 	STA FarCall_Target+1
-	LDA #.bank(sub_26_A5D7)
+	LDA #.bank(Palette_SetThree)
 	JSR FarCall_MapA000
 loc_10_C9DC:
 	LDA $0711
@@ -1336,7 +1336,7 @@ loc_10_CD9D:
 	LDA #$02
 	STA Sound_RequestSFX1
 loc_10_CDA8:
-	JSR sub_10_D174
+	JSR Map_PointPlayerScreen
 	AND #$C0
 	CLC
 	ROL A
@@ -1442,7 +1442,7 @@ loc_10_CE4E:
 	AND #$1F
 	BNE Map_DrawNextCard
 	JSR Map_CheckCards
-	JSR sub_10_D174
+	JSR Map_PointPlayerScreen
 	CMP #$E6
 	BNE Map_DrawNextCard
 	LDX Player_Current
@@ -1759,7 +1759,7 @@ loc_10_D16A:
 	DEY
 	BPL loc_10_D16A
 	RTS
-sub_10_D174:
+Map_PointPlayerScreen:
 	LDX Player_Current
 	LDA $77,X
 	ASL A
@@ -1795,28 +1795,27 @@ Unused_10_D19E:
 loc_10_D1AB:
 	STA $7D,X
 	RTS
-dat_10_D1AE:
+Map_DirBits:
 	.byte $01, $02, $04, $08, $02, $01, $08, $04
-dat_10_D1B6:
-dat_10_D1B7 = * + 1
-	.word dat_10_D1BE
-	.word dat_10_D1CB
-	.word dat_10_D1D8
-	.word dat_10_D1E5
-dat_10_D1BE:
+Map_TileColumnPtrs:
+	.word Map_TileColumn0
+	.word Map_TileColumn1
+	.word Map_TileColumn2
+	.word Map_TileColumn3
+Map_TileColumn0:
 	.byte $45, $B2, $B3, $AC, $B7, $B8, $DA, $B9, $E6, $39, $6B, $6D, $51
-dat_10_D1CB:
+Map_TileColumn1:
 	.byte $45, $B2, $B3, $AC, $B7, $B8, $DA, $B9, $E6, $39, $6B, $6D, $51
-dat_10_D1D8:
+Map_TileColumn2:
 	.byte $46, $46, $46, $B1, $AA, $AB, $B0, $DB, $BA, $3A, $6C, $6E, $52
-dat_10_D1E5:
+Map_TileColumn3:
 	.byte $46, $46, $46, $B1, $AA, $AB, $B0, $DB, $BA, $3A, $6C, $6E, $52, $B2, $B2, $B1
 	.byte $B1, $00, $00, $01, $01
-dat_10_D1FA:
+Map_DirOffsetY:
 	.byte $00, $00, $10, $F0
-dat_10_D1FE:
+Map_DirOffsetX:
 	.byte $10, $F0, $00, $00
-dat_10_D202:
+Map_DirOffsetXHi:
 	.byte $00, $FF, $00, $00
 Unused_10_CD04_Sub1:
 	LDA Pad_HeldNow
@@ -1846,7 +1845,7 @@ loc_10_D235:
 	LDA Temp_03
 	AND #$0F
 loc_10_D23B:
-	CMP dat_10_D1AE,Y
+	CMP Map_DirBits,Y
 	BEQ loc_10_D244
 	DEY
 	BPL loc_10_D23B
@@ -1863,9 +1862,9 @@ loc_10_D24C:
 	STA Temp_02
 	ASL A
 	TAX
-	LDA dat_10_D1B6,X
+	LDA Map_TileColumnPtrs,X
 	STA Temp_00
-	LDA dat_10_D1B7,X
+	LDA Map_TileColumnPtrs+1,X
 	STA Temp_01
 	JSR Map_TileInDirection
 	LDY #$09
@@ -1895,14 +1894,14 @@ loc_10_D280:
 	LDX Player_Current
 	LDA $75,X
 	CLC
-	ADC dat_10_D1FA,Y
+	ADC Map_DirOffsetY,Y
 	STA Temp_00
 	LDA $79,X
 	CLC
-	ADC dat_10_D1FE,Y
+	ADC Map_DirOffsetX,Y
 	STA Temp_01
 	LDA $77,X
-	ADC dat_10_D202,Y
+	ADC Map_DirOffsetXHi,Y
 	STA Temp_02
 loc_10_D2A3:
 	LDA a:Pad_PressedNow
@@ -2191,9 +2190,8 @@ Map_SharedData16:
 	.byte $00
 Map_SharedData17:
 	.byte $0C, $17, $21, $2E, $3A, $48, $5A
-dat_10_D4D0:
+Map_TileLimits:
 	.byte $63
-dat_10_D4D1:
 	.byte $6C, $7D
 Map_UpdateFromBank12:
 	LDA #$47
@@ -2585,13 +2583,13 @@ loc_10_D776:
 	STY $7DD8
 	CMP #$03
 	BCC loc_10_D7A5
-	LDX dat_10_D4D0
+	LDX Map_TileLimits
 loc_10_D792:
 	LDA $7D4E,X
 	ORA #$20
 	STA $7D4E,X
 	INX
-	CPX dat_10_D4D1
+	CPX Map_TileLimits+1
 	BNE loc_10_D792
 	LDX #$09
 	STX $7C29
@@ -2624,7 +2622,7 @@ Map_CallTileUpdate_Sub1:
 	PHA
 	LDX #$00
 	STX Temp_09
-	LDY dat_10_D4D0
+	LDY Map_TileLimits
 loc_10_D7D8:
 	LDA $7D4E,Y
 	AND #$20
@@ -2646,7 +2644,7 @@ loc_10_D7F6:
 loc_10_D7F8:
 	INX
 	INY
-	CPY dat_10_D4D1
+	CPY Map_TileLimits+1
 	BCC loc_10_D7D8
 	PLA
 	TAX
@@ -2671,7 +2669,7 @@ TitleScreen_Sub2:
 loc_10_D81E:
 	STA Temp_00
 	LDX #$00
-	LDY dat_10_D4D0
+	LDY Map_TileLimits
 loc_10_D825:
 	LDA Map_RowTileset_W9,X
 	AND #$0F
@@ -2685,7 +2683,7 @@ loc_10_D830:
 loc_10_D838:
 	INX
 	INY
-	CPY dat_10_D4D1
+	CPY Map_TileLimits+1
 	BCC loc_10_D825
 	RTS
 ; Runs the routine below for X = 6..0 (far-called from bank 27).

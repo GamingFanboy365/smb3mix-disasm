@@ -1806,11 +1806,11 @@ loc_41_AED0:
 	DEY
 	CPY #$05
 	BCS loc_41_AED0
-	LDA #<sub_30_CE05
+	LDA #<Level_Event544
 	STA FarCall_Target
-	LDA #>sub_30_CE05
+	LDA #>Level_Event544
 	STA FarCall_Target+1
-	LDA #.bank(sub_30_CE05)
+	LDA #.bank(Level_Event544)
 	JMP FarCall_MapC000
 loc_41_AEE7:
 	JSR Objects_SharedSub1

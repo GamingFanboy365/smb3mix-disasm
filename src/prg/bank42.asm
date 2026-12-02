@@ -1239,9 +1239,8 @@ Obj_F0_Data9:
 	.byte $6F
 Obj_F0_Data10:
 	.byte $06, $77, $06, $4B, $04
-dat_42_A96C:
+Obj_F0_PosTable:
 	.byte $F4
-dat_42_A96D:
 	.byte $7B, $F9, $7B, $FE, $7B
 Obj_F0_Data11:
 	.byte $23, $23, $21, $21
@@ -1409,11 +1408,11 @@ Obj_F0_Sub5:
 	LDA Obj_F0_Data10,Y
 	ADC #$00
 	STA Temp_03
-	LDA dat_42_A96C,Y
+	LDA Obj_F0_PosTable,Y
 	CLC
 	ADC Object_Slot
 	STA Temp_04
-	LDA dat_42_A96D,Y
+	LDA Obj_F0_PosTable+1,Y
 	ADC #$00
 	STA Temp_05
 	LDY #$00
@@ -1568,11 +1567,11 @@ ObjGroup41_AttrRoutine:
 	LDA Objects_Var2,X
 	ASL A
 	TAY
-	LDA dat_42_A96C,Y
+	LDA Obj_F0_PosTable,Y
 	CLC
 	ADC Object_Slot
 	STA Temp_00
-	LDA dat_42_A96D,Y
+	LDA Obj_F0_PosTable+1,Y
 	ADC #$00
 	STA Temp_01
 	LDY #$00
@@ -1857,11 +1856,11 @@ Obj_F2_Sub1_Table_06:
 	LDA $1E
 	CMP #$03
 	BNE loc_42_AE36
-	LDA #<sub_30_CE05
+	LDA #<Level_Event544
 	STA FarCall_Target
-	LDA #>sub_30_CE05
+	LDA #>Level_Event544
 	STA FarCall_Target+1
-	LDA #.bank(sub_30_CE05)
+	LDA #.bank(Level_Event544)
 	JMP FarCall_MapC000
 loc_42_AE36:
 	LDA Objects_Timer,X

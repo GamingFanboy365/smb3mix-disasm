@@ -20,8 +20,8 @@ PPUStringPtrs:
 	.word $0301
 	.word PPUString_StatusFrame2700
 	.word PPUString_StatusFrame2B00
-	.word dat_26_A000
-	.word dat_26_A06F
+	.word PPUString26_03
+	.word PPUString26_04
 	.word PPUString_StatusFrame2300
 	.word $07B0
 	.word PPUString22_07
@@ -31,15 +31,15 @@ PPUStringPtrs:
 	.word PPUString22_0B
 	.word PPUString22_0C
 	.word PPUString22_0D
-	.word dat_10_C000
-	.word dat_10_C1F3
-	.word dat_10_C2C4
-	.word dat_10_C055
-	.word dat_10_C248
-	.word dat_10_C318
+	.word PPUString10_0E
+	.word PPUString10_0F
+	.word PPUString10_10
+	.word PPUString10_11
+	.word PPUString10_12
+	.word PPUString10_13
 	.word PPUString_Palette
-	.word dat_10_C0D1
-	.word dat_10_C130
+	.word PPUString10_15
+	.word PPUString10_16
 	.word $0000
 	.word $0000
 	.word $0000
@@ -60,7 +60,7 @@ PPUStringPtrs:
 	.word $0000
 	.word $0000
 	.word $0000
-	.word dat_10_C1BB
+	.word PPUString10_2B
 	.word PPUString62_2C
 	.word PPUString62_2D
 	.word $0000
@@ -127,7 +127,7 @@ Tileset_PropB:
 	.byte $FF, $FF, $FC, $FF
 Tileset_PropC:
 	.byte $FF, $E3, $FF, $FF, $FF, $0D, $FF, $0D, $7E, $FF, $FF, $FF, $FF, $FF, $AB
-Player_Update_Data69:
+Player_Update_Data61:
 	.byte $00, $35, $00, $35, $35, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 Tileset_PropD:
 	.byte $66, $66, $66, $66, $66, $F4, $66, $F4, $66, $66, $66, $F4, $66, $66, $66
@@ -367,9 +367,9 @@ loc_62_85B3:
 	LDA #$1A
 	STA MMC3_BANK_DATA
 	JSR StatusBar_DrawCards
-	JSR sub_26_B448
-	JSR sub_26_B079
-	JSR sub_26_B02B
+	JSR StatusBar_DrawAll
+	JSR StatusBar_DrawCharacter
+	JSR StatusBar_DrawWorld
 	LDA #$00
 	JSR DrawPPUString
 	JSR Level_DrawFirstScreen
@@ -474,10 +474,10 @@ loc_62_86AE:
 	STA Page_A000
 	JSR MapPage_A000
 	JSR LoadLevelPalettes
-	LDA #.bank(sub_26_AB9C)
+	LDA #.bank(Palette_LoadAndReset)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_26_AB9C
+	JSR Palette_LoadAndReset
 	LDA #$0B
 	STA Page_A000
 	JSR MapPage_A000
@@ -510,10 +510,10 @@ loc_62_871E:
 	LDA $072B
 	CMP #$02
 	BCC loc_62_873B
-	LDA #.bank(sub_26_B448)
+	LDA #.bank(StatusBar_DrawAll)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_26_B448
+	JSR StatusBar_DrawAll
 loc_62_873B:
 	LDY $072B
 	CPY #$0D
@@ -531,10 +531,10 @@ loc_62_874A:
 	LDA $073C,X
 	BEQ loc_62_87CC
 loc_62_875A:
-	LDA #.bank(sub_26_ABF2)
+	LDA #.bank(Palette_ApplyWait)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_26_ABF2
+	JSR Palette_ApplyWait
 	JSR DrawPPUStringNow
 	LDA #$00
 	STA $16
@@ -889,9 +889,9 @@ loc_62_8A21:
 	LDA #$1A
 	STA MMC3_BANK_DATA
 	JSR StatusBar_DrawCards
-	JSR sub_26_B448
-	JSR sub_26_B079
-	JSR sub_26_B02B
+	JSR StatusBar_DrawAll
+	JSR StatusBar_DrawCharacter
+	JSR StatusBar_DrawWorld
 	LDA #$00
 	JSR DrawPPUString
 	LDA #$C0
@@ -903,10 +903,10 @@ loc_62_8A21:
 	STA Page_A000
 	JSR MapPage_A000
 	JSR LoadLevelPalettes
-	LDA #.bank(sub_26_AB9C)
+	LDA #.bank(Palette_LoadAndReset)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_26_AB9C
+	JSR Palette_LoadAndReset
 	LDA #$02
 	STA $03D8
 	JSR DrawPPUStringNow
@@ -948,9 +948,9 @@ loc_62_8AC9:
 	LDA #$05
 	JSR DrawPPUString
 	JSR StatusBar_DrawCards
-	JSR sub_26_B448
-	JSR sub_26_B079
-	JSR sub_26_B02B
+	JSR StatusBar_DrawAll
+	JSR StatusBar_DrawCharacter
+	JSR StatusBar_DrawWorld
 	LDA #$00
 	JSR DrawPPUString
 	LDA #$C0
@@ -962,22 +962,22 @@ loc_62_8AC9:
 	STA Page_A000
 	JSR MapPage_A000
 	JSR LoadLevelPalettes
-	LDA #.bank(sub_26_AB9C)
+	LDA #.bank(Palette_LoadAndReset)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_26_AB9C
+	JSR Palette_LoadAndReset
 loc_62_8B10:
 	JSR DrawPPUStringNow
 	JSR Return_D894
-	JSR sub_26_B448
+	JSR StatusBar_DrawAll
 	LDA Level_ExitRequest
 	BEQ loc_62_8B10
 	LDA #$80
 	STA Music_RequestB
-	LDA #.bank(sub_26_ABF2)
+	LDA #.bank(Palette_ApplyWait)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_26_ABF2
+	JSR Palette_ApplyWait
 	JMP loc_62_8EBF
 loc_62_8B30:
 	CMP #$12
@@ -1003,13 +1003,13 @@ loc_62_8B53:
 	LDX $073A
 	BNE loc_62_8B77
 	JSR DrawPPUString
-	LDA #.bank(sub_26_B448)
+	LDA #.bank(StatusBar_DrawAll)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR StatusBar_DrawCards
-	JSR sub_26_B448
-	JSR sub_26_B079
-	JSR sub_26_B02B
+	JSR StatusBar_DrawAll
+	JSR StatusBar_DrawCharacter
+	JSR StatusBar_DrawWorld
 loc_62_8B77:
 	LDA #$00
 	JSR DrawPPUString
@@ -1068,10 +1068,10 @@ loc_62_8BDC:
 	STA Page_C000
 	JSR MapPage_Both
 loc_62_8BFE:
-	LDA #.bank(sub_26_AB9C)
+	LDA #.bank(Palette_LoadAndReset)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_26_AB9C
+	JSR Palette_LoadAndReset
 	LDY Level_Tileset
 	LDA Tileset_BankA000,Y
 	STA Page_A000
@@ -1135,7 +1135,7 @@ loc_62_8C80:
 	STA $04EB
 loc_62_8C97:
 	JSR Spawn_CheckRow
-	JSR sub_26_B0F0
+	JSR Score_Add
 	LDA Level_ExitRequest
 	BEQ loc_62_8C80
 	LDA #$28
@@ -1155,10 +1155,10 @@ loc_62_8CB2:
 	STA $0478
 	LDA $0680
 	BNE loc_62_8CE3
-	LDA #.bank(sub_26_ABF2)
+	LDA #.bank(Palette_ApplyWait)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_26_ABF2
+	JSR Palette_ApplyWait
 	LDA #$00
 	STA PPUMASK
 	INC $7955
@@ -1170,10 +1170,10 @@ loc_62_8CE3:
 	LDA #$00
 	STA $070D
 	STA $070F
-	LDA #.bank(sub_26_ABF2)
+	LDA #.bank(Palette_ApplyWait)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_26_ABF2
+	JSR Palette_ApplyWait
 	LDA #$18
 	STA $16
 	JSR DrawPPUStringNow
@@ -1347,10 +1347,10 @@ loc_62_8E4F:
 	LDA #$00
 	STA $07AF
 loc_62_8E60:
-	LDA #.bank(sub_29_CE69)
+	LDA #.bank(Block_AdjustPos)
 	STA Page_C000
 	JSR MapPage_C000
-	JSR sub_29_CE69
+	JSR Block_AdjustPos
 	LDA #$00
 	STA Page_C000
 	JSR MapPage_C000
@@ -1362,12 +1362,12 @@ loc_62_8E60:
 	BNE loc_62_8E9E
 	LDA $5E
 	BNE loc_62_8E9E
-	LDA #.bank(sub_26_B448)
+	LDA #.bank(StatusBar_DrawAll)
 	STA Page_A000
 	JSR MapPage_A000
 	LDA StatusBar_Step
 	BNE loc_62_8E9B
-	JSR sub_26_B448
+	JSR StatusBar_DrawAll
 	LDA $05D2
 	BEQ loc_62_8EA3
 loc_62_8E9B:
@@ -1383,10 +1383,10 @@ loc_62_8EA3:
 	LDX Player_Current
 	LDA #$01
 	STA $0744,X
-	LDA #.bank(sub_26_ABF2)
+	LDA #.bank(Palette_ApplyWait)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_26_ABF2
+	JSR Palette_ApplyWait
 loc_62_8EBF:
 	LDA #$18
 	STA $16
@@ -1464,10 +1464,10 @@ loc_62_8F2A:
 	STA Page_A000
 	JSR MapPage_A000
 	JSR LoadLevelPalettes
-	LDA #.bank(sub_26_AB9C)
+	LDA #.bank(Palette_LoadAndReset)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_26_AB9C
+	JSR Palette_LoadAndReset
 	LDA #$5E
 	STA CHRBank_Regs+1
 	LDA #.bank(MapTitleScreenBanks_Sub1)
@@ -1659,13 +1659,13 @@ loc_62_9103:
 	STA $060E
 	LDA #$02
 	JSR DrawPPUString
-	LDA #.bank(sub_26_B448)
+	LDA #.bank(StatusBar_DrawAll)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR StatusBar_DrawCards
-	JSR sub_26_B448
-	JSR sub_26_B079
-	JSR sub_26_B02B
+	JSR StatusBar_DrawAll
+	JSR StatusBar_DrawCharacter
+	JSR StatusBar_DrawWorld
 	LDA #$00
 	JSR DrawPPUString
 	JSR Level_DrawFirstScreen
@@ -1711,10 +1711,10 @@ loc_62_9189:
 	STA Page_A000
 	JSR MapPage_A000
 	JSR LoadLevelPalettes
-	LDA #.bank(sub_26_AB9C)
+	LDA #.bank(Palette_LoadAndReset)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_26_AB9C
+	JSR Palette_LoadAndReset
 	LDA #$0B
 	STA Page_A000
 	JSR MapPage_A000
@@ -1733,10 +1733,10 @@ loc_62_91B0:
 loc_62_91CB:
 	LDA #$80
 	STA Music_RequestB
-	LDA #.bank(sub_26_ABF2)
+	LDA #.bank(Palette_ApplyWait)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_26_ABF2
+	JSR Palette_ApplyWait
 	LDA Map_State
 	CMP #$09
 	BEQ loc_62_91E5
@@ -1843,10 +1843,10 @@ loc_62_9281:
 	JSR LoadLevelPalettes
 	LDA #$00
 	STA $7955
-	LDA #.bank(sub_26_AB9C)
+	LDA #.bank(Palette_LoadAndReset)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_26_AB9C
+	JSR Palette_LoadAndReset
 	LDA #.bank(Level_UpdateCHRBanks_Sub1)
 	STA Page_A000
 	JSR MapPage_A000
@@ -1865,10 +1865,10 @@ loc_62_92E6:
 	JSR Level_UpdateCHRBanks_Sub1
 	LDA a:Level_ExitRequest
 	BEQ loc_62_92CF
-	LDA #.bank(sub_26_ABF2)
+	LDA #.bank(Palette_ApplyWait)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_26_ABF2
+	JSR Palette_ApplyWait
 	LDA #$80
 	STA Music_RequestB
 	LDA #$18
@@ -1934,10 +1934,10 @@ DrawPPUString:
 	STA $69
 	LDA PPUStringPtrs+1,Y
 	STA $6A
-	LDA #.bank(sub_26_B291)
+	LDA #.bank(PPU_DrawStrings)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_26_B291
+	JSR PPU_DrawStrings
 	PLA
 	BNE loc_62_9395
 	STA PPU_BufferLen
@@ -2722,17 +2722,17 @@ loc_62_9979:
 	STA Page_A000
 	JSR MapPage_A000
 	JSR Level_DrawColumn
-	LDA #.bank(sub_26_B2DA)
+	LDA #.bank(PPU_DrawQueuedColumn)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_26_B2DA
+	JSR PPU_DrawQueuedColumn
 	LDX $5B
 	LDA $5C,X
 	CLC
 	ADC Level_DrawFirstScreen_Data2,X
 	STA $5C,X
 	JSR Level_QueueColumnTiles
-	JSR sub_26_B2DA
+	JSR PPU_DrawQueuedColumn
 	LDX $5B
 	LDA $5C,X
 	AND #$08
@@ -2768,11 +2768,11 @@ loc_62_99DA:
 	STA Page_A000
 	JSR MapPage_A000
 	JSR Level_DrawRow
-	LDA #.bank(sub_26_B38D)
+	LDA #.bank(PPU_DrawQueuedRow)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_26_B38D
-	JSR sub_26_B38D
+	JSR PPU_DrawQueuedRow
+	JSR PPU_DrawQueuedRow
 	LDA Scroll_Y
 	CLC
 	ADC #$08
@@ -3256,7 +3256,7 @@ loc_62_9D3E:
 	INY
 loc_62_9D42:
 	RTS
-Player_Update_Sub48:
+Player_Update_Sub46:
 	CPY #$00
 	BMI loc_62_9D4E
 	SEC
@@ -3306,7 +3306,7 @@ loc_62_9D8D:
 	LDY Temp_0B
 	LDA (TileMem_Ptr),Y
 	STA Temp_01
-Player_SharedSub2:
+Player_SharedSub4:
 	LDA Temp_01
 LevelGen_V00_B18_Data1_00:
 	AND #$C0

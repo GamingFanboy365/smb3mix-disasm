@@ -97,6 +97,7 @@ Player_HurtTimer        = $0540
 Objects_FlickerCycle    = $0554
 Level_TilesetMinus1     = $0556
 Block_ChangeType        = $055A
+Player_PipeState        = $0567
 Player_SpriteOffset     = $0584
 Objects_SpriteOffset    = $0585
 ExtraObj_XFrac          = $0595

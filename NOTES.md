@@ -180,35 +180,30 @@ are new; banks 46-61 are empty ($FF).
 
 ## Where it stands, and what is next
 
-README's progress section has the numbers. Every PRG byte is now classified
-(goal 1 above): traced code, data of a known kind, lookup tables, or free
-space. Typed and written with labels: all code the emulator has seen run and
-everything the tracer reaches from it; levels (map levels, linked areas, and
-unreferenced layouts found by the loader), object lists (including the
-unreferenced ones between them), world maps, block tables, slopes, tile
-thresholds, palettes, PPU update strings, text (ending, story, bonus games),
-player animation frames, object attribute and sprite tables, music headers,
-envelopes and banks, DMC samples, and the dispatch tables. Every cross-window
+README's progress section has the numbers: every PRG byte is classified
+(goal 1) and every routine and table has a name (goal 3, as measured; the
+count leaves out branch targets inside routines). Every cross-window
 reference resolves, and with every bank that can be shifted moved at once,
-the World 1, World End 4, ending and ending2 scripts play the same.
+the World 1, World End 4, ending and ending2 scripts play the same (goal 2,
+as far as those scripts reach).
 
-Two kinds of entry are classified but still need a closer look:
+What the 100% does not mean:
 
-- Code commented "No caller found": routines (or tails of routines) in bytes
-  nothing traced reaches. Most look like leftovers; some may be reached in
-  ways not found yet (bank 22's, for one, which never ran in the emulator).
-- Data typed as plain bytes with the comment "readers are not identified
-  yet", and bank 22's bonus game messages: their format or reader is still
-  to be named.
+- About 2,000 names are placement names from `name_by_owner` (owner or
+  system plus a number: `Obj_29_Sub3`, `Objects_SharedSub12`), and about
+  700 are entries of a named table (`Map_ObjTableA_03`). They are true about
+  where the code or data belongs, not about what it does.
+- Some hand-made names are cautious (`Tileset_PropA`, `Mode12_Update`,
+  `Event576_Update`, `Effect42F_Spawn`): what the thing is for is not yet
+  confirmed. Objects are known by id (`Obj_72_Main`), except where named.
+- RAM: about 150 addresses are named; many variables are still numbers.
+- Code commented "No caller found" (about 50 entries) and tables typed as
+  plain bytes still need their callers and readers.
 
-Next, roughly in order:
-
-1. Names (goal 3): routines and RAM variables, from the systems above
-   outward. About 15% of labels have real names.
-2. The music streams inside each segment (split by the channel offsets).
-3. Run more of the game in nesemu.py (bonus games, battle mode, later
-   worlds) to find callers for the "No caller found" code.
-4. The one linked area in info/levels.txt whose load did not finish.
+Next, roughly in order: give objects their real names (an id list helps),
+replace placement names starting with the most used, name RAM, split the
+music streams, and run more of the game in nesemu.py (bonus games, battle
+mode, later worlds) to confirm the cautious names and find callers.
 
 ## Names
 

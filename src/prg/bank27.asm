@@ -52,11 +52,11 @@ loc_27_A050:
 	BEQ loc_27_A073
 	LDA #$80
 	STA Music_RequestB
-	LDA #<sub_26_ABF2
+	LDA #<Palette_ApplyWait
 	STA FarCall_Target
-	LDA #>sub_26_ABF2
+	LDA #>Palette_ApplyWait
 	STA FarCall_Target+1
-	LDA #.bank(sub_26_ABF2)
+	LDA #.bank(Palette_ApplyWait)
 	JSR FarCall_MapA000
 	INC Map_State
 	JMP loc_27_A0A7
@@ -150,11 +150,11 @@ loc_27_A139:
 	BEQ loc_27_A17B
 	LDA #$80
 	STA Music_RequestB
-	LDA #<sub_26_ABF2
+	LDA #<Palette_ApplyWait
 	STA FarCall_Target
-	LDA #>sub_26_ABF2
+	LDA #>Palette_ApplyWait
 	STA FarCall_Target+1
-	LDA #.bank(sub_26_ABF2)
+	LDA #.bank(Palette_ApplyWait)
 	JSR FarCall_MapA000
 	LDA #<Map_RefreshAll
 	STA FarCall_Target
@@ -192,14 +192,14 @@ loc_27_A199:
 	STA Sprite_RAM+161
 loc_27_A19F:
 	RTS
-dat_27_A1A0:
+Story_BlinkColors:
 	.byte $0F, $16
 MapTitleScreenBanks_Sub1_Sub1:
 	LDA $0711
 	LSR A
 	AND #$01
 	TAY
-	LDA dat_27_A1A0,Y
+	LDA Story_BlinkColors,Y
 	LDY PPU_BufferLen
 	STA PPU_Buffer+3,Y
 	LDA #$3F
@@ -218,19 +218,19 @@ MapTitleScreenBanks_Sub1_Sub1:
 	RTS
 	.byte $15, $0E, $07, $00
 Story_TextPtrs:
-	.word dat_27_A1E7
-	.word dat_27_A2C3
-	.word dat_27_A39A
-	.word dat_27_A462
-	.word dat_27_A547
-	.word dat_27_A619
-	.word dat_27_A6E5
-	.word dat_27_A7A1
-	.word dat_27_A1E7
-dat_27_A1E3:
-	.word dat_27_A858
-	.word dat_27_A8D5
-dat_27_A1E7:
+	.word Story_Text0
+	.word Story_Text1
+	.word Story_Text2
+	.word Story_Text3
+	.word Story_Text4
+	.word Story_Text5
+	.word Story_Text6
+	.word Story_Text7
+	.word Story_Text0
+Story_TextPtrs9:
+	.word Story_Text9
+	.word Story_Text10
+Story_Text0:
 	.byte $C1, $D4, $CC, $CD, $D8, $DD, $D6, $FE, $D0, $D5, $CD, $D4, $CB, $FE, $CD, $D7
 	.byte $D4, $D8, $CB, $00, $CF, $D8, $D2, $CD, $DE, $CB, $D8, $DE, $CE, $CC, $FE, $D3
 	.byte $D4, $D5, $D4, $D0, $CD, $FE, $DE, $D5, $00, $B1, $DE, $81, $CC, $D4, $CB, $9A
@@ -245,7 +245,7 @@ dat_27_A1E7:
 	.byte $D2, $CD, $DB, $8C, $FE, $81, $D7, $D0, $CD, $FE, $CD, $D7, $D4, $8C, $00, $D7
 	.byte $D0, $D3, $FE, $CC, $D4, $D4, $DD, $FE, $D8, $DD, $FE, $CD, $D7, $D4, $D8, $CB
 	.byte $00, $D3, $CB, $D4, $D0, $DC, $CC, $E9, $E9, $E9, $00, $FF
-dat_27_A2C3:
+Story_Text1:
 	.byte $B0, $D5, $CD, $D4, $CB, $FE, $D3, $D4, $D5, $D4, $D0, $CD, $D8, $DD, $D6, $FE
 	.byte $CD, $D7, $D4, $00, $D4, $CF, $D8, $DB, $FE, $BA, $D8, $DD, $D6, $FE, $C6, $D0
 	.byte $CB, $CD, $9A, $FE, $DE, $CE, $CB, $00, $D7, $D4, $CB, $DE, $D4, $CC, $FE, $D6
@@ -260,7 +260,7 @@ dat_27_A2C3:
 	.byte $CC, $FE, $D3, $DE, $FE, $DD, $DE, $CD, $00, $D5, $D4, $D0, $CB, $FE, $D0, $DD
 	.byte $8C, $CD, $D7, $D8, $DD, $D6, $FE, $D8, $DD, $00, $CD, $D7, $D4, $FE, $D3, $D0
 	.byte $CB, $DA, $E9, $E9, $E9, $00, $FF
-dat_27_A39A:
+Story_Text2:
 	.byte $B1, $DE, $81, $CC, $D4, $CB, $FE, $B9, $CB, $E9, $AB, $CC, $FE, $B1, $DE, $DE
 	.byte $DC, $D4, $CB, $00, $81, $D4, $D0, $DF, $DE, $DD, $FE, $81, $D0, $CC, $FE, $DD
 	.byte $DE, $FE, $DC, $D0, $CD, $D2, $D7, $00, $D5, $DE, $CB, $FE, $DE, $CE, $CB, $FE
@@ -274,7 +274,7 @@ dat_27_A39A:
 	.byte $DA, $FE, $CD, $D7, $D4, $FE, $D0, $D8, $D3, $FE, $DE, $D5, $00, $DE, $DD, $D4
 	.byte $FE, $D3, $D8, $DD, $DE, $CC, $D0, $CE, $CB, $00, $DD, $D0, $DC, $D4, $D3, $FE
 	.byte $C8, $DE, $CC, $D7, $D8, $EA, $00, $FF
-dat_27_A462:
+Story_Text3:
 	.byte $BE, $CE, $CB, $FE, $D7, $D4, $CB, $DE, $D4, $CC, $FE, $D7, $D0, $CF, $D4, $FE
 	.byte $C8, $DE, $CC, $D7, $D8, $00, $CD, $DE, $FE, $CD, $D7, $D0, $DD, $DA, $FE, $D5
 	.byte $DE, $CB, $FE, $CD, $D7, $D4, $FE, $D7, $D4, $DB, $DF, $00, $D8, $DD, $FE, $D5
@@ -290,7 +290,7 @@ dat_27_A462:
 	.byte $D0, $D8, $DD, $00, $D0, $DB, $D4, $CB, $CD, $FE, $D5, $DE, $CB, $FE, $D3, $D0
 	.byte $DD, $D6, $D4, $CB, $00, $D5, $CB, $DE, $DC, $FE, $CD, $D7, $D4, $FE, $CC, $DA
 	.byte $8C, $E9, $E9, $00, $FF
-dat_27_A547:
+Story_Text4:
 	.byte $B7, $D0, $CF, $D8, $DD, $D6, $FE, $CC, $CE, $D2, $D2, $D4, $CC, $CC, $D5, $CE
 	.byte $DB, $DB, $8C, $00, $D3, $D4, $D5, $D4, $D0, $CD, $D4, $D3, $FE, $D6, $CE, $D0
 	.byte $CB, $D3, $D8, $D0, $DD, $CC, $00, $DE, $D5, $FE, $CD, $D7, $D4, $FE, $D3, $D4
@@ -305,7 +305,7 @@ dat_27_A547:
 	.byte $CC, $FE, $D1, $CE, $D8, $DB, $CD, $FE, $D0, $00, $CB, $DE, $D2, $DA, $D4, $CD
 	.byte $FE, $D7, $D4, $CB, $D4, $00, $CC, $DE, $DC, $D4, $81, $D7, $D4, $CB, $D4, $E9
 	.byte $00, $FF
-dat_27_A619:
+Story_Text5:
 	.byte $BE, $CE, $CB, $FE, $D7, $D4, $CB, $DE, $D4, $CC, $FE, $D3, $D8, $CC, $D2, $DE
 	.byte $CF, $D4, $CB, $00, $CD, $D7, $D4, $DC, $CC, $D4, $DB, $CF, $D4, $CC, $FE, $DE
 	.byte $DD, $FE, $D0, $00, $DC, $D0, $CC, $CC, $D8, $CF, $D4, $FE, $CB, $DE, $D2, $DA
@@ -319,7 +319,7 @@ dat_27_A619:
 	.byte $BE, $CE, $CB, $FE, $D7, $D4, $CB, $DE, $D4, $CC, $FE, $D0, $CB, $D4, $00, $DD
 	.byte $DE, $81, $FE, $D8, $DD, $FE, $CD, $D7, $D4, $00, $D6, $CB, $D4, $D0, $CD, $D4
 	.byte $CB, $FE, $D6, $D0, $DB, $D0, $88, $8C, $E9, $00, $00, $FF
-dat_27_A6E5:
+Story_Text6:
 	.byte $C3, $D7, $D4, $8C, $FE, $DA, $D8, $D3, $DD, $D0, $DF, $DF, $D4, $D3, $FE, $8C
 	.byte $DE, $CE, $CB, $00, $CC, $DF, $D4, $D2, $D8, $D0, $DB, $FE, $DE, $DD, $D4, $FE
 	.byte $81, $D7, $D8, $DB, $D4, $00, $8C, $DE, $CE, $FE, $81, $D4, $CB, $D4, $FE, $CD
@@ -332,7 +332,7 @@ dat_27_A6E5:
 	.byte $FE, $CD, $D7, $D4, $CB, $D4, $FE, $D8, $DD, $FE, $DC, $8C, $00, $CC, $CD, $D0
 	.byte $CB, $FE, $CC, $D7, $D8, $DF, $E9, $00, $00, $B6, $DE, $FE, $D5, $DE, $CB, $CD
 	.byte $D7, $9A, $00, $D7, $D4, $CB, $DE, $D4, $CC, $EA, $00, $FF
-dat_27_A7A1:
+Story_Text7:
 	.byte $B2, $DE, $DD, $D6, $CB, $D0, $CD, $CE, $DB, $D0, $CD, $D8, $DE, $DD, $CC, $9A
 	.byte $00, $D7, $D4, $CB, $DE, $D4, $CC, $EA, $FE, $C8, $DE, $CE, $FE, $D7, $D0, $CF
 	.byte $D4, $00, $D3, $D4, $D5, $D4, $D0, $CD, $D4, $D3, $FE, $B1, $DE, $81, $CC, $D4
@@ -345,7 +345,7 @@ dat_27_A7A1:
 	.byte $CC, $D8, $DD, $D6, $00, $CC, $CD, $CB, $D0, $DD, $D6, $D4, $FE, $D4, $D5, $D5
 	.byte $D4, $D2, $CD, $CC, $00, $D8, $DD, $FE, $CC, $DE, $DC, $D4, $FE, $D0, $CB, $D4
 	.byte $D0, $CC, $E9, $E9, $E9, $00, $FF
-dat_27_A858:
+Story_Text9:
 	.byte $B2, $DE, $DD, $D6, $CB, $D0, $CD, $CE, $DB, $D0, $CD, $D8, $DE, $DD, $CC, $EA
 	.byte $00, $C8, $DE, $CE, $FE, $D3, $D4, $D5, $D4, $D0, $CD, $D4, $D3, $FE, $B2, $DE
 	.byte $CE, $DD, $CD, $00, $B1, $DB, $D4, $D2, $DA, $FE, $D8, $DD, $FE, $C6, $DE, $CB
@@ -354,7 +354,7 @@ dat_27_A858:
 	.byte $CC, $D4, $D3, $FE, $D0, $FE, $D5, $D4, $81, $FE, $C2, $CD, $D0, $CB, $00, $B2
 	.byte $DE, $D8, $DD, $CC, $FE, $D5, $DE, $CB, $FE, $D5, $CE, $DB, $DB, $00, $D2, $DE
 	.byte $DC, $DF, $DB, $D4, $CD, $D8, $DE, $DD, $E9, $E9, $E9, $00, $FF
-dat_27_A8D5:
+Story_Text10:
 	.byte $B2, $DE, $DD, $D6, $CB, $D0, $CD, $CE, $DB, $D0, $CD, $D8, $DE, $DD, $CC, $EA
 	.byte $00, $C8, $DE, $CE, $FE, $D3, $D4, $D5, $D4, $D0, $CD, $D4, $D3, $FE, $B2, $DE
 	.byte $CE, $DD, $CD, $00, $B1, $DB, $D4, $D2, $DA, $FE, $D8, $DD, $FE, $C6, $DE, $CB
@@ -430,7 +430,7 @@ loc_27_A9E6:
 	CMP #$09
 	BNE loc_27_A9F7
 	LDA Temp_00
-	CMP dat_27_A1E3
+	CMP Story_TextPtrs9
 	BNE loc_27_A9F7
 	JSR MapTitleScreenBanks_Sub2_Sub1
 loc_27_A9F7:
@@ -506,19 +506,20 @@ MapTitleScreenBanks_Sub2_Sub1:
 	STA Temp_00
 	JSR MapTitleScreenBanks_Sub2_Sub1_Sub1
 	RTS
-dat_27_AA89:
+; Decimal place values (three-byte numbers) for turning a number into digits.
+Number_PlaceValuesHi:
 	.byte $00, $00, $00
-dat_27_AA8C:
+Number_PlaceValues:
 	.byte $01, $0A, $64, $0F, $42, $3F
 MapTitleScreenBanks_Sub2_Sub1_Sub1:
 	LDX #$02
 loc_27_AA94:
 	LDA Temp_00
 	SEC
-	SBC dat_27_AA8C,X
+	SBC Number_PlaceValues,X
 	STA Temp_00
 	LDA Temp_01
-	SBC dat_27_AA89,X
+	SBC Number_PlaceValuesHi,X
 	STA Temp_01
 	BCC loc_27_AAAB
 	INC $0683
@@ -526,10 +527,10 @@ loc_27_AA94:
 loc_27_AAAB:
 	LDA Temp_00
 	CLC
-	ADC dat_27_AA8C,X
+	ADC Number_PlaceValues,X
 	STA Temp_00
 	LDA Temp_01
-	ADC dat_27_AA89,X
+	ADC Number_PlaceValuesHi,X
 	STA Temp_01
 	LDA $0683
 	CLC

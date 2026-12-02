@@ -3748,11 +3748,11 @@ loc_03_BDF8:
 	LDA $1E
 	CMP #$03
 	BNE loc_03_BE0B
-	LDA #<sub_30_CE05
+	LDA #<Level_Event544
 	STA FarCall_Target
-	LDA #>sub_30_CE05
+	LDA #>Level_Event544
 	STA FarCall_Target+1
-	LDA #.bank(sub_30_CE05)
+	LDA #.bank(Level_Event544)
 	JMP FarCall_MapC000
 loc_03_BE0B:
 	LDA World_Current

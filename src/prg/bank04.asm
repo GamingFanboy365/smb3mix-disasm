@@ -1319,7 +1319,7 @@ loc_04_AB7D:
 	AND #$3F
 	BNE loc_04_AB92
 	JSR Object_PlayerDistX
-	LDA dat_04_AF3E,Y
+	LDA FlipH_ByDir,Y
 	STA Objects_SpriteAttr,X
 loc_04_AB92:
 	JSR Object_LandOnFloor
@@ -1456,7 +1456,7 @@ loc_04_AC76:
 	AND #$3F
 	BNE loc_04_AC96
 	JSR Object_PlayerDistX
-	LDA dat_04_AF3E,Y
+	LDA FlipH_ByDir,Y
 	STA Objects_SpriteAttr,X
 loc_04_AC96:
 	JSR Object_LandOnFloor
@@ -1542,7 +1542,7 @@ loc_04_AD25:
 	AND #$3F
 	BNE loc_04_AD38
 	JSR Object_PlayerDistX
-	LDA dat_04_AF3E,Y
+	LDA FlipH_ByDir,Y
 	STA Objects_SpriteAttr,X
 loc_04_AD38:
 	JSR Object_MoveX
@@ -1805,7 +1805,7 @@ loc_04_AF36:
 	RTS
 loc_04_AF3B:
 	JMP loc_00_D732
-dat_04_AF3E:
+FlipH_ByDir:
 	.byte $40, $00
 Obj_77_Data1:
 	.byte $08, $F8, $A9, $10, $95, $D0, $D0, $03
@@ -1814,7 +1814,7 @@ Obj_7A_Init:
 ; Objects $6C and $72 (the Goomba, seen in World 1-1).
 Goomba_Init:
 	JSR Object_PlayerDistX
-	LDA dat_04_AF3E,Y
+	LDA FlipH_ByDir,Y
 	STA Objects_SpriteAttr,X
 Obj_76_Init:
 	RTS

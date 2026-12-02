@@ -1103,7 +1103,7 @@ Map_StartMusic_Table_07:
 	INC $7973
 	BNE loc_11_A9F3
 loc_11_A9B8:
-	JSR sub_10_D174
+	JSR Map_PointPlayerScreen
 	LDX #$03
 loc_11_A9BD:
 	CMP Map_StartMusic_Data20,X
@@ -1114,7 +1114,7 @@ loc_11_A9BD:
 loc_11_A9C8:
 	INC $7973
 loc_11_A9CB:
-	JSR sub_10_D174
+	JSR Map_PointPlayerScreen
 	AND #$C0
 	CLC
 	ROL A
@@ -1422,7 +1422,7 @@ loc_11_ABFF:
 Map_StartMusic_Table_09:
 	LDA a:$008B
 	BNE loc_11_AC6F
-	LDY dat_10_D4D0
+	LDY Map_TileLimits
 	LDA $7D4E,Y
 	AND #$20
 	BNE loc_11_AC69
@@ -1491,13 +1491,13 @@ loc_11_ACA9:
 loc_11_ACAC:
 	LDA #$0C
 	STA $072B
-	LDY dat_10_D4D0
+	LDY Map_TileLimits
 loc_11_ACB4:
 	LDA $7D4E,Y
 	ORA #$20
 	STA $7D4E,Y
 	INY
-	CPY dat_10_D4D1
+	CPY Map_TileLimits+1
 	BNE loc_11_ACB4
 	JMP loc_11_A435
 ; No caller found.
@@ -1772,9 +1772,9 @@ loc_11_AF16:
 	LDA Temp_00
 	ASL A
 	TAX
-	LDA dat_10_D1B6,X
+	LDA Map_TileColumnPtrs,X
 	STA Temp_0E
-	LDA dat_10_D1B7,X
+	LDA Map_TileColumnPtrs+1,X
 	STA Temp_0F
 	LDY Temp_02
 	LDA (TileMem_Ptr),Y
@@ -2169,7 +2169,7 @@ Map_StartMusic_Sub8_Table1:
 	.word loc_11_B2EF
 Map_StartMusic_Data23:
 	.byte $14, $10, $0C, $08, $04, $00, $1C, $18
-dat_11_B24F:
+Sine_Table:
 	.byte $00, $18, $30, $47, $5A, $6A, $76, $7D, $80, $7D, $76, $6A, $5A, $47, $30, $18
 Unused_Jmp_11_B2EC_Data1:
 	.byte $11, $13
@@ -2358,7 +2358,7 @@ Unused_Jmp_11_B2EC_Sub1:
 	LDA $BC,X
 	AND #$0F
 	TAY
-	LDA dat_11_B24F,Y
+	LDA Sine_Table,Y
 	STA Temp_00
 	LDA $AB
 	LDY $B4
@@ -2398,7 +2398,7 @@ loc_11_B3D1:
 	ADC #$08
 	AND #$0F
 	TAY
-	LDA dat_11_B24F,Y
+	LDA Sine_Table,Y
 	STA Temp_00
 	LDA $AB
 	LDY $B4
@@ -2725,11 +2725,11 @@ loc_11_B675:
 	BNE loc_11_B675
 loc_11_B6A5:
 	RTS
-dat_11_B6A6:
+Map_ObjTiles:
 	.byte $11, $11, $11, $11, $08, $08, $08, $08, $17, $17, $17, $17, $17, $17, $17, $17
 	.byte $12, $12, $12, $12, $0B, $0B, $0B, $0B, $1D, $1D, $1D, $1D, $0F, $0F, $0F, $0F
 	.byte $14, $14, $14, $14, $0F, $0F, $0F, $0F
-dat_11_B6CE:
+Map_ObjTiles2:
 	.byte $14, $70, $72, $74
 Reset_Main_Sub3:
 	LDX World_Current
@@ -2760,10 +2760,10 @@ loc_11_B6EF:
 	ASL A
 	ORA $0599
 	TAX
-	LDA dat_11_B6A6,X
+	LDA Map_ObjTiles,X
 	STA $059A
 loc_11_B70C:
-	LDA dat_11_B6CE,Y
+	LDA Map_ObjTiles2,Y
 	STA CHRBank_Regs
 	RTS
 Map_ObjectTable:
@@ -2796,7 +2796,7 @@ loc_11_B73F:
 	PLA
 	TAX
 	RTS
-dat_11_B745:
+Map_PlayerSlotBase:
 	.byte $00, $09
 Map_FindWorldSlot:
 	LDX Player_Current
@@ -2833,7 +2833,7 @@ Reset_Main_Sub4:
 	JSR Map_LoadObjects
 	JMP Map_SaveObjects
 loc_11_B78B:
-	LDA dat_11_B745,X
+	LDA Map_PlayerSlotBase,X
 	TAX
 	LDY #$00
 loc_11_B791:
@@ -2854,7 +2854,7 @@ loc_11_B791:
 	RTS
 Map_SaveObjects:
 	JSR Map_FindWorldSlot
-	LDA dat_11_B745,X
+	LDA Map_PlayerSlotBase,X
 	TAX
 	LDY #$00
 loc_11_B7BF:

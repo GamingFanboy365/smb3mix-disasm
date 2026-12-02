@@ -4,287 +4,287 @@
 .segment "PRG29"
 
 Player_FramePtrs:
-Player_Update_Data28 = * + 1
+Player_SetGraphics_Data1 = * + 1
 	.word Player_FrameTiles
-	.word Player_Update_Data28_00
-	.word Player_Update_Data28_01
-	.word Player_Update_Data28_02
-	.word Player_Update_Data28_03
-	.word Player_Update_Data28_04
-	.word Player_Update_Data28_05
-	.word Player_Update_Data28_06
-	.word Player_Update_Data28_07
-	.word Player_Update_Data28_08
-	.word Player_Update_Data28_09
-	.word Player_Update_Data28_0A
-	.word Player_Update_Data28_0B
-	.word Player_Update_Data28_0C
-	.word Player_Update_Data28_0D
-	.word Player_Update_Data28_0E
-	.word Player_Update_Data28_0F
-	.word Player_Update_Data28_10
-	.word Player_Update_Data28_11
-	.word Player_Update_Data28_12
-	.word Player_Update_Data28_13
-	.word Player_Update_Data28_14
-	.word Player_Update_Data28_15
-	.word Player_Update_Data28_16
-	.word Player_Update_Data28_17
-	.word Player_Update_Data28_18
-	.word Player_Update_Data28_19
-	.word Player_Update_Data28_1A
-	.word Player_Update_Data28_1B
-	.word Player_Update_Data28_1C
-	.word Player_Update_Data28_1D
-	.word Player_Update_Data28_1E
-	.word Player_Update_Data28_1F
-	.word Player_Update_Data28_20
-	.word Player_Update_Data28_21
-	.word Player_Update_Data28_22
-	.word Player_Update_Data28_23
-	.word Player_Update_Data28_24
-	.word Player_Update_Data28_25
-	.word Player_Update_Data28_26
-	.word Player_Update_Data28_27
-	.word Player_Update_Data28_28
-	.word Player_Update_Data28_29
-	.word Player_Update_Data28_2A
-	.word Player_Update_Data28_2B
-	.word Player_Update_Data28_2C
-	.word Player_Update_Data28_2D
-	.word Player_Update_Data28_2E
-	.word Player_Update_Data28_2F
-	.word Player_Update_Data28_30
-	.word Player_Update_Data28_31
-	.word Player_Update_Data28_32
-	.word Player_Update_Data28_33
-	.word Player_Update_Data28_34
-	.word Player_Update_Data28_35
-	.word Player_Update_Data28_36
-	.word Player_Update_Data28_37
-	.word Player_Update_Data28_38
-	.word Player_Update_Data28_39
-	.word Player_Update_Data28_3A
-	.word Player_Update_Data28_3B
-	.word Player_Update_Data28_3C
-	.word Player_Update_Data28_3D
-	.word Player_Update_Data28_3E
-	.word Player_Update_Data28_3F
-	.word Player_Update_Data28_40
-	.word Player_Update_Data28_41
-	.word Player_Update_Data28_42
-	.word Player_Update_Data28_43
-	.word Player_Update_Data28_44
-	.word Player_Update_Data28_45
-	.word Player_Update_Data28_46
-	.word Player_Update_Data28_47
-	.word Player_Update_Data28_48
-	.word Player_Update_Data28_49
-	.word Player_Update_Data28_4A
-	.word Player_Update_Data28_4B
-	.word Player_Update_Data28_4C
-	.word Player_Update_Data28_4D
-	.word Player_Update_Data28_4E
-	.word Player_Update_Data28_4F
-	.word Player_Update_Data28_50
-	.word Player_Update_Data28_51
-	.word Player_Update_Data28_52
-	.word Player_Update_Data28_53
-	.word Player_Update_Data28_54
-	.word Player_Update_Data28_55
-	.word Player_Update_Data28_56
-	.word Player_Update_Data28_57
-	.word Player_Update_Data28_58
-	.word Player_Update_Data28_59
-	.word Player_Update_Data28_5A
-	.word Player_Update_Data28_5B
+	.word Player_SetGraphics_Data1_00
+	.word Player_SetGraphics_Data1_01
+	.word Player_SetGraphics_Data1_02
+	.word Player_SetGraphics_Data1_03
+	.word Player_SetGraphics_Data1_04
+	.word Player_SetGraphics_Data1_05
+	.word Player_SetGraphics_Data1_06
+	.word Player_SetGraphics_Data1_07
+	.word Player_SetGraphics_Data1_08
+	.word Player_SetGraphics_Data1_09
+	.word Player_SetGraphics_Data1_0A
+	.word Player_SetGraphics_Data1_0B
+	.word Player_SetGraphics_Data1_0C
+	.word Player_SetGraphics_Data1_0D
+	.word Player_SetGraphics_Data1_0E
+	.word Player_SetGraphics_Data1_0F
+	.word Player_SetGraphics_Data1_10
+	.word Player_SetGraphics_Data1_11
+	.word Player_SetGraphics_Data1_12
+	.word Player_SetGraphics_Data1_13
+	.word Player_SetGraphics_Data1_14
+	.word Player_SetGraphics_Data1_15
+	.word Player_SetGraphics_Data1_16
+	.word Player_SetGraphics_Data1_17
+	.word Player_SetGraphics_Data1_18
+	.word Player_SetGraphics_Data1_19
+	.word Player_SetGraphics_Data1_1A
+	.word Player_SetGraphics_Data1_1B
+	.word Player_SetGraphics_Data1_1C
+	.word Player_SetGraphics_Data1_1D
+	.word Player_SetGraphics_Data1_1E
+	.word Player_SetGraphics_Data1_1F
+	.word Player_SetGraphics_Data1_20
+	.word Player_SetGraphics_Data1_21
+	.word Player_SetGraphics_Data1_22
+	.word Player_SetGraphics_Data1_23
+	.word Player_SetGraphics_Data1_24
+	.word Player_SetGraphics_Data1_25
+	.word Player_SetGraphics_Data1_26
+	.word Player_SetGraphics_Data1_27
+	.word Player_SetGraphics_Data1_28
+	.word Player_SetGraphics_Data1_29
+	.word Player_SetGraphics_Data1_2A
+	.word Player_SetGraphics_Data1_2B
+	.word Player_SetGraphics_Data1_2C
+	.word Player_SetGraphics_Data1_2D
+	.word Player_SetGraphics_Data1_2E
+	.word Player_SetGraphics_Data1_2F
+	.word Player_SetGraphics_Data1_30
+	.word Player_SetGraphics_Data1_31
+	.word Player_SetGraphics_Data1_32
+	.word Player_SetGraphics_Data1_33
+	.word Player_SetGraphics_Data1_34
+	.word Player_SetGraphics_Data1_35
+	.word Player_SetGraphics_Data1_36
+	.word Player_SetGraphics_Data1_37
+	.word Player_SetGraphics_Data1_38
+	.word Player_SetGraphics_Data1_39
+	.word Player_SetGraphics_Data1_3A
+	.word Player_SetGraphics_Data1_3B
+	.word Player_SetGraphics_Data1_3C
+	.word Player_SetGraphics_Data1_3D
+	.word Player_SetGraphics_Data1_3E
+	.word Player_SetGraphics_Data1_3F
+	.word Player_SetGraphics_Data1_40
+	.word Player_SetGraphics_Data1_41
+	.word Player_SetGraphics_Data1_42
+	.word Player_SetGraphics_Data1_43
+	.word Player_SetGraphics_Data1_44
+	.word Player_SetGraphics_Data1_45
+	.word Player_SetGraphics_Data1_46
+	.word Player_SetGraphics_Data1_47
+	.word Player_SetGraphics_Data1_48
+	.word Player_SetGraphics_Data1_49
+	.word Player_SetGraphics_Data1_4A
+	.word Player_SetGraphics_Data1_4B
+	.word Player_SetGraphics_Data1_4C
+	.word Player_SetGraphics_Data1_4D
+	.word Player_SetGraphics_Data1_4E
+	.word Player_SetGraphics_Data1_4F
+	.word Player_SetGraphics_Data1_50
+	.word Player_SetGraphics_Data1_51
+	.word Player_SetGraphics_Data1_52
+	.word Player_SetGraphics_Data1_53
+	.word Player_SetGraphics_Data1_54
+	.word Player_SetGraphics_Data1_55
+	.word Player_SetGraphics_Data1_56
+	.word Player_SetGraphics_Data1_57
+	.word Player_SetGraphics_Data1_58
+	.word Player_SetGraphics_Data1_59
+	.word Player_SetGraphics_Data1_5A
+	.word Player_SetGraphics_Data1_5B
 Player_FrameTiles:
 	.byte $01, $03, $F1, $05, $07, $09
-Player_Update_Data28_00:
+Player_SetGraphics_Data1_00:
 	.byte $0B, $0D, $F1, $0F, $29, $2B
-Player_Update_Data28_01:
+Player_SetGraphics_Data1_01:
 	.byte $2D, $2F, $F1, $19, $1B, $1D
-Player_Update_Data28_02:
+Player_SetGraphics_Data1_02:
 	.byte $2D, $2F, $F1, $19, $1B, $09
-Player_Update_Data28_03:
+Player_SetGraphics_Data1_03:
 	.byte $21, $21, $F1, $23, $23, $F1
-Player_Update_Data28_04:
+Player_SetGraphics_Data1_04:
 	.byte $25, $25, $F1, $27, $27, $F1
-Player_Update_Data28_05:
+Player_SetGraphics_Data1_05:
 	.byte $01, $03, $F1, $05, $07, $F1
-Player_Update_Data28_06:
+Player_SetGraphics_Data1_06:
 	.byte $31, $33, $F1, $35, $37, $39
-Player_Update_Data28_07:
+Player_SetGraphics_Data1_07:
 	.byte $01, $03, $F1, $05, $07, $39
-Player_Update_Data28_08:
+Player_SetGraphics_Data1_08:
 	.byte $01, $03, $F1, $05, $07, $09
-Player_Update_Data28_09:
+Player_SetGraphics_Data1_09:
 	.byte $01, $03, $F1, $05, $07, $3B
-Player_Update_Data28_0A:
+Player_SetGraphics_Data1_0A:
 	.byte $F1, $F1, $F1, $3D, $3F, $F1
-Player_Update_Data28_0B:
+Player_SetGraphics_Data1_0B:
 	.byte $01, $03, $F1, $05, $07, $F1
-Player_Update_Data28_0C:
+Player_SetGraphics_Data1_0C:
 	.byte $0B, $0D, $F1, $0F, $29, $F1
-Player_Update_Data28_0D:
+Player_SetGraphics_Data1_0D:
 	.byte $2D, $2F, $F1, $19, $1B, $F1
-Player_Update_Data28_0E:
+Player_SetGraphics_Data1_0E:
 	.byte $31, $33, $F1, $35, $37, $F1
-Player_Update_Data28_0F:
+Player_SetGraphics_Data1_0F:
 	.byte $09, $2F, $F1, $1D, $1F, $F1
-Player_Update_Data28_10:
+Player_SetGraphics_Data1_10:
 	.byte $2D, $2F, $F1, $39, $3B, $F1
-Player_Update_Data28_11:
+Player_SetGraphics_Data1_11:
 	.byte $31, $31, $F1, $33, $33, $F1
-Player_Update_Data28_12:
+Player_SetGraphics_Data1_12:
 	.byte $35, $35, $F1, $37, $37, $F1
-Player_Update_Data28_13:
+Player_SetGraphics_Data1_13:
 	.byte $3D, $3D, $F1, $3F, $3F, $F1
-Player_Update_Data28_14:
+Player_SetGraphics_Data1_14:
 	.byte $2D, $2F, $F1, $19, $1B, $F1
-Player_Update_Data28_15:
+Player_SetGraphics_Data1_15:
 	.byte $0B, $0D, $F1, $0F, $29, $2B
-Player_Update_Data28_16:
+Player_SetGraphics_Data1_16:
 	.byte $2D, $2F, $F1, $19, $1B, $1D
-Player_Update_Data28_17:
+Player_SetGraphics_Data1_17:
 	.byte $2D, $2F, $F1, $A9, $AB, $F1
-Player_Update_Data28_18:
+Player_SetGraphics_Data1_18:
 	.byte $2D, $2F, $F1, $A9, $AD, $F1
-Player_Update_Data28_19:
+Player_SetGraphics_Data1_19:
 	.byte $01, $03, $05, $07, $09, $0B
-Player_Update_Data28_1A:
+Player_SetGraphics_Data1_1A:
 	.byte $0D, $0F, $39, $3B, $3D, $3F
-Player_Update_Data28_1B:
+Player_SetGraphics_Data1_1B:
 	.byte $19, $1B, $1D, $1F, $21, $23
-Player_Update_Data28_1C:
+Player_SetGraphics_Data1_1C:
 	.byte $25, $27, $29, $2B, $2D, $2F
-Player_Update_Data28_1D:
+Player_SetGraphics_Data1_1D:
 	.byte $31, $33, $F1, $35, $37, $F1
-Player_Update_Data28_1E:
+Player_SetGraphics_Data1_1E:
 	.byte $25, $29, $2D, $33, $37, $0D
-Player_Update_Data28_1F:
+Player_SetGraphics_Data1_1F:
 	.byte $25, $29, $2D, $33, $37, $0F
-Player_Update_Data28_20:
+Player_SetGraphics_Data1_20:
 	.byte $19, $1D, $21, $1B, $1F, $23
-Player_Update_Data28_21:
+Player_SetGraphics_Data1_21:
 	.byte $25, $29, $2D, $27, $2B, $2F
-Player_Update_Data28_22:
+Player_SetGraphics_Data1_22:
 	.byte $25, $29, $2D, $33, $37, $3B
-Player_Update_Data28_23:
+Player_SetGraphics_Data1_23:
 	.byte $01, $01, $F1, $03, $03, $F1
-Player_Update_Data28_24:
+Player_SetGraphics_Data1_24:
 	.byte $05, $05, $F1, $07, $07, $F1
-Player_Update_Data28_25:
+Player_SetGraphics_Data1_25:
 	.byte $09, $09, $F1, $0B, $0B, $F1
-Player_Update_Data28_26:
+Player_SetGraphics_Data1_26:
 	.byte $31, $33, $F1, $35, $37, $F1
-Player_Update_Data28_27:
+Player_SetGraphics_Data1_27:
 	.byte $31, $35, $F1, $39, $3D, $F1
-Player_Update_Data28_28:
+Player_SetGraphics_Data1_28:
 	.byte $01, $03, $F1, $05, $07, $09
-Player_Update_Data28_29:
+Player_SetGraphics_Data1_29:
 	.byte $01, $03, $F1, $0B, $0D, $0F
-Player_Update_Data28_2A:
+Player_SetGraphics_Data1_2A:
 	.byte $01, $03, $F1, $21, $23, $25
-Player_Update_Data28_2B:
+Player_SetGraphics_Data1_2B:
 	.byte $31, $33, $F1, $35, $37, $F1
-Player_Update_Data28_2C:
+Player_SetGraphics_Data1_2C:
 	.byte $27, $19, $F1, $1D, $1F, $F1
-Player_Update_Data28_2D:
+Player_SetGraphics_Data1_2D:
 	.byte $F1, $F1, $F1, $35, $37, $F1
-Player_Update_Data28_2E:
+Player_SetGraphics_Data1_2E:
 	.byte $F1, $F1, $F1, $31, $33, $F1
-Player_Update_Data28_2F:
+Player_SetGraphics_Data1_2F:
 	.byte $29, $2B, $F1, $2D, $2F, $F1
-Player_Update_Data28_30:
+Player_SetGraphics_Data1_30:
 	.byte $39, $3B, $F1, $3D, $3F, $F1
-Player_Update_Data28_31:
+Player_SetGraphics_Data1_31:
 	.byte $F1, $F1, $F1, $2F, $2F, $F1
-Player_Update_Data28_32:
+Player_SetGraphics_Data1_32:
 	.byte $F1, $F1, $F1, $2B, $2D, $F1
-Player_Update_Data28_33:
+Player_SetGraphics_Data1_33:
 	.byte $29, $2B, $F1, $0D, $0F, $27
-Player_Update_Data28_34:
+Player_SetGraphics_Data1_34:
 	.byte $29, $2B, $F1, $09, $0B, $25
-Player_Update_Data28_35:
+Player_SetGraphics_Data1_35:
 	.byte $29, $2B, $F1, $01, $03, $3F
-Player_Update_Data28_36:
+Player_SetGraphics_Data1_36:
 	.byte $29, $2B, $F1, $01, $03, $05
-Player_Update_Data28_37:
+Player_SetGraphics_Data1_37:
 	.byte $29, $2B, $F1, $01, $03, $07
-Player_Update_Data28_38:
+Player_SetGraphics_Data1_38:
 	.byte $29, $2B, $F1, $31, $33, $3D
-Player_Update_Data28_39:
+Player_SetGraphics_Data1_39:
 	.byte $29, $2B, $F1, $35, $37, $3D
-Player_Update_Data28_3A:
+Player_SetGraphics_Data1_3A:
 	.byte $29, $2B, $F1, $39, $3B, $3D
-Player_Update_Data28_3B:
+Player_SetGraphics_Data1_3B:
 	.byte $29, $2B, $F1, $0D, $1F, $25
-Player_Update_Data28_3C:
+Player_SetGraphics_Data1_3C:
 	.byte $29, $2B, $F1, $0D, $2D, $2F
-Player_Update_Data28_3D:
+Player_SetGraphics_Data1_3D:
 	.byte $F1, $F1, $F1, $05, $07, $F1
-Player_Update_Data28_3E:
+Player_SetGraphics_Data1_3E:
 	.byte $F1, $F1, $F1, $01, $03, $F1
-Player_Update_Data28_3F:
+Player_SetGraphics_Data1_3F:
 	.byte $F1, $F1, $F1, $19, $1B, $F1
-Player_Update_Data28_40:
+Player_SetGraphics_Data1_40:
 	.byte $F1, $F1, $F1, $21, $23, $F1
-Player_Update_Data28_41:
+Player_SetGraphics_Data1_41:
 	.byte $F1, $F1, $F1, $1D, $1F, $F1
-Player_Update_Data28_42:
+Player_SetGraphics_Data1_42:
 	.byte $05, $07, $F1, $A9, $AB, $F1
-Player_Update_Data28_43:
+Player_SetGraphics_Data1_43:
 	.byte $05, $07, $F1, $A9, $AD, $F1
-Player_Update_Data28_44:
+Player_SetGraphics_Data1_44:
 	.byte $29, $2B, $F1, $01, $03, $05
-Player_Update_Data28_45:
+Player_SetGraphics_Data1_45:
 	.byte $F1, $F1, $F1, $25, $27, $F1
-Player_Update_Data28_46:
+Player_SetGraphics_Data1_46:
 	.byte $F1, $F1, $F1, $29, $2B, $F1
-Player_Update_Data28_47:
+Player_SetGraphics_Data1_47:
 	.byte $F1, $F1, $F1, $29, $2F, $F1
-Player_Update_Data28_48:
+Player_SetGraphics_Data1_48:
 	.byte $F1, $F1, $F1, $25, $2D, $F1
-Player_Update_Data28_49:
+Player_SetGraphics_Data1_49:
 	.byte $F1, $F1, $F1, $09, $0B, $F1
-Player_Update_Data28_4A:
+Player_SetGraphics_Data1_4A:
 	.byte $F1, $F1, $F1, $0D, $0D, $F1
-Player_Update_Data28_4B:
+Player_SetGraphics_Data1_4B:
 	.byte $F1, $F1, $F1, $31, $33, $F1
-Player_Update_Data28_4C:
+Player_SetGraphics_Data1_4C:
 	.byte $F1, $F1, $F1, $35, $37, $F1
-Player_Update_Data28_4D:
+Player_SetGraphics_Data1_4D:
 	.byte $F1, $F1, $F1, $0F, $3F, $F1
-Player_Update_Data28_4E:
+Player_SetGraphics_Data1_4E:
 	.byte $19, $1B, $F1, $1D, $21, $F1
-Player_Update_Data28_4F:
+Player_SetGraphics_Data1_4F:
 	.byte $19, $1B, $F1, $1D, $21, $23
-Player_Update_Data28_50:
+Player_SetGraphics_Data1_50:
 	.byte $1D, $1F, $F1, $2B, $3B, $F1
-Player_Update_Data28_51:
+Player_SetGraphics_Data1_51:
 	.byte $F1, $F1, $F1, $39, $3B, $F1
-Player_Update_Data28_52:
+Player_SetGraphics_Data1_52:
 	.byte $01, $03, $F1, $05, $07, $F1
-Player_Update_Data28_53:
+Player_SetGraphics_Data1_53:
 	.byte $09, $0B, $F1, $0D, $0F, $F1
-Player_Update_Data28_54:
+Player_SetGraphics_Data1_54:
 	.byte $09, $0B, $F1, $0D, $0F, $3F
-Player_Update_Data28_55:
+Player_SetGraphics_Data1_55:
 	.byte $F1, $F1, $F1, $21, $23, $F1
-Player_Update_Data28_56:
+Player_SetGraphics_Data1_56:
 	.byte $11, $13, $F1, $21, $23, $F1
-Player_Update_Data28_57:
+Player_SetGraphics_Data1_57:
 	.byte $15, $17, $F1, $25, $27, $F1
-Player_Update_Data28_58:
+Player_SetGraphics_Data1_58:
 	.byte $F1, $F1, $F1, $19, $1B, $F1
-Player_Update_Data28_59:
+Player_SetGraphics_Data1_59:
 	.byte $F1, $F1, $F1, $1D, $1F, $F1
-Player_Update_Data28_5A:
+Player_SetGraphics_Data1_5A:
 	.byte $11, $13, $F1, $21, $23, $F1
-Player_Update_Data28_5B:
+Player_SetGraphics_Data1_5B:
 	.byte $15, $17, $F1, $25, $27, $3D
-Player_Update_Data29:
+Player_SetGraphics_Data2:
 	.res 18, $00
 	.byte $02, $02, $00, $00, $00, $00, $00, $00, $01, $01, $01, $01, $01, $01, $01, $01
 	.byte $01, $01, $01, $01, $01, $01, $01, $02, $02, $02, $02, $02, $02, $02, $02, $02
@@ -292,26 +292,27 @@ Player_Update_Data29:
 	.res 29, $03
 	.byte $00, $03, $04, $04, $04, $02, $04, $04, $02, $02, $04, $04, $F8, $0A, $F8, $12
 	.byte $08, $0A, $08, $12, $01, $09, $00, $08, $02, $0A, $FE, $06
-Player_Update_Data30:
+Player_SetGraphics_Data3:
 	.byte $97
-Player_Update_Data31:
+Player_Update_Data26:
 	.byte $9C, $9C, $A1, $A6, $AB
-Player_Update_Data32:
+Player_Update_Data27:
 	.byte $B0, $B5, $BA, $BA, $BF, $C4, $C9, $CE, $D3, $D8, $D8, $DD, $E2, $E7, $EC
-Player_Update_Data33:
+Player_SharedData8:
 	.byte $00, $07, $0E
-sub_29_C36D:
+; CHR banks for the player's frame ($EE), character and power.
+Player_SetGraphics:
 	LDX $EE
-	LDA Player_Update_Data29,X
+	LDA Player_SetGraphics_Data2,X
 	STA Temp_00
 	LDY Player_Current
 	LDA Player_Character,Y
 	TAY
 	LDA Player_Power
 	CLC
-	ADC Player_Update_Data33,Y
+	ADC Player_SharedData8,Y
 	TAY
-	LDA Player_Update_Data30,Y
+	LDA Player_SetGraphics_Data3,Y
 	CLC
 	ADC Temp_00
 	STA CHRBank_Regs+2
@@ -365,7 +366,7 @@ loc_29_C3EA:
 	AND #$03
 loc_29_C3EC:
 	STA Temp_00
-	LDA $0567
+	LDA Player_PipeState
 	LDA $057E
 	ORA $0580
 	BEQ loc_29_C3FF
@@ -378,7 +379,7 @@ loc_29_C3FF:
 	TAX
 	LDA Player_FramePtrs,X
 	STA $E1
-	LDA Player_Update_Data28,X
+	LDA Player_SetGraphics_Data1,X
 	STA $E2
 	LDX Player_SpriteOffset
 	LDY #$00
@@ -622,7 +623,7 @@ loc_29_C609:
 	INX
 	DEY
 	BPL loc_29_C5FD
-	LDA $0567
+	LDA Player_PipeState
 	BEQ loc_29_C662
 	LDA Slope_Ptr
 	SEC
@@ -660,11 +661,11 @@ loc_29_C636:
 	STA Sprite_RAM+14
 loc_29_C662:
 	RTS
-Player_Update_Sub27:
+Player_Update_Sub26:
 	LDA $0544
 	BEQ loc_29_C677
 	DEC $0544
-	JSR sub_29_C36D
+	JSR Player_SetGraphics
 	LDA $05DC
 	BEQ loc_29_C676
 	JSR Player_Update_Sub17
@@ -718,7 +719,7 @@ loc_29_C6C6:
 loc_29_C6CF:
 	LDA $0542
 	BEQ loc_29_C6D8
-	JSR Player_Update_Sub32
+	JSR Player_Update_Sub30
 	RTS
 loc_29_C6D8:
 	LDA $0543
@@ -728,7 +729,7 @@ loc_29_C6D8:
 	DEC $0543
 	JMP loc_29_C6EE
 loc_29_C6E7:
-	JSR sub_29_C36D
+	JSR Player_SetGraphics
 	DEC $0543
 	RTS
 loc_29_C6EE:
@@ -749,18 +750,18 @@ loc_29_C6EE:
 loc_29_C706:
 	AND #$01
 	PHP
-	LDA Player_Update_Data3,X
+	LDA Player_Update_Data2,X
 	STA $EE
-	JSR sub_29_C36D
+	JSR Player_SetGraphics
 	LDY Player_Current
 	LDA Player_Character,Y
 	TAY
-	LDA Player_Update_Data33,Y
+	LDA Player_SharedData8,Y
 	TAY
-	LDA Player_Update_Data31,Y
+	LDA Player_Update_Data26,Y
 	PLP
 	BEQ loc_29_C728
-	LDA Player_Update_Data32,Y
+	LDA Player_Update_Data27,Y
 	CLC
 	ADC #$01
 loc_29_C728:
@@ -782,7 +783,7 @@ loc_29_C743:
 	LDA Player_InAir
 	BNE loc_29_C751
 	DEC $0547
-	JMP Player_Update_Sub29
+	JMP Player_Update_Sub28
 loc_29_C751:
 	JSR Player_LimitSpeedX
 	BNE loc_29_C78B
@@ -806,10 +807,10 @@ loc_29_C766:
 	STA Player_Power
 loc_29_C773:
 	LDY Player_Power
-	LDA Player_Update_Data7,Y
+	LDA Player_Update_Data5,Y
 	STA $EE
 	JSR Player_Update_Sub11
-	JSR sub_29_C36D
+	JSR Player_SetGraphics
 	PLA
 	STA Player_Power
 	RTS
@@ -872,7 +873,7 @@ loc_29_C7E2:
 	STA $EF
 	LDA #$20
 	STA Player_XVel
-	JMP Player_Update_Sub29
+	JMP Player_Update_Sub28
 Player_Update_Table_02:
 	LDA Player_X
 	CMP #$36
@@ -884,21 +885,21 @@ Player_Update_Table_02:
 	ADC #$04
 	STA Player_YVel
 	CMP #$0F
-	BMI Player_Update_Sub28
+	BMI Player_Update_Sub27
 	INC $0548
-Player_Update_Sub28:
+Player_Update_Sub27:
 	LDY Player_Power
-	LDA Player_Update_Data7,Y
+	LDA Player_Update_Data5,Y
 	STA $EE
-	JMP sub_29_C36D
+	JMP Player_SetGraphics
 loc_29_C811:
-	JMP Player_Update_Sub29
+	JMP Player_Update_Sub28
 Player_Update_Table_03:
 	LDA #$02
 	STA $EF
 	LDA #$EC
 	STA Player_YVel
-	JSR Player_Update_Sub29
+	JSR Player_Update_Sub28
 	LDA Scroll_Y
 	CMP #$70
 	BCC loc_29_C82D
@@ -920,7 +921,7 @@ loc_29_C83D:
 	ADC #$04
 	STA Player_YVel
 	JSR Player_Update_Sub16
-	JSR Player_Update_Sub28
+	JSR Player_Update_Sub27
 	RTS
 loc_29_C84B:
 	LDA $07AF
@@ -936,12 +937,12 @@ loc_29_C84B:
 	INC Player_YHi
 loc_29_C861:
 	LDY Player_Power
-	LDA Player_Update_Data7,Y
+	LDA Player_Update_Data5,Y
 	STA $EE
-	JSR sub_29_C36D
+	JSR Player_SetGraphics
 	JMP loc_29_C911
 loc_29_C86E:
-	LDA $0567
+	LDA Player_PipeState
 	BPL loc_29_C876
 	JMP loc_29_C9B1
 loc_29_C876:
@@ -950,7 +951,7 @@ loc_29_C876:
 loc_29_C87B:
 	LDA $0500
 	BNE loc_29_C8AD
-	LDA $0567
+	LDA Player_PipeState
 	AND #$1C
 	CMP #$14
 	BNE loc_29_C891
@@ -968,13 +969,13 @@ loc_29_C891:
 	STA $0713
 	RTS
 loc_29_C8A2:
-	LDA $0567
+	LDA Player_PipeState
 	AND #$03
 	ORA #$80
-	STA $0567
+	STA Player_PipeState
 	RTS
 loc_29_C8AD:
-	LDA $0567
+	LDA Player_PipeState
 	AND #$03
 	CMP #$02
 	BPL loc_29_C8D8
@@ -982,7 +983,7 @@ loc_29_C8AD:
 	CMP #$10
 	BMI loc_29_C8D7
 	PHA
-	JSR sub_29_CDCF
+	JSR Player_PipeWalk
 	PLA
 	CMP #$24
 	BPL loc_29_C8D7
@@ -995,7 +996,7 @@ loc_29_C8AD:
 loc_29_C8D7:
 	RTS
 loc_29_C8D8:
-	JSR Player_Update_Sub31
+	JSR Player_Update_Sub29
 	LDA $0500
 	CMP #$10
 	BCS loc_29_C8F8
@@ -1014,21 +1015,21 @@ loc_29_C8F8:
 	RTS
 loc_29_C8F9:
 	JMP loc_08_A1B2
-Player_Update_Data34:
+Player_Update_Data28:
 	.byte $FB, $FB, $FB, $FB, $F9, $FB, $FB
-Player_Update_Data35:
+Player_Update_Data29:
 	.byte $06, $06, $06, $06, $08, $06, $06
-Player_Update_Data36:
+Player_Update_Data30:
 	.byte $01, $F7, $F7, $F7, $03, $F7, $F7
 loc_29_C911:
 	LDY Objects_SpriteOffset+5
 	LDX Player_Power
 	LDA $EF
 	PHP
-	LDA Player_Update_Data35,X
+	LDA Player_Update_Data29,X
 	PLP
 	BNE loc_29_C922
-	LDA Player_Update_Data34,X
+	LDA Player_Update_Data28,X
 loc_29_C922:
 	CLC
 	ADC Player_ScreenX
@@ -1038,7 +1039,7 @@ loc_29_C922:
 	STA Sprite_RAM+7,Y
 	LDA Player_YHi
 	STA Temp_00
-	LDA Player_Update_Data36,X
+	LDA Player_Update_Data30,X
 	BPL loc_29_C939
 	DEC Temp_00
 loc_29_C939:
@@ -1063,21 +1064,21 @@ loc_29_C940:
 	STA Sprite_RAM+6,Y
 loc_29_C961:
 	RTS
-Player_Update_Data37:
+Player_Update_Data31:
 	.byte $00, $40
-Player_Update_Sub29:
+Player_Update_Sub28:
 	LDA $EF
 	AND #$02
 	BEQ loc_29_C975
 	JSR Player_MoveY
 	LDY Player_Power
-	LDA Player_SharedData2,Y
+	LDA Player_SharedData4,Y
 	JMP loc_29_C995
 loc_29_C975:
 	LDA $EF
 	AND #$01
 	TAY
-	LDA Player_Update_Data37,Y
+	LDA Player_Update_Data31,Y
 	ORA $EF
 	STA $EF
 	JSR Player_LimitSpeedX
@@ -1085,34 +1086,34 @@ loc_29_C975:
 	AND #$06
 	LSR A
 	STA Temp_00
-Player_Update_Sub30:
+Player_SharedSub3:
 	LDA Player_Power
 	ASL A
 	ASL A
 	ORA Temp_00
 	TAY
-	LDA Player_Update_Data2,Y
+	LDA Player_SharedData2,Y
 loc_29_C995:
 	STA $EE
-	JSR sub_29_C36D
+	JSR Player_SetGraphics
 	RTS
-Player_Update_Data38:
-Player_Update_Data39 = * + 1
+Player_Update_Data32:
+Player_Update_Data33 = * + 1
 	.word loc_29_C9C8
-	.word Player_Update_Data39_00
-	.word Player_Update_Data39_01
-	.word Player_Update_Data39_02
-	.word Player_Update_Data39_03
-	.word Player_Update_Data39_04
-Player_Update_Data40:
+	.word Player_Update_Data33_00
+	.word Player_Update_Data33_01
+	.word Player_Update_Data33_02
+	.word Player_Update_Data33_03
+	.word Player_Update_Data33_04
+Player_PipeWalk_Data1:
 	.word loc_63_F808
-Player_Update_Data41:
+Player_SharedData9:
 	.word loc_63_F808
-Player_Update_Data39_02_Data1:
+Player_Update_Data33_02_Data1:
 	.byte $00, $01
-Player_Update_Data39_02_Data2:
+Player_Update_Data33_02_Data2:
 	.byte $01, $FF
-Player_Update_Data39_02_Data3:
+Player_Update_Data33_02_Data3:
 	.byte $00, $FF
 loc_29_C9B1:
 	LDA #$08
@@ -1120,20 +1121,20 @@ loc_29_C9B1:
 	LDA $0373
 	ASL A
 	TAY
-	LDA Player_Update_Data38,Y
+	LDA Player_Update_Data32,Y
 	STA Temp_00
-	LDA Player_Update_Data39,Y
+	LDA Player_Update_Data33,Y
 	STA Temp_01
 	JMP (Temp_00)
 loc_29_C9C8:
 	RTS
-Player_Update_Data39_00:
+Player_Update_Data33_00:
 	LDA #$83
-	STA $0567
-	JSR sub_29_CDF1
+	STA Player_PipeState
+	JSR Player_PipeDir
 	LDA $0500
 	BNE loc_29_C9D9
-	JMP sub_29_CE0E
+	JMP Player_StopAll
 loc_29_C9D9:
 	CMP #$20
 	LDA Player_SpriteOffset
@@ -1141,33 +1142,33 @@ loc_29_C9D9:
 	JMP loc_29_C8EC
 loc_29_C9E3:
 	RTS
-Player_Update_Data39_01:
+Player_Update_Data33_01:
 	LDA #$82
-	STA $0567
+	STA Player_PipeState
 	STA Player_InAir
 	LDA #$30
 	STA Player_YVel
-	LDA $0567
+	LDA Player_PipeState
 	PHA
 	LDA #$00
-	STA $0567
+	STA Player_PipeState
 	JSR Player_MoveY
 	PLA
-	STA $0567
-	JSR sub_29_CDF1
+	STA Player_PipeState
+	JSR Player_PipeDir
 	LDA $0500
 	BNE loc_29_CA15
 	LDA #$00
 	STA $0565
-	STA $0567
+	STA Player_PipeState
 	STA Player_XVel
 	LDA #$38
 	STA Player_YVel
 loc_29_CA15:
 	RTS
-Player_Update_Data39_02:
+Player_Update_Data33_02:
 	LDA #$80
-	STA $0567
+	STA Player_PipeState
 	LDA #$40
 	STA $EF
 	LDY #$00
@@ -1175,7 +1176,7 @@ loc_29_CA21:
 	LDA Frame_Counter
 	LSR A
 	BCC loc_29_CA42
-	LDA Player_Update_Data39_02_Data1,Y
+	LDA Player_Update_Data33_02_Data1,Y
 	STA $5B
 	LDA Scroll_X
 	LDX Scroll_XHi
@@ -1184,31 +1185,31 @@ loc_29_CA21:
 	BCC loc_29_CA42
 loc_29_CA35:
 	CLC
-	ADC Player_Update_Data39_02_Data2,Y
+	ADC Player_Update_Data33_02_Data2,Y
 	STA Scroll_X
-	LDA Player_Update_Data39_02_Data3,Y
+	LDA Player_Update_Data33_02_Data3,Y
 	ADC Scroll_XHi
 	STA Scroll_XHi
 loc_29_CA42:
-	JSR sub_29_CDCF
+	JSR Player_PipeWalk
 	LDX Player_SpriteOffset
 	LDA #$F8
 	STA Sprite_RAM+8,X
 	LDA $0500
 	BNE loc_29_CA55
-	JSR sub_29_CE0E
+	JSR Player_StopAll
 loc_29_CA55:
 	RTS
-Player_Update_Data39_03:
+Player_Update_Data33_03:
 	LDA #$81
-	STA $0567
+	STA Player_PipeState
 	LDA #$00
 	STA $EF
 	LDY #$01
 	JMP loc_29_CA21
-Player_Update_Data39_04_Data1:
+Player_Update_Data33_04_Data1:
 	.byte $1F, $00
-Player_Update_Data39_04:
+Player_Update_Data33_04:
 	LDA Level_IsVertical
 	BNE loc_29_CAE9
 	LDA #$FE
@@ -1246,7 +1247,7 @@ loc_29_CA9C:
 	STA $0373
 	JMP Player_Event567
 loc_29_CAA8:
-	LDA Player_Update_Data39_04_Data1,X
+	LDA Player_Update_Data33_04_Data1,X
 	STA Temp_09
 	LDA #$08
 	STA Temp_0A
@@ -1269,16 +1270,16 @@ loc_29_CAC5:
 	INC Player_YHi
 loc_29_CAD0:
 	RTS
-Player_Update_Data39_04_Data2:
+Player_Update_Data33_04_Data2:
 	.byte $1E
-Player_Update_Data39_04_Data3:
+Player_Update_Data33_04_Data3:
 	.byte $12, $02, $12, $1E, $02, $02, $02, $1E, $0E, $1E, $02, $02, $0E, $02, $02
-Player_Update_Data39_04_Data4:
+Player_Update_Data33_04_Data4:
 	.byte $02, $FE, $02, $FE
-Player_Update_Data39_04_Data5:
+Player_Update_Data33_04_Data5:
 	.byte $02, $03, $01, $00
 loc_29_CAE9:
-	LDA $0567
+	LDA Player_PipeState
 	AND #$03
 	PHA
 	TAY
@@ -1286,7 +1287,7 @@ loc_29_CAE9:
 	CPY #$02
 	BMI loc_29_CB12
 	LDX #$12
-	LDA Player_Update_Data39_04_Data4,Y
+	LDA Player_Update_Data33_04_Data4,Y
 	BPL loc_29_CB0A
 	LDA Player_ScreenY
 	CMP #$68
@@ -1300,7 +1301,7 @@ loc_29_CB0A:
 	LDA #$00
 	BCS loc_29_CB15
 loc_29_CB12:
-	LDA Player_Update_Data39_04_Data4,Y
+	LDA Player_Update_Data33_04_Data4,Y
 loc_29_CB15:
 	CLC
 	ADC Player_X,X
@@ -1319,7 +1320,7 @@ loc_29_CB20:
 	STA Player_X
 	LDA #$01
 	STA $5B
-	LDA Player_Update_Data39_04_Data4,Y
+	LDA Player_Update_Data33_04_Data4,Y
 	BPL loc_29_CB3D
 	DEC $5B
 	DEC $0535
@@ -1348,9 +1349,9 @@ loc_29_CB5E:
 	LDX #$01
 	TAY
 loc_29_CB68:
-	LDA Player_Update_Data39_04_Data2,Y
+	LDA Player_Update_Data33_04_Data2,Y
 	STA Temp_09
-	LDA Player_Update_Data39_04_Data3,Y
+	LDA Player_Update_Data33_04_Data3,Y
 	STA Temp_0A
 	JSR Player_DetectTiles
 	STA Temp_00
@@ -1371,11 +1372,11 @@ loc_29_CB8A:
 	CMP #$04
 	BCS loc_29_CBA3
 	STX Temp_00
-	LDA $0567
+	LDA Player_PipeState
 	AND #$82
 	EOR #$02
 	ORA Temp_00
-	STA $0567
+	STA Player_PipeState
 	LDX #$00
 loc_29_CBA3:
 	INY
@@ -1385,7 +1386,7 @@ loc_29_CBA3:
 loc_29_CBA8:
 	RTS
 loc_29_CBA9:
-	LDA $0567
+	LDA Player_PipeState
 	AND #$03
 	TAY
 	BNE loc_29_CBB8
@@ -1394,33 +1395,33 @@ loc_29_CBA9:
 	ADC #$10
 	STA Player_X
 loc_29_CBB8:
-	LDA Player_Update_Data39_04_Data5,Y
+	LDA Player_Update_Data33_04_Data5,Y
 	EOR Gravity_Inverted
 	CLC
 	ADC #$01
 	STA $0373
 	JMP Player_Event567
-Player_Update_Data42:
-Player_Update_Data43 = * + 1
+Player_Update_Data34:
+Player_Update_Data35 = * + 1
 	.word loc_29_C9C8
-	.word Player_Update_Data43_00
-	.word Player_Update_Data43_01
+	.word Player_Update_Data35_00
+	.word Player_Update_Data35_01
 	.word loc_29_CD5E
 	.word loc_29_CD5E
 loc_29_CBD1:
 	LDA $F1
 	ASL A
 	TAY
-	LDA Player_Update_Data42,Y
+	LDA Player_Update_Data34,Y
 	STA Temp_00
-	LDA Player_Update_Data43,Y
+	LDA Player_Update_Data35,Y
 	STA Temp_01
 	JMP (Temp_00)
 loc_29_CBE2:
 	LDA $0537
 	BNE loc_29_CC06
 	BEQ loc_29_CBFB
-Player_Update_Data43_00:
+Player_Update_Data35_00:
 	LDA Gravity_Inverted
 	BNE loc_29_CBE2
 	LDA $0537
@@ -1446,7 +1447,7 @@ loc_29_CC10:
 	BEQ loc_29_CC1C
 loc_29_CC16:
 	RTS
-Player_Update_Data43_01:
+Player_Update_Data35_01:
 	LDA $0500
 	BNE loc_29_CC16
 loc_29_CC1C:
@@ -1459,18 +1460,18 @@ loc_29_CC1C:
 	JSR Sprites_HideAll
 	LDX #$00
 	STX $03FD
-	JSR Player_Update_Data43_01_Sub1
+	JSR Player_Update_Data35_01_Sub1
 	LDY #$05
 loc_29_CC38:
 	LDA Slope_Ptr
 	CLC
 	ADC #$10
 	STA Sprite_RAM,X
-	LDA Player_Update_Data43_01_Data4,Y
+	LDA Player_Update_Data35_01_Data4,Y
 	STA Sprite_RAM+1,X
 	LDA #$01
 	STA Sprite_RAM+2,X
-	LDA dat_29_CD27,Y
+	LDA Player_AnimX2,Y
 	STA Sprite_RAM+3,X
 	INX
 	INX
@@ -1480,13 +1481,13 @@ loc_29_CC38:
 	BPL loc_29_CC38
 	LDY #$04
 loc_29_CC5A:
-	LDA Player_Update_Data43_01_Data3,Y
+	LDA Player_Update_Data35_01_Data3,Y
 	STA Sprite_RAM,X
-	LDA Player_Update_Data43_01_Data1,Y
+	LDA Player_Update_Data35_01_Data1,Y
 	STA Sprite_RAM+1,X
 	LDA #$01
 	STA Sprite_RAM+2,X
-	LDA Player_Update_Data43_01_Data2,Y
+	LDA Player_Update_Data35_01_Data2,Y
 	STA Sprite_RAM+3,X
 	INX
 	INX
@@ -1561,19 +1562,19 @@ loc_29_CCFD:
 	STA $7957
 loc_29_CD02:
 	RTS
-Player_Update_Data43_01_Data1:
+Player_Update_Data35_01_Data1:
 	.byte $0D, $0B, $1D, $1F, $2F
-Player_Update_Data43_01_Data2:
+Player_Update_Data35_01_Data2:
 	.byte $68, $70, $78, $68, $70
-Player_Update_Data43_01_Data3:
+Player_Update_Data35_01_Data3:
 	.byte $75, $75, $75, $85, $85
-Player_Update_Data43_01_Data4:
+Player_Update_Data35_01_Data4:
 	.byte $01, $03, $05, $07, $09, $0B
-dat_29_CD18:
+Player_AnimTiles2:
 	.byte $21, $23, $25, $27, $29, $2B, $2D, $31, $33, $35, $37, $39, $3B, $3D, $3F
-dat_29_CD27:
+Player_AnimX2:
 	.byte $60, $68, $70, $78, $80, $88, $90, $60, $68, $70, $78, $80, $88, $90, $98
-sub_29_CD36:
+Player_PipeExitCheck:
 	LDA Gravity_Inverted
 	BEQ loc_29_CD42
 	LDA $0537
@@ -1599,7 +1600,7 @@ loc_29_CD5C:
 	SEC
 	RTS
 loc_29_CD5E:
-	JSR sub_29_CD36
+	JSR Player_PipeExitCheck
 	BCS loc_29_CD6E
 	LDA $0500
 	BNE loc_29_CD6B
@@ -1626,16 +1627,16 @@ loc_29_CD80:
 	LDA $F1
 	CMP #$04
 	BNE loc_29_CD97
-Player_Update_Data43_01_Sub1:
+Player_Update_Data35_01_Sub1:
 	LDY #$0E
 loc_29_CD97:
 	LDA Slope_Ptr
 	STA Sprite_RAM,X
-	LDA dat_29_CD18,Y
+	LDA Player_AnimTiles2,Y
 	STA Sprite_RAM+1,X
 	LDA #$01
 	STA Sprite_RAM+2,X
-	LDA dat_29_CD27,Y
+	LDA Player_AnimX2,Y
 	STA Sprite_RAM+3,X
 	INX
 	INX
@@ -1658,13 +1659,13 @@ loc_29_CDBE:
 loc_29_CDC7:
 	LDA #$4B
 	STA $EE
-	JSR sub_29_C36D
+	JSR Player_SetGraphics
 	RTS
-sub_29_CDCF:
-	LDA $0567
+Player_PipeWalk:
+	LDA Player_PipeState
 	AND #$01
 	TAY
-	LDA Player_Update_Data40,Y
+	LDA Player_PipeWalk_Data1,Y
 	STA Player_XVel
 	JSR Player_LimitSpeedX
 	DEC Player_Y
@@ -1674,40 +1675,40 @@ sub_29_CDCF:
 	LSR A
 	LSR A
 	STA Temp_00
-	JSR Player_Update_Sub30
+	JSR Player_SharedSub3
 	INC Player_Y
 	INC Player_Y
 	RTS
-sub_29_CDF1:
-	LDA $0567
+Player_PipeDir:
+	LDA Player_PipeState
 	EOR Gravity_Inverted
 	JMP loc_29_CDFD
-Player_Update_Sub31:
-	LDA $0567
+Player_Update_Sub29:
+	LDA Player_PipeState
 loc_29_CDFD:
 	AND #$01
 	TAY
-	LDA Player_Update_Data41,Y
+	LDA Player_SharedData9,Y
 	STA Player_YVel
 	JSR Player_MoveY
-	JSR Player_Update_Sub25
-	JMP sub_29_C36D
-sub_29_CE0E:
+	JSR Player_SharedSub2
+	JMP Player_SetGraphics
+Player_StopAll:
 	LDA #$00
-	STA $0567
+	STA Player_PipeState
 	STA Player_XVel
 	STA Player_YVel
 	STA Player_InAir
 	RTS
-Player_Update_Data44:
+Player_Update_Data36:
 	.byte $47, $45, $43, $41
-Player_Update_Sub32:
+Player_Update_Sub30:
 	DEC $0542
 	AND #$0C
 	LSR A
 	LSR A
 	TAY
-	LDA Player_Update_Data44,Y
+	LDA Player_Update_Data36,Y
 	STA Temp_01
 	LDY Player_SpriteOffset
 	LDA #$C1
@@ -1743,7 +1744,7 @@ loc_29_CE5B:
 	STA Temp_00
 	BCS loc_29_CE32
 	RTS
-sub_29_CE69:
+Block_AdjustPos:
 	LDA Level_IsVertical
 	BEQ loc_29_CE9F
 	LDA $0523
@@ -1812,22 +1813,23 @@ loc_29_CEEA:
 	RTS
 loc_29_CEEB:
 	AND #$80
-	BEQ sub_29_CF09
+	BEQ Block_ApplyChange
 	LDA Block_ChangeType
 	AND #$7F
 	STA Block_ChangeType
-	JSR sub_29_CF09
+	JSR Block_ApplyChange
 	LDA $0521
 	CMP Scroll_X
 	LDA $0520
 	SBC Scroll_XHi
 	BNE loc_29_CEEA
 	JMP loc_29_D268
-sub_29_CF09:
+; Carries out Block_ChangeType at the block position in $0520-$0523.
+Block_ApplyChange:
 	LDA Block_ChangeType
 	JSR JumpTable_Dispatch
-dat_29_CF0F:
-	.word loc_29_D043
+Block_ApplyChange_Table:
+	.word Block_ApplyChange_Table_00
 	.word loc_29_CFEF
 	.word loc_29_CFEF
 	.word loc_29_CFEF
@@ -1878,11 +1880,11 @@ dat_29_CF0F:
 	.word loc_29_D3BD
 	.word loc_29_D3BD
 	.word loc_29_D3BD
-	.word loc_29_D44E
-dat_29_CF77:
+	.word Block_ApplyChange_Table_33
+Block_ApplyChange_Data1:
 	.byte $41, $80, $BC, $72, $2E, $71, $67, $5F, $D7, $89, $6B, $C8, $80, $E2, $5B, $66
 	.byte $40, $F2, $FE, $4E, $4F, $75, $D0, $FD
-dat_29_CF8F:
+Block_ApplyChange_Data2:
 	.byte $05, $07, $06, $08, $05, $07, $06, $08, $B8, $BA, $B9, $BB, $C0, $C2, $C1, $C3
 	.byte $B8, $BA, $B9, $BB, $B8, $BA, $B9, $BB, $B4, $B6, $B5, $B7, $D8, $DA, $D9, $DB
 	.byte $FF, $FF, $E6, $E7, $60, $61, $6D, $6F, $B4, $B6, $B5, $B7, $52, $50, $62, $60
@@ -1893,7 +1895,7 @@ loc_29_CFEF:
 	LDX Block_ChangeType
 	DEX
 	LDY Temp_04
-	LDA dat_29_CF77,X
+	LDA Block_ApplyChange_Data1,X
 	STA (TileMem_Ptr),Y
 	LDA $0521
 	CMP Scroll_X
@@ -1906,7 +1908,7 @@ loc_29_CFEF:
 	TAX
 	LDY #$00
 loc_29_D00C:
-	LDA dat_29_CF8F,X
+	LDA Block_ApplyChange_Data2,X
 	STA $036E,Y
 	INX
 	INY
@@ -1937,12 +1939,12 @@ loc_29_D02B:
 loc_29_D03E:
 	LDA #$00
 	STA Block_ChangeType
-loc_29_D043:
+Block_ApplyChange_Table_00:
 	RTS
-dat_29_D044:
+Unused_29_D04D_Data1:
 	.byte $00, $00, $C4, $FC, $00, $00, $C4, $FC, $00
 ; No caller found.
-sub_29_D04D:
+Unused_29_D04D:
 	LDA #$00
 	STA Block_ChangeType
 	LDY Temp_04
@@ -1960,7 +1962,7 @@ loc_29_D061:
 	LDY #$00
 	LDX PPU_BufferLen
 loc_29_D06A:
-	LDA dat_29_D044,Y
+	LDA Unused_29_D04D_Data1,Y
 	STA PPU_Buffer,X
 	INX
 	INY
@@ -1998,9 +2000,9 @@ loc_29_D08C:
 	ADC #$08
 	STA PPU_BufferLen
 	RTS
-dat_29_D0B2:
+Block_ApplyChange_Data3:
 	.byte $00, $1D, $3A, $57, $74, $91, $98, $9F, $A6
-dat_29_D0BB:
+Block_ApplyChange_Data4:
 	.byte $00, $00, $04, $FF, $A6, $A7, $FF, $00, $00, $04, $8D, $B2, $BC, $8D, $00, $00
 	.byte $04, $9D, $B3, $BD, $9D, $00, $00, $04, $FF, $AE, $AF, $FF, $00, $00, $00, $04
 	.byte $09, $28, $36, $49, $00, $00, $04, $EC, $ED, $EE, $EF, $00, $00, $04, $E8, $E9
@@ -2014,9 +2016,9 @@ dat_29_D0BB:
 	.byte $00, $04, $FF, $FF, $FF, $FF, $00, $00, $04, $8C, $8D, $8E, $8F, $00, $00, $04
 	.byte $9C, $9D, $9E, $9F, $00, $00, $04, $AC, $AD, $AE, $AF, $00, $00, $04, $AC, $AD
 	.byte $AE, $AF, $00, $96, $92
-dat_29_D180:
+Block_ApplyChange_Data5:
 	.byte $92
-dat_29_D181:
+Block_ApplyChange_Data6:
 	.byte $93, $94, $95, $96, $97, $98, $99, $80, $80, $80, $80, $53, $54, $55, $56, $7A
 	.byte $7B, $7C, $7D, $80, $80, $80, $80, $80, $80, $AD, $AE, $80, $80, $AD, $AE, $AD
 	.byte $AE, $BA, $BB
@@ -2038,13 +2040,13 @@ loc_29_D1B7:
 loc_29_D1BC:
 	INX
 loc_29_D1BD:
-	LDY dat_29_D0B2,X
+	LDY Block_ApplyChange_Data3,X
 	STX Temp_0A
 	LDX PPU_BufferLen
 	LDA #$1D
 	STA Temp_00
 loc_29_D1C9:
-	LDA dat_29_D0BB,Y
+	LDA Block_ApplyChange_Data4,Y
 	STA PPU_Buffer,X
 	INX
 	INY
@@ -2104,10 +2106,10 @@ loc_29_D210:
 	STA PPU_Buffer+8,X
 	LDY Temp_04
 	LDX Temp_0A
-	LDA dat_29_D180,X
+	LDA Block_ApplyChange_Data5,X
 	STA (TileMem_Ptr),Y
 	INY
-	LDA dat_29_D181,X
+	LDA Block_ApplyChange_Data6,X
 	STA (TileMem_Ptr),Y
 	LDA Temp_04
 	CLC
@@ -2191,11 +2193,11 @@ loc_29_D2C3:
 	LDA (TileMem_Ptr),Y
 	STA Temp_03
 	LDA Temp_01
-	JSR sub_29_D307
+	JSR Attr_PackBits
 	LDA Temp_02
-	JSR sub_29_D307
+	JSR Attr_PackBits
 	LDA Temp_03
-	JSR sub_29_D307
+	JSR Attr_PackBits
 	LDX PPU_BufferLen
 	LSR Temp_05
 	LDA #$23
@@ -2217,16 +2219,16 @@ loc_29_D2C3:
 	ADC #$04
 	STA PPU_BufferLen
 	RTS
-sub_29_D307:
+Attr_PackBits:
 	LSR Temp_00
 	LSR Temp_00
 	AND #$C0
 	ORA Temp_00
 	STA Temp_00
 	RTS
-dat_29_D312:
+Block_ApplyChange_Data7:
 	.byte $00, $37, $6E
-dat_29_D315:
+Block_ApplyChange_Data8:
 	.byte $00, $00, $06, $0A, $30, $30, $30, $30, $0B, $00, $00, $06, $31, $34, $34, $34
 	.byte $34, $33, $00, $00, $06, $31, $34, $34, $34, $34, $33, $00, $00, $06, $31, $34
 	.byte $34, $34, $34, $33, $00, $00, $06, $31, $34, $34, $34, $34, $33, $00, $00, $06
@@ -2238,20 +2240,20 @@ dat_29_D315:
 	.byte $00, $00, $06, $05, $06, $31, $33, $05, $06, $00, $00, $06, $07, $08, $31, $33
 	.byte $07, $08, $00, $00, $06, $05, $06, $31, $33, $05, $06, $00, $00, $06, $07, $08
 	.byte $0E, $0F, $07, $08, $00
-dat_29_D3BA:
+Block_ApplyChange_Data9:
 	.byte $00, $12, $24
 loc_29_D3BD:
 	LDA Block_ChangeType
 	SEC
 	SBC #$30
 	TAX
-	LDY dat_29_D312,X
+	LDY Block_ApplyChange_Data7,X
 	STX Temp_0A
 	LDX PPU_BufferLen
 	LDA #$37
 	STA Temp_00
 loc_29_D3D0:
-	LDA dat_29_D315,Y
+	LDA Block_ApplyChange_Data8,Y
 	STA PPU_Buffer,X
 	INX
 	INY
@@ -2286,7 +2288,7 @@ loc_29_D3EB:
 loc_29_D407:
 	STA Temp_08
 	LDX Temp_02
-	LDA dat_29_D3BA,X
+	LDA Block_ApplyChange_Data9,X
 	TAX
 	TXA
 	CLC
@@ -2319,7 +2321,7 @@ loc_29_D407:
 	STA Block_ChangeType
 	INC $0377
 	RTS
-loc_29_D44E:
+Block_ApplyChange_Table_33:
 	LDA #$15
 	STA Block_ChangeType
 	LDA $0523
@@ -2331,7 +2333,7 @@ loc_29_D44E:
 	PHA
 	ADC #$00
 	STA $0522
-	JSR sub_29_CE69
+	JSR Block_AdjustPos
 	LDX PPU_BufferLen
 	LDA $036C
 	STA PPU_Buffer,X
@@ -2367,11 +2369,11 @@ loc_29_D44E:
 	STA $0523
 	LDA #$14
 	STA Block_ChangeType
-	JSR sub_29_CE69
+	JSR Block_AdjustPos
 	RTS
-Player_Update_Data45:
+Player_Update_Data37:
 	.byte $00, $02, $03, $01, $00, $FE, $FD, $FF
-Player_Update_Sub33:
+Player_Update_Sub31:
 	DEC $7C20
 	AND #$03
 	LDY Scroll_Y
@@ -2379,7 +2381,7 @@ Player_Update_Sub33:
 	ORA #$04
 loc_29_D4D9:
 	TAY
-	LDA Player_Update_Data45,Y
+	LDA Player_Update_Data37,Y
 	PHA
 	CLC
 	ADC Camera_Y
@@ -2387,11 +2389,11 @@ loc_29_D4D9:
 	PLA
 	STA $7C1F
 	RTS
-Player_Update_Sub34:
+Player_Update_Sub32:
 	LDY $0564
 	BEQ loc_29_D50C
 	CPY #$FF
-	BEQ Player_Update_Sub35
+	BEQ Player_Update_Sub33
 	LDA Frame_Counter
 	AND #$01
 	BEQ loc_29_D4FD
@@ -2399,9 +2401,9 @@ Player_Update_Sub34:
 	STY $0564
 loc_29_D4FD:
 	TYA
-	BNE Player_Update_Sub35
+	BNE Player_Update_Sub33
 	STY $03C6
-Player_Update_Sub35:
+Player_Update_Sub33:
 	LDA Sound_RequestSFX1
 	ORA #$40
 	STA Sound_RequestSFX1
@@ -2410,7 +2412,7 @@ loc_29_D50C:
 	LDA $03C6
 	CMP #$7F
 	BNE loc_29_D520
-	JSR Player_Update_Sub35
+	JSR Player_Update_Sub33
 	LDA $0571
 	BEQ loc_29_D520
 	LDY #$10
@@ -2440,21 +2442,21 @@ loc_29_D54B:
 	LDA #$00
 	STA $0571
 	RTS
-Player_Update_Data46:
+Player_Update_Data38:
 	.byte $39, $3A, $3B, $3A, $4C, $4D, $4C, $4D
-Player_Update_Data47:
+Player_Update_Data39:
 	.byte $00, $00, $00, $00, $C0, $C0, $C0, $C0, $80, $01
-Player_Update_Data48:
+Player_Update_Data40:
 	.byte $29, $2A, $2B, $2A, $2E, $2F, $2E, $2F
-Player_Update_Data49:
+Player_Update_Data41:
 	.byte $00, $40
-Player_Update_Data50:
+Player_Update_Data42:
 	.byte $3E, $32, $3E, $32, $0E, $04, $0E, $05, $02, $04, $02, $05
-Player_Update_Data51:
+Player_Update_Data43:
 	.byte $3E, $0E, $0E, $02, $0E, $0E, $0E
-Player_Update_Data52:
+Player_Update_Data44:
 	.byte $57, $58, $59, $5A, $5B, $5C
-Player_Update_Sub36:
+Player_Update_Sub34:
 	LDA Player_XVel
 	BPL loc_29_D58F
 	EOR #$FF
@@ -2478,7 +2480,7 @@ loc_29_D58F:
 	INY
 	INY
 loc_29_D5B0:
-	LDA Player_Update_Data46,Y
+	LDA Player_Update_Data38,Y
 	STA $EE
 loc_29_D5B5:
 	LDA $053D
@@ -2488,7 +2490,7 @@ loc_29_D5B5:
 	PHA
 	AND #$07
 	TAY
-	LDA Player_Update_Data47,Y
+	LDA Player_Update_Data39,Y
 	LDY Player_XVel
 	BPL loc_29_D5CA
 	EOR #$40
@@ -2517,7 +2519,7 @@ loc_29_D5E7:
 	INY
 	INY
 loc_29_D5EF:
-	LDA Player_Update_Data48,Y
+	LDA Player_Update_Data40,Y
 	STA $EE
 loc_29_D5F4:
 	LDA $0546
@@ -2583,19 +2585,19 @@ loc_29_D65D:
 	PHA
 	LSR A
 	TAY
-	LDA Player_Update_Data49,Y
+	LDA Player_Update_Data41,Y
 	STA $EF
 	PLA
 	CLC
 	ADC Temp_00
 	TAY
-	LDA Player_Update_Data50,Y
+	LDA Player_Update_Data42,Y
 	STA $EE
 loc_29_D677:
 	LDA $7C21
 	BEQ loc_29_D683
 	LDY Player_Power
-	LDA Player_Update_Data51,Y
+	LDA Player_Update_Data43,Y
 	STA $EE
 loc_29_D683:
 	LDA $05E7
@@ -2617,8 +2619,8 @@ loc_29_D69F:
 	BCS loc_29_D6A5
 	INY
 loc_29_D6A5:
-	LDA Player_Update_Data52,Y
+	LDA Player_Update_Data44,Y
 	STA $EE
 loc_29_D6AA:
-	JMP sub_29_C36D
+	JMP Player_SetGraphics
 	.res 2387, $FF

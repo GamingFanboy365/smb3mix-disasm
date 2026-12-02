@@ -5,14 +5,14 @@
 
 Player_SharedData1:
 	.byte $00, $00, $00, $05, $00, $01, $02
-Player_Update_Data2:
+Player_SharedData2:
 	.byte $3E, $3F, $3E, $3F, $0C, $0D, $0E, $0D, $0C, $0D, $0E, $0D, $00, $01, $02, $01
 	.byte $0C, $0D, $0E, $0D, $0C, $0D, $0E, $0D, $0C, $0D, $0E, $0D
-Player_Update_Data3:
+Player_Update_Data2:
 	.byte $0E, $27, $0E, $27, $0E, $27, $0B, $27, $0B, $27, $0B, $27
-Player_Update_Data4:
+Player_SharedData3:
 	.byte $32, $33, $05, $31
-Player_Update_Data5:
+Player_Update_Data3:
 	.byte $41, $30
 Player_AirFlapInput_Data1:
 	.byte $34, $35, $36, $34, $35, $36, $46, $47, $48, $46, $47, $48
@@ -20,23 +20,23 @@ Player_AirFlapInput_Data2:
 	.byte $3C, $3D, $34, $3D, $46, $46, $49, $49
 Player_AttackInput_Data1:
 	.byte $03, $04, $03, $05, $03, $09, $04, $09, $05, $09
-Player_Update_Data6:
+Player_Update_Data4:
 	.byte $0F, $07
 Player_AttackAnim_Data1:
 	.byte $0E, $11, $10, $34, $35, $36, $15, $17, $16, $15
 Player_GravityJumpHold_Data1:
 	.byte $38, $37, $36, $37, $38, $36, $50, $50, $50, $0A, $09, $08, $4F, $4F, $4F, $4F
 	.byte $51, $51
-Player_SharedData2:
+Player_SharedData4:
 	.byte $4A, $52, $2C, $53, $2C, $53, $2C, $53, $28, $53, $2C, $53, $2C, $53
-Player_Update_Data7:
+Player_Update_Data5:
 	.byte $40, $4F, $4F, $50, $4F, $4F, $4F
 Player_Update_Sub2:
-	LDA #<Player_Update_Sub40
+	LDA #<Player_Update_Sub38
 	STA FarCall_Target
-	LDA #>Player_Update_Sub40
+	LDA #>Player_Update_Sub38
 	STA FarCall_Target+1
-	LDA #.bank(Player_Update_Sub40)
+	LDA #.bank(Player_Update_Sub38)
 	JMP FarCall_MapC000
 Player_Update:
 	LDA #$04
@@ -85,7 +85,7 @@ loc_08_A0CA:
 	STA $0553
 	JSR Player_Update_Sub8
 	LDA $F1
-	ORA $0567
+	ORA Player_PipeState
 	ORA $0542
 	ORA $0543
 	ORA $053F
@@ -108,11 +108,11 @@ loc_08_A10C:
 	STA $04BE
 	ORA $04BD
 	BNE loc_08_A13C
-	LDA #<sub_30_CE05
+	LDA #<Level_Event544
 	STA FarCall_Target
-	LDA #>sub_30_CE05
+	LDA #>Level_Event544
 	STA FarCall_Target+1
-	LDA #.bank(sub_30_CE05)
+	LDA #.bank(Level_Event544)
 	JSR FarCall_MapC000
 loc_08_A13C:
 	JMP loc_08_A14E
@@ -163,18 +163,18 @@ loc_08_A191:
 loc_08_A194:
 	RTS
 Player_Update_Sub3:
-	LDA #<sub_29_C36D
+	LDA #<Player_SetGraphics
 	STA FarCall_Target
-	LDA #>sub_29_C36D
+	LDA #>Player_SetGraphics
 	STA FarCall_Target+1
-	LDA #.bank(sub_29_C36D)
+	LDA #.bank(Player_SetGraphics)
 	JMP FarCall_MapC000
 Player_Update_Sub4:
 	LDA #$1D
 	JSR Player_Update_Sub5
 	LDA #$00
 	STA $0582
-	JSR Player_Update_Sub27
+	JSR Player_Update_Sub26
 	INC $0582
 loc_08_A1B2:
 	PLA
@@ -189,20 +189,20 @@ Player_Update_Sub6:
 	BEQ loc_08_A1C4
 	RTS
 loc_08_A1C4:
+	LDA #<Player_Update_Sub40
+	STA FarCall_Target
+	LDA #>Player_Update_Sub40
+	STA FarCall_Target+1
+	LDA #.bank(Player_Update_Sub40)
+	JMP FarCall_MapC000
+Player_Update_Sub7:
+	LDA $0555
+	BEQ loc_08_A1E5
 	LDA #<Player_Update_Sub42
 	STA FarCall_Target
 	LDA #>Player_Update_Sub42
 	STA FarCall_Target+1
 	LDA #.bank(Player_Update_Sub42)
-	JMP FarCall_MapC000
-Player_Update_Sub7:
-	LDA $0555
-	BEQ loc_08_A1E5
-	LDA #<Player_Update_Sub44
-	STA FarCall_Target
-	LDA #>Player_Update_Sub44
-	STA FarCall_Target+1
-	LDA #.bank(Player_Update_Sub44)
 	JSR FarCall_MapC000
 	PLA
 	PLA
@@ -216,7 +216,7 @@ Player_Event567_Data3:
 	.byte $00, $FF, $00, $00, $00
 ; When $0567 is set: sound effect $10 and the player's position into $84/$85.
 Player_Event567:
-	LDA $0567
+	LDA Player_PipeState
 	BEQ loc_08_A24B
 	LDA Sound_RequestSFX1
 	ORA #$10
@@ -375,11 +375,11 @@ loc_08_A327:
 	JSR Player_Update_Sub22
 	JSR Player_Update_Sub24
 	JSR Player_Update_Sub9
-	LDA #<Player_Update_Sub36
+	LDA #<Player_Update_Sub34
 	STA FarCall_Target
-	LDA #>Player_Update_Sub36
+	LDA #>Player_Update_Sub34
 	STA FarCall_Target+1
-	LDA #.bank(Player_Update_Sub36)
+	LDA #.bank(Player_Update_Sub34)
 	JSR FarCall_MapC000
 	LDA #$00
 	STA $0405
@@ -387,28 +387,28 @@ loc_08_A327:
 Player_Update_Sub9:
 	LDA $7C20
 	BEQ loc_08_A367
-	LDA #<Player_Update_Sub33
+	LDA #<Player_Update_Sub31
 	STA FarCall_Target
-	LDA #>Player_Update_Sub33
+	LDA #>Player_Update_Sub31
 	STA FarCall_Target+1
-	LDA #.bank(Player_Update_Sub33)
+	LDA #.bank(Player_Update_Sub31)
 	JMP FarCall_MapC000
 loc_08_A367:
 	STA $7C1F
 	RTS
 Player_Update_Sub10:
-	LDA #<Player_Update_Sub34
+	LDA #<Player_Update_Sub32
 	STA FarCall_Target
-	LDA #>Player_Update_Sub34
+	LDA #>Player_Update_Sub32
 	STA FarCall_Target+1
-	LDA #.bank(Player_Update_Sub34)
+	LDA #.bank(Player_Update_Sub32)
 	JMP FarCall_MapC000
 Player_Update_Sub11:
-	LDA #<Player_Update_Sub39
+	LDA #<Player_Update_Sub37
 	STA FarCall_Target
-	LDA #>Player_Update_Sub39
+	LDA #>Player_Update_Sub37
 	STA FarCall_Target+1
-	LDA #.bank(Player_Update_Sub39)
+	LDA #.bank(Player_Update_Sub37)
 	JMP FarCall_MapC000
 Player_WalkInput_Data1:
 	.byte $FF, $00, $02, $00, $FF, $00, $02, $00, $FF, $00, $02, $00, $FF, $00, $02, $00
@@ -423,17 +423,17 @@ Player_WalkInput_Data2:
 	.byte $60, $E0, $00, $00, $60, $E0, $00, $00, $30, $00, $00, $00, $E0, $30, $80, $00
 	.byte $A0, $E0, $C0, $00, $A0, $E0, $20, $00, $D0, $E0, $60, $00, $D0, $E0, $C0, $00
 	.byte $10, $F0
-Player_Update_Data8:
+Player_Update_Data6:
 	.byte $07, $06, $05, $04, $03, $02, $01, $01, $01
-Player_SharedData3:
+Player_SharedData5:
 	.byte $00, $02, $04, $08
-Player_Update_Data9:
+Player_Update_Data7:
 	.byte $40, $80
 Player_Update_Sub12:
 	LDY #$01
 	STY Temp_0E
 	LDA $057A
-	AND Player_Update_Data9,X
+	AND Player_Update_Data7,X
 	BNE loc_08_A481
 	LDA Level_TilesetMinus1
 	CMP #$04
@@ -578,7 +578,7 @@ loc_08_A534:
 	BCC loc_08_A55F
 	LDA Player_InAir
 	ORA $056B
-	ORA $0567
+	ORA Player_PipeState
 	BNE loc_08_A55F
 	STA Player_XVel
 	STA Pad_PressedNow
@@ -862,7 +862,7 @@ loc_08_A74E:
 	TAY
 	LDA Player_MoveByMode,Y
 	STA Temp_00
-	LDA Player_Update_Data10,Y
+	LDA Player_Update_Data8,Y
 	STA Temp_01
 	LDA #$00
 	STA $04BF
@@ -873,16 +873,16 @@ loc_08_A74E:
 	LDA a:Pad_Held,Y
 	AND #$20
 	BEQ loc_08_A77D
-	LDA #<Player_Update_Sub46
+	LDA #<Player_Update_Sub44
 	STA FarCall_Target
-	LDA #>Player_Update_Sub46
+	LDA #>Player_Update_Sub44
 	STA FarCall_Target+1
-	LDA #.bank(Player_Update_Sub46)
+	LDA #.bank(Player_Update_Sub44)
 	JSR FarCall_MapC000
 loc_08_A77D:
 	JMP (Temp_00)
 Player_MoveByMode:
-Player_Update_Data10 = * + 1
+Player_Update_Data8 = * + 1
 	.word Player_MoveMode00
 	.word Player_MoveMode01
 	.word Player_MoveMode02
@@ -1262,7 +1262,7 @@ loc_08_AA10:
 	PLA
 	STA Player_InAir
 	RTS
-Player_SharedData4:
+Player_SharedData6:
 	.byte $D0, $CE, $CC, $CA, $CA, $CA
 ; A pressed on the ground (or within $0404's grace frames) starts a jump.
 Player_StartJump:
@@ -1311,7 +1311,7 @@ loc_08_AA65:
 	TAX
 	LDA #$C8
 	SEC
-	SBC Player_SharedData3,X
+	SBC Player_SharedData5,X
 	STA Player_YVel
 	LDA #$01
 	STA Player_InAir
@@ -1338,11 +1338,11 @@ loc_08_AA95:
 	LDA #$00
 	STA $0564
 	JMP loc_08_AB20
-Player_SharedData5:
+Player_SharedData7:
 	.byte $05, $01
 loc_08_AAAC:
 	LDY $05E0
-	LDA Player_SharedData5,Y
+	LDA Player_SharedData7,Y
 	TAY
 	LDA Player_YVel
 	BPL loc_08_AB35
@@ -1411,7 +1411,7 @@ loc_08_AB20:
 	TAY
 	LDA Player_YVel
 	BPL loc_08_AB34
-	CMP Player_SharedData4,Y
+	CMP Player_SharedData6,Y
 	BMI loc_08_AB34
 	LDA #$20
 	STA Player_YVel
@@ -1571,7 +1571,7 @@ loc_08_AC22:
 	TAY
 	INC $056A
 	LDA $056A
-	CMP Player_Update_Data8,Y
+	CMP Player_Update_Data6,Y
 	BMI loc_08_AC45
 	LDA #$00
 	STA $056A
@@ -1608,7 +1608,7 @@ loc_08_AC68:
 	ASL A
 	ORA $EC
 	TAY
-	LDA Player_Update_Data2,Y
+	LDA Player_SharedData2,Y
 	STA $EE
 	LDA $056B
 	BNE loc_08_ACA0
@@ -1629,7 +1629,7 @@ loc_08_AC8F:
 	LDA Sound_RequestSFX3
 	ORA #$80
 	STA Sound_RequestSFX3
-	LDA Player_Update_Data5,Y
+	LDA Player_Update_Data3,Y
 	STA $EE
 loc_08_ACA0:
 	LDA $0565
@@ -1638,7 +1638,7 @@ loc_08_ACA0:
 	LDA Player_SharedData1,Y
 	AND #$01
 	TAY
-	LDA Player_Update_Data6,Y
+	LDA Player_Update_Data4,Y
 	STA $EE
 loc_08_ACB2:
 	LDA $0538
@@ -1668,7 +1668,7 @@ Player_ClimbAnim:
 	CLC
 	ADC $057E
 	TAY
-	LDA Player_SharedData2,Y
+	LDA Player_SharedData4,Y
 	STA $EE
 	LDA Pad_HeldNow
 	AND #$0F
@@ -2069,9 +2069,9 @@ loc_08_AF92:
 	LDA #$00
 	STA Player_XHi
 	LDY $22
-	LDA Player_Update_Data70,Y
+	LDA Player_Update_Data62,Y
 	STA Temp_00
-	LDA Player_Update_Data71,Y
+	LDA Player_Update_Data63,Y
 	STA Temp_01
 	LDA Player_Y
 	SEC
@@ -2143,9 +2143,9 @@ loc_08_B01F:
 	STY $13
 loc_08_B02C:
 	RTS
-Player_Update_Data11:
+Player_Update_Data9:
 	.byte $20
-Player_Update_Data12:
+Player_Update_Data10:
 	.byte $04, $20, $0B, $1B, $0E, $0E, $0E, $20, $04, $20, $0B, $1B, $01, $0E, $01, $06
 	.byte $08, $06, $08, $1B, $0E, $0E, $0E, $06, $08, $06, $08, $1B, $01, $0E, $01, $00
 	.byte $04, $00, $0B, $05, $0E, $12, $0E, $00, $04, $00, $0B, $05, $01, $12, $01, $1A
@@ -2154,21 +2154,21 @@ Player_Update_Data12:
 	.byte $08, $10, $08, $1B, $0D, $14, $0D, $10, $08, $10, $08, $1B, $02, $14, $02, $00
 	.byte $04, $00, $0B, $05, $0D, $0C, $0D, $00, $04, $00, $0B, $05, $02, $0C, $02, $10
 	.byte $08, $10, $08, $05, $0D, $0C, $0D, $10, $08, $10, $08, $05, $02, $0C, $02
-Player_Update_Data13:
+Player_Update_Data11:
 	.byte $20
-Player_Update_Data14:
+Player_Update_Data12:
 	.byte $08, $05, $08, $18, $03, $0C, $03, $20, $08, $05, $08, $18, $0D, $0C, $0D, $00
 	.byte $08, $1B, $08, $08, $03, $14, $03, $00, $08, $1B, $08, $08, $0D, $14, $0D, $20
 	.byte $08, $12, $08, $18, $03, $17, $03, $20, $08, $12, $08, $18, $0D, $17, $0D, $00
 	.byte $08, $0E, $08, $08, $03, $09, $03, $00, $08, $0E, $08, $08, $0D, $09, $0D, $20
 	.byte $04, $20, $0B, $00, $04, $00, $0B
-Player_Update_Data15:
+Player_Update_Data13:
 	.byte $12, $05
-Player_Update_Data16:
+Player_Update_Data14:
 	.byte $02, $0E, $03, $0D
-Player_Update_Data17:
+Player_Update_Data15:
 	.byte $04, $0D
-Player_Update_Data18:
+Player_Update_Data16:
 	.byte $02, $00, $00, $80, $80, $01, $01, $00, $01, $01, $00, $01, $00, $00, $00, $00
 	.byte $01, $01, $01, $01, $01
 Player_DetectTiles:
@@ -2250,7 +2250,7 @@ loc_08_B198:
 	STX Temp_0A
 	JSR TileMem_PointAt
 	LDX Temp_0A
-	LDY $0567
+	LDY Player_PipeState
 	BNE loc_08_B1A9
 	JSR Slope_LookupTile
 loc_08_B1A9:
@@ -2291,7 +2291,7 @@ loc_08_B1DD:
 	STA Temp_0F
 	STY Temp_09
 	JSR Player_DetectTiles_Sub2
-	LDY $0567
+	LDY Player_PipeState
 	BNE loc_08_B1F1
 	JSR Slope_LookupTile
 loc_08_B1F1:
@@ -2303,7 +2303,7 @@ Player_Update_Sub18:
 	LDA #$00
 	STA $0563
 	STA $0558
-	LDA $0567
+	LDA Player_PipeState
 	BEQ loc_08_B206
 	RTS
 loc_08_B206:
@@ -2358,9 +2358,9 @@ loc_08_B24B:
 loc_08_B258:
 	TYA
 	PHA
-	LDA Player_Update_Data11,Y
+	LDA Player_Update_Data9,Y
 	STA Temp_09
-	LDA Player_Update_Data12,Y
+	LDA Player_Update_Data10,Y
 	STA Temp_0A
 	JSR Player_DetectTiles
 	STA $0601,X
@@ -2400,7 +2400,7 @@ loc_08_B29F:
 	INX
 	INX
 loc_08_B2A5:
-	LDA Player_Update_Data16,X
+	LDA Player_Update_Data14,X
 	CLC
 	ADC Player_X
 	AND #$0F
@@ -2451,11 +2451,11 @@ loc_08_B2F4:
 loc_08_B2F5:
 	LDA Player_YVel
 	BMI loc_08_B2D0
-	LDA #<Player_Update_Sub45
+	LDA #<Player_Update_Sub43
 	STA FarCall_Target
-	LDA #>Player_Update_Sub45
+	LDA #>Player_Update_Sub43
 	STA FarCall_Target+1
-	LDA #.bank(Player_Update_Sub45)
+	LDA #.bank(Player_Update_Sub43)
 	JSR FarCall_MapC000
 	BNE loc_08_B2D0
 	RTS
@@ -2665,7 +2665,7 @@ loc_08_B49D:
 	TXA
 	PHA
 	LDA Temp_02
-	JSR Player_Update_Sub49
+	JSR Player_Update_Sub47
 	PLA
 	TAX
 	LDA #$01
@@ -2684,11 +2684,11 @@ loc_08_B4CC:
 	TAY
 	RTS
 Player_Update_Sub21:
-	LDA #<Player_Update_Sub47
+	LDA #<Player_Update_Sub45
 	STA FarCall_Target
-	LDA #>Player_Update_Sub47
+	LDA #>Player_Update_Sub45
 	STA FarCall_Target+1
-	LDA #.bank(Player_Update_Sub47)
+	LDA #.bank(Player_Update_Sub45)
 	JMP FarCall_MapC000
 Player_ProbeTile_Data1:
 	.byte $00, $00, $00, $01, $02, $03, $0C, $0D, $0E, $0F, $01, $02, $03, $04, $05, $04
@@ -3079,9 +3079,9 @@ Player_BlockHit_Data2_0E:
 	LDY #$01
 	JSR Player_RecordTileHit
 	RTS
-Player_Update_Data19:
+Player_Update_Data17:
 	.byte $1C
-Player_Update_Data20:
+Player_Update_Data18:
 	.byte $FA, $1C, $15, $04, $FA, $04, $15
 Player_Update_Sub22:
 	LDA $0507
@@ -3099,9 +3099,9 @@ loc_08_B802:
 	INY
 	INY
 loc_08_B80B:
-	LDA Player_Update_Data19,Y
+	LDA Player_Update_Data17,Y
 	STA Temp_09
-	LDA Player_Update_Data20,Y
+	LDA Player_Update_Data18,Y
 	STA Temp_0A
 	JSR Player_DetectTiles
 	LDX #$04
@@ -3159,9 +3159,9 @@ loc_08_B87F:
 	RTS
 loc_08_B880:
 	JMP loc_08_B95D
-Player_Update_Data21:
+Player_Update_Data19:
 	.byte $FF, $00
-Player_Update_Data22:
+Player_Update_Data20:
 	.byte $FF, $10
 loc_08_B887:
 	LDY #$26
@@ -3249,7 +3249,7 @@ loc_08_B90D:
 	BEQ loc_08_B92B
 	LDA Player_Y
 	SEC
-	SBC Player_Update_Data15,X
+	SBC Player_Update_Data13,X
 	CLC
 	ADC #$01
 	AND #$0F
@@ -3263,7 +3263,7 @@ loc_08_B90D:
 loc_08_B92B:
 	LDA Player_Y
 	CLC
-	ADC Player_Update_Data15,X
+	ADC Player_Update_Data13,X
 	JSR Math_Negate
 	AND #$0F
 	CLC
@@ -3298,23 +3298,23 @@ loc_08_B95D:
 	CLC
 	ADC #$0F
 	SEC
-	SBC Player_Update_Data22,Y
+	SBC Player_Update_Data20,Y
 	STA Player_Y
 	LDA Player_YHi
-	SBC Player_Update_Data21,Y
+	SBC Player_Update_Data19,Y
 	STA Player_YHi
 	JMP loc_08_B98A
 loc_08_B979:
 	LDA Player_Y
 	AND #$F0
 	CLC
-	ADC Player_Update_Data22,Y
+	ADC Player_Update_Data20,Y
 	STA Player_Y
 	LDA Player_YHi
-	ADC Player_Update_Data21,Y
+	ADC Player_Update_Data19,Y
 	STA Player_YHi
 loc_08_B98A:
-	LDA Player_Update_Data23,X
+	LDA Player_Update_Data21,X
 	LDY Player_Power
 	BEQ loc_08_B994
 	CLC
@@ -3342,7 +3342,7 @@ loc_08_B9A0:
 	INX
 	LDY #$FF
 loc_08_B9BB:
-	LDA Player_Update_Data17,X
+	LDA Player_Update_Data15,X
 	CLC
 	ADC Player_X
 	AND #$0F
@@ -3371,7 +3371,7 @@ loc_08_B9DA:
 loc_08_B9E5:
 	LDX #$00
 	LDY $060A
-	LDA Player_Update_Data18,Y
+	LDA Player_Update_Data16,Y
 	EOR Gravity_Inverted
 	BMI loc_08_B9F5
 	BEQ loc_08_B9F5
@@ -3379,7 +3379,7 @@ loc_08_B9E5:
 loc_08_B9F5:
 	LDA Player_X
 	CLC
-	ADC Player_Update_Data14
+	ADC Player_Update_Data12
 	AND #$0F
 	STA Temp_00
 	LDA $060A,X
@@ -3449,7 +3449,7 @@ loc_08_BA5F:
 	STA Temp_01
 	LDA Player_Y
 	SEC
-	SBC Player_Update_Data15,X
+	SBC Player_Update_Data13,X
 	AND #$0F
 	STA Temp_00
 	SEC
@@ -3459,7 +3459,7 @@ loc_08_BA5F:
 loc_08_BA7B:
 	LDA Player_Y
 	CLC
-	ADC Player_Update_Data15,X
+	ADC Player_Update_Data13,X
 	AND #$0F
 	STA Temp_00
 	LDA (Slope_Ptr),Y
@@ -3662,12 +3662,12 @@ loc_08_BBBA:
 	STA $0558
 loc_08_BBDB:
 	RTS
-Player_Update_Data23:
+Player_Update_Data21:
 	.byte $00, $02
 Player_Update_Sub23:
-	LDA Player_Update_Data13,Y
+	LDA Player_Update_Data11,Y
 	STA Temp_09
-	LDA Player_Update_Data14,Y
+	LDA Player_Update_Data12,Y
 	STA Temp_0A
 	JSR Player_DetectTiles
 	STA $0601,X
@@ -3679,13 +3679,13 @@ Player_Update_Sub23:
 	LDA $E6
 	STA $060A,X
 	RTS
-Player_Update_Data24:
+Player_Update_Data22:
 	.byte $00, $00, $80, $00, $80, $80, $00, $C0, $40, $00, $C0, $00, $C0, $80
-Player_Update_Data25:
+Player_Update_Data23:
 	.byte $08, $04, $04
-Player_Update_Data26:
+Player_Update_Data24:
 	.byte $01, $02, $04, $08
-Player_Update_Data27:
+Player_Update_Data25:
 	.byte $10, $F0, $01, $0F
 Player_Update_Sub24:
 	LDA $0570
@@ -3693,7 +3693,7 @@ Player_Update_Sub24:
 	ORA $053D
 	BNE loc_08_BC70
 	LDY Level_TilesetMinus1
-	LDA Player_Update_Data24,Y
+	LDA Player_Update_Data22,Y
 	STA Temp_0F
 	LDA Player_InAir
 	BNE loc_08_BC73
@@ -3724,7 +3724,7 @@ loc_08_BC55:
 	CMP #$04
 	BEQ loc_08_BC73
 	LDA Pad_HeldNow
-	AND Player_Update_Data26,X
+	AND Player_Update_Data24,X
 	BEQ loc_08_BC73
 	TYA
 	BNE loc_08_BC6D
@@ -3733,7 +3733,7 @@ loc_08_BC55:
 	BEQ loc_08_BC6D
 	DEY
 loc_08_BC6D:
-	JSR Player_Update_Sub26
+	JSR Player_Update_Sub25
 loc_08_BC70:
 	JMP loc_08_BD1A
 loc_08_BC73:
@@ -3793,9 +3793,9 @@ loc_08_BCC3:
 	CMP #$04
 	BEQ loc_08_BD1A
 	LDA Pad_HeldNow
-	AND Player_Update_Data26,X
+	AND Player_Update_Data24,X
 	BEQ loc_08_BD1A
-	LDA $0567
+	LDA Player_PipeState
 	BNE loc_08_BD1A
 	LDY #$00
 	LDA Player_InAir
@@ -3810,7 +3810,7 @@ loc_08_BCEE:
 	AND #$0F
 	PHA
 	CLC
-	ADC Player_Update_Data25,Y
+	ADC Player_Update_Data23,Y
 	AND #$10
 	BNE loc_08_BCFF
 	PLA
@@ -3827,8 +3827,8 @@ loc_08_BCFF:
 	LDA Temp_00
 	LSR A
 	TAY
-	JSR Player_Update_Sub26
 	JSR Player_Update_Sub25
+	JSR Player_SharedSub2
 	JSR Player_Update_Sub3
 	PLA
 	PLA
@@ -3841,7 +3841,7 @@ loc_08_BD1A:
 	BNE loc_08_BD45
 	LDX #$01
 loc_08_BD28:
-	LDA Player_Update_Data69,Y
+	LDA Player_Update_Data61,Y
 	BEQ loc_08_BD45
 	SEC
 	SBC $0601,X
@@ -3849,7 +3849,7 @@ loc_08_BD28:
 	BCS loc_08_BD42
 	EOR Gravity_Inverted
 	TAX
-	LDA Player_Update_Data27,X
+	LDA Player_Update_Data25,X
 	STA $055F
 	JMP loc_08_BD45
 loc_08_BD42:
@@ -4026,7 +4026,7 @@ loc_08_BE67:
 	STA Player_XVel
 loc_08_BE72:
 	RTS
-Player_Update_Sub25:
+Player_SharedSub2:
 	LDY Player_Power
 	BEQ loc_08_BE79
 	LDY #$02
@@ -4035,15 +4035,15 @@ loc_08_BE79:
 	BEQ loc_08_BE7F
 	INY
 loc_08_BE7F:
-	LDA Player_Update_Data4,Y
+	LDA Player_SharedData3,Y
 	STA $EE
 	RTS
-Player_Update_Sub26:
-	LDA #<Player_Update_Sub41
+Player_Update_Sub25:
+	LDA #<Player_Update_Sub39
 	STA FarCall_Target
-	LDA #>Player_Update_Sub41
+	LDA #>Player_Update_Sub39
 	STA FarCall_Target+1
-	LDA #.bank(Player_Update_Sub41)
+	LDA #.bank(Player_Update_Sub39)
 	JMP FarCall_MapC000
 ; A = change: Block_ChangeType, with the block's position into $0520-$0523.
 Block_RequestChange:
@@ -4128,7 +4128,7 @@ Player_MoveY:
 	STA Player_YVel
 loc_08_BF16:
 	LDX #$12
-	LDA $0567
+	LDA Player_PipeState
 	BNE Player_MoveAxis
 	LDA Gravity_Inverted
 	BNE loc_08_BEC8
