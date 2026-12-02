@@ -72,7 +72,7 @@ loc_39_C07F:
 	LDX #$97
 loc_39_C086:
 	LDY #$7F
-	JSR sub_63_E7C9
+	JSR Sound_SetSq1Regs
 	LDA $07E0
 	STA $07E1
 	LDA #$00
@@ -111,7 +111,7 @@ loc_39_C0D5:
 	STX SQ2_HI
 	LDX #$55
 	LDY #$7F
-	JSR sub_63_E7D0
+	JSR Sound_SetSq2Regs
 loc_39_C0E4:
 	LDA $07DE
 	STA $07DF
@@ -195,7 +195,7 @@ loc_39_C1D2:
 	LDX #$48
 	LDY #$BC
 loc_39_C1DA:
-	JSR sub_63_E7C9
+	JSR Sound_SetSq1Regs
 	BNE loc_39_C205
 loc_39_C1DF:
 	STY $04E1
@@ -499,7 +499,7 @@ loc_39_C422:
 	STA SQ2_LO
 	LDX #$82
 	LDY #$7F
-	JSR sub_63_E7D0
+	JSR Sound_SetSq2Regs
 	LDA #$08
 	STA SQ2_HI
 	JMP loc_39_C397
@@ -526,7 +526,7 @@ loc_39_C457:
 	LDA #$9D
 	STA SQ2_VOL
 	LDA SFX_Play2_Data3,Y
-	JSR sub_63_E853
+	JSR Sound_SetNoteSq2
 	RTS
 loc_39_C470:
 	JMP loc_39_C39C
@@ -570,7 +570,7 @@ loc_39_C4B3:
 	STX SQ2_SWEEP
 	LDX $04E9
 	STX SQ2_VOL
-	JSR sub_63_E853
+	JSR Sound_SetNoteSq2
 	RTS
 loc_39_C4C2:
 	LDA #$00

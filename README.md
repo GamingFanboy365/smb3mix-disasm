@@ -23,7 +23,7 @@ Lookup tables are counted from their label to the next label (at most 256
 bytes), since only their start is known for certain; they are listed apart.
 
 <!-- progress:start (written by tools/disasm.py; do not edit by hand) -->
-**Overall: 90.7%** (70% weight on mapped bytes, 30% on named labels)
+**Overall: 90.8%** (70% weight on mapped bytes, 30% on named labels)
 
 | Measure | Done | Of | % |
 |---|---:|---:|---:|
@@ -31,7 +31,7 @@ bytes), since only their start is known for certain; they are listed apart.
 | ...of which traced code | 140,994 | | |
 | ...of which free space ($FF fill) | 196,906 | | |
 | ...of which lookup tables (read as table,X/Y; end taken at the next label) | 13,948 | | |
-| Routines and tables with real names (branch targets inside routines not counted) | 3,276 | 4,737 | 69.1% |
+| Routines and tables with real names (branch targets inside routines not counted) | 3,286 | 4,737 | 69.3% |
 | RAM addresses named | 147 | | |
 
 Mapped bytes by bank:

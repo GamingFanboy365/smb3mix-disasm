@@ -241,7 +241,7 @@ loc_03_A354:
 	BEQ loc_03_A361
 	SEC
 	SBC #$01
-	JSR sub_63_FD3E
+	JSR Counter_Inc99
 loc_03_A361:
 	LDX Object_Slot
 	JSR Object_Erase

@@ -1879,7 +1879,7 @@ loc_62_92E6:
 	LDA $0785
 	BNE loc_62_9343
 	LDA #$07
-	JSR sub_63_FD3E
+	JSR Counter_Inc99
 	LDA #$A8
 	STA PPUCTRL
 	STA PPUCTRL_Shadow

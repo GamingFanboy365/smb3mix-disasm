@@ -415,7 +415,7 @@ loc_63_E550:
 	ORA $04ED
 	BNE loc_63_E58A
 	TXA
-	JSR sub_63_E853
+	JSR Sound_SetNoteSq2
 	TAY
 	BNE loc_63_E566
 	LDA $04FB
@@ -501,7 +501,7 @@ loc_63_E602:
 	ORA $04ED
 	BNE loc_63_E63E
 	TXA
-	JSR sub_63_E7DD
+	JSR Sound_SetNoteSq1
 	BNE loc_63_E61A
 	LDA $04FB
 	JMP loc_63_E623
@@ -569,7 +569,7 @@ loc_63_E67E:
 	LDA (Music_DataPtr),Y
 	BEQ loc_63_E6CD
 loc_63_E6A7:
-	JSR sub_63_E857
+	JSR Sound_SetNoteTri
 	BEQ loc_63_E6CB
 	LDA $04D8
 	CMP #$0A
@@ -722,18 +722,19 @@ loc_63_E7BC:
 loc_63_E7C6:
 	LDA ($71),Y
 	RTS
-sub_63_E7C9:
+Sound_SetSq1Regs:
 	STY SQ1_SWEEP
 	STX SQ1_VOL
 	RTS
-sub_63_E7D0:
+Sound_SetSq2Regs:
 	STX SQ2_VOL
 	STY SQ2_SWEEP
 	RTS
 SFX_Play1_Sub1:
 	STX SQ1_VOL
 	STY SQ1_SWEEP
-sub_63_E7DD:
+; A = note: sets square 1's period from Sound_NotePeriods ($7E = rest).
+Sound_SetNoteSq1:
 	LDX #$00
 loc_63_E7DF:
 	CMP #$7E
@@ -757,9 +758,9 @@ loc_63_E7F7:
 	CLC
 	ADC $04F0
 	TAY
-	LDA dat_63_E85B,Y
+	LDA Sound_NotePeriods,Y
 	STA $6D
-	LDA dat_63_E85C,Y
+	LDA Sound_NotePeriods+1,Y
 	STA $6E
 loc_63_E809:
 	LSR $6E
@@ -800,15 +801,14 @@ loc_63_E83A:
 SFX_Play2_Sub1:
 	STX SQ2_VOL
 	STY SQ2_SWEEP
-sub_63_E853:
+Sound_SetNoteSq2:
 	LDX #$04
 	BNE loc_63_E7DF
-sub_63_E857:
+Sound_SetNoteTri:
 	LDX #$08
 	BNE loc_63_E7DF
-dat_63_E85B:
+Sound_NotePeriods:
 	.byte $B8
-dat_63_E85C:
 	.byte $1A, $38, $19, $CC, $17, $78, $16, $34, $15, $04, $14, $E4, $12, $D4, $11, $D4
 	.byte $10, $E0, $0F, $FC, $0E, $24, $0E, $24, $0E, $FC, $0E, $E0, $0F, $D4, $10, $D4
 	.byte $11, $E4, $12, $04, $14, $34, $15, $78, $16, $CC, $17, $38, $19, $B8, $1A
@@ -1098,7 +1098,7 @@ NMI_Gameplay:
 	JSR sub_26_B2DA
 	JSR sub_26_B291
 	JSR sub_26_B3E4
-	JSR sub_63_FC68
+	JSR MMC3_RestorePages
 	LDA $5E
 	BNE loc_63_F517
 	LDA #$00
@@ -1145,7 +1145,7 @@ loc_63_F565:
 	LDA #$1C
 	STA MMC3_BANK_DATA
 	JSR Sound_Update
-	JSR sub_63_FC68
+	JSR MMC3_RestorePages
 	INC Frame_Counter
 	LDA MMC3_SelectShadow
 	STA MMC3_BANK_SELECT
@@ -1178,7 +1178,7 @@ loc_63_F58D:
 	JSR sub_26_B38D
 	JSR sub_26_B291
 	JSR sub_26_B3E4
-	JSR sub_63_FC68
+	JSR MMC3_RestorePages
 	LDA $5E
 	BNE loc_63_F5C3
 	LDA #$00
@@ -1277,7 +1277,7 @@ loc_63_F676:
 	JSR sub_26_B2DA
 	JSR sub_26_B291
 	JSR sub_26_B3E4
-	JSR sub_63_FC68
+	JSR MMC3_RestorePages
 	LDA $5E
 	BNE loc_63_F6AC
 	LDA #$00
@@ -1949,7 +1949,8 @@ loc_63_FBE6:
 	LDA #$00
 	STA $0378
 	JMP loc_63_F8A6
-sub_63_FC68:
+; Writes Page_C000 and Page_A000 back to the MMC3 (after something else has switched banks).
+MMC3_RestorePages:
 	LDA #$46
 	STA MMC3_BANK_SELECT
 	LDA Page_C000
@@ -2052,7 +2053,8 @@ loc_63_FD38:
 	ADC #$0A
 	STA PPU_BufferLen
 	RTS
-sub_63_FD3E:
+; X = A: adds one to the counter at $7C2D,X, up to 99.
+Counter_Inc99:
 	TAX
 	LDA $7C2D,X
 	CMP #$63
@@ -2087,18 +2089,19 @@ PPU_ClearNametables:
 	STA PPU_BufferLen
 	STA PPU_Buffer
 sub_63_FD77:
-	JSR sub_63_FD85
+	JSR PPU_RenderOff
 	LDA #$20
-	JSR sub_63_FD8D
+	JSR PPU_ClearNametable
 	LDA #$28
-	JSR sub_63_FD8D
+	JSR PPU_ClearNametable
 	RTS
-sub_63_FD85:
+PPU_RenderOff:
 	LDA #$00
 	STA $16
 	STA PPUMASK
 	RTS
-sub_63_FD8D:
+; A = nametable address high byte: fills it with tile $FC.
+PPU_ClearNametable:
 	STA Temp_00
 	LDA PPUSTATUS
 	LDA #$00

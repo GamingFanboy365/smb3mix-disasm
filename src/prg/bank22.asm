@@ -2708,7 +2708,7 @@ sub_22_DDE0:
 	BNE loc_22_DE01
 loc_22_DDF8:
 	TAX
-	JSR sub_63_FD3E
+	JSR Counter_Inc99
 	LDA #$10
 	STA Sound_RequestSFX6
 loc_22_DE01:
