@@ -827,7 +827,7 @@ loc_62_8A21:
 	STY CHRBank_Regs+5
 	LDA #$00
 	STA MMC3_MIRRORING
-	JSR $D630
+	JSR sub_22_D630
 	JSR sub_22_CF37
 	LDA #$07
 	JSR sub_62_9374
@@ -888,7 +888,7 @@ loc_62_8AA5:
 	LDA #$0D
 	JSR sub_62_9374
 loc_62_8AC9:
-	JSR $D700
+	JSR sub_22_D700
 	LDA $5E
 	JSR sub_62_9374
 	LDA $0441
