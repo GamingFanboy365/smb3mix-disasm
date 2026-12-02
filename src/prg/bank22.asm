@@ -344,12 +344,21 @@ loc_22_C668:
 	DEC Temp_00
 	BPL loc_22_C662
 	RTS
-	.byte $98, $18, $69, $10, $A8, $A5, $64, $69, $00, $85, $64, $60, $A5, $05, $85, $64
-	.byte $AC, $00, $07, $C8, $98, $29, $0F, $D0, $31, $A0, $00, $A5, $0E, $29, $10, $F0
-	.byte $01, $C8, $84, $09, $A5, $63, $18, $69, $B0, $85, $63, $A5, $64, $65, $09, $85
-	.byte $64, $85, $05, $A5, $0F, $29, $F0, $4A, $4A, $4A, $A8, $C8, $C8, $B9, $01, $80
-	.byte $85, $04, $E6, $04, $AD, $00, $07, $29, $F0, $A8, $8C, $00, $07, $60, $AD, $34
-	.byte $04
+; No caller found.
+sub_22_C67F:
+	TYA
+	CLC
+	ADC #$10
+	TAY
+	LDA TileMem_Ptr+1
+	ADC #$00
+	STA TileMem_Ptr+1
+	RTS
+	.byte $A5, $05, $85, $64, $AC, $00, $07, $C8, $98, $29, $0F, $D0, $31, $A0, $00, $A5
+	.byte $0E, $29, $10, $F0, $01, $C8, $84, $09, $A5, $63, $18, $69, $B0, $85, $63, $A5
+	.byte $64, $65, $09, $85, $64, $85, $05, $A5, $0F, $29, $F0, $4A, $4A, $4A, $A8, $C8
+	.byte $C8, $B9, $01, $80, $85, $04, $E6, $04, $AD, $00, $07, $29, $F0, $A8, $8C, $00
+	.byte $07, $60, $AD, $34, $04
 	JSR JumpTable_Dispatch
 dat_22_C6D3:
 	.word loc_22_C6DB
@@ -1925,8 +1934,10 @@ dat_22_D875:
 	.byte $FF, $FE, $FE, $FE, $FD, $FE, $FF, $FF
 dat_22_D87D:
 	.byte $C9, $CA, $CB, $CC, $CD, $CE, $D9, $DA, $DB, $DC, $DD, $DE, $E1, $E2, $E3, $E4
-	.byte $E5, $E6, $7F, $BF, $FF, $7F, $7F, $AD, $3E, $04, $F0, $0B, $EE, $D3, $03, $A9
-	.byte $0A, $8D, $81, $06, $CE, $3E, $04, $AD, $34, $04
+	.byte $E5, $E6
+dat_22_D88F:
+	.byte $7F, $BF, $FF, $7F, $7F, $AD, $3E, $04, $F0, $0B, $EE, $D3, $03, $A9, $0A, $8D
+	.byte $81, $06, $CE, $3E, $04, $AD, $34, $04
 	JSR JumpTable_Dispatch
 dat_22_D8AA:
 	.word loc_22_D8BE
@@ -2241,16 +2252,80 @@ loc_22_DADB:
 	STA Sprite_RAM+52
 	STA Sprite_RAM+56
 	RTS
-	.byte $A0, $00, $A9, $01, $85, $0A, $AE, $28, $04, $BD, $00, $68, $85, $0B, $0A, $0A
-	.byte $AA, $AD, $32, $04, $99, $01, $03, $C8, $AD, $33, $04, $99, $01, $03, $C8, $A9
-	.byte $02, $99, $01, $03, $C8, $BD, $55, $D8, $99, $01, $03, $C8, $E8, $BD, $55, $D8
-	.byte $99, $01, $03, $C8, $E8, $AD, $33, $04, $18, $69, $20, $8D, $33, $04, $AD, $32
-	.byte $04, $69, $00, $8D, $32, $04, $C6, $0A, $10, $C7, $A6, $0B, $A9, $23, $99, $01
-	.byte $03, $C8, $AD, $3B, $04, $99, $01, $03, $C8, $A9, $01, $99, $01, $03, $C8, $AD
-	.byte $3D, $04, $29, $01, $F0, $0E, $EE, $3C, $04, $BD, $8F, $D8, $4A, $4A, $4A, $4A
-	.byte $09, $F0, $D0, $0C, $AD, $3B, $04, $18, $69, $08, $8D, $3B, $04, $BD, $8F, $D8
-	.byte $AE, $3C, $04, $3D, $37, $04, $9D, $37, $04, $99, $01, $03, $C8, $A9, $00, $99
-	.byte $01, $03, $60
+; No caller found.
+sub_22_DB31:
+	LDY #$00
+	LDA #$01
+	STA Temp_0A
+	LDX $0428
+	LDA $6800,X
+	STA Temp_0B
+	ASL A
+	ASL A
+	TAX
+loc_22_DB42:
+	LDA $0432
+	STA $0301,Y
+	INY
+	LDA $0433
+	STA $0301,Y
+	INY
+	LDA #$02
+	STA $0301,Y
+	INY
+	LDA dat_22_D855,X
+	STA $0301,Y
+	INY
+	INX
+	LDA dat_22_D855,X
+	STA $0301,Y
+	INY
+	INX
+	LDA $0433
+	CLC
+	ADC #$20
+	STA $0433
+	LDA $0432
+	ADC #$00
+	STA $0432
+	DEC Temp_0A
+	BPL loc_22_DB42
+	LDX Temp_0B
+	LDA #$23
+	STA $0301,Y
+	INY
+	LDA $043B
+	STA $0301,Y
+	INY
+	LDA #$01
+	STA $0301,Y
+	INY
+	LDA $043D
+	AND #$01
+	BEQ loc_22_DBA5
+	INC $043C
+	LDA dat_22_D88F,X
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	ORA #$F0
+	BNE loc_22_DBB1
+loc_22_DBA5:
+	LDA $043B
+	CLC
+	ADC #$08
+	STA $043B
+	LDA dat_22_D88F,X
+loc_22_DBB1:
+	LDX $043C
+	AND $0437,X
+	STA $0437,X
+	STA $0301,Y
+	INY
+	LDA #$00
+	STA $0301,Y
+	RTS
 sub_22_DBC4:
 	LDY #$1C
 loc_22_DBC6:

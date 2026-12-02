@@ -1675,7 +1675,17 @@ loc_24_AE88:
 	DEX
 	DEX
 	RTS
-	.byte $B5, $86, $30, $08, $C9, $60, $30, $04, $A9, $60, $95, $86, $E8, $E8
+; No caller found.
+sub_24_AED6:
+	LDA $86,X
+	BMI loc_24_AEE2
+	CMP #$60
+	BMI loc_24_AEE2
+	LDA #$60
+	STA $86,X
+loc_24_AEE2:
+	INX
+	INX
 	JSR sub_24_AD4D
 	DEX
 	DEX

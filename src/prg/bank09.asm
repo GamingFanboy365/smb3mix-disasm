@@ -317,14 +317,25 @@ loc_09_A291:
 	JSR sub_09_A2BD
 	JSR sub_09_ACA7
 	RTS
-	.byte $20, $A9, $A2, $60
+	JSR sub_09_A2A9
+	RTS
 loc_09_A29F:
 	JSR sub_09_A386
 	JSR sub_09_ACA7
 	JSR sub_09_B72F
 	RTS
-	.byte $A5, $15, $29, $07, $D0, $0D, $EE, $43, $69, $D0, $08, $A9, $01, $8D, $85, $07
-	.byte $4C, $D0, $A3, $60
+; No caller found.
+sub_09_A2A9:
+	LDA Frame_Counter
+	AND #$07
+	BNE loc_09_A2BC
+	INC $6943
+	BNE loc_09_A2BC
+	LDA #$01
+	STA $0785
+	JMP loc_09_A3D0
+loc_09_A2BC:
+	RTS
 sub_09_A2BD:
 	LDA Frame_Counter
 	AND #$07

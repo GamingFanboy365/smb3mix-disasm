@@ -2921,8 +2921,22 @@ Obj_89_Init:
 	SBC #$00
 	STA $0406,X
 	RTS
-	.byte $A0, $01, $B9, $91, $06, $F0, $04, $88, $10, $F8, $60, $A9, $00, $9D, $57, $06
-	.byte $A9, $04, $9D, $06, $04, $A9, $01, $99, $91, $06
+; No caller found.
+sub_04_B7A0:
+	LDY #$01
+loc_04_B7A2:
+	LDA $0691,Y
+	BEQ loc_04_B7AB
+	DEY
+	BPL loc_04_B7A2
+	RTS
+loc_04_B7AB:
+	LDA #$00
+	STA Objects_ID,X
+	LDA #$04
+	STA $0406,X
+	LDA #$01
+	STA $0691,Y
 	JSR sub_00_D722
 	LDA $B5,X
 	STA Temp_00

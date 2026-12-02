@@ -1499,7 +1499,16 @@ loc_11_ACB4:
 	CPY dat_10_D4D1
 	BNE loc_11_ACB4
 	JMP loc_11_A435
-	.byte $A0, $02, $B9, $B6, $05, $F0, $04, $C8, $4C, $C7, $AC, $60
+; No caller found.
+sub_11_ACC5:
+	LDY #$02
+loc_11_ACC7:
+	LDA $05B6,Y
+	BEQ loc_11_ACD0
+	INY
+	JMP loc_11_ACC7
+loc_11_ACD0:
+	RTS
 dat_11_ACD1:
 	.byte $00, $00, $00, $00, $00, $20, $20, $20, $20, $20, $00, $20
 sub_11_ACDD:
@@ -1702,7 +1711,12 @@ loc_11_AE88:
 	STA $053C,Y
 loc_11_AE96:
 	RTS
-	.byte $AD, $2B, $07, $C9, $0B, $D0, $F8, $4C, $4D, $AE
+; No caller found.
+sub_11_AE97:
+	LDA $072B
+	CMP #$0B
+	BNE loc_11_AE96
+	JMP loc_11_AE4D
 sub_11_AEA1:
 	LDA $050F,X
 	STA $05A4,X
@@ -2134,7 +2148,17 @@ sub_11_B1FF:
 loc_11_B229:
 	CLC
 	RTS
-	.byte $AE, $26, $07, $B5, $7D, $49, $03, $C9, $03, $D0, $02, $49, $0F, $95, $7D, $60
+; No caller found.
+sub_11_B22B:
+	LDX Player_Current
+	LDA Objects_XHi+7,X
+	EOR #$03
+	CMP #$03
+	BNE loc_11_B238
+	EOR #$0F
+loc_11_B238:
+	STA Objects_XHi+7,X
+	RTS
 sub_11_B23B:
 	LDA a:Objects_YHi+3
 	JSR JumpTable_Dispatch
@@ -2569,11 +2593,37 @@ loc_11_B556:
 	TYA
 	STA $0587,X
 	RTS
-	.byte $AC, $26, $07, $AD, $97, $05, $F0, $1B, $B9, $75, $00, $9D, $9B, $05, $9D, $00
-	.byte $05, $B9, $79, $00, $9D, $A4, $05, $9D, $0F, $05, $B9, $77, $00, $9D, $AD, $05
-	.byte $9D, $1E, $05, $B9, $7B, $00, $19, $3C, $07, $D0, $1D, $B9, $75, $00, $DD, $00
-	.byte $05, $D0, $15, $B9, $77, $00, $DD, $1E, $05, $D0, $0D, $B9, $79, $00, $DD, $0F
-	.byte $05, $D0, $05, $A9, $01, $8D, $97, $05, $60
+; No caller found.
+sub_11_B55B:
+	LDY Player_Current
+	LDA $0597
+	BEQ loc_11_B57E
+	LDA a:Player_XHi,Y
+	STA $059B,X
+	STA $0500,X
+	LDA a:Objects_XHi+3,Y
+	STA $05A4,X
+	STA $050F,X
+	LDA a:Objects_XHi+1,Y
+	STA $05AD,X
+	STA $051E,X
+loc_11_B57E:
+	LDA a:Objects_XHi+5,Y
+	ORA $073C,Y
+	BNE loc_11_B5A3
+	LDA a:Player_XHi,Y
+	CMP $0500,X
+	BNE loc_11_B5A3
+	LDA a:Objects_XHi+1,Y
+	CMP $051E,X
+	BNE loc_11_B5A3
+	LDA a:Objects_XHi+3,Y
+	CMP $050F,X
+	BNE loc_11_B5A3
+	LDA #$01
+	STA $0597
+loc_11_B5A3:
+	RTS
 dat_11_B5A4:
 	.byte $F8
 dat_11_B5A5:

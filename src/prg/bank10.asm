@@ -1247,10 +1247,23 @@ loc_10_CCED:
 loc_10_CCF0:
 	INC Map_State
 	JMP sub_10_CE86
-	.byte $AE, $26, $07, $A9, $00, $8D, $3A, $07, $8D, $0F, $07
+; No caller found.
+sub_10_CCF6:
+	LDX Player_Current
+	LDA #$00
+	STA $073A
+	STA $070F
 	JMP sub_10_CE86
-	.byte $A9, $03, $8D, $13, $07, $A9, $80, $8D, $11, $07, $AE, $26, $07, $A9, $00, $8D
-	.byte $3A, $07, $EE, $2A, $07
+; No caller found.
+sub_10_CD04:
+	LDA #$03
+	STA $0713
+	LDA #$80
+	STA $0711
+	LDX Player_Current
+	LDA #$00
+	STA $073A
+	INC Map_State
 loc_10_CD19:
 	JMP sub_10_CE86
 dat_10_CD1C:
@@ -1262,9 +1275,10 @@ dat_10_CD2E:
 	.byte $00, $FF, $00, $01, $FF, $00, $00, $00, $00, $00, $00, $00, $00, $FF, $00, $00
 	.byte $00, $00, $00, $00, $06, $05, $0A, $09, $09, $0A, $05, $06
 dat_10_CD5A:
-	.byte $50, $BC, $E0, $C9, $5F, $DF, $66, $BD, $E6, $E9, $5F, $60, $EE, $16, $16, $27
-	.byte $16, $2A, $17, $30, $16, $1A, $00, $00, $00, $00, $0F, $0F, $16, $0F, $0F, $0F
-	.byte $0F
+	.byte $50, $BC, $E0, $C9, $5F, $DF, $66, $BD, $E6
+dat_10_CD63:
+	.byte $E9, $5F, $60, $EE, $16, $16, $27, $16, $2A, $17, $30, $16, $1A, $00, $00, $00
+	.byte $00, $0F, $0F, $16, $0F, $0F, $0F, $0F
 loc_10_CD7B:
 	LDA #$00
 	STA $7973
@@ -1735,7 +1749,17 @@ sub_10_D174:
 	LDA (TileMem_Ptr),Y
 	STA $E5
 	RTS
-	.byte $AE, $26, $07, $B5, $7D, $49, $03, $C9, $03, $D0, $02, $49, $0F, $95, $7D, $60
+; No caller found.
+sub_10_D19E:
+	LDX Player_Current
+	LDA Objects_XHi+7,X
+	EOR #$03
+	CMP #$03
+	BNE loc_10_D1AB
+	EOR #$0F
+loc_10_D1AB:
+	STA Objects_XHi+7,X
+	RTS
 dat_10_D1AE:
 	.byte $01, $02, $04, $08, $02, $01, $08, $04
 dat_10_D1B6:
@@ -1853,8 +1877,17 @@ loc_10_D2A3:
 	STA $04F1
 loc_10_D2AF:
 	RTS
-	.byte $BC, $00, $05, $C4, $00, $D0, $EC, $BC, $0F, $05, $C4, $01, $D0, $E5, $BC, $1E
-	.byte $05, $C4, $02, $D0, $DE
+; No caller found.
+sub_10_D2B0:
+	LDY $0500,X
+	CPY Temp_00
+	BNE loc_10_D2A3
+	LDY $050F,X
+	CPY Temp_01
+	BNE loc_10_D2A3
+	LDY $051E,X
+	CPY Temp_02
+	BNE loc_10_D2A3
 loc_10_D2C5:
 	LDA #$10
 	BNE loc_10_D2CD
@@ -2221,7 +2254,18 @@ sub_10_D578:
 	STA Page_A000
 	JSR MapPage_A000
 	RTS
-	.byte $A2, $03, $DD, $63, $CD, $F0, $07, $CA, $10, $F8, $29, $F0, $C9, $10, $60
+; No caller found.
+sub_10_D5A0:
+	LDX #$03
+loc_10_D5A2:
+	CMP dat_10_CD63,X
+	BEQ loc_10_D5AE
+	DEX
+	BPL loc_10_D5A2
+	AND #$F0
+	CMP #$10
+loc_10_D5AE:
+	RTS
 dat_10_D5AF:
 	.byte $00, $00, $F0, $10
 dat_10_D5B3:

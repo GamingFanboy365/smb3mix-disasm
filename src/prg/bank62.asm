@@ -1591,8 +1591,17 @@ loc_62_906B:
 	LDA $7981,X
 	STA World_Current
 	RTS
-	.byte $A9, $01, $9D, $8C, $00, $A9, $00, $8D, $0A, $07, $85, $20, $85, $8B, $8D, $11
-	.byte $07, $A9, $60, $8D, $41, $7C
+; No caller found.
+sub_62_908C:
+	LDA #$01
+	STA a:Objects_YHi+4,X
+	LDA #$00
+	STA Level_Tileset
+	STA $20
+	STA Objects_YHi+3
+	STA $0711
+	LDA #$60
+	STA $7C41
 loc_62_90A2:
 	JSR sub_63_FD4A
 	JSR sub_63_FD5D
@@ -1758,7 +1767,13 @@ loc_62_9223:
 	LDA #$80
 	STA Music_RequestB
 	JMP Reset_Main
-	.byte $20, $49, $93, $A0, $00, $8C, $2B, $07, $AE, $26, $07, $4C, $A7, $87
+; No caller found.
+sub_62_922B:
+	JSR sub_62_9349
+	LDY #$00
+	STY $072B
+	LDX Player_Current
+	JMP loc_62_87A7
 sub_62_9239:
 	JSR sub_62_9A27
 	JMP sub_62_8F10
@@ -1882,8 +1897,24 @@ loc_62_92E6:
 loc_62_9343:
 	INC $0713
 	JMP loc_62_8ED0
-	.byte $AC, $2C, $07, $C0, $01, $F0, $0C, $88, $B9, $34, $07, $10, $05, $88, $10, $F8
-	.byte $30, $01, $60, $A9, $00, $8D, $75, $79, $60
+; No caller found.
+sub_62_9349:
+	LDY $072C
+	CPY #$01
+	BEQ loc_62_935C
+	DEY
+loc_62_9351:
+	LDA $0734,Y
+	BPL loc_62_935B
+	DEY
+	BPL loc_62_9351
+	BMI loc_62_935C
+loc_62_935B:
+	RTS
+loc_62_935C:
+	LDA #$00
+	STA $7975
+	RTS
 ; Maps Tileset_BankC000/A000 of Level_Tileset at $C000 and $A000.
 MapTilesetBanks:
 	LDY Level_Tileset
@@ -1941,16 +1972,65 @@ loc_62_93FE:
 	DEY
 	BPL loc_62_93FE
 	RTS
-	.byte $AD, $53, $04, $18, $6D, $56, $04, $8D, $53, $04, $AD, $51, $04, $69, $00, $8D
-	.byte $51, $04, $AD, $60, $04, $C9, $04, $F0, $36, $AD, $5F, $04, $C9, $FF, $D0, $2F
-	.byte $AC, $4F, $04, $B9, $47, $04, $C9, $28, $B0, $25, $AD, $51, $04, $C9, $23, $90
-	.byte $1E, $AD, $53, $04, $C9, $C0, $90, $17, $A9, $28, $8D, $51, $04, $AD, $53, $04
-	.byte $29, $1F, $8D, $53, $04, $AD, $4F, $04, $29, $02, $F0, $03, $8E, $5F, $04, $60
-	.byte $AD, $53, $04, $29, $C0, $8D, $54, $04, $AD, $51, $04, $29, $0F, $8D, $52, $04
-	.byte $18, $6E, $52, $04, $6E, $54, $04, $18, $6E, $52, $04, $6E, $54, $04, $AD, $53
-	.byte $04, $29, $1F, $4A, $18, $6D, $54, $04, $8D, $54, $04, $60, $AD, $53, $04, $29
-	.byte $01, $8D, $55, $04, $AD, $53, $04, $29, $20, $D0, $06, $0E, $55, $04, $4C, $9C
-	.byte $94, $38, $2E, $55, $04, $60
+; Unused: no caller found.
+Unused_9407:
+	LDA $0453
+	CLC
+	ADC $0456
+	STA $0453
+	LDA $0451
+	ADC #$00
+	STA $0451
+	LDA $0460
+	CMP #$04
+	BEQ loc_62_9456
+	LDA $045F
+	CMP #$FF
+	BNE loc_62_9456
+	LDY $044F
+	LDA $0447,Y
+	CMP #$28
+	BCS loc_62_9456
+	LDA $0451
+	CMP #$23
+	BCC loc_62_9456
+	LDA $0453
+	CMP #$C0
+	BCC loc_62_9456
+	LDA #$28
+	STA $0451
+	LDA $0453
+	AND #$1F
+	STA $0453
+	LDA $044F
+	AND #$02
+	BEQ loc_62_9456
+	STX $045F
+loc_62_9456:
+	RTS
+; No caller found.
+sub_62_9457:
+	LDA $0453
+	AND #$C0
+	STA $0454
+	LDA $0451
+	AND #$0F
+	STA $0452
+	CLC
+	ROR $0452
+	ROR $0454
+	CLC
+	ROR $0452
+	ROR $0454
+	LDA $0453
+	AND #$1F
+	LSR A
+	CLC
+	ADC $0454
+	STA $0454
+	RTS
+	.byte $AD, $53, $04, $29, $01, $8D, $55, $04, $AD, $53, $04, $29, $20, $D0, $06, $0E
+	.byte $55, $04, $4C, $9C, $94, $38, $2E, $55, $04, $60
 sub_62_949D:
 	ASL A
 	ADC #$00

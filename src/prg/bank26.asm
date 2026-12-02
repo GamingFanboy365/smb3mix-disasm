@@ -570,10 +570,20 @@ loc_26_A600:
 	ORA #$80
 	STA $04F6
 	RTS
-	.byte $EE, $75, $79, $AD, $F2, $04, $09, $80, $8D, $F2, $04
+; No caller found.
+sub_26_A609:
+	INC $7975
+	LDA Sound_RequestSFX
+	ORA #$80
+	STA Sound_RequestSFX
 	JSR sub_26_A5C6
 	JMP loc_26_A45E
-	.byte $A9, $02, $8D, $9F, $04, $A9, $0C, $8D, $F5, $04
+; No caller found.
+sub_26_A61A:
+	LDA #$02
+	STA $049F
+	LDA #$0C
+	STA Music_Request
 	JSR sub_26_A5C6
 	JMP loc_26_A45E
 dat_26_A62A:
@@ -1665,10 +1675,35 @@ loc_26_AF3A:
 	DEX
 	BPL loc_26_AF3A
 	RTS
-	.byte $AE, $00, $03, $A9, $2B, $AC, $D6, $03, $F0, $02, $A9, $27, $9D, $01, $03, $A9
-	.byte $51, $9D, $02, $03, $A9, $03, $9D, $03, $03, $AD, $CE, $05, $09, $F0, $9D, $04
-	.byte $03, $AD, $CF, $05, $09, $F0, $9D, $05, $03, $AD, $D0, $05, $09, $F0, $9D, $06
-	.byte $03, $A9, $00, $9D, $07, $03, $8A, $18, $69, $06, $8D, $00, $03, $60
+; No caller found.
+sub_26_AF46:
+	LDX $0300
+	LDA #$2B
+	LDY $03D6
+	BEQ loc_26_AF52
+	LDA #$27
+loc_26_AF52:
+	STA $0301,X
+	LDA #$51
+	STA $0302,X
+	LDA #$03
+	STA $0303,X
+	LDA $05CE
+	ORA #$F0
+	STA $0304,X
+	LDA $05CF
+	ORA #$F0
+	STA $0305,X
+	LDA $05D0
+	ORA #$F0
+	STA $0306,X
+	LDA #$00
+	STA $0307,X
+	TXA
+	CLC
+	ADC #$06
+	STA $0300
+	RTS
 sub_26_AF84:
 	LDA $F1
 	CMP #$04
@@ -1848,6 +1883,7 @@ loc_26_B0B9:
 	ADC #$05
 	STA $0300
 	RTS
+dat_26_B0D1:
 	.byte $2B, $48, $06, $00, $00, $00, $00, $00, $00, $00
 dat_26_B0DB:
 	.byte $00, $00, $00, $00, $00, $01
@@ -1927,12 +1963,47 @@ loc_26_B177:
 	STA $0681
 	STA $0682
 	RTS
-	.byte $AE, $00, $03, $A0, $00, $B9, $D1, $B0, $9D, $01, $03, $E8, $C8, $C0, $0A, $D0
-	.byte $F4, $AE, $00, $03, $A0, $00, $B9, $96, $04, $9D, $04, $03, $E8, $C8, $C0, $06
-	.byte $D0, $F4, $AC, $00, $03, $A2, $27, $AD, $D6, $03, $D0, $0D, $AD, $0A, $07, $C9
-	.byte $10, $F0, $04, $C9, $11, $D0, $06, $A2, $23, $8A, $99, $01, $03, $98, $18, $69
-	.byte $09, $8D, $00, $03, $60, $2B, $28, $08, $EF, $EF, $EF, $EF, $EF, $EF, $3C, $3D
-	.byte $00
+; No caller found.
+sub_26_B180:
+	LDX $0300
+	LDY #$00
+loc_26_B185:
+	LDA dat_26_B0D1,Y
+	STA $0301,X
+	INX
+	INY
+	CPY #$0A
+	BNE loc_26_B185
+	LDX $0300
+	LDY #$00
+loc_26_B196:
+	LDA $0496,Y
+	STA $0304,X
+	INX
+	INY
+	CPY #$06
+	BNE loc_26_B196
+	LDY $0300
+	LDX #$27
+	LDA $03D6
+	BNE loc_26_B1B9
+	LDA Level_Tileset
+	CMP #$10
+	BEQ loc_26_B1B7
+	CMP #$11
+	BNE loc_26_B1BD
+loc_26_B1B7:
+	LDX #$23
+loc_26_B1B9:
+	TXA
+	STA $0301,Y
+loc_26_B1BD:
+	TYA
+	CLC
+	ADC #$09
+	STA $0300
+	RTS
+	.byte $2B, $28, $08, $EF, $EF, $EF, $EF, $EF, $EF, $3C, $3D, $00
 sub_26_B1D1:
 	LDA Level_Tileset
 	BNE loc_26_B1D9

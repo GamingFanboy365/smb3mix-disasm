@@ -2762,7 +2762,13 @@ loc_14_D889:
 	CMP #$FF
 	BNE loc_14_D889
 	RTS
-	.byte $A9, $0E, $8D, $F5, $04, $4C, $9F, $D8, $60
+; No caller found.
+sub_14_D89A:
+	LDA #$0E
+	STA Music_Request
+loc_14_D89F:
+	JMP loc_14_D89F
+	.byte $60
 dat_14_D8A3:
 	.byte $80, $02, $86, $C0, $00
 loc_14_D8A8:

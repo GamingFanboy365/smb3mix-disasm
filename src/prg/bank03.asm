@@ -3993,6 +3993,23 @@ loc_03_BF99:
 	STA $066F,X
 loc_03_BFC4:
 	RTS
-	.byte $AD, $9C, $79, $C9, $04, $D0, $14, $A0, $00, $AD, $79, $07, $C9, $FF, $D0, $01
-	.byte $88, $18, $75, $A3, $95, $A3, $98, $75, $88, $95, $88, $60
+; No caller found.
+sub_03_BFC5:
+	LDA $799C
+	CMP #$04
+	BNE loc_03_BFE0
+	LDY #$00
+	LDA $0779
+	CMP #$FF
+	BNE loc_03_BFD6
+	DEY
+loc_03_BFD6:
+	CLC
+	ADC Objects_Y,X
+	STA Objects_Y,X
+	TYA
+	ADC Objects_YHi,X
+	STA Objects_YHi,X
+loc_03_BFE0:
+	RTS
 	.res 31, $FF
