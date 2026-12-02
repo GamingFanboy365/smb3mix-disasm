@@ -1,4 +1,4 @@
-; Bank 38 ($26), mapped at $A000-$BFFF
+; Bank 38 ($26), mapped at $C000-$DFFF
 ; ROM file offset $4C010
 
 .segment "PRG38"

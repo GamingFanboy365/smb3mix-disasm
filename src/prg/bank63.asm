@@ -108,15 +108,15 @@ loc_63_E2E1:
 	LSR A
 	TAY
 	DEY
-	LDA dat_28_AFCA,Y
+	LDA Music_SongBank,Y
 	JSR sub_28_AFDB
-	LDA dat_28_AF9A,Y
+	LDA Music_FirstSegment,Y
 	STA $7A0C
-	LDA dat_28_AFAA,Y
+	LDA Music_LastSegment,Y
 	CLC
 	ADC #$02
 	STA $7A0D
-	LDA dat_28_AFBA,Y
+	LDA Music_LoopSegment,Y
 	STA $7A0E
 	LDA $7A0C
 loc_63_E304:
@@ -140,7 +140,7 @@ loc_63_E31A:
 	STA $01
 	JMP loc_63_E3AB
 loc_63_E32C:
-	LDA dat_28_A95A,Y
+	LDA MusicSegmentPtrs,Y
 	STA $00
 	LDA dat_28_A95B,Y
 	STA $01
@@ -251,15 +251,15 @@ loc_63_E402:
 	LDY #$00
 	STY $04E4
 	TAY
-	LDA dat_28_A381,Y
+	LDA MusicB_SongBank,Y
 	JSR sub_28_AFDB
-	LDA dat_28_A34C,Y
+	LDA MusicB_FirstSegment,Y
 	STA $7A0C
-	LDA dat_28_A35B,Y
+	LDA MusicB_LastSegment,Y
 	CLC
 	ADC #$02
 	STA $7A0D
-	LDA dat_28_A36A,Y
+	LDA MusicB_LoopSegment,Y
 	STA $7A0E
 	LDA $7A0C
 loc_63_E426:
@@ -283,13 +283,13 @@ loc_63_E44D:
 	INY
 	LSR A
 	BCC loc_63_E44D
-	LDA dat_28_A379,Y
+	LDA MusicC_SegmentBank,Y
 	JSR sub_28_AFDB
 loc_63_E457:
 	TYA
 	ASL A
 	TAY
-	LDA dat_28_A09E,Y
+	LDA MusicSegBmentPtrs,Y
 	STA $00
 	LDA dat_28_A09F,Y
 	STA $01
@@ -1032,7 +1032,7 @@ loc_63_F49B:
 	TAY
 	DEY
 	LDA dat_63_F480,Y
-	STA $0100
+	STA NMI_Mode
 	LDA dat_63_F484,Y
 	STA IRQ_Mode
 loc_63_F4AD:
@@ -1040,7 +1040,7 @@ loc_63_F4AD:
 	BEQ loc_63_F4B5
 	JMP loc_63_F565
 loc_63_F4B5:
-	LDA $0100
+	LDA NMI_Mode
 	LSR A
 	LSR A
 	LSR A
@@ -1048,14 +1048,19 @@ loc_63_F4B5:
 	TAX
 	LDA dat_63_F4C7,X
 	PHA
-	LDA dat_63_F4C6,X
+	LDA NMI_ModeTable,X
 	PHA
 	RTS
-dat_63_F4C6:
+; NMI handlers by mode ($0100 / 16), through RTS.
+NMI_ModeTable:
 dat_63_F4C7 = * + 1
 	.word loc_63_F4D4 - 1
 	.word loc_63_F70F - 1
-	.byte $88, $CF, $75, $F6, $8C, $F5, $75, $F6, $E0, $F4
+	.word loc_22_CF89 - 1
+	.word loc_63_F676 - 1
+	.word loc_63_F58D - 1
+	.word loc_63_F676 - 1
+	.word loc_63_F4E1 - 1
 loc_63_F4D4:
 	LDA #$47
 	STA MMC3_BANK_SELECT
@@ -1142,7 +1147,12 @@ loc_63_F565:
 	PLA
 	PLP
 	RTI
-	.byte $A9, $00, $8D, $01, $20, $8D, $03, $20, $A9, $02, $8D, $14, $40
+loc_63_F58D:
+	LDA #$00
+	STA PPUMASK
+	STA OAMADDR
+	LDA #$02
+	STA OAMDMA
 	JSR SetCHRBanks
 	LDA Frame_SyncFlag
 	BNE loc_63_F5C7
@@ -1236,7 +1246,12 @@ loc_63_F660:
 	CLI
 	DEC Frame_SyncFlag
 	JMP loc_63_F565
-	.byte $A9, $00, $8D, $01, $20, $8D, $03, $20, $A9, $02, $8D, $14, $40
+loc_63_F676:
+	LDA #$00
+	STA PPUMASK
+	STA OAMADDR
+	LDA #$02
+	STA OAMDMA
 	JSR SetCHRBanks
 	LDA Frame_SyncFlag
 	BNE loc_63_F6B0
@@ -1271,7 +1286,7 @@ loc_63_F6B0:
 	ORA #$A8
 	STA PPUCTRL
 	LDA PPUSTATUS
-	LDA $0100
+	LDA NMI_Mode
 	CMP #$60
 	BNE loc_63_F6EE
 	LDA $FD

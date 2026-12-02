@@ -137,7 +137,7 @@ loc_62_840B:
 	STA CHRBank_Regs+5
 	JSR sub_62_8F10
 	LDA #$20
-	STA $0100
+	STA NMI_Mode
 	STA IRQ_Mode
 	LDA #$A8
 	STA PPUCTRL
@@ -183,7 +183,7 @@ loc_62_848A:
 	LDA #$03
 	STA $067F
 	LDA #$C0
-	STA $0100
+	STA NMI_Mode
 	LDA #$14
 	STA CHRBank_Regs
 	LDA #$16
@@ -408,7 +408,7 @@ loc_62_86AE:
 	LDA #$EF
 	STA $FC
 	LDA #$C0
-	STA $0100
+	STA NMI_Mode
 	LDA #$0B
 	STA Page_A000
 	JSR MapPage_A000
@@ -543,7 +543,7 @@ loc_62_87CC:
 	LDA #$00
 	STA $20
 	STA $044F
-	STA $0100
+	STA NMI_Mode
 	STA $072A
 	JSR sub_62_93FC
 	LDA #$28
@@ -840,7 +840,7 @@ loc_62_8A21:
 	LDA #$00
 	JSR sub_62_9374
 	LDA #$C0
-	STA $0100
+	STA NMI_Mode
 	LDA #$00
 	STA $FC
 	STA $7955
@@ -856,7 +856,7 @@ loc_62_8A21:
 	STA $03D8
 	JSR sub_62_9539
 	LDA #$C0
-	STA $0100
+	STA NMI_Mode
 	LDA #$01
 	STA MMC3_MIRRORING
 	LDA #$80
@@ -899,7 +899,7 @@ loc_62_8AC9:
 	LDA #$00
 	JSR sub_62_9374
 	LDA #$C0
-	STA $0100
+	STA NMI_Mode
 	LDA #$00
 	STA $FC
 	STA $7955
@@ -942,7 +942,7 @@ loc_62_8B37:
 	LDA #$01
 	LDX #$80
 loc_62_8B53:
-	STX $0100
+	STX NMI_Mode
 	LDX $0787
 	BNE loc_62_8B77
 	LDX $073A
@@ -1032,7 +1032,7 @@ loc_62_8BFE:
 	BEQ loc_62_8C2E
 	LDX #$80
 loc_62_8C2E:
-	STX $0100
+	STX NMI_Mode
 	LDA Level_Tileset
 	CMP #$13
 	BEQ loc_62_8C52
@@ -1365,7 +1365,7 @@ loc_62_8EE8:
 	LDA #$A8
 	STA $FF
 	LDA #$20
-	STA $0100
+	STA NMI_Mode
 	JMP loc_24_B24E
 sub_62_8F10:
 	LDA #$19
@@ -1382,7 +1382,7 @@ loc_62_8F27:
 	JMP loc_62_8D83
 loc_62_8F2A:
 	LDA #$C0
-	STA $0100
+	STA NMI_Mode
 	LDA #$00
 	STA IRQ_Mode
 	LDA #$00
@@ -1459,7 +1459,7 @@ loc_62_8FB5:
 	JMP loc_62_8460
 loc_62_8FD9:
 	LDA #$C0
-	STA $0100
+	STA NMI_Mode
 	LDA #$00
 	STA IRQ_Mode
 	LDX Player_Current
@@ -1640,7 +1640,7 @@ loc_62_9189:
 	LDA #$EF
 	STA $FC
 	LDA #$C0
-	STA $0100
+	STA NMI_Mode
 	LDA #$1B
 	STA Page_A000
 	JSR MapPage_A000
@@ -1752,7 +1752,7 @@ loc_62_9281:
 	JSR MapPage_Both
 	JSR sub_62_996E
 	LDA #$C0
-	STA $0100
+	STA NMI_Mode
 	LDA #$80
 	STA IRQ_Mode
 	LDY #$04

@@ -1109,7 +1109,12 @@ loc_22_CF7F:
 	DEY
 	BPL loc_22_CF7F
 	RTS
-	.byte $A9, $00, $8D, $01, $20, $8D, $03, $20, $A9, $02, $8D, $14, $40
+loc_22_CF89:
+	LDA #$00
+	STA PPUMASK
+	STA OAMADDR
+	LDA #$02
+	STA OAMDMA
 	JSR SetCHRBanks
 	LDA $5E
 	ASL A
@@ -1508,7 +1513,7 @@ loc_22_D316:
 	LDA #$01
 	STA $14
 	LDA #$80
-	STA $0100
+	STA NMI_Mode
 	LDA #$00
 	STA $03D8
 dat_22_D329:

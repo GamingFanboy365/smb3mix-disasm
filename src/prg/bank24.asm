@@ -709,7 +709,7 @@ loc_24_A70E:
 	STA $16
 	JSR sub_63_FD4A
 	LDA #$C0
-	STA $0100
+	STA NMI_Mode
 	LDA #$80
 	STA IRQ_Mode
 	LDA #$4A
@@ -2018,7 +2018,7 @@ loc_24_B429:
 	LDA PPUSTATUS
 	JSR sub_63_FD4A
 	LDA #$C0
-	STA $0100
+	STA NMI_Mode
 	LDA #$80
 	STA IRQ_Mode
 	JSR sub_63_FD6F

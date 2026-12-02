@@ -98,6 +98,22 @@ linked areas; adjacent layouts meet exactly, which checks the method. The
 tracer names and types them all (`Lvl_W1_00_Layout`, `Area_15_A700_Objects`,
 ...) and writes every pointer to them as a label.
 
+## Music
+
+The sound engine (bank 63, with its tables in bank 28 mapped at $A000) plays
+songs as runs of segments. Song set 1: `Music_FirstSegment`,
+`Music_LastSegment`, `Music_LoopSegment` and `Music_SongBank` (the bank mapped
+at $C000 for the song's data, banks 31-37), segments through
+`Music_SegmentPtrs` ($A95A). Song set 2 (`MusicB_*`, $A34C-$A38F; banks 36
+and 39) and set 3 (`MusicC_SegmentBank`, one segment each) go through
+`MusicSegB_mentPtrs` ($A09E). A segment header is 7 bytes in bank 28: the
+note-length table offset, a pointer to the segment's data (in the song's
+bank), and the offsets of the triangle, square 1, noise and DMC streams from
+it (square 2's starts at the pointer). The tracer names every header
+(`MusicSeg_002`, ...) and its data, writes the pointers as labels, and types
+each music bank from its first segment to the end of its contents; the
+streams within are not split yet.
+
 ## MMC3 layout
 
 PRG mode 1: $8000-$9FFF is fixed to bank 62, $E000-$FFFF to bank 63, and banks

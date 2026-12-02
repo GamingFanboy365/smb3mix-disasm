@@ -1123,6 +1123,79 @@ def apply_levels(t, cfg, prg, path):
     cfg.data.append((12, 0xB383, 0xB3E6, 'word'))
 
 
+def apply_music(t, cfg, prg):
+    """The sound engine's songs (bank 28): per song a music bank (mapped at
+    $C000) and a run of segments; per segment a 7-byte header in bank 28
+    (note lengths, data pointer, channel offsets) reached through a pointer
+    table. Name and type them, and write the pointers as labels."""
+    b = prg[28 * BANK_SIZE:29 * BANK_SIZE]
+    rd = lambda a: b[a - 0xA000]
+    first = [rd(0xAF9A + i) for i in range(16)]
+    last = [rd(0xAFAA + i) for i in range(16)]
+    bank = [rd(0xAFCA + i) for i in range(16)]
+    cfg.names.setdefault((28, 0xAF9A), 'Music_FirstSegment')
+    cfg.names.setdefault((28, 0xAFAA), 'Music_LastSegment')
+    cfg.names.setdefault((28, 0xAFBA), 'Music_LoopSegment')
+    for a in (0xAF9A, 0xAFAA, 0xAFBA, 0xAFCA):
+        cfg.data.append((28, a, a + 15, 'byte'))
+    # Set 1 (bank 28 $AF9A...): segments through $A95A. Set 2 ($A34C first,
+    # $A35B last, $A36A loop, $A381 bank) and set 3 (one segment each, banks
+    # at $A379+n): segments through $A09E.
+    sets = []
+    s1 = {}
+    for song in range(16):
+        if 31 <= bank[song] <= 39:
+            for seg in range(first[song] + 1, last[song] + 2):
+                s1[seg] = bank[song]
+    sets.append((0xA95A, s1, 'MusicSeg'))
+    f2 = [rd(0xA34C + i) for i in range(15)]
+    l2 = [rd(0xA35B + i) for i in range(15)]
+    b2 = [rd(0xA381 + i) for i in range(15)]
+    s2 = {}
+    for song in range(15):
+        if 31 <= b2[song] <= 39 and f2[song] <= l2[song]:
+            for seg in range(f2[song] + 1, l2[song] + 2):
+                s2.setdefault(seg, b2[song])
+    for seg in range(1, 9):
+        bk3 = rd(0xA379 + seg)
+        if 31 <= bk3 <= 39:
+            s2.setdefault(seg, bk3)
+    sets.append((0xA09E, s2, 'MusicSegB'))
+    for a, n, nm in ((0xA34C, 15, 'MusicB_FirstSegment'), (0xA35B, 15, 'MusicB_LastSegment'),
+                     (0xA36A, 15, 'MusicB_LoopSegment'), (0xA379, 8, 'MusicC_SegmentBank'),
+                     (0xA381, 15, 'MusicB_SongBank')):
+        cfg.names.setdefault((28, a), nm)
+        cfg.data.append((28, a, a + n - 1, 'byte'))
+    data_ptrs = collections.defaultdict(set)
+    for table, seg_bank, prefix in sets:
+        cfg.names.setdefault((28, table), f'{prefix}mentPtrs')
+        for seg, mb in sorted(seg_bank.items()):
+            slot = table + 2 * seg
+            hdr = rd(slot) | rd(slot + 1) << 8
+            if not t.in_bank(28, hdr) or not t.in_bank(28, hdr + 6):
+                continue
+            t.items[28][slot] = ('word', 28, hdr, 0)
+            cfg.data.append((28, slot, slot + 1, 'word'))
+            cfg.names.setdefault((28, hdr), f'{prefix}_{seg:03d}')
+            t.add_data_label(28, hdr)
+            cfg.data.append((28, hdr, hdr + 6, 'music header'))
+            ptr = rd(hdr + 1) | rd(hdr + 2) << 8
+            if t.in_bank(mb, ptr):
+                t.items[28][hdr + 1] = ('word', mb, ptr, 0)
+                t.add_data_label(mb, ptr)
+                cfg.names.setdefault((mb, ptr), f'{prefix}_{seg:03d}_Data')
+                data_ptrs[mb].add(ptr)
+    # Music data in each bank: from the first segment's data to the end of
+    # the bank's contents (before its trailing $FF fill).
+    for mb, ptrs in data_ptrs.items():
+        d = prg[mb * BANK_SIZE:(mb + 1) * BANK_SIZE]
+        end = BANK_SIZE
+        while end > 0 and d[end - 1] == 0xFF:
+            end -= 1
+        base = t.base[mb]
+        cfg.data.append((mb, min(ptrs), base + end - 1, 'music'))
+
+
 def write_cfg(path, base):
     lines = ['# Memory layout of Super Mario Bros. 3 Mix for tools/asm6502.py',
              '# (written by tools/disasm.py; the format is a subset of ld65\'s)', '',
@@ -1179,6 +1252,7 @@ def main():
     t.discover()
     if args.levels and os.path.exists(args.levels):
         apply_levels(t, cfg, prg, args.levels)
+    apply_music(t, cfg, prg)
     w = Writer(t, cfg, prg)
     os.makedirs(os.path.join(args.outdir, 'prg'), exist_ok=True)
     for b in range(NBANKS):
