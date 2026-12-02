@@ -3003,7 +3003,7 @@ loc_08_B767:
 	PHP
 	CPY #$00
 	BMI loc_08_B776
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 loc_08_B776:
 	STA $0523
 	PLP
@@ -3017,7 +3017,7 @@ loc_08_B785:
 	LDA Temp_0F
 	CPY #$00
 	BMI loc_08_B791
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 loc_08_B791:
 	STA $0521
 	LDA Temp_0E

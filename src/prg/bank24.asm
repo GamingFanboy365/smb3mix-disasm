@@ -99,7 +99,7 @@ loc_24_A0DB:
 	CMP #$08
 	BCC loc_24_A119
 	LDA #$00
-	LDY $05B6
+	LDY ExtraObj_X+1
 	BNE loc_24_A105
 	LDA #$78
 loc_24_A105:
@@ -170,7 +170,7 @@ loc_24_A260:
 loc_24_A261:
 	LDA Pad_PressedNow
 	BPL loc_24_A273
-	LDA $05B6
+	LDA ExtraObj_X+1
 	BEQ loc_24_A26B
 	RTS
 loc_24_A26B:
@@ -537,8 +537,8 @@ loc_24_A5BC:
 	STA $6A
 	JMP TitleScreen_Sub3
 TitleScreen:
-	JSR sub_63_FD4A
-	JSR sub_63_FD6F
+	JSR Sprites_HideAll
+	JSR PPU_ClearNametables
 	LDA #$00
 	STA PPUCTRL
 	STA PPUMASK
@@ -558,7 +558,7 @@ loc_24_A5ED:
 	STA $0734
 	STA $0735
 	LDA #$88
-	STA $077B
+	STA Random_Bytes
 	LDA #$28
 	STA PPUCTRL
 	STA $FF
@@ -707,7 +707,7 @@ loc_24_A70E:
 	STA PPUCTRL
 	STA PPUMASK
 	STA $16
-	JSR sub_63_FD4A
+	JSR Sprites_HideAll
 	LDA #$C0
 	STA NMI_Mode
 	LDA #$80
@@ -2087,12 +2087,12 @@ loc_24_B429:
 	STA PPUMASK
 	STA $16
 	LDA PPUSTATUS
-	JSR sub_63_FD4A
+	JSR Sprites_HideAll
 	LDA #$C0
 	STA NMI_Mode
 	LDA #$80
 	STA IRQ_Mode
-	JSR sub_63_FD6F
+	JSR PPU_ClearNametables
 	LDA #$A8
 	STA PPUCTRL
 	STA $FF
@@ -2658,7 +2658,7 @@ loc_24_B8C8:
 	JSR DrawPPUStringNow
 	JSR sub_62_923F
 	JSR sub_62_8D68
-	JSR sub_63_FD4A
+	JSR Sprites_HideAll
 	JSR sub_62_9FD5
 	JSR Ending_TextPointer
 	LDA Scroll_XHi

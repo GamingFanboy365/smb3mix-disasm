@@ -642,7 +642,7 @@ dat_30_C4A9:
 dat_30_C4AC:
 	.byte $00, $04, $0B
 loc_30_C4AF:
-	LDA $077C,Y
+	LDA Random_Bytes+1,Y
 	ORA #$10
 	STA $04A6,Y
 	LDA Player_Y
@@ -1534,7 +1534,7 @@ loc_30_CC41:
 	LDA #$FC
 loc_30_CC4A:
 	STA CHRBank_Regs+5
-	JSR sub_63_FD4A
+	JSR Sprites_HideAll
 	LDA #$03
 	STA Temp_0D
 	LDA #$00
@@ -1627,7 +1627,7 @@ loc_30_CCF8:
 	BEQ loc_30_CD49
 	LDA Level_Tileset
 	BNE loc_30_CD12
-	JSR sub_63_FD4A
+	JSR Sprites_HideAll
 	LDA #$00
 	STA Objects_YHi+3
 	LDA #$95
@@ -1750,10 +1750,10 @@ sub_30_CDD7:
 	STA $05E7
 	LDA $0521
 	AND #$F0
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA $0523
 	AND #$F0
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA $0522
 	STA $0450,Y
 	LDA #$16
@@ -1819,9 +1819,9 @@ loc_30_CE34:
 	LDA #$16
 	STA ExtraObj_ID,Y
 	LDA Objects_X,X
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Objects_Y,X
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	STA $0450,Y
 	LDA #$1F

@@ -679,7 +679,7 @@ loc_14_C968:
 	BEQ loc_14_C978
 	CMP #$04
 	BEQ loc_14_C978
-	LDA $7C36,X
+	LDA Player_Cards,X
 	BEQ loc_14_C97C
 loc_14_C978:
 	LDA #$41
@@ -1693,8 +1693,8 @@ loc_14_D118:
 	LDA #$3B
 	STA $05CD
 loc_14_D11D:
-	JSR sub_62_982F
-	LDA $077C
+	JSR Random_Next
+	LDA Random_Bytes+1
 	AND #$0F
 	CMP #$0A
 	BCC loc_14_D12C
@@ -1702,7 +1702,7 @@ loc_14_D11D:
 	SBC #$09
 loc_14_D12C:
 	STA Temp_0E
-	LDA $077D
+	LDA Random_Bytes+2
 	TAX
 	AND #$F0
 	CMP #$F0
@@ -3564,8 +3564,8 @@ loc_14_DFB2:
 	LDA #$04
 	STA Temp_0D
 loc_14_DFBB:
-	JSR sub_62_982F
-	LDA $077C
+	JSR Random_Next
+	LDA Random_Bytes+1
 	AND #$1F
 	CMP #$18
 	BCC loc_14_DFCA
@@ -3573,7 +3573,7 @@ loc_14_DFBB:
 	SBC #$17
 loc_14_DFCA:
 	STA Temp_0E
-	LDA $077D
+	LDA Random_Bytes+2
 	TAX
 	AND #$F0
 	CMP #$F0

@@ -19,22 +19,22 @@ sub_09_A018:
 sub_09_A026:
 	STY Temp_00
 	STX Temp_01
-	LDA $7C36,X
+	LDA Player_Cards,X
 	BEQ loc_09_A039
-	LDA $7C37,X
+	LDA Player_Cards+1,X
 	BEQ loc_09_A039
-	LDA $7C38,X
+	LDA Player_Cards+2,X
 	BNE loc_09_A03E
 loc_09_A039:
 	RTS
 dat_09_A03A:
 	.byte $00, $01, $02, $04
 loc_09_A03E:
-	LDY $7C36,X
+	LDY Player_Cards,X
 	LDA dat_09_A03A,Y
-	LDY $7C37,X
+	LDY Player_Cards+1,X
 	ORA dat_09_A03A,Y
-	LDY $7C38,X
+	LDY Player_Cards+2,X
 	ORA dat_09_A03A,Y
 	TAY
 	LDX Temp_00
@@ -59,9 +59,9 @@ loc_09_A03E:
 	BEQ loc_09_A08F
 	LDX Temp_01
 	LDA #$00
-	STA $7C36,X
-	STA $7C37,X
-	STA $7C38,X
+	STA Player_Cards,X
+	STA Player_Cards+1,X
+	STA Player_Cards+2,X
 loc_09_A08F:
 	RTS
 	.byte $F3, $71, $73, $FF
@@ -389,7 +389,7 @@ sub_09_A318:
 	LDY #$00
 loc_09_A323:
 	STY Temp_00
-	LDA $7C36,Y
+	LDA Player_Cards,Y
 	BNE loc_09_A332
 	DEY
 	DEX
@@ -407,7 +407,7 @@ loc_09_A334:
 	LDX $6910
 	RTS
 loc_09_A342:
-	LDA $7C36,Y
+	LDA Player_Cards,Y
 	TAY
 	CLC
 	ADC #$07
@@ -417,7 +417,7 @@ loc_09_A342:
 	INC $6804,X
 	LDY Temp_00
 	LDA #$00
-	STA $7C36,Y
+	STA Player_Cards,Y
 	JSR sub_09_ABCB
 	LDY $6910
 	LDA $6824,Y
@@ -1933,7 +1933,7 @@ loc_09_AF49:
 	BNE loc_09_AF69
 	LDA #$20
 	STA $6815,X
-	LDA $077C
+	LDA Random_Bytes+1
 	AND #$01
 	TAY
 	LDA dat_09_AB3D,Y
@@ -2576,14 +2576,14 @@ loc_09_B466:
 	BEQ loc_09_B485
 	LDY #$00
 loc_09_B485:
-	LDA $7C37,Y
-	STA $7C38,Y
-	LDA $7C36,Y
-	STA $7C37,Y
+	LDA Player_Cards+1,Y
+	STA Player_Cards+2,Y
+	LDA Player_Cards,Y
+	STA Player_Cards+1,Y
 	LDA $68BD,X
 	SEC
 	SBC #$07
-	STA $7C36,Y
+	STA Player_Cards,Y
 loc_09_B49A:
 	RTS
 dat_09_B49B:

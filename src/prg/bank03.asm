@@ -269,9 +269,9 @@ Obj_52_Sub1:
 	LDA #$16
 	STA ExtraObj_ID,Y
 	LDA Objects_X,X
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Objects_Y,X
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	STA $0450,Y
 	LDA #$1F
@@ -317,7 +317,7 @@ loc_03_A3E4:
 	LDA Objects_YHi,X
 	SBC Objects_Var2,X
 	BCS loc_03_A3FC
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$3F
 	ORA #$40
 	STA Objects_Timer,X
@@ -512,16 +512,16 @@ sub_03_A54B:
 	LDA Temp_00
 	CLC
 	ADC dat_03_A532,X
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Temp_02
 	ADC dat_03_A537,X
 	STA $0450,Y
 	LDA Temp_01
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA dat_03_A541,X
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	LDA dat_03_A546,X
-	STA $05C5,Y
+	STA ExtraObj_YVel,Y
 	LDA #$13
 	CPX #$04
 	BNE loc_03_A588
@@ -1503,7 +1503,7 @@ loc_03_ACCC:
 	BCC loc_03_ACE9
 	LDA #$00
 	STA $7C03,X
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$03
 	BNE loc_03_ACE9
 	LDA #$3F
@@ -1729,25 +1729,25 @@ loc_03_AEE4:
 	LDA Objects_X,X
 	CLC
 	ADC #$04
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Objects_Y,X
 	CLC
 	ADC #$10
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	ADC #$00
 	STA $0450,Y
 	LDA #$00
 	STA $06A4,X
 	LDA dat_03_AEDA,Y
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	TYA
 	CLC
 	ADC #$02
 	AND #$07
 	TAX
 	LDA dat_03_AEDA,X
-	STA $05C5,Y
+	STA ExtraObj_YVel,Y
 	LDA #$3F
 	STA $06AC,Y
 	LDX Object_Slot
@@ -1991,7 +1991,7 @@ loc_03_B0CE:
 	LDA Objects_Y,X
 	CLC
 	ADC #$07
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	ADC #$00
 	STA $0450,Y
@@ -2001,16 +2001,16 @@ loc_03_B0CE:
 	CLC
 	LDX Temp_00
 	ADC Obj_67_Data3,X
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Obj_67_Data5,X
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	LDA Obj_67_Data4,X
-	STA $05C5,Y
+	STA ExtraObj_YVel,Y
 	LDA #$01
 	STA $06A4,Y
 	LDX Object_Slot
 	TXA
-	STA $069C,Y
+	STA ExtraObj_SpawnIndex,Y
 	RTS
 Obj_67_Init:
 	LDA #$FF
@@ -2093,32 +2093,32 @@ Obj_65_Sub1:
 	STA $06A4,Y
 	STY Temp_00
 	TYA
-	ADC $077C,Y
+	ADC Random_Bytes+1,Y
 	AND #$17
 	CLC
 	ADC Objects_X,X
 	LDY Temp_00
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Objects_ID,X
 	CMP #$66
 	BEQ loc_03_B1D4
 	LDA Objects_Y,X
 	SBC #$08
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	SBC #$00
 	STA $0450,Y
 	LDA #$80
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	RTS
 loc_03_B1D4:
 	LDA Objects_Y,X
 	ADC #$03
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	STA $0450,Y
 	LDA #$7F
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	RTS
 Obj_64_Data1:
 	.byte $0C, $F4
@@ -2320,20 +2320,20 @@ loc_03_B345:
 	LDA Objects_X,X
 	CLC
 	ADC #$04
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Objects_Y,X
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	STA $0450,Y
 	LDX Temp_00
 	LDA Obj_61_Data4,X
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	LDA Obj_61_Data5,X
-	STA $05C5,Y
+	STA ExtraObj_YVel,Y
 	LDA Obj_61_Data6,X
 	STA $06A4,Y
 	LDA Obj_61_Data7,X
-	STA $069C,Y
+	STA ExtraObj_SpawnIndex,Y
 	LDA #$FF
 	STA $06AC,Y
 	LDX Object_Slot
@@ -2382,7 +2382,7 @@ Obj_49_Init:
 	BEQ loc_03_B3CB
 Obj_58_Init:
 	JSR sub_03_B3D1
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	STA Objects_Var1,X
 loc_03_B3CB:
 	LDA #$04
@@ -2730,15 +2730,15 @@ loc_03_B637:
 	LDA #$14
 	JSR sub_03_B660
 	LDA Temp_00
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	LDA Temp_01
-	STA $05C5,Y
+	STA ExtraObj_YVel,Y
 	LDA Objects_X,X
 	CLC
 	ADC #$04
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Objects_Y,X
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	STA $0450,Y
 	RTS
@@ -2921,7 +2921,7 @@ loc_03_B784:
 	LDA #$15
 	STA Objects_Timer,X
 	JSR sub_00_C51B
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$01
 	TAY
 	LDA Obj_49_Data3,Y
@@ -2929,7 +2929,7 @@ loc_03_B784:
 	JSR Object_PlayerDistY
 	CPY #$00
 	BNE loc_03_B7B5
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$07
 	TAY
 	LDA Obj_49_Data4,Y
@@ -3626,7 +3626,7 @@ loc_03_BD04:
 	LSR A
 	AND #$01
 	STA $0677,X
-	LDA $077C
+	LDA Random_Bytes+1
 	CMP #$F0
 	BCS loc_03_BD21
 	RTS
@@ -3668,7 +3668,7 @@ loc_03_BD5D:
 loc_03_BD5E:
 	LDA a:Objects_Var1,X
 	BNE loc_03_BD6E
-	LDA $077C
+	LDA Random_Bytes+1
 	AND #$1F
 	CLC
 	ADC #$10
@@ -3817,7 +3817,7 @@ loc_03_BE61:
 	LSR A
 	LSR A
 	STA Temp_00
-	LDA $077C
+	LDA Random_Bytes+1
 	AND #$01
 	ORA Temp_00
 	TAX

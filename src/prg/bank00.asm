@@ -2189,7 +2189,7 @@ loc_00_D34A:
 	BEQ loc_00_D373
 	STA Temp_03
 	JSR sub_00_DD51
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$1F
 	ADC #$B4
 	STA Objects_YVel,X
@@ -2954,7 +2954,7 @@ sub_00_D904:
 loc_00_D908:
 	STY Temp_06
 	LDX Object_Slot
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$07
 	CLC
 	ADC Temp_06
@@ -2969,7 +2969,7 @@ loc_00_D920:
 	DEY
 	BPL loc_00_D908
 	LDX #$20
-	LDA $077C
+	LDA Random_Bytes+1
 	BPL loc_00_D92E
 	LDX #$24
 loc_00_D92E:

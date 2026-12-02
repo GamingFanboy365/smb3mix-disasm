@@ -693,7 +693,7 @@ loc_12_B202:
 	BEQ loc_12_B20B
 	LDA #$01
 loc_12_B20B:
-	STA $7C36,Y
+	STA Player_Cards,Y
 	LSR Temp_00
 	DEY
 	BPL loc_12_B202

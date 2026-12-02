@@ -352,18 +352,18 @@ loc_02_A3F3:
 	LDA Obj_47_Data5,X
 	CLC
 	ADC $052E
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Obj_47_Data6,X
 	CLC
 	ADC $0534
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA #$00
 	ADC $0531
 	STA $0450,Y
 	LDA Obj_47_Data7,X
-	STA $05C5,Y
+	STA ExtraObj_YVel,Y
 	LDA Obj_47_Data8,X
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	LDA #$00
 	STA $06A4,Y
 	DEX
@@ -1105,7 +1105,7 @@ sub_02_A987:
 	STA ExtraObj_ID,Y
 	LDA #$00
 	STA $06AC,Y
-	STA $069C,Y
+	STA ExtraObj_SpawnIndex,Y
 	TYA
 	STA $0406,X
 	TXA
@@ -1136,12 +1136,12 @@ loc_02_A9CA:
 	LDA Objects_X,X
 	CLC
 	ADC #$08
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Objects_XHi,X
 	ADC #$00
 	STA $05A5,Y
 	LDA Objects_Y,X
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	STA $0450,Y
 loc_02_A9E8:
@@ -1681,20 +1681,20 @@ Obj_29_Sub1:
 	LDA #$07
 	STA ExtraObj_ID,Y
 	LDA Objects_X,X
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Objects_Y,X
 	SEC
 	SBC #$0E
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	SBC #$00
 	STA $0450,Y
 	JSR sub_02_AE4F
 	ASL A
 	ASL A
-	STA $05C5,Y
+	STA ExtraObj_YVel,Y
 	LDA #$00
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	STA $06A4,Y
 	RTS
 sub_02_AE4F:
@@ -1735,18 +1735,18 @@ loc_02_AE83:
 	LDA #$07
 	STA ExtraObj_ID,Y
 	LDA Objects_X,X
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Objects_Y,X
 	SEC
 	SBC Objects_Var1,X
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	SBC #$00
 	STA $0450,Y
 	LDA #$01
 	STA $06A4,Y
 	LSR A
-	STA $05C5,Y
+	STA ExtraObj_YVel,Y
 	LDA $076A,X
 	AND #$7C
 	LSR A
@@ -1758,7 +1758,7 @@ loc_02_AE83:
 	ASL A
 	ASL A
 	ASL A
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	LDX Object_Slot
 	JMP loc_02_AF62
 dat_02_AEC5:
@@ -2549,19 +2549,19 @@ loc_02_B5F3:
 	LDA Objects_X,X
 	CLC
 	ADC #$04
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Objects_Y,X
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	STA $0450,Y
 	LDA Temp_00
 	ASL A
 	JSR Math_Negate
-	STA $05C5,Y
+	STA ExtraObj_YVel,Y
 	LDA #$C0
 	SEC
 	SBC Temp_0E
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	LDX Object_Slot
 loc_02_B62E:
 	RTS
@@ -3446,7 +3446,7 @@ loc_02_BC7D:
 	RTS
 loc_02_BCA0:
 	RTS
-	JSR sub_63_FCCB
+	JSR StatusBar_DrawCard
 	LDX Object_Slot
 	RTS
 Obj_41_Sub3:
@@ -3509,15 +3509,15 @@ loc_02_BCFF:
 	LDA #$11
 	STA ExtraObj_ID,X
 	LDA Objects_X,X
-	STA $05B5,X
+	STA ExtraObj_X,X
 	LDA Objects_Y,X
-	STA $05AD,X
+	STA ExtraObj_Y,X
 	LDA Objects_YHi,X
 	STA $0450,X
 	LDA #$D8
-	STA $05BD,X
+	STA ExtraObj_XVel,X
 	LDA #$00
-	STA $05C5,X
+	STA ExtraObj_YVel,X
 	LDA #$1F
 	STA Objects_Timer,X
 	LDA #$08

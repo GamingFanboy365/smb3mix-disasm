@@ -1136,7 +1136,7 @@ loc_63_F51B:
 loc_63_F559:
 	LDA $1C
 	BEQ loc_63_F565
-	JSR sub_62_982F
+	JSR Random_Next
 	JSR ReadControllers
 	DEC Frame_SyncFlag
 loc_63_F565:
@@ -1373,7 +1373,7 @@ loc_63_F740:
 	CLI
 	LDA $1C
 	BEQ loc_63_F77E
-	JSR sub_62_982F
+	JSR Random_Next
 	JSR ReadControllers
 	DEC Frame_SyncFlag
 loc_63_F77E:
@@ -1967,9 +1967,8 @@ dat_63_FC8F:
 	.byte $00
 dat_63_FC90:
 	.byte $F0, $E0, $D0, $C0, $B0, $A0, $90, $80, $70, $60, $50, $40, $30, $20, $10
-dat_63_FC9F:
+StatusBar_DrawCard_Data1:
 	.byte $FE, $2E, $E2
-dat_63_FCA2:
 	.byte $FE, $2F, $E3
 dat_63_FCA5:
 	.byte $FE, $3E, $E4
@@ -1979,14 +1978,14 @@ dat_63_FCAB:
 	.byte $36, $39, $3C
 dat_63_FCAE:
 	.byte $56, $59, $5C
-sub_63_FCB1:
+StatusBar_DrawCards:
 	LDA #$00
 	STA Temp_00
 	LDA #$02
 	STA Temp_01
 loc_63_FCB9:
 	LDY Temp_00
-	JSR sub_63_FCCB
+	JSR StatusBar_DrawCard
 	INC Temp_00
 	DEC Temp_01
 	BPL loc_63_FCB9
@@ -1994,10 +1993,11 @@ loc_63_FCB9:
 sub_63_FCC5:
 	TAY
 	LDA #$01
-	STA $7C36,Y
-sub_63_FCCB:
+	STA Player_Cards,Y
+; Y = which of the three end-of-level cards (Player_Cards) to draw.
+StatusBar_DrawCard:
 	STY Temp_02
-	LDX $7C36,Y
+	LDX Player_Cards,Y
 	LDA $1E
 	CMP #$03
 	BEQ loc_63_FCDA
@@ -2007,10 +2007,10 @@ loc_63_FCDA:
 	LDX #$02
 loc_63_FCDC:
 	LDY $0300
-	LDA dat_63_FC9F,X
+	LDA StatusBar_DrawCard_Data1,X
 	STA $0304,Y
 loc_63_FCE5:
-	LDA dat_63_FCA2,X
+	LDA StatusBar_DrawCard_Data1+3,X
 	STA $0305,Y
 	LDA dat_63_FCA5,X
 	STA $0309,Y
@@ -2060,7 +2060,7 @@ sub_63_FD3E:
 	INC $7C2D,X
 loc_63_FD49:
 	RTS
-sub_63_FD4A:
+Sprites_HideAll:
 	LDY #$00
 loc_63_FD4C:
 	LDA #$F8
@@ -2073,7 +2073,7 @@ loc_63_FD4C:
 	INY
 	BNE loc_63_FD4C
 	RTS
-sub_63_FD5D:
+PPU_ResetScroll:
 	LDA #$00
 	STA PPUSCROLL
 	STA Scroll_X
@@ -2082,7 +2082,7 @@ sub_63_FD5D:
 	LDA #$08
 	STA PPUCTRL
 	RTS
-sub_63_FD6F:
+PPU_ClearNametables:
 	LDA #$00
 	STA $0300
 	STA $0301
@@ -2383,7 +2383,7 @@ loc_63_FF88:
 	LDA #$80
 	STA MMC3_PRG_RAM_PROTECT
 	LDY #$07
-	JSR sub_62_9522
+	JSR ClearRAMPages
 	LDA #$19
 	STA Page_C000
 	LDA #$18

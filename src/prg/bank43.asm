@@ -23,14 +23,14 @@ sub_43_A029:
 	BEQ loc_43_A050
 	LDA Objects_Frozen
 	BNE loc_43_A050
-	LDA $05B5,X
+	LDA ExtraObj_X,X
 	CLC
 	ADC $7952
-	STA $05B5,X
-	LDA $05AD,X
+	STA ExtraObj_X,X
+	LDA ExtraObj_Y,X
 	CLC
 	ADC $7953
-	STA $05AD,X
+	STA ExtraObj_Y,X
 	BCC loc_43_A050
 	INC $0450,X
 loc_43_A050:
@@ -49,7 +49,7 @@ loc_43_A05C:
 	LDA dat_62_9FFF,Y
 	AND #$02
 	BNE loc_43_A07E
-	LDA $05B5,X
+	LDA ExtraObj_X,X
 	SEC
 	SBC Scroll_X
 	CMP #$F8
@@ -58,7 +58,7 @@ loc_43_A05C:
 loc_43_A07E:
 	JSR sub_43_AE5F
 loc_43_A081:
-	LDA $05AD,X
+	LDA ExtraObj_Y,X
 	CLC
 	ADC #$10
 	PHA
@@ -81,7 +81,7 @@ loc_43_A081:
 	LDA Temp_0D
 	BMI loc_43_A0D8
 loc_43_A0B2:
-	JMP sub_43_A9F9
+	JMP ExtraObj_Delete
 loc_43_A0B5:
 	LDA $03D6
 	BNE loc_43_A0D8
@@ -94,11 +94,11 @@ loc_43_A0B5:
 	STA Temp_01
 	JSR sub_43_AFBF
 	BPL loc_43_A0D8
-	LDY $069C,X
+	LDY ExtraObj_SpawnIndex,X
 	LDA Level_SpawnState,Y
 	AND #$7F
 	STA Level_SpawnState,Y
-	JMP sub_43_A9F9
+	JMP ExtraObj_Delete
 loc_43_A0D8:
 	LDA ExtraObj_ID,X
 	JSR JumpTable_Dispatch
@@ -139,26 +139,26 @@ loc_43_A11A:
 	JSR sub_43_A183
 	LDA Objects_Frozen
 	BNE loc_43_A15F
-	LDA $05AD,X
+	LDA ExtraObj_Y,X
 	CLC
 	ADC #$08
-	STA $05AD,X
-	LDA $05B5,X
+	STA ExtraObj_Y,X
+	LDA ExtraObj_X,X
 	SEC
 	SBC #$08
-	STA $05B5,X
+	STA ExtraObj_X,X
 	JSR sub_43_AD6B
 	BCC loc_43_A15F
-	LDA $05AD,X
+	LDA ExtraObj_Y,X
 	AND #$F0
 	CLC
 	ADC #$05
-	STA $05AD,X
-	LDA $05B5,X
+	STA ExtraObj_Y,X
+	LDA ExtraObj_X,X
 	AND #$F0
 	ADC #$0B
-	STA $05B5,X
-	JSR sub_43_A9F9
+	STA ExtraObj_X,X
+	JSR ExtraObj_Delete
 	LDY #$01
 loc_43_A157:
 	LDA $041A,Y
@@ -170,13 +170,13 @@ loc_43_A15F:
 loc_43_A160:
 	LDA #$01
 	STA $041A,Y
-	LDA $05B5,X
+	LDA ExtraObj_X,X
 	SEC
 	SBC #$08
 	SEC
 	SBC Scroll_X
 	STA $0420,Y
-	LDA $05AD,X
+	LDA ExtraObj_Y,X
 	CLC
 	ADC #$04
 	SBC Camera_Y
@@ -186,7 +186,7 @@ loc_43_A160:
 	RTS
 sub_43_A183:
 	JSR sub_43_ACDD
-	JSR sub_43_A653
+	JSR ExtraObj_SetSpritePos
 	LDA #$B7
 	STA Sprite_RAM+1,Y
 	LDA Frame_Counter
@@ -213,33 +213,33 @@ loc_43_A1AF:
 	LDA $06A4,X
 	AND #$01
 	TAY
-	LDA $05BD,X
+	LDA ExtraObj_XVel,X
 	CLC
 	ADC dat_43_A19B,Y
-	STA $05BD,X
+	STA ExtraObj_XVel,X
 	CMP dat_43_A19D,Y
 	BNE loc_43_A1D1
 	INC $06A4,X
 loc_43_A1D1:
-	LDA $069C,X
+	LDA ExtraObj_SpawnIndex,X
 	AND #$01
 	TAY
-	LDA $05C5,X
+	LDA ExtraObj_YVel,X
 	CLC
 	ADC dat_43_A19B,Y
-	STA $05C5,X
+	STA ExtraObj_YVel,X
 	CMP dat_43_A19D,Y
 	BNE loc_43_A1E9
-	INC $069C,X
+	INC ExtraObj_SpawnIndex,X
 loc_43_A1E9:
-	JSR sub_43_AD19
-	LDA $05BD,X
+	JSR ExtraObj_MoveY
+	LDA ExtraObj_XVel,X
 	BPL loc_43_A1F9
 	JSR sub_43_AD6B
 	LDA $7A03,X
 	BEQ loc_43_A1FC
 loc_43_A1F9:
-	JSR sub_43_AD3D
+	JSR ExtraObj_MoveX
 loc_43_A1FC:
 	LDA $06AC,X
 	BEQ loc_43_A237
@@ -249,7 +249,7 @@ loc_43_A1FC:
 	BNE loc_43_A236
 loc_43_A209:
 	JSR sub_43_ACDD
-	JSR sub_43_A653
+	JSR ExtraObj_SetSpritePos
 	LDA $055B
 	LSR A
 	AND #$0F
@@ -272,7 +272,7 @@ loc_43_A22B:
 loc_43_A236:
 	RTS
 loc_43_A237:
-	JMP sub_43_A9F9
+	JMP ExtraObj_Delete
 loc_43_A23A:
 	LDA $06A4,X
 	JSR JumpTable_Dispatch
@@ -301,7 +301,7 @@ loc_43_A244:
 	STA Sound_RequestSFX
 	LDA #$30
 	STA $0544
-	LDA $05B5,X
+	LDA ExtraObj_X,X
 	SEC
 	SBC Player_X
 	CLC
@@ -333,11 +333,11 @@ loc_43_A29A:
 	LSR A
 	LSR A
 	TAY
-	LDA $05B5,X
+	LDA ExtraObj_X,X
 	STA $0521
 	LDA $05A5,X
 	STA $0520
-	LDA $05AD,X
+	LDA ExtraObj_Y,X
 	STA $0523
 	LDA $0450,X
 	STA $0522
@@ -394,21 +394,21 @@ loc_43_A321:
 loc_43_A322:
 	LDA Objects_Frozen
 	BNE loc_43_A347
-	INC $069C,X
+	INC ExtraObj_SpawnIndex,X
 	JSR sub_43_A509
 	LDA ExtraObj_ID,X
 	CMP #$13
 	BNE loc_43_A347
-	LDA $05BD,X
+	LDA ExtraObj_XVel,X
 	BMI loc_43_A33C
 	CMP #$70
 	BCS loc_43_A347
 loc_43_A33C:
 	LDA $06A4,X
 	BNE loc_43_A344
-	INC $05BD,X
+	INC ExtraObj_XVel,X
 loc_43_A344:
-	INC $05BD,X
+	INC ExtraObj_XVel,X
 loc_43_A347:
 	JSR sub_43_ACDD
 	LDA ExtraObj_ID,X
@@ -416,7 +416,7 @@ loc_43_A347:
 	BNE loc_43_A391
 	LDA $06A4,X
 	BEQ loc_43_A37B
-	JSR sub_43_A653
+	JSR ExtraObj_SetSpritePos
 	LDA #$4B
 	STA Sprite_RAM+1,Y
 	LDA #$03
@@ -447,21 +447,21 @@ loc_43_A37B:
 	STA Sprite_RAM+6,Y
 	RTS
 loc_43_A391:
-	LDA $05BD,X
+	LDA ExtraObj_XVel,X
 	CMP #$20
 	BMI loc_43_A3A6
-	JSR sub_43_A9F9
+	JSR ExtraObj_Delete
 	INC $03D3
 	JSR sub_00_C494
 	LDA #$89
 	JMP loc_43_A5C6
 loc_43_A3A6:
-	JSR sub_43_A653
+	JSR ExtraObj_SetSpritePos
 	LDA Sprite_RAM+3,Y
 	CLC
 	ADC #$04
 	STA Sprite_RAM+3,Y
-	LDA $069C,X
+	LDA ExtraObj_SpawnIndex,X
 	LSR A
 	LSR A
 	AND #$03
@@ -488,11 +488,11 @@ loc_43_A3CD:
 	LDA Frame_Counter
 	AND dat_43_A3C9,Y
 	BNE loc_43_A3EB
-	JSR sub_43_AD19
-	JSR sub_43_AD3D
+	JSR ExtraObj_MoveY
+	JSR ExtraObj_MoveX
 loc_43_A3EB:
 	JSR sub_43_ACDD
-	JSR sub_43_A653
+	JSR ExtraObj_SetSpritePos
 	LDA #$73
 	STA Sprite_RAM+1,Y
 	LDA $055B
@@ -507,7 +507,7 @@ loc_43_A3EB:
 loc_43_A405:
 	RTS
 loc_43_A406:
-	JMP sub_43_A9F9
+	JMP ExtraObj_Delete
 loc_43_A409:
 	LDA #$1B
 	STA CHRBank_Regs+5
@@ -522,7 +522,7 @@ loc_43_A409:
 loc_43_A41F:
 	LDA $06A4,X
 	BEQ loc_43_A459
-	LDY $069C,X
+	LDY ExtraObj_SpawnIndex,X
 	LDA Objects_State,Y
 	CMP #$02
 	BNE loc_43_A44F
@@ -533,11 +533,11 @@ loc_43_A41F:
 	CMP #$4F
 	BCC loc_43_A44F
 	LDA $055B
-	INC $05B5,X
+	INC ExtraObj_X,X
 	AND #$02
 	BNE loc_43_A44C
-	DEC $05B5,X
-	DEC $05B5,X
+	DEC ExtraObj_X,X
+	DEC ExtraObj_X,X
 loc_43_A44C:
 	JMP loc_43_A465
 loc_43_A44F:
@@ -549,12 +549,12 @@ loc_43_A459:
 	LDA Frame_Counter
 	AND #$03
 	BNE loc_43_A465
-	JSR sub_43_AD19
-	JSR sub_43_AD3D
+	JSR ExtraObj_MoveY
+	JSR ExtraObj_MoveX
 loc_43_A465:
 	LDA $058D,X
 	BNE loc_43_A46D
-	JMP sub_43_A9F9
+	JMP ExtraObj_Delete
 loc_43_A46D:
 	CMP #$30
 	BCS loc_43_A47A
@@ -565,7 +565,7 @@ loc_43_A46D:
 	BNE loc_43_A497
 loc_43_A47A:
 	JSR sub_43_ACDD
-	JSR sub_43_A653
+	JSR ExtraObj_SetSpritePos
 	LDA $055B
 	LSR A
 	LSR A
@@ -587,33 +587,33 @@ loc_43_A49C:
 	BNE loc_43_A4DF
 	LDA $06AC,X
 	BNE loc_43_A4A8
-	JMP sub_43_A9F9
+	JMP ExtraObj_Delete
 loc_43_A4A8:
 	LDA $06A4,X
 	BNE loc_43_A4CD
-	JSR sub_43_AD3D
-	LDA $05BD,X
+	JSR ExtraObj_MoveX
+	LDA ExtraObj_XVel,X
 	BMI loc_43_A4BF
 	SEC
 	SBC #$07
-	STA $05BD,X
+	STA ExtraObj_XVel,X
 	BPL loc_43_A4CA
 	BMI loc_43_A4C7
 loc_43_A4BF:
 	CLC
 	ADC #$07
-	STA $05BD,X
+	STA ExtraObj_XVel,X
 	BMI loc_43_A4CA
 loc_43_A4C7:
 	INC $06A4,X
 loc_43_A4CA:
 	JMP loc_43_A4DF
 loc_43_A4CD:
-	INC $069C,X
-	LDA $069C,X
+	INC ExtraObj_SpawnIndex,X
+	LDA ExtraObj_SpawnIndex,X
 	AND #$30
 	BEQ loc_43_A4DF
-	DEC $05AD,X
+	DEC ExtraObj_Y,X
 	BNE loc_43_A4DF
 	DEC $0450,X
 loc_43_A4DF:
@@ -625,8 +625,8 @@ loc_43_A4DF:
 	LDA dat_43_A498,Y
 	STA Temp_00
 	JSR sub_43_ACDD
-	JSR sub_43_A653
-	LDA $05B5,X
+	JSR ExtraObj_SetSpritePos
+	LDA ExtraObj_X,X
 	CLC
 	ADC Temp_00
 	SEC
@@ -638,15 +638,15 @@ loc_43_A4DF:
 	STA Sprite_RAM+2,Y
 	RTS
 sub_43_A509:
-	JSR sub_43_AD19
-	JSR sub_43_AD3D
-	LDA $05BD,X
+	JSR ExtraObj_MoveY
+	JSR ExtraObj_MoveX
+	LDA ExtraObj_XVel,X
 	BMI loc_43_A518
 	CMP #$6E
 	BCS loc_43_A51E
 loc_43_A518:
-	INC $05BD,X
-	INC $05BD,X
+	INC ExtraObj_XVel,X
+	INC ExtraObj_XVel,X
 loc_43_A51E:
 	RTS
 dat_43_A51F:
@@ -662,8 +662,8 @@ loc_43_A523:
 	JSR sub_43_A5F1
 	LDA $06A4,X
 	BNE loc_43_A53D
-	DEC $05BD,X
-	DEC $05BD,X
+	DEC ExtraObj_XVel,X
+	DEC ExtraObj_XVel,X
 loc_43_A53D:
 	JSR sub_43_ACDD
 	BNE loc_43_A51E
@@ -686,14 +686,14 @@ loc_43_A53D:
 	BNE loc_43_A56E
 	INY
 loc_43_A56E:
-	LDA $05AD,X
+	LDA ExtraObj_Y,X
 	SEC
 	SBC Player_Y
 	SEC
 	SBC dat_43_A51F,Y
 	CMP dat_43_A521,Y
 	BCS loc_43_A5C0
-	LDA $05B5,X
+	LDA ExtraObj_X,X
 	CLC
 	ADC #$08
 	SEC
@@ -704,7 +704,7 @@ loc_43_A56E:
 	BNE loc_43_A5A1
 	LDA Player_YVel
 	BMI loc_43_A5BD
-	LDA $05AD,X
+	LDA ExtraObj_Y,X
 	SEC
 	SBC Camera_Y
 	SEC
@@ -715,8 +715,8 @@ loc_43_A5A1:
 	LDA #$01
 	STA $06A4,X
 	LDA #$00
-	STA $05C5,X
-	STA $05BD,X
+	STA ExtraObj_YVel,X
+	STA ExtraObj_XVel,X
 	LDA #$D0
 	STA Player_YVel
 	LDA $04F1
@@ -737,7 +737,7 @@ loc_43_A5C6:
 	INC $05D4
 	LDA #$30
 	STA $0795,Y
-	LDA $05AD,X
+	LDA ExtraObj_Y,X
 	SEC
 	SBC Camera_Y
 	SBC #$06
@@ -746,7 +746,7 @@ loc_43_A5C6:
 	LDA #$05
 loc_43_A5E4:
 	STA ScorePopup_Y,Y
-	LDA $05B5,X
+	LDA ExtraObj_X,X
 	SEC
 	SBC Scroll_X
 	STA ScorePopup_X,Y
@@ -760,8 +760,8 @@ sub_43_A5F1:
 	DEY
 loc_43_A5FE:
 	CLC
-	ADC $05AD,X
-	STA $05AD,X
+	ADC ExtraObj_Y,X
+	STA ExtraObj_Y,X
 	TYA
 	ADC $0450,X
 	STA $0450,X
@@ -775,17 +775,17 @@ loc_43_A615:
 	LDA Objects_Frozen
 	BNE loc_43_A62A
 	JSR sub_43_A5F1
-	JSR sub_43_AD19
-	LDA $05BD,X
+	JSR ExtraObj_MoveY
+	LDA ExtraObj_XVel,X
 	BEQ loc_43_A627
-	INC $05BD,X
+	INC ExtraObj_XVel,X
 loc_43_A627:
-	JSR sub_43_AD3D
+	JSR ExtraObj_MoveX
 loc_43_A62A:
 	JSR sub_43_A996
 	JSR sub_43_ACDD
 	BNE loc_43_A666
-	LDA $05C5,X
+	LDA ExtraObj_YVel,X
 	AND #$80
 	STA Temp_00
 	LDA $055B
@@ -800,12 +800,13 @@ loc_43_A62A:
 	EOR Temp_00
 	STA Sprite_RAM+2,Y
 	LDX Object_Slot
-sub_43_A653:
-	LDA $05AD,X
+; Sprite at offset Y placed at the extra object's position on screen.
+ExtraObj_SetSpritePos:
+	LDA ExtraObj_Y,X
 	SEC
 	SBC Camera_Y
 	STA Sprite_RAM,Y
-	LDA $05B5,X
+	LDA ExtraObj_X,X
 	SEC
 	SBC Scroll_X
 	STA Sprite_RAM+3,Y
@@ -814,8 +815,8 @@ loc_43_A666:
 loc_43_A667:
 	LDA Objects_Frozen
 	BNE loc_43_A671
-	JSR sub_43_AD19
-	JSR sub_43_AD3D
+	JSR ExtraObj_MoveY
+	JSR ExtraObj_MoveX
 loc_43_A671:
 	JSR sub_43_ACDD
 	LDA $06AC,X
@@ -830,7 +831,7 @@ loc_43_A671:
 loc_43_A686:
 	STA Sprite_RAM+1,Y
 	LDX Object_Slot
-	JSR sub_43_A653
+	JSR ExtraObj_SetSpritePos
 	TXA
 	LSR A
 	ROR A
@@ -864,7 +865,7 @@ loc_43_A6A8:
 	STA Sprite_RAM+5,Y
 	LDX Object_Slot
 sub_43_A6C5:
-	JSR sub_43_A653
+	JSR ExtraObj_SetSpritePos
 	LDA Sprite_RAM,Y
 	STA Sprite_RAM+4,Y
 	LDA Sprite_RAM+3,Y
@@ -896,7 +897,7 @@ loc_43_A6F6:
 	JSR sub_43_A509
 	JMP loc_43_A70A
 loc_43_A707:
-	JSR sub_43_AD19
+	JSR ExtraObj_MoveY
 loc_43_A70A:
 	JSR sub_43_ACDD
 	LDA $06A4,X
@@ -978,16 +979,16 @@ loc_43_A7A7:
 	LDA #$FF
 	STA $06A4,X
 	LDA #$E0
-	STA $05BD,X
+	STA ExtraObj_XVel,X
 	LDA #$08
-	LDY $077C,X
+	LDY Random_Bytes+1,X
 	BPL loc_43_A7BA
 	LDA #$F8
 loc_43_A7BA:
-	STA $05C5,X
+	STA ExtraObj_YVel,X
 loc_43_A7BD:
-	INC $069C,X
-	LDA $069C,X
+	INC ExtraObj_SpawnIndex,X
+	LDA ExtraObj_SpawnIndex,X
 	LSR A
 	LSR A
 	AND #$1F
@@ -1008,11 +1009,11 @@ loc_43_A7DB:
 	ADC #$08
 loc_43_A7DF:
 	ADC Player_Y
-	STA $05AD,X
+	STA ExtraObj_Y,X
 	LDA Player_YHi
 	ADC #$00
 	STA $0450,X
-	LDA $069C,X
+	LDA ExtraObj_SpawnIndex,X
 	AND #$1F
 	CMP #$10
 	AND #$0F
@@ -1024,29 +1025,29 @@ loc_43_A7FA:
 	SBC #$03
 	CLC
 	ADC Player_X
-	STA $05B5,X
+	STA ExtraObj_X,X
 	JMP loc_43_A834
 loc_43_A806:
-	JSR sub_43_AD19
-	JSR sub_43_AD3D
-	LDA $05BD,X
+	JSR ExtraObj_MoveY
+	JSR ExtraObj_MoveX
+	LDA ExtraObj_XVel,X
 	CMP #$10
 	BPL loc_43_A816
-	INC $05BD,X
+	INC ExtraObj_XVel,X
 loc_43_A816:
 	LDA Frame_Counter
 	AND #$00
 	BNE loc_43_A834
-	LDA $069C,X
+	LDA ExtraObj_SpawnIndex,X
 	AND #$01
 	TAY
-	LDA $05C5,X
+	LDA ExtraObj_YVel,X
 	CLC
 	ADC dat_43_A758,Y
-	STA $05C5,X
+	STA ExtraObj_YVel,X
 	CMP dat_43_A75A,Y
 	BNE loc_43_A834
-	INC $069C,X
+	INC ExtraObj_SpawnIndex,X
 loc_43_A834:
 	JSR sub_43_ACDD
 	BNE loc_43_A874
@@ -1058,12 +1059,12 @@ loc_43_A834:
 	ASL A
 	ASL A
 	ASL A
-	EOR $069C,X
+	EOR ExtraObj_SpawnIndex,X
 	AND #$10
 	BEQ loc_43_A84F
 	LDY dat_43_A75C,X
 loc_43_A84F:
-	JSR sub_43_A653
+	JSR ExtraObj_SetSpritePos
 	LDA #$FF
 	STA Sprite_RAM+1,Y
 	LDX #$03
@@ -1117,7 +1118,7 @@ loc_43_A8A3:
 	AND #$C0
 	BEQ loc_43_A8C1
 loc_43_A8BE:
-	JMP sub_43_A9F9
+	JMP ExtraObj_Delete
 loc_43_A8C1:
 	LDA Objects_SpriteAttr,Y
 	AND #$40
@@ -1153,28 +1154,28 @@ loc_43_A8F6:
 	LDY Temp_00
 	CLC
 	ADC dat_43_A878,Y
-	STA $05B5,X
+	STA ExtraObj_X,X
 	LDY Temp_01
 	LDA a:Objects_Y,Y
 	CLC
 	LDY Temp_00
 	ADC dat_43_A880,Y
-	STA $05AD,X
+	STA ExtraObj_Y,X
 	LDA #$00
-	LDY $05C5,X
+	LDY ExtraObj_YVel,X
 	BMI loc_43_A919
 	LDA #$40
 loc_43_A919:
 	CMP Temp_02
 	BEQ loc_43_A929
-	LDA $05C5,X
+	LDA ExtraObj_YVel,X
 	JSR Math_Negate
-	STA $05C5,X
+	STA ExtraObj_YVel,X
 	INC $058D,X
 loc_43_A929:
 	JMP sub_43_A932
 loc_43_A92C:
-	INC $069C,X
+	INC ExtraObj_SpawnIndex,X
 	JSR sub_43_A509
 sub_43_A932:
 	JSR sub_43_ACDD
@@ -1182,7 +1183,7 @@ sub_43_A932:
 	RTS
 loc_43_A938:
 	STY Temp_01
-	LDA $05C5,X
+	LDA ExtraObj_YVel,X
 	LDY ExtraObj_ID,X
 	CPY #$01
 	BEQ loc_43_A946
@@ -1198,7 +1199,7 @@ loc_43_A946:
 	JMP loc_43_A984
 loc_43_A957:
 	LDY Temp_01
-	LDA $069C,X
+	LDA ExtraObj_SpawnIndex,X
 	AND #$0C
 	LSR A
 	LSR A
@@ -1245,7 +1246,7 @@ sub_43_A996:
 	BNE loc_43_A9AC
 	INY
 loc_43_A9AC:
-	LDA $05AD,X
+	LDA ExtraObj_Y,X
 	CLC
 	ADC #$08
 	SEC
@@ -1254,7 +1255,7 @@ loc_43_A9AC:
 	SBC dat_43_A888,Y
 	CMP dat_43_A88C,Y
 	BCS loc_43_AA23
-	LDA $05B5,X
+	LDA ExtraObj_X,X
 	CLC
 	ADC #$06
 	SEC
@@ -1284,12 +1285,12 @@ loc_43_A9EF:
 	JSR sub_00_DBCB
 	SEC
 	RTS
-sub_43_A9F9:
+ExtraObj_Delete:
 	LDY ExtraObj_ID,X
 	LDA dat_62_9FFF,Y
 	AND #$04
 	BEQ loc_43_AA0E
-	LDY $069C,X
+	LDY ExtraObj_SpawnIndex,X
 	LDA Level_SpawnState,Y
 	AND #$7F
 	STA Level_SpawnState,Y
@@ -1309,14 +1310,14 @@ loc_43_AA23:
 	CLC
 	RTS
 sub_43_AA25:
-	LDA $05AD,X
+	LDA ExtraObj_Y,X
 	CLC
 	ADC #$08
 	SEC
 	SBC Temp_00
 	CMP #$10
 	BCS loc_43_AA43
-	LDA $05B5,X
+	LDA ExtraObj_X,X
 	CLC
 	ADC #$06
 	SEC
@@ -1335,7 +1336,7 @@ sub_43_AA45:
 	JSR sub_00_C494
 	PLA
 	STA ScorePopup_Value,Y
-	LDA $05AD,X
+	LDA ExtraObj_Y,X
 	SEC
 	SBC Camera_Y
 	SEC
@@ -1345,7 +1346,7 @@ sub_43_AA45:
 	LDA #$05
 loc_43_AA5F:
 	STA ScorePopup_Y,Y
-	LDA $05B5,X
+	LDA ExtraObj_X,X
 	SEC
 	SBC Scroll_X
 	STA ScorePopup_X,Y
@@ -1368,7 +1369,7 @@ dat_43_AA8C:
 sub_43_AA90:
 	LDA $05A5,X
 	BEQ loc_43_AACB
-	LDA $069C,X
+	LDA ExtraObj_SpawnIndex,X
 	LSR A
 	LSR A
 	AND #$03
@@ -1395,7 +1396,7 @@ loc_43_AAA6:
 	STA Sprite_RAM+5,Y
 	RTS
 loc_43_AACB:
-	LDA $069C,X
+	LDA ExtraObj_SpawnIndex,X
 	AND #$1C
 	LSR A
 	LSR A
@@ -1446,7 +1447,7 @@ loc_43_AB17:
 	BEQ loc_43_AB21
 	JMP loc_43_A8A3
 loc_43_AB21:
-	INC $069C,X
+	INC ExtraObj_SpawnIndex,X
 	LDA $04E3
 	AND #$04
 	BNE loc_43_AB33
@@ -1461,10 +1462,10 @@ loc_43_AB33:
 	LDA $058D,X
 	AND #$01
 	TAY
-	LDA $05C5,X
+	LDA ExtraObj_YVel,X
 	CLC
 	ADC dat_43_AAF9,Y
-	STA $05C5,X
+	STA ExtraObj_YVel,X
 	CMP dat_43_AAFB,Y
 	BNE loc_43_AB64
 	LDA #$30
@@ -1481,21 +1482,21 @@ loc_43_AB64:
 	LDA $05A5,X
 	CMP #$01
 	BCC loc_43_AB75
-	LDY $05BD,X
+	LDY ExtraObj_XVel,X
 	BEQ loc_43_AB8A
 loc_43_AB75:
 	AND #$01
 	TAY
-	LDA $05BD,X
+	LDA ExtraObj_XVel,X
 	CLC
 	ADC dat_43_AAFD,Y
-	STA $05BD,X
+	STA ExtraObj_XVel,X
 	CMP dat_43_AAFF,Y
 	BNE loc_43_AB8A
 	INC $05A5,X
 loc_43_AB8A:
-	JSR sub_43_AD19
-	JSR sub_43_AD3D
+	JSR ExtraObj_MoveY
+	JSR ExtraObj_MoveX
 	JSR sub_43_A932
 	LDA $058D,X
 	BPL loc_43_ABD9
@@ -1516,7 +1517,7 @@ loc_43_AB8A:
 	LDA Objects_ID,Y
 	CMP #$82
 	BNE loc_43_ABD9
-	LDA $05AD,X
+	LDA ExtraObj_Y,X
 	CLC
 	ADC #$08
 	SEC
@@ -1525,7 +1526,7 @@ loc_43_AB8A:
 	SBC #$08
 	CMP #$10
 	BCS loc_43_ABD9
-	LDA $05B5,X
+	LDA ExtraObj_X,X
 	CLC
 	ADC #$08
 	SEC
@@ -1533,7 +1534,7 @@ loc_43_AB8A:
 	SBC #$00
 	CMP #$10
 	BCS loc_43_ABD9
-	JMP sub_43_A9F9
+	JMP ExtraObj_Delete
 loc_43_ABD9:
 	RTS
 dat_43_ABDA:
@@ -1543,18 +1544,18 @@ dat_43_ABDE:
 loc_43_ABE2:
 	LDA Objects_Frozen
 	BNE loc_43_AC1D
-	INC $069C,X
+	INC ExtraObj_SpawnIndex,X
 	LDA ExtraObj_ID,X
 	CMP #$05
 	BEQ loc_43_AC17
 	CMP #$12
 	BEQ loc_43_AC17
 	JSR sub_43_A509
-	LDA $05BD,X
+	LDA ExtraObj_XVel,X
 	CMP #$30
 	BPL loc_43_AC04
-	INC $05BD,X
-	INC $05BD,X
+	INC ExtraObj_XVel,X
+	INC ExtraObj_XVel,X
 loc_43_AC04:
 	LDA ExtraObj_ID,X
 	CMP #$0C
@@ -1565,12 +1566,12 @@ loc_43_AC0E:
 	JSR sub_43_A509
 	JMP loc_43_AC1D
 loc_43_AC17:
-	JSR sub_43_AD19
-	JSR sub_43_AD3D
+	JSR ExtraObj_MoveY
+	JSR ExtraObj_MoveX
 loc_43_AC1D:
 	JSR sub_43_ACDD
 	BNE loc_43_AC8E
-	JSR sub_43_A653
+	JSR ExtraObj_SetSpritePos
 	LDA ExtraObj_ID,X
 	CMP #$12
 	BNE loc_43_AC51
@@ -1596,11 +1597,11 @@ loc_43_AC49:
 	LDA #$01
 	JMP loc_43_AC6A
 loc_43_AC51:
-	LDA $05C5,X
+	LDA ExtraObj_YVel,X
 	LSR A
 	AND #$40
 	PHA
-	LDA $069C,X
+	LDA ExtraObj_SpawnIndex,X
 	LSR A
 	LSR A
 	AND #$03
@@ -1634,7 +1635,7 @@ dat_43_AC8F:
 loc_43_AC93:
 	LDA $06A4,X
 	BNE loc_43_AC9B
-	JMP sub_43_A9F9
+	JMP ExtraObj_Delete
 loc_43_AC9B:
 	LDA Objects_Frozen
 	BNE loc_43_ACA2
@@ -1692,7 +1693,7 @@ loc_43_ACE9:
 	BEQ loc_43_AD16
 	CMP #$00
 	BEQ loc_43_AD16
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$03
 	ASL A
 	ASL A
@@ -1701,17 +1702,17 @@ loc_43_ACE9:
 loc_43_AD16:
 	LDA Temp_0D
 	RTS
-sub_43_AD19:
-	LDA $05C5,X
+ExtraObj_MoveY:
+	LDA ExtraObj_YVel,X
 	ASL A
 	ASL A
 	ASL A
 	ASL A
 	CLC
-	ADC $059D,X
-	STA $059D,X
+	ADC ExtraObj_YFrac,X
+	STA ExtraObj_YFrac,X
 	PHP
-	LDA $05C5,X
+	LDA ExtraObj_YVel,X
 	LSR A
 	LSR A
 	LSR A
@@ -1721,20 +1722,20 @@ sub_43_AD19:
 	ORA #$F0
 loc_43_AD35:
 	PLP
-	ADC $05B5,X
-	STA $05B5,X
+	ADC ExtraObj_X,X
+	STA ExtraObj_X,X
 	RTS
-sub_43_AD3D:
-	LDA $05BD,X
+ExtraObj_MoveX:
+	LDA ExtraObj_XVel,X
 	ASL A
 	ASL A
 	ASL A
 	ASL A
 	CLC
-	ADC $0595,X
-	STA $0595,X
+	ADC ExtraObj_XFrac,X
+	STA ExtraObj_XFrac,X
 	PHP
-	LDA $05BD,X
+	LDA ExtraObj_XVel,X
 	LSR A
 	LSR A
 	LSR A
@@ -1746,8 +1747,8 @@ sub_43_AD3D:
 	DEY
 loc_43_AD5C:
 	PLP
-	ADC $05AD,X
-	STA $05AD,X
+	ADC ExtraObj_Y,X
+	STA ExtraObj_Y,X
 	TYA
 	ADC $0450,X
 	STA $0450,X
@@ -1755,7 +1756,7 @@ loc_43_AD5C:
 sub_43_AD6B:
 	LDA #$01
 	STA $7A03,X
-	LDA $05AD,X
+	LDA ExtraObj_Y,X
 	CLC
 	ADC #$0C
 	STA Temp_05
@@ -1764,7 +1765,7 @@ sub_43_AD6B:
 	LDA $0450,X
 	ADC #$00
 	PHA
-	LDA $05B5,X
+	LDA ExtraObj_X,X
 	CLC
 	ADC #$04
 	SEC
@@ -1816,12 +1817,12 @@ loc_43_ADCE:
 	BNE loc_43_ADDB
 	JMP loc_43_AE21
 loc_43_ADDB:
-	DEC $05AD,X
-	DEC $05AD,X
-	DEC $05AD,X
+	DEC ExtraObj_Y,X
+	DEC ExtraObj_Y,X
+	DEC ExtraObj_Y,X
 loc_43_ADE4:
 	LDA #$D4
-	STA $05BD,X
+	STA ExtraObj_XVel,X
 loc_43_ADE9:
 	RTS
 loc_43_ADEA:
@@ -1863,7 +1864,7 @@ loc_43_AE21:
 	STA $04F1
 	JMP loc_43_AA19
 sub_43_AE2C:
-	LDA $05B5,X
+	LDA ExtraObj_X,X
 	SEC
 	SBC Player_X
 	STA Temp_0E
@@ -1878,7 +1879,7 @@ sub_43_AE2C:
 	STA Temp_0F
 	RTS
 sub_43_AE45:
-	LDA $05AD,X
+	LDA ExtraObj_Y,X
 	SEC
 	SBC Player_Y
 	STA Temp_0E
@@ -1897,7 +1898,7 @@ dat_43_AE5D:
 sub_43_AE5F:
 	LDY #$01
 loc_43_AE61:
-	LDA $05B5,X
+	LDA ExtraObj_X,X
 	CLC
 	ADC dat_43_AE5B,Y
 	STA Temp_0E
@@ -1933,7 +1934,7 @@ dat_43_AE8C:
 	.byte $CD, $05, $57, $AD, $89, $CD, $07, $10, $B0, $F2, $D4, $03, $E7, $B3, $26, $D6
 	.byte $05, $95, $B1, $65, $D6, $05, $0F, $B3, $AB, $D6, $08, $20, $B6, $CD, $DA
 sub_43_AEFB:
-	LDA $05B5,X
+	LDA ExtraObj_X,X
 	SEC
 	SBC Player_X
 	STA Temp_0E
@@ -1966,12 +1967,12 @@ loc_43_AF0F:
 	STA $06DF
 	LDA $06DC
 	STA $06E0
-	LDA $05AD,X
+	LDA ExtraObj_Y,X
 	BEQ loc_43_AF75
 	ASL A
 	ASL A
 	CLC
-	ADC $05AD,X
+	ADC ExtraObj_Y,X
 	SEC
 	SBC #$05
 	TAY
@@ -2026,7 +2027,7 @@ sub_43_AFBF:
 	CLC
 	ADC dat_43_AFBB,Y
 	ROL Temp_00
-	CMP $05B5,X
+	CMP ExtraObj_X,X
 	PHP
 	LDA Scroll_XHi
 	LSR Temp_00
@@ -2055,7 +2056,7 @@ loc_43_AFF1:
 	BEQ loc_43_AFE7
 	LDA $058D,X
 	BNE loc_43_B066
-	LDA $05AD,X
+	LDA ExtraObj_Y,X
 	JSR JumpTable_Dispatch
 dat_43_B006:
 	.word loc_43_B038
@@ -2093,7 +2094,7 @@ loc_43_B038:
 	CMP #$FD
 	BMI loc_43_B066
 loc_43_B045:
-	LDA $05AD,X
+	LDA ExtraObj_Y,X
 	AND #$01
 	BEQ loc_43_B067
 	LDA $0537
@@ -2143,11 +2144,11 @@ loc_43_B09D:
 	LDA $06A4,X
 	CMP #$EE
 	BEQ loc_43_B0DA
-	LDY $069C,X
+	LDY ExtraObj_SpawnIndex,X
 	LDA Objects_State,Y
 	CMP #$00
 	BNE loc_43_B0C2
-	JMP sub_43_A9F9
+	JMP ExtraObj_Delete
 loc_43_B0B6:
 	JSR sub_43_B06D
 	LDA #$00
@@ -2158,11 +2159,11 @@ loc_43_B0C2:
 	CMP #$06
 	BNE loc_43_B0E0
 	LDA a:Objects_XVel,Y
-	STA $05C5,X
+	STA ExtraObj_YVel,X
 	LDA a:Objects_YVel,Y
 	CMP #$80
 	ROR A
-	STA $05BD,X
+	STA ExtraObj_XVel,X
 	LDA #$EE
 	STA $06A4,X
 loc_43_B0DA:
@@ -2187,11 +2188,11 @@ loc_43_B0E0:
 	STA Sprite_RAM+5,Y
 loc_43_B107:
 	JSR sub_43_A990
-	LDY $069C,X
+	LDY ExtraObj_SpawnIndex,X
 	LDA a:Objects_Y,Y
 	SEC
 	SBC $058D,X
-	STA $05AD,X
+	STA ExtraObj_Y,X
 	LDA a:Objects_YHi,Y
 	SBC #$00
 	STA $0450,X
@@ -2209,7 +2210,7 @@ loc_43_B107:
 	LDA Temp_00
 	CLC
 	ADC dat_43_B095,Y
-	STA $05B5,X
+	STA ExtraObj_X,X
 	LDA Temp_01
 	ADC dat_43_B099,Y
 	STA $05A5,X
@@ -2237,7 +2238,7 @@ loc_43_B16F:
 	LDA $ED
 	CMP #$04
 	BNE loc_43_B17E
-	LDY $069C,X
+	LDY ExtraObj_SpawnIndex,X
 	LDA #$FE
 	STA Objects_TimerHold,Y
 	RTS
@@ -2249,7 +2250,7 @@ loc_43_B17E:
 	BCC loc_43_B18B
 	LDA #$F4
 loc_43_B18B:
-	STA $05C5,X
+	STA ExtraObj_YVel,X
 	RTS
 loc_43_B18F:
 	DEY
@@ -2301,11 +2302,11 @@ sub_43_B1E5:
 	TYA
 	PHA
 	LDA #$CC
-	STA $05BD,X
+	STA ExtraObj_XVel,X
 	LDA $04F1
 	ORA #$08
 	STA $04F1
-	LDY $069C,X
+	LDY ExtraObj_SpawnIndex,X
 	LDA $066F,Y
 	SEC
 	SBC #$10
@@ -2360,7 +2361,7 @@ loc_43_B255:
 	JSR sub_43_B2D8
 	LDA Objects_Frozen
 	BNE loc_43_B29E
-	LDA $069C,X
+	LDA ExtraObj_SpawnIndex,X
 	JSR JumpTable_Dispatch
 dat_43_B262:
 	.word loc_43_B268
@@ -2369,7 +2370,7 @@ dat_43_B262:
 loc_43_B268:
 	JSR sub_43_A996
 	BCC loc_43_B273
-	INC $069C,X
+	INC ExtraObj_SpawnIndex,X
 	JMP loc_43_B2B8
 loc_43_B273:
 	JSR sub_43_AE45
@@ -2384,9 +2385,9 @@ loc_43_B273:
 	STA $04F1
 	LDA #$50
 	STA $06AC,X
-	INC $069C,X
+	INC ExtraObj_SpawnIndex,X
 	LDA #$00
-	STA $05BD,X
+	STA ExtraObj_XVel,X
 	LDY $06A4,X
 	LDA #$FF
 	STA $0406,Y
@@ -2398,8 +2399,8 @@ loc_43_B29F:
 	BNE loc_43_B2B8
 	LDA $06AC,X
 	BEQ loc_43_B2B8
-	INC $05BD,X
-	JSR sub_43_AD3D
+	INC ExtraObj_XVel,X
+	JSR ExtraObj_MoveX
 	JSR sub_43_AD6B
 	BCS loc_43_B2B8
 	RTS
@@ -2410,19 +2411,19 @@ loc_43_B2B8:
 	LDA Sound_RequestSFX
 	ORA #$08
 	STA Sound_RequestSFX
-	INC $069C,X
+	INC ExtraObj_SpawnIndex,X
 	RTS
 loc_43_B2CC:
 	JSR sub_43_A996
 	LDA $06AC,X
 	BNE loc_43_B2D7
-	JMP sub_43_A9F9
+	JMP ExtraObj_Delete
 loc_43_B2D7:
 	RTS
 sub_43_B2D8:
 	JSR sub_43_ACDD
 	JSR sub_43_A6C5
-	LDA $069C,X
+	LDA ExtraObj_SpawnIndex,X
 	AND #$02
 	ASL A
 	CLC

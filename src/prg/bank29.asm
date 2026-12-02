@@ -1455,7 +1455,7 @@ loc_29_CC1C:
 	LDX Player_Current
 	LDA $0734,X
 	BNE loc_29_CC16
-	JSR sub_63_FD4A
+	JSR Sprites_HideAll
 	LDX #$00
 	STX $03FD
 	JSR sub_29_CD95
@@ -1529,7 +1529,7 @@ loc_29_CCB8:
 	JSR sub_62_923F
 	LDA $04E2
 	BNE loc_29_CCB8
-	JSR sub_63_FD4A
+	JSR Sprites_HideAll
 	LDX Player_Current
 	LDA #$05
 	STA $0734,X

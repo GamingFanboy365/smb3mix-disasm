@@ -8,7 +8,7 @@ sub_27_A000:
 	BEQ loc_27_A008
 	DEC $0711
 loc_27_A008:
-	JSR sub_63_FD4A
+	JSR Sprites_HideAll
 	JMP loc_27_A00E
 loc_27_A00E:
 	LDA Map_State

@@ -176,18 +176,18 @@ sub_11_A219:
 	LDX World_Current
 loc_11_A255:
 	LDA (Temp_0A),Y
-	STA $059B,Y
+	STA ExtraObj_XFrac+6,Y
 	LDA (Temp_0C),Y
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA (Temp_0E),Y
-	STA $05A4,Y
+	STA ExtraObj_YFrac+7,Y
 	LDA (Temp_08),Y
-	STA $05B6,Y
+	STA ExtraObj_X+1,Y
 	LDA (Temp_06),Y
-	STA $05BF,Y
+	STA ExtraObj_XVel+2,Y
 	CPY #$08
 	BCS loc_11_A281
-	LDA $05B6,Y
+	LDA ExtraObj_X+1,Y
 	CMP #$02
 	BEQ loc_11_A2A5
 	LDA $7DCE,X
@@ -196,7 +196,7 @@ loc_11_A255:
 loc_11_A281:
 	LDA $7957
 	BEQ loc_11_A2A5
-	LDA $05B6,Y
+	LDA ExtraObj_X+1,Y
 	CMP #$0B
 	BEQ loc_11_A2A5
 	SEC
@@ -211,7 +211,7 @@ loc_11_A29B:
 	BEQ loc_11_A2A5
 loc_11_A2A0:
 	LDA #$00
-	STA $05B6,Y
+	STA ExtraObj_X+1,Y
 loc_11_A2A5:
 	DEY
 	BPL loc_11_A255
@@ -267,7 +267,7 @@ dat_11_A319:
 	.byte $00, $01, $02, $00, $01, $02, $00, $01, $02, $00, $01, $02, $00, $01, $02, $00
 sub_11_A329:
 	LDY World_Current
-	LDA $077C
+	LDA Random_Bytes+1
 	AND #$0F
 	TAX
 	LDA dat_11_A319,X
@@ -280,7 +280,7 @@ sub_11_A329:
 	.byte $80
 sub_11_A35E:
 	LDA #$00
-	STA $0597
+	STA ExtraObj_XFrac+2
 	LDA Objects_YHi+3
 	AND #$7F
 	JSR JumpTable_Dispatch
@@ -335,7 +335,7 @@ loc_11_A3B6:
 	LDY #$08
 	LDA #$00
 loc_11_A3C0:
-	STA $05B6,Y
+	STA ExtraObj_X+1,Y
 	DEY
 	BPL loc_11_A3C0
 	LDA #$08
@@ -363,7 +363,7 @@ loc_11_A3EC:
 	LDX #$08
 	LDA #$00
 loc_11_A409:
-	STA $05B6,X
+	STA ExtraObj_X+1,X
 	DEX
 	BPL loc_11_A409
 	INC Objects_YHi+3
@@ -782,7 +782,7 @@ loc_11_A736:
 loc_11_A740:
 	LDY #$08
 loc_11_A742:
-	LDA $05B6,Y
+	LDA ExtraObj_X+1,Y
 	BNE loc_11_A74D
 loc_11_A747:
 	DEY
@@ -790,13 +790,13 @@ loc_11_A747:
 	JMP loc_11_A765
 loc_11_A74D:
 	LDA Player_XHi,X
-	CMP $059B,Y
+	CMP ExtraObj_XFrac+6,Y
 	BNE loc_11_A747
 	LDA Objects_XHi+1,X
-	CMP $05AD,Y
+	CMP ExtraObj_Y,Y
 	BNE loc_11_A747
 	LDA Objects_XHi+3,X
-	CMP $05A4,Y
+	CMP ExtraObj_YFrac+7,Y
 	BNE loc_11_A747
 	JMP loc_11_A747
 loc_11_A765:
@@ -1262,16 +1262,16 @@ loc_11_AAC9:
 	LDY #$08
 	LDX Player_Current
 loc_11_AAD3:
-	LDA $05B6,Y
+	LDA ExtraObj_X+1,Y
 	BEQ loc_11_AAF1
-	LDA $059B,Y
+	LDA ExtraObj_XFrac+6,Y
 	STA Temp_00
 	CMP Player_XHi,X
 	BNE loc_11_AAF1
-	LDA $05AD,Y
+	LDA ExtraObj_Y,Y
 	CMP Objects_XHi+1,X
 	BNE loc_11_AAF1
-	LDA $05A4,Y
+	LDA ExtraObj_YFrac+7,Y
 	STA Temp_01
 	CMP Objects_XHi+3,X
 	BEQ loc_11_AAF7
@@ -1299,7 +1299,7 @@ loc_11_AB02:
 	LDA $7DCE,X
 	ORA dat_62_83E4,Y
 	STA $7DCE,X
-	LDA $05B6,Y
+	LDA ExtraObj_X+1,Y
 	CMP #$03
 	BEQ loc_11_AB2B
 	CMP #$04
@@ -1308,7 +1308,7 @@ loc_11_AB2B:
 	INC $045F
 loc_11_AB2E:
 	LDA #$00
-	STA $05B6,Y
+	STA ExtraObj_X+1,Y
 	STA $20
 	STA Objects_YVel+7
 loc_11_AB37:
@@ -1503,7 +1503,7 @@ loc_11_ACB4:
 sub_11_ACC5:
 	LDY #$02
 loc_11_ACC7:
-	LDA $05B6,Y
+	LDA ExtraObj_X+1,Y
 	BEQ loc_11_ACD0
 	INY
 	JMP loc_11_ACC7
@@ -1519,10 +1519,10 @@ sub_11_ACDD:
 	LDA $072B
 	CMP #$0B
 	BNE loc_11_AD04
-	LDA $0596
+	LDA ExtraObj_XFrac+1
 	BNE loc_11_AD04
 loc_11_ACF2:
-	LDA $05B6,Y
+	LDA ExtraObj_X+1,Y
 	BEQ loc_11_ACFE
 	TAX
 	LDA dat_11_ACD1,X
@@ -1530,10 +1530,10 @@ loc_11_ACF2:
 loc_11_ACFE:
 	DEY
 	BPL loc_11_ACF2
-	INC $0596
+	INC ExtraObj_XFrac+1
 loc_11_AD04:
 	LDX Temp_0C
-	LDA $05B6,X
+	LDA ExtraObj_X+1,X
 	BEQ loc_11_AD0E
 	JSR sub_11_AD13
 loc_11_AD0E:
@@ -1549,7 +1549,7 @@ sub_11_AD13:
 	LDY $053C,X
 	BEQ loc_11_AD12
 loc_11_AD22:
-	LDA $05B6,X
+	LDA ExtraObj_X+1,X
 	JSR JumpTable_Dispatch
 dat_11_AD28:
 	.word loc_11_AD12
@@ -1581,7 +1581,7 @@ loc_11_AD8C:
 	LDA $072B
 	CMP #$0D
 	BNE loc_11_ADD5
-	LDA $05B6,X
+	LDA ExtraObj_X+1,X
 	TXA
 	AND #$01
 	STA Temp_0F
@@ -1607,7 +1607,7 @@ loc_11_ADB1:
 	AND #$1F
 	EOR Temp_0F
 	TAY
-	LDA $05A4,X
+	LDA ExtraObj_YFrac+7,X
 	CLC
 	ADC dat_11_AD4C,Y
 	STA Objects_Timer+7,X
@@ -1648,12 +1648,12 @@ loc_11_AE09:
 	LDA $053C,Y
 	AND #$1F
 	BNE loc_11_AE1B
-	LDA $077C,Y
+	LDA Random_Bytes+1,Y
 	AND #$03
 	JSR sub_11_AEE0
 loc_11_AE1B:
 	LDY Temp_0C
-	LDA $05B6,Y
+	LDA ExtraObj_X+1,Y
 	BEQ loc_11_AE4D
 	LDA Frame_Counter
 	AND #$0F
@@ -1684,7 +1684,7 @@ loc_11_AE4D:
 loc_11_AE5E:
 	CPY Temp_0C
 	BEQ loc_11_AE84
-	LDA $05B6,Y
+	LDA ExtraObj_X+1,Y
 	BEQ loc_11_AE84
 	LDA $053C,Y
 	BNE loc_11_AE84
@@ -1719,9 +1719,9 @@ sub_11_AE97:
 	JMP loc_11_AE4D
 sub_11_AEA1:
 	LDA Objects_Timer+7,X
-	STA $05A4,X
+	STA ExtraObj_YFrac+7,X
 	LDA Objects_TimerHold+6,X
-	STA $05AD,X
+	STA ExtraObj_Y,X
 	RTS
 LevelGen_B11_Variable_Data1:
 	.byte $00, $00, $10, $F0, $00, $00, $20, $E0
@@ -1741,7 +1741,7 @@ sub_11_AEE0:
 loc_11_AEE6:
 	LDY Temp_0C
 	DEC Temp_00
-	LDA $077C,Y
+	LDA Random_Bytes+1,Y
 	ASL A
 	BCC loc_11_AEF4
 	INC Temp_00
@@ -1903,7 +1903,7 @@ loc_11_AFFF:
 loc_11_B00F:
 	RTS
 sub_11_B010:
-	LDA $05B6,X
+	LDA ExtraObj_X+1,X
 	BEQ loc_11_B00F
 	CPX Objects_YVel+7
 	BNE loc_11_B01E
@@ -1923,7 +1923,7 @@ loc_11_B01E:
 	ADC #$08
 	STA Sprite_RAM+159,Y
 	LDX Temp_0C
-	LDA $05B6,X
+	LDA ExtraObj_X+1,X
 	STA Temp_07
 	JSR JumpTable_Dispatch
 dat_11_B042:
@@ -1956,7 +1956,7 @@ loc_11_B071:
 	ASL A
 	CLC
 	ADC #$A1
-	LDY $05B6,X
+	LDY ExtraObj_X+1,X
 	CPY #$03
 	BEQ loc_11_B084
 	CPY #$04
@@ -1971,7 +1971,7 @@ loc_11_B087:
 	ADC #$02
 	STA Sprite_RAM+157,Y
 	LDA #$02
-	LDY $05B6,X
+	LDY ExtraObj_X+1,X
 	CPY #$03
 	BNE loc_11_B09D
 	LDA #$01
@@ -2056,7 +2056,7 @@ dat_11_B15F:
 	.byte $01, $01, $01, $01, $01, $01, $01
 loc_11_B166:
 	LDX Temp_0C
-	LDA $05B6,X
+	LDA ExtraObj_X+1,X
 	SEC
 	SBC #$05
 	ASL A
@@ -2079,7 +2079,7 @@ loc_11_B180:
 	LDA dat_11_B144,X
 	STA Sprite_RAM+157,Y
 	LDX Temp_0C
-	LDA $05B6,X
+	LDA ExtraObj_X+1,X
 	SEC
 	SBC #$05
 	TAX
@@ -2110,9 +2110,9 @@ loc_11_B1D2:
 	LDA #$00
 	STA $073C,X
 	STA Map_State
-	LDA $05B6,Y
+	LDA ExtraObj_X+1,Y
 	STA $1E
-	LDA $05BF,Y
+	LDA ExtraObj_XVel+2,Y
 	STA $7956
 	LDA #$0F
 	STA $072B
@@ -2134,13 +2134,13 @@ sub_11_B1FF:
 	LDA $0710
 	BNE loc_11_B229
 	LDX Player_Current
-	LDA $059B,Y
+	LDA ExtraObj_XFrac+6,Y
 	CMP Player_XHi,X
 	BNE loc_11_B229
-	LDA $05AD,Y
+	LDA ExtraObj_Y,Y
 	CMP Objects_XHi+1,X
 	BNE loc_11_B229
-	LDA $05A4,Y
+	LDA ExtraObj_YFrac+7,Y
 	CMP Objects_XHi+3,X
 	BNE loc_11_B229
 	SEC
@@ -2533,15 +2533,15 @@ sub_11_B4D8:
 	LDA $073C,X
 	BNE loc_11_B52C
 	JSR sub_10_D504
-	LDA $7C36
+	LDA Player_Cards
 	ASL A
 	ASL A
 	STA a:Temp_00
-	LDA $7C37
+	LDA Player_Cards+1
 	ASL A
 	ORA a:Temp_00
 	STA a:Temp_00
-	LDA $7C38
+	LDA Player_Cards+2
 	ORA a:Temp_00
 	STA a:Temp_00
 	LDX $0740
@@ -2570,13 +2570,13 @@ dat_11_B52D:
 	.byte $10, $20
 sub_11_B52F:
 	LDY #$00
-	LDA $05AD,X
+	LDA ExtraObj_Y,X
 	ASL A
 	ASL A
 	ASL A
 	ASL A
 	STA Temp_01
-	LDA $05A4,X
+	LDA ExtraObj_YFrac+7,X
 	LSR A
 	LSR A
 	LSR A
@@ -2599,16 +2599,16 @@ loc_11_B556:
 ; No caller found.
 sub_11_B55B:
 	LDY Player_Current
-	LDA $0597
+	LDA ExtraObj_XFrac+2
 	BEQ loc_11_B57E
 	LDA a:Player_XHi,Y
-	STA $059B,X
+	STA ExtraObj_XFrac+6,X
 	STA $0500,X
 	LDA a:Objects_XHi+3,Y
-	STA $05A4,X
+	STA ExtraObj_YFrac+7,X
 	STA Objects_Timer+7,X
 	LDA a:Objects_XHi+1,Y
-	STA $05AD,X
+	STA ExtraObj_Y,X
 	STA Objects_TimerHold+6,X
 loc_11_B57E:
 	LDA a:Objects_XHi+5,Y
@@ -2624,7 +2624,7 @@ loc_11_B57E:
 	CMP Objects_Timer+7,X
 	BNE loc_11_B5A3
 	LDA #$01
-	STA $0597
+	STA ExtraObj_XFrac+2
 loc_11_B5A3:
 	RTS
 dat_11_B5A4:
@@ -2644,7 +2644,7 @@ dat_11_B5A7:
 dat_11_B60B:
 	.byte $10, $E0, $E8, $D8, $F0, $D0, $F8
 sub_11_B612:
-	LDY $0598
+	LDY ExtraObj_XFrac+3
 	BEQ loc_11_B61F
 	LDX Player_Current
 	LDA $073C,X
@@ -2662,8 +2662,8 @@ loc_11_B620:
 	LDY Player_XHi,X
 	LDX #$01
 	JSR sub_10_D32D
-	INC $0598
-	LDA $0598
+	INC ExtraObj_XFrac+3
+	LDA ExtraObj_XFrac+3
 	LSR A
 	BCC sub_11_B612
 loc_11_B63F:
@@ -2746,21 +2746,21 @@ loc_11_B6DD:
 	LDY #$00
 	BEQ loc_11_B70C
 loc_11_B6EF:
-	LDY $0599
-	DEC $059A
+	LDY ExtraObj_XFrac+4
+	DEC ExtraObj_XFrac+5
 	BPL loc_11_B70C
 	INY
 	TYA
 	AND #$03
-	STA $0599
+	STA ExtraObj_XFrac+4
 	TAY
 	TXA
 	ASL A
 	ASL A
-	ORA $0599
+	ORA ExtraObj_XFrac+4
 	TAX
 	LDA dat_11_B6A6,X
-	STA $059A
+	STA ExtraObj_XFrac+5
 loc_11_B70C:
 	LDA dat_11_B6CE,Y
 	STA CHRBank_Regs
@@ -2837,15 +2837,15 @@ loc_11_B78B:
 	LDY #$00
 loc_11_B791:
 	LDA $7CF2,X
-	STA $059B,Y
+	STA ExtraObj_XFrac+6,Y
 	LDA $7D04,X
-	STA $05A4,Y
+	STA ExtraObj_YFrac+7,Y
 	LDA $7D16,X
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA $7D28,X
-	STA $05B6,Y
+	STA ExtraObj_X+1,Y
 	LDA $7D3A,X
-	STA $05BF,Y
+	STA ExtraObj_XVel+2,Y
 	INX
 	INY
 	CPY #$09
@@ -2857,15 +2857,15 @@ sub_11_B7B6:
 	TAX
 	LDY #$00
 loc_11_B7BF:
-	LDA $059B,Y
+	LDA ExtraObj_XFrac+6,Y
 	STA $7CF2,X
-	LDA $05A4,Y
+	LDA ExtraObj_YFrac+7,Y
 	STA $7D04,X
-	LDA $05AD,Y
+	LDA ExtraObj_Y,Y
 	STA $7D16,X
-	LDA $05B6,Y
+	LDA ExtraObj_X+1,Y
 	STA $7D28,X
-	LDA $05BF,Y
+	LDA ExtraObj_XVel+2,Y
 	STA $7D3A,X
 	INX
 	INY

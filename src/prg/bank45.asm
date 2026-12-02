@@ -154,8 +154,8 @@ Level_InitByTileset_Sub4:
 	LDA #$09
 	STA $05CD
 loc_45_A4AA:
-	JSR sub_62_982F
-	LDA $077C
+	JSR Random_Next
+	LDA Random_Bytes+1
 	TAX
 	AND #$7F
 	CLC

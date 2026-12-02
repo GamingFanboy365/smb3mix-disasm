@@ -782,7 +782,7 @@ Obj_E1_Sub11:
 	STA Objects_YHi,X
 	LDA #$00
 	STA Objects_YVel,X
-	LDA $077C
+	LDA Random_Bytes+1
 	CMP #$E0
 	BCC loc_42_A606
 	AND #$1F
@@ -2105,7 +2105,7 @@ loc_42_AFE3:
 	DEC $044B,X
 	BNE loc_42_B05F
 	JSR Obj_E0_Sub5
-	LDA $077C
+	LDA Random_Bytes+1
 	AND #$3F
 	CLC
 	ADC #$78
@@ -2532,16 +2532,16 @@ Obj_E2_Data4:
 Obj_E2_Sub9:
 	JSR ExtraObj_FindSlot
 	LDA Temp_00
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Temp_01
 	STA $0450,Y
 	LDA Temp_02
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA #$00
 	STA Temp_00
 	JSR Obj_E2_Sub11
 	LDA #$C0
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	RTS
 Obj_E2_Sub10:
 	LDA $076A,X
@@ -2557,23 +2557,23 @@ Obj_E2_Sub10:
 	LDA Objects_Y,X
 	CLC
 	ADC #$10
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	ADC #$00
 	STA $0450,Y
 	LDA Objects_X,X
 	CLC
 	ADC #$10
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 Obj_E2_Sub11:
 	LDA #$07
 	STA ExtraObj_ID,Y
 	LDA #$03
 	STA $06A4,Y
 	LDA Temp_01
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	LDA Temp_00
-	STA $05C5,Y
+	STA ExtraObj_YVel,Y
 	RTS
 Obj_E2_Data5:
 	.byte $20, $15, $0A
@@ -3071,11 +3071,11 @@ Obj_E1_Sub22:
 	SBC #$08
 	CLC
 	ADC Temp_00
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Objects_Y,X
 	CLC
 	ADC Temp_01
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	ADC #$00
 	STA $0450,Y
@@ -3404,7 +3404,7 @@ loc_42_BA13:
 	LDA $066F,X
 	AND #$04
 	BEQ loc_42_BA69
-	LDA $077C
+	LDA Random_Bytes+1
 	AND #$03
 	STA Temp_00
 	LDA $066F,X
@@ -3429,7 +3429,7 @@ loc_42_BA69:
 loc_42_BA6A:
 	LDA $0762,X
 	BNE loc_42_BA7B
-	LDA $077C
+	LDA Random_Bytes+1
 	AND #$01
 	CLC
 	ADC #$01
@@ -3523,7 +3523,7 @@ loc_42_BB0E:
 	JSR FarCall_MapA000
 	RTS
 Obj_F5_Sub6:
-	LDA $077C
+	LDA Random_Bytes+1
 	STA Temp_00
 	LDA #<sub_03_B962
 	STA FarCall_Target
@@ -3767,15 +3767,15 @@ loc_42_BCCE:
 loc_42_BCE0:
 	RTS
 Obj_F5_Sub11:
-	LDA $7C36
+	LDA Player_Cards
 	ASL A
 	ASL A
 	STA a:Temp_00
-	LDA $7C37
+	LDA Player_Cards+1
 	ASL A
 	ORA a:Temp_00
 	STA a:Temp_00
-	LDA $7C38
+	LDA Player_Cards+2
 	ORA a:Temp_00
 	STA a:Temp_00
 	EOR $0786
@@ -3929,7 +3929,7 @@ Obj_F7_Data6:
 Obj_F7_Data7:
 	.byte $08, $F8
 Obj_F7_Sub3:
-	LDA $077C
+	LDA Random_Bytes+1
 	AND #$01
 	STA $066F,X
 	TAY
@@ -3942,7 +3942,7 @@ Obj_F7_Sub3:
 	STA Objects_X,X
 	LDA #$00
 	STA Objects_XHi,X
-	LDA $077D
+	LDA Random_Bytes+2
 	AND #$01
 	TAY
 	LDA Obj_F7_Data6,Y
@@ -4129,7 +4129,7 @@ loc_42_BF92:
 	BNE loc_42_BFA6
 	LDA a:Objects_Var1,Y
 	BNE loc_42_BFA6
-	LDA $077C,Y
+	LDA Random_Bytes+1,Y
 	AND #$3F
 	STA Objects_Timer,Y
 loc_42_BFA6:

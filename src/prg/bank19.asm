@@ -472,11 +472,11 @@ loc_19_A730:
 	LDA #$60
 	STA $05CD
 loc_19_A735:
-	JSR sub_62_982F
-	LDA $077C
+	JSR Random_Next
+	LDA Random_Bytes+1
 	AND #$03
 	STA Temp_0E
-	LDA $077D
+	LDA Random_Bytes+2
 	TAX
 	AND #$F0
 	CMP #$F0

@@ -171,12 +171,12 @@ loc_62_840B:
 	CMP #$5F
 	BNE loc_62_840B
 	LDY #$07
-	JSR sub_62_9522
+	JSR ClearRAMPages
 	LDA #$5A
 	STA $7957
-	JSR sub_63_FD4A
-	JSR sub_63_FD5D
-	JSR sub_63_FD6F
+	JSR Sprites_HideAll
+	JSR PPU_ResetScroll
+	JSR PPU_ClearNametables
 	LDA #$78
 	STA CHRBank_Regs
 	LDA #$7A
@@ -189,7 +189,7 @@ loc_62_840B:
 	STA CHRBank_Regs+4
 	LDA #$7F
 	STA CHRBank_Regs+5
-	JSR sub_62_8F10
+	JSR MapTitleScreenBanks
 	LDA #$20
 	STA NMI_Mode
 	STA IRQ_Mode
@@ -215,9 +215,9 @@ loc_62_8460:
 	STA PPUMASK
 	INC $7955
 loc_62_848A:
-	JSR sub_63_FD4A
-	JSR sub_63_FD5D
-	JSR sub_63_FD6F
+	JSR Sprites_HideAll
+	JSR PPU_ResetScroll
+	JSR PPU_ClearNametables
 	LDA #$2B
 	STA $070B
 	LDA #$35
@@ -305,9 +305,9 @@ loc_62_8523:
 	STA Objects_YHi+3
 	STA $0711
 loc_62_8553:
-	JSR sub_63_FD4A
-	JSR sub_63_FD5D
-	JSR sub_63_FD6F
+	JSR Sprites_HideAll
+	JSR PPU_ResetScroll
+	JSR PPU_ClearNametables
 	LDA #$01
 	STA MMC3_MIRRORING
 	LDX Player_Current
@@ -322,7 +322,7 @@ loc_62_8553:
 	BNE loc_62_857A
 	INY
 loc_62_857A:
-	STY $0598
+	STY ExtraObj_XFrac+3
 	LDA #$00
 	STA $070F
 	JSR MapTilesetBanks
@@ -365,7 +365,7 @@ loc_62_85B3:
 	STA MMC3_BANK_SELECT
 	LDA #$1A
 	STA MMC3_BANK_DATA
-	JSR sub_63_FCB1
+	JSR StatusBar_DrawCards
 	JSR sub_26_B448
 	JSR sub_26_B079
 	JSR sub_26_B02B
@@ -378,7 +378,7 @@ loc_62_85FC:
 	STA $0500,Y
 	DEY
 	BPL loc_62_85FC
-	LDA $0598
+	LDA ExtraObj_XFrac+3
 	BEQ loc_62_860A
 	JSR sub_10_C469
 loc_62_860A:
@@ -482,7 +482,7 @@ loc_62_86AE:
 	JSR MapPage_A000
 loc_62_86EA:
 	JSR DrawPPUStringNow
-	JSR sub_63_FD4A
+	JSR Sprites_HideAll
 	LDA #.bank(sub_11_B6D2)
 	STA Page_A000
 	JSR MapPage_A000
@@ -830,7 +830,7 @@ loc_62_896E:
 	STA a:Level_LayoutPtr
 loc_62_89CC:
 	JSR Level_InitByTileset
-	JSR sub_63_FD4A
+	JSR Sprites_HideAll
 	JSR Tileset_LoadThresholds
 	LDX Player_Current
 	LDA dat_62_8A1F,X
@@ -850,7 +850,7 @@ loc_62_89F4:
 	STA $060E
 loc_62_89F9:
 	JSR sub_63_FD77
-	JSR sub_63_FD4A
+	JSR Sprites_HideAll
 	LDY $06D8
 	LDA dat_62_95B6,Y
 	STA CHRBank_Regs
@@ -887,7 +887,7 @@ loc_62_8A21:
 	STA MMC3_BANK_SELECT
 	LDA #$1A
 	STA MMC3_BANK_DATA
-	JSR sub_63_FCB1
+	JSR StatusBar_DrawCards
 	JSR sub_26_B448
 	JSR sub_26_B079
 	JSR sub_26_B02B
@@ -946,7 +946,7 @@ loc_62_8AC9:
 	BNE loc_62_8AC9
 	LDA #$05
 	JSR DrawPPUString
-	JSR sub_63_FCB1
+	JSR StatusBar_DrawCards
 	JSR sub_26_B448
 	JSR sub_26_B079
 	JSR sub_26_B02B
@@ -1005,7 +1005,7 @@ loc_62_8B53:
 	LDA #.bank(sub_26_B448)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_63_FCB1
+	JSR StatusBar_DrawCards
 	JSR sub_26_B448
 	JSR sub_26_B079
 	JSR sub_26_B02B
@@ -1092,7 +1092,7 @@ loc_62_8C2E:
 	BEQ loc_62_8C52
 	LDA $0787
 	BEQ loc_62_8C4B
-	JSR sub_62_8F10
+	JSR MapTitleScreenBanks
 	LDA $0787
 	BPL loc_62_8C48
 	JMP loc_24_B892
@@ -1406,7 +1406,7 @@ loc_62_8ED0:
 	JMP loc_62_88D8
 loc_62_8EE8:
 	LDY #$06
-	JSR sub_62_9522
+	JSR ClearRAMPages
 	LDA #$00
 	STA $7C1F
 	LDA #$80
@@ -1415,13 +1415,13 @@ loc_62_8EE8:
 	BNE loc_62_8F1D
 	LDA $0787
 	BEQ loc_62_8F1D
-	JSR sub_62_8F10
+	JSR MapTitleScreenBanks
 	LDA #$A8
 	STA $FF
 	LDA #$20
 	STA NMI_Mode
 	JMP loc_24_B24E
-sub_62_8F10:
+MapTitleScreenBanks:
 	LDA #$19
 	STA Page_C000
 	LDA #$18
@@ -1477,7 +1477,7 @@ loc_62_8F88:
 	LDA $14
 	BEQ loc_62_8F88
 	LDY #$06
-	JSR sub_62_9522
+	JSR ClearRAMPages
 	LDX $072C
 	DEX
 	LDA #$00
@@ -1603,9 +1603,9 @@ sub_62_908C:
 	LDA #$60
 	STA $7C41
 loc_62_90A2:
-	JSR sub_63_FD4A
-	JSR sub_63_FD5D
-	JSR sub_63_FD6F
+	JSR Sprites_HideAll
+	JSR PPU_ResetScroll
+	JSR PPU_ClearNametables
 	LDA #$28
 	STA PPUCTRL
 	STA $FF
@@ -1644,7 +1644,7 @@ loc_62_90A2:
 	BNE loc_62_9103
 	INY
 loc_62_9103:
-	STY $0598
+	STY ExtraObj_XFrac+3
 	LDY Player_Current
 	LDA $0722,Y
 	STA $E9
@@ -1659,14 +1659,14 @@ loc_62_9103:
 	LDA #.bank(sub_26_B448)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_63_FCB1
+	JSR StatusBar_DrawCards
 	JSR sub_26_B448
 	JSR sub_26_B079
 	JSR sub_26_B02B
 	LDA #$00
 	JSR DrawPPUString
 	JSR sub_62_996E
-	LDA $0598
+	LDA ExtraObj_XFrac+3
 	BEQ loc_62_9146
 	JSR sub_10_C469
 loc_62_9146:
@@ -1717,7 +1717,7 @@ loc_62_9189:
 	JSR MapPage_A000
 loc_62_91B0:
 	JSR DrawPPUStringNow
-	JSR sub_63_FD4A
+	JSR Sprites_HideAll
 	JSR WorldMap_Update
 	LDA Map_State
 	CMP #$06
@@ -1776,7 +1776,7 @@ sub_62_922B:
 	JMP loc_62_87A7
 sub_62_9239:
 	JSR sub_62_9A27
-	JMP sub_62_8F10
+	JMP MapTitleScreenBanks
 sub_62_923F:
 	LDA $05D3
 	BMI loc_62_9251
@@ -1858,7 +1858,7 @@ loc_62_92CF:
 	LDA #$00
 	STA $04EB
 loc_62_92E6:
-	JSR sub_63_FD4A
+	JSR Sprites_HideAll
 	JSR sub_09_A12C
 	LDA a:$0014
 	BEQ loc_62_92CF
@@ -2104,7 +2104,7 @@ loc_62_94D5:
 	CLC
 	ADC Temp_0F
 	TAX
-	INC $7C36,X
+	INC Player_Cards,X
 	PLA
 	TAX
 	PLA
@@ -2152,7 +2152,8 @@ loc_62_9516:
 loc_62_951F:
 	STA $24
 	RTS
-sub_62_9522:
+; Clears RAM pages Y down to 0, except page 1 (the stack).
+ClearRAMPages:
 	STY Temp_01
 	LDY #$00
 	STY Temp_00
@@ -2529,20 +2530,21 @@ loc_62_982A:
 	LDA TileMem_Ptr+1
 	STA Temp_05
 	RTS
-sub_62_982F:
+; Shifts the random bytes at Random_Bytes along, feeding in bit 1 of the first two XORed.
+Random_Next:
 	LDX #$00
 	LDY #$09
-	LDA $077B
+	LDA Random_Bytes
 	AND #$02
 	STA Temp_00
-	LDA $077C
+	LDA Random_Bytes+1
 	AND #$02
 	EOR Temp_00
 	CLC
 	BEQ loc_62_9845
 	SEC
 loc_62_9845:
-	ROR $077B,X
+	ROR Random_Bytes,X
 	INX
 	DEY
 	BNE loc_62_9845

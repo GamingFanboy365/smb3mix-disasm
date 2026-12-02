@@ -1527,11 +1527,11 @@ Obj_09_Sub1:
 	LDA Objects_X,X
 	CLC
 	ADC #$08
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Objects_Y,X
 	CLC
 	ADC #$20
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	ADC #$00
 	STA $0450,Y
@@ -1799,18 +1799,18 @@ loc_01_AE8F:
 	BNE loc_01_AED9
 	JSR ExtraObj_FindSlot
 	LDA Objects_X,X
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Objects_Y,X
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	STA $0450,Y
 	LDA #$D0
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	STY Temp_00
 	JSR Object_PlayerDistX
 	LDA Obj_05_Data4,Y
 	LDY Temp_00
-	STA $05C5,Y
+	STA ExtraObj_YVel,Y
 	LDA #$01
 	STA ExtraObj_ID,Y
 	TXA
@@ -1821,7 +1821,7 @@ loc_01_AE8F:
 	ORA #$0F
 	STA $06A4,Y
 	LDA #$00
-	STA $069C,Y
+	STA ExtraObj_SpawnIndex,Y
 	LDA #$01
 	STA $05A5,Y
 loc_01_AED9:
@@ -1895,7 +1895,7 @@ loc_01_AF3E:
 	STA Sound_RequestSFX
 	LDA #$35
 	STA Objects_Timer,X
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$1F
 	ADC #$67
 	STA Objects_Timer4,X
@@ -1956,7 +1956,7 @@ loc_01_AFC0:
 	BNE loc_01_AFE4
 	LDA #$00
 	STA Objects_Var2,X
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$7F
 	ORA #$80
 	STA Objects_Timer4,X
@@ -2063,7 +2063,7 @@ loc_01_B051:
 	CLC
 	ADC dat_01_B03C,X
 	STA a:Objects_X,Y
-	LDA $077C,Y
+	LDA Random_Bytes+1,Y
 	AND #$07
 	TAX
 	LDA dat_01_B03E,X
@@ -2079,7 +2079,7 @@ loc_01_B051:
 Obj_05_Sub3:
 	LDA $7A00
 	BNE loc_01_B0CF
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$3F
 	ADC #$60
 	STA $7A00
@@ -2814,9 +2814,9 @@ loc_01_B6E1:
 	LDA Objects_X,X
 	CLC
 	ADC #$08
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Objects_Y,X
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	STA $0450,Y
 	LDA #$1F
@@ -2867,7 +2867,7 @@ loc_01_B72E:
 	LDA #$40
 	STA Temp_00
 loc_01_B762:
-	LDA $7C36,Y
+	LDA Player_Cards,Y
 	BEQ loc_01_B76D
 	LDA Temp_01
 	ORA Temp_00
@@ -3520,10 +3520,10 @@ loc_01_BC30:
 	RTS
 Obj_0E_Sub1:
 	JSR ExtraObj_FindSlot
-	LDA $077C
+	LDA Random_Bytes+1
 	AND #$0F
 	STA Temp_00
-	LDA $077D
+	LDA Random_Bytes+2
 	AND #$07
 	STA Temp_01
 	LDA #$16
@@ -3533,14 +3533,14 @@ Obj_0E_Sub1:
 	LDA Objects_Y,X
 	CLC
 	ADC Temp_01
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	ADC #$00
 	STA $0450,Y
 	LDA Objects_X,X
 	CLC
 	ADC Temp_00
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA #$08
 	STA Sound_RequestSFX
 	RTS

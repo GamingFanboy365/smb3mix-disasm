@@ -308,11 +308,11 @@ loc_10_C54E:
 	BNE loc_10_C56A
 	LDY #$08
 loc_10_C555:
-	LDA $059B,Y
+	LDA ExtraObj_XFrac+6,Y
 	STA $0500,Y
-	LDA $05AD,Y
+	LDA ExtraObj_Y,Y
 	STA Objects_TimerHold+6,Y
-	LDA $05A4,Y
+	LDA ExtraObj_YFrac+7,Y
 	STA Objects_Timer+7,Y
 	DEY
 	BPL loc_10_C555
@@ -423,7 +423,7 @@ sub_10_C5FA:
 	LDA #$02
 	STA Objects_XVel+6
 loc_10_C63D:
-	LDA $0598
+	LDA ExtraObj_XFrac+3
 	BEQ loc_10_C659
 	LDY #$15
 loc_10_C644:
@@ -855,15 +855,15 @@ loc_10_C991:
 	CLC
 	ADC #$08
 	AND #$F0
-	STA $059B,Y
+	STA ExtraObj_XFrac+6,Y
 	LDA Objects_Timer+7,Y
 	CLC
 	ADC #$08
 	AND #$F0
-	STA $05A4,Y
+	STA ExtraObj_YFrac+7,Y
 	LDA Objects_TimerHold+6,Y
 	ADC #$00
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	DEY
 	BPL loc_10_C991
 loc_10_C9B2:
@@ -1409,7 +1409,7 @@ sub_10_CE24:
 loc_10_CE31:
 	LDA Temp_00
 	AND #$01
-	STA $7C36,X
+	STA Player_Cards,X
 	LSR Temp_00
 	DEX
 	BPL loc_10_CE31
@@ -1418,7 +1418,7 @@ loc_10_CE3E:
 	DEC Objects_XHi+5,X
 	DEC Objects_XHi+5,X
 	LDA Objects_XHi+7,X
-	LDY $0597
+	LDY ExtraObj_XFrac+2
 	BEQ loc_10_CE4E
 	CLC
 	ADC #$1B
@@ -1444,7 +1444,7 @@ loc_10_CE4E:
 	CMP #$E6
 	BNE sub_10_CE86
 	LDX Player_Current
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$01
 	BNE sub_10_CE86
 	INC $072B
@@ -1456,7 +1456,7 @@ sub_10_CE86:
 	SBC #$01
 	STA $072F
 	TAY
-	JSR sub_63_FCCB
+	JSR StatusBar_DrawCard
 loc_10_CE95:
 	LDY Player_Current
 	LDA #$00
@@ -1469,9 +1469,9 @@ sub_10_CE9F:
 	TYA
 	BPL loc_10_CEB5
 	LDA #$00
-	STA $7C36
-	STA $7C37
-	STA $7C38
+	STA Player_Cards
+	STA Player_Cards+1
+	STA Player_Cards+2
 	STA $0786
 loc_10_CEB5:
 	LDA #$03
@@ -1831,7 +1831,7 @@ sub_10_D206:
 	BEQ loc_10_D223
 	JMP loc_10_D2C9
 loc_10_D223:
-	LDA $0597
+	LDA ExtraObj_XFrac+2
 	BNE loc_10_D235
 	LDX Player_Current
 	LDA $7950,X
@@ -1872,12 +1872,12 @@ loc_10_D260:
 	BEQ loc_10_D2C9
 	DEY
 	BPL loc_10_D260
-	LDY $0597
+	LDY ExtraObj_XFrac+2
 	BEQ loc_10_D280
 	CMP #$4B
 	BNE loc_10_D277
 	LDA #$00
-	STA $0597
+	STA ExtraObj_XFrac+2
 	BEQ loc_10_D2C5
 loc_10_D277:
 	CMP #$82

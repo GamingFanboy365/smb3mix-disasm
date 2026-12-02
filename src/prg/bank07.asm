@@ -608,7 +608,7 @@ loc_07_A493:
 loc_07_A49D:
 	RTS
 loc_07_A49E:
-	LDA $077C
+	LDA Random_Bytes+1
 	ORA #$10
 	STA $04A6,X
 	LDY #$00
@@ -1518,11 +1518,11 @@ loc_07_AB90:
 	LDA $79D0,X
 	SEC
 	SBC #$08
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA $79C0,X
 	CLC
 	ADC #$08
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA $79B8,X
 	STA $0450,Y
 	RTS
@@ -1798,11 +1798,11 @@ loc_07_AE06:
 	CLC
 	LDX Temp_00
 	ADC dat_07_AD4A,X
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA dat_07_AD36,X
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	LDA dat_07_AD22,X
-	STA $05C5,Y
+	STA ExtraObj_YVel,Y
 	LDA #$00
 	STA Temp_02
 	LDA dat_07_AD60,X
@@ -1812,7 +1812,7 @@ loc_07_AE2E:
 	CLC
 	LDX Object_Slot
 	ADC $79C0,X
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA $79B8,X
 	ADC Temp_02
 	STA $0450,Y
@@ -1875,7 +1875,7 @@ loc_07_AE93:
 	LDA $79C8,X
 	SBC Scroll_XHi
 	BNE loc_07_AE92
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$1F
 	ORA #$80
 	STA $06BC,X

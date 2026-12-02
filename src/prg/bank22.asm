@@ -1077,7 +1077,7 @@ loc_22_CE36:
 	STA $0615,Y
 	STA $0621,Y
 	LDX #$F0
-	LDA $077C,Y
+	LDA Random_Bytes+1,Y
 	ASL A
 	PHA
 	BCC loc_22_CE49
@@ -1089,7 +1089,7 @@ loc_22_CE49:
 	AND #$0F
 	ORA Temp_00
 	STA $061B,Y
-	LDA $077C,Y
+	LDA Random_Bytes+1,Y
 	AND #$07
 	ORA #$C0
 	STA $060F,Y
@@ -1309,17 +1309,17 @@ loc_22_CFCE:
 	JSR ReadControllers
 	LDX #$00
 	LDY #$02
-	LDA $077B
+	LDA Random_Bytes
 	AND #$02
 	STA Temp_00
-	LDA $077C
+	LDA Random_Bytes+1
 	AND #$02
 	EOR Temp_00
 	CLC
 	BEQ loc_22_D036
 	SEC
 loc_22_D036:
-	ROR $077B,X
+	ROR Random_Bytes,X
 	INX
 	DEY
 	BNE loc_22_D036
@@ -1415,7 +1415,7 @@ loc_22_D141:
 	LDA $040C
 	BNE loc_22_D15C
 	INC $040C
-	LDA $077C
+	LDA Random_Bytes+1
 	AND #$0F
 	ORA #$20
 	STA $0412
@@ -1427,7 +1427,7 @@ loc_22_D15C:
 	CMP #$02
 	BCC loc_22_D178
 	INC $040D
-	LDA $077D
+	LDA Random_Bytes+2
 	AND #$1F
 	ORA #$20
 	STA $0413
@@ -1439,7 +1439,7 @@ loc_22_D178:
 	CMP #$02
 	BCC loc_22_D199
 	INC $040E
-	LDA $077E
+	LDA Random_Bytes+3
 	AND #$3F
 	ORA #$40
 	STA $0414
@@ -2189,7 +2189,7 @@ sub_22_D9C3:
 	LDA #$02
 	STA Temp_0A
 loc_22_D9C7:
-	JSR sub_62_982F
+	JSR Random_Next
 	AND #$1F
 	TAY
 loc_22_D9CD:

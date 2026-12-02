@@ -777,7 +777,7 @@ Obj_E3_Sub3:
 	LDA #$80
 	STA Sound_RequestSFX
 	JSR Object_FindFreeSlot
-	LDA $077C
+	LDA Random_Bytes+1
 	AND #$7F
 	CLC
 	ADC #$20
@@ -796,11 +796,11 @@ Obj_E3_Sub3:
 	JSR Object_CalcOffscreenV
 	JSR ExtraObj_FindSlot
 	LDA Objects_Y,X
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	STA $0450,Y
 	LDA Objects_X,X
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA #$16
 	STA ExtraObj_ID,Y
 	LDA #$17
@@ -926,14 +926,14 @@ loc_41_A826:
 	BEQ loc_41_A85D
 	LDA $076A,Y
 	BNE loc_41_A862
-	LDA $077C
+	LDA Random_Bytes+1
 	AND #$07
 	SEC
 	SBC #$04
 	ASL A
 	ASL A
 	STA Objects_XVel,X
-	LDA $077D
+	LDA Random_Bytes+2
 	AND #$07
 	SEC
 	SBC #$04
@@ -1038,11 +1038,11 @@ Obj_E7_Sub2:
 	STA Objects_OffscreenV,X
 	JSR ExtraObj_FindSlot
 	LDA Objects_Y,X
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	STA $0450,Y
 	LDA Objects_X,X
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA #$16
 	STA ExtraObj_ID,Y
 	LDA #$17
@@ -2193,7 +2193,7 @@ Obj_EB_Main:
 	PLP
 	BCS loc_41_B1B5
 	LDA #$00
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 loc_41_B1B5:
 	LDA #$20
 	STA $04F1
@@ -2238,16 +2238,16 @@ Obj_EC_Sub1:
 	LDA Objects_Y,X
 	SEC
 	SBC $066F,X
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	SBC #$00
 	STA $0450,Y
 	LDA Objects_X,X
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Objects_XHi,X
 	STA $05A5,X
 	TXA
-	STA $069C,Y
+	STA ExtraObj_SpawnIndex,Y
 	LDA $066F,X
 	STA $058D,Y
 	LDA Temp_07
@@ -2709,7 +2709,7 @@ loc_41_B583:
 	BNE loc_41_B5A7
 	LDA #$10
 	STA Objects_Timer,X
-	LDA $077C
+	LDA Random_Bytes+1
 	AND #$3F
 	CLC
 	ADC a:$0020
@@ -3065,14 +3065,14 @@ Obj_EF_Sub2:
 	JSR Obj_EF_Sub3
 loc_41_B840:
 	LDA Objects_X,X
-	STA $05B5
+	STA ExtraObj_X
 	CLC
 	ADC #$10
-	STA $05B6
+	STA ExtraObj_X+1
 	RTS
 Obj_EF_Sub3:
 	LDA #$98
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA #$01
 	STA $0450,Y
 	LDA #$16
@@ -3106,7 +3106,7 @@ Obj_EF_Sub4:
 	LDA Objects_X,X
 	CLC
 	ADC Temp_00
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA #$00
 	STA Temp_00
 	LDA #<sub_05_A985
@@ -3115,12 +3115,12 @@ Obj_EF_Sub4:
 	STA FarCall_Target+1
 	LDA #.bank(sub_05_A985)
 	JSR FarCall_MapA000
-	LDA $05C5,Y
+	LDA ExtraObj_YVel,Y
 	ASL A
-	STA $05C5,Y
-	LDA $05BD,Y
+	STA ExtraObj_YVel,Y
+	LDA ExtraObj_XVel,Y
 	ASL A
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	RTS
 Obj_EF_Data2:
 	.byte $E8, $18, $FC, $04

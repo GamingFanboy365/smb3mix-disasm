@@ -232,7 +232,7 @@ loc_05_A2CF:
 	JSR Obj_9E_Sub1
 	PLA
 	STA Objects_Y,X
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$3F
 	ORA #$40
 	STA Objects_Timer,X
@@ -1125,12 +1125,12 @@ sub_05_A97D:
 	LDA Objects_X,X
 	CLC
 	ADC #$03
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 sub_05_A985:
 	LDA Objects_Y,X
 	CLC
 	ADC Temp_00
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	ADC #$00
 	STA $0450,Y
@@ -1155,16 +1155,16 @@ loc_05_A9B1:
 	BCC loc_05_A9BD
 	JSR Math_Negate
 loc_05_A9BD:
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	LDA dat_05_A96B,X
 	LSR Temp_06
 	BCC loc_05_A9CA
 	JSR Math_Negate
 loc_05_A9CA:
-	STA $05C5,Y
+	STA ExtraObj_YVel,Y
 	LDA #$00
-	STA $059D,Y
-	STA $0595,Y
+	STA ExtraObj_YFrac,Y
+	STA ExtraObj_XFrac,Y
 	LDX Object_Slot
 	RTS
 Obj_9D_Sub2:
@@ -1393,12 +1393,12 @@ Obj_AD_Sub4:
 	LDA Objects_Y,X
 	SEC
 	SBC #$08
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	SBC #$00
 	STA $0450,Y
 	LDA Objects_X,X
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA $79A9
 	CMP #$0E
 	LDA #$10
@@ -1414,13 +1414,13 @@ loc_05_AB8F:
 	BCS loc_05_AB9E
 	LDA #$F0
 loc_05_AB9E:
-	STA $05C5,Y
-	LDA $077C,X
+	STA ExtraObj_YVel,Y
+	LDA Random_Bytes+1,X
 	AND #$07
 	TAY
 	LDA Obj_AD_Data3,Y
 	LDY Temp_00
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	LDA #$0A
 	STA ExtraObj_ID,Y
 	RTS
@@ -1790,7 +1790,7 @@ loc_05_AE28:
 	LDA #$C0
 	STA Objects_YVel,X
 loc_05_AE4D:
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$03
 	TAY
 	LDA Obj_AF_Data3,Y
@@ -3496,7 +3496,7 @@ loc_05_BA33:
 	JSR sub_05_BC56
 	LDA #$00
 	STA Objects_ID,X
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 loc_05_BA4E:
 	AND #$7F
 	CLC
@@ -3517,10 +3517,10 @@ loc_05_BA60:
 	LDA a:Objects_Y,Y
 	CMP Temp_00
 	BNE loc_05_BA80
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	CLC
 	ADC #$30
-	STA $077C,X
+	STA Random_Bytes+1,X
 	PLP
 	JMP loc_05_BA4E
 loc_05_BA80:
@@ -3539,7 +3539,7 @@ loc_05_BA80:
 	LDA Scroll_XHi
 	ADC #$00
 	STA Objects_XHi,X
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$03
 	TAY
 	LDA dat_05_BA2F,Y
@@ -3620,7 +3620,7 @@ loc_05_BB0C:
 	LDA $13
 	ADC #$00
 	STA Objects_YHi,X
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	PHP
 	PHP
 	AND #$03
@@ -3636,7 +3636,7 @@ loc_05_BB42:
 	LDA Scroll_XHi
 	ADC #$00
 	STA Objects_XHi,X
-	LDA $077E,X
+	LDA Random_Bytes+3,X
 	AND #$03
 	TAY
 	LDA dat_05_BB08,Y
@@ -3671,7 +3671,7 @@ loc_05_BB86:
 	LDA #$77
 loc_05_BB88:
 	STA Objects_ID,X
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$01
 	TAY
 	LDA Scroll_X
@@ -3688,7 +3688,7 @@ loc_05_BB88:
 	ADC $79A9
 loc_05_BBAB:
 	STA Objects_XVel,X
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$F0
 	ADC #$20
 	AND #$7F
@@ -3719,7 +3719,7 @@ loc_05_BBCF:
 	STA Objects_ID,X
 	JSR sub_05_BBF6
 	LDA dat_05_BBCD,Y
-	LDY $077D,X
+	LDY Random_Bytes+2,X
 	BPL loc_05_BBF3
 	ASL A
 loc_05_BBF3:
@@ -3727,7 +3727,7 @@ loc_05_BBF3:
 loc_05_BBF5:
 	RTS
 sub_05_BBF6:
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$01
 	TAY
 	LDA Scroll_X
@@ -3737,7 +3737,7 @@ sub_05_BBF6:
 	LDA Scroll_XHi
 	ADC #$00
 	STA Objects_XHi,X
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$7F
 	CLC
 	ADC #$10
@@ -4093,7 +4093,7 @@ loc_05_BE98:
 	DEY
 	BPL loc_05_BE98
 loc_05_BEA0:
-	LDA $077C
+	LDA Random_Bytes+1
 	AND #$07
 	TAY
 	LDA ExtraObj_ID,Y
@@ -4103,15 +4103,15 @@ loc_05_BEAB:
 	BNE loc_05_BEB9
 	DEX
 	BPL loc_05_BEAB
-	JSR sub_62_982F
+	JSR Random_Next
 	JMP loc_05_BEA0
 loc_05_BEB9:
 	LDA Temp_03
 	STA ExtraObj_ID,Y
 	LDA Temp_01
-	STA $069C,Y
+	STA ExtraObj_SpawnIndex,Y
 	LDA Temp_00
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Temp_06
 	STA $05A5,Y
 	LDA Temp_03
@@ -4130,15 +4130,15 @@ loc_05_BEB9:
 	ASL A
 	ASL A
 	ASL A
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	JMP loc_05_BEF1
 loc_05_BEEC:
 	LDA Temp_02
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 loc_05_BEF1:
 	LDA #$00
-	STA $05C5,Y
-	STA $05BD,Y
+	STA ExtraObj_YVel,Y
+	STA ExtraObj_XVel,Y
 	STA $058D,Y
 	STA $06A4,Y
 	LDX Temp_01

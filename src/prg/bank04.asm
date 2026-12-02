@@ -223,11 +223,11 @@ sub_04_A353:
 Obj_75_Sub1:
 	JSR ExtraObj_FindSlot
 	LDA Objects_Y,X
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	STA $0450,Y
 	LDA Objects_X,X
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA #$16
 	STA ExtraObj_ID,Y
 	LDA #$17
@@ -247,12 +247,12 @@ Obj_81_Init:
 	DEC Objects_State,X
 	RTS
 Obj_82_Init:
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	STA Objects_Var1,X
 loc_04_A398:
 	RTS
 loc_04_A399:
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	STA $076A,X
 	RTS
 dat_04_A3A0:
@@ -305,7 +305,7 @@ loc_04_A3F0:
 	INC Objects_Var2,X
 	LDA Frame_Counter
 	BNE loc_04_A403
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	BPL loc_04_A403
 	LDA #$D0
 	STA Objects_YVel,X
@@ -361,7 +361,7 @@ loc_04_A45A:
 	JSR sub_00_C51B
 	LDA Objects_Timer4,X
 	BNE loc_04_A490
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$3E
 	ADC #$C0
 	STA Objects_Timer4,X
@@ -371,7 +371,7 @@ loc_04_A45A:
 	LDY #$00
 	CMP #$30
 	BCC loc_04_A485
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$02
 	TAY
 loc_04_A485:
@@ -445,18 +445,18 @@ loc_04_A4F6:
 	RTS
 loc_04_A4FF:
 	LDA Objects_X,X
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Objects_Y,X
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	STA $0450,Y
 	LDA #$D0
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	STY Temp_00
 	JSR Object_PlayerDistX
 	LDA dat_04_A4ED,Y
 	LDY Temp_00
-	STA $05C5,Y
+	STA ExtraObj_YVel,Y
 	LDA #$00
 	STA $05A5,Y
 	LDA #$01
@@ -470,9 +470,9 @@ Obj_82_Data2:
 Obj_82_Sub1:
 	JSR ExtraObj_FindSlot
 	LDA Objects_X,X
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Objects_Y,X
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	STA $0450,Y
 	STY Temp_00
@@ -483,9 +483,9 @@ Obj_82_Sub1:
 	LDY Temp_00
 	STA $058D,Y
 	PLA
-	STA $05C5,Y
+	STA ExtraObj_YVel,Y
 	LDA #$EA
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	LDA #$00
 	STA $05A5,Y
 	LDA #$40
@@ -501,7 +501,7 @@ loc_04_A566:
 	ORA #$0F
 	STA $06A4,Y
 	LDA #$00
-	STA $069C,Y
+	STA ExtraObj_SpawnIndex,Y
 	RTS
 Obj_88_Data1:
 	.byte $01, $FF
@@ -546,7 +546,7 @@ loc_04_A5B7:
 	JSR sub_04_BBC7
 	JMP sub_04_B6CB
 Obj_87_Init:
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	STA $076A,X
 	LDA #$90
 	STA $0406,X
@@ -566,7 +566,7 @@ Obj_87_Main:
 	LDA #$00
 	STA $0406,X
 	LDA #$50
-	LDY $077C,X
+	LDY Random_Bytes+1,X
 	BPL loc_04_A5F9
 	LDA #$30
 loc_04_A5F9:
@@ -584,7 +584,7 @@ loc_04_A60A:
 	BEQ loc_04_A624
 	CMP #$20
 	BNE loc_04_A622
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	BMI loc_04_A622
 	LDA $D9,X
 	AND #$04
@@ -645,7 +645,7 @@ loc_04_A67C:
 	LDA $076A,X
 	AND #$1F
 	BNE loc_04_A69E
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$01
 	BNE loc_04_A69E
 	LDA $D9,X
@@ -728,21 +728,21 @@ Obj_87_Sub1:
 	LDA Objects_X,X
 	CLC
 	ADC #$04
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA Objects_Y,X
 	CLC
 	ADC #$03
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	ADC #$00
 	STA $0450,Y
 	LDA #$20
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	STY Temp_00
 	JSR Object_PlayerDistX
 	LDA Obj_87_Data2,Y
 	LDY Temp_00
-	STA $05C5,Y
+	STA ExtraObj_YVel,Y
 	LDA #$0C
 	STA ExtraObj_ID,Y
 	LDA #$00
@@ -864,7 +864,7 @@ loc_04_A80E:
 	ADC $055B
 	AND #$7F
 	BNE loc_04_A82C
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$03
 	BEQ loc_04_A82C
 	INC Objects_Var1,X
@@ -1557,17 +1557,17 @@ Obj_74_Sub1:
 	LDA Objects_Y,X
 	CLC
 	ADC #$04
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	ADC #$00
 	STA $0450,Y
 	LDA Objects_X,X
 	CLC
 	ADC #$04
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA #$00
-	STA $05BD,Y
-	STA $05C5,Y
+	STA ExtraObj_XVel,Y
+	STA ExtraObj_YVel,Y
 	RTS
 Obj_76_Main:
 	JSR sub_00_D592
@@ -3005,7 +3005,7 @@ dat_04_B81A:
 loc_04_B820:
 	LDA Objects_Timer,X
 	BNE loc_04_B86E
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$03
 	JSR Object_PlayerDistX
 	LDA Temp_0F
@@ -3015,7 +3015,7 @@ loc_04_B820:
 loc_04_B834:
 	CMP #$40
 	BCC loc_04_B840
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$03
 	JMP loc_04_B847
 loc_04_B840:
@@ -3051,7 +3051,7 @@ loc_04_B86E:
 loc_04_B86F:
 	LDA Objects_Timer,X
 	BNE loc_04_B892
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$3F
 	ORA #$20
 	STA Objects_Timer,X
@@ -3245,7 +3245,7 @@ loc_04_B9CC:
 	PLA
 	STA Objects_XVel,X
 loc_04_B9CF:
-	LDA $077C,X
+	LDA Random_Bytes+1,X
 	AND #$D5
 	BNE loc_04_B9DA
 	LDA #$00
@@ -3822,18 +3822,18 @@ Obj_85_Sub1:
 	STA Temp_00
 	JSR ExtraObj_FindSlot
 	LDA Objects_Y,X
-	STA $05AD,Y
+	STA ExtraObj_Y,Y
 	LDA Objects_YHi,X
 	STA $0450,Y
 	LDA Objects_X,X
 	CLC
 	ADC #$04
-	STA $05B5,Y
+	STA ExtraObj_X,Y
 	LDA #$05
 	STA ExtraObj_ID,Y
 	LDA Temp_00
-	STA $05C5,Y
+	STA ExtraObj_YVel,Y
 	LDA #$00
-	STA $05BD,Y
+	STA ExtraObj_XVel,Y
 	RTS
 	.res 450, $FF
