@@ -65,3 +65,12 @@ World_Current           = $0729
 Level_PaletteIndex      = $0738
 Sound_DMCRequest        = $07D4
 Sound_DMCPlaying        = $07D5
+
+; ROM addresses whose bank varies (the same layout in several banks)
+ObjGroup_Init           = $A000
+ObjGroup_Main           = $A048
+ObjGroup_AttrWords      = $A090
+ObjGroup_Attr1          = $A0D8
+ObjGroup_Attr2          = $A0FC
+ObjGroup_Attr3          = $A120
+ObjGroup_CHRBank        = $A144

@@ -618,7 +618,7 @@ loc_00_C797:
 	LDA $E5
 	STA $0458,X
 	LDY Object_GroupIndex
-	LDA $A0FC,Y
+	LDA ObjGroup_Attr2,Y
 	AND #$F0
 	LSR A
 	STA Temp_00
@@ -1134,7 +1134,7 @@ loc_00_CB69:
 	LDA $79E4,X
 	BNE loc_00_CB89
 	LDX #$00
-	LDA $A144,Y
+	LDA ObjGroup_CHRBank,Y
 	BEQ loc_00_CB87
 	BPL loc_00_CB82
 	INX
@@ -1204,7 +1204,7 @@ dat_00_CC0E:
 	.byte $0A, $F6
 loc_00_CC10:
 	LDY Object_GroupIndex
-	LDA $A120,Y
+	LDA ObjGroup_Attr3,Y
 	AND #$10
 	BEQ loc_00_CC27
 	LDA #$10
@@ -2095,7 +2095,7 @@ sub_00_D2DC:
 	LDA #$80
 	STA $065F,X
 	LDY Object_GroupIndex
-	LDA $A120,Y
+	LDA ObjGroup_Attr3,Y
 	AND #$40
 	BNE loc_00_D30D
 	LDA #$06
@@ -2106,11 +2106,11 @@ loc_00_D30D:
 	LDA Object_GroupIndex
 	ASL A
 	TAY
-	LDA $A091,Y
+	LDA ObjGroup_AttrWords+1,Y
 	AND #$F8
 	CMP #$08
 	BNE loc_00_D326
-	LDA $A090,Y
+	LDA ObjGroup_AttrWords,Y
 	STA Objects_ID,X
 	LDA #$00
 	JSR sub_00_C464
@@ -2129,7 +2129,7 @@ loc_00_D334:
 	LDA $0538
 	BNE loc_00_D34A
 	LDY Object_GroupIndex
-	LDA $A0FC,Y
+	LDA ObjGroup_Attr2,Y
 	AND #$02
 	BEQ sub_00_D387
 	BNE loc_00_D374
@@ -2210,7 +2210,7 @@ loc_00_D3CF:
 	LDA $056B
 	BNE loc_00_D3E3
 	LDY Object_GroupIndex
-	LDA $A120,Y
+	LDA ObjGroup_Attr3,Y
 	AND #$20
 	BEQ loc_00_D41E
 loc_00_D3E3:
@@ -2248,7 +2248,7 @@ loc_00_D41B:
 	JMP loc_00_D37E
 loc_00_D41E:
 	LDY Object_GroupIndex
-	LDA $A0FC,Y
+	LDA ObjGroup_Attr2,Y
 	AND #$04
 	BNE loc_00_D46E
 	LDA $06E2,X
@@ -2263,7 +2263,7 @@ loc_00_D41E:
 loc_00_D43F:
 	JSR sub_00_D474
 	LDY Object_GroupIndex
-	LDA $A120,Y
+	LDA ObjGroup_Attr3,Y
 	AND #$10
 	BEQ loc_00_D450
 	LDA #$03
@@ -2302,7 +2302,7 @@ sub_00_D474:
 	ASL A
 	PHA
 	TAY
-	LDA $A091,Y
+	LDA ObjGroup_AttrWords+1,Y
 	AND #$F4
 	CMP #$04
 	BNE loc_00_D4A1
@@ -2317,17 +2317,17 @@ loc_00_D4A4:
 	JSR sub_00_C464
 	PLA
 	TAY
-	LDA $A091,Y
+	LDA ObjGroup_AttrWords+1,Y
 	AND #$F8
 	CMP #$08
 	BNE loc_00_D4C1
-	LDA $A090,Y
+	LDA ObjGroup_AttrWords,Y
 	STA Objects_ID,X
 	INC $7C23,X
 	JMP loc_00_D4DE
 loc_00_D4C1:
 	LDY Object_GroupIndex
-	LDA $A0FC,Y
+	LDA ObjGroup_Attr2,Y
 	AND #$01
 	BEQ loc_00_D4E3
 	LDA $04F1
@@ -2427,14 +2427,14 @@ loc_00_D57D:
 	LDA Object_GroupIndex
 	ASL A
 	TAY
-	LDA $A000,Y
+	LDA ObjGroup_Init,Y
 	STA Temp_00
-	LDA $A001,Y
+	LDA ObjGroup_Init+1,Y
 	STA Temp_01
 	JMP (Temp_00)
 sub_00_D592:
 	LDY Object_GroupIndex
-	LDA $A0D8,Y
+	LDA ObjGroup_Attr1,Y
 	AND #$03
 	STA $0460,X
 	RTS
@@ -2599,14 +2599,14 @@ sub_00_D6DC:
 	LDA Object_GroupIndex
 	ASL A
 	TAY
-	LDA $A048,Y
+	LDA ObjGroup_Main,Y
 	STA Temp_00
-	LDA $A049,Y
+	LDA ObjGroup_Main+1,Y
 	STA Temp_01
 	JMP (Temp_00)
 sub_00_D6EE:
 	LDY Object_GroupIndex
-	LDA $A120,Y
+	LDA ObjGroup_Attr3,Y
 	AND #$0F
 	JSR JumpTable_Dispatch
 dat_00_D6F9:
@@ -2955,7 +2955,7 @@ dat_00_D980:
 	.byte $80, $40, $20, $10, $08, $04
 sub_00_D986:
 	LDY Object_GroupIndex
-	LDA $A0D8,Y
+	LDA ObjGroup_Attr1,Y
 	AND #$70
 	LSR A
 	LSR A
@@ -2994,7 +2994,7 @@ loc_00_D9C6:
 	RTS
 sub_00_D9CA:
 	LDY Object_GroupIndex
-	LDA $A0D8,Y
+	LDA ObjGroup_Attr1,Y
 	AND #$0C
 	LSR A
 	LSR A
@@ -3265,9 +3265,9 @@ sub_00_DBB7:
 	LDA Object_GroupIndex
 	ASL A
 	TAY
-	LDA $A090,Y
+	LDA ObjGroup_AttrWords,Y
 	STA Temp_00
-	LDA $A091,Y
+	LDA ObjGroup_AttrWords+1,Y
 	STA Temp_01
 	JMP (Temp_00)
 sub_00_DBCB:
@@ -3444,7 +3444,7 @@ sub_00_DD07:
 	ORA #$08
 	STA $0788,X
 	LDY Object_GroupIndex
-	LDA dat_01_A120,Y
+	LDA ObjGroup1_Attr3,Y
 	AND #$80
 	BNE loc_00_DCD7
 	LDA Temp_03
@@ -3472,7 +3472,7 @@ sub_00_DD51:
 	ORA #$08
 	STA $04F1
 	LDY Object_GroupIndex
-	LDA $A120,Y
+	LDA ObjGroup_Attr3,Y
 	AND #$40
 	BNE loc_00_DD77
 	LDA $0538
@@ -3486,11 +3486,11 @@ loc_00_DD77:
 	TYA
 	ASL A
 	TAY
-	LDA $A091,Y
+	LDA ObjGroup_AttrWords+1,Y
 	AND #$F8
 	CMP #$08
 	BNE loc_00_DD89
-	LDA $A090,Y
+	LDA ObjGroup_AttrWords,Y
 	STA Objects_ID,X
 loc_00_DD89:
 	LDA #$FF
@@ -3673,7 +3673,7 @@ sub_00_DEBD:
 	BEQ loc_00_DED8
 	PHA
 	LDY Object_GroupIndex
-	LDA $A0FC,Y
+	LDA ObjGroup_Attr2,Y
 	AND #$08
 	BNE loc_00_DED7
 	STA Objects_XHi,X

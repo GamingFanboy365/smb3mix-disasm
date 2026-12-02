@@ -1207,7 +1207,7 @@ loc_22_D036:
 	STA MMC3_BANK_SELECT
 	LDA #$1C
 	STA MMC3_BANK_DATA
-	JSR $A000
+	JSR ObjGroup_Init
 	JSR MapPage_A000
 	INC Frame_Counter
 	PLA

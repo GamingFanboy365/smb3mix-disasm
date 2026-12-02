@@ -259,7 +259,7 @@ loc_62_8553:
 	JSR sub_63_FD5D
 	JSR sub_63_FD6F
 	LDA #$01
-	STA MMC3_MIRRORING
+	STA ObjGroup_Init
 	LDX Player_Current
 	LDA $0742,X
 	STA $03DA
@@ -826,7 +826,7 @@ loc_62_8A21:
 	INY
 	STY CHRBank_Regs+5
 	LDA #$00
-	STA MMC3_MIRRORING
+	STA ObjGroup_Init
 	JSR $D630
 	JSR $CF37
 	LDA #$07
@@ -862,7 +862,7 @@ loc_62_8A21:
 	LDA #$C0
 	STA NMI_Mode
 	LDA #$01
-	STA MMC3_MIRRORING
+	STA ObjGroup_Init
 	LDA #$80
 	STA $04F4
 	JMP loc_62_8EBF
@@ -936,13 +936,13 @@ loc_62_8B37:
 	LDA #$00
 	STA $03D8
 	LDA #$01
-	STA MMC3_MIRRORING
+	STA ObjGroup_Init
 	LDA #$02
 	LDX #$C0
 	LDY $03D6
 	BEQ loc_62_8B53
 	LDA #$00
-	STA MMC3_MIRRORING
+	STA ObjGroup_Init
 	LDA #$01
 	LDX #$80
 loc_62_8B53:
@@ -1346,7 +1346,7 @@ loc_62_8EC6:
 	STA PPUMASK
 loc_62_8ED0:
 	LDA #$01
-	STA MMC3_MIRRORING
+	STA ObjGroup_Init
 	LDX Player_Current
 	LDA $073A
 	BEQ loc_62_8EE8

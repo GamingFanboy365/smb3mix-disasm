@@ -403,7 +403,7 @@ sub_30_C348:
 	JMP (Temp_00)
 loc_30_C35F:
 	LDY $ED
-	LDA $A000,Y
+	LDA ObjGroup_Init,Y
 	AND #$02
 	BNE loc_30_C36B
 	INC $0538
