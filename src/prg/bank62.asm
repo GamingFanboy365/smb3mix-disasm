@@ -148,9 +148,9 @@ loc_62_840B:
 	STA $FF
 	JSR TitleScreen
 loc_62_8460:
-	LDA #$0A
+	LDA #.bank(sub_10_D122)
 	STA Page_C000
-	LDA #$0B
+	LDA #.bank(sub_11_A2A9)
 	STA Page_A000
 	JSR MapPage_Both
 	JSR sub_11_A2A9
@@ -277,14 +277,14 @@ loc_62_857A:
 	STA $070F
 	JSR MapTilesetBanks
 	JSR sub_10_D122
-	LDA #$0C
+	LDA #.bank(sub_12_A457)
 	STA Page_A000
 	JSR MapPage_A000
 	LDA #<sub_11_B778
 	STA FarCall_Target
 	LDA #>sub_11_B778
 	STA FarCall_Target+1
-	LDA #$0B
+	LDA #.bank(sub_11_B778)
 	JSR FarCall_MapA000
 	JSR sub_10_D692
 	JSR sub_12_A457
@@ -413,17 +413,17 @@ loc_62_86AE:
 	STA Scroll_Y
 	LDA #$C0
 	STA NMI_Mode
-	LDA #$0B
+	LDA #.bank(sub_11_B6D2)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_11_B6D2
 	LDA #$00
 	STA $7955
-	LDA #$1B
+	LDA #.bank(LoadLevelPalettes)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR LoadLevelPalettes
-	LDA #$1A
+	LDA #.bank(sub_26_AB9C)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_AB9C
@@ -433,7 +433,7 @@ loc_62_86AE:
 loc_62_86EA:
 	JSR sub_62_9539
 	JSR sub_63_FD4A
-	LDA #$0B
+	LDA #.bank(sub_11_B6D2)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_11_B6D2
@@ -442,7 +442,7 @@ loc_62_86EA:
 	LDA $05D2
 	BEQ loc_62_871E
 loc_62_8705:
-	LDA #$1A
+	LDA #.bank(sub_26_A070)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_A070
@@ -459,7 +459,7 @@ loc_62_871E:
 	LDA $072B
 	CMP #$02
 	BCC loc_62_873B
-	LDA #$1A
+	LDA #.bank(sub_26_B448)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_B448
@@ -480,7 +480,7 @@ loc_62_874A:
 	LDA $073C,X
 	BEQ loc_62_87CC
 loc_62_875A:
-	LDA #$1A
+	LDA #.bank(sub_26_ABF2)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_ABF2
@@ -699,7 +699,7 @@ loc_62_891E:
 	BNE loc_62_8933
 	LDA #$16
 	STA Page_C000
-	LDA #$0C
+	LDA #.bank(sub_12_B05A)
 	STA Page_A000
 	JSR MapPage_Both
 	JSR sub_12_B05A
@@ -848,11 +848,11 @@ loc_62_8A21:
 	LDA #$00
 	STA Scroll_Y
 	STA $7955
-	LDA #$1B
+	LDA #.bank(LoadLevelPalettes)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR LoadLevelPalettes
-	LDA #$1A
+	LDA #.bank(sub_26_AB9C)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_AB9C
@@ -907,11 +907,11 @@ loc_62_8AC9:
 	LDA #$00
 	STA Scroll_Y
 	STA $7955
-	LDA #$1B
+	LDA #.bank(LoadLevelPalettes)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR LoadLevelPalettes
-	LDA #$1A
+	LDA #.bank(sub_26_AB9C)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_AB9C
@@ -923,7 +923,7 @@ loc_62_8B10:
 	BEQ loc_62_8B10
 	LDA #$80
 	STA Music_RequestB
-	LDA #$1A
+	LDA #.bank(sub_26_ABF2)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_ABF2
@@ -952,7 +952,7 @@ loc_62_8B53:
 	LDX $073A
 	BNE loc_62_8B77
 	JSR sub_62_9374
-	LDA #$1A
+	LDA #.bank(sub_26_B448)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_63_FCB1
@@ -973,7 +973,7 @@ loc_62_8B77:
 	LDA #$19
 	STA Page_C000
 loc_62_8B95:
-	LDA #$1A
+	LDA #.bank(sub_26_B4FD)
 	STA Page_A000
 	JSR MapPage_Both
 	JSR sub_26_B4FD
@@ -1006,18 +1006,18 @@ loc_62_8BDC:
 	LDA #$00
 	STA IRQ_Mode
 	STA $7955
-	LDA #$1B
+	LDA #.bank(LoadLevelPalettes)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR LoadLevelPalettes
 	LDA Level_Tileset
 	CMP #$13
 	BNE loc_62_8BFE
-	LDA #$16
+	LDA #.bank(sub_22_CC85)
 	STA Page_C000
 	JSR MapPage_Both
 loc_62_8BFE:
-	LDA #$1A
+	LDA #.bank(sub_26_AB9C)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_AB9C
@@ -1104,7 +1104,7 @@ loc_62_8CB2:
 	STA $0478
 	LDA $0680
 	BNE loc_62_8CE3
-	LDA #$1A
+	LDA #.bank(sub_26_ABF2)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_ABF2
@@ -1119,7 +1119,7 @@ loc_62_8CE3:
 	LDA #$00
 	STA $070D
 	STA $070F
-	LDA #$1A
+	LDA #.bank(sub_26_ABF2)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_ABF2
@@ -1239,7 +1239,7 @@ sub_62_8DD6:
 	STA FarCall_Target
 	LDA #>sub_30_CC37
 	STA FarCall_Target+1
-	LDA #$1E
+	LDA #.bank(sub_30_CC37)
 	JMP FarCall_MapC000
 loc_62_8DE3:
 	LDA $F1
@@ -1249,11 +1249,11 @@ loc_62_8DEA:
 	LDA $03C7
 	BEQ loc_62_8E05
 loc_62_8DEF:
-	LDA #$1B
+	LDA #.bank(LoadLevelPalettes)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR LoadLevelPalettes
-	LDA #$1A
+	LDA #.bank(loc_26_A83A)
 	STA Page_A000
 	JSR MapPage_A000
 	JMP loc_26_A83A
@@ -1264,25 +1264,25 @@ loc_62_8E05:
 	LDA #$00
 	STA $077A
 	STA $0779
-	LDA #$08
+	LDA #.bank(sub_08_A093)
 	STA Page_A000
 	JSR MapPage_Both
 	JSR sub_08_A093
 	LDA $F1
 	CMP #$03
 	BEQ loc_62_8E4F
-	LDA #$00
+	LDA #.bank(sub_00_CA18)
 	STA Page_C000
 	JSR MapPage_Both
 	JSR sub_00_CA18
-	LDY #$07
+	LDY #.bank(sub_07_A71F)
 	STY Page_A000
 	JSR MapPage_A000
 	JSR sub_07_A71F
 	JSR sub_07_A2AC
 	LDA $0576
 	BEQ loc_62_8E4F
-	LDA #$09
+	LDA #.bank(sub_09_B8A6)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_09_B8A6
@@ -1295,7 +1295,7 @@ loc_62_8E4F:
 	LDA #$00
 	STA $07AF
 loc_62_8E60:
-	LDA #$1D
+	LDA #.bank(sub_29_CE69)
 	STA Page_C000
 	JSR MapPage_C000
 	JSR sub_29_CE69
@@ -1310,7 +1310,7 @@ loc_62_8E60:
 	BNE loc_62_8E9E
 	LDA $5E
 	BNE loc_62_8E9E
-	LDA #$1A
+	LDA #.bank(sub_26_B448)
 	STA Page_A000
 	JSR MapPage_A000
 	LDA $03CD
@@ -1331,7 +1331,7 @@ loc_62_8EA3:
 	LDX Player_Current
 	LDA #$01
 	STA $0744,X
-	LDA #$1A
+	LDA #.bank(sub_26_ABF2)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_ABF2
@@ -1395,12 +1395,12 @@ loc_62_8F2A:
 	LDA #$0A
 	STA Page_C000
 	JSR MapPage_C000
-	LDA #$0B
+	LDA #.bank(sub_11_B4D8)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_62_9067
 	JSR sub_11_B4D8
-	LDA #$1B
+	LDA #.bank(sub_27_A980)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_27_A980
@@ -1408,17 +1408,17 @@ loc_62_8F2A:
 	STA Scroll_Y
 	LDA #$00
 	STA $7955
-	LDA #$1B
+	LDA #.bank(LoadLevelPalettes)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR LoadLevelPalettes
-	LDA #$1A
+	LDA #.bank(sub_26_AB9C)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_AB9C
 	LDA #$5E
 	STA CHRBank_Regs+1
-	LDA #$1B
+	LDA #.bank(sub_27_A000)
 	STA Page_A000
 	JSR MapPage_A000
 loc_62_8F88:
@@ -1565,7 +1565,7 @@ loc_62_90A2:
 	JSR MapTilesetBanks
 	JSR sub_62_9067
 	JSR sub_10_D122
-	LDA #$0C
+	LDA #.bank(sub_12_A457)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_12_A457
@@ -1597,7 +1597,7 @@ loc_62_9103:
 	STA $060E
 	LDA #$02
 	JSR sub_62_9374
-	LDA #$1A
+	LDA #.bank(sub_26_B448)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_63_FCB1
@@ -1645,11 +1645,11 @@ loc_62_9189:
 	STA Scroll_Y
 	LDA #$C0
 	STA NMI_Mode
-	LDA #$1B
+	LDA #.bank(LoadLevelPalettes)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR LoadLevelPalettes
-	LDA #$1A
+	LDA #.bank(sub_26_AB9C)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_AB9C
@@ -1671,7 +1671,7 @@ loc_62_91B0:
 loc_62_91CB:
 	LDA #$80
 	STA Music_RequestB
-	LDA #$1A
+	LDA #.bank(sub_26_ABF2)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_ABF2
@@ -1769,17 +1769,17 @@ loc_62_9281:
 	STY CHRBank_Regs+5
 	LDA #$70
 	STA $04EB
-	LDA #$1B
+	LDA #.bank(LoadLevelPalettes)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR LoadLevelPalettes
 	LDA #$00
 	STA $7955
-	LDA #$1A
+	LDA #.bank(sub_26_AB9C)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_AB9C
-	LDA #$09
+	LDA #.bank(sub_09_A12C)
 	STA Page_A000
 	JSR MapPage_A000
 loc_62_92CF:
@@ -1797,7 +1797,7 @@ loc_62_92E6:
 	JSR sub_09_A12C
 	LDA a:$0014
 	BEQ loc_62_92CF
-	LDA #$1A
+	LDA #.bank(sub_26_ABF2)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_ABF2
@@ -1850,7 +1850,7 @@ sub_62_9374:
 	STA $69
 	LDA dat_62_803F,Y
 	STA $6A
-	LDA #$1A
+	LDA #.bank(sub_26_B291)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_B291
@@ -2533,7 +2533,7 @@ loc_62_9979:
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_62_9A89
-	LDA #$1A
+	LDA #.bank(sub_26_B2DA)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_B2DA
@@ -2579,7 +2579,7 @@ loc_62_99DA:
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_62_9A74
-	LDA #$1A
+	LDA #.bank(sub_26_B38D)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_B38D
@@ -3252,7 +3252,7 @@ sub_62_9E66:
 	ORA Temp_00
 	RTS
 sub_62_9E7B:
-	LDA #$0A
+	LDA #.bank(sub_10_D76A)
 	STA Page_C000
 	LDA #$0C
 	STA Page_A000
@@ -3297,7 +3297,7 @@ sub_62_9EBF:
 	PHA
 	LDA Page_C000
 	PHA
-	LDA #$0A
+	LDA #.bank(sub_10_D732)
 	STA Page_C000
 	LDA #$0C
 	STA Page_A000
@@ -3434,11 +3434,11 @@ sub_62_9FD5:
 	PHA
 	LDA Page_A000
 	PHA
-	LDA #$00
+	LDA #.bank(sub_00_CA18)
 	STA Page_C000
 	JSR MapPage_Both
 	JSR sub_00_CA18
-	LDA #$2B
+	LDA #.bank(sub_43_A019)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_43_A019

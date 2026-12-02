@@ -1479,7 +1479,7 @@ loc_01_ACB3:
 	STA FarCall_Target
 	LDA #>sub_30_C312
 	STA FarCall_Target+1
-	LDA #$1E
+	LDA #.bank(sub_30_C312)
 	JSR FarCall_MapC000
 	LDA #$00
 	STA $0713
@@ -2349,7 +2349,7 @@ loc_01_B43A:
 	STA FarCall_Target
 	LDA #>sub_30_CE05
 	STA FarCall_Target+1
-	LDA #$1E
+	LDA #.bank(sub_30_CE05)
 	JMP FarCall_MapC000
 loc_01_B452:
 	LDA World_Current
@@ -2376,7 +2376,7 @@ loc_01_B46A:
 	STA FarCall_Target
 	LDA #>sub_41_BE92
 	STA FarCall_Target+1
-	LDA #$29
+	LDA #.bank(sub_41_BE92)
 	JSR FarCall_MapA000
 	JMP sub_00_D5FB
 loc_01_B485:
@@ -3005,7 +3005,7 @@ loc_01_B998:
 	STA FarCall_Target
 	LDA #>sub_08_BED1
 	STA FarCall_Target+1
-	LDA #$08
+	LDA #.bank(sub_08_BED1)
 	JSR FarCall_MapA000
 	LDX $CD
 	LDA $0508,X
@@ -3328,7 +3328,7 @@ loc_01_BBEB:
 	STA FarCall_Target
 	LDA #>sub_30_CE05
 	STA FarCall_Target+1
-	LDA #$1E
+	LDA #.bank(sub_30_CE05)
 	JMP FarCall_MapC000
 loc_01_BC0C:
 	LDA World_Current
@@ -3345,7 +3345,7 @@ loc_01_BC1B:
 	STA FarCall_Target
 	LDA #>sub_03_AEE2
 	STA FarCall_Target+1
-	LDA #$03
+	LDA #.bank(sub_03_AEE2)
 	JMP FarCall_MapA000
 loc_01_BC30:
 	RTS
@@ -3395,7 +3395,7 @@ loc_01_BC76:
 	STA FarCall_Target
 	LDA #>sub_41_BE92
 	STA FarCall_Target+1
-	LDA #$29
+	LDA #.bank(sub_41_BE92)
 	JSR FarCall_MapA000
 	JMP sub_00_D5FB
 loc_01_BC96:
@@ -3403,7 +3403,7 @@ loc_01_BC96:
 	STA FarCall_Target
 	LDA #>sub_30_C312
 	STA FarCall_Target+1
-	LDA #$1E
+	LDA #.bank(sub_30_C312)
 	JSR FarCall_MapC000
 	LDA #$00
 	STA $0713

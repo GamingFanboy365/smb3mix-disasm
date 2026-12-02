@@ -1004,7 +1004,7 @@ sub_03_A96B:
 	STA FarCall_Target
 	LDA #>sub_30_C79F
 	STA FarCall_Target+1
-	LDA #$1E
+	LDA #.bank(sub_30_C79F)
 	JMP FarCall_MapC000
 Obj_4A_Main:
 	LDY $0508,X
@@ -3711,7 +3711,7 @@ loc_03_BDF8:
 	STA FarCall_Target
 	LDA #>sub_30_CE05
 	STA FarCall_Target+1
-	LDA #$1E
+	LDA #.bank(sub_30_CE05)
 	JMP FarCall_MapC000
 loc_03_BE0B:
 	LDA World_Current
@@ -3744,7 +3744,7 @@ loc_03_BE2B:
 	STA FarCall_Target
 	LDA #>sub_41_BE92
 	STA FarCall_Target+1
-	LDA #$29
+	LDA #.bank(sub_41_BE92)
 	JSR FarCall_MapA000
 	JMP sub_00_D5FB
 loc_03_BE4B:
@@ -3821,7 +3821,7 @@ sub_03_BECB:
 	STA FarCall_Target
 	LDA #>sub_30_C312
 	STA FarCall_Target+1
-	LDA #$1E
+	LDA #.bank(sub_30_C312)
 	JSR FarCall_MapC000
 	LDA #$00
 	STA $0713

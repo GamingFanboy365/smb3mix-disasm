@@ -541,6 +541,10 @@ class Tracer:
                         state[r] = None
             elif mnem in ('JSR', 'JMP') and mode == 'abs':
                 tb = self.resolve_at(addr, val, bank, state)
+                win = val & 0xE000
+                if tb is not None and win in (0xA000, 0xC000) and tb != bank and \
+                        state.get(('page', win)) == tb and state.get(('pagesrc', win)):
+                    self.imm_symbol.setdefault(state[('pagesrc', win)], ('bank', tb, val))
                 if tb is not None and tb != bank and tb not in FIXED and \
                         (bank, val) not in self.cfg.callbank and \
                         not self.looks_like_code(tb, val):
@@ -665,6 +669,7 @@ class Tracer:
             st[('memsrc', val)] = st.get('src_' + mnem[2])
             if val in self.cfg.page_vars:
                 st[('pagevar', self.cfg.page_vars[val])] = r
+                st[('pagevarsrc', self.cfg.page_vars[val])] = st.get('src_' + mnem[2])
         elif mnem in ('TAX', 'TAY'):
             st[mnem[2]] = st.get('A')
         elif mnem in ('TXA', 'TYA'):
@@ -685,6 +690,7 @@ class Tracer:
         if windows:
             for w in windows:
                 st[('page', w)] = st.get(('pagevar', w))
+                st[('pagesrc', w)] = st.get(('pagevarsrc', w))
         for r in 'AXY':
             st[r] = None
         for k in [k for k in st if isinstance(k, tuple) and k[0] == 'mem'
@@ -714,6 +720,8 @@ class Tracer:
                 src = st.get(('memsrc', ram))
                 if src is not None:
                     self.imm_symbol[src] = (part, tb, target)
+            if tb == tbank and st.get('src_A') is not None:
+                self.imm_symbol[st['src_A']] = ('bank', tb, target)
         if tb is None:
             self.unresolved[(bank, f'farcall {target:04X}')] += 1
             return
@@ -944,6 +952,8 @@ class Writer:
             if sym:
                 part, tb, target = sym
                 lab = self.label_of(tb, target)
+                if lab and part == 'bank':
+                    return f'#.bank({lab})'
                 if lab:
                     return f'#{part}{lab}'
             return '#' + h2(val)
@@ -1368,7 +1378,8 @@ def write_cfg(path, base):
              '# (written by tools/disasm.py; the format is a subset of ld65\'s)', '',
              'MEMORY {', '    HEADER: start = $0000, size = $0010, fill = yes;']
     for b in range(NBANKS):
-        lines.append(f'    PRG{b:02d}: start = ${base[b]:04X}, size = $2000, fill = yes, fillval = $FF;')
+        lines.append(f'    PRG{b:02d}: start = ${base[b]:04X}, size = $2000, fill = yes, fillval = $FF, '
+                     f'bank = ${b:02X};')
     lines.append('    CHR:   start = $0000, size = $40000, fill = yes;')
     lines.append('}')
     lines.append('')

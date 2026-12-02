@@ -1855,7 +1855,7 @@ loc_24_B300:
 	STA FarCall_Target
 	LDA #>sub_26_ABF2
 	STA FarCall_Target+1
-	LDA #$1A
+	LDA #.bank(sub_26_ABF2)
 	JSR FarCall_MapA000
 	JSR sub_62_9539
 	LDA $0787
@@ -2697,7 +2697,7 @@ sub_24_B9A1:
 	STA FarCall_Target
 	LDA #>sub_00_D65E
 	STA FarCall_Target+1
-	LDA #$00
+	LDA #.bank(sub_00_D65E)
 	JSR FarCall_MapC000
 	LDA #$02
 	STA Objects_State,X

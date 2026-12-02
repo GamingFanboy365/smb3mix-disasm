@@ -300,7 +300,7 @@ loc_43_A29A:
 	STA FarCall_Target
 	LDA #>sub_08_ACD1
 	STA FarCall_Target+1
-	LDA #$08
+	LDA #.bank(sub_08_ACD1)
 	JSR FarCall_MapA000
 	LDA $EF
 	EOR #$40
@@ -312,7 +312,7 @@ loc_43_A2E5:
 	STA FarCall_Target
 	LDA #>sub_08_BEAE
 	STA FarCall_Target+1
-	LDA #$08
+	LDA #.bank(sub_08_BEAE)
 	JSR FarCall_MapA000
 	LDA $03D6
 	BNE loc_43_A321

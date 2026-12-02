@@ -3231,7 +3231,7 @@ loc_05_B899:
 	STA FarCall_Target
 	LDA #>sub_09_BF16
 	STA FarCall_Target+1
-	LDA #$09
+	LDA #.bank(sub_09_BF16)
 	JSR FarCall_MapA000
 loc_05_B8A6:
 	STY $799D
@@ -3882,7 +3882,7 @@ loc_05_BD57:
 	STA FarCall_Target
 	LDA #>sub_30_C62D
 	STA FarCall_Target+1
-	LDA #$1E
+	LDA #.bank(sub_30_C62D)
 	JSR FarCall_MapC000
 	LDA #$4F
 	STA CHRBank_Regs+5

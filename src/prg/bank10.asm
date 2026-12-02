@@ -816,7 +816,7 @@ loc_10_C9B3:
 	STA FarCall_Target
 	LDA #>sub_26_A5D7
 	STA FarCall_Target+1
-	LDA #$1A
+	LDA #.bank(sub_26_A5D7)
 	JSR FarCall_MapA000
 loc_10_C9DC:
 	LDA $0711
@@ -2377,7 +2377,7 @@ loc_10_D6E8:
 	BCC loc_10_D6B0
 	LDA $7DD8
 	BEQ loc_10_D71D
-	LDA #$0B
+	LDA #.bank(sub_11_B713)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_11_B713

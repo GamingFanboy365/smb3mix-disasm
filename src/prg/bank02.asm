@@ -537,7 +537,7 @@ loc_02_A5C7:
 	STA FarCall_Target
 	LDA #>sub_26_B02B
 	STA FarCall_Target+1
-	LDA #$1A
+	LDA #.bank(sub_26_B02B)
 	JSR FarCall_MapA000
 	PLA
 	TAY
@@ -2141,7 +2141,7 @@ loc_02_B1D7:
 	STA FarCall_Target
 	LDA #>sub_30_C312
 	STA FarCall_Target+1
-	LDA #$1E
+	LDA #.bank(sub_30_C312)
 	JSR FarCall_MapC000
 	LDA #$01
 	STA Objects_YHi,X
@@ -2415,7 +2415,7 @@ loc_02_B571:
 	STA FarCall_Target
 	LDA #>sub_30_C31F
 	STA FarCall_Target+1
-	LDA #$1E
+	LDA #.bank(sub_30_C31F)
 	JMP FarCall_MapC000
 loc_02_B57E:
 	JSR sub_00_D757

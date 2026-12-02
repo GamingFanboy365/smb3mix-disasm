@@ -202,7 +202,7 @@ loc_11_A380:
 	STA FarCall_Target
 	LDA #>sub_30_CC37
 	STA FarCall_Target+1
-	LDA #$1E
+	LDA #.bank(sub_30_CC37)
 	JSR FarCall_MapC000
 	RTS
 sub_11_A38E:

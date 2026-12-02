@@ -56,7 +56,7 @@ loc_27_A050:
 	STA FarCall_Target
 	LDA #>sub_26_ABF2
 	STA FarCall_Target+1
-	LDA #$1A
+	LDA #.bank(sub_26_ABF2)
 	JSR FarCall_MapA000
 	INC Map_State
 	JMP loc_27_A0A7
@@ -144,7 +144,7 @@ loc_27_A139:
 	STA FarCall_Target
 	LDA #>sub_10_D4D3
 	STA FarCall_Target+1
-	LDA #$0A
+	LDA #.bank(sub_10_D4D3)
 	JSR FarCall_MapC000
 	LDY $0787
 	BEQ loc_27_A17B
@@ -154,7 +154,7 @@ loc_27_A139:
 	STA FarCall_Target
 	LDA #>sub_26_ABF2
 	STA FarCall_Target+1
-	LDA #$1A
+	LDA #.bank(sub_26_ABF2)
 	JSR FarCall_MapA000
 	LDA #$40
 	STA FarCall_Target

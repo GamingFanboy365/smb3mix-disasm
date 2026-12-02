@@ -109,7 +109,7 @@ sub_00_C41D:
 	STA FarCall_Target
 	LDA #>sub_30_C2E2
 	STA FarCall_Target+1
-	LDA #$1E
+	LDA #.bank(sub_30_C2E2)
 	JMP FarCall_MapC000
 loc_00_C42F:
 	RTS
@@ -796,7 +796,7 @@ loc_00_C8BF:
 	STA FarCall_Target
 	LDA #>sub_30_C285
 	STA FarCall_Target+1
-	LDA #$1E
+	LDA #.bank(sub_30_C285)
 	JSR FarCall_MapC000
 	PLA
 	STA Temp_02
@@ -990,7 +990,7 @@ loc_00_CA3F:
 	STA $07AE
 	LDA #$FF
 	STA $07A4
-	LDA #$05
+	LDA #.bank(sub_05_BA0A)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_05_BA0A
@@ -1054,7 +1054,7 @@ loc_00_CACC:
 	BPL loc_00_CA6C
 	LDA $05DD
 	BEQ loc_00_CADF
-	LDA #$18
+	LDA #.bank(sub_24_A000)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_24_A000
@@ -1440,7 +1440,7 @@ loc_00_CDC5:
 	BNE loc_00_CDF9
 	LDA Page_A000
 	PHA
-	LDA #$08
+	LDA #.bank(sub_08_B826)
 	STA Page_A000
 	JSR MapPage_A000
 	LDA $04A2
@@ -1584,7 +1584,7 @@ sub_00_CEFB:
 	STA Temp_07
 	LDA Page_A000
 	PHA
-	LDA #$08
+	LDA #.bank(sub_08_B826)
 	STA Page_A000
 	JSR MapPage_A000
 	LDA $04A2
@@ -3856,6 +3856,6 @@ loc_00_DFED:
 	STA FarCall_Target
 	LDA #>sub_30_C000
 	STA FarCall_Target+1
-	LDA #$1E
+	LDA #.bank(sub_30_C000)
 	JMP FarCall_MapC000
 	.byte $00, $00, $00, $00, $00, $00

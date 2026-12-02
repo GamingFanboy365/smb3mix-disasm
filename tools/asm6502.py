@@ -31,7 +31,8 @@ Source syntax
 
   Expressions: $hex %bin decimal 'c', symbols, * (current PC), + - * / % & | ^
   << >> ~ ! && || == != < > <= >=, unary - < (low byte) > (high byte),
-  parentheses, and .lobyte(e) .hibyte(e) .bankbyte(e) .defined(sym).
+  parentheses, and .lobyte(e) .hibyte(e) .bankbyte(e) .defined(sym) .bank(label)
+  (the 'bank' attribute of the memory area the label is in).
 """
 
 import argparse
@@ -79,7 +80,8 @@ def parse_cfg(path):
         a = attrs(m.group(2))
         memories[m.group(1)] = dict(start=num(a.get('start', '0')), size=num(a['size']),
                                     fill=a.get('fill', 'no').lower() == 'yes',
-                                    fillval=num(a.get('fillval', '0')), order=order)
+                                    fillval=num(a.get('fillval', '0')), order=order,
+                                    bank=num(a['bank']) if 'bank' in a else None)
     for m in re.finditer(r'(\w+)\s*:\s*([^;]*);', blocks.get('SEGMENTS', '')):
         a = attrs(m.group(2))
         if a['load'] not in memories:
@@ -98,7 +100,7 @@ TOKEN_RE = re.compile(r"""
       (?P<bin>%[01]+) |
       (?P<dec>[0-9]+) |
       (?P<chr>'(?:\\.|[^'])') |
-      (?P<func>\.(?:lobyte|hibyte|bankbyte|defined)\b) |
+      (?P<func>\.(?:lobyte|hibyte|bankbyte|defined|bank)\b) |
       (?P<sym>@?[A-Za-z_][A-Za-z0-9_]*) |
       (?P<op><<|>>|<=|>=|==|!=|<>|&&|\|\||[-+*/%&|^~!<>()=])
     )""", re.X)
@@ -143,11 +145,12 @@ BINARY = [
 
 
 class ExprParser:
-    def __init__(self, tokens, resolve, pc):
+    def __init__(self, tokens, resolve, pc, bank_of=None):
         self.t = tokens
         self.i = 0
         self.resolve = resolve
         self.pc = pc
+        self.bank_of = bank_of
 
     def peek(self):
         return self.t[self.i] if self.i < len(self.t) else (None, None)
@@ -221,6 +224,11 @@ class ExprParser:
                 if k != 'sym':
                     raise AsmError('.defined needs a symbol')
                 v = int(self.resolve(name, probe=True))
+            elif val == '.bank':
+                k, name = self.take()
+                if k != 'sym':
+                    raise AsmError('.bank needs a symbol')
+                v = self.bank_of(name)
             else:
                 v = self.binary(0)
                 v = {'.lobyte': v & 0xFF, '.hibyte': (v >> 8) & 0xFF,
@@ -294,6 +302,7 @@ class Assembler:
         self.symbols = {}
         self.sym_origin = {}
         self.zp_choice = {}
+        self.sym_seg = {}
 
     # -- symbol handling ---------------------------------------------------
     def qualify(self, name):
@@ -325,9 +334,23 @@ class Assembler:
         self.symbols[q] = value
         self.pass_defs[q] = value
 
+    def bank_of(self, name):
+        """The bank of the memory area the label was defined in (ld65's
+        'bank' attribute), as ca65's .bank() gives it."""
+        q = self.qualify(name)
+        seg = self.sym_seg.get(q)
+        if seg is None:
+            if self.final_pass:
+                raise AsmError(f'.bank: {name} is not a label in a segment')
+            raise Undefined(name)
+        bank = self.memories[self.segments[seg]['load']]['bank']
+        if bank is None:
+            raise AsmError(f'.bank: memory area of {name} has no bank attribute')
+        return bank
+
     def eval(self, expr):
         try:
-            return ExprParser(tokenize(expr), self.resolve, self.pc).parse()
+            return ExprParser(tokenize(expr), self.resolve, self.pc, self.bank_of).parse()
         except Undefined:
             if self.final_pass:
                 raise
@@ -454,6 +477,7 @@ class Assembler:
             if self.seg is None:
                 raise AsmError(f'label {name} outside any .segment')
             self.define(name, self.pc, loc)
+            self.sym_seg[self.qualify(name)] = self.seg
             line = m.group(2)
             if not line.strip():
                 return
