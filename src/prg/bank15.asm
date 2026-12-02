@@ -67,7 +67,9 @@
 	.byte $44, $45, $49, $49, $4B, $FF, $FF, $E7, $33, $55, $CF, $FE, $FE, $FE, $FE, $FE
 	.byte $AB, $AB, $17, $19, $59, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
 	.byte $65, $08, $E3, $08, $61, $63, $61, $63, $0C, $0D, $FF, $FF, $FF, $FF, $FB, $FF
-	.byte $25, $53, $A0, $E2, $2D, $56, $AD, $F0, $A0, $00
+	.byte $25, $53, $A0, $E2, $2D, $56, $AD, $F0
+loc_15_A408:
+	LDY #$00
 loc_15_A40A:
 	LDA #$80
 	JSR sub_62_9588
@@ -75,8 +77,27 @@ loc_15_A40A:
 	CPY #$F0
 	BNE loc_15_A40A
 	JMP loc_62_9644
-	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69, $A5, $0E, $29, $E0, $4A, $4A, $4A, $4A
-	.byte $4A, $AA, $AD, $06, $07, $4A, $4A, $4A, $4A, $18, $7D, $19, $A4, $AA, $CA, $8A
+dat_15_A419:
+	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69
+loc_15_A421:
+	LDA $0E
+	AND #$E0
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	TAX
+	LDA $0706
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	CLC
+	ADC dat_15_A419,X
+	TAX
+	DEX
+	TXA
 	JSR sub_63_FE5F
 dat_15_A43C:
 	.byte $87, $CF, $87, $CF, $87, $CF, $87, $CF, $9A, $D0, $9A, $D0, $9A, $D0, $9A, $D0
@@ -85,8 +106,14 @@ dat_15_A43C:
 	.byte $3E, $C6, $3E, $C6, $98, $C6, $98, $C6, $67, $C7, $67, $C7, $CC, $C7, $CC, $C7
 	.byte $68, $CD, $AC, $CD, $AC, $CD, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE
 	.byte $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $2A, $A5, $EE, $C6, $C2, $CE
-	.byte $05, $A5, $26, $A5, $8E, $C9, $21, $CE, $A5, $0E, $29, $E0, $4A, $18, $6D, $06
-	.byte $07, $AA
+	.byte $05, $A5, $26, $A5, $8E, $C9, $21, $CE
+loc_15_A4A4:
+	LDA $0E
+	AND #$E0
+	LSR A
+	CLC
+	ADC $0706
+	TAX
 	JSR sub_63_FE5F
 dat_15_A4B1:
 	.byte $57, $CA, $5E, $CA, $65, $CA, $18, $D1, $1D, $C6, $06, $C6, $5D, $D1, $0D, $CF

@@ -673,7 +673,7 @@ loc_43_A5BD:
 loc_43_A5C0:
 	RTS
 loc_43_A5C1:
-	JSR sub_00_C494
+	JSR $C494
 	LDA #$85
 loc_43_A5C6:
 	CLC
@@ -1112,7 +1112,7 @@ loc_43_A919:
 	CMP $02
 	BEQ loc_43_A929
 	LDA $05C5,X
-	JSR sub_00_DF3B
+	JSR $DF3B
 	STA $05C5,X
 	INC $058D,X
 loc_43_A929:
@@ -1224,7 +1224,7 @@ loc_43_A9EE:
 loc_43_A9EF:
 	LDA $0541
 	BNE loc_43_AA14
-	JSR sub_00_DBCB
+	JSR $DBCB
 	SEC
 	RTS
 sub_43_A9F9:
@@ -1577,7 +1577,7 @@ loc_43_ACE9:
 	TAY
 	CPX #$00
 	BNE loc_43_AD16
-	JSR sub_00_D904
+	JSR $D904
 	BNE loc_43_AD16
 	LDA $0443,X
 	CMP #$04
@@ -1743,7 +1743,7 @@ loc_43_ADFF:
 	CLC
 	ADC $01
 	TAY
-	LDA dat_00_C20A,Y
+	LDA $C20A,Y
 	CMP $00
 	BCC loc_43_AE1A
 	DEC $7A03,X

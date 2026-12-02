@@ -1177,8 +1177,13 @@ dat_03_AF5E:
 	.word loc_03_AF83
 	.word loc_03_AF73
 loc_03_AF66:
-	.word loc_62_9AB5
-	.byte $38, $E9, $19, $D5, $91, $B0, $19, $A9, $F0, $D0, $0B
+	LDA $9A,X
+	SEC
+	SBC #$19
+	CMP $91,X
+	BCS loc_03_AF88
+	LDA #$F0
+	BNE loc_03_AF7E
 loc_03_AF73:
 	LDA $91,X
 	CLC
@@ -1186,6 +1191,7 @@ loc_03_AF73:
 	CMP $9A,X
 	BCS loc_03_AF88
 	LDA #$10
+loc_03_AF7E:
 	STA $BE,X
 	JMP $DEBD
 loc_03_AF83:

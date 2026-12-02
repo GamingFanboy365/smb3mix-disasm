@@ -419,8 +419,8 @@ dat_41_A7F1:
 	.word loc_41_A826
 	.word loc_41_A936
 loc_41_A7F7:
-	.word loc_63_F8A9
-	.byte $95, $D0
+	LDA #$F8
+	STA $D0,X
 	JSR sub_41_A5DB
 	LDA dat_41_A7B5
 	STA $0719
@@ -1478,9 +1478,14 @@ dat_41_B2F1:
 	.word loc_41_B3A1
 	.word loc_41_B49D
 	.word loc_41_B4B1
-loc_41_B2FE = * + 1
-	.word loc_41_A960
-	.byte $00, $85, $00, $85, $01, $85, $02, $85, $03, $A9, $14
+	.byte $60
+loc_41_B2FE:
+	LDA #$00
+	STA $00
+	STA $01
+	STA $02
+	STA $03
+	LDA #$14
 	JSR sub_41_B372
 	INC $7F,X
 	JMP loc_41_B349

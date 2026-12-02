@@ -44,6 +44,23 @@ generated files are rebuilt from the configuration: add knowledge to
 the code is fully traced, the source becomes the place to edit, and the
 generator retires.
 
+## Running the game (code/data log)
+
+`tools/nesemu.py` is a small headless NES (6502, MMC3, just enough PPU) that
+plays the game from an input script (`info/emu/*.txt`) and logs which PRG
+bytes ran as code, which were read as data, where jumps went, and which bank
+each reach into the other window found. `tools/cdl2info.py` turns the log into
+`info/cdl.txt` (addresses only), which the tracer uses for entry points and to
+resolve cross-window references; it also checks the bank windows in
+`info/disasm.cfg` against where code actually ran. Scripts can save rough
+screenshots (`FRAME shot file.png`) to see where the game is.
+
+    python3 tools/nesemu.py baserom.nes info/emu/world1.txt build/cdl --frames 5000
+    python3 tools/cdl2info.py build/cdl info/cdl.txt --base info/disasm.cfg
+    python3 tools/build.py --regen
+
+Several runs into the same `build/cdl` prefix add up.
+
 ## MMC3 layout
 
 PRG mode 1: $8000-$9FFF is fixed to bank 62, $E000-$FFFF to bank 63, and banks

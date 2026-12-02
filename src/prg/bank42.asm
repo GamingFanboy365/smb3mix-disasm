@@ -119,9 +119,10 @@ dat_42_A10C:
 	.word loc_42_A11E
 	.word loc_42_A138
 loc_42_A11A:
-loc_42_A11B = * + 1
-	.word loc_63_F660
-	.byte $9A, $60
+	RTS
+loc_42_A11B:
+	INC $9A,X
+	RTS
 loc_42_A11E:
 	JSR sub_42_A676
 	BMI loc_42_A128

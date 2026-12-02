@@ -113,7 +113,7 @@ loc_07_A0B9:
 loc_07_A0D0:
 	LDA $055A
 	BNE loc_07_A08C
-	JSR sub_00_C448
+	JSR $C448
 	LDA #$54
 	STA $0657,X
 	LDA $04
@@ -209,7 +209,7 @@ loc_07_A17B:
 	BCC loc_07_A193
 	CMP #$AA
 	BCS loc_07_A193
-	JSR sub_00_D623
+	JSR $D623
 	JMP loc_07_A191
 loc_07_A191:
 	STX $02
@@ -280,7 +280,7 @@ loc_07_A205:
 loc_07_A206:
 	LDA #$01
 	STA $056E
-	JMP sub_00_DC58
+	JMP $DC58
 dat_07_A20E:
 	.byte $26, $2A, $22, $36
 sub_07_A212:
@@ -494,7 +494,7 @@ loc_07_A393:
 	LDA dat_07_A3EE,Y
 	LDY $EF
 	BNE loc_07_A3D3
-	JSR sub_00_DF3B
+	JSR $DF3B
 	INC $00
 loc_07_A3D3:
 	LDY $7C0D,X
@@ -547,7 +547,7 @@ loc_07_A420:
 	BCC loc_07_A433
 	INC $CF
 loc_07_A433:
-	JSR sub_00_D904
+	JSR $D904
 	BEQ loc_07_A481
 	LDA $0579
 	BNE loc_07_A481
@@ -756,7 +756,7 @@ loc_07_A581:
 	BEQ loc_07_A5AF
 	CMP #$E1
 	BEQ loc_07_A5AF
-	LDA dat_00_C20A,Y
+	LDA $C20A,Y
 	CMP $01
 	BCC loc_07_A5C0
 loc_07_A5AF:
@@ -839,7 +839,7 @@ sub_07_A63B:
 loc_07_A640:
 	RTS
 sub_07_A641:
-	JSR sub_00_D904
+	JSR $D904
 	BEQ loc_07_A640
 	STY $00
 	LDA $0414,X
@@ -1031,7 +1031,7 @@ loc_07_A7BB:
 	CMP #$F8
 	BEQ loc_07_A814
 loc_07_A7F1:
-	JSR sub_00_D904
+	JSR $D904
 	STY $04
 	BNE loc_07_A80E
 	LDA #$FF
@@ -1390,7 +1390,7 @@ loc_07_AA93:
 	CMP #$C5
 	BCS loc_07_AAED
 loc_07_AAA5:
-	JSR sub_00_D904
+	JSR $D904
 	LDA $0433,X
 	STA $0200,Y
 	LDA $0437,X
@@ -1407,7 +1407,7 @@ loc_07_AAA5:
 	LDX $CD
 	RTS
 loc_07_AACB:
-	JSR sub_00_C494
+	JSR $C494
 	LDA #$85
 	STA $0790,Y
 	LDA #$30
@@ -1560,7 +1560,7 @@ loc_07_ABE5:
 loc_07_ABEB:
 	RTS
 loc_07_ABEC:
-	JSR sub_00_C448
+	JSR $C448
 	LDA #$B0
 	STA $0657,X
 	INC $0470,X
@@ -1603,7 +1603,7 @@ loc_07_AC22:
 	STA $041E
 	RTS
 loc_07_AC44:
-	JSR sub_00_C448
+	JSR $C448
 	LDA #$50
 	STA $0657,X
 	LDA #$80
@@ -1663,12 +1663,12 @@ loc_07_ACA5:
 	LDA $06B4,X
 	AND #$03
 	BEQ loc_07_AD0E
-	JSR sub_00_C448
+	JSR $C448
 	LDA $79D0,Y
 	STA $91,X
 	LDA $79C8,Y
 	STA $76,X
-	JSR sub_00_DF19
+	JSR $DF19
 	STY $01
 	LDY $CD
 	LDA $79B0,Y
@@ -1825,7 +1825,7 @@ sub_07_AE48:
 	LDA $04F2
 	ORA #$08
 	STA $04F2
-	JSR sub_00_CED0
+	JSR $CED0
 	LDA #$01
 	STA $041A
 	LDA $79D0,X
@@ -1891,7 +1891,7 @@ loc_07_AE93:
 	ADC #$11
 	CMP #$22
 	BCC loc_07_AE92
-	JSR sub_00_C448
+	JSR $C448
 	LDY $CD
 	LDA $79B0,Y
 	LSR A
@@ -1918,7 +1918,7 @@ loc_07_AEE4:
 	STA $0508,X
 	LDA #$20
 	STA $044B,X
-	JSR sub_00_DF19
+	JSR $DF19
 	LDA dat_07_AE8C,Y
 	STA $BE,X
 	LDA dat_07_AE8E,Y

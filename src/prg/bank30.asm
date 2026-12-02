@@ -388,7 +388,7 @@ sub_30_C348:
 	JMP ($0000)
 loc_30_C35F:
 	LDY $ED
-	LDA dat_08_A000,Y
+	LDA $A000,Y
 	AND #$02
 	BNE loc_30_C36B
 	INC $0538
@@ -520,8 +520,15 @@ loc_30_C40B:
 	.byte $A4, $ED, $F0, $04, $18, $7D, $D9, $C4, $29, $F0, $E0, $04, $30, $03, $38, $E9
 	.byte $01, $85, $85, $60
 dat_30_C56D:
-	.byte $18, $70, $D8, $80, $A9, $00, $8D, $57, $05, $A9, $28, $8D, $84, $05, $AE, $26
-	.byte $07, $BD, $42, $07, $85, $ED
+	.byte $18, $70, $D8, $80
+loc_30_C571:
+	LDA #$00
+	STA $0557
+	LDA #$28
+	STA $0584
+	LDX $0726
+	LDA $0742,X
+	STA $ED
 	JSR sub_30_C3F1
 	LDA #$40
 	STA $EF
@@ -573,7 +580,7 @@ loc_30_C5DF:
 loc_30_C5EA:
 	STA $0567
 	STY $0373
-	JMP sub_08_A1F3
+	JMP $A1F3
 sub_30_C5F3:
 	JSR sub_30_C348
 	LDA #$00
@@ -597,7 +604,7 @@ loc_30_C61F:
 	BNE loc_30_C629
 	JSR sub_30_C388
 loc_30_C629:
-	JSR sub_08_A1F3
+	JSR $A1F3
 	RTS
 sub_30_C62D:
 	LDA $056D
@@ -682,7 +689,7 @@ dat_30_C6BF:
 	.byte $4E, $4F, $50
 loc_30_C6C2:
 	LDY #$00
-	JSR sub_08_B391
+	JSR $B391
 	BCS loc_30_C71F
 	LDA $0602
 	CMP #$4E

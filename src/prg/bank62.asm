@@ -307,9 +307,9 @@ loc_62_85B3:
 	LDA #$1A
 	STA MMC3_BANK_DATA
 	JSR sub_63_FCB1
-	JSR sub_12_B448
-	JSR sub_12_B079
-	JSR sub_12_B02B
+	JSR sub_26_B448
+	JSR sub_26_B079
+	JSR sub_26_B02B
 	LDA #$00
 	JSR sub_62_9374
 	JSR sub_62_996E
@@ -518,7 +518,7 @@ loc_62_87B5:
 	LDA #$00
 	STA $072B
 	STA $0785
-	JSR sub_10_CE9F
+	JSR $CE9F
 	JMP loc_62_848A
 loc_62_87CC:
 	JSR sub_62_9539
@@ -680,9 +680,9 @@ loc_62_8904:
 	LDA $0478
 	ASL A
 	TAX
-	LDA dat_10_C48E,X
+	LDA $C48E,X
 	STA $61
-	LDA dat_10_C48F,X
+	LDA $C48F,X
 	STA $62
 	JMP loc_62_8933
 loc_62_891E:
@@ -818,8 +818,8 @@ loc_62_8A21:
 	STY $071E
 	LDA #$00
 	STA MMC3_MIRRORING
-	JSR sub_22_D630
-	JSR sub_22_CF37
+	JSR $D630
+	JSR $CF37
 	LDA #$07
 	JSR sub_62_9374
 	LDA #$05
@@ -829,9 +829,9 @@ loc_62_8A21:
 	LDA #$1A
 	STA MMC3_BANK_DATA
 	JSR sub_63_FCB1
-	JSR sub_12_B448
-	JSR sub_12_B079
-	JSR sub_12_B02B
+	JSR $B448
+	JSR $B079
+	JSR $B02B
 	LDA #$00
 	JSR sub_62_9374
 	LDA #$C0
@@ -879,7 +879,7 @@ loc_62_8AA5:
 	LDA #$0D
 	JSR sub_62_9374
 loc_62_8AC9:
-	JSR sub_22_D700
+	JSR $D700
 	LDA $5E
 	JSR sub_62_9374
 	LDA $0441
@@ -888,9 +888,9 @@ loc_62_8AC9:
 	LDA #$05
 	JSR sub_62_9374
 	JSR sub_63_FCB1
-	JSR sub_12_B448
-	JSR sub_12_B079
-	JSR sub_12_B02B
+	JSR $B448
+	JSR $B079
+	JSR $B02B
 	LDA #$00
 	JSR sub_62_9374
 	LDA #$C0
@@ -908,7 +908,7 @@ loc_62_8AC9:
 	JSR sub_26_AB9C
 loc_62_8B10:
 	JSR sub_62_9539
-	JSR sub_22_D894
+	JSR $D894
 	JSR sub_26_B448
 	LDA $14
 	BEQ loc_62_8B10
@@ -1360,7 +1360,7 @@ loc_62_8EE8:
 	STA $FF
 	LDA #$20
 	STA $0100
-	JMP loc_26_B24E
+	JMP $B24E
 sub_62_8F10:
 	LDA #$19
 	STA $071F
@@ -2278,9 +2278,7 @@ loc_62_9799:
 	STA $0F
 	INY
 	LDA ($61),Y
-	.byte $8D
-loc_62_97AC:
-	ASL $07
+	STA $0706
 	INY
 	TYA
 	CLC
@@ -2294,7 +2292,7 @@ loc_62_97B7:
 	AND #$E0
 	CMP #$E0
 	BNE loc_62_97C9
-	JSR sub_22_DDFF
+	JSR sub_14_DDFF
 	JMP loc_62_9799
 loc_62_97C9:
 	JSR sub_62_97E0
@@ -3070,9 +3068,9 @@ sub_62_9D97:
 	TYA
 	ASL A
 	TAX
-	LDA dat_00_C000,X
+	LDA $C000,X
 	STA $02
-	LDA dat_00_C001,X
+	LDA $C001,X
 	STA $03
 	LDX $00
 	LDA $01

@@ -186,12 +186,7 @@ sub_11_A329:
 	RTS
 	.byte $00, $F0, $02, $FE, $F0, $00, $50, $70, $70, $70, $70, $70, $90, $90, $90, $00
 	.byte $00, $00, $00, $00, $00, $00, $00, $00, $40, $40, $40, $40, $40, $40, $80, $80
-	.byte $80
-loc_11_A35E:
-	LDA #$00
-	STA $0597
-	LDA $8B
-	AND #$7F
+	.byte $80, $A9, $00, $8D, $97, $05, $A5, $8B, $29, $7F
 	JSR sub_63_FE5F
 dat_11_A36A:
 	.byte $00, $00, $80, $A3, $A3, $A3, $B6, $A3, $EC, $A3, $12, $A4, $75, $AC, $75, $AC
@@ -1345,7 +1340,8 @@ loc_11_B229:
 	CLC
 	RTS
 	.byte $AE, $26, $07, $B5, $7D, $49, $03, $C9, $03, $D0, $02, $49, $0F, $95, $7D, $60
-	.byte $AD, $8B, $00
+sub_11_B23B:
+	LDA a:$008B
 	JSR sub_63_FE5F
 dat_11_B241:
 	.word loc_11_B261
@@ -1817,7 +1813,7 @@ loc_11_B620:
 	ADC dat_11_B60B,Y
 	LDY $75,X
 	LDX #$01
-	JSR sub_10_D32D
+	JSR $D32D
 	INC $0598
 	LDA $0598
 	LSR A
@@ -1840,7 +1836,7 @@ loc_11_B651:
 	LDA $7D,X
 	TAX
 	PLA
-	JSR sub_10_D32D
+	JSR $D32D
 loc_11_B660:
 	LDY #$54
 	LDX $0726
@@ -1986,7 +1982,7 @@ sub_11_B778:
 	BEQ loc_11_B78B
 	STA $7D4C,X
 	JSR sub_11_A219
-	JMP loc_11_B7B6
+	JMP sub_11_B7B6
 loc_11_B78B:
 	LDA dat_11_B745,X
 	TAX
@@ -2007,7 +2003,7 @@ loc_11_B791:
 	CPY #$09
 	BCC loc_11_B791
 	RTS
-loc_11_B7B6:
+sub_11_B7B6:
 	JSR sub_11_B747
 	LDA dat_11_B745,X
 	TAX

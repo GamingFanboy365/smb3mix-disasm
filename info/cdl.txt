@@ -1,0 +1,2182 @@
+# Code/data log from tools/nesemu.py runs (see info/emu/), converted by
+# tools/cdl2info.py. Addresses only; no game data.
+
+window 0 C000
+window 4 A000
+window 5 A000
+window 7 A000
+window 8 A000
+window 10 C000
+window 11 A000
+window 12 A000
+window 14 C000
+window 15 A000
+window 24 A000
+window 26 A000
+window 27 A000
+window 28 A000
+window 29 C000
+window 30 C000
+window 39 C000
+window 43 A000
+window 62 8000
+window 63 E000
+entry 0 C40E
+entry 0 C41A
+entry 0 C51B
+entry 0 C539
+entry 0 C562
+entry 0 C571
+entry 0 C58A
+entry 0 C5A6
+entry 0 C5CB
+entry 0 C5D6
+entry 0 C69B
+entry 0 C72A
+entry 0 C759
+entry 0 C76A
+entry 0 C794
+entry 0 C7B4
+entry 0 C7D5
+entry 0 C80B
+entry 0 C82B
+entry 0 C836
+entry 0 C848
+entry 0 C850
+entry 0 C890
+entry 0 C89E
+entry 0 C8EE
+entry 0 C912
+entry 0 C9AB
+entry 0 C9C3
+entry 0 CA18
+entry 0 CA1E
+entry 0 CA26
+entry 0 CA31
+entry 0 CA3F
+entry 0 CA6A
+entry 0 CA6C
+entry 0 CA7D
+entry 0 CA85
+entry 0 CA91
+entry 0 CAB0
+entry 0 CACC
+entry 0 CADF
+entry 0 CAF5
+entry 0 CB2D
+entry 0 CB3A
+entry 0 CB40
+entry 0 CB57
+entry 0 CB59
+entry 0 CB64
+entry 0 CBA1
+entry 0 D1F1
+entry 0 D203
+entry 0 D21B
+entry 0 D233
+entry 0 D247
+entry 0 D2DC
+entry 0 D329
+entry 0 D333
+entry 0 D334
+entry 0 D374
+entry 0 D37E
+entry 0 D381
+entry 0 D4FE
+entry 0 D522
+entry 0 D54F
+entry 0 D566
+entry 0 D577
+entry 0 D592
+entry 0 D5B6
+entry 0 D5F7
+entry 0 D628
+entry 0 D65E
+entry 0 D6D5
+entry 0 D6DC
+entry 0 D6EE
+entry 0 D722
+entry 0 D757
+entry 0 D76E
+entry 0 D78A
+entry 0 D7B5
+entry 0 D7BE
+entry 0 D84E
+entry 0 D894
+entry 0 D986
+entry 0 D9A0
+entry 0 D9A5
+entry 0 D9C6
+entry 0 D9CA
+entry 0 D9E6
+entry 0 D9F1
+entry 0 DA0E
+entry 0 DA13
+entry 0 DA26
+entry 0 DA2C
+entry 0 DA56
+entry 0 DA5E
+entry 0 DB25
+entry 0 DB2C
+entry 0 DB2E
+entry 0 DB54
+entry 0 DB7A
+entry 0 DBB6
+entry 0 DBCB
+entry 0 DC30
+entry 0 DC56
+entry 0 DCA2
+entry 0 DCB3
+entry 0 DCD7
+entry 0 DCDA
+entry 0 DEA2
+entry 0 DEB4
+entry 0 DEBD
+entry 0 DED8
+entry 0 DEEB
+entry 0 DF09
+entry 0 DF19
+entry 0 DF3B
+entry 0 DF41
+entry 0 DF6F
+entry 0 DFC5
+entry 0 DFE1
+entry 0 DFEA
+entry 4 ABC3
+entry 4 ABD3
+entry 4 AF4B
+entry 4 B088
+entry 4 B095
+entry 4 B0BD
+entry 4 B0CA
+entry 4 B0EB
+entry 4 B10D
+entry 4 B132
+entry 4 B14B
+entry 4 B154
+entry 4 B158
+entry 4 B160
+entry 4 B175
+entry 4 B1E0
+entry 4 B1E5
+entry 4 B1EE
+entry 4 B204
+entry 4 B22C
+entry 4 B239
+entry 4 B6C5
+entry 4 B6CF
+entry 4 B6DB
+entry 4 B6FA
+entry 4 B701
+entry 4 B74C
+entry 4 B763
+entry 4 BCEE
+entry 4 BD0E
+entry 5 B6B2
+entry 5 B6E8
+entry 5 B6F0
+entry 5 B6F8
+entry 5 B714
+entry 5 B725
+entry 5 B734
+entry 5 B735
+entry 5 B75C
+entry 5 B773
+entry 5 B78B
+entry 5 B79B
+entry 5 B79D
+entry 5 B7B4
+entry 5 B7C3
+entry 5 B7DD
+entry 5 B7F2
+entry 5 B802
+entry 5 B82D
+entry 5 B867
+entry 5 BA0A
+entry 5 BA2E
+entry 5 BC85
+entry 5 BC8B
+entry 5 BC8D
+entry 5 BC97
+entry 5 BCA1
+entry 5 BCBA
+entry 5 BCBD
+entry 5 BCE9
+entry 5 BD0F
+entry 5 BD27
+entry 5 BD3E
+entry 5 BD47
+entry 5 BD51
+entry 5 BD55
+entry 5 BD57
+entry 5 BD82
+entry 5 BDAF
+entry 5 BDBB
+entry 7 A01D
+entry 7 A029
+entry 7 A051
+entry 7 A08C
+entry 7 A08D
+entry 7 A098
+entry 7 A0A3
+entry 7 A0B5
+entry 7 A115
+entry 7 A123
+entry 7 A212
+entry 7 A26D
+entry 7 A2AC
+entry 7 A310
+entry 7 A361
+entry 7 A406
+entry 7 A40F
+entry 7 A481
+entry 7 A4F9
+entry 7 A4FB
+entry 7 A505
+entry 7 A60A
+entry 7 A60C
+entry 7 A631
+entry 7 A71F
+entry 7 A72B
+entry 7 A72D
+entry 7 A74B
+entry 7 A864
+entry 7 A866
+entry 7 A86E
+entry 7 A873
+entry 7 AA53
+entry 7 AA55
+entry 7 AA5F
+entry 7 AAF3
+entry 7 AAFC
+entry 7 AB04
+entry 7 AB05
+entry 7 AF31
+entry 7 AF43
+entry 8 A093
+entry 8 A09E
+entry 8 A0C6
+entry 8 A0CA
+entry 8 A10C
+entry 8 A14E
+entry 8 A158
+entry 8 A160
+entry 8 A194
+entry 8 A1A2
+entry 8 A1B2
+entry 8 A1B9
+entry 8 A1BF
+entry 8 A1C4
+entry 8 A1D1
+entry 8 A1E5
+entry 8 A24C
+entry 8 A259
+entry 8 A27B
+entry 8 A289
+entry 8 A2C7
+entry 8 A2CA
+entry 8 A2DC
+entry 8 A30F
+entry 8 A327
+entry 8 A355
+entry 8 A367
+entry 8 A36B
+entry 8 A378
+entry 8 A436
+entry 8 A44F
+entry 8 A466
+entry 8 A47F
+entry 8 A483
+entry 8 A4A2
+entry 8 A4AD
+entry 8 A4C8
+entry 8 A4F0
+entry 8 A4FD
+entry 8 A534
+entry 8 A55F
+entry 8 A5D9
+entry 8 A631
+entry 8 A656
+entry 8 A6DE
+entry 8 A6EB
+entry 8 A6FB
+entry 8 A70A
+entry 8 A70D
+entry 8 A722
+entry 8 A73E
+entry 8 A741
+entry 8 A74E
+entry 8 A77D
+entry 8 A79C
+entry 8 A7BD
+entry 8 A7BF
+entry 8 A7C0
+entry 8 A7DA
+entry 8 A91F
+entry 8 A931
+entry 8 A93D
+entry 8 A953
+entry 8 A95E
+entry 8 A973
+entry 8 A981
+entry 8 A993
+entry 8 A9A8
+entry 8 A9C6
+entry 8 A9DC
+entry 8 AA1A
+entry 8 AA22
+entry 8 AA5E
+entry 8 AA65
+entry 8 AA95
+entry 8 AAAC
+entry 8 AAB7
+entry 8 AAC8
+entry 8 AACD
+entry 8 AAD9
+entry 8 AAF0
+entry 8 AB20
+entry 8 AB34
+entry 8 AB35
+entry 8 AC12
+entry 8 AC1A
+entry 8 AC1B
+entry 8 AC22
+entry 8 AC45
+entry 8 AC53
+entry 8 AC68
+entry 8 ACA0
+entry 8 ACB2
+entry 8 ACD0
+entry 8 ADFD
+entry 8 ADFE
+entry 8 AE0E
+entry 8 AE16
+entry 8 AE37
+entry 8 AE4D
+entry 8 AE68
+entry 8 AE7C
+entry 8 AE8B
+entry 8 AEB5
+entry 8 AEEF
+entry 8 AF87
+entry 8 B112
+entry 8 B11F
+entry 8 B161
+entry 8 B170
+entry 8 B183
+entry 8 B18D
+entry 8 B198
+entry 8 B1C4
+entry 8 B1F8
+entry 8 B206
+entry 8 B229
+entry 8 B236
+entry 8 B240
+entry 8 B24B
+entry 8 B258
+entry 8 B281
+entry 8 B2C9
+entry 8 B2F4
+entry 8 B309
+entry 8 B32C
+entry 8 B34A
+entry 8 B363
+entry 8 B365
+entry 8 B375
+entry 8 B391
+entry 8 B3A6
+entry 8 B3E0
+entry 8 B3EF
+entry 8 B40B
+entry 8 B43C
+entry 8 B454
+entry 8 B49D
+entry 8 B4C9
+entry 8 B541
+entry 8 B559
+entry 8 B5F5
+entry 8 B7F3
+entry 8 B825
+entry 8 BC15
+entry 8 BC3C
+entry 8 BC70
+entry 8 BC73
+entry 8 BC8D
+entry 8 BC9F
+entry 8 BCB1
+entry 8 BCBA
+entry 8 BD1A
+entry 8 BD45
+entry 8 BD68
+entry 8 BD6A
+entry 8 BD7C
+entry 8 BD91
+entry 8 BDB7
+entry 8 BDF8
+entry 8 BE72
+entry 8 BEAE
+entry 8 BEBD
+entry 8 BED1
+entry 8 BEDB
+entry 8 BEF0
+entry 8 BF0A
+entry 8 BF16
+entry 10 C393
+entry 10 C3A9
+entry 10 C3C8
+entry 10 C3D2
+entry 10 C41C
+entry 10 C43C
+entry 10 C491
+entry 10 C4A6
+entry 10 C4B0
+entry 10 C4B8
+entry 10 C4D2
+entry 10 C4D9
+entry 10 C538
+entry 10 C54E
+entry 10 C555
+entry 10 C56A
+entry 10 C58E
+entry 10 C59A
+entry 10 C5A7
+entry 10 C5AF
+entry 10 C5BF
+entry 10 C5C1
+entry 10 C5DE
+entry 10 C5FA
+entry 10 C63D
+entry 10 C659
+entry 10 C660
+entry 10 C69D
+entry 10 C6FE
+entry 10 C713
+entry 10 C727
+entry 10 C729
+entry 10 C734
+entry 10 C745
+entry 10 C74E
+entry 10 C761
+entry 10 C82A
+entry 10 C96D
+entry 10 C97A
+entry 10 C97F
+entry 10 C991
+entry 10 C9B2
+entry 10 C9B3
+entry 10 C9DC
+entry 10 C9EC
+entry 10 CA17
+entry 10 CA2E
+entry 10 CA36
+entry 10 CA43
+entry 10 CA59
+entry 10 CA86
+entry 10 CAD5
+entry 10 CB3B
+entry 10 CB44
+entry 10 CB5D
+entry 10 CB94
+entry 10 CB97
+entry 10 CBA1
+entry 10 CBC2
+entry 10 CBF3
+entry 10 CD7B
+entry 10 CD8D
+entry 10 CD9D
+entry 10 CDA8
+entry 10 CDBF
+entry 10 CDC9
+entry 10 CDDF
+entry 10 CDE7
+entry 10 CDFF
+entry 10 CE09
+entry 10 CE21
+entry 10 CE24
+entry 10 CE31
+entry 10 CE3E
+entry 10 CE4E
+entry 10 CE86
+entry 10 CE95
+entry 10 CE9F
+entry 10 CEB5
+entry 10 CF63
+entry 10 CFA0
+entry 10 CFAE
+entry 10 D008
+entry 10 D043
+entry 10 D078
+entry 10 D091
+entry 10 D0DC
+entry 10 D0F0
+entry 10 D122
+entry 10 D128
+entry 10 D16A
+entry 10 D174
+entry 10 D206
+entry 10 D223
+entry 10 D235
+entry 10 D23B
+entry 10 D244
+entry 10 D24C
+entry 10 D260
+entry 10 D2C9
+entry 10 D2ED
+entry 10 D504
+entry 10 D54C
+entry 10 D570
+entry 10 D684
+entry 10 D692
+entry 10 D6B0
+entry 10 D6BE
+entry 10 D6CB
+entry 10 D6E8
+entry 10 D71D
+entry 11 A219
+entry 11 A255
+entry 11 A281
+entry 11 A29B
+entry 11 A2A0
+entry 11 A2A5
+entry 11 A2A9
+entry 11 A2C7
+entry 11 A2E0
+entry 11 A329
+entry 11 ACDD
+entry 11 ACF2
+entry 11 ACFE
+entry 11 AD04
+entry 11 AD0E
+entry 11 AD13
+entry 11 AD22
+entry 11 AD8C
+entry 11 ADB1
+entry 11 ADD4
+entry 11 ADD5
+entry 11 ADE2
+entry 11 AE09
+entry 11 AE1B
+entry 11 AE2D
+entry 11 AE5E
+entry 11 AE84
+entry 11 AE87
+entry 11 AEA1
+entry 11 AEE0
+entry 11 AEE6
+entry 11 AF0D
+entry 11 AF16
+entry 11 AF2F
+entry 11 AF38
+entry 11 AF49
+entry 11 AF51
+entry 11 AF58
+entry 11 AF78
+entry 11 AF7E
+entry 11 AFBE
+entry 11 AFD7
+entry 11 AFEB
+entry 11 AFF1
+entry 11 AFFB
+entry 11 B00F
+entry 11 B010
+entry 11 B01E
+entry 11 B166
+entry 11 B180
+entry 11 B1D2
+entry 11 B1F7
+entry 11 B1F8
+entry 11 B229
+entry 11 B23B
+entry 11 B261
+entry 11 B268
+entry 11 B27C
+entry 11 B29B
+entry 11 B2EB
+entry 11 B2EF
+entry 11 B2FF
+entry 11 B303
+entry 11 B31A
+entry 11 B323
+entry 11 B338
+entry 11 B341
+entry 11 B357
+entry 11 B360
+entry 11 B361
+entry 11 B378
+entry 11 B387
+entry 11 B389
+entry 11 B3A4
+entry 11 B3A5
+entry 11 B3C9
+entry 11 B3D1
+entry 11 B41A
+entry 11 B422
+entry 11 B43D
+entry 11 B445
+entry 11 B458
+entry 11 B45C
+entry 11 B486
+entry 11 B498
+entry 11 B49C
+entry 11 B4A6
+entry 11 B4C3
+entry 11 B4D2
+entry 11 B52F
+entry 11 B556
+entry 11 B612
+entry 11 B61F
+entry 11 B6D2
+entry 11 B6DD
+entry 11 B6EF
+entry 11 B70C
+entry 11 B747
+entry 11 B775
+entry 11 B778
+entry 11 B78B
+entry 11 B791
+entry 11 B7B6
+entry 11 B7BF
+entry 12 A40E
+entry 12 A410
+entry 12 A457
+entry 12 A45C
+entry 12 A494
+entry 12 A496
+entry 12 A4AF
+entry 12 A4D0
+entry 12 A4D8
+entry 12 A521
+entry 12 A52C
+entry 12 A541
+entry 12 B05A
+entry 12 B062
+entry 12 B0BA
+entry 12 B0E3
+entry 12 B0F9
+entry 12 B10C
+entry 12 B140
+entry 12 B148
+entry 12 B14A
+entry 12 B156
+entry 12 B173
+entry 12 B194
+entry 12 B1B3
+entry 12 B6D9
+entry 12 B707
+entry 14 C63E
+entry 14 C66C
+entry 14 C67A
+entry 14 C767
+entry 14 C78C
+entry 14 C790
+entry 14 C7C0
+entry 14 C7C4
+entry 14 C87C
+entry 14 C893
+entry 14 C89E
+entry 14 C8AF
+entry 14 C90C
+entry 14 C91C
+entry 14 C937
+entry 14 C945
+entry 14 C95D
+entry 14 C98E
+entry 14 C9B8
+entry 14 C9C2
+entry 14 C9D7
+entry 14 C9E8
+entry 14 C9F4
+entry 14 CA57
+entry 14 CA5E
+entry 14 CA69
+entry 14 CA73
+entry 14 CA7D
+entry 14 CAB0
+entry 14 CAB4
+entry 14 CE04
+entry 14 CE21
+entry 14 CE25
+entry 14 CE30
+entry 14 CE52
+entry 14 CE79
+entry 14 CE7C
+entry 14 CE8C
+entry 14 CE91
+entry 14 CEAF
+entry 14 D18B
+entry 14 D194
+entry 14 D20E
+entry 14 D250
+entry 14 D261
+entry 14 D28F
+entry 14 D2A0
+entry 14 D2AB
+entry 14 D2BF
+entry 14 D2C9
+entry 14 D2CC
+entry 14 D2FA
+entry 14 DD9B
+entry 14 DDBE
+entry 14 DDD3
+entry 14 DDE5
+entry 14 DDFE
+entry 14 DDFF
+entry 15 A408
+entry 15 A40A
+entry 15 A421
+entry 15 A4A4
+entry 24 A537
+entry 24 A54D
+entry 24 A557
+entry 24 A55C
+entry 24 A58A
+entry 24 A591
+entry 24 A5B6
+entry 24 A5B9
+entry 24 A5BC
+entry 24 A5D4
+entry 24 A5E4
+entry 24 A5ED
+entry 24 A64C
+entry 24 A65C
+entry 24 A66D
+entry 24 A697
+entry 24 A6A9
+entry 24 A6D0
+entry 24 A6E4
+entry 24 A6F4
+entry 24 A6F5
+entry 24 A6FB
+entry 24 A70D
+entry 24 A70E
+entry 24 A72D
+entry 24 A78D
+entry 24 A7B9
+entry 24 A7BA
+entry 24 A7BC
+entry 24 A7E8
+entry 24 A7F4
+entry 24 A7FE
+entry 24 A835
+entry 24 A840
+entry 24 A843
+entry 24 A862
+entry 24 A864
+entry 24 A866
+entry 24 A88A
+entry 24 A892
+entry 24 A89D
+entry 24 A8D3
+entry 24 A8D4
+entry 24 A909
+entry 24 A913
+entry 24 A926
+entry 24 A949
+entry 24 A94C
+entry 24 A99D
+entry 24 A9ED
+entry 24 AA2E
+entry 24 AA4B
+entry 24 AA67
+entry 24 AA69
+entry 24 AA73
+entry 24 AAC8
+entry 24 AB29
+entry 24 AB41
+entry 24 AB42
+entry 24 AB4D
+entry 24 AB91
+entry 24 AB93
+entry 24 AB99
+entry 24 ABD2
+entry 24 ABF2
+entry 24 AC0B
+entry 24 AC4A
+entry 24 AC7B
+entry 24 AC8F
+entry 24 AD12
+entry 24 AD29
+entry 24 AD41
+entry 24 AD4D
+entry 24 AD6B
+entry 24 AD96
+entry 24 ADB3
+entry 24 AE40
+entry 24 AE69
+entry 24 AE6B
+entry 24 AE79
+entry 24 AE88
+entry 24 B41E
+entry 24 B428
+entry 26 A070
+entry 26 A078
+entry 26 A092
+entry 26 A0BF
+entry 26 A0FF
+entry 26 A108
+entry 26 A10D
+entry 26 A2B3
+entry 26 A2D3
+entry 26 A2E9
+entry 26 A2EC
+entry 26 A30A
+entry 26 A325
+entry 26 A328
+entry 26 A329
+entry 26 A33E
+entry 26 A360
+entry 26 A371
+entry 26 A381
+entry 26 A383
+entry 26 A39C
+entry 26 A39D
+entry 26 A39F
+entry 26 A3B2
+entry 26 A3D9
+entry 26 A3F1
+entry 26 A40C
+entry 26 A40D
+entry 26 A43B
+entry 26 A446
+entry 26 A452
+entry 26 A483
+entry 26 A48B
+entry 26 A4CD
+entry 26 A4E0
+entry 26 A4F1
+entry 26 A502
+entry 26 A600
+entry 26 A78A
+entry 26 A798
+entry 26 AAD6
+entry 26 AAD7
+entry 26 AAEB
+entry 26 AAF8
+entry 26 AB0F
+entry 26 AB2B
+entry 26 AB3A
+entry 26 AB42
+entry 26 AB45
+entry 26 AB4C
+entry 26 AB53
+entry 26 AB5D
+entry 26 AB7E
+entry 26 AB88
+entry 26 AB92
+entry 26 AB9C
+entry 26 ABE6
+entry 26 ABF2
+entry 26 AC07
+entry 26 AC19
+entry 26 AC3E
+entry 26 AC47
+entry 26 AC58
+entry 26 AC6E
+entry 26 AC73
+entry 26 AC7F
+entry 26 ACA7
+entry 26 ACAF
+entry 26 ACB0
+entry 26 ACBE
+entry 26 ACEE
+entry 26 AD03
+entry 26 AD1E
+entry 26 AEE5
+entry 26 AF24
+entry 26 AF38
+entry 26 AF3A
+entry 26 AF84
+entry 26 AF9F
+entry 26 AFA8
+entry 26 AFB3
+entry 26 AFC5
+entry 26 AFCF
+entry 26 AFF1
+entry 26 B006
+entry 26 B011
+entry 26 B02B
+entry 26 B039
+entry 26 B05B
+entry 26 B079
+entry 26 B086
+entry 26 B08F
+entry 26 B0B9
+entry 26 B0F0
+entry 26 B115
+entry 26 B133
+entry 26 B177
+entry 26 B1D1
+entry 26 B1D9
+entry 26 B1DF
+entry 26 B1EA
+entry 26 B20C
+entry 26 B216
+entry 26 B237
+entry 26 B24C
+entry 26 B257
+entry 26 B290
+entry 26 B291
+entry 26 B2B0
+entry 26 B2BC
+entry 26 B2BF
+entry 26 B2C2
+entry 26 B2DA
+entry 26 B2F7
+entry 26 B32C
+entry 26 B352
+entry 26 B361
+entry 26 B382
+entry 26 B38C
+entry 26 B3E4
+entry 26 B448
+entry 26 B464
+entry 26 B478
+entry 26 B489
+entry 26 B4B8
+entry 26 B4C9
+entry 26 B4F3
+entry 26 B4FD
+entry 26 B504
+entry 26 B51D
+entry 27 B810
+entry 27 B83E
+entry 27 B848
+entry 27 B86C
+entry 27 B879
+entry 27 B882
+entry 27 B8C3
+entry 27 B8D6
+entry 27 B8E2
+entry 27 B8EC
+entry 27 B92B
+entry 27 B9FB
+entry 27 B9FC
+entry 27 BA06
+entry 28 A000
+entry 28 A037
+entry 28 A067
+entry 28 A083
+entry 28 AFDB
+entry 29 C36D
+entry 29 C3B1
+entry 29 C3EC
+entry 29 C3FF
+entry 29 C467
+entry 29 C4EF
+entry 29 C527
+entry 29 C578
+entry 29 C59E
+entry 29 C5BC
+entry 29 C5D6
+entry 29 C5F1
+entry 29 C5FB
+entry 29 C5FD
+entry 29 C609
+entry 29 C662
+entry 29 C663
+entry 29 C677
+entry 29 C67E
+entry 29 C6CF
+entry 29 C6D8
+entry 29 C6EE
+entry 29 C72F
+entry 29 C78B
+entry 29 C84B
+entry 29 C86E
+entry 29 C876
+entry 29 C8F9
+entry 29 CBD1
+entry 29 CBE9
+entry 29 CC03
+entry 29 CC06
+entry 29 CC10
+entry 29 CC16
+entry 29 CC1C
+entry 29 CDBE
+entry 29 CDC7
+entry 29 CE69
+entry 29 CE9F
+entry 29 CEB9
+entry 29 CEE5
+entry 29 D4EA
+entry 29 D50C
+entry 29 D520
+entry 29 D534
+entry 29 D548
+entry 29 D54B
+entry 29 D586
+entry 29 D58F
+entry 29 D5B5
+entry 29 D5D4
+entry 29 D5F4
+entry 29 D617
+entry 29 D62C
+entry 29 D643
+entry 29 D677
+entry 29 D683
+entry 29 D6AA
+entry 30 C348
+entry 30 C36B
+entry 30 C3B3
+entry 30 C3CB
+entry 30 C3F1
+entry 30 C40B
+entry 30 C571
+entry 30 C5A5
+entry 30 C5BD
+entry 30 C5DF
+entry 30 C62D
+entry 30 C660
+entry 39 C000
+entry 39 C00B
+entry 39 C01C
+entry 39 C024
+entry 39 C03F
+entry 39 C051
+entry 39 C061
+entry 39 C06E
+entry 39 C07F
+entry 39 C086
+entry 39 C095
+entry 39 C0A6
+entry 39 C0CA
+entry 39 C0D5
+entry 39 C0E4
+entry 39 C0EE
+entry 39 C0FA
+entry 39 C10B
+entry 39 C1AD
+entry 39 C1B4
+entry 39 C1B9
+entry 39 C1C5
+entry 39 C1D2
+entry 39 C1DA
+entry 39 C205
+entry 39 C20A
+entry 39 C22F
+entry 39 C248
+entry 39 C25E
+entry 39 C284
+entry 39 C2BE
+entry 39 C2D2
+entry 39 C338
+entry 39 C348
+entry 39 C352
+entry 39 C35E
+entry 39 C397
+entry 39 C3AB
+entry 39 C3AF
+entry 39 C3B8
+entry 39 C3E9
+entry 39 C405
+entry 39 C40C
+entry 39 C5B0
+entry 39 C5CF
+entry 39 C5D0
+entry 39 C5DA
+entry 39 C604
+entry 39 C61B
+entry 39 C62E
+entry 39 C630
+entry 39 C638
+entry 43 A019
+entry 43 A020
+entry 43 A028
+entry 43 A029
+entry 62 83F6
+entry 62 840B
+entry 62 848A
+entry 62 84FE
+entry 62 8510
+entry 62 8513
+entry 62 857A
+entry 62 85FC
+entry 62 860A
+entry 62 8619
+entry 62 862B
+entry 62 864E
+entry 62 865B
+entry 62 867C
+entry 62 86A1
+entry 62 86AB
+entry 62 86AE
+entry 62 86EA
+entry 62 8705
+entry 62 871E
+entry 62 873B
+entry 62 874A
+entry 62 87CC
+entry 62 882D
+entry 62 885C
+entry 62 8878
+entry 62 8886
+entry 62 888F
+entry 62 88A1
+entry 62 88AF
+entry 62 88B5
+entry 62 88BD
+entry 62 88F9
+entry 62 891E
+entry 62 894E
+entry 62 895B
+entry 62 8968
+entry 62 89CC
+entry 62 89EF
+entry 62 8A12
+entry 62 8A9E
+entry 62 8B30
+entry 62 8B37
+entry 62 8B53
+entry 62 8B95
+entry 62 8BD1
+entry 62 8BDC
+entry 62 8BFE
+entry 62 8C2E
+entry 62 8C4B
+entry 62 8D68
+entry 62 8D7A
+entry 62 8D83
+entry 62 8D9F
+entry 62 8DE3
+entry 62 8DEA
+entry 62 8E05
+entry 62 8E4F
+entry 62 8E60
+entry 62 8E9E
+entry 62 8EA3
+entry 62 8EE8
+entry 62 8F10
+entry 62 8F1D
+entry 62 8F27
+entry 62 8FD9
+entry 62 8FEF
+entry 62 8FF2
+entry 62 9006
+entry 62 904A
+entry 62 923F
+entry 62 9254
+entry 62 9272
+entry 62 9362
+entry 62 9374
+entry 62 9395
+entry 62 93C4
+entry 62 93D5
+entry 62 93FC
+entry 62 93FE
+entry 62 94E2
+entry 62 94E9
+entry 62 9522
+entry 62 9529
+entry 62 9531
+entry 62 9539
+entry 62 954F
+entry 62 9559
+entry 62 9588
+entry 62 9644
+entry 62 972C
+entry 62 9761
+entry 62 976B
+entry 62 9773
+entry 62 9799
+entry 62 97C9
+entry 62 97D9
+entry 62 97DC
+entry 62 97DF
+entry 62 97E0
+entry 62 980E
+entry 62 9814
+entry 62 982A
+entry 62 982F
+entry 62 9845
+entry 62 98CA
+entry 62 98F8
+entry 62 9926
+entry 62 996E
+entry 62 9979
+entry 62 99B6
+entry 62 9A27
+entry 62 9A4B
+entry 62 9A4F
+entry 62 9A5D
+entry 62 9A65
+entry 62 9A89
+entry 62 9AB1
+entry 62 9AB5
+entry 62 9ABA
+entry 62 9ACF
+entry 62 9AF4
+entry 62 9B0E
+entry 62 9B2C
+entry 62 9B3B
+entry 62 9B41
+entry 62 9B5A
+entry 62 9B69
+entry 62 9B7F
+entry 62 9B84
+entry 62 9B8C
+entry 62 9BAC
+entry 62 9D4F
+entry 62 9DC1
+entry 62 9DC4
+entry 62 9EEA
+entry 62 9F07
+entry 63 E240
+entry 63 E256
+entry 63 E260
+entry 63 E261
+entry 63 E2BB
+entry 63 E2C6
+entry 63 E2CC
+entry 63 E2DE
+entry 63 E339
+entry 63 E350
+entry 63 E361
+entry 63 E388
+entry 63 E39B
+entry 63 E39E
+entry 63 E3DF
+entry 63 E3F2
+entry 63 E426
+entry 63 E429
+entry 63 E43C
+entry 63 E44D
+entry 63 E457
+entry 63 E495
+entry 63 E4C4
+entry 63 E4C6
+entry 63 E4CE
+entry 63 E4D6
+entry 63 E4E4
+entry 63 E500
+entry 63 E514
+entry 63 E52B
+entry 63 E531
+entry 63 E53B
+entry 63 E550
+entry 63 E566
+entry 63 E56F
+entry 63 E587
+entry 63 E58A
+entry 63 E590
+entry 63 E5A2
+entry 63 E5AA
+entry 63 E5BD
+entry 63 E5C2
+entry 63 E5DB
+entry 63 E5F0
+entry 63 E602
+entry 63 E61A
+entry 63 E623
+entry 63 E63B
+entry 63 E63E
+entry 63 E644
+entry 63 E659
+entry 63 E661
+entry 63 E679
+entry 63 E67E
+entry 63 E6A7
+entry 63 E6BF
+entry 63 E6C3
+entry 63 E6CB
+entry 63 E6CD
+entry 63 E6D6
+entry 63 E6E0
+entry 63 E6FC
+entry 63 E71B
+entry 63 E71E
+entry 63 E727
+entry 63 E74D
+entry 63 E756
+entry 63 E774
+entry 63 E77C
+entry 63 E77E
+entry 63 E7A3
+entry 63 E7BC
+entry 63 E7C6
+entry 63 E7C9
+entry 63 E7D0
+entry 63 E7D7
+entry 63 E7DD
+entry 63 E7DF
+entry 63 E7E6
+entry 63 E7EF
+entry 63 E809
+entry 63 E819
+entry 63 E82A
+entry 63 E84D
+entry 63 E853
+entry 63 E857
+entry 63 F488
+entry 63 F49B
+entry 63 F4AD
+entry 63 F4B5
+entry 63 F4D4
+entry 63 F4E1
+entry 63 F517
+entry 63 F51B
+entry 63 F565
+entry 63 F604
+entry 63 F625
+entry 63 F70F
+entry 63 F73C
+entry 63 F781
+entry 63 F79C
+entry 63 F7C2
+entry 63 F7CA
+entry 63 F7D8
+entry 63 F84E
+entry 63 F856
+entry 63 F892
+entry 63 F8A6
+entry 63 F8A9
+entry 63 FC68
+entry 63 FCB1
+entry 63 FCB9
+entry 63 FCCB
+entry 63 FCDC
+entry 63 FD16
+entry 63 FD23
+entry 63 FD4A
+entry 63 FD4C
+entry 63 FD5D
+entry 63 FD6F
+entry 63 FD77
+entry 63 FD85
+entry 63 FD8D
+entry 63 FDA7
+entry 63 FDC1
+entry 63 FE5F
+entry 63 FE74
+entry 63 FE95
+entry 63 FEB6
+entry 63 FEC9
+entry 63 FECB
+entry 63 FECE
+entry 63 FF1C
+entry 63 FF2F
+entry 63 FF30
+entry 63 FF3B
+entry 63 FF48
+entry 63 FF56
+entry 63 FF88
+entry 63 FFB5
+entry 63 FFB7
+entry 63 FFC7
+entry 63 FFCA
+entry 63 FFD9
+xref 0 C79F 4
+xref 0 CA5A 5
+xref 0 CA5D 5
+xref 0 CB7A 4
+xref 0 D341 4
+xref 0 D585 4
+xref 0 D58A 4
+xref 0 D595 4
+xref 0 D6E1 4
+xref 0 D6E6 4
+xref 0 D6F1 4
+xref 0 D79F 4
+xref 0 D86C 4
+xref 0 D872 4
+xref 0 D989 4
+xref 0 D9CD 4
+xref 4 ABD3 0
+xref 4 AF4B 0
+xref 4 B08B 0
+xref 4 B0EE 0
+xref 4 B132 0
+xref 4 B16E 0
+xref 4 B6DD 0
+xref 8 A1AC 29
+xref 8 A333 0
+xref 8 A46A 0
+xref 8 B1A6 0
+xref 10 C5E1 11
+xref 10 C74E 11
+xref 10 C9E1 11
+xref 10 D0E3 11
+xref 10 D51D 12
+xref 10 D522 12
+xref 10 D527 12
+xref 10 D52C 12
+xref 10 D6A2 12
+xref 10 D6B0 12
+xref 11 AF1F 10
+xref 11 AF24 10
+xref 12 A505 10
+xref 12 A524 10
+xref 12 A53E 10
+xref 24 A53B 25
+xref 24 A540 25
+xref 24 A60D 25
+xref 24 A612 25
+xref 24 A6AD 25
+xref 24 A6B2 25
+xref 24 A731 25
+xref 24 A736 25
+xref 28 A041 39
+xref 28 A044 39
+xref 28 A047 39
+xref 28 A04A 39
+xref 29 C8F9 8
+xref 29 CDC4 8
+xref 62 845D 24
+xref 62 846D 11
+xref 62 8585 10
+xref 62 859D 10
+xref 62 85A0 12
+xref 62 85E7 26
+xref 62 85EA 26
+xref 62 85ED 26
+xref 62 862B 10
+xref 62 8671 10
+xref 62 868B 10
+xref 62 86C4 11
+xref 62 86D4 27
+xref 62 86DF 26
+xref 62 86F8 11
+xref 62 870D 26
+xref 62 8718 10
+xref 62 8726 10
+xref 62 8738 26
+xref 62 8930 12
+xref 62 8B6E 26
+xref 62 8B71 26
+xref 62 8B74 26
+xref 62 8B9D 26
+xref 62 8BEC 27
+xref 62 8C06 26
+xref 62 8E1D 8
+xref 62 8E2E 0
+xref 62 8E39 7
+xref 62 8E3C 7
+xref 62 8E68 29
+xref 62 8E93 26
+xref 62 8EBC 26
+xref 62 9389 26
+xref 62 97C3 14
+xref 62 9990 26
+xref 62 99A0 26
+xref 63 E367 28
+xref 63 E36A 28
+xref 63 E36D 28
+xref 63 E373 28
+xref 63 E37C 28
+xref 63 E3A1 28
+xref 63 E3A6 28
+xref 63 E408 28
+xref 63 E40B 28
+xref 63 E40E 28
+xref 63 E414 28
+xref 63 E41D 28
+xref 63 E451 28
+xref 63 E454 28
+xref 63 E45A 28
+xref 63 E45F 28
+xref 63 F4FF 26
+xref 63 F502 26
+xref 63 F505 26
+xref 63 F56F 28
+xref 63 F61C 26
+xref 63 F72D 26
+read 0 C20C C20C
+read 0 C253 C254
+read 0 C259 C25A
+read 0 C2E9 C2EA
+read 0 C2EF C2F2
+read 0 C39D C39D
+read 0 C3FF C40D
+read 0 CB3E CB3F
+read 0 CBA9 CBAC
+read 0 D1ED D1ED
+read 0 D1EF D1EF
+read 0 D5A2 D5A3
+read 0 D5A8 D5A9
+read 0 D70D D70E
+read 0 D97A D97B
+read 0 D980 D981
+read 0 DA14 DA17
+read 4 A00C A00D
+read 4 A054 A055
+read 4 A0DE A0DE
+read 4 A102 A102
+read 4 A126 A126
+read 4 A14A A14A
+read 4 A192 A192
+read 4 A231 A234
+read 4 AF3F AF3F
+read 4 B079 B079
+read 4 B07C B07C
+read 5 B6F4 B6F7
+read 5 BE79 BE7B
+read 6 C047 C06F
+read 7 A01B A01B
+read 8 A000 A000
+read 8 A007 A00A
+read 8 A38A A38A
+read 8 A3DA A3DA
+read 8 A427 A42C
+read 8 A432 A432
+read 8 A434 A434
+read 8 A780 A781
+read 8 AAAA AAAA
+read 8 B06D B08C
+read 8 B51C B522
+read 8 B52C B532
+read 8 BBFC BBFC
+read 10 C000 C054
+read 10 C570 C573
+read 10 C586 C58B
+read 10 C594 C599
+read 10 C5B0 C5B8
+read 10 CA49 CA50
+read 10 CA57 CA58
+read 10 CAD8 CB3A
+read 10 CD1D CD1D
+read 10 CD26 CD26
+read 10 CD2F CD2F
+read 10 CD5A CD62
+read 10 CEC5 CEC8
+read 10 CEE1 CEE4
+read 10 CEFD CF00
+read 10 CF19 CF1C
+read 10 CF35 CF35
+read 10 CF4B CF62
+read 10 D1AE D1B1
+read 10 D1B6 D1B7
+read 10 D1BA D1CA
+read 10 D1D8 D1F1
+read 10 D2E1 D2E1
+read 10 D2E5 D2E5
+read 10 D2E9 D2E9
+read 10 D4C8 D4C9
+read 10 D71E D726
+read 11 A008 A008
+read 11 A010 A011
+read 11 A024 A025
+read 11 A038 A039
+read 11 A04C A04D
+read 11 A060 A061
+read 11 A074 A07C
+read 11 A0C5 A0CD
+read 11 A116 A11E
+read 11 A167 A16F
+read 11 A1B8 A1C0
+read 11 A311 A311
+read 11 A326 A326
+read 11 ACD6 ACD6
+read 11 AD32 AD33
+read 11 AD40 AD40
+read 11 AD42 AD42
+read 11 AD44 AD44
+read 11 AD46 AD46
+read 11 AD48 AD48
+read 11 AD4A AD4A
+read 11 AD4C AD8B
+read 11 AEAE AEAE
+read 11 AEB0 AEB2
+read 11 AEB4 AEB4
+read 11 AEB6 AEB6
+read 11 AEB8 AEBA
+read 11 AEBC AEBC
+read 11 AEBE AEBE
+read 11 AEC0 AEC2
+read 11 AEC4 AEC4
+read 11 AEC6 AEDF
+read 11 AFB2 AFBD
+read 11 B04C B04D
+read 11 B143 B146
+read 11 B15F B15F
+read 11 B241 B242
+read 11 B245 B260
+read 11 B6A6 B6A9
+read 11 B6CE B6D1
+read 11 B745 B745
+read 12 A002 A006
+read 12 A040 A040
+read 12 A042 A042
+read 12 A044 A047
+read 12 A04A A04A
+read 12 A04E A050
+read 12 A065 A065
+read 12 A067 A067
+read 12 A06B A06D
+read 12 A085 A085
+read 12 A087 A087
+read 12 A08C A08D
+read 12 A094 A096
+read 12 A09A A09A
+read 12 A09C A09C
+read 12 A0A2 A0A2
+read 12 A0A6 A0A6
+read 12 A0B4 A0B4
+read 12 A0BD A0BD
+read 12 A0E5 A0E5
+read 12 A102 A106
+read 12 A140 A140
+read 12 A142 A142
+read 12 A144 A147
+read 12 A14A A14A
+read 12 A14E A150
+read 12 A165 A165
+read 12 A167 A167
+read 12 A16B A16D
+read 12 A185 A185
+read 12 A187 A187
+read 12 A18C A18D
+read 12 A194 A196
+read 12 A19A A19A
+read 12 A19C A19C
+read 12 A1A2 A1A2
+read 12 A1A6 A1A6
+read 12 A1B4 A1B4
+read 12 A1BD A1BD
+read 12 A1E5 A1E5
+read 12 A202 A206
+read 12 A240 A240
+read 12 A242 A242
+read 12 A244 A247
+read 12 A24A A24A
+read 12 A24E A250
+read 12 A265 A265
+read 12 A267 A267
+read 12 A26B A26D
+read 12 A285 A285
+read 12 A287 A287
+read 12 A28C A28D
+read 12 A294 A296
+read 12 A29A A29A
+read 12 A29C A29C
+read 12 A2A2 A2A2
+read 12 A2A6 A2A6
+read 12 A2B4 A2B4
+read 12 A2BD A2BD
+read 12 A2E5 A2E5
+read 12 A302 A306
+read 12 A340 A340
+read 12 A342 A342
+read 12 A344 A347
+read 12 A34A A34A
+read 12 A34E A350
+read 12 A365 A365
+read 12 A367 A367
+read 12 A36B A36D
+read 12 A385 A385
+read 12 A387 A387
+read 12 A38C A38D
+read 12 A394 A396
+read 12 A39A A39A
+read 12 A39C A39C
+read 12 A3A2 A3A2
+read 12 A3A6 A3A6
+read 12 A3B4 A3B4
+read 12 A3BD A3BD
+read 12 A3E5 A3E5
+read 12 A400 A407
+read 12 A41D A41D
+read 12 A427 A427
+read 12 A44D A44D
+read 12 A58C A58D
+read 12 A5A0 A6C0
+read 12 B145 B147
+read 12 B383 B384
+read 12 B397 B398
+read 12 B3AB B3AC
+read 12 B3BF B3C0
+read 12 B3D3 B3D4
+read 12 B3E7 B3E7
+read 12 B3EB B404
+read 12 B41B B41C
+read 12 B6FF B702
+read 14 C634 C637
+read 14 C761 C761
+read 14 C764 C764
+read 14 C852 C854
+read 14 C86A C873
+read 14 C8D5 C8D5
+read 14 C8DD C8DD
+read 14 C8DF C8DF
+read 14 C8E4 C8E4
+read 14 C9B9 C9BA
+read 14 C9BC C9BC
+read 14 CA01 CA22
+read 14 CA54 CA55
+read 14 CE0A CE0A
+read 14 CE18 CE18
+read 14 D200 D202
+read 14 D206 D208
+read 14 D20C D20C
+read 14 D2A5 D2AA
+read 14 DD96 DD96
+read 15 A01F A024
+read 15 A056 A059
+read 15 A060 A060
+read 15 A063 A063
+read 15 A067 A067
+read 15 A080 A080
+read 15 A086 A086
+read 15 A090 A095
+read 15 A098 A098
+read 15 A0F0 A0F0
+read 15 A11F A124
+read 15 A156 A159
+read 15 A160 A160
+read 15 A163 A163
+read 15 A167 A167
+read 15 A180 A180
+read 15 A186 A186
+read 15 A190 A195
+read 15 A198 A198
+read 15 A1F0 A1F0
+read 15 A21F A224
+read 15 A256 A259
+read 15 A260 A260
+read 15 A263 A263
+read 15 A267 A267
+read 15 A280 A280
+read 15 A286 A286
+read 15 A290 A295
+read 15 A298 A298
+read 15 A2F0 A2F0
+read 15 A31F A324
+read 15 A356 A359
+read 15 A360 A360
+read 15 A363 A363
+read 15 A367 A367
+read 15 A380 A380
+read 15 A386 A386
+read 15 A390 A395
+read 15 A398 A398
+read 15 A3F0 A3F0
+read 15 A400 A407
+read 15 A419 A41C
+read 15 A44C A44D
+read 15 A452 A453
+read 15 A456 A457
+read 15 A45A A45D
+read 15 A460 A461
+read 15 A46A A46D
+read 15 A474 A475
+read 15 A48C A48D
+read 15 A4A0 A4A3
+read 15 A4B1 A4B4
+read 15 A4D1 A4D2
+read 15 A4E1 A4E2
+read 15 A4E5 A4E6
+read 15 A4EF A4F0
+read 15 A503 A504
+read 15 A582 A6FF
+read 24 A678 A68D
+read 24 A7F1 A7F3
+read 24 A871 A87F
+read 24 A8DD A908
+read 24 ACA5 ACA5
+read 24 ACA7 ACAC
+read 24 ACB0 ACD3
+read 24 ACE6 ACEB
+read 24 AD62 AD64
+read 24 AD66 AD66
+read 24 AD68 AD6A
+read 25 C000 C045
+read 25 C054 C09B
+read 25 C0AE C0B1
+read 25 C0C6 C37B
+read 25 C37D C4A4
+read 25 C6F7 CC1F
+read 26 A088 A091
+read 26 A0BB A0BE
+read 26 A100 A107
+read 26 A13C A1E4
+read 26 A261 A262
+read 26 A26B A272
+read 26 A27B A282
+read 26 A285 A286
+read 26 A28B A2AA
+read 26 A323 A324
+read 26 A3E1 A3F0
+read 26 A4E4 A4E4
+read 26 A77A A77B
+read 26 AC15 AC16
+read 26 ACB6 ACBD
+read 26 B073 B074
+read 26 B0DB B0EC
+read 26 B426 B447
+read 27 AACD AADC
+read 27 AB4D AB5C
+read 27 ABCD ABDC
+read 27 AC0D AC1C
+read 27 B79D B7A0
+read 27 B7DD B7DD
+read 27 B7E3 B7EB
+read 27 B7ED B7EF
+read 28 A0A0 A0A1
+read 28 A0AE A0B3
+read 28 A0DE A0DF
+read 28 A182 A188
+read 28 A197 A1A4
+read 28 A1CF A1D5
+read 28 A1E4 A1EA
+read 28 A34D A34D
+read 28 A35A A35A
+read 28 A35C A35C
+read 28 A369 A369
+read 28 A36B A36B
+read 28 A378 A378
+read 28 A37A A37A
+read 28 A381 A382
+read 28 A38F A38F
+read 28 A391 A391
+read 28 A3D1 A3D1
+read 28 A3E8 A3E8
+read 28 A400 A428
+read 28 A432 A43E
+read 28 A47F A47F
+read 28 A48E A495
+read 28 A497 A497
+read 28 A4D7 A4D7
+read 28 A4E7 A4ED
+read 28 A59C A5B1
+read 28 A5B8 A5DC
+read 28 A5E3 A5F2
+read 28 A5FB A5FE
+read 28 A606 A60D
+read 28 A614 A615
+read 28 A665 A66C
+read 28 A728 A735
+read 28 A7E5 A800
+read 28 A920 A920
+read 28 A92D A92D
+read 28 A92F A92F
+read 28 A93C A93C
+read 28 A93E A93E
+read 28 A94B A94B
+read 28 A94D A94D
+read 28 A95A A95A
+read 29 C07C C081
+read 29 C096 C097
+read 29 C22E C23F
+read 29 C27C C281
+read 29 C326 C328
+read 29 C333 C333
+read 29 C355 C355
+read 29 C36A C36A
+read 29 CBC9 CBCA
+read 30 C338 C339
+read 30 C3D2 C3D4
+read 30 C56D C56D
+read 31 A000 A03F
+read 31 A041 A064
+read 31 A081 A090
+read 31 A0A9 A0B2
+read 31 A104 A111
+read 31 A113 A11B
+read 33 AF79 B1D2
+read 33 B1E1 B1FB
+read 33 B20B B228
+read 33 B235 B260
+read 33 B281 B29E
+read 36 A563 A62F
+read 36 A6CA A6E0
+read 36 A71A A71A
+read 36 AF7E B129
+read 39 C0FB C104
+read 39 C10E C111
+read 39 C115 C11D
+read 39 C120 C121
+read 39 C124 C153
+read 39 C155 C15F
+read 39 C168 C16D
+read 39 C550 C55D
+read 62 8000 801B
+read 62 801E 801F
+read 62 803E 803F
+read 62 8042 8043
+read 62 804A 804B
+read 62 805A 805B
+read 62 811B 8199
+read 62 8342 8342
+read 62 834D 834D
+read 62 8361 8361
+read 62 8374 8374
+read 62 8383 8383
+read 62 8392 8392
+read 62 83A1 83A1
+read 62 83B0 83B1
+read 62 83C4 83C5
+read 62 83D8 83DB
+read 62 83E4 83EC
+read 62 8A1F 8A1F
+read 62 9398 939B
+read 62 95B7 95B7
+read 62 95D3 95D3
+read 62 95EE 95EE
+read 62 95F6 95F6
+read 62 95FE 95FE
+read 62 9606 9606
+read 62 960A 960A
+read 62 9625 9625
+read 62 98A2 98A5
+read 62 98D2 98D3
+read 62 9900 9901
+read 62 992E 992F
+read 62 9954 9954
+read 62 9956 9956
+read 62 9958 9958
+read 62 995A 995B
+read 62 9B28 9B2A
+read 62 9E9C 9EA1
+read 63 E28A E28B
+read 63 E28E E28E
+read 63 E291 E291
+read 63 E29A E29B
+read 63 E29E E29E
+read 63 E2A1 E2A1
+read 63 E2AA E2AB
+read 63 E2AE E2AE
+read 63 E2B1 E2B1
+read 63 E768 E769
+read 63 E76C E76D
+read 63 E770 E771
+read 63 E783 E786
+read 63 E789 E78A
+read 63 E791 E79A
+read 63 E7A1 E7A2
+read 63 E85B E86A
+read 63 E86D E872
+read 63 E8E0 E8E1
+read 63 E8E4 E8E4
+read 63 E8E6 E8E6
+read 63 E8E8 E8E8
+read 63 E8EA E8EB
+read 63 E8EE E8EE
+read 63 E8F0 E8FC
+read 63 E900 E900
+read 63 E906 E906
+read 63 E90A E90A
+read 63 F001 F001
+read 63 F003 F003
+read 63 F005 F005
+read 63 F007 F007
+read 63 F009 F009
+read 63 F00B F00B
+read 63 F00D F00D
+read 63 F00F F00F
+read 63 F011 F011
+read 63 F013 F013
+read 63 F015 F015
+read 63 F017 F017
+read 63 F019 F019
+read 63 F01B F01B
+read 63 F01D F01D
+read 63 F01F F01F
+read 63 F021 F021
+read 63 F023 F023
+read 63 F025 F025
+read 63 F027 F027
+read 63 F029 F029
+read 63 F02B F02B
+read 63 F02D F02D
+read 63 F02F F02F
+read 63 F031 F031
+read 63 F033 F033
+read 63 F035 F035
+read 63 F037 F037
+read 63 F039 F039
+read 63 F03B F03B
+read 63 F03D F03D
+read 63 F03F F03F
+read 63 F041 F041
+read 63 F043 F043
+read 63 F045 F045
+read 63 F047 F047
+read 63 F049 F049
+read 63 F04B F04B
+read 63 F04D F04D
+read 63 F04F F04F
+read 63 F051 F051
+read 63 F053 F053
+read 63 F055 F055
+read 63 F057 F057
+read 63 F059 F059
+read 63 F05B F05B
+read 63 F05D F05D
+read 63 F05F F05F
+read 63 F061 F061
+read 63 F063 F063
+read 63 F065 F065
+read 63 F067 F067
+read 63 F069 F069
+read 63 F06B F06B
+read 63 F06D F06D
+read 63 F06F F06F
+read 63 F071 F071
+read 63 F073 F073
+read 63 F075 F075
+read 63 F077 F077
+read 63 F079 F079
+read 63 F07B F07B
+read 63 F07D F07D
+read 63 F07F F07F
+read 63 F081 F081
+read 63 F083 F083
+read 63 F085 F085
+read 63 F087 F087
+read 63 F089 F089
+read 63 F08B F08B
+read 63 F08D F08D
+read 63 F08F F08F
+read 63 F091 F091
+read 63 F093 F093
+read 63 F095 F095
+read 63 F097 F097
+read 63 F099 F099
+read 63 F09B F09B
+read 63 F09D F09D
+read 63 F09F F09F
+read 63 F0A1 F0A1
+read 63 F0A3 F0A3
+read 63 F0A5 F0A5
+read 63 F0A7 F0A7
+read 63 F0A9 F0A9
+read 63 F0AB F0AB
+read 63 F0AD F0AD
+read 63 F0AF F0AF
+read 63 F0B1 F0B1
+read 63 F0B3 F0B3
+read 63 F0B5 F0B5
+read 63 F0B7 F0B7
+read 63 F0B9 F0B9
+read 63 F0BB F0BB
+read 63 F0BD F0BD
+read 63 F0BF F0BF
+read 63 F0C1 F0C1
+read 63 F0C3 F0C3
+read 63 F0C5 F0C5
+read 63 F0C7 F0C7
+read 63 F0C9 F0C9
+read 63 F0CB F0CB
+read 63 F0CD F0CD
+read 63 F0CF F0CF
+read 63 F0D1 F0D1
+read 63 F0D3 F0D3
+read 63 F0D5 F0D5
+read 63 F0D7 F0D7
+read 63 F0D9 F0D9
+read 63 F0DB F0DB
+read 63 F0DD F0DD
+read 63 F0DF F0DF
+read 63 F0E1 F0E1
+read 63 F0E3 F0E3
+read 63 F0E5 F0E5
+read 63 F0E7 F0E7
+read 63 F0E9 F0E9
+read 63 F0EB F0EB
+read 63 F0ED F0ED
+read 63 F0EF F0EF
+read 63 F0F1 F0F1
+read 63 F0F3 F0F3
+read 63 F0F5 F0F5
+read 63 F0F7 F0F7
+read 63 F0F9 F0F9
+read 63 F0FB F0FB
+read 63 F0FD F0FD
+read 63 F0FF F0FF
+read 63 F101 F101
+read 63 F103 F103
+read 63 F105 F105
+read 63 F107 F107
+read 63 F109 F109
+read 63 F10B F10B
+read 63 F10D F10D
+read 63 F10F F10F
+read 63 F111 F111
+read 63 F113 F113
+read 63 F115 F115
+read 63 F117 F117
+read 63 F119 F119
+read 63 F11B F11B
+read 63 F11D F11D
+read 63 F11F F11F
+read 63 F121 F121
+read 63 F123 F123
+read 63 F125 F125
+read 63 F127 F127
+read 63 F129 F129
+read 63 F12B F12B
+read 63 F12D F12D
+read 63 F12F F12F
+read 63 F131 F131
+read 63 F133 F133
+read 63 F135 F135
+read 63 F137 F137
+read 63 F139 F139
+read 63 F13B F13B
+read 63 F13D F13D
+read 63 F13F F13F
+read 63 F141 F141
+read 63 F143 F143
+read 63 F145 F145
+read 63 F147 F147
+read 63 F149 F149
+read 63 F14B F14B
+read 63 F14D F14D
+read 63 F14F F14F
+read 63 F151 F151
+read 63 F153 F153
+read 63 F155 F155
+read 63 F157 F157
+read 63 F159 F159
+read 63 F15B F15B
+read 63 F15D F15D
+read 63 F15F F15F
+read 63 F161 F161
+read 63 F163 F163
+read 63 F165 F165
+read 63 F167 F167
+read 63 F169 F169
+read 63 F16B F16B
+read 63 F16D F16D
+read 63 F16F F16F
+read 63 F171 F171
+read 63 F173 F173
+read 63 F175 F175
+read 63 F177 F177
+read 63 F179 F179
+read 63 F17B F17B
+read 63 F17D F17D
+read 63 F17F F17F
+read 63 F181 F181
+read 63 F183 F183
+read 63 F185 F185
+read 63 F187 F187
+read 63 F189 F189
+read 63 F18B F18B
+read 63 F18D F18D
+read 63 F18F F18F
+read 63 F191 F191
+read 63 F193 F193
+read 63 F195 F195
+read 63 F197 F197
+read 63 F199 F199
+read 63 F19B F19B
+read 63 F19D F19D
+read 63 F19F F19F
+read 63 F1A1 F1A1
+read 63 F1A3 F1A3
+read 63 F1A5 F1A5
+read 63 F1A7 F1A7
+read 63 F1A9 F1A9
+read 63 F1AB F1AB
+read 63 F1AD F1AD
+read 63 F1AF F1AF
+read 63 F4C6 F4C9
+read 63 F4D2 F4D3
+read 63 F7B6 F7B9
+read 63 F7BE F7BF
+read 63 FC9F FC9F
+read 63 FCA2 FCA2
+read 63 FCA5 FCA5
+read 63 FCA8 FCA8
+read 63 FCAB FCB0
+read 63 FEB9 FEBA
+read 63 FFFA FFFF

@@ -84,7 +84,22 @@ class Config:
         self.ram = {}              # address -> name
         self.tables = []           # (bank, addr, count, kind) pointer tables
         self.chr_incbin = True
+        self.xref = collections.defaultdict(set)   # (bank, insn) -> banks (code/data log)
+        self.cdl_entries = []
+        self.cdl_windows = {}
         self.load(path)
+
+    def load_cdl(self, path):
+        for raw in open(path):
+            w = raw.split('#', 1)[0].split()
+            if not w:
+                continue
+            if w[0] == 'entry':
+                self.cdl_entries.append((int(w[1]), int(w[2], 16)))
+            elif w[0] == 'xref':
+                self.xref[(int(w[1]), int(w[2], 16))].add(int(w[3]))
+            elif w[0] == 'window':
+                self.cdl_windows[int(w[1])] = [int(x, 16) for x in w[2:]]
 
     @staticmethod
     def num(s):
@@ -156,6 +171,8 @@ class Tracer:
         self.conflicts = []
         self.code_tables = {}                         # (bank, addr) -> number of entries
         self.items = collections.defaultdict(dict)    # bank -> addr -> table item
+        self.item_table = {}                          # (bank, addr) -> table key
+        self.trimmed = []
         self.queue = collections.deque()
         self.pending = set()
         self.done_entries = set()
@@ -170,6 +187,16 @@ class Tracer:
 
     def byte(self, bank, addr):
         return self.prg[bank * BANK_SIZE + addr - self.base[bank]]
+
+    def resolve_at(self, insn, addr, bank, state):
+        """resolve() for an operand of the instruction at `insn`, using the
+        code/data log's record of which bank it reached, if there is one."""
+        seen = self.cfg.xref.get((bank, insn))
+        if seen and len(seen) == 1:
+            tb = next(iter(seen))
+            if self.in_bank(tb, addr):
+                return tb
+        return self.resolve(addr, bank, state)
 
     def resolve(self, addr, bank, state, mapped=None):
         """Which bank holds `addr` when code in `bank` runs with `state`.
@@ -358,8 +385,9 @@ class Tracer:
             if cls[off] == CODE:
                 return                    # joined already-traced code
             if cls[off] == DATA:
-                self.conflicts.append((bank, addr, 'runs into a table'))
-                return
+                if not self.trim_table(bank, addr):
+                    self.conflicts.append((bank, addr, 'runs into a table'))
+                    return
             if cls[off] == CODECONT:
                 self.conflicts.append((bank, addr, 'jumps into the middle of an instruction'))
                 self.split_overlap(bank, addr)
@@ -388,11 +416,11 @@ class Tracer:
 
             if mode == 'rel':
                 target = (nxt + (val - 256 if val > 127 else val)) & 0xFFFF
-                tb = self.resolve(target, bank, state)
+                tb = self.resolve_at(addr, target, bank, state)
                 self.operand_target[(bank, addr)] = (tb, target)
                 self.add_entry(tb, target, state, 'branch', via)
             elif mnem in ('JSR', 'JMP') and mode == 'abs':
-                tb = self.resolve(val, bank, state)
+                tb = self.resolve_at(addr, val, bank, state)
                 self.operand_target[(bank, addr)] = (tb, val)
                 if tb is None:
                     self.unresolved[(bank, val)] += 1
@@ -411,7 +439,7 @@ class Tracer:
                     self.add_entry(tb, val, state, 'code', via)
                     return
             elif mnem == 'JMP' and mode == 'ind':
-                tb = self.resolve(val, bank, state)
+                tb = self.resolve_at(addr, val, bank, state)
                 if tb is not None:
                     self.operand_target[(bank, addr)] = (tb, val)
                     self.add_data_label(tb, val, via)
@@ -422,7 +450,7 @@ class Tracer:
                 if mnem in WRITES or mnem in RMW:
                     pass                      # mapper register write
                 else:
-                    tb = self.resolve(val, bank, state)
+                    tb = self.resolve_at(addr, val, bank, state)
                     if tb is not None:
                         self.operand_target[(bank, addr)] = (tb, val)
                         self.add_data_label(tb, val, via)
@@ -591,11 +619,48 @@ class Tracer:
             else:
                 items[la] = ('lo', ttb, target, adjust)
                 items[ha] = ('hi', ttb, target, adjust)
+            self.item_table[(tb, la)] = key
+            self.item_table[(tb, ha)] = key
             for x in ((la, la + 1) if step == 2 else (la, ha)):
                 cls[x - base] = DATA
         self.code_tables[key] = len(entries)
         for la, ha, ttb, target in entries:
             self.add_entry(ttb, target, state, 'code', (tb, la, 'table'))
+
+    def trim_table(self, bank, addr):
+        """Code runs into a code table found by reading entries until they
+        stopped looking like code: the table really ends before `addr`. Drop
+        that entry and the ones after it. False if `addr` isn't in such a table."""
+        key = self.item_table.get((bank, addr))
+        if key is None or key[0] != bank:
+            return False
+        lo = key[1]
+        entries = sorted(a for (b, a), k in self.item_table.items() if k == key)
+        items = self.items[bank]
+        if items.get(lo, ('word',))[0] == 'word':
+            cut = [a for a in entries if a >= addr - 1 and a >= lo]
+            cut = [a for a in cut if (a - lo) % 2 == 0 and a + 1 >= addr]
+            drop = set()
+            for a in cut:
+                drop |= {a, a + 1}
+        else:
+            # split table: entry i has its low byte at lo+i and high at hi+i
+            his = [a for a in entries if items[a][0] == 'hi']
+            los = [a for a in entries if items[a][0] == 'lo']
+            if not his or not los:
+                return False
+            hi = min(his)
+            i = min(addr - lo if addr < hi else addr - hi, len(los))
+            drop = {lo + k for k in range(i, len(los))} | {hi + k for k in range(i, len(his))}
+        for a in drop:
+            if a in items:
+                del items[a]
+            self.item_table.pop((bank, a), None)
+            o = a - self.base[bank]
+            if self.cls[bank][o] == DATA:
+                self.cls[bank][o] = UNK
+        self.trimmed.append((bank, lo, addr))
+        return (bank, addr) not in self.item_table
 
     def inline_table(self, bank, addr, state):
         """Words after a JSR to the dispatch routine."""
@@ -914,10 +979,18 @@ def main():
     ap.add_argument('outdir')
     ap.add_argument('--report')
     ap.add_argument('--readme', help='update the progress section of this README')
+    ap.add_argument('--cdl', help='code/data log facts (info/cdl.txt)')
     args = ap.parse_args()
     rom = open(args.rom, 'rb').read()
     prg = rom[16:16 + NBANKS * BANK_SIZE]
     cfg = Config(args.config)
+    if args.cdl and os.path.exists(args.cdl):
+        cfg.load_cdl(args.cdl)
+        for b, wins in cfg.cdl_windows.items():
+            want = FIXED.get(b, cfg.base.get(b))
+            if want not in wins:
+                sys.exit(f'{args.cdl}: bank {b} ran from {wins}, but {args.config} puts it at '
+                         f'{want:04X}')
     for b in range(NBANKS):
         if b not in cfg.base and b not in FIXED:
             sys.exit(f'bank {b} has no base address in {args.config}')
@@ -928,6 +1001,8 @@ def main():
         t.add_entry(63, vec(o), {}, 'sub')
     for b, a in cfg.entries:
         t.add_entry(b, a, {}, 'sub')
+    for b, a in cfg.cdl_entries:
+        t.add_entry(b, a, {}, 'code')
     t.run()
     t.discover()
     w = Writer(t, cfg, prg)
