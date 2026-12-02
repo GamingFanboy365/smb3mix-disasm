@@ -365,8 +365,9 @@ dat_27_A94D:
 dat_27_A95B:
 	.byte $22, $22, $22, $22, $22, $22, $21, $21, $21, $21, $21, $21, $21, $21
 dat_27_A969:
-	.byte $C6, $DE, $CB, $DB, $D3, $FE, $F0, $FE, $B2, $DB, $D4, $D0, $CB, $EA, $FF, $C3
-	.byte $B7, $B4, $FE, $B4, $BD, $B3, $FF
+	.byte $C6, $DE, $CB, $DB, $D3, $FE, $F0, $FE, $B2, $DB, $D4, $D0, $CB, $EA, $FF
+dat_27_A978:
+	.byte $C3, $B7, $B4, $FE, $B4, $BD, $B3, $FF
 sub_27_A980:
 	LDA World_Current
 	ASL A
@@ -433,9 +434,9 @@ loc_27_A9F7:
 	LDY #$00
 	LDA $0787
 	BEQ loc_27_AA0C
-	LDA #$78
+	LDA #<dat_27_A978
 	STA Temp_00
-	LDA #$A9
+	LDA #>dat_27_A978
 	STA Temp_01
 	LDA #$CC
 	STA Temp_03
@@ -758,6 +759,7 @@ Palettes_TS15:
 	.byte $FF, $16, $36, $0C, $FF, $0C, $30, $16, $FF, $0C, $30, $2A, $FF, $0C, $36, $27
 	.byte $FF, $16, $36, $0C, $FF, $0F, $0F, $0F, $FF, $0F, $0F, $0F, $FF, $0F, $0F, $0F
 	.byte $FF, $16, $36, $0F, $FF, $07, $30, $16, $FF, $0F, $36, $16, $FF, $1A, $30, $27
+dat_27_B78D:
 	.byte $FF, $17, $36, $0F, $FF, $17, $36, $0F, $FF, $17, $36, $0F, $FF, $17, $36, $0F
 Tileset_Palettes:
 	.word Palettes_TS0
@@ -842,9 +844,9 @@ loc_27_B848:
 	LDA $0787
 	BEQ loc_27_B86C
 	BMI loc_27_B86C
-	LDA #$8D
+	LDA #<dat_27_B78D
 	STA Temp_00
-	LDA #$B7
+	LDA #>dat_27_B78D
 	STA Temp_01
 	LDY #$00
 loc_27_B86C:

@@ -90,6 +90,7 @@ class Config:
         self.table_bank = {}       # (bank, table entry addr) -> bank the entry points into
         self.wordtables = []       # (bank, addr, count, target bank) tables of data pointers
         self.offtables = []        # (bank, addr, count, base) words of offsets from base
+        self.ptrs = []             # (bank, addr, target bank) single data pointers
         self.immptrs = []          # (bank, lo insn, hi insn, target bank) pointers loaded as immediates
         self.chr_incbin = True
         self.xref = collections.defaultdict(set)   # (bank, insn) -> banks (code/data log)
@@ -165,6 +166,8 @@ class Config:
                     self.wordtables.append((int(w[1]), int(w[2], 16), int(w[3]), int(w[4])))
                 elif k == 'offtable':  # offtable BANK ADDR COUNT BASE: words of offsets from BASE (same bank)
                     self.offtables.append((int(w[1]), int(w[2], 16), int(w[3]), int(w[4], 16)))
+                elif k == 'ptr':  # ptr BANK ADDR TARGETBANK: a word at ADDR pointing into TARGETBANK
+                    self.ptrs.append((int(w[1]), int(w[2], 16), int(w[3])))
                 elif k == 'immptr':  # immptr BANK LOINSN HIINSN TARGETBANK: LDA #lo / LDA #hi make a pointer
                     self.immptrs.append((int(w[1]), int(w[2], 16), int(w[3], 16), int(w[4])))
                 elif k == 'tablebank':  # tablebank BANK ENTRYADDR TARGETBANK
@@ -206,6 +209,7 @@ class Tracer:
         self.corrected = []
         self.indexed_reads = set()                    # (bank, addr) read as table,X/Y
         self.imm_symbol = {}                          # (bank, insn) -> ('<'|'>', bank, addr)
+        self.imm_pairs = set()     # zero page pointers stored from immediates (see forward_pointer_uses)
         self.jsr_ptrs = []                            # pointer bytes set before a JSR
         self.discovered = []                          # entries found by discover()
         self.ptr_tables = set()                       # (bank, lo, hi, user bank) data pointer tables
@@ -301,6 +305,50 @@ class Tracer:
                 for x in ((la, la + 1) if step == 2 else (la, ha)):
                     self.cls[tb][x - base] = DATA
                 i += 1
+
+    def forward_pointer_uses(self, limit=48):
+        """A pointer stored from immediates and read through further on,
+        after paths join (where the tracer no longer knows its value): follow
+        the traced code from the store, without entering subroutines, until
+        the pointer is read through (then it's a pointer) or changed."""
+        for bank, start, zp, ls, hs, target, pages in sorted(self.imm_pairs):
+            if ls in self.imm_symbol or hs in self.imm_symbol:
+                continue
+            seen, todo, hit = set(), [(start, 0)], None
+            while todo and hit is None:
+                a, n = todo.pop()
+                if a in seen or n > limit or not self.in_bank(bank, a) or \
+                        self.cls[bank][a - self.base[bank]] != CODE:
+                    continue
+                seen.add(a)
+                d = self.decode(bank, a)
+                if d is None:
+                    continue
+                mnem, mode, size, val = d
+                if mode in ('izy', 'izx') and val == zp or mode == 'ind' and val == zp:
+                    hit = (bank, a, mnem)
+                    break
+                if mnem in WRITES | {'INC', 'DEC', 'ASL', 'LSR', 'ROL', 'ROR'} and \
+                        mode in ('zp', 'zpx') and val in (zp, zp + 1) or \
+                        mnem in ('JSR', 'RTS', 'RTI', 'BRK') or mode == 'ind':
+                    continue
+                nxt = a + size
+                if mode == 'rel':
+                    todo.append(((nxt + (val - 256 if val > 127 else val)) & 0xFFFF, n + 1))
+                    if mnem != 'BRA':
+                        todo.append((nxt, n + 1))
+                elif mnem == 'JMP':
+                    todo.append((val, n + 1))
+                else:
+                    todo.append((nxt, n + 1))
+            if hit is None:
+                continue
+            tb = self.resolve(target, bank, dict(pages))
+            if tb is None or (tb != bank and tb not in FIXED):
+                continue
+            self.add_data_label(tb, target, hit)
+            self.imm_symbol[ls] = ('<', tb, target)
+            self.imm_symbol[hs] = ('>', tb, target)
 
     def pointer_use(self, bank, zp, st, via):
         """An instruction reads through the pointer at zp: if both its bytes
@@ -570,6 +618,14 @@ class Tracer:
             recent.append((addr, mnem, mode, val))
             if mode in ('izy', 'izx') or (mode == 'ind' and val < 0xFF):
                 self.pointer_use(bank, val, state, via)
+            if mnem in ('STA', 'STX', 'STY') and mode == 'zp':
+                for z in (val - 1, val):
+                    lo, hi = state.get(('mem', z)), state.get(('mem', z + 1))
+                    ls, hs = state.get(('memsrc', z)), state.get(('memsrc', z + 1))
+                    if None not in (lo, hi, ls, hs) and (lo | hi << 8) >= 0x8000:
+                        self.imm_pairs.add((bank, nxt, z, ls, hs, lo | hi << 8,
+                                            tuple(sorted((k, v) for k, v in state.items()
+                                                         if isinstance(k, tuple) and k[0] in ('page', 'pagevar')))))
 
             if mode == 'rel':
                 target = (nxt + (val - 256 if val > 127 else val)) & 0xFFFF
@@ -1232,7 +1288,8 @@ def progress(t, cfg, prg, writer):
     named = sum(1 for (b, a) in writer.names if (b, a) in cfg.names and a in t.labels.get(b, {}))
     named_ram = len(cfg.ram)
     return dict(mapped=mapped, total=NBANKS * BANK_SIZE, code=code, free=free, tables=tables,
-                labels=total_labels, named=named, ram_named=named_ram, per_bank=per_bank)
+                labels=total_labels, named=named, ram_named=named_ram, per_bank=per_bank,
+                known=known_all)
 
 
 def update_readme(path, p):
@@ -1535,6 +1592,7 @@ def main():
             t.run()
     t.discover()
     t.resolve_jsr_pointers()
+    t.forward_pointer_uses()
     t.type_pointer_tables()
     for b, a, n, basea in cfg.offtables:
         t.add_data_label(b, basea, (b, a, 'base'))
@@ -1543,6 +1601,10 @@ def main():
             t.add_data_label(b, target, (b, a, 'off'))
             t.items[b][a + 2 * i] = ('word', b, target, (b, basea))
         cfg.data.append((b, a, a + 2 * n - 1, 'word'))
+    for b, a, tb in cfg.ptrs:
+        target = t.byte(b, a) | t.byte(b, a + 1) << 8
+        t.add_data_label(tb, target, (b, a, 'ptr'))
+        t.items[b][a] = ('word', tb, target, 0)
     for b, lo, hi, tb in cfg.immptrs:
         assert t.byte(b, lo) == t.byte(b, hi) == 0xA9, (b, hex(lo))
         target = t.byte(b, lo + 1) | t.byte(b, hi + 1) << 8
@@ -1578,8 +1640,9 @@ def main():
             f.write('\n; ROM addresses whose bank varies (the same layout in several banks)\n')
             for a, n in sorted(cfg.romconst.items()):
                 f.write(f'{n:<24}= ${a:04X}\n')
+    prog = progress(t, cfg, prg, w)
     if args.readme:
-        update_readme(args.readme, progress(t, cfg, prg, w))
+        update_readme(args.readme, prog)
     if args.report:
         with open(args.report, 'w') as f:
             tot_code = 0
@@ -1602,6 +1665,22 @@ def main():
             f.write('\nunresolved cross-window references (from bank, target): count\n')
             for (b, a), n in sorted(t.unresolved.items(), key=lambda kv: (kv[0][0], str(kv[0][1]))):
                 f.write(f'  {b:2d} {a if isinstance(a, str) else h4(a)}: {n}\n')
+            f.write('\nunmapped runs of 8 bytes or more, largest first (bank, start-end: bytes):\n')
+            runs = []
+            for b, known in enumerate(prog['known']):
+                i = 0
+                while i < BANK_SIZE:
+                    if known[i]:
+                        i += 1
+                        continue
+                    j = i
+                    while j < BANK_SIZE and not known[j]:
+                        j += 1
+                    if j - i >= 8:
+                        runs.append((j - i, b, t.base[b] + i, t.base[b] + j - 1))
+                    i = j
+            for n, b, s0, e0 in sorted(runs, key=lambda r: (-r[0], r[1], r[2])):
+                f.write(f'  {b:2d} {s0:04X}-{e0:04X}: {n}\n')
             f.write('\nfar calls:\n')
             for c in t.farcalls:
                 f.write(f'  bank {c[0]} {c[1]:04X}: maps bank {c[2]}, calls {c[3]:04X} in bank {c[4]}\n')

@@ -1873,13 +1873,13 @@ dat_00_D128:
 	.word loc_00_D15C
 	.word loc_00_D148
 loc_00_D13C:
-	JSR sub_00_D6EE
+	JSR Object_RunByType
 	JMP loc_00_D177
 loc_00_D142:
-	JSR sub_00_D6DC
+	JSR Object_RunMain
 	JMP loc_00_D177
 loc_00_D148:
-	JMP sub_00_D6DC
+	JMP Object_RunMain
 loc_00_D14B:
 	JSR sub_04_A1B0
 	JMP loc_00_D177
@@ -2602,9 +2602,10 @@ loc_00_D6D4:
 	RTS
 loc_00_D6D5:
 	LDA $CE
-	BEQ sub_00_D6DC
-	JMP sub_00_D6EE
-sub_00_D6DC:
+	BEQ Object_RunMain
+	JMP Object_RunByType
+; Runs the object's main routine from its group bank's ObjGroup_Main table.
+Object_RunMain:
 	LDA Object_GroupIndex
 	ASL A
 	TAY
@@ -2613,19 +2614,33 @@ sub_00_D6DC:
 	LDA ObjGroup_Main+1,Y
 	STA Temp_01
 	JMP (Temp_00)
-sub_00_D6EE:
+; While $CE is set: runs a routine chosen by the object's type (low nibble of ObjGroup_Attr3).
+Object_RunByType:
 	LDY Object_GroupIndex
 	LDA ObjGroup_Attr3,Y
 	AND #$0F
 	JSR JumpTable_Dispatch
 dat_00_D6F9:
-	.byte $7B, $A6, $B5, $D7, $E6, $D7, $D0, $AD, $6D, $D5, $17, $D7, $1A, $D8, $6D, $D5
-	.byte $00, $00, $6D, $D5, $BE, $D7, $6D, $BD, $6D, $D5, $00, $00, $65, $AF
+	.word loc_02_A67B
+	.word sub_00_D7B5
+	.word sub_00_D7E6
+	.word loc_02_ADD0
+	.word Object_DoNothing
+	.word loc_00_D717
+	.word loc_00_D81A
+	.word Object_DoNothing
+	.word $0000
+	.word Object_DoNothing
+	.word sub_00_D7BE
+	.word sub_02_BD6D
+	.word Object_DoNothing
+	.word $0000
+	.word loc_02_AF65
 loc_00_D717:
 	LDA Objects_State,X
 	CMP #$02
 	BNE loc_00_D721
-	JMP sub_00_D6DC
+	JMP Object_RunMain
 loc_00_D721:
 	RTS
 sub_00_D722:
@@ -2769,6 +2784,7 @@ loc_00_D80D:
 	JSR sub_00_D84E
 	LDX $CD
 	RTS
+loc_00_D81A:
 	JSR sub_00_D757
 	LDX $CD
 	LDA Objects_Frame,X

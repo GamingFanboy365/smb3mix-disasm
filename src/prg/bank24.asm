@@ -1680,16 +1680,26 @@ loc_24_AE88:
 	DEX
 	DEX
 	RTS
-dat_24_AEEA:
-	.byte $11
-dat_24_AEEB:
-	.byte $AB
-dat_24_AEEC:
+Ending_SceneLevels:
+	.word Area_45_AB11_Layout
 	.byte $0F
-dat_24_AEED:
-	.byte $A6, $36, $B9, $8E, $DA, $26, $B0, $87, $40, $BF, $AF, $89, $84, $71, $BB, $81
-	.byte $84, $84, $B2, $01, $62, $22, $AB, $84, $84, $82, $A5, $81, $40, $DB, $B3, $82
-	.byte $00
+	.byte $A6
+	.word Lvl_W7_03_Layout
+	.byte $8E, $DA
+	.word Lvl_W6_01_Layout
+	.byte $87, $40
+	.word Lvl_W5_03_Layout
+	.byte $89, $84
+	.word Lvl_W4_01_Layout
+	.byte $81, $84
+	.word Lvl_W3_06_Layout
+	.byte $01, $62
+	.word Lvl_W2_00_Layout
+	.byte $84, $84
+	.word Lvl_W1_00_Layout
+	.byte $81, $40
+	.word Area_21_B3DB_Layout
+	.byte $82, $00
 Ending_Text:
 	.byte $B0, $DD, $D3, $FE, $CC, $DE, $FE, $CD, $D7, $D4, $FE, $DF, $CB, $D8, $DD, $D2
 	.byte $D4, $CC, $CC, $FE, $81, $D0, $CC, $FE, $CC, $D0, $CF, $D4, $D3, $00, $D0, $DD
@@ -1746,7 +1756,7 @@ Ending_TextOffsets:
 	.word dat_24_B08B - Ending_Text
 	.word dat_24_B0DE - Ending_Text
 	.word dat_24_B117 - Ending_Text
-Ending_TextLast:
+Ending_WorldNames:
 	.byte $C6, $BE, $C1, $BB, $B3, $FE, $F1, $00, $BC, $CE, $CC, $D7, $CB, $DE, $DE, $DC
 	.byte $FE, $BA, $D8, $DD, $D6, $D3, $DE, $DC, $FF, $C6, $BE, $C1, $BB, $B3, $FE, $F2
 	.byte $00, $FE, $FE, $FE, $FE, $FE, $C2, $CE, $D1, $D2, $DE, $DD, $FE, $FE, $FE, $FE
@@ -1792,15 +1802,15 @@ loc_24_B24E:
 	JMP loc_24_B84B
 loc_24_B256:
 	JSR sub_24_B244
-	LDA dat_24_AEEA,Y
+	LDA Ending_SceneLevels,Y
 	STA Level_LayoutPtr
-	LDA dat_24_AEEB,Y
+	LDA Ending_SceneLevels+1,Y
 	STA Level_LayoutPtr+1
-	LDA #$08
+	LDA #<Objects_C008
 	STA Level_ObjectsPtr
-	LDA #$C0
+	LDA #>Objects_C008
 	STA Level_ObjectsPtr+1
-	LDA dat_24_AEEC,Y
+	LDA Ending_SceneLevels+2,Y
 	AND #$7F
 	STA Level_Tileset
 	LDX Player_Current
@@ -1808,13 +1818,13 @@ loc_24_B256:
 	TAX
 	LDA #$80
 	STA $7962,X
-	LDA dat_24_AEED,Y
+	LDA Ending_SceneLevels+3,Y
 	LSR A
 	LSR A
 	LSR A
 	LSR A
 	STA $7963,X
-	LDA dat_24_AEEC,Y
+	LDA Ending_SceneLevels+2,Y
 	AND #$80
 	ASL A
 	ROL A
@@ -1857,7 +1867,7 @@ loc_24_B2CD:
 	SBC #$00
 	STA Scroll_XHi
 	PHA
-	LDA dat_24_AEED,Y
+	LDA Ending_SceneLevels+3,Y
 	AND #$0F
 	STA Temp_00
 	PLA
@@ -1885,9 +1895,9 @@ loc_24_B31D:
 Ending_TextPointer:
 	LDA $0787
 	BPL loc_24_B32F
-	LDA #<Ending_TextLast
+	LDA #<Ending_WorldNames
 	STA Temp_00
-	LDA #>Ending_TextLast
+	LDA #>Ending_WorldNames
 	STA Temp_01
 	BNE loc_24_B346
 loc_24_B32F:

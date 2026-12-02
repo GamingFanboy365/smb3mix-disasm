@@ -1038,22 +1038,143 @@ loc_14_CC12:
 	DEC Temp_03
 	BPL loc_14_CC0B
 	RTS
-	.byte $A2, $00, $F0, $0E, $84, $81, $86, $82, $87, $83, $92, $8F, $91, $8D, $8B, $8C
-	.byte $A2, $01, $86, $02, $A5, $63, $85, $00, $A5, $64, $85, $01, $AD, $06, $07, $29
-	.byte $0F, $85, $03, $AC, $00, $07, $A6, $02, $BD, $48, $CC, $91, $63, $98, $18, $69
-	.byte $10, $A8, $A5, $64, $69, $00, $85, $64, $B1, $63, $DD, $52, $CC, $D0, $08, $BD
-	.byte $4A, $CC, $91, $63, $4C, $71, $CC, $98, $38, $E9, $10, $A8, $A5, $64, $E9, $00
-	.byte $85, $64, $BD, $4C, $CC, $91, $63, $A5, $00, $85, $63, $A5, $01, $85, $64, $AC
-	.byte $00, $07, $C8, $98, $29, $0F, $D0, $17, $A5, $63, $18, $69, $B0, $85, $63, $85
-	.byte $00, $A5, $64, $69, $01, $85, $64, $85, $01, $AD, $00, $07, $29, $F0, $A8, $8C
-	.byte $00, $07, $BD, $4E, $CC, $91, $63, $98, $18, $69, $10, $A8, $A5, $64, $69, $00
-	.byte $85, $64, $B1, $63, $DD, $52, $CC, $D0, $08, $BD, $50, $CC, $91, $63, $4C, $CB
-	.byte $CC, $C6, $03, $30, $33, $A5, $00, $85, $63, $A5, $01, $85, $64, $A2, $02, $AC
-	.byte $00, $07, $C8, $98, $29, $0F, $D0, $17, $A5, $63, $18, $69, $B0, $85, $63, $85
-	.byte $00, $A5, $64, $69, $01, $85, $64, $85, $01, $AD, $00, $07, $29, $F0, $A8, $CA
-	.byte $10, $E0, $8C, $00, $07, $4C, $6A, $CC, $60, $A5
-dat_14_CD1E:
-	.byte $63, $85, $00, $A5, $64, $85, $01, $AC, $00, $07, $AD, $06, $07, $29, $0F, $AA
+loc_14_CC44:
+	LDX #$00
+	BEQ loc_14_CC56
+dat_14_CC48:
+	.byte $84, $81
+dat_14_CC4A:
+	.byte $86, $82
+dat_14_CC4C:
+	.byte $87, $83
+dat_14_CC4E:
+	.byte $92, $8F
+dat_14_CC50:
+	.byte $91, $8D
+dat_14_CC52:
+	.byte $8B, $8C
+loc_14_CC54:
+	LDX #$01
+loc_14_CC56:
+	STX Temp_02
+	LDA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	STA Temp_01
+	LDA $0706
+	AND #$0F
+	STA Temp_03
+	LDY TileMem_Offset
+loc_14_CC6A:
+	LDX Temp_02
+	LDA dat_14_CC48,X
+	STA (TileMem_Ptr),Y
+loc_14_CC71:
+	TYA
+	CLC
+	ADC #$10
+	TAY
+	LDA TileMem_Ptr+1
+	ADC #$00
+	STA TileMem_Ptr+1
+	LDA (TileMem_Ptr),Y
+	CMP dat_14_CC52,X
+	BNE loc_14_CC8B
+	LDA dat_14_CC4A,X
+	STA (TileMem_Ptr),Y
+	JMP loc_14_CC71
+loc_14_CC8B:
+	TYA
+	SEC
+	SBC #$10
+	TAY
+	LDA TileMem_Ptr+1
+	SBC #$00
+	STA TileMem_Ptr+1
+	LDA dat_14_CC4C,X
+	STA (TileMem_Ptr),Y
+	LDA Temp_00
+	STA TileMem_Ptr
+	LDA Temp_01
+	STA TileMem_Ptr+1
+	LDY TileMem_Offset
+	INY
+	TYA
+	AND #$0F
+	BNE loc_14_CCC3
+	LDA TileMem_Ptr
+	CLC
+	ADC #$B0
+	STA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	ADC #$01
+	STA TileMem_Ptr+1
+	STA Temp_01
+	LDA TileMem_Offset
+	AND #$F0
+	TAY
+loc_14_CCC3:
+	STY TileMem_Offset
+	LDA dat_14_CC4E,X
+	STA (TileMem_Ptr),Y
+loc_14_CCCB:
+	TYA
+	CLC
+	ADC #$10
+	TAY
+	LDA TileMem_Ptr+1
+	ADC #$00
+	STA TileMem_Ptr+1
+	LDA (TileMem_Ptr),Y
+	CMP dat_14_CC52,X
+	BNE loc_14_CCE5
+	LDA dat_14_CC50,X
+	STA (TileMem_Ptr),Y
+	JMP loc_14_CCCB
+loc_14_CCE5:
+	DEC Temp_03
+	BMI loc_14_CD1C
+	LDA Temp_00
+	STA TileMem_Ptr
+	LDA Temp_01
+	STA TileMem_Ptr+1
+	LDX #$02
+	LDY TileMem_Offset
+loc_14_CCF6:
+	INY
+	TYA
+	AND #$0F
+	BNE loc_14_CD13
+	LDA TileMem_Ptr
+	CLC
+	ADC #$B0
+	STA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	ADC #$01
+	STA TileMem_Ptr+1
+	STA Temp_01
+	LDA TileMem_Offset
+	AND #$F0
+	TAY
+loc_14_CD13:
+	DEX
+	BPL loc_14_CCF6
+	STY TileMem_Offset
+	JMP loc_14_CC6A
+loc_14_CD1C:
+	RTS
+loc_14_CD1D:
+dat_14_CD1E = * + 1
+	LDA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	STA Temp_01
+	LDY TileMem_Offset
+	LDA $0706
+	AND #$0F
+	TAX
 loc_14_CD2E:
 	LDA #$AA
 	STA (TileMem_Ptr),Y

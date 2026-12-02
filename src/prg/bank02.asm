@@ -642,6 +642,7 @@ loc_02_A672:
 	LDA Frame_Counter
 	LSR A
 	ROL Objects_Frame,X
+loc_02_A67B:
 	JSR sub_00_DF41
 	BNE loc_02_A6AA
 	JSR sub_00_D722
@@ -1595,6 +1596,7 @@ loc_02_ADC7:
 	JSR sub_02_AA74
 	JSR sub_00_D2DC
 	JSR sub_00_D5B6
+loc_02_ADD0:
 	JSR sub_00_D757
 	LDA Temp_02
 	BPL loc_02_ADE6
@@ -1801,6 +1803,7 @@ loc_02_AF4F:
 	JSR sub_00_DA2A
 loc_02_AF62:
 	JSR sub_00_D5B6
+loc_02_AF65:
 	JSR sub_00_D757
 	LDX $CD
 	LDA Objects_ID,X
