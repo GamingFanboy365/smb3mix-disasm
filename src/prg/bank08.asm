@@ -13,8 +13,11 @@ dat_08_A023:
 dat_08_A02F:
 	.byte $32, $33, $05, $31
 dat_08_A033:
-	.byte $41, $30, $34, $35, $36, $34, $35, $36, $46, $47, $48, $46, $47, $48, $3C, $3D
-	.byte $34, $3D, $46, $46, $49, $49
+	.byte $41, $30
+dat_08_A035:
+	.byte $34, $35, $36, $34, $35, $36, $46, $47, $48, $46, $47, $48
+dat_08_A041:
+	.byte $3C, $3D, $34, $3D, $46, $46, $49, $49
 dat_08_A049:
 	.byte $03, $04, $03, $05, $03, $09, $04, $09, $05, $09
 dat_08_A053:
@@ -926,7 +929,10 @@ loc_08_A7DE:
 	PLA
 	LDA #$00
 	RTS
-	.byte $20, $DD, $A9, $20, $50, $AB, $20, $B8, $AB
+loc_08_A7E2:
+	JSR sub_08_A9DD
+	JSR sub_08_AB50
+	JSR sub_08_ABB8
 	JMP sub_08_AC12
 loc_08_A7EE:
 	JSR sub_08_A91F
@@ -939,7 +945,10 @@ loc_08_A7FA:
 	JSR sub_08_AD74
 	JSR sub_08_ADE9
 	JMP sub_08_AC12
-	.byte $AD, $6D, $05, $D0, $D4, $20, $DD, $A9, $20, $50, $AB, $20, $B8, $AB
+	.byte $AD, $6D, $05, $D0, $D4
+	JSR sub_08_A9DD
+	JSR sub_08_AB50
+	JSR sub_08_ABB8
 	JSR sub_08_ADE9
 	JMP sub_08_AC12
 	JSR sub_08_A91F
@@ -969,7 +978,9 @@ loc_08_A7FA:
 	JSR sub_08_AA1A
 	JSR sub_08_ACF3
 	JMP sub_08_AC12
-	.byte $20, $DD, $A9, $20, $50, $AB, $20, $B8, $AB
+	JSR sub_08_A9DD
+	JSR sub_08_AB50
+	JSR sub_08_ABB8
 	JMP sub_08_AC12
 dat_08_A914:
 	.byte $00, $16, $15, $14, $13, $12, $11, $10, $0F, $0E, $0D
@@ -1029,12 +1040,12 @@ loc_08_A973:
 	TAY
 loc_08_A979:
 	BIT Pad_HeldNow
-	BVC loc_08_A981
+	BVC sub_08_A981
 	INY
 	INY
 	INY
 	INY
-loc_08_A981:
+sub_08_A981:
 	LDA Pad_HeldNow
 	AND #$03
 	BNE loc_08_A993
@@ -1087,10 +1098,41 @@ loc_08_A9D0:
 	STA $BD
 loc_08_A9DC:
 	RTS
-	.byte $A0, $38, $A9, $08, $85, $0D, $A5, $D8, $F0, $08, $A9, $18, $85, $0D, $C8, $C8
-	.byte $C8, $C8, $A5, $D8, $48, $A9, $00, $85, $D8, $20, $81, $A9, $AD, $D1, $03, $F0
-	.byte $12, $A5, $BD, $C9, $06, $30, $04, $A9, $06, $D0, $06, $C9, $FA, $10, $04, $A9
-	.byte $FA, $85, $BD, $68, $85, $D8, $60
+sub_08_A9DD:
+	LDY #$38
+	LDA #$08
+	STA $0D
+	LDA $D8
+	BEQ loc_08_A9EF
+	LDA #$18
+	STA $0D
+	INY
+	INY
+	INY
+	INY
+loc_08_A9EF:
+	LDA $D8
+	PHA
+	LDA #$00
+	STA $D8
+	JSR sub_08_A981
+	LDA $03D1
+	BEQ loc_08_AA10
+	LDA $BD
+	CMP #$06
+	BMI loc_08_AA08
+	LDA #$06
+	BNE loc_08_AA0E
+loc_08_AA08:
+	CMP #$FA
+	BPL loc_08_AA10
+	LDA #$FA
+loc_08_AA0E:
+	STA $BD
+loc_08_AA10:
+	PLA
+	STA $D8
+	RTS
 dat_08_AA14:
 	.byte $D0, $CE, $CC, $CA, $CA, $CA
 sub_08_AA1A:
@@ -1257,19 +1299,129 @@ sub_08_AB3D:
 	LDA #$08
 loc_08_AB47:
 	RTS
-	.byte $E0, $F6, $A0, $E2, $20, $0A, $60, $1E, $A5, $18, $10, $31, $AD, $F1, $04, $09
-	.byte $04, $8D, $F1, $04, $AD, $D1, $03, $F0, $0A, $A0, $01, $A5, $D8, $D0, $0B, $A0
-	.byte $03, $D0, $07, $A5, $17, $29, $0C, $4A, $4A, $A8, $A5, $D8, $D0, $07, $B9, $48
-	.byte $AB, $85, $D8, $D0, $06, $A5, $CF, $38, $F9, $4C, $AB, $85, $CF, $A5, $D8, $F0
-	.byte $2E, $A5, $CF, $30, $06, $A5, $15, $29, $02, $D0, $02, $E6, $CF, $A0, $20, $A5
-	.byte $CF, $10, $13, $AC, $37, $05, $10, $0C, $AC, $B4, $00, $C0, $F8, $B0, $05, $18
-	.byte $69, $10, $85, $CF, $A0, $E0, $18, $69, $20, $C9, $40, $90, $02, $84, $CF, $60
-	.byte $A5, $D8, $F0, $39, $A5, $18, $10, $13, $AD, $6C, $05, $D0, $0B, $A9, $00, $8D
-	.byte $6C, $05, $8D, $75, $05, $8D, $6A, $05, $EE, $6C, $05, $AD, $6C, $05, $D0, $1E
-	.byte $A5, $BD, $D0, $0A, $A5, $15, $29, $30, $4A, $4A, $4A, $4A, $85, $EC, $A4, $EC
-	.byte $A5, $ED, $D0, $04, $C8, $C8, $C8, $C8, $B9, $41, $A0, $85, $EE, $60, $AD, $75
-	.byte $05, $C9, $06, $90, $07, $CE, $6C, $05, $D0, $C3, $A9, $05, $A4, $ED, $D0, $03
-	.byte $18, $69, $06, $A8, $B9, $35, $A0, $85, $EE, $60
+dat_08_AB48:
+	.byte $E0, $F6, $A0, $E2
+dat_08_AB4C:
+	.byte $20, $0A, $60, $1E
+sub_08_AB50:
+	LDA Pad_PressedNow
+	BPL loc_08_AB85
+	LDA $04F1
+	ORA #$04
+	STA $04F1
+	LDA $03D1
+	BEQ loc_08_AB6B
+	LDY #$01
+	LDA $D8
+	BNE loc_08_AB72
+	LDY #$03
+	BNE loc_08_AB72
+loc_08_AB6B:
+	LDA Pad_HeldNow
+	AND #$0C
+	LSR A
+	LSR A
+	TAY
+loc_08_AB72:
+	LDA $D8
+	BNE loc_08_AB7D
+	LDA dat_08_AB48,Y
+	STA $D8
+	BNE loc_08_AB83
+loc_08_AB7D:
+	LDA $CF
+	SEC
+	SBC dat_08_AB4C,Y
+loc_08_AB83:
+	STA $CF
+loc_08_AB85:
+	LDA $D8
+	BEQ loc_08_ABB7
+	LDA $CF
+	BMI loc_08_AB93
+	LDA $15
+	AND #$02
+	BNE loc_08_AB95
+loc_08_AB93:
+	INC $CF
+loc_08_AB95:
+	LDY #$20
+	LDA $CF
+	BPL loc_08_ABAE
+	LDY $0537
+	BPL loc_08_ABAC
+	LDY a:DebugMenu_World
+	CPY #$F8
+	BCS loc_08_ABAC
+	CLC
+	ADC #$10
+	STA $CF
+loc_08_ABAC:
+	LDY #$E0
+loc_08_ABAE:
+	CLC
+	ADC #$20
+	CMP #$40
+	BCC loc_08_ABB7
+	STY $CF
+loc_08_ABB7:
+	RTS
+sub_08_ABB8:
+	LDA $D8
+	BEQ loc_08_ABF5
+	LDA Pad_PressedNow
+	BPL loc_08_ABD3
+	LDA $056C
+	BNE loc_08_ABD0
+loc_08_ABC5:
+	LDA #$00
+	STA $056C
+	STA $0575
+	STA $056A
+loc_08_ABD0:
+	INC $056C
+loc_08_ABD3:
+	LDA $056C
+	BNE loc_08_ABF6
+	LDA $BD
+	BNE loc_08_ABE6
+	LDA $15
+	AND #$30
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	STA $EC
+loc_08_ABE6:
+	LDY $EC
+	LDA $ED
+	BNE loc_08_ABF0
+	INY
+	INY
+	INY
+	INY
+loc_08_ABF0:
+	LDA dat_08_A041,Y
+	STA $EE
+loc_08_ABF5:
+	RTS
+loc_08_ABF6:
+	LDA $0575
+	CMP #$06
+	BCC loc_08_AC04
+	DEC $056C
+	BNE loc_08_ABC5
+	LDA #$05
+loc_08_AC04:
+	LDY $ED
+	BNE loc_08_AC0B
+	CLC
+	ADC #$06
+loc_08_AC0B:
+	TAY
+	LDA dat_08_A035,Y
+	STA $EE
+	RTS
 sub_08_AC12:
 	LDA $056D
 	BEQ loc_08_AC1A

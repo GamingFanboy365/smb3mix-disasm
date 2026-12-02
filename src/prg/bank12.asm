@@ -3,6 +3,7 @@
 
 .segment "PRG12"
 
+dat_12_A000:
 	.byte $12, $FE, $FF, $8C, $8C, $8C, $8C, $8C, $8C, $8C, $8C, $8C, $8C, $FF, $FF, $FF
 	.byte $FF, $FF, $FF, $8C, $8C, $8C, $8C, $8C, $8C, $8C, $8C, $8C, $8C
 	.res 20, $FF
@@ -18,9 +19,10 @@
 	.byte $AC, $BE, $BE, $BE, $BE, $FE, $47, $FE, $B1, $70, $72, $78, $46, $46, $21, $BE
 	.byte $3A, $BE, $47, $FE, $FE, $BE, $FE, $FF, $FE, $FE, $FE, $FE, $FE, $FE, $60, $90
 	.byte $21, $6C, $FF, $B6, $D0, $26, $FE, $26, $58, $12, $C4, $7A, $7A, $C4, $FF, $FF
-	.byte $B1, $B2, $FE, $B4, $FE, $BD, $FE, $FE, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $13
-	.byte $E1, $FF, $8E, $8E, $8E, $8E, $8E, $8E, $8E, $8E, $8E, $8E, $FF, $FF, $FF, $FF
-	.byte $FF, $FF, $88, $88, $88, $88, $88, $88, $88, $88, $88, $88
+	.byte $B1, $B2, $FE, $B4, $FE, $BD, $FE, $FE, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+dat_12_A100:
+	.byte $13, $E1, $FF, $8E, $8E, $8E, $8E, $8E, $8E, $8E, $8E, $8E, $8E, $FF, $FF, $FF
+	.byte $FF, $FF, $FF, $88, $88, $88, $88, $88, $88, $88, $88, $88, $88
 	.res 19, $FF
 	.byte $B0, $FE, $FF, $B3, $FE, $B5, $BD, $FE, $FE, $E1, $FE, $8A, $FE, $FB, $FF, $FF
 	.byte $A9, $D9, $FE, $CF, $FE, $E1, $FE, $E1, $FE, $E1, $E1, $5D, $FC, $FD, $CE, $CE
@@ -35,6 +37,7 @@
 	.byte $45, $3B, $BE, $BE, $8A, $FE, $BE, $FE, $FF, $FE, $E1, $FE, $E1, $FE, $E1, $61
 	.byte $91, $23, $6D, $FF, $B7, $D1, $27, $CE, $20, $59, $13, $C5, $7E, $47, $BB, $FF
 	.byte $B0, $FE, $FF, $B3, $FE, $B5, $BD, $FE, $FE, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+dat_12_A200:
 	.byte $14, $FE, $FF, $8D, $8D, $8D, $8D, $8D, $8D, $8D, $8D, $8D, $8D, $FF, $FF, $FF
 	.byte $FF, $FF, $FF, $8D, $8D, $8D, $8D, $8D, $8D, $8D, $8D, $8D, $8D
 	.res 19, $FF
@@ -51,6 +54,7 @@
 	.byte $41, $3C, $41, $25, $FE, $89, $BE, $FE, $FF, $FE, $FE, $C0, $FE, $C0, $C0, $62
 	.byte $92, $24, $6E, $FF, $B8, $D2, $28, $FE, $28, $5A, $14, $C6, $7B, $7B, $C6, $FF
 	.byte $B0, $FF, $FE, $B3, $B4, $FE, $FE, $ED, $FE, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+dat_12_A300:
 	.byte $15, $CD, $FF, $8F, $A4, $A5, $A6, $A7, $C8, $C9, $CA, $CB, $BF, $FF, $FF, $FF
 	.byte $FF, $FF, $FF, $8F, $A4, $A5, $A6, $A7, $C8, $C9, $CA, $CB, $BF
 	.res 19, $FF

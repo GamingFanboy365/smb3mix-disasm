@@ -2214,6 +2214,7 @@ loc_63_FECB:
 	JSR ReadPadBits
 loc_63_FECE:
 	LDA $00
+loc_63_FED0:
 	PHA
 	JSR ReadPadBits
 	PLA

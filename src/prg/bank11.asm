@@ -187,7 +187,7 @@ sub_11_A329:
 	.byte $00, $F0, $02, $FE, $F0, $00, $50, $70, $70, $70, $70, $70, $90, $90, $90, $00
 	.byte $00, $00, $00, $00, $00, $00, $00, $00, $40, $40, $40, $40, $40, $40, $80, $80
 	.byte $80
-loc_11_A35E:
+sub_11_A35E:
 	LDA #$00
 	STA $0597
 	LDA $8B
@@ -524,8 +524,13 @@ dat_11_A996:
 dat_11_A99A:
 	.byte $67, $EB, $6A, $65, $50, $5F, $5E, $E6, $69, $EC
 dat_11_A9A4:
-	.byte $60, $EE, $5A, $63, $41, $41, $5D, $E8, $59, $ED, $AD, $78, $79, $F0, $05, $EE
-	.byte $73, $79, $D0, $3B
+	.byte $60, $EE, $5A, $63, $41, $41, $5D, $E8, $59, $ED
+loc_11_A9AE:
+	LDA $7978
+	BEQ loc_11_A9B8
+	INC $7973
+	BNE loc_11_A9F3
+loc_11_A9B8:
 	JSR sub_10_D174
 	LDX #$03
 loc_11_A9BD:
@@ -842,9 +847,24 @@ loc_11_ABFF:
 	STA $0275
 	STA $0279
 	RTS
-	.byte $AD, $8B, $00, $D0, $4C, $AC, $D0, $D4, $B9, $4E, $7D, $29, $20, $D0, $3C, $AD
-	.byte $5F, $04, $48, $AD, $60, $04, $48, $AD, $D8, $7D, $F0, $27, $A9, $2E, $85, $67
-	.byte $A9, $D7, $85, $68, $A9, $0C
+loc_11_AC1E:
+	LDA a:$008B
+	BNE loc_11_AC6F
+	LDY dat_10_D4D0
+	LDA $7D4E,Y
+	AND #$20
+	BNE loc_11_AC69
+	LDA $045F
+	PHA
+	LDA $0460
+	PHA
+	LDA $7DD8
+	BEQ loc_11_AC61
+	LDA #$2E
+	STA FarCall_Target
+	LDA #$D7
+	STA FarCall_Target+1
+	LDA #$0C
 	JSR FarCall_MapA000
 	LDA $7C1B
 	BEQ loc_11_AC61
@@ -861,9 +881,11 @@ loc_11_AC61:
 	STA $0460
 	PLA
 	STA $045F
+loc_11_AC69:
 	INC $072B
 	JMP sub_10_CE86
-	.byte $20, $5E, $A3
+loc_11_AC6F:
+	JSR sub_11_A35E
 	JMP sub_10_CE86
 	.byte $AD, $2B, $07, $C9, $0D, $F0, $06, $C9, $09, $F0, $02, $D0, $27, $A9, $00, $85
 	.byte $20, $A9, $01, $A4, $8B, $C0, $86, $D0, $07, $A9, $08, $8D, $F3, $04, $A9, $00

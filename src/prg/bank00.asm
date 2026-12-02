@@ -1203,7 +1203,7 @@ dat_00_CC0E:
 	.byte $0A, $F6
 loc_00_CC10:
 	LDY $03CA
-	LDA dat_04_A120,Y
+	LDA $A120,Y
 	AND #$10
 	BEQ loc_00_CC27
 	LDA #$10
@@ -2128,7 +2128,7 @@ loc_00_D334:
 	LDA $0538
 	BNE loc_00_D34A
 	LDY $03CA
-	LDA dat_04_A0FC,Y
+	LDA $A0FC,Y
 	AND #$02
 	BEQ sub_00_D387
 	BNE loc_00_D374
@@ -2209,7 +2209,7 @@ loc_00_D3CF:
 	LDA $056B
 	BNE loc_00_D3E3
 	LDY $03CA
-	LDA dat_04_A120,Y
+	LDA $A120,Y
 	AND #$20
 	BEQ loc_00_D41E
 loc_00_D3E3:
@@ -2247,7 +2247,7 @@ loc_00_D41B:
 	JMP loc_00_D37E
 loc_00_D41E:
 	LDY $03CA
-	LDA dat_04_A0FC,Y
+	LDA $A0FC,Y
 	AND #$04
 	BNE loc_00_D46E
 	LDA $06E2,X
@@ -2301,7 +2301,7 @@ sub_00_D474:
 	ASL A
 	PHA
 	TAY
-	LDA dat_04_A091,Y
+	LDA $A091,Y
 	AND #$F4
 	CMP #$04
 	BNE loc_00_D4A1
@@ -2316,7 +2316,7 @@ loc_00_D4A4:
 	JSR sub_00_C464
 	PLA
 	TAY
-	LDA dat_04_A091,Y
+	LDA $A091,Y
 	AND #$F8
 	CMP #$08
 	BNE loc_00_D4C1
@@ -2326,7 +2326,7 @@ loc_00_D4A4:
 	JMP loc_00_D4DE
 loc_00_D4C1:
 	LDY $03CA
-	LDA dat_04_A0FC,Y
+	LDA $A0FC,Y
 	AND #$01
 	BEQ loc_00_D4E3
 	LDA $04F1
@@ -3264,9 +3264,9 @@ sub_00_DBB7:
 	LDA $03CA
 	ASL A
 	TAY
-	LDA dat_01_A090,Y
+	LDA $A090,Y
 	STA $00
-	LDA dat_01_A091,Y
+	LDA $A091,Y
 	STA $01
 	JMP ($0000)
 sub_00_DBCB:

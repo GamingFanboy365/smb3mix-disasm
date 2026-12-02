@@ -67,8 +67,15 @@
 	.byte $39, $1D, $3F, $39, $30, $3F, $33, $3E, $06, $E7, $CF, $CF, $CF, $FE, $FE, $FE
 	.byte $FE, $FE, $AB, $AB, $4A, $4B, $03, $43, $53, $36, $33, $37, $FF, $FF, $FF, $FF
 	.byte $FF, $FF, $53, $08, $E3, $08, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FE
-	.byte $FB, $FF, $14, $5A, $A8, $E2, $14, $5A, $A8, $E2, $A0, $06, $B1, $61, $29, $10
-	.byte $08, $A0, $00, $28, $D0, $4B
+	.byte $FB, $FF, $14, $5A, $A8, $E2, $14, $5A, $A8, $E2
+loc_21_A408:
+	LDY #$06
+	LDA (Level_LayoutPtr),Y
+	AND #$10
+	PHP
+	LDY #$00
+	PLP
+	BNE loc_21_A45F
 loc_21_A414:
 	LDA #$8C
 	JSR sub_62_9588
@@ -127,7 +134,14 @@ dat_21_A491:
 	.byte $25, $CE, $25, $CE, $25, $CE, $00, $00, $EE, $C6, $05, $A7, $2D, $A7, $2D, $A7
 	.byte $E7, $CB, $EC, $CE, $EC, $CE, $DF, $CA, $F1, $CA, $0B, $CB, $2B, $CB, $4D, $CB
 	.byte $7F, $CB, $5F, $A6, $15, $CF, $FD, $A7, $89, $DF, $E2, $A6, $19, $A8, $19, $A8
-	.byte $8E, $C9, $21, $CE, $A5, $0E, $29, $E0, $4A, $18, $6D, $06, $07, $AA
+	.byte $8E, $C9, $21, $CE
+loc_21_A515:
+	LDA $0E
+	AND #$E0
+	LSR A
+	CLC
+	ADC $0706
+	TAX
 	JSR JumpTable_Dispatch
 dat_21_A522:
 	.byte $1D, $C6, $78, $A7, $96, $A7, $68, $DD, $9E, $A7, $A6, $A7, $06, $C6, $E0, $A7

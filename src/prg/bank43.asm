@@ -1224,7 +1224,7 @@ loc_43_A9EE:
 loc_43_A9EF:
 	LDA $0541
 	BNE loc_43_AA14
-	JSR $DBCB
+	JSR sub_00_DBCB
 	SEC
 	RTS
 sub_43_A9F9:

@@ -62,6 +62,14 @@ screenshots (`FRAME shot file.png`) to see where the game is.
 Several runs into the same `build/cdl` prefix add up, and `cdl2info.py`
 merges any number of logs.
 
+Starting from the debug menu leaves the game in a state the normal game
+never reaches, and furb_cli shows the same results as nesemu.py: after
+Compl World, Mario cannot walk on the map; after World End, clearing or
+losing the stage leads to the next world's map, and a moment later the
+game runs off into RAM (nesemu.py stops: "executing RAM"; furb_cli shows
+the screen breaking up and the title screen coming back). So these are the
+game's own behaviour under the debug menu, not emulator faults.
+
 `tools/emu_scripts.py` writes the scripts in `info/emu/`. Most of them use
 the game's debug menu: on the title screen enter Up Up Down Down Left Right
 Left Right B A, press Start and hold A through the next screen. Its Compl
