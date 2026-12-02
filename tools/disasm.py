@@ -93,6 +93,7 @@ class Config:
         self.wordtables = []       # (bank, addr, count, target bank) tables of data pointers
         self.offtables = []        # (bank, addr, count, base) words of offsets from base
         self.ppustrings = []       # (bank, addr, count) tables of PPU update string pointers
+        self.splittables = []      # (bank, lo addr, hi addr, count, target bank) split data pointer tables
         self.ptrs = []             # (bank, addr, target bank) single data pointers
         self.immptrs = []          # (bank, lo insn, hi insn, target bank) pointers loaded as immediates
         self.chr_incbin = True
@@ -171,6 +172,8 @@ class Config:
                     self.offtables.append((int(w[1]), int(w[2], 16), int(w[3]), int(w[4], 16)))
                 elif k == 'ppustrings':  # ppustrings BANK ADDR COUNT: its entries are PPU update strings
                     self.ppustrings.append((int(w[1]), int(w[2], 16), int(w[3])))
+                elif k == 'splittable':  # splittable BANK LO HI COUNT TARGETBANK: low bytes at LO, high at HI
+                    self.splittables.append((int(w[1]), int(w[2], 16), int(w[3], 16), int(w[4]), int(w[5])))
                 elif k == 'ptr':  # ptr BANK ADDR TARGETBANK: a word at ADDR pointing into TARGETBANK
                     self.ptrs.append((int(w[1]), int(w[2], 16), int(w[3])))
                 elif k == 'immptr':  # immptr BANK LOINSN HIINSN TARGETBANK: LDA #lo / LDA (or ADC) #hi make a pointer
@@ -1620,6 +1623,14 @@ def main():
             t.add_data_label(b, target, (b, a, 'off'))
             t.items[b][a + 2 * i] = ('word', b, target, (b, basea))
         cfg.data.append((b, a, a + 2 * n - 1, 'word'))
+    for b, lo, hi, n, tb in cfg.splittables:
+        t.add_data_label(b, lo)
+        t.add_data_label(b, hi)
+        for i in range(n):
+            target = t.byte(b, lo + i) | t.byte(b, hi + i) << 8
+            t.add_data_label(tb, target, (b, lo, 'ptr'))
+            t.items[b][lo + i] = ('lo', tb, target, 0)
+            t.items[b][hi + i] = ('hi', tb, target, 0)
     for b, a, tb in cfg.ptrs:
         target = t.byte(b, a) | t.byte(b, a + 1) << 8
         t.add_data_label(tb, target, (b, a, 'ptr'))

@@ -2302,9 +2302,9 @@ loc_02_B32D:
 	CMP #$08
 	BCC loc_02_B36F
 	LDY $9A,X
-	LDA dat_02_B4D8,Y
+	LDA Message_PtrLo_B2,Y
 	STA $066F,X
-	LDA dat_02_B4DC,Y
+	LDA Message_PtrHi_B2,Y
 	STA $0677,X
 	LDA #$28
 	STA $070B
@@ -2315,32 +2315,44 @@ loc_02_B32D:
 	INC $7F,X
 loc_02_B36F:
 	RTS
+dat_02_B370:
 	.byte $FE, $C3, $D7, $D0, $DD, $DA, $FE, $8C, $DE, $CE, $EA, $FE, $FE, $FE, $FE, $FE
 	.byte $BF, $D4, $D0, $D2, $D4, $FE, $D7, $D0, $CC, $FE, $D0, $CD, $FE, $FE, $FE, $DB
 	.byte $D0, $CC, $CD, $FE, $CB, $D4, $CD, $CE, $CB, $DD, $D4, $D3, $FE, $FE, $CD, $DE
 	.byte $FE, $DE, $CE, $CB, $FE, $D5, $D0, $D8, $CB, $FE, $FE, $FE, $FE, $BC, $CE, $CC
 	.byte $D7, $CB, $DE, $DE, $DC, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $BA, $D8, $DD, $D6
-	.byte $D3, $DE, $DC, $EA, $FE, $FE, $FE, $FE, $FE, $FE, $BE, $DD, $D4, $FE, $CD, $DE
-	.byte $DE, $CD, $FE, $DE, $DD, $FE, $FE, $FE, $FE, $CD, $D7, $D8, $CC, $FE, $81, $D7
-	.byte $D8, $CC, $CD, $DB, $D4, $FE, $FE, $FE, $81, $D8, $DB, $DB, $FE, $CC, $D4, $DD
-	.byte $D3, $FE, $8C, $DE, $CE, $FE, $FE, $CD, $DE, $FE, $D0, $FE, $D5, $D0, $CB, $E5
-	.byte $D0, $81, $D0, $8C, $FE, $FE, $DB, $D0, $DD, $D3, $EA
-	.res 26, $FE
-	.byte $C3, $D7, $D4, $8C, $FE, $D7, $D0, $CF, $D4, $FE, $FE, $FE, $FE, $FE, $FE, $CD
-	.byte $D0, $DA, $D4, $DD, $FE, $8C, $DE, $CE, $CB, $FE, $FE, $FE, $FE, $FE, $CC, $DF
-	.byte $D4, $D2, $D8, $D0, $DB, $FE, $DE, $DD, $D4, $FE, $CD, $DE, $FE, $CD, $D7, $D4
-	.byte $FE, $D2, $D4, $DD, $CD, $D4, $CB, $FE, $DE, $D5, $FE, $FE, $CD, $D7, $D4, $FE
-	.byte $CE, $DD, $D8, $CF, $D4, $CB, $CC, $D4, $EA, $FE, $FE, $C6, $D4, $FE, $DC, $CE
-	.byte $CC, $CD, $FE, $D6, $DE, $EA, $FE, $FE, $FE, $FE, $C3, $D7, $D0, $DD, $DA, $FE
-	.byte $8C, $DE, $CE, $9A, $FE, $FE, $FE, $FE, $FE, $D7, $D4, $CB, $DE, $EA, $FE, $B1
-	.byte $CE, $CD, $FE, $FE, $FE, $FE, $FE, $FE, $DE, $CE, $CB, $FE, $BF, $CB, $D8, $DD
-	.byte $D2, $D4, $CC, $CC, $FE, $FE, $FE, $D8, $CC, $FE, $D8, $DD, $FE, $D0, $DD, $DE
-	.byte $CD, $D7, $D4, $CB, $FE, $FE, $D2, $D0, $CC, $CD, $DB, $D4, $EA
+	.byte $D3, $DE, $DC, $EA, $FE, $FE, $FE, $FE, $FE, $FE
+dat_02_B3CA:
+	.byte $BE, $DD, $D4, $FE, $CD, $DE, $DE, $CD, $FE, $DE, $DD, $FE, $FE, $FE, $FE, $CD
+	.byte $D7, $D8, $CC, $FE, $81, $D7, $D8, $CC, $CD, $DB, $D4, $FE, $FE, $FE, $81, $D8
+	.byte $DB, $DB, $FE, $CC, $D4, $DD, $D3, $FE, $8C, $DE, $CE, $FE, $FE, $CD, $DE, $FE
+	.byte $D0, $FE, $D5, $D0, $CB, $E5, $D0, $81, $D0, $8C, $FE, $FE, $DB, $D0, $DD, $D3
+	.byte $EA
+	.res 25, $FE
+dat_02_B424:
+	.byte $FE, $C3, $D7, $D4, $8C, $FE, $D7, $D0, $CF, $D4, $FE, $FE, $FE, $FE, $FE, $FE
+	.byte $CD, $D0, $DA, $D4, $DD, $FE, $8C, $DE, $CE, $CB, $FE, $FE, $FE, $FE, $FE, $CC
+	.byte $DF, $D4, $D2, $D8, $D0, $DB, $FE, $DE, $DD, $D4, $FE, $CD, $DE, $FE, $CD, $D7
+	.byte $D4, $FE, $D2, $D4, $DD, $CD, $D4, $CB, $FE, $DE, $D5, $FE, $FE, $CD, $D7, $D4
+	.byte $FE, $CE, $DD, $D8, $CF, $D4, $CB, $CC, $D4, $EA, $FE, $FE, $C6, $D4, $FE, $DC
+	.byte $CE, $CC, $CD, $FE, $D6, $DE, $EA, $FE, $FE, $FE
+dat_02_B47E:
+	.byte $FE, $C3, $D7, $D0, $DD, $DA, $FE, $8C, $DE, $CE, $9A, $FE, $FE, $FE, $FE, $FE
+	.byte $D7, $D4, $CB, $DE, $EA, $FE, $B1, $CE, $CD, $FE, $FE, $FE, $FE, $FE, $FE, $DE
+	.byte $CE, $CB, $FE, $BF, $CB, $D8, $DD, $D2, $D4, $CC, $CC, $FE, $FE, $FE, $D8, $CC
+	.byte $FE, $D8, $DD, $FE, $D0, $DD, $DE, $CD, $D7, $D4, $CB, $FE, $FE, $D2, $D0, $CC
+	.byte $CD, $DB, $D4, $EA
 	.res 22, $FE
-dat_02_B4D8:
-	.byte $CA, $70, $24, $7E
-dat_02_B4DC:
-	.byte $B3, $B3, $B4, $B4
+Message_PtrLo_B2:
+	.lobytes dat_02_B3CA
+	.lobytes dat_02_B370
+	.lobytes dat_02_B424
+	.lobytes dat_02_B47E
+Message_PtrHi_B2:
+	.hibytes dat_02_B3CA
+	.hibytes dat_02_B370
+	.hibytes dat_02_B424
+	.hibytes dat_02_B47E
 loc_02_B4E0:
 	LDA $0508,X
 	BNE loc_02_B557

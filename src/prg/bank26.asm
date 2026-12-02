@@ -110,7 +110,7 @@ loc_26_A125:
 	STA $0300
 	INC $03CD
 	RTS
-dat_26_A13C:
+StatusBar_Strings1:
 	.byte $2B, $00, $03, $FC, $A0, $A1, $2B, $03, $1B, $F0, $F0, $A1, $F0, $F0, $A1, $F0
 	.byte $F0, $A1, $F0, $F0, $A1, $F0, $F0, $A1, $F0, $F0, $A1, $F0, $F0, $A1, $F0, $F0
 	.byte $A1, $A1, $A1, $A1, $2B, $1E, $02, $A2, $FC, $00, $2B, $20, $20, $FC, $A6
@@ -119,7 +119,7 @@ dat_26_A13C:
 	.res 28, $FE
 	.byte $A7, $FC, $00, $2B, $60, $02, $FC, $A8, $2B, $62, $5C, $A4, $2B, $7E, $02, $A5
 	.byte $FC, $00
-dat_26_A1BD:
+StatusBar_Strings2:
 	.byte $2B, $20, $02, $FC, $A0, $2B, $22, $5C, $A1, $2B, $3E, $02, $A2, $FC, $00, $2B
 	.byte $40, $02, $FC, $A8, $2B, $42, $5C, $A4, $2B, $5E, $02, $A5, $FC, $00, $2B, $20
 	.byte $60, $FC, $00, $2B, $40, $60, $FC, $00, $2B, $00, $02, $FC, $A0, $2B, $02, $52
@@ -131,13 +131,12 @@ dat_26_A1BD:
 	.byte $AA, $FE, $FE, $AA, $FE, $FE, $A7, $FC, $00, $2B, $60, $02, $FC, $A8, $2B, $62
 	.byte $52, $A4, $2B, $74, $0C, $A5, $A8, $A4, $A4, $A9, $A4, $A4, $A9, $A4, $A4, $A5
 	.byte $FC, $00
-dat_26_A25F:
-dat_26_A260 = * + 1
-	.word dat_26_A1BD
-	.word dat_26_A13C
-dat_26_A263:
+StatusBar_StringPtrs:
+	.word StatusBar_Strings2
+	.word StatusBar_Strings1
+StatusBar_PieceStart:
 	.byte $00, $0F, $1E, $23, $41, $65, $28, $89, $81, $90, $9F, $A4, $2A, $4E, $00, $72
-dat_26_A273:
+StatusBar_PieceEnd:
 	.byte $0F, $1E, $23, $28, $65, $89, $41, $A2, $90, $9F, $A4, $A9, $4E, $72, $2A, $81
 dat_26_A283:
 dat_26_A284 = * + 1
@@ -153,14 +152,14 @@ loc_26_A2B3:
 	LDA $05D2
 	ASL A
 	TAX
-	LDA dat_26_A25F,X
+	LDA StatusBar_StringPtrs,X
 	STA Temp_0E
-	LDA dat_26_A260,X
+	LDA StatusBar_StringPtrs+1,X
 	STA Temp_0F
 	LDY $03CC
-	LDA dat_26_A273,Y
+	LDA StatusBar_PieceEnd,Y
 	STA Temp_0C
-	LDA dat_26_A263,Y
+	LDA StatusBar_PieceStart,Y
 	TAY
 	LDX $0300
 	STX Temp_08
