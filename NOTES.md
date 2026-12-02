@@ -127,22 +127,21 @@ are new; banks 46-61 are empty ($FF).
 
 ## Where it stands, and what is next
 
-README's progress section has the numbers. Done so far: every code path the
-emulator has seen run is traced; levels (85 map levels, 109 linked areas),
-object lists, world maps, music headers and banks, DMC samples, and the
-dispatch tables of the title screen, NMI, IRQ and level generators are typed
-and written with labels. Next, roughly in order of size:
+README's progress section has the numbers. Typed and written with labels so
+far: all code the emulator has seen run; levels (map levels, linked areas,
+and the layouts found between them by the loader), object lists, world maps,
+16x16 block tables, palettes, PPU update strings (bank 25), music headers and
+banks, DMC samples, and the dispatch tables of the title screen, NMI, IRQ and
+level generators. Lookup tables read as table,X/Y are counted from their
+label to the next. Next, roughly in order of size:
 
-1. Tileset banks (13, 15-23, 40, 44, 45 at $A000): besides the layout data
-   and generator code, they hold the 16x16 block definitions and other
-   tables; the block-drawing code reads them through a pointer, not by
-   direct address, so start from the routine that draws a block.
-2. Bank 38 (window unconfirmed, $C000 assumed) and the rest of bank 31.
-3. Banks 25 and 27 (title/ending and map support data) and bank 12's
-   remaining tables.
-4. The music streams inside each segment (split by the channel offsets).
-5. Names: routines and RAM variables, from the systems above outward.
-6. The one linked area in info/levels.txt whose load did not finish.
+1. Banks 10, 13, 14 and 22 (map and level support code and data) and the
+   rest of bank 12: find each remaining table's reader (have nesemu.py note
+   which instruction reads the bytes) and type it.
+2. The music streams inside each segment (split by the channel offsets),
+   and the song tables of banks 31 and 38.
+3. Names: routines and RAM variables, from the systems above outward.
+4. The one linked area in info/levels.txt whose load did not finish.
 
 ## Later: the Genesis port
 
