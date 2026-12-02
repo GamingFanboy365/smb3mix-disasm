@@ -1100,6 +1100,10 @@ def apply_levels(t, cfg, prg, path):
             world, idx, ts, bank = int(w[1]), int(w[2]), int(w[3]), int(w[4])
             name = f'Lvl_W{world}_{idx:02d}'
             rest = w[5:9]
+        elif w[0] == 'orphan':          # orphan BANK TS START END
+            bank, ts = int(w[1]), int(w[2])
+            name = None
+            rest = [w[3], w[4], '-', '-']
         else:                           # area from BANK LAYOUT TS BANK START END OBJ OEND
             ts, bank = int(w[4]), int(w[5])
             name = None

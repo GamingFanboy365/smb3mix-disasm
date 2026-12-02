@@ -20,8 +20,12 @@ info/levels.txt gets one line per level (addresses only, no game data):
   level WORLD INDEX TILESET LAYOUTBANK LAYOUTSTART LAYOUTEND OBJSTART OBJEND
   area from BANK LAYOUT TILESET LAYOUTBANK LAYOUTSTART LAYOUTEND OBJSTART OBJEND
 (an area is reached from the level or area whose layout is BANK:LAYOUT)
+  orphan BANK TILESET LAYOUTSTART LAYOUTEND
+(a layout found between known ones: the loader's chain from the gap's
+start ends exactly at the next known layout)
 """
 
+import collections
 import copy
 import os
 import sys
@@ -149,6 +153,43 @@ def main():
         alt_lay, alt_obj, alt_ts = h(0) | h(1) << 8, h(2) | h(3) << 8, h(6) & 0x0F
         if 0xA000 <= alt_lay < 0xC000 and alt_ts and (alt_ts, alt_lay) not in seen:
             todo.append((f'from {bank} {lay:04X}', alt_ts, alt_lay, alt_obj))
+    # Layouts nothing above reaches (doors and the like lead to them through
+    # other tables): in a gap between two known layouts of the same bank,
+    # run the loader from the gap's start, and keep the chain of layouts it
+    # finds only if they end exactly where the next known layout begins.
+    b62 = prg[62 * 0x2000:63 * 0x2000]
+    ts_of_bank = {}
+    for t in range(16):
+        ts_of_bank.setdefault(b62[0x3C4 + t], t)
+    known = collections.defaultdict(list)
+    for l in lines:
+        w = l.split()
+        if w and w[0] in ('level', 'area'):
+            bank, st, en = (int(w[4]), int(w[5], 16), int(w[6], 16)) if w[0] == 'level' else \
+                           (int(w[5]), int(w[6], 16), int(w[7], 16))
+            known[bank].append((st, en))
+    found = 0
+    for bank, spans in known.items():
+        ts = ts_of_bank.get(bank)
+        if ts is None:
+            continue
+        spans = sorted(set(spans))
+        for (s0, e0), (s1, e1) in zip(spans, spans[1:]):
+            if e0 + 1 >= s1:
+                continue
+            chain, p, ok = [], e0 + 1, True
+            while p < s1:
+                res = run_loader(base, prg, ts, p)
+                if res is None or not res[1] or max(res[1]) >= s1:
+                    ok = False
+                    break
+                chain.append((p, max(res[1])))
+                p = max(res[1]) + 1
+            if ok and p == s1:
+                for st, en in chain:
+                    lines.append(f'orphan {bank} {ts} {st:04X} {en:04X}')
+                    found += 1
+    print(f'{found} more layouts found between known ones')
     open(sys.argv[2], 'w').write('\n'.join(lines) + '\n')
     print(f'{sys.argv[2]}: {sum(1 for l in lines if l.startswith("level"))} levels, '
           f'{sum(1 for l in lines if l.startswith("area"))} linked areas, {bad} failed')
