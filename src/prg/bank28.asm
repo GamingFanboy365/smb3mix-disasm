@@ -73,7 +73,6 @@ loc_28_A083:
 	STA $04F6
 MusicSegBmentPtrs = * + 2
 	STA $04F7
-dat_28_A09F:
 	RTS
 	.word MusicSegB_001
 	.word MusicSegB_002
@@ -490,7 +489,6 @@ dat_28_A94C:
 	.byte $00, $1F, $1F, $1F, $1F, $1F, $1F, $1F, $1F, $1F, $1F, $1F, $26, $24
 MusicSegmentPtrs:
 	.byte $21
-dat_28_A95B:
 	.byte $21, $00, $00
 	.word MusicSeg_002
 	.word MusicSeg_003

@@ -142,7 +142,7 @@ loc_63_E31A:
 loc_63_E32C:
 	LDA MusicSegmentPtrs,Y
 	STA $00
-	LDA dat_28_A95B,Y
+	LDA MusicSegmentPtrs+1,Y
 	STA $01
 	JMP loc_63_E3AB
 loc_63_E339:
@@ -291,7 +291,7 @@ loc_63_E457:
 	TAY
 	LDA MusicSegBmentPtrs,Y
 	STA $00
-	LDA dat_28_A09F,Y
+	LDA MusicSegBmentPtrs+1,Y
 	STA $01
 	LDA #$00
 	TAY
@@ -1046,14 +1046,13 @@ loc_63_F4B5:
 	LSR A
 	LSR A
 	TAX
-	LDA dat_63_F4C7,X
+	LDA NMI_ModeTable+1,X
 	PHA
 	LDA NMI_ModeTable,X
 	PHA
 	RTS
 ; NMI handlers by mode ($0100 / 16), through RTS.
 NMI_ModeTable:
-dat_63_F4C7 = * + 1
 	.word loc_63_F4D4 - 1
 	.word loc_63_F70F - 1
 	.word loc_22_CF89 - 1
@@ -1390,14 +1389,13 @@ loc_63_F79C:
 	LSR A
 	LSR A
 	TAX
-	LDA dat_63_F7B7,X
+	LDA IRQ_ModeTable+1,X
 	PHA
 	LDA IRQ_ModeTable,X
 	PHA
 	RTS
 ; IRQ handlers by screen split mode ($0101 / 16, in steps of 2), through RTS.
 IRQ_ModeTable:
-dat_63_F7B7 = * + 1
 	.word loc_63_F7C2 - 1
 	.word IRQ_TitleScreen - 1
 	.word loc_63_F982 - 1

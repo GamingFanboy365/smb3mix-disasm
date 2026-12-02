@@ -86,6 +86,7 @@ class Config:
         self.tables = []           # (bank, addr, count, kind) pointer tables
         self.jumptables = []       # (bank, addr, count, adjust) tables of code addresses
         self.table_bank = {}       # (bank, table entry addr) -> bank the entry points into
+        self.wordtables = []       # (bank, addr, count, target bank) tables of data pointers
         self.chr_incbin = True
         self.xref = collections.defaultdict(set)   # (bank, insn) -> banks (code/data log)
         self.cdl_entries = []
@@ -156,6 +157,8 @@ class Config:
                     self.jumptables.append((int(w[1]), int(w[2], 16), int(w[3]), 0))
                 elif k == 'rtstable':  # rtstable BANK ADDR COUNT: words of code addresses - 1
                     self.jumptables.append((int(w[1]), int(w[2], 16), int(w[3]), 1))
+                elif k == 'wordtable':  # wordtable BANK ADDR COUNT TARGETBANK: data pointers
+                    self.wordtables.append((int(w[1]), int(w[2], 16), int(w[3]), int(w[4])))
                 elif k == 'tablebank':  # tablebank BANK ENTRYADDR TARGETBANK
                     self.table_bank[(int(w[1]), int(w[2], 16))] = int(w[3])
                 elif k == 'ptrtable':  # ptrtable BANK ADDR COUNT [code]
@@ -797,6 +800,19 @@ class Writer:
             if self.t.in_bank(bank, addr):
                 self.names[(bank, addr)] = name
                 self.t.labels[bank].setdefault(addr, 'code')
+        # A data label just after a named table (the high bytes of a table of
+        # words, read as Table+1,Y) is written as that name plus an offset.
+        self.aliases = set()
+        for bank, labs in self.t.labels.items():
+            for addr, kind in labs.items():
+                if kind != 'data' or (bank, addr) in self.cfg.names:
+                    continue
+                for k in (1, 2, 3):
+                    nm = self.cfg.names.get((bank, addr - k))
+                    if nm and not nm.startswith(('sub_', 'loc_', 'dat_')):
+                        self.names[(bank, addr)] = f'{nm}+{k}'
+                        self.aliases.add((bank, addr))
+                        break
 
     def label_of(self, bank, addr):
         return self.names.get((bank, addr))
@@ -860,7 +876,7 @@ class Writer:
 
         def label_line(a):
             n = self.label_of(bank, a)
-            if n:
+            if n and (bank, a) not in self.aliases:
                 c = self.cfg.comments.get((bank, a))
                 if c:
                     out.append(f'; {c}')
@@ -908,7 +924,7 @@ class Writer:
                     if expr.startswith('$'):
                         expr = h4((target - adjust) & 0xFFFF)
                 if kind == 'word':
-                    if base + off + 1 in labels:
+                    if base + off + 1 in labels and (bank, base + off + 1) not in self.aliases:
                         out.append(f'{self.label_of(bank, base + off + 1)} = * + 1')
                     out.append(f'\t.word {expr}')
                     off += 2
@@ -932,7 +948,8 @@ class Writer:
                     off = stop
                     continue
                 for x in inner:
-                    out.append(f'{self.label_of(bank, x)} = * + {x - a}')
+                    if (bank, x) not in self.aliases:
+                        out.append(f'{self.label_of(bank, x)} = * + {x - a}')
                 val = None
                 if size == 2:
                     val = data[off + 1]
@@ -1253,6 +1270,15 @@ def main():
     if args.levels and os.path.exists(args.levels):
         apply_levels(t, cfg, prg, args.levels)
     apply_music(t, cfg, prg)
+    for b, a, n, tb in cfg.wordtables:
+        for i in range(n):
+            slot = a + 2 * i
+            o = slot - t.base[b]
+            target = prg[b * BANK_SIZE + o] | prg[b * BANK_SIZE + o + 1] << 8
+            if t.in_bank(tb, target):
+                t.add_data_label(tb, target)
+                t.items[b][slot] = ('word', tb, target, 0)
+        cfg.data.append((b, a, a + 2 * n - 1, 'word'))
     w = Writer(t, cfg, prg)
     os.makedirs(os.path.join(args.outdir, 'prg'), exist_ok=True)
     for b in range(NBANKS):

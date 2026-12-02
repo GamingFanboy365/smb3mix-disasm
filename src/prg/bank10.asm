@@ -2108,11 +2108,11 @@ sub_10_D504:
 	TAX
 	LDA Map_RowTileset,X
 	STA $02
-	LDA dat_12_B398,X
+	LDA Map_RowTileset+1,X
 	STA $03
 	LDA Map_Columns,X
 	STA $04
-	LDA dat_12_B3AC,X
+	LDA Map_Columns+1,X
 	STA $05
 	LDX Player_Current
 	LDA $77,X
