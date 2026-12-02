@@ -338,7 +338,7 @@ loc_62_857A:
 	JSR FarCall_MapA000
 	JSR sub_10_D692
 	JSR sub_12_A457
-	JSR sub_62_93C4
+	JSR Tileset_LoadThresholds
 	LDA $05D2
 	BNE loc_62_85B3
 	LDX Player_Current
@@ -831,7 +831,7 @@ loc_62_896E:
 loc_62_89CC:
 	JSR Level_InitByTileset
 	JSR sub_63_FD4A
-	JSR sub_62_93C4
+	JSR Tileset_LoadThresholds
 	LDX Player_Current
 	LDA dat_62_8A1F,X
 	TAX
@@ -1941,19 +1941,36 @@ DrawPPUString:
 	STA $0301
 loc_62_9395:
 	JMP MapTilesetBanks
-dat_62_9398:
-	.byte $00
-dat_62_9399:
-	.byte $A4, $00, $A4, $00, $A4, $00, $A4, $00, $A4, $00, $A4, $00, $A4, $00, $A4, $00
-	.byte $A4, $00, $A4, $00, $A4, $00, $A4, $00, $A4, $00, $A4, $00, $A4, $00, $A4, $C0
-	.byte $93, $C0, $93, $00, $C4, $C0, $93, $FF, $FF, $FF, $FF
-sub_62_93C4:
+Tileset_ThresholdPtrs:
+	.word Tileset_Thresholds
+	.word Tileset_Thresholds
+	.word Tileset_Thresholds
+	.word Tileset_Thresholds
+	.word Tileset_Thresholds
+	.word Tileset_Thresholds
+	.word Tileset_Thresholds
+	.word Tileset_Thresholds
+	.word Tileset_Thresholds
+	.word Tileset_Thresholds
+	.word Tileset_Thresholds
+	.word Tileset_Thresholds
+	.word Tileset_Thresholds
+	.word Tileset_Thresholds
+	.word Tileset_Thresholds
+	.word Tileset_Thresholds
+	.word dat_62_93C0
+	.word dat_62_93C0
+	.word dat_14_C400
+	.word dat_62_93C0
+dat_62_93C0:
+	.byte $FF, $FF, $FF, $FF
+Tileset_LoadThresholds:
 	LDA Level_Tileset
 	ASL A
 	TAY
-	LDA dat_62_9398,Y
+	LDA Tileset_ThresholdPtrs,Y
 	STA Temp_00
-	LDA dat_62_9399,Y
+	LDA Tileset_ThresholdPtrs+1,Y
 	STA Temp_01
 	LDY #$07
 loc_62_93D5:

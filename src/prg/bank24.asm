@@ -1667,10 +1667,39 @@ loc_24_AE88:
 	BPL loc_24_AE6B
 	LDX Player_Y
 	RTS
-	.byte $00, $00, $00, $00, $00, $FF, $00, $08, $10, $00, $08, $F8, $80, $40, $20, $80
-	.byte $40, $20, $A9, $00, $95, $9F, $A0, $02, $B5, $90, $29, $40, $F0, $02, $A0, $05
-	.byte $B5, $7B, $18, $79, $98, $AE, $B5, $75, $79, $92, $AE, $F0, $07, $B5, $9F, $19
-	.byte $9E, $AE, $95, $9F, $88, $30, $04, $C0, $02, $D0, $E5, $60, $E8, $E8
+dat_24_AE92:
+	.byte $00, $00, $00, $00, $00, $FF
+dat_24_AE98:
+	.byte $00, $08, $10, $00, $08, $F8
+dat_24_AE9E:
+	.byte $80, $40, $20, $80, $40, $20
+; No caller found.
+sub_24_AEA4:
+	LDA #$00
+	STA $9F,X
+	LDY #$02
+	LDA Player_X,X
+	AND #$40
+	BEQ loc_24_AEB2
+	LDY #$05
+loc_24_AEB2:
+	LDA Objects_XHi+5,X
+	CLC
+	ADC dat_24_AE98,Y
+	LDA Player_XHi,X
+	ADC dat_24_AE92,Y
+	BEQ loc_24_AEC6
+	LDA $9F,X
+	ORA dat_24_AE9E,Y
+	STA $9F,X
+loc_24_AEC6:
+	DEY
+	BMI loc_24_AECD
+	CPY #$02
+	BNE loc_24_AEB2
+loc_24_AECD:
+	RTS
+	.byte $E8, $E8
 	JSR sub_24_AD12
 	DEX
 	DEX

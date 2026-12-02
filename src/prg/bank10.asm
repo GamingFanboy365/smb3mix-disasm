@@ -115,11 +115,40 @@ loc_10_C3D2:
 	CPX #$08
 	BNE loc_10_C3A9
 	RTS
-	.byte $BA, $BC, $E9, $FC, $F0, $00, $EC, $DA, $FC, $EB, $FC, $00, $AC, $26, $07, $A2
-	.byte $00, $C0, $00, $F0, $02, $A2, $06, $A0, $00, $BD, $D8, $C3, $99, $04, $03, $E8
-	.byte $C8, $C0, $06, $D0, $F4, $A9, $29, $8D, $01, $03, $A9, $05, $8D, $03, $03, $A5
-	.byte $FD, $4A, $4A, $4A, $18, $69, $2A, $8D, $02, $03, $AD, $00, $03, $18, $69, $08
-	.byte $8D, $00, $03, $60
+dat_10_C3D8:
+	.byte $BA, $BC, $E9, $FC, $F0, $00, $EC, $DA, $FC, $EB, $FC, $00
+; No caller found.
+sub_10_C3E4:
+	LDY Player_Current
+	LDX #$00
+	CPY #$00
+	BEQ loc_10_C3EF
+	LDX #$06
+loc_10_C3EF:
+	LDY #$00
+loc_10_C3F1:
+	LDA dat_10_C3D8,X
+	STA $0304,Y
+	INX
+	INY
+	CPY #$06
+	BNE loc_10_C3F1
+	LDA #$29
+	STA $0301
+	LDA #$05
+	STA $0303
+	LDA Scroll_X
+	LSR A
+	LSR A
+	LSR A
+	CLC
+	ADC #$2A
+	STA $0302
+	LDA $0300
+	CLC
+	ADC #$08
+	STA $0300
+	RTS
 sub_10_C41C:
 	LDA #$29
 dat_10_C41F = * + 1

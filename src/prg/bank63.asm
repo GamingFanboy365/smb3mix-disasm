@@ -2139,10 +2139,37 @@ loc_63_FDE1:
 	DEX
 	BNE loc_63_FDE1
 	RTS
-	.byte $00, $30, $70, $B0, $EF, $20, $20, $21, $22, $28, $00, $C0, $C0, $C0, $00, $A0
-	.byte $04, $A5, $FC, $D9, $EB, $FD, $F0, $03, $88, $10, $F8, $B9, $F0, $FD, $85, $00
-	.byte $B9, $F5, $FD, $85, $01, $A0, $00, $A2, $03, $A5, $FC, $C9, $EF, $F0, $04, $A0
-	.byte $20, $A2, $04, $AD, $02, $20, $A9, $00, $8D, $00, $20
+dat_63_FDEB:
+	.byte $00, $30, $70, $B0, $EF
+dat_63_FDF0:
+	.byte $20, $20, $21, $22, $28
+dat_63_FDF5:
+	.byte $00, $C0, $C0, $C0, $00
+; No caller found.
+sub_63_FDFA:
+	LDY #$04
+	LDA Scroll_Y
+loc_63_FDFE:
+	CMP dat_63_FDEB,Y
+	BEQ loc_63_FE06
+	DEY
+	BPL loc_63_FDFE
+loc_63_FE06:
+	LDA dat_63_FDF0,Y
+	STA Temp_00
+	LDA dat_63_FDF5,Y
+	STA Temp_01
+	LDY #$00
+	LDX #$03
+	LDA Scroll_Y
+	CMP #$EF
+	BEQ loc_63_FE1E
+	LDY #$20
+	LDX #$04
+loc_63_FE1E:
+	LDA PPUSTATUS
+	LDA #$00
+	STA PPUCTRL
 loc_63_FE26:
 	LDA Temp_00
 	STA PPUADDR
@@ -2162,7 +2189,6 @@ loc_63_FE3C:
 	STA Temp_01
 	LDA Temp_00
 	ADC #$00
-sub_63_FE47:
 	STA Temp_00
 	CMP #$23
 	BNE loc_63_FE30

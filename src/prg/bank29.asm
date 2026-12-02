@@ -1938,13 +1938,65 @@ loc_29_D03E:
 	STA $055A
 loc_29_D043:
 	RTS
-	.byte $00, $00, $C4, $FC, $00, $00, $C4, $FC, $00, $A9, $00, $8D, $5A, $05, $A4, $04
-	.byte $A9, $42, $91, $63, $98, $18, $69, $10, $A8, $90, $02, $E6, $64, $A9, $42, $91
-	.byte $63, $A0, $00, $AE, $00, $03, $B9, $44, $D0, $9D, $01, $03, $E8, $C8, $C0, $09
-	.byte $D0, $F4, $AE, $00, $03, $A5, $05, $0A, $69, $00, $0A, $69, $00, $48, $29, $0F
-	.byte $09, $20, $A4, $06, $F0, $02, $09, $08, $9D, $01, $03, $9D, $05, $03, $68, $29
-	.byte $F0, $85, $01, $AD, $21, $05, $4A, $4A, $4A, $05, $01, $9D, $02, $03, $18, $69
-	.byte $01, $9D, $06, $03, $AD, $00, $03, $18, $69, $08, $8D, $00, $03, $60
+dat_29_D044:
+	.byte $00, $00, $C4, $FC, $00, $00, $C4, $FC, $00
+; No caller found.
+sub_29_D04D:
+	LDA #$00
+	STA $055A
+	LDY Temp_04
+	LDA #$42
+	STA (TileMem_Ptr),Y
+	TYA
+	CLC
+	ADC #$10
+	TAY
+	BCC loc_29_D061
+	INC TileMem_Ptr+1
+loc_29_D061:
+	LDA #$42
+	STA (TileMem_Ptr),Y
+	LDY #$00
+	LDX $0300
+loc_29_D06A:
+	LDA dat_29_D044,Y
+	STA $0301,X
+	INX
+	INY
+	CPY #$09
+	BNE loc_29_D06A
+	LDX $0300
+	LDA Temp_05
+	ASL A
+	ADC #$00
+	ASL A
+	ADC #$00
+	PHA
+	AND #$0F
+	ORA #$20
+	LDY Temp_06
+	BEQ loc_29_D08C
+	ORA #$08
+loc_29_D08C:
+	STA $0301,X
+	STA $0305,X
+	PLA
+	AND #$F0
+	STA Temp_01
+	LDA $0521
+	LSR A
+	LSR A
+	LSR A
+	ORA Temp_01
+	STA $0302,X
+	CLC
+	ADC #$01
+	STA $0306,X
+	LDA $0300
+	CLC
+	ADC #$08
+	STA $0300
+	RTS
 dat_29_D0B2:
 	.byte $00, $1D, $3A, $57, $74, $91, $98, $9F, $A6
 dat_29_D0BB:

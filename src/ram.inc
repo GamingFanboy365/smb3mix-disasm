@@ -94,3 +94,4 @@ ObjGroup_CHRBank        = $A144
 ObjGroup_Attr4          = $A168
 ObjGroup_Attr5          = $A18C
 ObjGroup_SpriteTiles    = $A1B0
+Tileset_Thresholds      = $A400

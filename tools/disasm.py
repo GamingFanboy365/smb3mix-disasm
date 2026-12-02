@@ -1077,6 +1077,8 @@ class Writer:
             n = self.label_of(tb, addr)
             if n:
                 return n
+        elif addr >= 0x8000 and addr in self.cfg.romconst:
+            return self.cfg.romconst[addr]       # a pointer whose bank varies
         return h4(addr)
 
     def ram_expr(self, addr, mnem):
