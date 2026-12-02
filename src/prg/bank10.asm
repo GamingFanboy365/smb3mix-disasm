@@ -263,7 +263,7 @@ loc_10_C4D9:
 	AND #$40
 	BEQ loc_10_C538
 	LDA #$08
-	STA $04F6
+	STA Sound_RequestSFX6
 	LDA $05D2
 	EOR #$01
 	STA $05D2
@@ -611,7 +611,7 @@ loc_10_C79F:
 	AND #$0C
 	BEQ loc_10_C7B5
 	LDA #$02
-	STA $04F6
+	STA Sound_RequestSFX6
 	LDA $7C41
 	EOR #$08
 	STA $7C41
@@ -1342,7 +1342,7 @@ loc_10_CDA8:
 	ROL A
 	TAY
 	JSR sub_10_D206
-	LDA $04F6
+	LDA Sound_RequestSFX6
 	BEQ loc_10_CDBF
 	LDA #$00
 	STA Sound_RequestSFX1
@@ -1935,7 +1935,7 @@ loc_10_D2CD:
 	STA Objects_XHi+7,X
 	STA $7C42
 	LDX #$02
-	STX $04F6
+	STX Sound_RequestSFX6
 	RTS
 dat_10_D2E1:
 	.byte $F0, $F0, $00, $E0

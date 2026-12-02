@@ -2565,9 +2565,9 @@ loc_09_B466:
 	LDA $68EB,X
 	BNE loc_09_B49A
 	JSR sub_09_B555
-	LDA $04F6
+	LDA Sound_RequestSFX6
 	ORA #$10
-	STA $04F6
+	STA Sound_RequestSFX6
 	LDY Temp_0F
 	LDA #$40
 	STA $698B,Y

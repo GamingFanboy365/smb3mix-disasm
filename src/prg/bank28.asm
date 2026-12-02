@@ -3,7 +3,8 @@
 
 .segment "PRG28"
 
-sub_28_A000:
+; Once a frame: the sound effect players (bank 39), then the music.
+Sound_Update:
 	LDA #$FF
 	STA JOY2
 	LDA $04F7
@@ -33,10 +34,10 @@ loc_28_A037:
 	STA MMC3_BANK_SELECT
 	LDA #$27
 	STA MMC3_BANK_DATA
-	JSR sub_39_C5D0
-	JSR sub_39_C20A
-	JSR sub_39_C3B8
-	JSR sub_39_C000
+	JSR SFX_Play3
+	JSR SFX_Play1
+	JSR SFX_Play2
+	JSR SFX_Play6
 loc_28_A04D:
 	LDA Music_CurrentB
 	BNE loc_28_A067
@@ -54,13 +55,13 @@ loc_28_A067:
 	STA MMC3_BANK_SELECT
 	LDA $04EE
 	STA MMC3_BANK_DATA
-	JSR sub_63_E2CC
+	JSR Sound_Update_Sub1
 	LDA $7A23
 	BEQ loc_28_A083
 	LDA Frame_Counter
 	AND #$04
 	BNE loc_28_A083
-	JSR sub_63_E2CC
+	JSR Sound_Update_Sub1
 loc_28_A083:
 	LDA #$00
 	STA Music_Request
@@ -70,7 +71,7 @@ loc_28_A083:
 	STA Sound_RequestSFX1
 	STA Sound_RequestSFX
 	STA Sound_RequestSFX3
-	STA $04F6
+	STA Sound_RequestSFX6
 MusicB_SegmentPtrs = * + 2
 	STA $04F7
 	RTS

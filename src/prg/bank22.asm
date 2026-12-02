@@ -1333,7 +1333,7 @@ loc_22_D036:
 	STA MMC3_BANK_SELECT
 	LDA #$1C
 	STA MMC3_BANK_DATA
-	JSR sub_28_A000
+	JSR Sound_Update
 	JSR MapPage_A000
 	INC Frame_Counter
 	PLA
@@ -1444,9 +1444,9 @@ loc_22_D178:
 	ORA #$40
 	STA $0414
 loc_22_D191:
-	LDA $04F6
+	LDA Sound_RequestSFX6
 	ORA #$02
-	STA $04F6
+	STA Sound_RequestSFX6
 loc_22_D199:
 	LDX #$02
 loc_22_D19B:
@@ -1593,7 +1593,7 @@ loc_22_D29A:
 	RTS
 loc_22_D2BA:
 	LDA #$80
-	STA $04F6
+	STA Sound_RequestSFX6
 loc_22_D2BF:
 	LDX $19
 	INC Objects_Var4+6,X
@@ -2080,7 +2080,7 @@ loc_22_D8C5:
 	CMP #$03
 	BCS loc_22_D8F3
 	LDA #$08
-	STA $04F6
+	STA Sound_RequestSFX6
 	JMP loc_22_D904
 loc_22_D8F3:
 	LDA #$01
@@ -2144,7 +2144,7 @@ loc_22_D963:
 	LDA #$40
 	STA $042B
 	LDA #$80
-	STA $04F6
+	STA Sound_RequestSFX6
 	DEC $0435
 	BPL loc_22_D985
 	LDA #$06
@@ -2710,7 +2710,7 @@ loc_22_DDF8:
 	TAX
 	JSR sub_63_FD3E
 	LDA #$10
-	STA $04F6
+	STA Sound_RequestSFX6
 loc_22_DE01:
 	RTS
 dat_22_DE02:

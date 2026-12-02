@@ -386,7 +386,7 @@ loc_26_A452:
 	AND #$50
 	BEQ loc_26_A483
 	LDA #$08
-	STA $04F6
+	STA Sound_RequestSFX6
 loc_26_A45E:
 	LDA $05D2
 	EOR #$01
@@ -569,9 +569,9 @@ sub_26_A5FB:
 	LDA $7975
 	BEQ sub_26_A609
 loc_26_A600:
-	LDA $04F6
+	LDA Sound_RequestSFX6
 	ORA #$80
-	STA $04F6
+	STA Sound_RequestSFX6
 	RTS
 ; No caller found.
 sub_26_A609:

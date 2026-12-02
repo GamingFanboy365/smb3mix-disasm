@@ -1143,7 +1143,7 @@ loc_11_A9F6:
 	LDA #$07
 	STA $20
 	LDA #$08
-	STA $04F6
+	STA Sound_RequestSFX6
 	JMP loc_11_A9F0
 loc_11_AA02:
 	INC $20
@@ -2174,7 +2174,7 @@ dat_11_B25F:
 	.byte $11, $13
 loc_11_B261:
 	LDA #$01
-	STA $04F6
+	STA Sound_RequestSFX6
 	LDX #$07
 loc_11_B268:
 	LDA dat_11_B247,X

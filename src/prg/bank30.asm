@@ -1679,7 +1679,7 @@ loc_30_CD62:
 	RTS
 loc_30_CD6C:
 	LDA #$80
-	STA $04F6
+	STA Sound_RequestSFX6
 	RTS
 sub_30_CD72:
 	LDA Pad_HeldNow

@@ -2004,7 +2004,7 @@ loc_05_AFC5:
 	CMP #$10
 	BCC loc_05_B00A
 	LDA #$02
-	STA $04F6
+	STA Sound_RequestSFX6
 	LDA #$08
 	STA Objects_Timer,X
 	LDA Objects_Var2,X

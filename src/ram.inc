@@ -78,6 +78,7 @@ Sound_RequestSFX        = $04F2
 Sound_RequestSFX3       = $04F3
 Music_RequestB          = $04F4
 Music_Request           = $04F5
+Sound_RequestSFX6       = $04F6
 DMC_Timer               = $04F8
 Music_NoteLengths       = $04FD
 Music_Sq1Pos            = $04FF

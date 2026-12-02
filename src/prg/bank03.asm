@@ -233,7 +233,7 @@ loc_03_A341:
 	LDA #$70
 	STA Objects_Timer2,X
 	LDA #$10
-	STA $04F6
+	STA Sound_RequestSFX6
 	BNE loc_03_A36E
 loc_03_A354:
 	LDA $7956

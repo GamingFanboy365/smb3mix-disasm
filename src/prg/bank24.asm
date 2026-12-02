@@ -1107,7 +1107,7 @@ loc_24_AA20:
 loc_24_AA26:
 	STA $7DD9
 	LDA #$02
-	STA $04F6
+	STA Sound_RequestSFX6
 loc_24_AA2E:
 	LDA Objects_Y+2
 	BNE loc_24_AA4B
@@ -2374,7 +2374,7 @@ loc_24_B6A1:
 	LDA TitleScreen_Data14,Y
 	CPY #$4E
 	BCC loc_24_B6AE
-	STA $04F6
+	STA Sound_RequestSFX6
 	RTS
 loc_24_B6AE:
 	CPY #$47

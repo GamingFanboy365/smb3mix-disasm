@@ -2625,9 +2625,9 @@ loc_08_B461:
 	LDY $055A
 	BNE loc_08_B49D
 	JSR sub_08_BE92
-	LDA $04F6
+	LDA Sound_RequestSFX6
 	ORA #$02
-	STA $04F6
+	STA Sound_RequestSFX6
 	JSR sub_08_B477
 	JMP loc_08_B4CC
 sub_08_B477:
@@ -2662,7 +2662,7 @@ loc_08_B49D:
 	LDA #$01
 	JSR sub_08_BE92
 	LDA #$10
-	STA $04F6
+	STA Sound_RequestSFX6
 	LDA #$90
 	STA $0681
 	LDA #$01

@@ -1336,7 +1336,7 @@ loc_42_AA33:
 	CPX #$14
 	BNE loc_42_AA33
 	LDA #$80
-	STA $04F6
+	STA Sound_RequestSFX6
 	LDX Object_Slot
 	LDA #$40
 	STA Objects_Timer,X
@@ -1358,7 +1358,7 @@ loc_42_AA6A:
 	LDA Temp_03
 	BPL loc_42_AA7D
 	LDA #$80
-	STA $04F6
+	STA Sound_RequestSFX6
 	LDA Player_Power
 	BEQ loc_42_AA7A
 	JSR sub_00_DBCB

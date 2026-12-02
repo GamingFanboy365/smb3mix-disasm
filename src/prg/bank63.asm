@@ -94,7 +94,7 @@ Sound_UpdateMusic:
 ; No caller found.
 sub_63_E2C9:
 	JMP loc_63_E514
-sub_63_E2CC:
+Sound_Update_Sub1:
 	LDA Music_RequestB
 	BNE Sound_UpdateMusic
 	LDA Music_CurrentB
@@ -730,7 +730,7 @@ sub_63_E7D0:
 	STX SQ2_VOL
 	STY SQ2_SWEEP
 	RTS
-sub_63_E7D7:
+SFX_Play1_Sub1:
 	STX SQ1_VOL
 	STY SQ1_SWEEP
 sub_63_E7DD:
@@ -797,7 +797,7 @@ loc_63_E83A:
 	ORA #$08
 	STA SQ2_HI
 	RTS
-sub_63_E84D:
+SFX_Play2_Sub1:
 	STX SQ2_VOL
 	STY SQ2_SWEEP
 sub_63_E853:
@@ -1144,7 +1144,7 @@ loc_63_F565:
 	STA MMC3_BANK_SELECT
 	LDA #$1C
 	STA MMC3_BANK_DATA
-	JSR sub_28_A000
+	JSR Sound_Update
 	JSR sub_63_FC68
 	INC Frame_Counter
 	LDA MMC3_SelectShadow

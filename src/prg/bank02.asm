@@ -3544,7 +3544,7 @@ loc_02_BD42:
 	LDA #$80
 	STA Music_RequestB
 	LDA #$01
-	STA $04F6
+	STA Sound_RequestSFX6
 	RTS
 sub_02_BD6D:
 	JSR Object_Draw

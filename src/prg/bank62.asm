@@ -632,7 +632,7 @@ loc_62_882D:
 	LDA #$30
 	STA Objects_Var3+5
 	LDA #$04
-	STA $04F6
+	STA Sound_RequestSFX6
 loc_62_884E:
 	LDA PPUSTATUS
 	AND #$80

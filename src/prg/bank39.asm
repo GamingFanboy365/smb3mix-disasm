@@ -3,8 +3,9 @@
 
 .segment "PRG39"
 
-sub_39_C000:
-	LDA $04F6
+; Starts and runs the effects requested in Sound_RequestSFX6.
+SFX_Play6:
+	LDA Sound_RequestSFX6
 	BNE loc_39_C00B
 	LDA $04E6
 	BNE loc_39_C03F
@@ -25,11 +26,11 @@ loc_39_C024:
 	INY
 	LSR A
 	BCC loc_39_C024
-	LDA dat_39_C10D,Y
+	LDA SFX_Play6_Sub1+2,Y
 	TAY
-	LDA dat_39_C10E,Y
+	LDA SFX_Play6_Data1,Y
 	STA $73
-	LDA dat_39_C10F,Y
+	LDA SFX_Play6_Data2,Y
 	STA $07E2
 	LDA #$01
 	STA $07E1
@@ -39,7 +40,7 @@ loc_39_C03F:
 	BNE loc_39_C095
 	LDY $73
 	INC $73
-	LDA dat_39_C124,Y
+	LDA SFX_Play6_Data3,Y
 	BEQ loc_39_C051
 	BPL loc_39_C06E
 	BNE loc_39_C061
@@ -52,11 +53,11 @@ loc_39_C051:
 	STA $04E6
 	RTS
 loc_39_C061:
-	JSR sub_39_C10B
+	JSR SFX_Play6_Sub1
 	STA $07E0
 	LDY $73
 	INC $73
-	LDA dat_39_C124,Y
+	LDA SFX_Play6_Data3,Y
 loc_39_C06E:
 	STA SQ1_LO
 	LDA $04E6
@@ -91,13 +92,13 @@ loc_39_C0A6:
 	BNE loc_39_C0EE
 	LDY $07E2
 	INC $07E2
-	LDA dat_39_C124,Y
+	LDA SFX_Play6_Data3,Y
 	BPL loc_39_C0CA
-	JSR sub_39_C10B
+	JSR SFX_Play6_Sub1
 	STA $07DE
 	LDY $07E2
 	INC $07E2
-	LDA dat_39_C124,Y
+	LDA SFX_Play6_Data3,Y
 loc_39_C0CA:
 	CMP #$7E
 	BNE loc_39_C0D5
@@ -125,22 +126,21 @@ loc_39_C0EE:
 loc_39_C0FA:
 	RTS
 	.byte $97, $96, $96, $95, $95, $95, $94, $94, $94, $93, $93, $92, $92, $91, $91, $91
-sub_39_C10B:
+SFX_Play6_Sub1:
 	AND #$7F
-dat_39_C10D:
 	RTS
-dat_39_C10E:
+SFX_Play6_Data1:
 	.byte $08
-dat_39_C10F:
+SFX_Play6_Data2:
 	.byte $0A, $0C, $0E, $10, $14, $14, $12, $00, $00, $37, $00, $11, $20, $31, $00, $3C
 	.byte $00, $44, $00, $10, $00
-dat_39_C124:
+SFX_Play6_Data3:
 	.byte $83, $35, $32, $2F, $2C, $2A, $28, $25, $23, $21, $1F, $1D, $1C, $1A, $18, $16
 	.byte $00, $84, $12, $15, $19, $1F, $23, $2A, $32, $3F, $47, $54, $64, $8A, $7F, $00
 	.byte $82, $7E, $84, $12, $15, $19, $1F, $23, $2A, $32, $3F, $47, $54, $64, $8A, $7F
 	.byte $00, $85, $6A, $5F, $87, $47, $00, $85, $2A, $8A, $23, $00, $85, $54, $47, $3F
 	.byte $35, $8A, $2A, $00, $88, $14, $14, $8A, $14
-dat_39_C16D:
+SFX_Play1_Data1:
 	.byte $00, $9F, $9B, $98, $96, $95, $94, $92, $90, $90, $9A, $97, $95, $93, $92
 loc_39_C17C:
 	STY $04E1
@@ -166,7 +166,7 @@ loc_39_C19E:
 loc_39_C1A5:
 	LDX #$B4
 	LDY #$7F
-	JSR sub_63_E7D7
+	JSR SFX_Play1_Sub1
 loc_39_C1AC:
 	RTS
 loc_39_C1AD:
@@ -179,7 +179,7 @@ loc_39_C1B4:
 loc_39_C1B9:
 	LDX #$82
 	LDY #$A7
-	JSR sub_63_E7D7
+	JSR SFX_Play1_Sub1
 	LDA #$28
 	STA $04E0
 loc_39_C1C5:
@@ -210,7 +210,7 @@ loc_39_C1EF:
 	LDX #$9E
 	STA $04E0
 	LDA #$26
-	JSR sub_63_E7D7
+	JSR SFX_Play1_Sub1
 loc_39_C1F9:
 	LDA $04E0
 	CMP #$06
@@ -221,7 +221,8 @@ loc_39_C205:
 	BNE loc_39_C284
 loc_39_C207:
 	JMP loc_39_C186
-sub_39_C20A:
+; Starts and runs the effects requested in Sound_RequestSFX1.
+SFX_Play1:
 	LDY Sound_RequestSFX1
 	BEQ loc_39_C22F
 	BMI loc_39_C1AD
@@ -275,10 +276,10 @@ loc_39_C261:
 	LDY #$9C
 	LDX #$9E
 	LDA #$42
-	JSR sub_63_E7D7
+	JSR SFX_Play1_Sub1
 loc_39_C272:
 	LDY $04E0
-	LDA dat_39_C16D,Y
+	LDA SFX_Play1_Data1,Y
 	STA SQ1_VOL
 	CPY #$06
 	BNE loc_39_C284
@@ -293,7 +294,7 @@ loc_39_C286:
 	LDX #$9F
 	STA $04E0
 	LDA #$44
-	JSR sub_63_E7D7
+	JSR SFX_Play1_Sub1
 	BNE loc_39_C2BE
 loc_39_C299:
 	LDY $04E0
@@ -345,15 +346,15 @@ loc_39_C2DB:
 	LDY #$91
 	LDX #$9A
 	LDA #$68
-	JSR sub_63_E7D7
+	JSR SFX_Play1_Sub1
 loc_39_C2F1:
-dat_39_C2F3 = * + 2
+SFX_Play2_Data1 = * + 2
 	JMP loc_39_C2BE
 	.byte $23, $2F, $35, $2A, $47
-dat_39_C2F9:
+SFX_Play2_Data2:
 	.byte $54, $6A, $74, $6A, $64, $5C, $52, $5C, $52, $4C, $44, $66, $70, $66, $60, $58
 	.byte $4E, $58, $4E, $48, $40, $56, $60, $56, $50, $48, $3E, $48, $3E, $38, $30
-dat_39_C318:
+SFX_Play2_Data3:
 	.byte $30, $7E, $3E, $40, $32, $7E, $40, $42, $34, $7E, $42, $44, $36, $7E, $44, $46
 	.byte $38, $7E, $46, $48, $3A, $7E, $48, $4A, $3C, $7E, $4A, $4C, $3E, $7E, $4C, $4E
 loc_39_C338:
@@ -369,7 +370,7 @@ loc_39_C348:
 	STA $04E8
 	LDY #$7F
 	LDA #$5E
-	JSR sub_63_E84D
+	JSR SFX_Play2_Sub1
 loc_39_C352:
 	LDA $04E8
 	CMP #$30
@@ -403,11 +404,11 @@ loc_39_C386:
 	LSR A
 	BCS loc_39_C397
 	TAY
-	LDA dat_39_C2F9,Y
+	LDA SFX_Play2_Data2,Y
 	LDX #$5D
 	LDY #$7F
 loc_39_C394:
-	JSR sub_63_E84D
+	JSR SFX_Play2_Sub1
 loc_39_C397:
 	DEC $04E8
 	BNE loc_39_C3AB
@@ -428,7 +429,8 @@ loc_39_C3B2:
 	JMP loc_39_C445
 loc_39_C3B5:
 	JMP loc_39_C476
-sub_39_C3B8:
+; Starts and runs the effects requested in Sound_RequestSFX.
+SFX_Play2:
 	LDA $04E2
 	AND #$40
 	BNE loc_39_C41D
@@ -493,7 +495,7 @@ loc_39_C422:
 	DEX
 	BNE loc_39_C422
 	TAY
-	LDA dat_39_C2F3,Y
+	LDA SFX_Play2_Data1,Y
 	STA SQ2_LO
 	LDX #$82
 	LDY #$7F
@@ -523,7 +525,7 @@ loc_39_C457:
 	BEQ loc_39_C470
 	LDA #$9D
 	STA SQ2_VOL
-	LDA dat_39_C318,Y
+	LDA SFX_Play2_Data3,Y
 	JSR sub_63_E853
 	RTS
 loc_39_C470:
@@ -558,7 +560,7 @@ loc_39_C498:
 loc_39_C4A1:
 	INC $04E8
 	LDY $04E8
-	LDA dat_39_C4CA,Y
+	LDA SFX_Play2_Data4,Y
 	BEQ loc_39_C4C2
 	BPL loc_39_C4B3
 	STA $04E9
@@ -574,7 +576,7 @@ loc_39_C4C2:
 	LDA #$00
 	STA $04E8
 	JMP loc_39_C39C
-dat_39_C4CA:
+SFX_Play2_Data4:
 	.byte $9F, $30, $34, $36, $38, $9F, $3A, $3C, $3E, $40, $9A, $3A, $3C, $3E, $40, $9C
 	.byte $3A, $3C, $3E, $40, $96, $3A, $3C, $3E, $40, $98, $3A, $3C, $3E, $40, $00, $9F
 	.byte $2E, $2A, $26, $22, $9D, $2E, $2A, $7E, $7E, $9F, $30, $2E, $2A, $28, $9D, $30
@@ -584,13 +586,13 @@ dat_39_C4CA:
 	.byte $7E, $9A, $4A, $4E, $50, $52, $96, $4E, $52, $54, $56, $00, $90, $7E, $7E, $97
 	.byte $4C, $4E, $90, $7E, $7E, $95, $52, $54, $56, $58, $94, $52, $54, $56, $58, $93
 	.byte $52, $54, $56, $58, $00
-dat_39_C54F:
+SFX_Play3_Data1:
 	.byte $55, $81, $AA, $02, $74, $B7, $A5, $04, $92, $A9, $08, $69, $58, $4A
-dat_39_C55D:
+SFX_Play3_Data2:
 	.byte $11, $61, $21, $51, $81, $21, $61, $A2, $23, $64, $A5, $76
-dat_39_C569:
+SFX_Play3_Data3:
 	.byte $01, $0E, $0E, $0D, $0B, $06, $0C, $0F, $0A, $09, $03, $0D, $08, $0D, $06
-dat_39_C578:
+SFX_Play3_Data4:
 	.byte $0C, $47, $49, $42, $4A, $43, $4B
 loc_39_C57F:
 	STY $04E3
@@ -599,7 +601,7 @@ loc_39_C57F:
 loc_39_C587:
 	LDA $04EA
 	TAY
-	LDA dat_39_C578,Y
+	LDA SFX_Play3_Data4,Y
 	STA TRI_LO
 	LDA #$18
 	STA TRI_LINEAR
@@ -614,8 +616,8 @@ loc_39_C5A3:
 	LSR A
 	BCC loc_39_C5BB
 	TAY
-	LDX dat_39_C569,Y
-	LDA dat_39_C6AE,Y
+	LDX SFX_Play3_Data3,Y
+	LDA SFX_Play3_Data6,Y
 loc_39_C5B0:
 	STA NOISE_VOL
 	STX NOISE_LO
@@ -632,7 +634,8 @@ loc_39_C5BB:
 	STA $04E3
 loc_39_C5CF:
 	RTS
-sub_39_C5D0:
+; Starts and runs the effects requested in Sound_RequestSFX3.
+SFX_Play3:
 	LDA $04E3
 	CMP #$08
 	BNE loc_39_C5DA
@@ -681,7 +684,7 @@ loc_39_C624:
 	LSR A
 	TAY
 	LDX #$0F
-	LDA dat_39_C68D,Y
+	LDA SFX_Play3_Data5,Y
 loc_39_C62E:
 	BNE loc_39_C5B0
 loc_39_C630:
@@ -691,11 +694,11 @@ loc_39_C630:
 loc_39_C638:
 	LDA $04EA
 	TAY
-	LDA dat_39_C54F,Y
+	LDA SFX_Play3_Data1,Y
 	AND #$0F
 	ORA #$10
 	TAX
-	LDA dat_39_C54F,Y
+	LDA SFX_Play3_Data1,Y
 	LSR A
 	LSR A
 	LSR A
@@ -710,11 +713,11 @@ loc_39_C64F:
 loc_39_C657:
 	LDA $04EA
 	TAY
-	LDA dat_39_C55D,Y
+	LDA SFX_Play3_Data2,Y
 	AND #$0F
 	ORA #$10
 	TAX
-	LDA dat_39_C55D,Y
+	LDA SFX_Play3_Data2,Y
 	LSR A
 	LSR A
 	LSR A
@@ -740,11 +743,11 @@ loc_39_C680:
 loc_39_C688:
 	LDX #$15
 	LDA #$15
-dat_39_C68D = * + 1
+SFX_Play3_Data5 = * + 1
 	BNE loc_39_C62E
 	.byte $15, $16, $16, $17, $17, $18, $19, $19, $1A, $1A, $1C, $1D, $1D, $1E, $1E, $1F
 	.byte $1F, $1F, $1F, $1E, $1D, $1C, $1E, $1F, $1F, $1E, $1D, $1C, $1A, $18, $16, $14
-dat_39_C6AE:
+SFX_Play3_Data6:
 	.byte $15, $16, $16, $17, $17, $18, $19, $19, $1A, $1A, $1C, $1D, $1D, $1E, $1E, $1F
 	.byte $A5, $8B, $C9, $03, $F0, $10, $C0
 MusicSegB_054_Data:
