@@ -736,42 +736,43 @@ dat_22_CA2F:
 dat_22_CA3C:
 	.byte $29, $04, $01, $92, $29, $05, $58, $FE, $29, $1D, $01, $93, $00
 dat_22_CA49:
-	.byte $29, $24, $01, $95, $29, $25, $58, $91, $29, $3D, $01, $97, $00, $9D, $B5, $DD
-	.byte $C2, $DD, $BF, $D6, $FE, $9D, $00, $9E, $B5, $DD, $C2, $DD, $BF, $D6, $FE, $B5
-	.byte $B6, $DD, $DF, $00, $BE, $D9, $B1, $B5, $DD, $B1, $C9, $FE, $B9, $B1, $DC, $DF
-	.byte $B0, $B8, $DD, $D5, $B2, $FF, $00, $BB, $D8, $DD, $D4, $FE, $CE, $DF, $FE, $CD
-	.byte $D7, $D4, $FE, $DF, $D8, $D2, $CD, $CE, $CB, $D4, $CC, $FE, $D0, $DD, $D3, $00
-	.byte $D6, $D4, $CD, $FE, $D0, $FE, $DF, $CB, $D8, $8F, $D4, $EA, $00, $C8, $DE, $CE
-	.byte $FE, $DE, $DD, $DB, $8C, $FE, $D6, $D4, $CD, $FE, $DE, $DD, $D4, $FE, $CD, $CB
-	.byte $8C, $E9, $FF, $01, $BC, $D0, $CD, $D2, $D7, $FE, $CD, $81, $DE, $FE, $D8, $CD
-	.byte $D4, $DC, $FE, $D2, $D0, $CB, $D3, $CC, $FE, $CD, $DE, $00, $81, $D8, $DD, $FE
-	.byte $D0, $FE, $DF, $CB, $D8, $8F, $D4, $EA, $FE, $FE, $B0, $FE, $DF, $D0, $D8, $CB
-	.byte $FE, $DE, $D5, $00, $B1, $DE, $81, $CC, $D4, $CB, $CC, $FE, $D4, $DD, $D3, $CC
-	.byte $FE, $CD, $D7, $D4, $FE, $D6, $D0, $DC, $D4, $E9, $00, $FF, $02, $B8, $D5, $FE
-	.byte $8C, $DE, $CE, $FE, $D2, $D0, $DD, $FE, $CC, $CE, $CB, $CF, $D8, $CF, $D4, $FE
-	.byte $DC, $8C, $00, $D1, $D0, $CD, $CD, $DB, $D4, $FE, $D0, $CB, $D4, $DD, $D0, $9A
-	.byte $FE, $CD, $D7, $D4, $DD, $FE, $B8, $AB, $DB, $DB, $00, $D6, $D8, $CF, $D4, $FE
-	.byte $8C, $DE, $CE, $FE, $D0, $FE, $DA, $D4, $8C, $E9, $E9, $E9, $00, $FF, $03, $B2
-	.byte $D0, $DD, $FE, $8C, $DE, $CE, $FE, $D5, $D8, $DD, $D3, $FE, $CD, $D7, $D4, $FE
-	.byte $D2, $DE, $D8, $DD, $CC, $00, $D0, $DD, $D3, $FE, $D0, $CF, $DE, $D8, $D3, $FE
-	.byte $DC, $8C, $FE, $CD, $CB, $DE, $DE, $DF, $CC, $EB, $00, $B8, $AB, $DB, $DB, $FE
-	.byte $D6, $D8, $CF, $D4, $FE, $8C, $DE, $CE, $FE, $D0, $FE, $DA, $D4, $8C, $E9, $00
-	.byte $FF, $05, $B0, $CF, $DE, $D8, $D3, $FE, $CD, $D7, $D4, $FE, $D5, $D8, $CB, $D4
-	.byte $D1, $D0, $DB, $DB, $CC, $00, $D0, $DD, $D3, $FE, $D2, $DE, $DB, $DB, $D4, $D2
-	.byte $CD, $FE, $D2, $DE, $D8, $DD, $CC, $FE, $CD, $DE, $00, $D6, $D4, $CD, $FE, $8C
-	.byte $DE, $CE, $CB, $CC, $D4, $DB, $D5, $FE, $D0, $FE, $DA, $D4, $8C, $EA, $00, $FF
-	.byte $06, $9E, $FE, $D2, $C3, $DD, $D9, $FF, $00, $FE, $D2, $C8, $DF, $FE, $D3, $DA
-	.byte $B2, $EB, $FF, $9F, $B5, $B1, $FE, $CB, $DE, $D9, $B1, $BF, $DD, $D5, $FF, $C0
+	.byte $29, $24, $01, $95, $29, $25, $58, $91, $29, $3D, $01, $97, $00
+BonusGame_Messages:
+	.byte $9D, $B5, $DD, $C2, $DD, $BF, $D6, $FE, $9D, $00, $9E, $B5, $DD, $C2, $DD, $BF
+	.byte $D6, $FE, $B5, $B6, $DD, $DF, $00, $BE, $D9, $B1, $B5, $DD, $B1, $C9, $FE, $B9
+	.byte $B1, $DC, $DF, $B0, $B8, $DD, $D5, $B2, $FF, $00, $BB, $D8, $DD, $D4, $FE, $CE
+	.byte $DF, $FE, $CD, $D7, $D4, $FE, $DF, $D8, $D2, $CD, $CE, $CB, $D4, $CC, $FE, $D0
+	.byte $DD, $D3, $00, $D6, $D4, $CD, $FE, $D0, $FE, $DF, $CB, $D8, $8F, $D4, $EA, $00
+	.byte $C8, $DE, $CE, $FE, $DE, $DD, $DB, $8C, $FE, $D6, $D4, $CD, $FE, $DE, $DD, $D4
+	.byte $FE, $CD, $CB, $8C, $E9, $FF, $01, $BC, $D0, $CD, $D2, $D7, $FE, $CD, $81, $DE
+	.byte $FE, $D8, $CD, $D4, $DC, $FE, $D2, $D0, $CB, $D3, $CC, $FE, $CD, $DE, $00, $81
+	.byte $D8, $DD, $FE, $D0, $FE, $DF, $CB, $D8, $8F, $D4, $EA, $FE, $FE, $B0, $FE, $DF
+	.byte $D0, $D8, $CB, $FE, $DE, $D5, $00, $B1, $DE, $81, $CC, $D4, $CB, $CC, $FE, $D4
+	.byte $DD, $D3, $CC, $FE, $CD, $D7, $D4, $FE, $D6, $D0, $DC, $D4, $E9, $00, $FF, $02
+	.byte $B8, $D5, $FE, $8C, $DE, $CE, $FE, $D2, $D0, $DD, $FE, $CC, $CE, $CB, $CF, $D8
+	.byte $CF, $D4, $FE, $DC, $8C, $00, $D1, $D0, $CD, $CD, $DB, $D4, $FE, $D0, $CB, $D4
+	.byte $DD, $D0, $9A, $FE, $CD, $D7, $D4, $DD, $FE, $B8, $AB, $DB, $DB, $00, $D6, $D8
+	.byte $CF, $D4, $FE, $8C, $DE, $CE, $FE, $D0, $FE, $DA, $D4, $8C, $E9, $E9, $E9, $00
+	.byte $FF, $03, $B2, $D0, $DD, $FE, $8C, $DE, $CE, $FE, $D5, $D8, $DD, $D3, $FE, $CD
+	.byte $D7, $D4, $FE, $D2, $DE, $D8, $DD, $CC, $00, $D0, $DD, $D3, $FE, $D0, $CF, $DE
+	.byte $D8, $D3, $FE, $DC, $8C, $FE, $CD, $CB, $DE, $DE, $DF, $CC, $EB, $00, $B8, $AB
+	.byte $DB, $DB, $FE, $D6, $D8, $CF, $D4, $FE, $8C, $DE, $CE, $FE, $D0, $FE, $DA, $D4
+	.byte $8C, $E9, $00, $FF, $05, $B0, $CF, $DE, $D8, $D3, $FE, $CD, $D7, $D4, $FE, $D5
+	.byte $D8, $CB, $D4, $D1, $D0, $DB, $DB, $CC, $00, $D0, $DD, $D3, $FE, $D2, $DE, $DB
+	.byte $DB, $D4, $D2, $CD, $FE, $D2, $DE, $D8, $DD, $CC, $FE, $CD, $DE, $00, $D6, $D4
+	.byte $CD, $FE, $8C, $DE, $CE, $CB, $CC, $D4, $DB, $D5, $FE, $D0, $FE, $DA, $D4, $8C
+	.byte $EA, $00, $FF, $06, $9E, $FE, $D2, $C3, $DD, $D9, $FF, $00, $FE, $D2, $C8, $DF
+	.byte $FE, $D3, $DA, $B2, $EB, $FF, $9F, $B5, $B1, $FE, $CB, $DE, $D9, $B1, $BF, $DD
+	.byte $D5, $FF, $C0, $8C, $DC, $BC, $C9, $FE, $9E, $B5, $B1, $00, $B4, $C4, $BB, $DD
+	.byte $FE, $B5, $E5, $C3, $DD, $DF, $00, $9E, $CE, $B1, $FE, $B0, $C2, $C2, $B9, $DD
+	.byte $D6, $DC, $FF, $BD, $D8, $D2, $D4, $FE, $81, $DE, $CB, $DA, $EA, $FE, $B8, $FE
+	.byte $CD, $D7, $D8, $DD, $DA, $FE, $8C, $DE, $CE, $00, $D4, $D0, $CB, $DD, $D4, $D3
+	.byte $FE, $CD, $D7, $D8, $CC, $FE, $DA, $D4, $8C, $FE, $CD, $DE, $FE, $DE, $DD, $D4
+	.byte $00, $DE, $D5, $FE, $CD, $D7, $D4, $FE, $D6, $D0, $CD, $D4, $81, $D0, $8C, $CC
+	.byte $E9, $00, $FF, $9F, $B5, $B1, $FE, $CB, $DE, $D9, $B1, $BF, $DD, $D5, $FF, $C0
 	.byte $8C, $DC, $BC, $C9, $FE, $9E, $B5, $B1, $00, $B4, $C4, $BB, $DD, $FE, $B5, $E5
 	.byte $C3, $DD, $DF, $00, $9E, $CE, $B1, $FE, $B0, $C2, $C2, $B9, $DD, $D6, $DC, $FF
-	.byte $BD, $D8, $D2, $D4, $FE, $81, $DE, $CB, $DA, $EA, $FE, $B8, $FE, $CD, $D7, $D8
-	.byte $DD, $DA, $FE, $8C, $DE, $CE, $00, $D4, $D0, $CB, $DD, $D4, $D3, $FE, $CD, $D7
-	.byte $D8, $CC, $FE, $DA, $D4, $8C, $FE, $CD, $DE, $FE, $DE, $DD, $D4, $00, $DE, $D5
-	.byte $FE, $CD, $D7, $D4, $FE, $D6, $D0, $CD, $D4, $81, $D0, $8C, $CC, $E9, $00, $FF
-	.byte $9F, $B5, $B1, $FE, $CB, $DE, $D9, $B1, $BF, $DD, $D5, $FF, $C0, $8C, $DC, $BC
-	.byte $C9, $FE, $9E, $B5, $B1, $00, $B4, $C4, $BB, $DD, $FE, $B5, $E5, $C3, $DD, $DF
-	.byte $00, $9E, $CE, $B1, $FE, $B0, $C2, $C2, $B9, $DD, $D6, $DC, $FF, $9E, $FE, $D2
-	.byte $C3, $DD, $D9, $FF
+	.byte $9E, $FE, $D2, $C3, $DD, $D9, $FF
 dat_22_CC7D:
 	.byte $50, $40, $80, $60
 dat_22_CC81:
@@ -1661,8 +1662,7 @@ loc_22_D416:
 	ADC Temp_02
 	STA $0403,X
 	RTS
-dat_22_D432:
-dat_22_D433 = * + 1
+TileBlockPtrs_B22:
 	.word dat_22_D438
 	.word dat_22_D4E0
 	.word dat_22_D588
@@ -1746,9 +1746,9 @@ loc_22_D675:
 	LDA Temp_04
 	ASL A
 	TAX
-	LDA dat_22_D432,X
+	LDA TileBlockPtrs_B22,X
 	STA Temp_02
-	LDA dat_22_D433,X
+	LDA TileBlockPtrs_B22+1,X
 	STA Temp_03
 loc_22_D683:
 	LDA PPUSTATUS

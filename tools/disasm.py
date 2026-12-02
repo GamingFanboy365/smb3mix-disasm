@@ -1495,7 +1495,8 @@ def apply_music(t, cfg, prg):
         cfg.data.append((28, a, a + n - 1, 'byte'))
     data_ptrs = collections.defaultdict(set)
     for table, seg_bank, prefix in sets:
-        cfg.names.setdefault((28, table), f'{prefix}mentPtrs')
+        cfg.names.setdefault((28, table), {'MusicSeg': 'Music_SegmentPtrs', 'MusicSegB': 'MusicB_SegmentPtrs',
+                                           'MusicSegC': 'MusicC_SegmentPtrs'}[prefix])
         # every slot up to the highest segment used points at a header in
         # bank 28, whether or not its song (and so its data bank) is known
         for seg in range(1, max(seg_bank) + 1):

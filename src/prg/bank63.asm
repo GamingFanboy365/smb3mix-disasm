@@ -141,9 +141,9 @@ loc_63_E31A:
 	STA Temp_01
 	JMP loc_63_E3AB
 loc_63_E32C:
-	LDA MusicSegmentPtrs,Y
+	LDA Music_SegmentPtrs,Y
 	STA Temp_00
-	LDA MusicSegmentPtrs+1,Y
+	LDA Music_SegmentPtrs+1,Y
 	STA Temp_01
 	JMP loc_63_E3AB
 loc_63_E339:
@@ -200,9 +200,9 @@ loc_63_E39E:
 	TYA
 	ASL A
 	TAY
-	LDA MusicSegCmentPtrs,Y
+	LDA MusicC_SegmentPtrs,Y
 	STA Temp_00
-	LDA MusicSegCmentPtrs+1,Y
+	LDA MusicC_SegmentPtrs+1,Y
 	STA Temp_01
 loc_63_E3AB:
 	LDA #$00
@@ -290,9 +290,9 @@ loc_63_E457:
 	TYA
 	ASL A
 	TAY
-	LDA MusicSegBmentPtrs,Y
+	LDA MusicB_SegmentPtrs,Y
 	STA Temp_00
-	LDA MusicSegBmentPtrs+1,Y
+	LDA MusicB_SegmentPtrs+1,Y
 	STA Temp_01
 	LDA #$00
 	TAY
@@ -453,7 +453,7 @@ loc_63_E5A2:
 loc_63_E5AA:
 	LDA $04D3
 	LDX $07DB
-	JSR sub_63_E7A3
+	JSR Sound_EnvelopeValue
 	STA SQ2_VOL
 	LDX #$7F
 	STX SQ2_SWEEP
@@ -539,7 +539,7 @@ loc_63_E659:
 loc_63_E661:
 	LDA $04F9
 	LDX $07DC
-	JSR sub_63_E7A3
+	JSR Sound_EnvelopeValue
 	STA SQ1_VOL
 	LDA $04FA
 	BNE loc_63_E674
@@ -677,15 +677,25 @@ loc_63_E77E:
 	LDX #$82
 	LDY #$7F
 	RTS
-dat_63_E783:
-	.byte $91
-dat_63_E784:
-	.byte $A3, $E8, $A3, $3F, $A4, $97, $A4, $05, $A5, $5C, $A5, $E8, $A3, $9C, $A5
-dat_63_E793:
-	.byte $D1
-dat_63_E794:
-	.byte $A3, $28, $A4, $7F, $A4, $D7, $A4, $EE, $A4, $45, $A5, $28, $A4, $DC, $A5
-sub_63_E7A3:
+Sound_EnvelopePtrs:
+	.word dat_28_A391
+	.word dat_28_A3E8
+	.word dat_28_A43F
+	.word dat_28_A497
+	.word dat_28_A505
+	.word dat_28_A55C
+	.word dat_28_A3E8
+	.word dat_28_A59C
+Sound_EnvelopePtrsShort:
+	.word dat_28_A3D1
+	.word dat_28_A428
+	.word dat_28_A47F
+	.word dat_28_A4D7
+	.word dat_28_A4EE
+	.word dat_28_A545
+	.word dat_28_A428
+	.word dat_28_A5DC
+Sound_EnvelopeValue:
 	PHA
 	TXA
 	AND #$70
@@ -696,15 +706,15 @@ sub_63_E7A3:
 	PLA
 	CMP #$13
 	BCC loc_63_E7BC
-	LDA dat_63_E783,X
+	LDA Sound_EnvelopePtrs,X
 	STA $71
-	LDA dat_63_E784,X
+	LDA Sound_EnvelopePtrs+1,X
 	STA $72
 	BNE loc_63_E7C6
 loc_63_E7BC:
-	LDA dat_63_E793,X
+	LDA Sound_EnvelopePtrsShort,X
 	STA $71
-	LDA dat_63_E794,X
+	LDA Sound_EnvelopePtrsShort+1,X
 	STA $72
 loc_63_E7C6:
 	LDA ($71),Y

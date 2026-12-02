@@ -3,9 +3,8 @@
 
 .segment "PRG29"
 
-dat_29_C000:
-dat_29_C001 = * + 1
-	.word dat_29_C0BA
+Player_FramePtrs:
+	.word Player_FrameTiles
 	.word dat_29_C0C0
 	.word dat_29_C0C6
 	.word dat_29_C0CC
@@ -98,7 +97,7 @@ dat_29_C001 = * + 1
 	.word dat_29_C2D6
 	.word dat_29_C2DC
 	.word dat_29_C2E2
-dat_29_C0BA:
+Player_FrameTiles:
 	.byte $01, $03, $F1, $05, $07, $09
 dat_29_C0C0:
 	.byte $0B, $0D, $F1, $0F, $29, $2B
@@ -376,9 +375,9 @@ loc_29_C3FF:
 	TXA
 	ASL A
 	TAX
-	LDA dat_29_C000,X
+	LDA Player_FramePtrs,X
 	STA $E1
-	LDA dat_29_C001,X
+	LDA Player_FramePtrs+1,X
 	STA $E2
 	LDX $0584
 	LDY #$00

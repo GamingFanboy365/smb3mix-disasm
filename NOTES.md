@@ -157,8 +157,8 @@ songs as runs of segments. Song set 1: `Music_FirstSegment`,
 at $C000 for the song's data, banks 31-37), segments through
 `Music_SegmentPtrs` ($A95A). Song set 2 (`MusicB_*`, $A34C-$A38F; banks 36
 and 39) and set 3 (`MusicC_SegmentBank`, one segment each) go through
-`MusicSegB_mentPtrs` ($A09E). Song set 3 (`MusicC_*`, $A91F-$A95A, by the
-high nibble of Music_Request) goes through `MusicSegCmentPtrs` ($A5F9). A segment header is 7 bytes in bank 28: the
+`MusicB_SegmentPtrs` ($A09E). Song set 3 (`MusicC_*`, $A91F-$A95A, by the
+high nibble of Music_Request) goes through `MusicC_SegmentPtrs` ($A5F9). A segment header is 7 bytes in bank 28: the
 note-length table offset, a pointer to the segment's data (in the song's
 bank), and the offsets of the triangle, square 1, noise and DMC streams from
 it (square 2's starts at the pointer). The tracer names every header
