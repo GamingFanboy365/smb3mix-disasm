@@ -399,7 +399,7 @@ loc_30_C2D4:
 	STA $E5
 loc_30_C2E1:
 	RTS
-sub_30_C2E2:
+Objects_SharedSub90:
 	LDY #$01
 	LDA $05CE
 	ORA $05CF
@@ -426,15 +426,15 @@ loc_30_C307:
 	STA Sound_RequestSFX
 loc_30_C311:
 	RTS
-sub_30_C312:
+Objects_SharedSub91:
 	LDY Player_Current
 	LDA dat_62_8A1F,Y
 	TAY
 	LDA #$FF
 	STA $795C,Y
 	RTS
-sub_30_C31F:
-	JSR sub_30_C312
+Objects_SharedSub92:
+	JSR Objects_SharedSub91
 	LDA #$00
 	STA $0713
 	STA $05DD

@@ -219,8 +219,13 @@ names a routine or table after its owner when every reference to it comes
 from one owner's code: first each object (`Obj_29_Sub1`, `Obj_29_Data2`),
 then each named routine, following its code until another named routine
 (`Objects_UpdateAll_Sub1`). Such names say whose code it is, not what it
-does; naming a routine by hand also renames what belongs only to it. The
-README's count leaves out branch targets inside routines (`loc_` labels).
+does; naming a routine by hand also renames what belongs only to it. What
+several owners of one system share is named after the system
+(`Objects_SharedSub12`, `LevelGen_SharedData3`), and the level generators
+are named by kind and id (`LevelGen_V04_B13`: variable-size generator 4
+of the tileset in bank 13). Owner and system names are provisional: they
+place a routine, a better name says what it does. The README's count
+leaves out branch targets inside routines (`loc_` labels).
 
 ## Later: the Genesis port
 

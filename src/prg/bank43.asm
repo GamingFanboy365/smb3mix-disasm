@@ -43,10 +43,10 @@ loc_43_A05C:
 	LDA #$00
 	STA $04B5,X
 	LDY ExtraObj_ID,X
-	LDA dat_62_9FFF,Y
+	LDA ExtraObj_SharedData1,Y
 	AND #$04
 	BNE loc_43_A0B5
-	LDA dat_62_9FFF,Y
+	LDA ExtraObj_SharedData1,Y
 	AND #$02
 	BNE loc_43_A07E
 	LDA ExtraObj_X,X
@@ -72,7 +72,7 @@ loc_43_A081:
 	STA Temp_0D
 	BEQ loc_43_A0D8
 	LDY ExtraObj_ID,X
-	LDA dat_62_9FFF,Y
+	LDA ExtraObj_SharedData1,Y
 	AND #$01
 	BEQ loc_43_A0B2
 	LDA $04B5,X
@@ -1287,7 +1287,7 @@ loc_43_A9EF:
 	RTS
 ExtraObj_Delete:
 	LDY ExtraObj_ID,X
-	LDA dat_62_9FFF,Y
+	LDA ExtraObj_SharedData1,Y
 	AND #$04
 	BEQ loc_43_AA0E
 	LDY ExtraObj_SpawnIndex,X

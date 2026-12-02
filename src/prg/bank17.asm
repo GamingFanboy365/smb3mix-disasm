@@ -249,7 +249,7 @@ LevelGen_F06_B17:
 	STA (TileMem_Ptr),Y
 	RTS
 LevelGen_V00_B17:
-	JSR sub_17_A804
+	JSR LevelGen_SharedSub6
 	LDY TileMem_Offset
 	LDA #$57
 	STA (TileMem_Ptr),Y
@@ -274,7 +274,7 @@ LevelGen_V37_B17:
 	STA Temp_00
 	LDA TileMem_Ptr+1
 	STA Temp_01
-	JSR sub_17_A804
+	JSR LevelGen_SharedSub6
 	STX Temp_03
 	LDX #$01
 	LDY TileMem_Offset
@@ -287,7 +287,7 @@ loc_17_A590:
 	JSR TileMem_StepRight
 	DEC Temp_04
 	BNE loc_17_A590
-	JSR sub_17_A817
+	JSR LevelGen_SharedSub7
 	CPX #$00
 	BEQ loc_17_A5A4
 	DEX
@@ -363,7 +363,7 @@ loc_17_A61A:
 	LDA Level_Tileset
 	CMP #$0C
 	BNE loc_17_A63A
-	JSR sub_17_A817
+	JSR LevelGen_SharedSub7
 	LDX Temp_02
 loc_17_A630:
 	LDA #$25
@@ -429,7 +429,7 @@ loc_17_A69A:
 	BNE loc_17_A695
 	LDA LevelGen_V05_B17_Data3,X
 	STA (TileMem_Ptr),Y
-	JSR sub_17_A817
+	JSR LevelGen_SharedSub7
 	TXA
 	ORA #$01
 	TAX
@@ -467,7 +467,7 @@ loc_17_A6DC:
 	BNE loc_17_A6D7
 	LDA LevelGen_V0E_B17_Data3,X
 	STA (TileMem_Ptr),Y
-	JSR sub_17_A817
+	JSR LevelGen_SharedSub7
 	INX
 	CPX #$02
 	BNE loc_17_A6CB
@@ -522,7 +522,7 @@ loc_17_A731:
 	JSR TileMem_StepRight
 	DEC Temp_03
 	BPL loc_17_A731
-	JSR sub_17_A817
+	JSR LevelGen_SharedSub7
 	INX
 	CPX #$02
 	BNE loc_17_A72D
@@ -558,7 +558,7 @@ loc_17_A779:
 	BNE loc_17_A774
 	LDA LevelGen_V0B_B17_Data3,X
 	STA (TileMem_Ptr),Y
-	JSR sub_17_A817
+	JSR LevelGen_SharedSub7
 	INX
 	CPX #$02
 	BNE loc_17_A768
@@ -579,22 +579,22 @@ LevelGen_F01_B17:
 LevelGen_F02_B17:
 	LDX #$00
 	JMP loc_17_A7B0
-dat_17_A7AA:
+LevelGen_SharedData37:
 	.byte $C5, $C7
-dat_17_A7AC:
+LevelGen_SharedData38:
 	.byte $C4, $C6
 LevelGen_F03_B17:
 	LDX #$01
 loc_17_A7B0:
 	LDY TileMem_Offset
-	LDA dat_17_A7AA,X
+	LDA LevelGen_SharedData37,X
 	STA (TileMem_Ptr),Y
 	JMP loc_17_A7C6
 loc_17_A7BB:
 	LDA (TileMem_Ptr),Y
 	CMP #$80
 	BNE loc_17_A7D4
-	LDA dat_17_A7AC,X
+	LDA LevelGen_SharedData38,X
 	STA (TileMem_Ptr),Y
 loc_17_A7C6:
 	TYA
@@ -626,7 +626,7 @@ loc_17_A7D8:
 loc_17_A7F0:
 	RTS
 LevelGen_V36_B17:
-	JSR sub_17_A804
+	JSR LevelGen_SharedSub6
 	LDY TileMem_Offset
 loc_17_A7F7:
 	LDA #$66
@@ -636,7 +636,7 @@ loc_17_A7F7:
 	CPX #$FF
 	BNE loc_17_A7F7
 	RTS
-sub_17_A804:
+LevelGen_SharedSub6:
 	LDY #$00
 	LDA (Level_LayoutPtr),Y
 	TAX
@@ -648,7 +648,7 @@ sub_17_A804:
 	ADC #$00
 	STA Level_LayoutPtr+1
 	RTS
-sub_17_A817:
+LevelGen_SharedSub7:
 	LDA Temp_00
 	STA TileMem_Ptr
 	LDA Temp_01
@@ -693,7 +693,7 @@ LevelGen_V39_B17:
 loc_17_A868:
 	LDA #$80
 	STA (TileMem_Ptr),Y
-	JSR sub_17_A817
+	JSR LevelGen_SharedSub7
 	DEC Temp_02
 	BPL loc_17_A868
 	RTS
@@ -705,7 +705,7 @@ LevelGen_V3A_B17:
 	STA Temp_00
 	LDA TileMem_Ptr+1
 	STA Temp_01
-	JSR sub_17_A804
+	JSR LevelGen_SharedSub6
 	INX
 	STX Temp_03
 	LDY TileMem_Offset
@@ -718,7 +718,7 @@ loc_17_A890:
 	JSR TileMem_StepRight
 	DEC Temp_04
 	BNE loc_17_A890
-	JSR sub_17_A817
+	JSR LevelGen_SharedSub7
 	DEC Temp_02
 	BPL loc_17_A88C
 	RTS

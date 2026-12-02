@@ -277,7 +277,7 @@ dat_40_A5C8:
 	.word LevelGen_F10_B13
 	.word LevelGen_F10_B13
 	.word LevelGen_F29_B13
-sub_40_A61C:
+LevelGen_SharedSub23:
 	LDA Temp_00
 	STA TileMem_Ptr
 	LDA Temp_01
@@ -321,7 +321,7 @@ loc_40_A651:
 	CLC
 	ADC #$01
 	STA Temp_02
-	JSR sub_40_A61C
+	JSR LevelGen_SharedSub23
 loc_40_A673:
 	JSR TileMem_StepRight
 	LDA #$47
@@ -475,7 +475,7 @@ loc_40_A77A:
 LevelGen_V06_B40:
 	LDX #$01
 	BNE loc_40_A78E
-dat_40_A78A:
+LevelGen_SharedData66:
 	.byte $55, $96
 LevelGen_V05_B40:
 	LDX #$00
@@ -502,12 +502,12 @@ loc_40_A7B3:
 	LDA Temp_02
 	STA Temp_04
 loc_40_A7B7:
-	LDA dat_40_A78A,X
+	LDA LevelGen_SharedData66,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_04
 	BNE loc_40_A7B7
-	JSR sub_40_A61C
+	JSR LevelGen_SharedSub23
 	DEC Temp_03
 	BPL loc_40_A7B3
 	RTS

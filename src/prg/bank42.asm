@@ -3,14 +3,14 @@
 
 .segment "PRG42"
 
-sub_42_A000:
+Objects_SharedSub97:
 	LDA #<Object_MoveXY
 	STA FarCall_Target
 	LDA #>Object_MoveXY
 	STA FarCall_Target+1
 	LDA #$29
 	JMP FarCall_MapA000
-sub_42_A00D:
+Objects_SharedSub98:
 	LDA #<Object_PlayerContact
 	STA FarCall_Target
 	LDA #>Object_PlayerContact
@@ -218,7 +218,7 @@ loc_42_A196:
 loc_42_A1AD:
 	RTS
 loc_42_A1AE:
-	JSR sub_00_C41D
+	JSR Objects_SharedSub1
 	BNE loc_42_A1BA
 	LDA #$40
 	STA Objects_Var5,X
@@ -228,14 +228,14 @@ loc_42_A1BA:
 loc_42_A1BB:
 	DEC Objects_Var5,X
 	BNE loc_42_A1BA
-	LDA #<sub_30_C31F
+	LDA #<Objects_SharedSub92
 	STA FarCall_Target
-	LDA #>sub_30_C31F
+	LDA #>Objects_SharedSub92
 	STA FarCall_Target+1
-	LDA #.bank(sub_30_C31F)
+	LDA #.bank(Objects_SharedSub92)
 	JMP FarCall_MapC000
 loc_42_A1CD:
-	JSR sub_42_A000
+	JSR Objects_SharedSub97
 	LDA a:Objects_Collision,X
 	AND #$04
 	BEQ loc_42_A1E0
@@ -619,7 +619,7 @@ loc_42_A488:
 	LDA #$00
 	STA Temp_00
 	JSR Obj_E1_Sub8
-	JSR sub_42_A000
+	JSR Objects_SharedSub97
 	LDA Objects_Collision,X
 	AND #$04
 	BEQ loc_42_A4B1
@@ -629,7 +629,7 @@ loc_42_A488:
 loc_42_A4B1:
 	RTS
 loc_42_A4B2:
-	JSR sub_42_A00D
+	JSR Objects_SharedSub98
 	LDA #$00
 	STA Objects_Frame,X
 	LDA #$00
@@ -743,8 +743,8 @@ loc_42_A5A6:
 	LDA #$E8
 	STA Objects_YVel,X
 	JSR Obj_E1_Sub16
-	JSR sub_42_A000
-	JSR sub_42_A00D
+	JSR Objects_SharedSub97
+	JSR Objects_SharedSub98
 	LDA Objects_YHi,X
 	BPL loc_42_A5C4
 	LDA Objects_Y,X
@@ -816,8 +816,8 @@ loc_42_A630:
 	LDA #$18
 	STA Objects_YVel,X
 	JSR Obj_E1_Sub16
-	JSR sub_42_A000
-	JSR sub_42_A00D
+	JSR Objects_SharedSub97
+	JSR Objects_SharedSub98
 	LDA Objects_YHi,X
 	BMI loc_42_A650
 	LDA Objects_Y,X
@@ -1000,19 +1000,19 @@ Obj_E1_Sub17:
 	LDA Sound_RequestSFX
 	ORA #$08
 	STA Sound_RequestSFX
-	LDA #<sub_03_AEE2
+	LDA #<Objects_SharedSub62
 	STA FarCall_Target
-	LDA #>sub_03_AEE2
+	LDA #>Objects_SharedSub62
 	STA FarCall_Target+1
-	LDA #.bank(sub_03_AEE2)
+	LDA #.bank(Objects_SharedSub62)
 	JSR FarCall_MapA000
 	LDA #$9E
 	STA $7C28
 	RTS
 loc_42_A798:
 	JSR Obj_E1_Sub16
-	JSR sub_42_A000
-	JSR sub_42_A00D
+	JSR Objects_SharedSub97
+	JSR Objects_SharedSub98
 	LDA Objects_Y,X
 	CMP #$70
 	BCC loc_42_A7B1
@@ -1025,7 +1025,7 @@ loc_42_A7B1:
 loc_42_A7B2:
 	JSR Obj_E1_Sub16
 	JSR Obj_E1_Sub14
-	JSR sub_42_A00D
+	JSR Objects_SharedSub98
 	LDA Objects_X,X
 	CMP #$14
 	BCS loc_42_A7DA
@@ -1044,7 +1044,7 @@ loc_42_A7DA:
 	RTS
 loc_42_A7DB:
 	JSR Obj_E1_Sub16
-	JSR sub_42_A00D
+	JSR Objects_SharedSub98
 	JSR Object_MoveX
 	LDA Objects_X,X
 	CMP #$90
@@ -1068,7 +1068,7 @@ loc_42_A80B:
 	RTS
 loc_42_A80C:
 	JSR Obj_E1_Sub16
-	JSR sub_42_A00D
+	JSR Objects_SharedSub98
 	JSR Object_MoveX
 	LDA Objects_X,X
 	CMP #$30
@@ -1099,7 +1099,7 @@ loc_42_A842:
 	RTS
 loc_42_A84A:
 	JSR Obj_E1_Sub16
-	JSR sub_42_A00D
+	JSR Objects_SharedSub98
 	LDA Objects_Y,X
 	SEC
 	SBC #$02
@@ -1284,7 +1284,7 @@ loc_42_A9BC:
 	AND $7BFE,X
 	CMP #$C0
 	BEQ loc_42_AA12
-	JSR sub_00_D5B2
+	JSR Objects_SharedSub15
 	LDA $04E1
 	BEQ loc_42_A9D7
 	CMP #$40
@@ -1756,7 +1756,7 @@ loc_42_AD5C:
 	JMP loc_42_ADA0
 Obj_F2_Sub2:
 	JSR Object_PlayerDistX
-	LDA Obj_E0_Data4+2,Y
+	LDA Objects_SharedData86,Y
 	STA Objects_SpriteAttr,X
 	LDA Obj_F2_Data2,Y
 	STA Objects_XVel,X
@@ -1764,7 +1764,7 @@ Obj_F2_Sub2:
 Obj_F2_Data2:
 	.byte $20, $E0
 Obj_F2_Sub3:
-	JSR sub_42_A000
+	JSR Objects_SharedSub97
 	LDA Objects_XHi,X
 	BPL loc_42_AD80
 	LDA #$00
@@ -1838,11 +1838,11 @@ loc_42_ADF1:
 	LDA Sound_RequestSFX
 	ORA #$08
 	STA Sound_RequestSFX
-	LDA #<sub_03_AEE2
+	LDA #<Objects_SharedSub62
 	STA FarCall_Target
-	LDA #>sub_03_AEE2
+	LDA #>Objects_SharedSub62
 	STA FarCall_Target+1
-	LDA #.bank(sub_03_AEE2)
+	LDA #.bank(Objects_SharedSub62)
 	JMP FarCall_MapA000
 loc_42_AE14:
 	LDA #$60
@@ -2058,7 +2058,7 @@ loc_42_AF8B:
 	AND #$F0
 	CMP #$C0
 	BNE loc_42_AFC6
-	JSR sub_42_B154
+	JSR Objects_SharedSub100
 	LDA World_Current
 	CMP #$09
 	BEQ loc_42_AFBF
@@ -2084,6 +2084,7 @@ loc_42_AFDC:
 	RTS
 Obj_E0_Data4:
 	.byte $40, $C0
+Objects_SharedData86:
 	.byte $40, $00
 Obj_E0_Data5:
 	.byte $F0, $10
@@ -2120,7 +2121,7 @@ loc_42_B020:
 	LDY Objects_Var2,X
 	LDA Obj_E0_Data5,Y
 	STA a:Objects_XVel,X
-	JSR sub_42_A000
+	JSR Objects_SharedSub97
 	LDA Objects_Collision,X
 	AND #$03
 	BNE loc_42_B03A
@@ -2143,10 +2144,10 @@ loc_42_B051:
 	LDA Objects_Frame,X
 	AND #$01
 	STA Objects_Frame,X
-	JSR sub_00_D82E
+	JSR Objects_SharedSub19
 loc_42_B05F:
 	JSR Object_PlayerDistX
-	LDA Obj_E0_Data4+2,Y
+	LDA Objects_SharedData86,Y
 	STA Objects_SpriteAttr,X
 	JSR Obj_E0_Sub4
 	RTS
@@ -2231,7 +2232,7 @@ loc_42_B0ED:
 	STA Objects_SpriteAttr2,X
 	RTS
 sub_42_B100:
-	JSR sub_00_C41D
+	JSR Objects_SharedSub1
 	BNE loc_42_B10C
 	LDA #$40
 	STA Objects_Var5,X
@@ -2243,10 +2244,10 @@ sub_42_B10D:
 	BNE loc_42_B10C
 	LDA World_Current
 	CMP #$09
-	BNE sub_42_B13E
+	BNE Objects_SharedSub99
 	LDY #$04
 loc_42_B11B:
-	LDA dat_42_B139,Y
+	LDA Objects_SharedData87,Y
 	CMP Objects_ID,X
 	BEQ loc_42_B126
 	DEY
@@ -2254,27 +2255,27 @@ loc_42_B11B:
 loc_42_B126:
 	INY
 	STY Temp_00
-	LDA #<sub_41_BE92
+	LDA #<Objects_SharedSub96
 	STA FarCall_Target
-	LDA #>sub_41_BE92
+	LDA #>Objects_SharedSub96
 	STA FarCall_Target+1
-	LDA #.bank(sub_41_BE92)
+	LDA #.bank(Objects_SharedSub96)
 	JSR FarCall_MapA000
 	JMP Object_Delete
-dat_42_B139:
+Objects_SharedData87:
 	.byte $E0, $E4, $00, $EE, $F2
-sub_42_B13E:
-	LDA #<sub_30_C312
+Objects_SharedSub99:
+	LDA #<Objects_SharedSub91
 	STA FarCall_Target
-	LDA #>sub_30_C312
+	LDA #>Objects_SharedSub91
 	STA FarCall_Target+1
-	LDA #.bank(sub_30_C312)
+	LDA #.bank(Objects_SharedSub91)
 	JSR FarCall_MapC000
 	LDA #$00
 	STA $0713
 	INC a:Level_ExitRequest
 	RTS
-sub_42_B154:
+Objects_SharedSub100:
 	LDX #$04
 loc_42_B156:
 	LDA Objects_State,X
@@ -2295,9 +2296,9 @@ loc_42_B156:
 	CMP #$F5
 	BEQ loc_42_B19C
 	LDY #$00
-	JSR sub_00_D993
+	JSR Objects_SharedSub21
 	LDY #$00
-	JSR sub_00_D9D5
+	JSR Objects_SharedSub22
 	JSR Object_IsOffscreen
 	BNE loc_42_B197
 	LDA #$1F
@@ -2326,7 +2327,7 @@ loc_42_B1A2:
 	BNE loc_42_B1F9
 	LDA Objects_Var7,X
 	STA Objects_XVel,X
-	JSR sub_42_A000
+	JSR Objects_SharedSub97
 	LDA Objects_XVel,X
 	BPL loc_42_B1CB
 	LDA Objects_X,X
@@ -2442,7 +2443,7 @@ loc_42_B283:
 	LDA Objects_Var1,X
 	CMP #$05
 	BCS loc_42_B2C7
-	JSR sub_42_A00D
+	JSR Objects_SharedSub98
 	LDA #$00
 	STA Objects_Var6,X
 	LDA Objects_Var7,X
@@ -2840,7 +2841,7 @@ loc_42_B5AB:
 	RTS
 Obj_E1_Sub19:
 	JSR Object_PlayerDistX
-	LDA Obj_E0_Data4+2,Y
+	LDA Objects_SharedData86,Y
 	STA Objects_SpriteAttr,X
 	RTS
 Obj_E1_Sub20:
@@ -3313,7 +3314,7 @@ Obj_F5_Sub5:
 	BCC loc_42_B99A
 	LDA #$06
 	STA Objects_Var1,X
-	JSR sub_42_B154
+	JSR Objects_SharedSub100
 	LDA #$01
 	STA $05D3
 	LDA #$FF
@@ -3338,7 +3339,7 @@ loc_42_B9AB:
 	LDA #$00
 	STA Objects_Frame,X
 	JSR Object_PlayerDistX
-	LDA Obj_E0_Data4+2,Y
+	LDA Objects_SharedData86,Y
 	STA Objects_SpriteAttr,X
 	LDA Objects_Var5,X
 	AND #$02
@@ -3525,11 +3526,11 @@ loc_42_BB0E:
 Obj_F5_Sub6:
 	LDA Random_Bytes+1
 	STA Temp_00
-	LDA #<sub_03_B962
+	LDA #<Objects_SharedSub70
 	STA FarCall_Target
-	LDA #>sub_03_B962
+	LDA #>Objects_SharedSub70
 	STA FarCall_Target+1
-	LDA #.bank(sub_03_B962)
+	LDA #.bank(Objects_SharedSub70)
 	JSR FarCall_MapA000
 	LDA Temp_01
 	CMP #$80
@@ -3758,11 +3759,11 @@ loc_42_BCA4:
 loc_42_BCCE:
 	LDA #$00
 	STA $0786
-	LDA #<sub_30_C31F
+	LDA #<Objects_SharedSub92
 	STA FarCall_Target
-	LDA #>sub_30_C31F
+	LDA #>Objects_SharedSub92
 	STA FarCall_Target+1
-	LDA #.bank(sub_30_C31F)
+	LDA #.bank(Objects_SharedSub92)
 	JMP FarCall_MapC000
 loc_42_BCE0:
 	RTS
@@ -3872,7 +3873,7 @@ loc_42_BDB6:
 	BEQ loc_42_BDF1
 	LDA #$00
 	STA Objects_Var3,X
-	JSR sub_42_B154
+	JSR Objects_SharedSub100
 	LDA #$02
 	STA Objects_State,X
 	LDA #$81
@@ -4157,7 +4158,7 @@ loc_42_BFC1:
 	BEQ loc_42_BFE5
 	LDA #$00
 	STA Objects_Var3,X
-	JSR sub_42_B154
+	JSR Objects_SharedSub100
 	LDA #$02
 	STA Objects_State,X
 	LDY #$07

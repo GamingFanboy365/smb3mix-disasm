@@ -253,7 +253,7 @@ loc_19_A556:
 	JSR TileMem_StepRight
 	DEC Temp_03
 	BPL loc_19_A556
-	JSR sub_19_AA06
+	JSR LevelGen_SharedSub11
 loc_19_A56D:
 	LDA LevelGen_V00_B19_Data3,X
 	STA (TileMem_Ptr),Y
@@ -289,7 +289,7 @@ loc_19_A59F:
 	JSR TileMem_StepRight
 	LDA LevelGen_V07_B19_Data3,X
 	STA (TileMem_Ptr),Y
-	JSR sub_19_AA06
+	JSR LevelGen_SharedSub11
 	CPX #$02
 	BEQ loc_19_A5BC
 	INX
@@ -371,7 +371,7 @@ loc_19_A63A:
 	JSR TileMem_StepRight
 	DEC Temp_03
 	BPL loc_19_A63A
-	JSR sub_19_AA06
+	JSR LevelGen_SharedSub11
 	INX
 	CPX #$02
 	BNE loc_19_A633
@@ -443,7 +443,7 @@ loc_19_A6FE:
 	JMP loc_19_A6B5
 loc_19_A705:
 	INX
-	JSR sub_19_AA06
+	JSR LevelGen_SharedSub11
 	DEC Temp_02
 	BPL loc_19_A6B5
 	RTS
@@ -564,7 +564,7 @@ loc_19_A7C4:
 	BNE loc_19_A7C1
 	LDA LevelGen_V0B_B19_Data3,X
 	STA (TileMem_Ptr),Y
-	JSR sub_19_AA06
+	JSR LevelGen_SharedSub11
 	INX
 	TXA
 	AND #$01
@@ -577,7 +577,7 @@ LevelGen_V0D_B19_Data2:
 LevelGen_V0D_B19_Data3:
 	.byte $0F, $24, $23, $0C
 LevelGen_V0D_B19:
-	JSR sub_19_A9EA
+	JSR LevelGen_SharedSub10
 	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_03
@@ -597,7 +597,7 @@ loc_19_A804:
 	BNE loc_19_A801
 	LDA LevelGen_V0D_B19_Data3,X
 	STA (TileMem_Ptr),Y
-	JSR sub_19_AA06
+	JSR LevelGen_SharedSub11
 	DEC Temp_03
 	LDA Temp_03
 	BMI loc_19_A82C
@@ -650,7 +650,7 @@ LevelGen_V2D_B19_Data2:
 LevelGen_V2D_B19_Data3:
 	.byte $10, $11
 LevelGen_V2D_B19:
-	JSR sub_19_A9EA
+	JSR LevelGen_SharedSub10
 	LDX #$00
 loc_19_A871:
 	LDY TileMem_Offset
@@ -678,7 +678,7 @@ loc_19_A895:
 	JSR TileMem_StepRight
 	DEC Temp_04
 	BPL loc_19_A878
-	JSR sub_19_AA06
+	JSR LevelGen_SharedSub11
 	INX
 	CPX #$02
 	BNE loc_19_A871
@@ -690,7 +690,7 @@ LevelGen_V2E_B19_Data2:
 LevelGen_V2E_B19_Data3:
 	.byte $CA, $CA, $CB, $CB, $C4
 LevelGen_V2E_B19:
-	JSR sub_19_A9EA
+	JSR LevelGen_SharedSub10
 	LDX #$00
 loc_19_A8BA:
 	LDY TileMem_Offset
@@ -718,7 +718,7 @@ loc_19_A8DE:
 	JSR TileMem_StepRight
 	DEC Temp_04
 	BPL loc_19_A8C1
-	JSR sub_19_AA06
+	JSR LevelGen_SharedSub11
 	INX
 	CPX #$02
 	BNE loc_19_A8BA
@@ -821,12 +821,12 @@ loc_19_A9AB:
 	JMP loc_19_A9AB
 loc_19_A9BB:
 	INX
-	JSR sub_19_AA06
+	JSR LevelGen_SharedSub11
 	DEC Temp_02
 	BPL loc_19_A9AB
 	RTS
 LevelGen_V30_B19:
-	JSR sub_19_A9EA
+	JSR LevelGen_SharedSub10
 	LDA LevelGen_Param
 	AND #$0F
 	TAX
@@ -842,11 +842,11 @@ loc_19_A9D4:
 	LDA Temp_03
 	CMP #$FF
 	BNE loc_19_A9D4
-	JSR sub_19_AA06
+	JSR LevelGen_SharedSub11
 	DEX
 	BPL loc_19_A9CD
 	RTS
-sub_19_A9EA:
+LevelGen_SharedSub10:
 	LDY #$00
 	LDA (Level_LayoutPtr),Y
 	STA Temp_02
@@ -862,7 +862,7 @@ sub_19_A9EA:
 	LDA TileMem_Ptr+1
 	STA Temp_01
 	RTS
-sub_19_AA06:
+LevelGen_SharedSub11:
 	LDA Temp_00
 	STA TileMem_Ptr
 	LDA Temp_01

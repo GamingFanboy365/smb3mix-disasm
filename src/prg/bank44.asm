@@ -215,7 +215,7 @@ dat_44_A4C7:
 	.word LevelGen_F10_B13
 	.word LevelGen_F10_B13
 	.word LevelGen_F29_B13
-sub_44_A51B:
+LevelGen_SharedSub24:
 	LDA Temp_00
 	STA TileMem_Ptr
 	LDA Temp_01
@@ -294,7 +294,7 @@ loc_44_A59C:
 	LDA LevelGen_V00_B44_Data3,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
-	JMP sub_44_A51B
+	JMP LevelGen_SharedSub24
 LevelGen_V0C_B44:
 	LDA TileMem_Ptr
 	STA Temp_00
@@ -313,7 +313,7 @@ loc_44_A5CA:
 	JSR TileMem_StepRight
 	DEC Temp_02
 	BPL loc_44_A5CA
-	JSR sub_44_A51B
+	JSR LevelGen_SharedSub24
 	LDA Temp_04
 	STA Temp_02
 	LDA #$81
@@ -358,7 +358,7 @@ loc_44_A622:
 	BNE loc_44_A622
 	DEC Temp_02
 	BPL loc_44_A619
-	JSR sub_44_A51B
+	JSR LevelGen_SharedSub24
 	DEX
 	BPL loc_44_A615
 	LDA Temp_04
@@ -390,8 +390,8 @@ loc_44_A657:
 	STA (TileMem_Ptr),Y
 	INC Temp_03
 	INC Temp_03
-	JSR sub_44_A51B
-	JSR sub_44_A6FF
+	JSR LevelGen_SharedSub24
+	JSR LevelGen_SharedSub25
 	DEC Temp_02
 	BPL loc_44_A64E
 	RTS
@@ -410,8 +410,8 @@ loc_44_A686:
 	JSR TileMem_StepRight
 	LDA #$50
 	STA (TileMem_Ptr),Y
-	JSR sub_44_A51B
-	JSR sub_44_A6FF
+	JSR LevelGen_SharedSub24
+	JSR LevelGen_SharedSub25
 	DEC Temp_02
 	BPL loc_44_A686
 	RTS
@@ -427,7 +427,7 @@ LevelGen_V2D_B44:
 loc_44_A6AE:
 	LDA #$85
 	STA (TileMem_Ptr),Y
-	JSR sub_44_A51B
+	JSR LevelGen_SharedSub24
 	DEC Temp_02
 	BPL loc_44_A6AE
 	LDA #$4B
@@ -447,24 +447,24 @@ LevelGen_V2E_B44:
 	JSR TileMem_StepRight
 	LDA #$9B
 	STA (TileMem_Ptr),Y
-	JSR sub_44_A51B
+	JSR LevelGen_SharedSub24
 	LDA #$8E
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	LDA #$8F
 	STA (TileMem_Ptr),Y
-	JSR sub_44_A51B
+	JSR LevelGen_SharedSub24
 loc_44_A6EC:
 	LDA #$51
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	LDA #$52
 	STA (TileMem_Ptr),Y
-	JSR sub_44_A51B
+	JSR LevelGen_SharedSub24
 	DEC Temp_02
 	BPL loc_44_A6EC
 	RTS
-sub_44_A6FF:
+LevelGen_SharedSub25:
 	DEY
 	TYA
 	AND #$0F
@@ -549,7 +549,7 @@ loc_44_A773:
 	BPL loc_44_A773
 	LDA LevelGen_V2F_B44_Data4,X
 	JSR LevelGen_V2F_B44_Sub1
-	JSR sub_44_A51B
+	JSR LevelGen_SharedSub24
 	LDA Temp_04
 	STA Temp_02
 loc_44_A79A:
@@ -642,7 +642,7 @@ loc_44_A837:
 	JSR TileMem_StepRight
 	DEC Temp_04
 	BPL loc_44_A837
-	JSR sub_44_A51B
+	JSR LevelGen_SharedSub24
 	DEC Temp_03
 	BPL loc_44_A833
 	RTS
@@ -668,7 +668,7 @@ loc_44_A874:
 	JSR TileMem_StepRight
 	DEC Temp_02
 	BPL loc_44_A874
-	JSR sub_44_A51B
+	JSR LevelGen_SharedSub24
 	DEC Temp_03
 	BPL loc_44_A870
 	RTS
@@ -756,7 +756,7 @@ loc_44_A904:
 	JSR TileMem_StepRight
 	DEC Temp_04
 	BPL loc_44_A8FB
-	JSR sub_44_A51B
+	JSR LevelGen_SharedSub24
 	DEC Temp_03
 	BPL loc_44_A8F2
 	RTS
@@ -782,7 +782,7 @@ LevelGen_V39_B44:
 loc_44_A93E:
 	LDA LevelGen_V39_B44_Data1,X
 	STA (TileMem_Ptr),Y
-	JSR sub_44_A51B
+	JSR LevelGen_SharedSub24
 	DEC Temp_03
 	BPL loc_44_A93E
 	RTS

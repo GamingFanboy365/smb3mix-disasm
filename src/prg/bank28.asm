@@ -491,6 +491,7 @@ dat_28_A5DC:
 	.byte $55, $56, $57, $58, $19, $DA, $9B, $15, $07, $C8, $E8, $E0, $03
 MusicC_SegmentPtrs:
 	.byte $D0
+Sound_SharedData1:
 	.byte $F4
 	.word MusicSegC_001
 	.word MusicSegC_002
@@ -938,6 +939,7 @@ MusicC_SongBank:
 	.byte $00, $1F, $1F, $1F, $1F, $1F, $1F, $1F, $1F, $1F, $1F, $1F, $26, $24
 Music_SegmentPtrs:
 	.byte $21
+Sound_SharedData2:
 	.byte $21, $00, $00
 	.word MusicSeg_002
 	.word MusicSeg_003
@@ -1065,8 +1067,8 @@ Music_SegmentPtrs:
 	.word MusicSeg_125
 	.word MusicSeg_126
 	.word MusicSeg_127
-dat_28_AA5A:
-dat_28_AA5B = * + 1
+Sound_SharedData3:
+Sound_SharedData4 = * + 1
 	.word MusicSeg_128
 	.word MusicSeg_129
 	.word MusicSeg_130
@@ -1802,7 +1804,7 @@ Music_LoopSegment:
 Music_SongBank:
 	.byte $A3, $20, $20, $20, $20, $21, $22, $21, $1F, $22, $22, $1F, $20, $23, $24, $25
 	.byte $25
-sub_28_AFDB:
+Sound_SharedSub1:
 	STA $04EE
 	LDA #$46
 	STA MMC3_BANK_SELECT

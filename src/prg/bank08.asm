@@ -3,7 +3,7 @@
 
 .segment "PRG08"
 
-dat_08_A000:
+Player_SharedData1:
 	.byte $00, $00, $00, $05, $00, $01, $02
 Player_Update_Data2:
 	.byte $3E, $3F, $3E, $3F, $0C, $0D, $0E, $0D, $0C, $0D, $0E, $0D, $00, $01, $02, $01
@@ -422,7 +422,7 @@ dat_08_A3D5:
 	.byte $10, $F0
 Player_Update_Data11:
 	.byte $07, $06, $05, $04, $03, $02, $01, $01, $01
-dat_08_A430:
+Player_SharedData2:
 	.byte $00, $02, $04, $08
 Player_Update_Data12:
 	.byte $40, $80
@@ -1257,7 +1257,7 @@ loc_08_AA10:
 	PLA
 	STA Player_InAir
 	RTS
-dat_08_AA14:
+Player_SharedData3:
 	.byte $D0, $CE, $CC, $CA, $CA, $CA
 ; A pressed on the ground (or within $0404's grace frames) starts a jump.
 Player_StartJump:
@@ -1306,7 +1306,7 @@ loc_08_AA65:
 	TAX
 	LDA #$C8
 	SEC
-	SBC dat_08_A430,X
+	SBC Player_SharedData2,X
 	STA Player_YVel
 	LDA #$01
 	STA Player_InAir
@@ -1327,17 +1327,17 @@ loc_08_AA95:
 	LDA Player_InAir
 	BNE loc_08_AAAC
 	LDY Player_Power
-	LDA dat_08_A000,Y
+	LDA Player_SharedData1,Y
 	AND #$01
 	BNE loc_08_AB20
 	LDA #$00
 	STA $0564
 	JMP loc_08_AB20
-dat_08_AAAA:
+Player_SharedData4:
 	.byte $05, $01
 loc_08_AAAC:
 	LDY $05E0
-	LDA dat_08_AAAA,Y
+	LDA Player_SharedData4,Y
 	TAY
 	LDA Player_YVel
 	BPL loc_08_AB35
@@ -1363,7 +1363,7 @@ loc_08_AACD:
 	DEC $F0
 loc_08_AAD9:
 	LDX Player_Power
-	LDA dat_08_A000,X
+	LDA Player_SharedData1,X
 	AND #$01
 	BEQ loc_08_AAF0
 	LDA Pad_HeldNow
@@ -1390,7 +1390,7 @@ loc_08_AAF0:
 	LDY #$00
 	BEQ loc_08_AB1E
 loc_08_AB0F:
-	JSR sub_08_AB3D
+	JSR Player_SharedSub1
 	STA Temp_00
 	LDA Player_YVel
 	BMI loc_08_AB20
@@ -1406,7 +1406,7 @@ loc_08_AB20:
 	TAY
 	LDA Player_YVel
 	BPL loc_08_AB34
-	CMP dat_08_AA14,Y
+	CMP Player_SharedData3,Y
 	BMI loc_08_AB34
 	LDA #$20
 	STA Player_YVel
@@ -1416,7 +1416,7 @@ loc_08_AB35:
 	LDA #$00
 	STA $05E0
 	JMP loc_08_AAB7
-sub_08_AB3D:
+Player_SharedSub1:
 	LDA #$10
 	LDY Player_Power
 	CPY #$05
@@ -1628,7 +1628,7 @@ loc_08_ACA0:
 	LDA $0565
 	BEQ loc_08_ACB2
 	LDY Player_Power
-	LDA dat_08_A000,Y
+	LDA Player_SharedData1,Y
 	AND #$01
 	TAY
 	LDA Player_Update_Data6,Y
@@ -3102,7 +3102,7 @@ loc_08_B80B:
 	STA $0573
 loc_08_B825:
 	RTS
-sub_08_B826:
+Objects_SharedSub89:
 	LDX #$04
 	STA $0601,X
 	LDA $0572
@@ -3596,7 +3596,7 @@ loc_08_BB65:
 	TXA
 	BEQ loc_08_BBB3
 	LDY Player_Power
-	LDA dat_08_A000,Y
+	LDA Player_SharedData1,Y
 	AND #$02
 	BNE loc_08_BBB3
 	LDA $056D

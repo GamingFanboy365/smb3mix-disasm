@@ -159,7 +159,7 @@ LevelGen_V00_B14:
 LevelGen_V01_B14:
 	LDX #$01
 	JMP loc_14_C57C
-dat_14_C577:
+LevelGen_SharedData1:
 	.byte $50, $C1, $51
 LevelGen_V02_B14:
 	LDX #$02
@@ -169,7 +169,7 @@ loc_14_C57C:
 	STA Temp_00
 	LDY TileMem_Offset
 loc_14_C586:
-	LDA dat_14_C577,X
+	LDA LevelGen_SharedData1,X
 	STA (TileMem_Ptr),Y
 	INY
 	DEC Temp_00
@@ -193,14 +193,14 @@ loc_14_C59A:
 LevelGen_F00_B14:
 	LDX #$00
 	JMP loc_14_C5B6
-dat_14_C5AC:
+LevelGen_SharedData2:
 	.byte $81, $80, $83, $82, $80, $81, $82, $83
 LevelGen_F01_B14:
 	LDX #$04
 loc_14_C5B6:
 	LDY TileMem_Offset
 loc_14_C5B9:
-	LDA dat_14_C5AC,X
+	LDA LevelGen_SharedData2,X
 	STA (TileMem_Ptr),Y
 	INY
 	INX
@@ -274,9 +274,9 @@ LevelGen_F0F_B13:
 	LDA #$43
 	STA (TileMem_Ptr),Y
 	RTS
-dat_14_C634:
+LevelGen_SharedData3:
 	.byte $AD
-dat_14_C635:
+LevelGen_SharedData4:
 	.byte $AE, $B1, $B2, $AF, $B0, $B3, $B4, $BD, $BE
 ; Level generator V17 of bank 13, V18 of bank 13, V19 of bank 13, V18 of bank 14, V17 of bank 15, V18 of bank 15, V19 of bank 15, V17 of bank 16, V18 of bank 16, V19 of bank 16, V17 of bank 17, V18 of bank 17, V19 of bank 17, V17 of bank 18, V18 of bank 18, V19 of bank 18, V17 of bank 19, V18 of bank 19, V19 of bank 19, V17 of bank 20, V18 of bank 20, V19 of bank 20, V17 of bank 21, V18 of bank 21, V19 of bank 21, V17 of bank 23, V18 of bank 23, V19 of bank 23, V17 of bank 40, V18 of bank 40, V19 of bank 40, V17 of bank 44, V18 of bank 44, V19 of bank 44, V17 of bank 45, V18 of bank 45, V19 of bank 45.
 LevelGen_V17_B13:
@@ -296,10 +296,10 @@ LevelGen_V17_B13:
 	AND #$0F
 	STA Temp_02
 	LDY TileMem_Offset
-	LDA dat_14_C634,X
+	LDA LevelGen_SharedData3,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
-	LDA dat_14_C635,X
+	LDA LevelGen_SharedData4,X
 	STA (TileMem_Ptr),Y
 	JMP loc_14_C67A
 loc_14_C66C:
@@ -366,10 +366,10 @@ loc_14_C6B2:
 	DEC Temp_02
 	BNE loc_14_C6B2
 	LDY TileMem_Offset
-	LDA dat_14_C634,X
+	LDA LevelGen_SharedData3,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
-	LDA dat_14_C635,X
+	LDA LevelGen_SharedData4,X
 	STA (TileMem_Ptr),Y
 	RTS
 ; Level generator V2C of bank 13, V2E of bank 15, V2C of bank 16, V2C of bank 17, V2C of bank 18, V2C of bank 19, V2C of bank 20, V2C of bank 21, V2C of bank 23, V2C of bank 40, V2C of bank 44, V2C of bank 45.
@@ -384,12 +384,12 @@ LevelGen_V2C_B13:
 	STA Temp_02
 	LDY TileMem_Offset
 	LDA (TileMem_Ptr),Y
-	CMP dat_14_C634,X
+	CMP LevelGen_SharedData3,X
 	BEQ loc_14_C719
-	LDA dat_14_C634,X
+	LDA LevelGen_SharedData3,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
-	LDA dat_14_C635,X
+	LDA LevelGen_SharedData4,X
 	STA (TileMem_Ptr),Y
 	JMP loc_14_C727
 loc_14_C719:
@@ -415,10 +415,10 @@ loc_14_C727:
 	DEC Temp_02
 	BNE loc_14_C719
 	LDY TileMem_Offset
-	LDA dat_14_C634,X
+	LDA LevelGen_SharedData3,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
-	LDA dat_14_C635,X
+	LDA LevelGen_SharedData4,X
 	STA (TileMem_Ptr),Y
 	RTS
 ; Level generator V49 of bank 13, V49 of bank 16, V2D of bank 18, V31 of bank 19, V31 of bank 40, V31 of bank 44, V31 of bank 45.
@@ -428,9 +428,9 @@ LevelGen_V49_B13:
 	AND #$0F
 	STA Temp_02
 	JMP loc_14_C6AA
-dat_14_C761:
+LevelGen_SharedData5:
 	.byte $B7, $B7, $B7
-dat_14_C764:
+LevelGen_SharedData6:
 	.byte $B5, $B6, $BF
 ; Level generator V1C of bank 13, V1D of bank 13, V1C of bank 15, V1D of bank 15, V1C of bank 16, V1D of bank 16, V1C of bank 17, V1D of bank 17, V1C of bank 18, V1D of bank 18, V1C of bank 19, V1D of bank 19, V1C of bank 20, V1D of bank 20, V1C of bank 21, V1D of bank 21, V1C of bank 23, V1D of bank 23, V1C of bank 40, V1D of bank 40, V1C of bank 44, V1D of bank 44, V1C of bank 45, V1D of bank 45.
 LevelGen_V1C_B13:
@@ -451,7 +451,7 @@ loc_14_C772:
 	AND #$0F
 	STA Temp_02
 	LDY TileMem_Offset
-	LDA dat_14_C761,X
+	LDA LevelGen_SharedData5,X
 	STA (TileMem_Ptr),Y
 	JMP loc_14_C790
 loc_14_C78C:
@@ -477,7 +477,7 @@ loc_14_C790:
 	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
-	LDA dat_14_C764,X
+	LDA LevelGen_SharedData6,X
 	STA (TileMem_Ptr),Y
 	JMP loc_14_C7C4
 loc_14_C7C0:
@@ -512,7 +512,7 @@ loc_14_C7E9:
 	JSR TileMem_StepRight
 	DEC Temp_02
 	BNE loc_14_C7E9
-	LDA dat_14_C761,X
+	LDA LevelGen_SharedData5,X
 	STA (TileMem_Ptr),Y
 	LDA Temp_00
 	STA TileMem_Ptr
@@ -536,7 +536,7 @@ loc_14_C81A:
 	JSR TileMem_StepRight
 	DEC Temp_02
 	BNE loc_14_C81A
-	LDA dat_14_C764,X
+	LDA LevelGen_SharedData6,X
 	STA (TileMem_Ptr),Y
 	RTS
 ; Level generator V2E of bank 18, V32 of bank 19, V3A of bank 20, V32 of bank 40, V32 of bank 44, V32 of bank 45.
@@ -550,7 +550,7 @@ LevelGen_V03_B14:
 	LDY TileMem_Offset
 loc_14_C83A:
 	LDX #$41
-	JSR sub_14_DD9B
+	JSR LevelGen_SharedSub3
 	CMP #$00
 	BNE loc_14_C845
 	LDX #$40
@@ -617,7 +617,7 @@ loc_14_C8AF:
 	STA TileMem_Ptr+1
 loc_14_C8D4:
 	RTS
-dat_14_C8D5:
+LevelGen_SharedData7:
 	.byte $60, $61, $62, $64, $65, $66, $68, $69, $6A, $6C, $6D, $6E, $6F, $70, $44, $45
 	.byte $03, $2F, $30, $31, $73, $74, $75, $46, $F2, $65, $65, $65, $65, $65, $66, $6B
 	.byte $6B, $6B, $6B, $6D, $6E, $6F, $70, $44, $45, $03, $2E, $2E, $2E, $65, $65, $65
@@ -646,7 +646,7 @@ loc_14_C91C:
 	CPX #$0F
 	BNE loc_14_C937
 loc_14_C927:
-	JSR sub_14_DD9B
+	JSR LevelGen_SharedSub3
 	CMP #$00
 	BEQ loc_14_C937
 	LDA #$5F
@@ -663,7 +663,7 @@ loc_14_C93F:
 	CMP #$04
 	BEQ loc_14_C95D
 loc_14_C945:
-	LDA dat_14_C8D5,X
+	LDA LevelGen_SharedData7,X
 loc_14_C948:
 	STA (TileMem_Ptr),Y
 	CMP #$70
@@ -724,10 +724,10 @@ loc_14_C999:
 	AND #$0F
 	CLC
 	ADC #$01
-	JSR sub_14_C9A9
+	JSR LevelGen_SharedSub1
 	LDX #$08
 	JMP loc_14_C9CD
-sub_14_C9A9:
+LevelGen_SharedSub1:
 	CLC
 	ADC $04BD
 	STA $04BD
@@ -736,7 +736,7 @@ sub_14_C9A9:
 	STA $04BE
 loc_14_C9B8:
 	RTS
-dat_14_C9B9:
+LevelGen_SharedData8:
 	.byte $67, $63, $6B, $79, $BC, $2E, $72, $40, $01
 ; Level generator V0F of bank 13, V10 of bank 13, V11 of bank 13, V12 of bank 13, V13 of bank 13, V14 of bank 13, V15 of bank 13, V16 of bank 13, V0F of bank 15, V10 of bank 15, V11 of bank 15, V12 of bank 15, V13 of bank 15, V14 of bank 15, V15 of bank 15, V16 of bank 15, V0F of bank 16, V10 of bank 16, V11 of bank 16, V12 of bank 16, V13 of bank 16, V14 of bank 16, V15 of bank 16, V16 of bank 16, V0F of bank 17, V10 of bank 17, V11 of bank 17, V12 of bank 17, V13 of bank 17, V14 of bank 17, V15 of bank 17, V16 of bank 17, V0F of bank 18, V10 of bank 18, V11 of bank 18, V12 of bank 18, V13 of bank 18, V14 of bank 18, V15 of bank 18, V16 of bank 18, V0F of bank 19, V10 of bank 19, V11 of bank 19, V12 of bank 19, V13 of bank 19, V14 of bank 19, V15 of bank 19, V16 of bank 19, V0F of bank 20, V10 of bank 20, V11 of bank 20, V12 of bank 20, V13 of bank 20, V14 of bank 20, V15 of bank 20, V16 of bank 20, V0F of bank 21, V10 of bank 21, V11 of bank 21, V12 of bank 21, V13 of bank 21, V14 of bank 21, V15 of bank 21, V16 of bank 21, V0F of bank 23, V10 of bank 23, V11 of bank 23, V12 of bank 23, V13 of bank 23, V14 of bank 23, V15 of bank 23, V16 of bank 23, V0F of bank 40, V10 of bank 40, V11 of bank 40, V12 of bank 40, V13 of bank 40, V14 of bank 40, V15 of bank 40, V16 of bank 40, V0F of bank 44, V10 of bank 44, V11 of bank 44, V12 of bank 44, V13 of bank 44, V14 of bank 44, V15 of bank 44, V16 of bank 44, V0F of bank 45, V10 of bank 45, V11 of bank 45, V12 of bank 45, V13 of bank 45, V14 of bank 45, V15 of bank 45, V16 of bank 45.
 LevelGen_V0F_B13:
@@ -759,7 +759,7 @@ loc_14_C9D7:
 	LDA $1E
 	CMP #$04
 	BEQ loc_14_C9F9
-	JSR sub_14_DD9B
+	JSR LevelGen_SharedSub3
 	CMP #$00
 	BNE loc_14_C9F9
 loc_14_C9E8:
@@ -770,21 +770,21 @@ loc_14_C9E8:
 	BNE loc_14_C9F4
 	LDX #$01
 loc_14_C9F4:
-	LDA dat_14_C9B9,X
+	LDA LevelGen_SharedData8,X
 	STA (TileMem_Ptr),Y
 loc_14_C9F9:
 	JSR TileMem_StepRight
 	DEC Temp_02
 	BPL loc_14_C9D7
 	RTS
-dat_14_CA01:
+LevelGen_SharedData9:
 	.byte $80, $90, $91, $80, $80, $90, $93, $95, $90, $91, $94, $92, $93, $98, $95, $94
 	.byte $98, $98, $98, $95, $FF, $80, $90, $91, $80, $80, $94, $92, $91, $90, $93, $98
 	.byte $95, $FF, $80, $80, $90, $91, $80, $80, $80, $80, $94, $92, $91, $80, $80, $80
 	.byte $94, $98, $95, $80, $80, $90, $93, $98, $95, $80, $90, $93, $98, $98, $95, $80
 	.byte $94, $98, $98, $98, $95, $80, $94, $98, $98, $98, $92, $91, $94, $98, $98, $98
 	.byte $98, $95, $FF
-dat_14_CA54:
+LevelGen_SharedData10:
 	.byte $04, $03, $05
 ; Level generator F2A of bank 13, F00 of bank 15, F2A of bank 16.
 LevelGen_F2A_B13:
@@ -808,11 +808,11 @@ loc_14_CA69:
 	STY Temp_0C
 loc_14_CA73:
 	LDY Temp_0C
-	LDA dat_14_CA54,Y
+	LDA LevelGen_SharedData10,Y
 	STA Temp_02
 	LDY TileMem_Offset
 loc_14_CA7D:
-	LDA dat_14_CA01,X
+	LDA LevelGen_SharedData9,X
 	CMP #$80
 	BEQ loc_14_CAB4
 	STA Temp_03
@@ -858,7 +858,7 @@ loc_14_CAB4:
 	ADC #$00
 	STA TileMem_Ptr+1
 	STA Temp_01
-	LDA dat_14_CA01,X
+	LDA LevelGen_SharedData9,X
 	CMP #$FF
 	BNE loc_14_CA73
 	RTS
@@ -866,7 +866,7 @@ LevelGen_V07_B17_Data1:
 	.byte $C8, $09
 ; Level generator V07 of bank 17, V33 of bank 21.
 LevelGen_V07_B17:
-	JSR sub_14_CBC3
+	JSR LevelGen_SharedSub2
 loc_14_CAE2:
 	LDA LevelGen_V07_B17_Data1,X
 	STA (TileMem_Ptr),Y
@@ -878,7 +878,7 @@ LevelGen_V08_B17_Data1:
 	.byte $C9, $0A
 ; Level generator V08 of bank 17, V34 of bank 21.
 LevelGen_V08_B17:
-	JSR sub_14_CBC3
+	JSR LevelGen_SharedSub2
 loc_14_CAF4:
 	LDA LevelGen_V08_B17_Data1,X
 	STA (TileMem_Ptr),Y
@@ -896,7 +896,7 @@ LevelGen_V09_B17_Data1:
 	.byte $CA, $0B
 ; Level generator V09 of bank 17, V35 of bank 21.
 LevelGen_V09_B17:
-	JSR sub_14_CBC3
+	JSR LevelGen_SharedSub2
 loc_14_CB0E:
 	LDA LevelGen_V09_B17_Data1,X
 	STA (TileMem_Ptr),Y
@@ -916,7 +916,7 @@ LevelGen_V0A_B17_Data1:
 	.byte $CB, $0C
 ; Level generator V0A of bank 17, V36 of bank 21.
 LevelGen_V0A_B17:
-	JSR sub_14_CBC3
+	JSR LevelGen_SharedSub2
 loc_14_CB2E:
 	LDA LevelGen_V0A_B17_Data1,X
 	STA (TileMem_Ptr),Y
@@ -938,7 +938,7 @@ LevelGen_V0C_B17_Data2:
 	.byte $CD, $0E
 ; Level generator V0C of bank 17, V37 of bank 21.
 LevelGen_V0C_B17:
-	JSR sub_14_CBC3
+	JSR LevelGen_SharedSub2
 loc_14_CB50:
 	LDA LevelGen_V0C_B17_Data1,X
 	STA (TileMem_Ptr),Y
@@ -969,7 +969,7 @@ LevelGen_V0D_B17_Data2:
 	.byte $CF, $10
 ; Level generator V0D of bank 17, V38 of bank 21.
 LevelGen_V0D_B17:
-	JSR sub_14_CBC3
+	JSR LevelGen_SharedSub2
 loc_14_CB82:
 	LDA LevelGen_V0D_B17_Data1,X
 	STA (TileMem_Ptr),Y
@@ -1010,7 +1010,7 @@ loc_14_CBBE:
 	DEC Temp_02
 	BPL loc_14_CB82
 	RTS
-sub_14_CBC3:
+LevelGen_SharedSub2:
 	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_02
@@ -1022,7 +1022,7 @@ sub_14_CBC3:
 	LDX #$01
 loc_14_CBD8:
 	RTS
-dat_14_CBD9:
+LevelGen_SharedData11:
 	.byte $94, $95, $C4, $C5, $DA, $DB
 LevelGen_V04_B45:
 	LDX #$04
@@ -1056,7 +1056,7 @@ loc_14_CC0B:
 	LDA Temp_02
 	STA Temp_04
 loc_14_CC12:
-	LDA dat_14_CBD9,X
+	LDA LevelGen_SharedData11,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_04
@@ -1084,17 +1084,17 @@ loc_14_CC12:
 LevelGen_V00_B21:
 	LDX #$00
 	BEQ loc_14_CC56
-dat_14_CC48:
+LevelGen_SharedData12:
 	.byte $84, $81
-dat_14_CC4A:
+LevelGen_SharedData13:
 	.byte $86, $82
-dat_14_CC4C:
+LevelGen_SharedData14:
 	.byte $87, $83
-dat_14_CC4E:
+LevelGen_SharedData15:
 	.byte $92, $8F
-dat_14_CC50:
+LevelGen_SharedData16:
 	.byte $91, $8D
-dat_14_CC52:
+LevelGen_SharedData17:
 	.byte $8B, $8C
 LevelGen_V01_B21:
 	LDX #$01
@@ -1110,7 +1110,7 @@ loc_14_CC56:
 	LDY TileMem_Offset
 loc_14_CC6A:
 	LDX Temp_02
-	LDA dat_14_CC48,X
+	LDA LevelGen_SharedData12,X
 	STA (TileMem_Ptr),Y
 loc_14_CC71:
 	TYA
@@ -1121,9 +1121,9 @@ loc_14_CC71:
 	ADC #$00
 	STA TileMem_Ptr+1
 	LDA (TileMem_Ptr),Y
-	CMP dat_14_CC52,X
+	CMP LevelGen_SharedData17,X
 	BNE loc_14_CC8B
-	LDA dat_14_CC4A,X
+	LDA LevelGen_SharedData13,X
 	STA (TileMem_Ptr),Y
 	JMP loc_14_CC71
 loc_14_CC8B:
@@ -1134,7 +1134,7 @@ loc_14_CC8B:
 	LDA TileMem_Ptr+1
 	SBC #$00
 	STA TileMem_Ptr+1
-	LDA dat_14_CC4C,X
+	LDA LevelGen_SharedData14,X
 	STA (TileMem_Ptr),Y
 	LDA Temp_00
 	STA TileMem_Ptr
@@ -1159,7 +1159,7 @@ loc_14_CC8B:
 	TAY
 loc_14_CCC3:
 	STY TileMem_Offset
-	LDA dat_14_CC4E,X
+	LDA LevelGen_SharedData15,X
 	STA (TileMem_Ptr),Y
 loc_14_CCCB:
 	TYA
@@ -1170,9 +1170,9 @@ loc_14_CCCB:
 	ADC #$00
 	STA TileMem_Ptr+1
 	LDA (TileMem_Ptr),Y
-	CMP dat_14_CC52,X
+	CMP LevelGen_SharedData17,X
 	BNE loc_14_CCE5
-	LDA dat_14_CC50,X
+	LDA LevelGen_SharedData16,X
 	STA (TileMem_Ptr),Y
 	JMP loc_14_CCCB
 loc_14_CCE5:
@@ -1348,9 +1348,9 @@ loc_14_CDF4:
 	BPL loc_14_CDF4
 loc_14_CE04:
 	RTS
-dat_14_CE05:
+LevelGen_SharedData18:
 	.byte $E0, $DB, $DC, $DD, $D8, $F0, $7A, $4C, $D0, $D1, $49, $4E, $A9, $01
-dat_14_CE13:
+LevelGen_SharedData19:
 	.byte $E1, $DE, $DE, $DE, $D9, $F0, $7B, $4D, $D0, $D1, $4A, $4F, $A9, $01
 ; Level generator V52 of bank 13, V33 of bank 15, V52 of bank 16, V3C of bank 17, V3D of bank 18, V35 of bank 19, V3C of bank 20, V41 of bank 21, V3B of bank 23, V35 of bank 40, V3E of bank 44, V35 of bank 45.
 LevelGen_V52_B13:
@@ -1402,13 +1402,13 @@ loc_14_CE6D:
 	LDA Temp_04
 	CLC
 	ADC #$01
-	JSR sub_14_C9A9
+	JSR LevelGen_SharedSub1
 	DEC Temp_05
 	BPL loc_14_CE6D
 loc_14_CE79:
 	LDY TileMem_Offset
 loc_14_CE7C:
-	LDA dat_14_CE05,X
+	LDA LevelGen_SharedData18,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_04
@@ -1436,7 +1436,7 @@ loc_14_CE91:
 	LDA Temp_02
 	STA Temp_04
 loc_14_CEAF:
-	LDA dat_14_CE13,X
+	LDA LevelGen_SharedData19,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_04
@@ -1447,7 +1447,7 @@ loc_14_CEAF:
 LevelGen_V2F_B15:
 	LDX #$01
 	BNE loc_14_CECA
-dat_14_CEC6:
+LevelGen_SharedData20:
 	.byte $2C, $2D
 ; Level generator V0A of bank 15, V35 of bank 17, V32 of bank 20.
 LevelGen_V0A_B15:
@@ -1458,7 +1458,7 @@ loc_14_CECA:
 	STA Temp_02
 	LDY TileMem_Offset
 loc_14_CED4:
-	LDA dat_14_CEC6,X
+	LDA LevelGen_SharedData20,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_02
@@ -1469,7 +1469,7 @@ LevelGen_V33_B17:
 	LDX #$02
 	LDA LevelGen_Param
 	JMP loc_14_CEF9
-dat_14_CEE9:
+LevelGen_SharedData21:
 	.byte $34, $35, $F4
 ; Level generator V31 of bank 17, V32 of bank 17, V31 of bank 21, V32 of bank 21.
 LevelGen_V31_B17:
@@ -1488,7 +1488,7 @@ loc_14_CEF9:
 	STA Temp_02
 	LDY TileMem_Offset
 loc_14_CF00:
-	LDA dat_14_CEE9,X
+	LDA LevelGen_SharedData21,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_02
@@ -1524,7 +1524,7 @@ LevelGen_V00_B15_Data4:
 LevelGen_V00_B15_Data5:
 	.byte $0C, $0C, $0F, $0F, $4C, $4C, $4F, $4F, $8C, $8C, $8F, $8F, $CC, $CC, $CF, $CF
 	.byte $99, $9E, $9A, $9F, $9B, $9E, $9C, $9E, $9E, $00, $40, $80, $C0
-dat_14_CF83:
+LevelGen_SharedData22:
 	.byte $00, $03, $06, $09
 ; Level generator V00 of bank 15, V01 of bank 15, V02 of bank 15, V03 of bank 15.
 LevelGen_V00_B15:
@@ -1541,7 +1541,7 @@ loc_14_CF9A:
 	TXA
 	LDX Temp_0B
 	CLC
-	ADC dat_14_CF83,X
+	ADC LevelGen_SharedData22,X
 	STA Temp_0C
 	TAX
 	LDA LevelGen_Param
@@ -1687,7 +1687,7 @@ loc_14_D0BC:
 	LDX Temp_02
 	LDA Temp_04
 	CLC
-	ADC dat_14_CF83,X
+	ADC LevelGen_SharedData22,X
 	TAX
 	LDY TileMem_Offset
 	LDA LevelGen_V04_B15_Data1,X
@@ -1811,11 +1811,11 @@ loc_14_D194:
 LevelGen_V09_B15:
 	LDX #$00
 	BEQ loc_14_D1B1
-dat_14_D1A3:
+LevelGen_SharedData23:
 	.byte $5A, $5B, $F8, $F9
-dat_14_D1A7:
+LevelGen_SharedData24:
 	.byte $80, $80, $DE, $DE
-dat_14_D1AB:
+LevelGen_SharedData25:
 	.byte $58, $59, $F6, $F7
 LevelGen_V0E_B15:
 	LDX #$02
@@ -1831,17 +1831,17 @@ loc_14_D1B1:
 loc_14_D1C3:
 	LDA Temp_02
 	STA Temp_03
-	LDA dat_14_D1A3,X
+	LDA LevelGen_SharedData23,X
 	STA (TileMem_Ptr),Y
 	JMP loc_14_D1D4
 loc_14_D1CF:
-	LDA dat_14_D1A7,X
+	LDA LevelGen_SharedData24,X
 	STA (TileMem_Ptr),Y
 loc_14_D1D4:
 	JSR TileMem_StepRight
 	DEC Temp_03
 	BNE loc_14_D1CF
-	LDA dat_14_D1AB,X
+	LDA LevelGen_SharedData25,X
 	STA (TileMem_Ptr),Y
 	LDA Temp_00
 	STA TileMem_Ptr
@@ -2021,7 +2021,7 @@ LevelGen_F00_B13:
 	LDA LevelGen_F00_B13_Data1,X
 	STA (TileMem_Ptr),Y
 	RTS
-dat_14_D31E:
+LevelGen_SharedData26:
 	.byte $37, $AB, $AB
 LevelGen_V00_B13_Data1:
 	.byte $27, $9B, $E4
@@ -2058,7 +2058,7 @@ loc_14_D34C:
 	STA Temp_04
 	BEQ loc_14_D361
 loc_14_D355:
-	LDA dat_14_D31E,X
+	LDA LevelGen_SharedData26,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_04
@@ -2111,7 +2111,7 @@ loc_14_D3A5:
 	STA (TileMem_Ptr),Y
 	JMP loc_14_D3B9
 loc_14_D3B4:
-	LDA dat_14_D31E,X
+	LDA LevelGen_SharedData26,X
 	STA (TileMem_Ptr),Y
 loc_14_D3B9:
 	JSR TileMem_StepRight
@@ -2183,7 +2183,7 @@ loc_14_D421:
 	STA (TileMem_Ptr),Y
 	JMP loc_14_D435
 loc_14_D430:
-	LDA dat_14_D31E,X
+	LDA LevelGen_SharedData26,X
 	STA (TileMem_Ptr),Y
 loc_14_D435:
 	JSR TileMem_StepRight
@@ -2248,7 +2248,7 @@ loc_14_D492:
 	STA Temp_04
 	BEQ loc_14_D4A7
 loc_14_D49B:
-	LDA dat_14_D31E,X
+	LDA LevelGen_SharedData26,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_04
@@ -2302,10 +2302,10 @@ loc_14_D4EF:
 	STA Temp_04
 	BEQ loc_14_D50C
 loc_14_D4F8:
-	LDA dat_14_D31E,X
+	LDA LevelGen_SharedData26,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
-	LDA dat_14_D31E,X
+	LDA LevelGen_SharedData26,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_04
@@ -2368,10 +2368,10 @@ loc_14_D55E:
 	STA (TileMem_Ptr),Y
 	JMP loc_14_D582
 loc_14_D575:
-	LDA dat_14_D31E,X
+	LDA LevelGen_SharedData26,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
-	LDA dat_14_D31E,X
+	LDA LevelGen_SharedData26,X
 	STA (TileMem_Ptr),Y
 loc_14_D582:
 	JSR TileMem_StepRight
@@ -2449,10 +2449,10 @@ loc_14_D5EE:
 	STA (TileMem_Ptr),Y
 	JMP loc_14_D612
 loc_14_D605:
-	LDA dat_14_D31E,X
+	LDA LevelGen_SharedData26,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
-	LDA dat_14_D31E,X
+	LDA LevelGen_SharedData26,X
 	STA (TileMem_Ptr),Y
 loc_14_D612:
 	JSR TileMem_StepRight
@@ -2524,10 +2524,10 @@ loc_14_D679:
 	STA Temp_04
 	BEQ loc_14_D696
 loc_14_D682:
-	LDA dat_14_D31E,X
+	LDA LevelGen_SharedData26,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
-	LDA dat_14_D31E,X
+	LDA LevelGen_SharedData26,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_04
@@ -2553,7 +2553,7 @@ loc_14_D696:
 	DEC Temp_02
 	BPL loc_14_D679
 	RTS
-dat_14_D6C1:
+LevelGen_SharedData27:
 	.byte $34, $A8, $A8, $36, $AA, $AA
 ; Level generator V0C of bank 13, V0D of bank 13, V0E of bank 13, V0C of bank 16, V0D of bank 16, V0E of bank 16.
 LevelGen_V0C_B13:
@@ -2571,7 +2571,7 @@ LevelGen_V0C_B13:
 	TAX
 	LDY TileMem_Offset
 loc_14_D6DB:
-	LDA dat_14_D6C1,X
+	LDA LevelGen_SharedData27,X
 	STA (TileMem_Ptr),Y
 	TYA
 	CLC
@@ -2743,9 +2743,9 @@ loc_14_D801:
 	CMP #$FF
 	BNE loc_14_D801
 	RTS
-dat_14_D812:
+LevelGen_SharedData28:
 	.byte $02, $86, $C3, $D6
-dat_14_D816:
+LevelGen_SharedData29:
 	.byte $02, $86, $C3, $C3
 ; Level generator V4F of bank 13, V4F of bank 16.
 LevelGen_V4F_B13:
@@ -2788,7 +2788,7 @@ loc_14_D82E:
 	LDA Temp_03
 	BEQ loc_14_D889
 loc_14_D859:
-	LDA dat_14_D816,X
+	LDA LevelGen_SharedData29,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_04
@@ -2811,7 +2811,7 @@ loc_14_D859:
 	DEC Temp_03
 	BNE loc_14_D859
 loc_14_D889:
-	LDA dat_14_D812,X
+	LDA LevelGen_SharedData28,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_04
@@ -2828,7 +2828,7 @@ loc_14_D89F:
 ; No caller found.
 sub_14_D8A2:
 	RTS
-dat_14_D8A3:
+LevelGen_SharedData30:
 	.byte $80, $02, $86, $C0, $00
 ; Level generator F49 of bank 13, F49 of bank 16, F2B of bank 17.
 LevelGen_F49_B13:
@@ -2854,12 +2854,12 @@ loc_14_D8C0:
 	TAY
 	JMP loc_14_D8D2
 loc_14_D8C8:
-	LDA dat_14_D8A3,X
+	LDA LevelGen_SharedData30,X
 	JSR TileMem_SetAllScreens
 	CPY #$00
 	BNE loc_14_D8C8
 loc_14_D8D2:
-	LDA dat_14_D8A3,X
+	LDA LevelGen_SharedData30,X
 	JSR TileMem_SetAllScreensLow
 	INY
 	CPY #$F0
@@ -3326,9 +3326,9 @@ loc_14_DD8E:
 	JMP loc_14_DD73
 loc_14_DD92:
 	RTS
-dat_14_DD93:
+LevelGen_SharedData31:
 	.byte $80, $40, $20, $10, $08, $04, $02, $01
-sub_14_DD9B:
+LevelGen_SharedSub3:
 	STX Temp_0B
 	STY Temp_0C
 	LDA Temp_0E
@@ -3369,7 +3369,7 @@ loc_14_DDD3:
 	TAX
 	LDY Temp_0D
 	LDA $7C63,Y
-	AND dat_14_DD93,X
+	AND LevelGen_SharedData31,X
 	LDX Temp_0B
 	LDY Temp_0C
 	RTS
@@ -3416,7 +3416,7 @@ LevelGen_F45_B13:
 LevelGen_F46_B13:
 	LDX #$03
 	BNE loc_14_DE2C
-dat_14_DE20:
+LevelGen_SharedData32:
 	.byte $80, $80, $80, $80, $8A, $8A, $8A, $8A, $AD, $AE, $BA, $BB
 loc_14_DE2C:
 	LDY TileMem_Offset
@@ -3453,7 +3453,7 @@ loc_14_DE63:
 	TAX
 	LDY TileMem_Offset
 loc_14_DE68:
-	LDA dat_14_DE20,X
+	LDA LevelGen_SharedData32,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	INX
@@ -3478,11 +3478,11 @@ loc_14_DE90:
 	AND #$03
 	BNE loc_14_DE68
 	RTS
-dat_14_DE96:
+LevelGen_SharedData33:
 	.byte $AC, $A8, $A7
-dat_14_DE99:
+LevelGen_SharedData34:
 	.byte $A6, $AB, $9A
-dat_14_DE9C:
+LevelGen_SharedData35:
 	.byte $BF, $AA, $A9, $A1, $9E, $9B, $A2, $9F, $9C, $A3, $A0, $9D, $1C, $34, $33, $1E
 	.byte $37, $26, $1D, $36, $35
 ; Level generator V50 of bank 13, V50 of bank 16.
@@ -3532,20 +3532,20 @@ loc_14_DEED:
 	STA Temp_01
 	LDA Temp_02
 	STA Temp_04
-	LDA dat_14_DE96,X
-	JSR sub_14_DF49
+	LDA LevelGen_SharedData33,X
+	JSR LevelGen_SharedSub4
 	JSR TileMem_StepRight
 loc_14_DF06:
 	LDA Temp_04
 	BEQ loc_14_DF18
-	LDA dat_14_DE99,X
-	JSR sub_14_DF49
+	LDA LevelGen_SharedData34,X
+	JSR LevelGen_SharedSub4
 	JSR TileMem_StepRight
 	DEC Temp_04
 	JMP loc_14_DF06
 loc_14_DF18:
-	LDA dat_14_DE9C,X
-	JSR sub_14_DF49
+	LDA LevelGen_SharedData35,X
+	JSR LevelGen_SharedSub4
 	LDA Temp_00
 	STA TileMem_Ptr
 	LDA Temp_01
@@ -3570,7 +3570,7 @@ loc_14_DF3D:
 	BPL loc_14_DED5
 loc_14_DF48:
 	RTS
-sub_14_DF49:
+LevelGen_SharedSub4:
 	PHA
 	CMP (TileMem_Ptr),Y
 	BEQ loc_14_DF83
@@ -3609,18 +3609,18 @@ loc_14_DF83:
 	PLA
 	STA (TileMem_Ptr),Y
 	RTS
-dat_14_DF87:
+LevelGen_SharedData36:
 	.byte $85, $89
 ; Level generator V2B of bank 13, V2B of bank 16, V3C of bank 21.
 LevelGen_V2B_B13:
 	LDX #$00
 	LDY TileMem_Offset
-sub_14_DF8E:
+LevelGen_SharedSub5:
 	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_03
 loc_14_DF95:
-	LDA dat_14_DF87,X
+	LDA LevelGen_SharedData36,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepDown
 	DEC Temp_03

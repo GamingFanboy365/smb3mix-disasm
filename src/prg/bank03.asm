@@ -190,7 +190,7 @@ loc_03_A2F3:
 loc_03_A2F4:
 	LDA Objects_Var2,X
 	BNE loc_03_A319
-	JSR sub_03_A9C3
+	JSR Objects_SharedSub60
 	JSR Object_HitTestPlayer1
 	BCC loc_03_A311
 	LDA #$02
@@ -248,7 +248,7 @@ loc_03_A361:
 loc_03_A366:
 	LDA Music_CurrentB
 	BNE loc_03_A366
-	JMP sub_03_BECB
+	JMP Objects_SharedSub74
 loc_03_A36E:
 	LDA $7956
 	TAY
@@ -339,12 +339,12 @@ Obj_6B_Init:
 	RTS
 Obj_6B_Data1:
 	.byte $10, $F0
-sub_03_A415:
+Objects_SharedSub58:
 	LDA Objects_State,X
 	CMP #$02
 	RTS
 Obj_6B_Main:
-	JSR sub_03_A415
+	JSR Objects_SharedSub58
 	BEQ loc_03_A423
 	JMP loc_03_A515
 loc_03_A423:
@@ -485,21 +485,21 @@ loc_03_A517:
 	STA Sound_RequestSFX3
 	JSR Object_Erase
 loc_03_A524:
-	JSR sub_03_A54B
+	JSR Objects_SharedSub59
 	DEC Temp_0F
 	BPL loc_03_A524
 	RTS
 Obj_6B_Data2:
 	.byte $01, $00, $02, $04, $05, $02
-dat_03_A532:
+Objects_SharedData58:
 	.byte $FC, $FC, $04, $04, $00
-dat_03_A537:
+Objects_SharedData59:
 	.byte $FF, $FF, $00, $00, $00, $00, $08, $00, $08, $04
-dat_03_A541:
+Objects_SharedData60:
 	.byte $C0, $C0, $D0, $D0, $D0
-dat_03_A546:
+Objects_SharedData61:
 	.byte $F8, $08, $F8, $08, $00
-sub_03_A54B:
+Objects_SharedSub59:
 	LDY #$07
 	JSR sub_00_C432
 	LDA Objects_Y,X
@@ -511,16 +511,16 @@ sub_03_A54B:
 	LDX Temp_0F
 	LDA Temp_00
 	CLC
-	ADC dat_03_A532,X
+	ADC Objects_SharedData58,X
 	STA ExtraObj_Y,Y
 	LDA Temp_02
-	ADC dat_03_A537,X
+	ADC Objects_SharedData59,X
 	STA Objects_Var3+5,Y
 	LDA Temp_01
 	STA ExtraObj_X,Y
-	LDA dat_03_A541,X
+	LDA Objects_SharedData60,X
 	STA ExtraObj_XVel,Y
-	LDA dat_03_A546,X
+	LDA Objects_SharedData61,X
 	STA ExtraObj_YVel,Y
 	LDA #$13
 	CPX #$04
@@ -632,7 +632,7 @@ Obj_54_Main:
 	BEQ loc_03_A66C
 	CMP #$1F
 	BEQ loc_03_A66C
-	JSR sub_00_D592
+	JSR Objects_SharedSub13
 	LDY #$5A
 	LDA Level_IsVertical
 	BNE loc_03_A669
@@ -951,7 +951,7 @@ loc_03_A8A9:
 	DEC Temp_02
 	BPL loc_03_A8A9
 	LDX Object_Slot
-	JSR sub_03_B396
+	JSR Objects_SharedSub63
 	BCS loc_03_A8EA
 	LDA Temp_0F
 	ASL A
@@ -971,7 +971,7 @@ loc_03_A8A9:
 	ADC Object_Slot
 	AND #$03
 	STA Sprite_RAM+2,Y
-	JSR sub_03_B6E6
+	JSR Objects_SharedSub68
 loc_03_A8EA:
 	DEC Temp_0F
 	BPL loc_03_A88A
@@ -981,7 +981,7 @@ loc_03_A8EA:
 	LDA #$00
 	STA Temp_0C
 	INC $0504
-	JSR sub_00_DDCA
+	JSR Objects_SharedSub24
 	DEC $0504
 	BCC loc_03_A955
 	LDA Objects_ID,Y
@@ -1020,7 +1020,7 @@ loc_03_A94C:
 	LDA Objects_Var3,X
 	INC Objects_Var3,X
 loc_03_A952:
-	JSR sub_00_C460
+	JSR Objects_SharedSub2
 loc_03_A955:
 	RTS
 Obj_50_Sub1:
@@ -1049,14 +1049,14 @@ Obj_4A_Main:
 	STY $7C21
 	DEY
 	BNE loc_03_A986
-	JSR sub_03_BECB
+	JSR Objects_SharedSub74
 loc_03_A986:
 	RTS
 loc_03_A987:
 	LDA Objects_Var1,X
 	BEQ loc_03_A999
 	STA $7C21
-	JSR sub_00_C41D
+	JSR Objects_SharedSub1
 	BNE loc_03_A998
 	LDA #$40
 	STA Objects_Timer,X
@@ -1081,12 +1081,12 @@ loc_03_A999:
 	STA Music_RequestB
 loc_03_A9C0:
 	JSR Object_Draw
-sub_03_A9C3:
+Objects_SharedSub60:
 	JSR Object_MoveXY
 	LDA Objects_Collision,X
 	AND #$04
 	BEQ Obj_4A_Init
-	JSR sub_00_C4DC
+	JSR Objects_SharedSub3
 	LDA Objects_YVel,X
 	PHA
 	JSR Object_LandOnFloor
@@ -1136,7 +1136,7 @@ loc_03_AA1D:
 loc_03_AA33:
 	JSR Obj_4B_Sub7
 	JSR Object_DeleteIfOffscreen
-	JSR sub_03_A415
+	JSR Objects_SharedSub58
 	BEQ loc_03_AA56
 	LDA Objects_Var1,X
 	BEQ loc_03_AA56
@@ -1235,7 +1235,7 @@ loc_03_AAE5:
 	LDA #$07
 	STA Objects_Frame,X
 	STA Objects_OffscreenH,X
-	JSR sub_03_AAFA
+	JSR Objects_SharedSub61
 	BCC loc_03_AAF9
 	STA Objects_Var1,X
 Obj_4B_Sub1:
@@ -1243,7 +1243,7 @@ Obj_4B_Sub1:
 	STA Objects_Var7,X
 loc_03_AAF9:
 	RTS
-sub_03_AAFA:
+Objects_SharedSub61:
 	LDA Scroll_X
 	CMP #$07
 	BCS loc_03_AB1E
@@ -1550,7 +1550,7 @@ loc_03_AD32:
 	RTS
 Obj_4B_Sub6:
 	LDA #$20
-	JSR sub_03_B660
+	JSR Objects_SharedSub66
 	LDA Temp_00
 	STA Objects_YVel,X
 	LDA Temp_01
@@ -1591,7 +1591,7 @@ loc_03_ADBC:
 	ADC #$00
 	STA Objects_XHi,X
 	ASL Objects_OffscreenH,X
-	JSR sub_00_D7CF
+	JSR Objects_SharedSub17
 	PLA
 	STA Objects_XHi,X
 	PLA
@@ -1696,7 +1696,7 @@ loc_03_AE96:
 	LDA Sound_RequestSFX
 	ORA #$08
 	STA Sound_RequestSFX
-	JSR sub_03_AEE2
+	JSR Objects_SharedSub62
 	LDA #$FF
 	STA Objects_Y,X
 loc_03_AEB4:
@@ -1706,7 +1706,7 @@ loc_03_AEB8:
 	LDA #$08
 	STA Objects_OffscreenH,X
 	STA Objects_Frame,X
-	JSR sub_00_C41D
+	JSR Objects_SharedSub1
 	BNE loc_03_AECF
 	LDA Objects_Timer,X
 	BNE loc_03_AECF
@@ -1718,10 +1718,10 @@ loc_03_AECF:
 	BEQ loc_03_AED7
 	RTS
 loc_03_AED7:
-	JMP sub_03_BECB
-dat_03_AEDA:
+	JMP Objects_SharedSub74
+Objects_SharedData62:
 	.byte $E0, $E9, $00, $17, $20, $17, $00, $E9
-sub_03_AEE2:
+Objects_SharedSub62:
 	LDY #$07
 loc_03_AEE4:
 	LDA #$0D
@@ -1739,14 +1739,14 @@ loc_03_AEE4:
 	STA Objects_Var3+5,Y
 	LDA #$00
 	STA ExtraObj_Var1,X
-	LDA dat_03_AEDA,Y
+	LDA Objects_SharedData62,Y
 	STA ExtraObj_XVel,Y
 	TYA
 	CLC
 	ADC #$02
 	AND #$07
 	TAX
-	LDA dat_03_AEDA,X
+	LDA Objects_SharedData62,X
 	STA ExtraObj_YVel,Y
 	LDA #$3F
 	STA $06AC,Y
@@ -1887,7 +1887,7 @@ Obj_67_Data1:
 Obj_67_Data2:
 	.byte $C3, $CB, $D3
 Obj_67_Main:
-	JSR sub_03_A415
+	JSR Objects_SharedSub58
 	BNE loc_03_B05C
 	JSR Object_DeleteIfOffscreen
 	LDA Objects_Frozen
@@ -2159,7 +2159,7 @@ Obj_62_Init:
 Obj_61_Init:
 	LDA #$04
 	STA Objects_Var4,X
-	JSR sub_03_B3D1
+	JSR Objects_SharedSub64
 	RTS
 Obj_61_Data1:
 	.byte $02, $FE
@@ -2179,7 +2179,7 @@ loc_03_B24A:
 	JSR Object_PlayerContact
 	JMP loc_03_B25A
 loc_03_B250:
-	JSR sub_03_B7C6
+	JSR Objects_SharedSub69
 	LDA Objects_Frozen
 	BEQ loc_03_B25A
 	JMP loc_03_B559
@@ -2351,7 +2351,7 @@ loc_03_B392:
 	STA Objects_SpriteAttr,X
 loc_03_B395:
 	RTS
-sub_03_B396:
+Objects_SharedSub63:
 	LDA Objects_OffscreenV,X
 	BNE loc_03_B3B6
 	LDA Objects_ScreenY,X
@@ -2376,19 +2376,19 @@ loc_03_B3B8:
 	CLC
 	RTS
 Obj_49_Init:
-	JSR sub_03_B3D1
+	JSR Objects_SharedSub64
 	LDA #$00
 	STA Objects_XVel,X
 	BEQ loc_03_B3CB
 Obj_58_Init:
-	JSR sub_03_B3D1
+	JSR Objects_SharedSub64
 	LDA Random_Bytes+1,X
 	STA Objects_Var1,X
 loc_03_B3CB:
 	LDA #$04
 	STA Objects_Var4,X
 	RTS
-sub_03_B3D1:
+Objects_SharedSub64:
 	LDY #$01
 loc_03_B3D3:
 	LDA $0691,Y
@@ -2425,7 +2425,7 @@ loc_03_B3FB:
 	LDX Object_Slot
 	RTS
 Obj_58_Main:
-	JSR sub_03_B7C6
+	JSR Objects_SharedSub69
 	LDA Objects_Frozen
 	BEQ loc_03_B416
 	JMP loc_03_B76C
@@ -2443,7 +2443,7 @@ loc_03_B416:
 	LDA #$FF
 	STA Objects_Var2,X
 loc_03_B431:
-	JSR sub_03_B634
+	JSR Objects_SharedSub65
 loc_03_B434:
 	INC Objects_Frame,X
 	LDA Objects_Timer,X
@@ -2464,7 +2464,7 @@ Obj_58_Data1:
 	.byte $0A, $F6, $10, $F0
 Obj_58_Data2:
 	.byte $01, $FF, $01, $FF
-dat_03_B45B:
+Objects_SharedData63:
 	.byte $40, $00
 Obj_58_Data3:
 	.byte $12, $EE
@@ -2493,7 +2493,7 @@ loc_03_B47A:
 	STA Objects_Timer,X
 loc_03_B48E:
 	JSR Object_PlayerDistX
-	LDA dat_03_B45B,Y
+	LDA Objects_SharedData63,Y
 	STA Objects_SpriteAttr,X
 	LDA Objects_Var4,X
 	BNE loc_03_B49E
@@ -2561,9 +2561,9 @@ loc_03_B4F2:
 	BPL loc_03_B4F2
 	LDX Object_Slot
 	RTS
-dat_03_B50D:
+Objects_SharedData64:
 	.byte $65, $67, $65, $67
-dat_03_B511:
+Objects_SharedData65:
 	.byte $01, $01, $C1, $C1
 loc_03_B515:
 	JSR Object_CalcOffscreenH
@@ -2646,7 +2646,7 @@ loc_03_B596:
 	CLC
 	ADC #$04
 	STA Temp_01
-	JSR sub_03_B396
+	JSR Objects_SharedSub63
 	BCS loc_03_B612
 	LDY Temp_04
 	LDA Temp_00
@@ -2665,9 +2665,9 @@ loc_03_B596:
 	LSR A
 	AND #$03
 	TAX
-	LDA dat_03_B50D,X
+	LDA Objects_SharedData64,X
 	STA Sprite_RAM+1,Y
-	LDA dat_03_B511,X
+	LDA Objects_SharedData65,X
 	STA Sprite_RAM+2,Y
 	LDX Object_Slot
 	JMP loc_03_B60F
@@ -2701,7 +2701,7 @@ loc_03_B604:
 	LDY Temp_04
 	STA Sprite_RAM+2,Y
 loc_03_B60F:
-	JSR sub_03_B6D9
+	JSR Objects_SharedSub67
 loc_03_B612:
 	LDA Temp_03
 	CLC
@@ -2722,13 +2722,13 @@ Obj_F3_Sub1:
 	LDA #$80
 	STA Sound_RequestSFX
 	BNE loc_03_B637
-sub_03_B634:
+Objects_SharedSub65:
 	JSR ExtraObj_FindSlot
 loc_03_B637:
 	LDA #$12
 	STA ExtraObj_ID,Y
 	LDA #$14
-	JSR sub_03_B660
+	JSR Objects_SharedSub66
 	LDA Temp_00
 	STA ExtraObj_XVel,Y
 	LDA Temp_01
@@ -2744,7 +2744,7 @@ loc_03_B637:
 	RTS
 Obj_F5_Sub1:
 	LDA #$0F
-sub_03_B660:
+Objects_SharedSub66:
 	STA Temp_01
 	TXA
 	PHA
@@ -2817,11 +2817,11 @@ loc_03_B6D0:
 	PLA
 	TAX
 	RTS
-dat_03_B6D5:
+Objects_SharedData66:
 	.byte $12, $04
-dat_03_B6D7:
+Objects_SharedData67:
 	.byte $0E, $18
-sub_03_B6D9:
+Objects_SharedSub67:
 	LDA Temp_0F
 	CLC
 	ADC Frame_Counter
@@ -2829,7 +2829,7 @@ sub_03_B6D9:
 	BCC loc_03_B728
 	LDA Objects_Var5,X
 	BNE loc_03_B728
-sub_03_B6E6:
+Objects_SharedSub68:
 	LDY #$00
 	LDA Player_Power
 	BEQ loc_03_B6F2
@@ -2845,8 +2845,8 @@ loc_03_B6F2:
 	SEC
 	SBC Player_ScreenY
 	SEC
-	SBC dat_03_B6D5,Y
-	CMP dat_03_B6D7,Y
+	SBC Objects_SharedData66,Y
+	CMP Objects_SharedData67,Y
 	BCS loc_03_B728
 	LDA Temp_01
 	CLC
@@ -2895,8 +2895,8 @@ loc_03_B752:
 	TAY
 	LDA Obj_49_Data2,Y
 	STA Objects_Frame,X
-	JSR sub_00_C562
-	JSR sub_03_B7C6
+	JSR Objects_SharedSub4
+	JSR Objects_SharedSub69
 	LDA Objects_Frozen
 	BEQ loc_03_B76F
 loc_03_B76C:
@@ -2942,7 +2942,7 @@ loc_03_B7B5:
 loc_03_B7C0:
 	JMP loc_03_B44D
 	JSR sub_03_B385
-sub_03_B7C6:
+Objects_SharedSub69:
 	LDA Objects_Var5,X
 	BEQ loc_03_B7DD
 	LDY Objects_Frozen
@@ -2957,7 +2957,7 @@ dat_03_B7D7:
 	.word loc_03_B804
 	.word loc_03_B817
 loc_03_B7DD:
-	JSR sub_03_A415
+	JSR Objects_SharedSub58
 	BEQ loc_03_B7F7
 	LDA #$01
 	STA Objects_Var5,X
@@ -3020,9 +3020,9 @@ loc_03_B845:
 loc_03_B850:
 	STY Objects_XVel,X
 	JMP loc_03_B811
-dat_03_B855:
+Objects_SharedData68:
 	.byte $50
-dat_03_B856:
+Objects_SharedData69:
 	.byte $00, $4F, $03, $4F, $07, $4F, $0B, $4E, $0F, $4D, $13, $4C, $17, $4B, $1A, $49
 	.byte $1E, $48, $22, $46, $25, $44, $29, $42, $2C, $40, $2F, $3D, $32, $3B, $35, $38
 	.byte $38, $35, $3B, $32, $3D, $2F, $40, $2C, $42, $29, $44, $25, $46, $22, $48, $1E
@@ -3067,7 +3067,7 @@ loc_03_B8D8:
 	STA Objects_Var5,X
 	DEC Objects_Var6,X
 	BPL loc_03_B8B1
-	JMP sub_00_D5B2
+	JMP Objects_SharedSub15
 Obj_51_Sub1:
 	STA Temp_00
 	LDA Objects_Y,X
@@ -3079,7 +3079,7 @@ Obj_51_Sub1:
 	LDA Objects_XHi,X
 	PHA
 	LDA Temp_00
-	JSR sub_03_B964
+	JSR Objects_SharedSub71
 	LDA a:Objects_X,X
 	CLC
 	ADC Temp_02
@@ -3123,39 +3123,40 @@ Obj_51_Sub2:
 	JMP Object_Draw
 Obj_51_Data1:
 	.byte $40, $00
+Objects_SharedData70:
 	.byte $00, $3E, $00, $3E
-dat_03_B95A:
+Objects_SharedData71:
 	.byte $FF, $00, $00, $FF
-dat_03_B95E:
+Objects_SharedData72:
 	.byte $00, $00, $FF, $FF
-sub_03_B962:
+Objects_SharedSub70:
 	LDA Temp_00
-sub_03_B964:
+Objects_SharedSub71:
 	PHA
 	ASL A
 	ROL A
 	ROL A
 	AND #$03
 	TAY
-	LDA dat_03_B95E,Y
+	LDA Objects_SharedData72,Y
 	STA Temp_03
-	LDA dat_03_B95A,Y
+	LDA Objects_SharedData71,Y
 	STA Temp_01
 	PLA
 	AND #$3E
-	EOR Obj_51_Data1+2,Y
+	EOR Objects_SharedData70,Y
 	TAY
-	LDA dat_03_B855,Y
+	LDA Objects_SharedData68,Y
 	EOR Temp_01
 	STA Temp_00
-	LDA dat_03_B856,Y
+	LDA Objects_SharedData69,Y
 	EOR Temp_03
 	STA Temp_02
 	RTS
 Obj_5A_Init:
 	LDA Objects_Y,X
 	STA Objects_Var2,X
-sub_03_B98F:
+Objects_SharedSub72:
 	LDA Objects_X,X
 	CLC
 	ADC #$04
@@ -3169,7 +3170,7 @@ Obj_5A_Main:
 	LDY #$12
 	STY CHRBank_Regs+4
 loc_03_B9A3:
-	JSR sub_03_BA19
+	JSR Objects_SharedSub73
 	LDA Objects_Frozen
 	BNE loc_03_B996
 	JSR Object_DeleteIfOffscreen
@@ -3232,7 +3233,7 @@ loc_03_BA11:
 	JSR Object_MoveY
 loc_03_BA18:
 	RTS
-sub_03_BA19:
+Objects_SharedSub73:
 	LDA #$00
 	STA Objects_SpriteAttr,X
 	JSR Object_DrawByFrame
@@ -3275,14 +3276,14 @@ loc_03_BA63:
 loc_03_BA6C:
 	RTS
 Obj_5B_Init:
-	JSR sub_03_B98F
+	JSR Objects_SharedSub72
 	STA Objects_Var2,X
 	RTS
 Obj_5B_Main:
-	JSR sub_03_BA19
+	JSR Objects_SharedSub73
 	LDA Objects_Frozen
 	BNE loc_03_BAB7
-	JSR sub_00_D5B2
+	JSR Objects_SharedSub15
 	JSR Object_PlayerContact
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
@@ -3366,12 +3367,12 @@ Obj_5D_Init:
 	STA Objects_XVel,X
 	LDA Obj_5D_Data2,Y
 	STA Objects_YVel,X
-	JMP sub_03_B98F
+	JMP Objects_SharedSub72
 Obj_5D_Main:
-	JSR sub_03_BA19
+	JSR Objects_SharedSub73
 	LDA Objects_Frozen
 	BNE loc_03_BB5D
-	JSR sub_00_D5B2
+	JSR Objects_SharedSub15
 	JSR Object_PlayerContact
 	LDA Objects_Var1,X
 	AND #$03
@@ -3507,7 +3508,7 @@ loc_03_BBEA:
 	LDX Object_Slot
 loc_03_BC2D:
 	JSR Object_PlayerDistX
-	LDA dat_03_B45B,Y
+	LDA Objects_SharedData63,Y
 	STA Objects_SpriteAttr,X
 	JSR Object_MoveXY
 	LDA Objects_Collision,X
@@ -3588,7 +3589,7 @@ loc_03_BCB0:
 	LDX Object_Slot
 	RTS
 loc_03_BCCB:
-	JSR sub_03_AAFA
+	JSR Objects_SharedSub61
 	BCC Obj_4E_Sub2
 	LDA a:Objects_Var2,X
 	AND #$F0
@@ -3765,7 +3766,7 @@ loc_03_BE1A:
 loc_03_BE1F:
 	RTS
 loc_03_BE20:
-	JSR sub_00_C41D
+	JSR Objects_SharedSub1
 	BNE loc_03_BE2A
 	LDA #$40
 	STA a:Objects_Var1,X
@@ -3779,15 +3780,15 @@ loc_03_BE2B:
 	BNE loc_03_BE4B
 	LDA #$00
 	STA Temp_00
-	LDA #<sub_41_BE92
+	LDA #<Objects_SharedSub96
 	STA FarCall_Target
-	LDA #>sub_41_BE92
+	LDA #>Objects_SharedSub96
 	STA FarCall_Target+1
-	LDA #.bank(sub_41_BE92)
+	LDA #.bank(Objects_SharedSub96)
 	JSR FarCall_MapA000
 	JMP Object_Delete
 loc_03_BE4B:
-	JMP sub_03_BECB
+	JMP Objects_SharedSub74
 Obj_4E_Data5:
 	.byte $E8, $18
 Obj_4E_Data6:
@@ -3855,12 +3856,12 @@ loc_03_BEC7:
 	DEY
 	BPL loc_03_BEBA
 	RTS
-sub_03_BECB:
-	LDA #<sub_30_C312
+Objects_SharedSub74:
+	LDA #<Objects_SharedSub91
 	STA FarCall_Target
-	LDA #>sub_30_C312
+	LDA #>Objects_SharedSub91
 	STA FarCall_Target+1
-	LDA #.bank(sub_30_C312)
+	LDA #.bank(Objects_SharedSub91)
 	JSR FarCall_MapC000
 	LDA #$00
 	STA $0713

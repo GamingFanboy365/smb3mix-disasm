@@ -3633,5 +3633,5 @@ sub_62_9FD5:
 	STA Page_C000
 	JMP MapPage_Both
 	.byte $FF
-dat_62_9FFF:
+ExtraObj_SharedData1:
 	.byte $FF

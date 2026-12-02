@@ -1376,6 +1376,7 @@ def name_by_owner(t, cfg):
                 part = 'Data' if kind == 'data' else 'Sub'
                 counts[(o, part)] += 1
                 cfg.names[(b, a)] = f'{o}_{part}{counts[(o, part)]}'
+        return code_owner, data_owner
 
     # objects
     objs = collections.defaultdict(list)
@@ -1383,12 +1384,41 @@ def name_by_owner(t, cfg):
         m = re.match(r'Obj_([0-9A-F]{2})_(Init|Main)$', n)
         if m:
             objs[f'Obj_{m.group(1)}'].append((b, a))
-    assign({p: flood(e, set(), False) for p, e in objs.items()})
+    oc, od = assign({p: flood(e, set(), False) for p, e in objs.items()})
     # every named routine, stopping at the others
     named = {(b, a): n for (b, a), n in cfg.names.items()
              if a in t.labels.get(b, {}) and t.in_bank(b, a) and t.cls[b][a - t.base[b]] == CODE}
     stop = set(named)
-    assign({n: flood([k], stop, True) for k, n in named.items()})
+    nc, nd = assign({n: flood([k], stop, True) for k, n in named.items()})
+    # Shared by several owners of one system (all LevelGen_..., all
+    # Player_..., all objects): named after the system.
+    def system(o):
+        w = o.split('_')[0]
+        return {'Obj': 'Objects', 'Object': 'Objects'}.get(w, w)
+    counts = collections.Counter()
+    for b in sorted(t.labels):
+        for a in sorted(t.labels[b]):
+            if (b, a) in cfg.names:
+                continue
+            kind = t.labels[b][a]
+            if kind not in ('data', 'sub'):
+                continue
+            if kind == 'data' and t.cls[b][a - t.base[b]] == CODE:
+                continue
+            owners = set()
+            for via in t.refs.get((b, a), []):
+                owners |= nc.get((via[0], via[1]), set()) | oc.get((via[0], via[1]), set())
+                if not (nc.get((via[0], via[1])) or oc.get((via[0], via[1]))):
+                    owners.add(None)
+            if not owners or None in owners:
+                continue
+            systems = {system(o) for o in owners}
+            if len(systems) != 1:
+                continue
+            sysname = systems.pop()
+            part = 'SharedData' if kind == 'data' else 'SharedSub'
+            counts[(sysname, part)] += 1
+            cfg.names[(b, a)] = f'{sysname}_{part}{counts[(sysname, part)]}'
     # for the report: how many unnamed labels each unnamed routine would
     # name if it were named (labels reached from it and no other routine)
     subs = [(b, a) for b in t.labels for a, k in t.labels[b].items()

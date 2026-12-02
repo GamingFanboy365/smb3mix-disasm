@@ -82,12 +82,12 @@ DMC_SampleLength:
 DMC_SampleRate:
 	.byte $48, $0F, $0F, $0F, $0F, $0F, $0F, $0E, $0F, $0E, $0F, $0E, $0D, $0F, $0F, $0E
 	.byte $0D, $60
-sub_63_E2BB:
+Sound_SharedSub2:
 	AND #$0F
 	CLC
 	ADC Music_NoteLengths
 	TAY
-	LDA dat_63_E8AE,Y
+	LDA Sound_SharedData9,Y
 	RTS
 Sound_UpdateMusic:
 	JMP loc_63_E3DF
@@ -111,7 +111,7 @@ loc_63_E2E1:
 	TAY
 	DEY
 	LDA Music_SongBank,Y
-	JSR sub_28_AFDB
+	JSR Sound_SharedSub1
 	LDA Music_FirstSegment,Y
 	STA Music_SegFirst
 	LDA Music_LastSegment,Y
@@ -136,15 +136,15 @@ loc_63_E31A:
 	ASL A
 	TAY
 	BCC loc_63_E32C
-	LDA dat_28_AA5A,Y
+	LDA Sound_SharedData3,Y
 	STA Temp_00
-	LDA dat_28_AA5B,Y
+	LDA Sound_SharedData4,Y
 	STA Temp_01
 	JMP loc_63_E3AB
 loc_63_E32C:
 	LDA Music_SegmentPtrs,Y
 	STA Temp_00
-	LDA Music_SegmentPtrs+1,Y
+	LDA Sound_SharedData2,Y
 	STA Temp_01
 	JMP loc_63_E3AB
 loc_63_E339:
@@ -175,7 +175,7 @@ loc_63_E361:
 	LSR A
 	TAY
 	LDA MusicC_SongBank,Y
-	JSR sub_28_AFDB
+	JSR Sound_SharedSub1
 	LDA MusicC_FirstSegment,Y
 	STA Music_SegFirst
 	LDA MusicC_LastSegment,Y
@@ -203,7 +203,7 @@ loc_63_E39E:
 	TAY
 	LDA MusicC_SegmentPtrs,Y
 	STA Temp_00
-	LDA MusicC_SegmentPtrs+1,Y
+	LDA Sound_SharedData1,Y
 	STA Temp_01
 loc_63_E3AB:
 	LDA #$00
@@ -254,7 +254,7 @@ loc_63_E402:
 	STY Music_CurrentB
 	TAY
 	LDA MusicB_SongBank,Y
-	JSR sub_28_AFDB
+	JSR Sound_SharedSub1
 	LDA MusicB_FirstSegment,Y
 	STA Music_SegFirst
 	LDA MusicB_LastSegment,Y
@@ -286,7 +286,7 @@ loc_63_E44D:
 	LSR A
 	BCC loc_63_E44D
 	LDA MusicC_SegmentBank,Y
-	JSR sub_28_AFDB
+	JSR Sound_SharedSub1
 loc_63_E457:
 	TYA
 	ASL A
@@ -403,7 +403,7 @@ loc_63_E53B:
 	AND #$F0
 	STA $07DB
 	TXA
-	JSR sub_63_E2BB
+	JSR Sound_SharedSub2
 	STA $04D3
 loc_63_E548:
 	LDY $04FE
@@ -423,7 +423,7 @@ loc_63_E550:
 loc_63_E566:
 	LDA $04D3
 	LDX $04FB
-	JSR sub_63_E774
+	JSR Sound_SharedSub3
 loc_63_E56F:
 	STA $04D5
 	LDY $04FE
@@ -446,7 +446,7 @@ loc_63_E590:
 	BEQ loc_63_E5A2
 	LDA $04D4
 	LDX #$04
-	JSR sub_63_E891
+	JSR Sound_SharedSub4
 loc_63_E5A2:
 	LDY $04D5
 	BEQ loc_63_E5AA
@@ -479,7 +479,7 @@ loc_63_E5DB:
 	AND #$F0
 	STA $07DC
 	TXA
-	JSR sub_63_E2BB
+	JSR Sound_SharedSub2
 	STA $04F9
 loc_63_E5E8:
 	LDY Music_Sq1Pos
@@ -508,7 +508,7 @@ loc_63_E602:
 loc_63_E61A:
 	LDA $04F9
 	LDX $04FC
-	JSR sub_63_E774
+	JSR Sound_SharedSub3
 loc_63_E623:
 	STA $04D7
 	LDY Music_Sq1Pos
@@ -532,7 +532,7 @@ loc_63_E644:
 	BEQ loc_63_E659
 	LDX #$00
 	LDA $04D6
-	JSR sub_63_E891
+	JSR Sound_SharedSub4
 loc_63_E659:
 	LDY $04D7
 	BEQ loc_63_E661
@@ -560,7 +560,7 @@ loc_63_E67E:
 	INC Music_TriPos
 	LDA (Music_DataPtr),Y
 	BPL loc_63_E6A7
-	JSR sub_63_E2BB
+	JSR Sound_SharedSub2
 	STA $04D8
 	LDA #$1F
 	STA TRI_LINEAR
@@ -606,7 +606,7 @@ loc_63_E6E0:
 	LDA (Music_DataPtr),Y
 	BEQ loc_63_E71E
 	BPL loc_63_E6FC
-	JSR sub_63_E2BB
+	JSR Sound_SharedSub2
 	STA $04DB
 	LDY Music_NoisePos
 	INC Music_NoisePos
@@ -617,11 +617,11 @@ loc_63_E6FC:
 	TAY
 	LDA $04ED
 	BNE loc_63_E71B
-	LDA dat_63_E768,Y
+	LDA Sound_SharedData5,Y
 	STA NOISE_VOL
-	LDA dat_63_E76C,Y
+	LDA Sound_SharedData6,Y
 	STA NOISE_LO
-	LDA dat_63_E770,Y
+	LDA Sound_SharedData7,Y
 	STA NOISE_HI
 	LDA $04DB
 	STA $04DA
@@ -642,7 +642,7 @@ loc_63_E731:
 	LDA (Music_DataPtr),Y
 	BEQ loc_63_E75F
 	BPL loc_63_E74D
-	JSR sub_63_E2BB
+	JSR Sound_SharedSub2
 	STA $04DD
 	LDY Music_DMCPos
 	INC Music_DMCPos
@@ -661,13 +661,13 @@ loc_63_E75F:
 	LDA $04DE
 	STA Music_DMCPos
 	JMP loc_63_E731
-dat_63_E768:
+Sound_SharedData5:
 	.byte $10, $1E, $1F, $1F
-dat_63_E76C:
+Sound_SharedData6:
 	.byte $00, $03, $0A, $02
-dat_63_E770:
+Sound_SharedData7:
 	.byte $00, $18, $18, $58
-sub_63_E774:
+Sound_SharedSub3:
 	CMP #$13
 	BCC loc_63_E77C
 	LDA #$3F
@@ -760,7 +760,7 @@ loc_63_E7F7:
 	TAY
 	LDA Sound_NotePeriods,Y
 	STA $6D
-	LDA Sound_NotePeriods+1,Y
+	LDA Sound_SharedData8,Y
 	STA $6E
 loc_63_E809:
 	LSR $6E
@@ -809,6 +809,7 @@ Sound_SetNoteTri:
 	BNE loc_63_E7DF
 Sound_NotePeriods:
 	.byte $B8
+Sound_SharedData8:
 	.byte $1A, $38, $19, $CC, $17, $78, $16, $34, $15, $04, $14, $E4, $12, $D4, $11, $D4
 	.byte $10, $E0, $0F, $FC, $0E, $24, $0E, $24, $0E, $FC, $0E, $E0, $0F, $D4, $10, $D4
 	.byte $11, $E4, $12, $04, $14, $34, $15, $78, $16, $CC, $17, $38, $19, $B8, $1A
@@ -816,7 +817,7 @@ loc_63_E88B:
 	LDA $6D
 	STA $07D6,X
 	RTS
-sub_63_E891:
+Sound_SharedSub4:
 	LSR A
 	BCC loc_63_E89A
 	LSR A
@@ -832,7 +833,7 @@ loc_63_E89A:
 loc_63_E8AA:
 	STA SQ1_LO,X
 	RTS
-dat_63_E8AE:
+Sound_SharedData9:
 	.byte $08, $08, $0B, $0A, $10, $18, $15, $16, $20, $30, $40, $60, $80, $01, $1F, $00
 	.byte $07, $08, $0A, $0A, $0F, $16, $14, $14, $1E, $2D, $3C, $5A, $78, $05, $00, $00
 	.byte $07, $07, $09, $0A, $0E, $15, $13, $12, $1C, $2A, $38, $54, $70, $01, $04, $00

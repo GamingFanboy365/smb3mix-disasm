@@ -285,7 +285,7 @@ loc_18_A5A3:
 	JSR LevelGen_V00_B18_Sub2
 	STA (TileMem_Ptr),Y
 loc_18_A5AE:
-	JSR sub_18_AA0C
+	JSR LevelGen_SharedSub9
 	DEC Temp_02
 	BNE loc_18_A5A3
 	LDA #$91
@@ -322,9 +322,9 @@ loc_18_A5E5:
 	LDA LevelGen_V00_B18_Data3,X
 loc_18_A5E8:
 	RTS
-dat_18_A5E9:
+LevelGen_SharedData39:
 	.byte $99, $9D
-dat_18_A5EB:
+LevelGen_SharedData40:
 	.byte $9A, $9E
 LevelGen_V01_B18:
 	LDA LevelGen_Param
@@ -336,11 +336,11 @@ loc_18_A5F8:
 	LDY TileMem_Offset
 	LDA Temp_02
 	STA Temp_03
-	LDA dat_18_A5EB,X
+	LDA LevelGen_SharedData40,X
 	STA (TileMem_Ptr),Y
 	JMP loc_18_A60C
 loc_18_A607:
-	JSR sub_18_A631
+	JSR LevelGen_SharedSub8
 	STA (TileMem_Ptr),Y
 loc_18_A60C:
 	INY
@@ -358,30 +358,30 @@ loc_18_A60C:
 	CPX #$02
 	BNE loc_18_A5F8
 	RTS
-dat_18_A628:
+LevelGen_SharedData41:
 	.byte $BA, $BB, $94
-dat_18_A62B:
+LevelGen_SharedData42:
 	.byte $A5, $A6, $A7
-dat_18_A62E:
+LevelGen_SharedData43:
 	.byte $AA, $AB, $AC
-sub_18_A631:
+LevelGen_SharedSub8:
 	LDX #$02
 	LDA (TileMem_Ptr),Y
 loc_18_A635:
-	CMP dat_18_A628,X
+	CMP LevelGen_SharedData41,X
 	BEQ loc_18_A645
 	DEX
 	BPL loc_18_A635
 	LDX Temp_04
-	LDA dat_18_A5E9,X
+	LDA LevelGen_SharedData39,X
 	JMP loc_18_A652
 loc_18_A645:
 	LDA Temp_04
 	BNE loc_18_A64F
-	LDA dat_18_A62B,X
+	LDA LevelGen_SharedData42,X
 	JMP loc_18_A652
 loc_18_A64F:
-	LDA dat_18_A62E,X
+	LDA LevelGen_SharedData43,X
 loc_18_A652:
 	LDX Temp_04
 	RTS
@@ -396,12 +396,12 @@ loc_18_A660:
 	LDA Temp_02
 	STA Temp_03
 loc_18_A667:
-	JSR sub_18_A631
+	JSR LevelGen_SharedSub8
 	STA (TileMem_Ptr),Y
 	INY
 	DEC Temp_03
 	BNE loc_18_A667
-	LDA dat_18_A5EB,X
+	LDA LevelGen_SharedData40,X
 	STA (TileMem_Ptr),Y
 	LDA TileMem_Offset
 	CLC
@@ -433,7 +433,7 @@ loc_18_A6A2:
 	LDA #$C8
 	STA (TileMem_Ptr),Y
 loc_18_A6AB:
-	JSR sub_18_AA0C
+	JSR LevelGen_SharedSub9
 	DEX
 	BNE loc_18_A6A2
 	LDA #$C5
@@ -466,9 +466,9 @@ loc_18_A6CF:
 	LDA #$CB
 	STA (TileMem_Ptr),Y
 	RTS
-dat_18_A6E2:
+LevelGen_SharedData44:
 	.byte $C0, $C3
-dat_18_A6E4:
+LevelGen_SharedData45:
 	.byte $C2, $C4
 LevelGen_V05_B18:
 	LDA LevelGen_Param
@@ -479,11 +479,11 @@ loc_18_A6EF:
 	LDY TileMem_Offset
 	LDA Temp_02
 	STA Temp_03
-	LDA dat_18_A6E4,X
+	LDA LevelGen_SharedData45,X
 	STA (TileMem_Ptr),Y
 	JMP loc_18_A703
 loc_18_A6FE:
-	LDA dat_18_A6E2,X
+	LDA LevelGen_SharedData44,X
 	STA (TileMem_Ptr),Y
 loc_18_A703:
 	INY
@@ -510,12 +510,12 @@ loc_18_A726:
 	LDA Temp_02
 	STA Temp_03
 loc_18_A72D:
-	LDA dat_18_A6E2,X
+	LDA LevelGen_SharedData44,X
 	STA (TileMem_Ptr),Y
 	INY
 	DEC Temp_03
 	BNE loc_18_A72D
-	LDA dat_18_A6E4,X
+	LDA LevelGen_SharedData45,X
 	STA (TileMem_Ptr),Y
 	LDA TileMem_Offset
 	CLC
@@ -576,7 +576,7 @@ loc_18_A79B:
 	LDA #$94
 	STA (TileMem_Ptr),Y
 loc_18_A79F:
-	JSR sub_18_AA0C
+	JSR LevelGen_SharedSub9
 	DEX
 	BNE loc_18_A79B
 	LDA #$95
@@ -635,7 +635,7 @@ LevelGen_F00_B18:
 	INY
 	LDA LevelGen_F00_B18_Data2,X
 	STA (TileMem_Ptr),Y
-	JSR sub_18_AA0C
+	JSR LevelGen_SharedSub9
 	LDA LevelGen_F00_B18_Data3,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
@@ -645,7 +645,7 @@ LevelGen_F00_B18:
 LevelGen_V38_B18:
 	LDX #$01
 	BNE loc_18_A819
-dat_18_A815:
+LevelGen_SharedData46:
 	.byte $0C, $0D
 LevelGen_V0E_B18:
 	LDX #$00
@@ -655,7 +655,7 @@ loc_18_A819:
 	STA Temp_02
 	LDY TileMem_Offset
 loc_18_A823:
-	LDA dat_18_A815,X
+	LDA LevelGen_SharedData46,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_02
@@ -862,7 +862,7 @@ loc_18_A993:
 	STA TileMem_Ptr
 	LDA Temp_01
 	STA TileMem_Ptr+1
-	JSR sub_18_AA0C
+	JSR LevelGen_SharedSub9
 	STA Temp_01
 	DEC Temp_03
 	BPL loc_18_A985
@@ -918,13 +918,13 @@ loc_18_A9F8:
 	STA TileMem_Ptr
 	LDA Temp_01
 	STA TileMem_Ptr+1
-	JSR sub_18_AA0C
+	JSR LevelGen_SharedSub9
 	STA Temp_01
 	LDX #$EF
 	DEC Temp_02
 	BPL loc_18_A9EC
 	RTS
-sub_18_AA0C:
+LevelGen_SharedSub9:
 	LDA TileMem_Offset
 	CLC
 	ADC #$10

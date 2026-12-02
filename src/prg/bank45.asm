@@ -311,7 +311,7 @@ dat_45_A577:
 	.word LevelGen_F2A_B45
 	.word $0000
 	.word LevelGen_F2D_B13
-sub_45_A5D1:
+LevelGen_SharedSub26:
 	LDA Temp_00
 	STA TileMem_Ptr
 	LDA Temp_01
@@ -488,7 +488,7 @@ loc_45_A6EE:
 	DEC Temp_02
 	BPL loc_45_A6EE
 	RTS
-dat_45_A705:
+LevelGen_SharedData67:
 	.byte $F4, $7A
 LevelGen_V06_B45:
 	LDX #$01
@@ -518,19 +518,19 @@ loc_45_A732:
 	LDA Temp_02
 	STA Temp_04
 loc_45_A736:
-	LDA dat_45_A705,X
+	LDA LevelGen_SharedData67,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_04
 	BPL loc_45_A736
-	JSR sub_45_A5D1
+	JSR LevelGen_SharedSub26
 	DEC Temp_03
 	BPL loc_45_A732
 	RTS
 LevelGen_V0C_B45:
 	LDX #$00
 	BEQ loc_45_A752
-dat_45_A74E:
+LevelGen_SharedData68:
 	.byte $01, $03
 LevelGen_V0D_B45:
 	LDX #$01
@@ -545,7 +545,7 @@ loc_45_A752:
 	STA Temp_03
 loc_45_A763:
 	LDX Temp_0B
-	LDA dat_45_A74E,X
+	LDA LevelGen_SharedData68,X
 	STA Temp_02
 	LDY TileMem_Offset
 	LDA #$86
@@ -593,7 +593,7 @@ loc_45_A7AD:
 LevelGen_V2B_B45:
 	LDX #$00
 	BEQ loc_45_A7C0
-dat_45_A7BC:
+LevelGen_SharedData69:
 	.byte $AA, $AB
 LevelGen_V2D_B45:
 	LDX #$01
@@ -603,7 +603,7 @@ loc_45_A7C0:
 	STA Temp_03
 	LDY TileMem_Offset
 loc_45_A7CA:
-	LDA dat_45_A7BC,X
+	LDA LevelGen_SharedData69,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_03

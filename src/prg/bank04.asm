@@ -162,7 +162,7 @@ loc_04_A2D2:
 	JSR Object_DeleteIfOffscreen
 	LDA Objects_Frozen
 	BNE loc_04_A350
-	JSR sub_04_BBC7
+	JSR Objects_SharedSub78
 	JSR Object_PlayerInteract
 	LDA $0788,X
 	BEQ loc_04_A2F1
@@ -255,11 +255,11 @@ loc_04_A399:
 	LDA Random_Bytes+1,X
 	STA Objects_Var7,X
 	RTS
-dat_04_A3A0:
+Objects_SharedData73:
 	.byte $40, $00
 Obj_82_Main:
 	JSR Object_DeleteIfOffscreen
-	JSR sub_04_A4BB
+	JSR Objects_SharedSub75
 	LDA Objects_Frozen
 	BNE loc_04_A398
 	JSR Object_MoveXY
@@ -273,7 +273,7 @@ loc_04_A3BB:
 	AND #$0F
 	BNE loc_04_A3CA
 	JSR Object_PlayerDistX
-	LDA dat_04_A3A0,Y
+	LDA Objects_SharedData73,Y
 	STA Objects_SpriteAttr,X
 loc_04_A3CA:
 	LDA Objects_Var1,X
@@ -339,7 +339,7 @@ Obj_81_Main:
 	STA Objects_SpriteAttr,X
 	LDA Objects_Frozen
 	BEQ loc_04_A442
-	JMP sub_04_A4BB
+	JMP Objects_SharedSub75
 loc_04_A442:
 	INC Objects_Var1,X
 	LDY #$06
@@ -395,13 +395,13 @@ loc_04_A4A6:
 	TYA
 	AND Objects_Var7,X
 	CMP #$1F
-	BNE sub_04_A4BB
+	BNE Objects_SharedSub75
 	LDA Objects_Timer,X
-	BNE sub_04_A4BB
+	BNE Objects_SharedSub75
 	LDA #$0F
 	STA Objects_Timer,X
-	JSR sub_04_A4EF
-sub_04_A4BB:
+	JSR Objects_SharedSub76
+Objects_SharedSub75:
 	LDY #$00
 	LDA Objects_Var2,X
 	AND #$10
@@ -431,9 +431,9 @@ loc_04_A4CB:
 	STA Objects_Y,X
 	JSR Object_CalcScreenPos
 	JMP sub_04_ABC3
-dat_04_A4ED:
+Objects_SharedData74:
 	.byte $12, $EE
-sub_04_A4EF:
+Objects_SharedSub76:
 	LDA Objects_OffscreenH,X
 	BNE loc_04_A529
 	LDY #$05
@@ -454,7 +454,7 @@ loc_04_A4FF:
 	STA ExtraObj_XVel,Y
 	STY Temp_00
 	JSR Object_PlayerDistX
-	LDA dat_04_A4ED,Y
+	LDA Objects_SharedData74,Y
 	LDY Temp_00
 	STA ExtraObj_YVel,Y
 	LDA #$00
@@ -516,7 +516,7 @@ Obj_88_Main:
 	LDA #$F0
 loc_04_A58A:
 	STA Objects_XVel,X
-	JSR sub_00_D592
+	JSR Objects_SharedSub13
 	JSR Object_DeleteIfOffscreen
 	INC Objects_Var1,X
 	JSR Object_MoveX
@@ -543,7 +543,7 @@ loc_04_A5B7:
 	LSR A
 	AND #$01
 	STA Objects_Frame,X
-	JSR sub_04_BBC7
+	JSR Objects_SharedSub78
 	JMP sub_04_B6CB
 Obj_87_Init:
 	LDA Random_Bytes+1,X
@@ -788,7 +788,7 @@ loc_04_A776:
 	BNE loc_04_A798
 	LDA #$10
 	STA Objects_Timer,X
-	JSR sub_04_A4EF
+	JSR Objects_SharedSub76
 loc_04_A798:
 	LDY #$00
 	LDA Objects_Var3,X
@@ -1037,7 +1037,7 @@ loc_04_A952:
 loc_04_A95C:
 	JSR Object_MoveY
 	JSR Object_MoveX
-	JSR sub_00_C562
+	JSR Objects_SharedSub4
 loc_04_A965:
 	JSR Object_PlayerInteract
 	LDA Objects_Collision,X
@@ -1085,7 +1085,7 @@ Obj_83_Main:
 	LDA Objects_SpriteAttr,X
 	ORA #$80
 	STA Objects_SpriteAttr,X
-	JSR sub_00_D7CF
+	JSR Objects_SharedSub17
 	LDY Objects_SpriteOffset,X
 	LDA #$83
 	STA Sprite_RAM+10,Y
@@ -1280,7 +1280,7 @@ Obj_73_Main:
 	JSR Object_DeleteIfOffscreen
 	LDA Objects_Frozen
 	BEQ loc_04_AB43
-	JMP sub_04_ABE8
+	JMP Objects_SharedSub77
 loc_04_AB43:
 	LDY #$08
 	LDA Objects_SpriteAttr,X
@@ -1296,7 +1296,7 @@ loc_04_AB4C:
 	LSR A
 	AND #$01
 	STA Objects_Frame,X
-	JSR sub_04_ABE8
+	JSR Objects_SharedSub77
 	INC Objects_Var1,X
 	LDA Objects_Var2,X
 	BNE loc_04_AB70
@@ -1368,7 +1368,7 @@ loc_04_ABD6:
 	STA Objects_State,X
 loc_04_ABE7:
 	RTS
-sub_04_ABE8:
+Objects_SharedSub77:
 	JSR sub_04_B6C5
 	LDY Objects_SpriteOffset,X
 	LDA Sprite_RAM,Y
@@ -1416,7 +1416,7 @@ Obj_74_Main:
 	JSR Object_DeleteIfOffscreen
 	LDA Objects_Frozen
 	BEQ loc_04_AC47
-	JMP sub_04_ABE8
+	JMP Objects_SharedSub77
 loc_04_AC47:
 	LDY $07A6
 	INY
@@ -1429,7 +1429,7 @@ loc_04_AC47:
 loc_04_AC56:
 	TYA
 	STA Objects_Frame,X
-	JSR sub_04_ABE8
+	JSR Objects_SharedSub77
 	JSR sub_04_ABC3
 	LDA Objects_Var2,X
 	JSR JumpTable_Dispatch
@@ -1570,7 +1570,7 @@ Obj_74_Sub1:
 	STA ExtraObj_YVel,Y
 	RTS
 Obj_76_Main:
-	JSR sub_00_D592
+	JSR Objects_SharedSub13
 	LDA Objects_Frozen
 	BNE loc_04_AD84
 	INC Objects_Var1,X
@@ -1593,7 +1593,7 @@ loc_04_AD87:
 	ADC #$03
 loc_04_AD96:
 	STA Objects_Frame,X
-	JSR sub_04_BBC7
+	JSR Objects_SharedSub78
 	JMP sub_04_B6CB
 Obj_8F_Main_Data1:
 	.byte $01, $FF
@@ -1622,7 +1622,7 @@ loc_04_ADC5:
 	BEQ loc_04_AE2B
 	JMP sub_04_B6CB
 loc_04_ADCF:
-	JSR sub_00_D592
+	JSR Objects_SharedSub13
 	LDA Objects_Frozen
 	BNE loc_04_AE1E
 	INC Objects_Var1,X
@@ -1649,7 +1649,7 @@ loc_04_ADF2:
 	BEQ loc_04_AE12
 	CMP $7BF9,X
 	BEQ loc_04_AE12
-	JSR sub_00_C562
+	JSR Objects_SharedSub4
 	LDA Objects_Collision,X
 	AND #$03
 	BEQ loc_04_AE1B
@@ -1660,13 +1660,13 @@ loc_04_AE12:
 loc_04_AE1B:
 	JSR Object_PlayerContact
 loc_04_AE1E:
-	JSR sub_00_D5AE
+	JSR Objects_SharedSub14
 	LDA Objects_ID,X
 	CMP #$8F
 	BEQ loc_04_AE2B
 	JMP loc_04_AD87
 loc_04_AE2B:
-	JSR sub_04_BBC7
+	JSR Objects_SharedSub78
 	LDA Objects_Frozen
 	BNE loc_04_AE3C
 	LDA Frame_Counter
@@ -1876,12 +1876,12 @@ loc_04_AFC3:
 	JSR Object_LandOnFloor
 loc_04_AFC6:
 	JMP sub_04_ABC3
-dat_04_AFC9:
+Objects_SharedData75:
 	.byte $01, $FF
-dat_04_AFCB:
+Objects_SharedData76:
 	.byte $10, $F0
 Obj_80_Main:
-	JSR sub_00_D5B2
+	JSR Objects_SharedSub15
 	JSR sub_04_B23C
 	LDA Objects_Frozen
 	BNE loc_04_B01F
@@ -1914,9 +1914,9 @@ loc_04_AFE5:
 	TAY
 	LDA Objects_XVel,X
 	CLC
-	ADC dat_04_AFC9,Y
+	ADC Objects_SharedData75,Y
 	STA Objects_XVel,X
-	CMP dat_04_AFCB,Y
+	CMP Objects_SharedData76,Y
 	BNE loc_04_B01F
 	INC Objects_Var3,X
 	LDA #$30
@@ -1954,9 +1954,9 @@ Obj_6F_Main:
 	TAY
 	LDA Objects_YVel,X
 	CLC
-	ADC dat_04_AFC9,Y
+	ADC Objects_SharedData75,Y
 	STA Objects_YVel,X
-	CMP dat_04_AFCB,Y
+	CMP Objects_SharedData76,Y
 	BNE loc_04_B06F
 	INC Objects_Var3,X
 	LDA #$30
@@ -2986,8 +2986,8 @@ Obj_89_Main:
 	LDA Objects_Frozen
 	BNE loc_04_B86E
 	JSR Object_PlayerContact
-	JSR sub_00_D5AE
-	JSR sub_04_BBC7
+	JSR Objects_SharedSub14
+	JSR Objects_SharedSub78
 	INC Objects_Var3,X
 	INC Objects_Var2,X
 	LDA Objects_Var2,X
@@ -3489,7 +3489,7 @@ loc_04_BB73:
 	STA $7BEF,X
 loc_04_BBC6:
 	RTS
-sub_04_BBC7:
+Objects_SharedSub78:
 	LDA Objects_SpriteAttr,X
 	AND #$BF
 	LDY Objects_XVel,X
@@ -3599,7 +3599,7 @@ Obj_8C_Main:
 	JSR Object_DeleteIfOffscreen
 	JSR Object_MoveXY
 	JSR Object_PlayerDistX
-	LDA dat_04_A3A0,Y
+	LDA Objects_SharedData73,Y
 	STA Objects_SpriteAttr,X
 	LDA Objects_Collision,X
 	AND #$04

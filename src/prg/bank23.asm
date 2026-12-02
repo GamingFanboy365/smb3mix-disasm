@@ -224,13 +224,13 @@ dat_23_A4C1:
 	.word LevelGen_F0C_B13
 	.word LevelGen_F0D_B13
 	.word LevelGen_F0E_B13
-dat_23_A52D:
+LevelGen_SharedData54:
 	.byte $E2, $F9
-dat_23_A52F:
+LevelGen_SharedData55:
 	.byte $E3, $FA
-dat_23_A531:
+LevelGen_SharedData56:
 	.byte $E4, $FB
-dat_23_A533:
+LevelGen_SharedData57:
 	.byte $E5, $FC
 LevelGen_V00_B23:
 	LDA LevelGen_Param
@@ -239,29 +239,29 @@ LevelGen_V00_B23:
 	LDX #$00
 loc_23_A53E:
 	LDY TileMem_Offset
-	LDA dat_23_A52D,X
+	LDA LevelGen_SharedData54,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_02
 	BEQ loc_23_A565
 loc_23_A54D:
-	LDA dat_23_A52F,X
+	LDA LevelGen_SharedData55,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_02
 	BEQ loc_23_A565
-	LDA dat_23_A531,X
+	LDA LevelGen_SharedData56,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_02
 	BNE loc_23_A54D
 loc_23_A565:
-	LDA dat_23_A533,X
+	LDA LevelGen_SharedData57,X
 	STA (TileMem_Ptr),Y
 	RTS
 ; Level generator V01 of bank 23, V02 of bank 23.
 LevelGen_V01_B23:
-	JSR sub_23_ABDD
+	JSR LevelGen_SharedSub21
 	LDX #$00
 	LDA LevelGen_Param
 	SEC
@@ -276,7 +276,7 @@ LevelGen_V03_B23:
 	LDA LevelGen_Param
 	AND #$0F
 	TAX
-sub_23_A584:
+LevelGen_SharedSub20:
 	LDY TileMem_Offset
 	LDA #$E6
 	STA (TileMem_Ptr),Y
@@ -319,7 +319,7 @@ LevelGen_V04_B23:
 	STA Temp_02
 loc_23_A5C6:
 	LDX #$02
-	JSR sub_23_A584
+	JSR LevelGen_SharedSub20
 	LDA Temp_00
 	STA TileMem_Ptr
 	LDA Temp_01
@@ -654,16 +654,16 @@ loc_23_A7E0:
 	DEC Temp_03
 	BPL loc_23_A7E0
 loc_23_A7F8:
-	JSR sub_23_ABF9
+	JSR LevelGen_SharedSub22
 	INX
 	CPX #$02
 	BNE loc_23_A7DC
 	RTS
-dat_23_A801:
+LevelGen_SharedData58:
 	.byte $5C, $79, $7C
-dat_23_A804:
+LevelGen_SharedData59:
 	.byte $5D, $7A, $7D
-dat_23_A807:
+LevelGen_SharedData60:
 	.byte $5E, $7B, $7E
 LevelGen_V31_B23:
 	LDA TileMem_Ptr
@@ -677,7 +677,7 @@ LevelGen_V31_B23:
 	STA Temp_04
 	JMP loc_23_A82E
 LevelGen_V39_B23:
-	JSR sub_23_ABDD
+	JSR LevelGen_SharedSub21
 	LDA Temp_02
 	STA Temp_04
 	LDA LevelGen_Param
@@ -689,19 +689,19 @@ loc_23_A82E:
 loc_23_A833:
 	LDA Temp_02
 	STA Temp_03
-	LDA dat_23_A801,X
+	LDA LevelGen_SharedData58,X
 	STA (TileMem_Ptr),Y
 	JMP loc_23_A844
 loc_23_A83F:
-	LDA dat_23_A804,X
+	LDA LevelGen_SharedData59,X
 	STA (TileMem_Ptr),Y
 loc_23_A844:
 	JSR TileMem_StepRight
 	DEC Temp_03
 	BNE loc_23_A83F
-	LDA dat_23_A807,X
+	LDA LevelGen_SharedData60,X
 	STA (TileMem_Ptr),Y
-	JSR sub_23_ABF9
+	JSR LevelGen_SharedSub22
 	LDX #$01
 	DEC Temp_04
 	BNE loc_23_A85E
@@ -717,7 +717,7 @@ LevelGen_V30_B23_Data2:
 LevelGen_V30_B23_Data3:
 	.byte $A5, $8E, $91
 LevelGen_V30_B23:
-	JSR sub_23_ABDD
+	JSR LevelGen_SharedSub21
 	LDA LevelGen_Param
 	AND #$0F
 	STA Temp_04
@@ -738,7 +738,7 @@ loc_23_A88A:
 	BNE loc_23_A885
 	LDA LevelGen_V30_B23_Data3,X
 	STA (TileMem_Ptr),Y
-	JSR sub_23_ABF9
+	JSR LevelGen_SharedSub22
 	LDX #$01
 	DEC Temp_04
 	BNE loc_23_A8A4
@@ -756,7 +756,7 @@ LevelGen_F00_B23:
 	LDA LevelGen_F00_B23_Data1,X
 	STA (TileMem_Ptr),Y
 	RTS
-dat_23_A8BD:
+LevelGen_SharedData61:
 	.byte $9A, $9B, $92, $93, $94, $95, $9A, $9B, $96, $97, $98, $99, $A8, $AA, $A9, $AB
 	.byte $AC, $BE, $BD, $BF, $4F, $51, $52, $54
 LevelGen_F0A_B23:
@@ -774,7 +774,7 @@ loc_23_A8E0:
 	STA Temp_01
 	LDY TileMem_Offset
 loc_23_A8EB:
-	LDA dat_23_A8BD,X
+	LDA LevelGen_SharedData61,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_02
@@ -782,7 +782,7 @@ loc_23_A8EB:
 	TXA
 	AND #$01
 	BNE loc_23_A8EB
-	JSR sub_23_ABF9
+	JSR LevelGen_SharedSub22
 	LDA Temp_02
 	BNE loc_23_A8EB
 	RTS
@@ -829,7 +829,7 @@ loc_23_A93B:
 	BPL loc_23_A93B
 	RTS
 LevelGen_V33_B23:
-	JSR sub_23_ABDD
+	JSR LevelGen_SharedSub21
 	LDX Temp_02
 	LDY TileMem_Offset
 	LDA #$F6
@@ -850,9 +850,9 @@ loc_23_A96A:
 	LDA #$FE
 	STA (TileMem_Ptr),Y
 	RTS
-dat_23_A96F:
+LevelGen_SharedData62:
 	.byte $29, $2B
-dat_23_A971:
+LevelGen_SharedData63:
 	.byte $28, $2A
 LevelGen_V34_B23:
 	LDA TileMem_Ptr
@@ -867,16 +867,16 @@ LevelGen_V34_B23:
 loc_23_A987:
 	LDA Temp_02
 	STA Temp_03
-	LDA dat_23_A96F,X
+	LDA LevelGen_SharedData62,X
 	JMP loc_23_A994
 loc_23_A991:
-	LDA dat_23_A971,X
+	LDA LevelGen_SharedData63,X
 loc_23_A994:
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_03
 	BPL loc_23_A991
-	JSR sub_23_ABF9
+	JSR LevelGen_SharedSub22
 	INX
 	CPX #$02
 	BNE loc_23_A987
@@ -895,14 +895,14 @@ loc_23_A9BA:
 	LDA Temp_02
 	STA Temp_03
 loc_23_A9BE:
-	LDA dat_23_A971,X
+	LDA LevelGen_SharedData63,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_03
 	BNE loc_23_A9BE
-	LDA dat_23_A96F,X
+	LDA LevelGen_SharedData62,X
 	STA (TileMem_Ptr),Y
-	JSR sub_23_ABF9
+	JSR LevelGen_SharedSub22
 	INX
 	CPX #$02
 	BNE loc_23_A9BA
@@ -956,7 +956,7 @@ loc_23_AA15:
 LevelGen_F2C_B23:
 	LDX #$00
 	JMP loc_23_AA8A
-dat_23_AA29:
+LevelGen_SharedData64:
 	.byte $06, $06, $06, $C3, $06, $06, $FF, $06, $06, $FD, $E3, $E5, $06, $FF, $2C, $2D
 	.byte $E2, $E4, $FE, $06, $FF, $06, $FD, $E4, $E3, $E4, $E5, $FF, $06, $AC, $A3, $A3
 	.byte $A3, $BE, $FF, $06, $06, $06, $06, $06, $C3, $06, $BD, $06, $06, $06, $FF, $06
@@ -975,7 +975,7 @@ loc_23_AA8A:
 loc_23_AA96:
 	LDY TileMem_Offset
 loc_23_AA99:
-	LDA dat_23_AA29,X
+	LDA LevelGen_SharedData64,X
 	CMP #$FF
 	BEQ loc_23_AAA9
 	STA (TileMem_Ptr),Y
@@ -983,7 +983,7 @@ loc_23_AA99:
 	INX
 	JMP loc_23_AA99
 loc_23_AAA9:
-	JSR sub_23_ABF9
+	JSR LevelGen_SharedSub22
 	INX
 	DEC Temp_03
 	BPL loc_23_AA96
@@ -1016,20 +1016,20 @@ loc_23_AB40:
 	JMP loc_23_AB40
 loc_23_AB50:
 	INX
-	JSR sub_23_ABF9
+	JSR LevelGen_SharedSub22
 	DEC Temp_02
 	BPL loc_23_AB40
 	RTS
 LevelGen_F2F_B23:
 	LDX #$00
 	JMP loc_23_AB62
-dat_23_AB5E:
+LevelGen_SharedData65:
 	.byte $FD, $C3
 LevelGen_F30_B23:
 	LDX #$01
 loc_23_AB62:
 	LDY TileMem_Offset
-	LDA dat_23_AB5E,X
+	LDA LevelGen_SharedData65,X
 	STA (TileMem_Ptr),Y
 	RTS
 LevelGen_F31_B23_Data1:
@@ -1064,7 +1064,7 @@ loc_23_ABA8:
 	JMP loc_23_ABA8
 loc_23_ABB8:
 	INX
-	JSR sub_23_ABF9
+	JSR LevelGen_SharedSub22
 	DEC Temp_02
 	BPL loc_23_ABA8
 	RTS
@@ -1086,7 +1086,7 @@ loc_23_ABCA:
 	DEX
 	BPL loc_23_ABCA
 	RTS
-sub_23_ABDD:
+LevelGen_SharedSub21:
 	LDY #$00
 	LDA (Level_LayoutPtr),Y
 	STA Temp_02
@@ -1102,7 +1102,7 @@ sub_23_ABDD:
 	LDA TileMem_Ptr+1
 	STA Temp_01
 	RTS
-sub_23_ABF9:
+LevelGen_SharedSub22:
 	LDA Temp_00
 	STA TileMem_Ptr
 	LDA Temp_01

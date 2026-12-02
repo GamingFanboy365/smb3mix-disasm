@@ -290,7 +290,7 @@ loc_21_A58C:
 LevelGen_V05_B21:
 	LDX #$00
 	BEQ loc_21_A5A1
-dat_21_A59D:
+LevelGen_SharedData51:
 	.byte $01, $03
 LevelGen_V06_B21:
 	LDX #$01
@@ -305,7 +305,7 @@ loc_21_A5A1:
 	STA Temp_03
 loc_21_A5B2:
 	LDX Temp_0B
-	LDA dat_21_A59D,X
+	LDA LevelGen_SharedData51,X
 	STA Temp_02
 	LDY TileMem_Offset
 	LDA #$06
@@ -403,28 +403,28 @@ loc_21_A651:
 LevelGen_V39_B21:
 	LDX #$01
 	BNE loc_21_A667
-dat_21_A663:
+LevelGen_SharedData52:
 	.byte $E4, $AA
 LevelGen_V0D_B21:
 	LDX #$00
 loc_21_A667:
-	JSR sub_21_A686
+	JSR LevelGen_SharedSub18
 loc_21_A66A:
 	LDA Temp_02
 	STA Temp_04
 loc_21_A66E:
-	LDA dat_21_A663,X
+	LDA LevelGen_SharedData52,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_04
 	LDA Temp_04
 	CMP #$FF
 	BNE loc_21_A66E
-	JSR sub_21_A6AC
+	JSR LevelGen_SharedSub19
 	DEC Temp_03
 	BPL loc_21_A66A
 	RTS
-sub_21_A686:
+LevelGen_SharedSub18:
 	LDY #$00
 	LDA (Level_LayoutPtr),Y
 	STA Temp_02
@@ -444,7 +444,7 @@ sub_21_A686:
 	STA Temp_03
 	LDY TileMem_Offset
 	RTS
-sub_21_A6AC:
+LevelGen_SharedSub19:
 	LDA Temp_00
 	STA TileMem_Ptr
 	LDA Temp_01
@@ -463,7 +463,7 @@ LevelGen_V0E_B21:
 	LDA #$E4
 loc_21_A6C9:
 	STA Temp_04
-	JSR sub_21_A686
+	JSR LevelGen_SharedSub18
 loc_21_A6CE:
 	LDX Temp_03
 loc_21_A6D0:
@@ -472,7 +472,7 @@ loc_21_A6D0:
 	JSR TileMem_StepRight
 	DEX
 	BPL loc_21_A6D0
-	JSR sub_21_A6AC
+	JSR LevelGen_SharedSub19
 	DEC Temp_02
 	BPL loc_21_A6CE
 	RTS
@@ -482,7 +482,7 @@ LevelGen_V3D_B21:
 LevelGen_V0B_B21:
 	LDX #$00
 	BEQ loc_21_A6EE
-dat_21_A6EA:
+LevelGen_SharedData53:
 	.byte $E2, $E3
 LevelGen_V0C_B21:
 	LDX #$01
@@ -492,7 +492,7 @@ loc_21_A6EE:
 	STA Temp_03
 	LDY TileMem_Offset
 loc_21_A6F8:
-	LDA dat_21_A6EA,X
+	LDA LevelGen_SharedData53,X
 	STA (TileMem_Ptr),Y
 	JSR TileMem_StepRight
 	DEC Temp_03
@@ -515,7 +515,7 @@ loc_21_A719:
 	JSR TileMem_StepRight
 	DEX
 	BPL loc_21_A719
-	JSR sub_21_A6AC
+	JSR LevelGen_SharedSub19
 	CPY #$B0
 	BCC loc_21_A717
 	RTS
@@ -561,7 +561,7 @@ loc_21_A760:
 	LDA Temp_04
 	CMP #$FF
 	BNE loc_21_A760
-	JSR sub_21_A6AC
+	JSR LevelGen_SharedSub19
 	DEC Temp_03
 	BPL loc_21_A759
 	RTS
@@ -650,7 +650,7 @@ LevelGen_V3B_B21:
 	LDA #$89
 	STA (TileMem_Ptr),Y
 	LDX #$01
-	JSR sub_14_DF8E
+	JSR LevelGen_SharedSub5
 	LDA #$8A
 	STA (TileMem_Ptr),Y
 	RTS

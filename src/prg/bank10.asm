@@ -345,7 +345,7 @@ dat_10_C594:
 	.word loc_10_C74E
 loc_10_C59A:
 	JSR Map_StartMusic_Sub1
-sub_10_C59D:
+WorldMap_SharedSub1:
 	LDA $0711
 	BNE sub_10_C5A7
 	LDA #$80
@@ -665,7 +665,7 @@ loc_10_C808:
 	LDA #$10
 	STA $0711
 loc_10_C812:
-	JSR sub_10_C59D
+	JSR WorldMap_SharedSub1
 	LDA Map_State
 	CMP #$04
 	BNE loc_10_C827

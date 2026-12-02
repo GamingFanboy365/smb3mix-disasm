@@ -762,7 +762,7 @@ Palettes_TS15:
 	.byte $FF, $16, $36, $0C, $FF, $0C, $30, $16, $FF, $0C, $30, $2A, $FF, $0C, $36, $27
 	.byte $FF, $16, $36, $0C, $FF, $0F, $0F, $0F, $FF, $0F, $0F, $0F, $FF, $0F, $0F, $0F
 	.byte $FF, $16, $36, $0F, $FF, $07, $30, $16, $FF, $0F, $36, $16, $FF, $1A, $30, $27
-dat_27_B78D:
+LoadLevelPalettes_SharedData1:
 	.byte $FF, $17, $36, $0F, $FF, $17, $36, $0F, $FF, $17, $36, $0F, $FF, $17, $36, $0F
 Tileset_Palettes:
 LoadLevelPalettes_Data1 = * + 1
@@ -848,9 +848,9 @@ loc_27_B848:
 	LDA $0787
 	BEQ loc_27_B86C
 	BMI loc_27_B86C
-	LDA #<dat_27_B78D
+	LDA #<LoadLevelPalettes_SharedData1
 	STA Temp_00
-	LDA #>dat_27_B78D
+	LDA #>LoadLevelPalettes_SharedData1
 	STA Temp_01
 	LDY #$00
 loc_27_B86C:
