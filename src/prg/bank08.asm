@@ -24,7 +24,7 @@ dat_08_A053:
 	.byte $0F, $07
 dat_08_A055:
 	.byte $0E, $11, $10, $34, $35, $36, $15, $17, $16, $15
-dat_08_A05F:
+Player_GravityJumpHold_Data1:
 	.byte $38, $37, $36, $37, $38, $36, $50, $50, $50, $0A, $09, $08, $4F, $4F, $4F, $4F
 	.byte $51, $51
 dat_08_A071:
@@ -897,7 +897,7 @@ Player_MoveByMode:
 	.word loc_08_A809
 loc_08_A79C:
 	JSR sub_08_A91F
-	JSR sub_08_AA1A
+	JSR Player_StartJump
 	JSR sub_08_AC12
 	LDA $0580
 	LSR A
@@ -946,13 +946,13 @@ loc_08_A7E2:
 	JMP sub_08_AC12
 loc_08_A7EE:
 	JSR sub_08_A91F
-	JSR sub_08_AA1A
-	JSR sub_08_AD74
+	JSR Player_StartJump
+	JSR Player_Gravity
 	JMP sub_08_AC12
 loc_08_A7FA:
 	JSR sub_08_A91F
-	JSR sub_08_AA1A
-	JSR sub_08_AD74
+	JSR Player_StartJump
+	JSR Player_Gravity
 	JSR sub_08_ADE9
 	JMP sub_08_AC12
 loc_08_A809:
@@ -965,14 +965,14 @@ loc_08_A809:
 	JMP sub_08_AC12
 loc_08_A81D:
 	JSR sub_08_A91F
-	JSR sub_08_AA1A
-	JSR sub_08_ACF3
+	JSR Player_StartJump
+	JSR Player_GravityJumpHold
 	JSR sub_08_AD9A
 	JMP sub_08_AC12
 loc_08_A82C:
 	JSR sub_08_A91F
-	JSR sub_08_AA1A
-	JSR sub_08_AD74
+	JSR Player_StartJump
+	JSR Player_Gravity
 	JSR sub_08_ADE9
 	JMP sub_08_AC12
 dat_08_A83B:
@@ -1099,8 +1099,8 @@ loc_08_A8F9:
 	RTS
 loc_08_A8FC:
 	JSR sub_08_A91F
-	JSR sub_08_AA1A
-	JSR sub_08_ACF3
+	JSR Player_StartJump
+	JSR Player_GravityJumpHold
 	JMP sub_08_AC12
 loc_08_A908:
 	JSR sub_08_A9DD
@@ -1260,7 +1260,8 @@ loc_08_AA10:
 	RTS
 dat_08_AA14:
 	.byte $D0, $CE, $CC, $CA, $CA, $CA
-sub_08_AA1A:
+; A pressed on the ground (or within $0404's grace frames) starts a jump.
+Player_StartJump:
 	LDA $0404
 	BEQ loc_08_AA22
 	DEC $0404
@@ -1674,7 +1675,8 @@ sub_08_ACD1:
 	STA $EF
 loc_08_ACF2:
 	RTS
-sub_08_ACF3:
+; Gravity in the air, lighter while A is held.
+Player_GravityJumpHold:
 	LDA $0580
 	LSR A
 	BCS loc_08_AD73
@@ -1726,7 +1728,7 @@ loc_08_AD4D:
 	CLC
 	ADC Temp_00
 	TAY
-	LDA dat_08_A05F,Y
+	LDA Player_GravityJumpHold_Data1,Y
 	STA $EE
 loc_08_AD56:
 	LDA $0564
@@ -1746,7 +1748,7 @@ loc_08_AD69:
 	STA Player_XVel
 loc_08_AD73:
 	RTS
-sub_08_AD74:
+Player_Gravity:
 	LDA $0580
 	LSR A
 	BCS loc_08_AD99
