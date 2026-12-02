@@ -73,8 +73,8 @@ loc_40_A408:
 	LDY #$00
 loc_40_A40A:
 	LDA #$80
-	JSR sub_62_9588
-	JSR sub_62_9559
+	JSR TileMem_SetAllScreensLow
+	JSR TileMem_SetAllScreens
 	CPY #$F0
 	BNE loc_40_A40A
 	LDA #$0F
@@ -82,11 +82,11 @@ loc_40_A40A:
 loc_40_A41A:
 	LDA Temp_09
 	TAY
-	JSR sub_40_A4DB
+	JSR Level_InitByTileset_Sub2
 	DEC Temp_09
 	BPL loc_40_A41A
 	JMP loc_62_9644
-dat_40_A427:
+Level_InitByTileset_Data2:
 	.byte $80, $80, $80, $80, $80, $E5, $80, $CA, $80, $E5, $CA, $80, $80, $80, $80, $80
 	.byte $80, $80, $80, $80, $80, $E8, $E9, $C9, $E9, $EA, $C9, $E9, $EA, $80, $80, $80
 	.byte $80, $80, $80, $80, $80, $E4, $E3, $C8, $E4, $E3, $C8, $E3, $E4, $80, $80, $80
@@ -98,9 +98,9 @@ dat_40_A427:
 	.byte $EB, $EC, $80, $EB, $EC, $E2, $DB, $C3, $E2, $DB, $C3, $DB, $E2, $EB, $EC, $80
 	.byte $ED, $EE, $E8, $ED, $EE, $E5, $E6, $C4, $E6, $E7, $C4, $E6, $E7, $ED, $EE, $80
 	.byte $EF, $F0, $80, $EF, $F0, $E8, $80, $C5, $80, $E8, $C5, $80, $80, $EF, $F0, $80
-dat_40_A4D7:
+Level_InitByTileset_Data3:
 	.byte $C5, $C5, $C3, $D2
-sub_40_A4DB:
+Level_InitByTileset_Sub2:
 	TYA
 	ASL A
 	TAY
@@ -116,7 +116,7 @@ loc_40_A4F0:
 	LDA #$0F
 	STA Temp_02
 loc_40_A4F4:
-	LDA dat_40_A427,X
+	LDA Level_InitByTileset_Data2,X
 	STA (TileMem_Ptr),Y
 	INX
 	INY
@@ -128,7 +128,7 @@ loc_40_A4F4:
 	TYA
 	AND #$F0
 	TAY
-	JSR sub_14_D2FA
+	JSR TileMem_StepDown
 	JMP loc_40_A4F0
 loc_40_A50E:
 	LDA Temp_00
@@ -140,7 +140,7 @@ loc_40_A50E:
 	LDY #$70
 	LDX #$03
 loc_40_A51D:
-	LDA dat_40_A4D7,X
+	LDA Level_InitByTileset_Data3,X
 	STA (TileMem_Ptr),Y
 	INY
 	TYA
@@ -149,7 +149,7 @@ loc_40_A51D:
 	DEX
 	BPL loc_40_A51D
 	RTS
-dat_40_A52C:
+LevelGen_B40_Variable_Data1:
 	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69
 LevelGen_B40_Variable:
 	LDA Temp_0E
@@ -166,7 +166,7 @@ LevelGen_B40_Variable:
 	LSR A
 	LSR A
 	CLC
-	ADC dat_40_A52C,X
+	ADC LevelGen_B40_Variable_Data1,X
 	TAX
 	DEX
 	TXA
@@ -277,7 +277,7 @@ dat_40_A5C8:
 	.word loc_14_C90C
 	.word loc_14_C90C
 	.word loc_14_C87C
-sub_40_A61C:
+LevelGen_B40_Variable_Sub1:
 	LDA Temp_00
 	STA TileMem_Ptr
 	LDA Temp_01
@@ -304,29 +304,29 @@ loc_40_A637:
 	LDY TileMem_Offset
 	LDA #$48
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 loc_40_A651:
 	LDA #$49
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	LDA #$49
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEC Temp_02
 	BPL loc_40_A651
 	LDA #$4A
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	PLA
 	CLC
 	ADC #$01
 	STA Temp_02
-	JSR sub_40_A61C
+	JSR LevelGen_B40_Variable_Sub1
 loc_40_A673:
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	LDA #$47
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEC Temp_02
 	BPL loc_40_A673
 	RTS
@@ -337,11 +337,11 @@ loc_40_A682:
 	LDY TileMem_Offset
 	LDA #$4B
 	STA (TileMem_Ptr),Y
-	JSR sub_14_D2FA
+	JSR TileMem_StepDown
 loc_40_A693:
 	LDA #$4C
 	STA (TileMem_Ptr),Y
-	JSR sub_14_D2FA
+	JSR TileMem_StepDown
 	DEC Temp_02
 	BPL loc_40_A693
 	RTS
@@ -366,7 +366,7 @@ loc_40_A6C0:
 	LDA #$4E
 	STA (TileMem_Ptr),Y
 loc_40_A6C4:
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEC Temp_04
 	BPL loc_40_A6C0
 	LDA #$01
@@ -431,7 +431,7 @@ loc_40_A72F:
 	LDA #$50
 	STA (TileMem_Ptr),Y
 loc_40_A739:
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEC Temp_04
 	BNE loc_40_A72F
 loc_40_A740:
@@ -468,14 +468,14 @@ loc_40_A764:
 loc_40_A77A:
 	LDA #$54
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEC Temp_02
 	BNE loc_40_A77A
 	RTS
 loc_40_A786:
 	LDX #$01
 	BNE loc_40_A78E
-dat_40_A78A:
+LevelGen_B40_Variable_Data2:
 	.byte $55, $96
 loc_40_A78C:
 	LDX #$00
@@ -502,12 +502,12 @@ loc_40_A7B3:
 	LDA Temp_02
 	STA Temp_04
 loc_40_A7B7:
-	LDA dat_40_A78A,X
+	LDA LevelGen_B40_Variable_Data2,X
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEC Temp_04
 	BNE loc_40_A7B7
-	JSR sub_40_A61C
+	JSR LevelGen_B40_Variable_Sub1
 	DEC Temp_03
 	BPL loc_40_A7B3
 	RTS
@@ -525,7 +525,7 @@ loc_40_A7CB:
 	LDA #$43
 	STA (TileMem_Ptr),Y
 	RTS
-dat_40_A7E2:
+LevelGen_B40_Fixed_Data1:
 	.byte $81, $81, $82, $81, $81, $82, $EB, $EC, $82, $EB, $EC, $82, $ED, $EE, $82, $ED
 	.byte $EE, $82, $EF, $F0, $82, $EF, $F0, $82, $CF, $CF, $CF, $CF, $CF, $82, $81, $81
 	.byte $81, $81, $81, $82, $81, $EB, $EC, $81, $81, $82, $81, $EF, $F0, $81, $81, $82
@@ -550,7 +550,7 @@ loc_40_A83A:
 	LDA #$84
 	BNE loc_40_A848
 loc_40_A844:
-	LDA dat_40_A7E2,X
+	LDA LevelGen_B40_Fixed_Data1,X
 	INX
 loc_40_A848:
 	STA (TileMem_Ptr),Y
@@ -563,12 +563,12 @@ loc_40_A848:
 	TYA
 	AND #$F0
 	TAY
-	JSR sub_14_D2FA
+	JSR TileMem_StepDown
 	JMP loc_40_A836
 loc_40_A85E:
-	LDA dat_62_8002
+	LDA LevelGen_B40_Fixed_Data2
 	STA TileMem_Ptr
-	LDA dat_62_8003
+	LDA LevelGen_B40_Fixed_Data3
 	STA TileMem_Ptr+1
 	LDY #$F0
 	LDX #$B0

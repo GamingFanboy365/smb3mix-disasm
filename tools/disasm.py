@@ -1248,25 +1248,25 @@ class Writer:
 
 
 def name_by_owner(t, cfg):
-    """Routines and tables that only one object's code uses get that object's
-    name (Obj_29_Sub1, Obj_29_Data2): the code reachable from each object's
-    Init/Main routine (within its bank, through far calls and inline
-    dispatch tables) is its own; helpers shared by several objects, or
-    reached from the fixed banks, keep their generated names."""
-    objs = sorted((b, a, m.group(1)) for (b, a), n in cfg.names.items()
-                  for m in [re.match(r'Obj_([0-9A-F]{2})_(Init|Main)$', n)] if m)
-    code_owner = collections.defaultdict(set)
-    data_owner = collections.defaultdict(set)
+    """Routines and tables that only one owner's code uses get the owner's
+    name: first each object (from its Init/Main routines, within its bank,
+    through far calls and inline dispatch tables: Obj_29_Sub1, Obj_29_Data2),
+    then every named routine (stopping at other named routines, so each
+    label goes to its nearest named owner: Objects_UpdateAll_Sub1). These
+    names say whose code it is; what it does is still to be named."""
     far = {(c[0], c[1]): (c[4], c[3]) for c in t.farcalls if c[4] is not None}
-    for ob, oa, oid in objs:
-        todo, seen = [(ob, oa)], set()
+
+    def flood(entries, stop, enter_shared):
+        code, data = set(), set()
+        todo, seen = list(entries), set()
         while todo:
             b, a = todo.pop()
-            if (b, a) in seen or b in FIXED or not t.in_bank(b, a) or \
-                    t.cls[b][a - t.base[b]] != CODE:
+            if (b, a) in seen or not t.in_bank(b, a) or t.cls[b][a - t.base[b]] != CODE:
+                continue
+            if (b, a) in stop and (b, a) not in entries:
                 continue
             seen.add((b, a))
-            code_owner[(b, a)].add(oid)
+            code.add((b, a))
             d = t.decode(b, a)
             if d is None:
                 continue
@@ -1276,7 +1276,7 @@ def name_by_owner(t, cfg):
             if mode == 'rel' and tgt:
                 todo.append((b, tgt[1]))
             if mnem in ('JSR', 'JMP') and mode == 'abs':
-                if tgt and tgt[0] is not None and tgt[0] not in FIXED and tgt[0] != 0:
+                if tgt and tgt[0] is not None and (enter_shared or (tgt[0] not in FIXED and tgt[0] != 0)):
                     todo.append((tgt[0], val))
                 if (b, a) in far:
                     todo.append(far[(b, a)])
@@ -1288,36 +1288,61 @@ def name_by_owner(t, cfg):
                             todo.append((it[1], it[2]))
                         x += 2
                     continue
-            elif tgt and tgt[0] is not None and mode not in ('rel',):
-                data_owner[(tgt[0], tgt[1])].add(oid)
+            elif tgt and tgt[0] is not None and mode != 'rel':
+                data.add((tgt[0], tgt[1]))
             if mnem in ('RTS', 'RTI', 'JMP', 'BRK'):
                 continue
             todo.append((b, nxt))
-    def only(oid, b, a):
-        # every instruction that refers to the label is that object's
-        for via in t.refs.get((b, a), []):
-            if code_owner.get((via[0], via[1])) != {oid}:
-                return False
-        return True
-    counts = collections.Counter()
-    for b in sorted(t.labels):
-        for a in sorted(t.labels[b]):
-            if (b, a) in cfg.names:
-                continue
-            kind = t.labels[b][a]
-            if kind == 'data':
-                own = data_owner.get((b, a), set())
-                if len(own) == 1 and t.cls[b][a - t.base[b]] != CODE and only(next(iter(own)), b, a):
-                    oid = next(iter(own))
-                    counts[(oid, 'Data')] += 1
-                    cfg.names[(b, a)] = f'Obj_{oid}_Data{counts[(oid, "Data")]}'
-            elif kind == 'sub':
-                own = code_owner.get((b, a), set())
-                if len(own) == 1 and only(next(iter(own)), b, a):
-                    oid = next(iter(own))
-                    counts[(oid, 'Sub')] += 1
-                    cfg.names[(b, a)] = f'Obj_{oid}_Sub{counts[(oid, "Sub")]}'
+        return code, data
 
+    def assign(groups):
+        code_owner = collections.defaultdict(set)
+        data_owner = collections.defaultdict(set)
+        for prefix, (code, data) in groups.items():
+            for k in code:
+                code_owner[k].add(prefix)
+            for k in data:
+                data_owner[k].add(prefix)
+
+        def only(o, b, a):
+            for via in t.refs.get((b, a), []):
+                if code_owner.get((via[0], via[1])) != {o}:
+                    return False
+            return True
+        counts = collections.Counter()
+        for (b, a), n in cfg.names.items():           # continue existing numbering
+            m = re.match(r'(.+)_(Sub|Data)(\d+)$', n)
+            if m:
+                counts[(m.group(1), m.group(2))] = max(counts[(m.group(1), m.group(2))], int(m.group(3)))
+        for b in sorted(t.labels):
+            for a in sorted(t.labels[b]):
+                if (b, a) in cfg.names:
+                    continue
+                kind = t.labels[b][a]
+                own = (data_owner if kind == 'data' else code_owner).get((b, a), set())
+                if kind not in ('data', 'sub') or len(own) != 1:
+                    continue
+                o = next(iter(own))
+                if kind == 'data' and t.cls[b][a - t.base[b]] == CODE:
+                    continue
+                if not only(o, b, a):
+                    continue
+                part = 'Data' if kind == 'data' else 'Sub'
+                counts[(o, part)] += 1
+                cfg.names[(b, a)] = f'{o}_{part}{counts[(o, part)]}'
+
+    # objects
+    objs = collections.defaultdict(list)
+    for (b, a), n in cfg.names.items():
+        m = re.match(r'Obj_([0-9A-F]{2})_(Init|Main)$', n)
+        if m:
+            objs[f'Obj_{m.group(1)}'].append((b, a))
+    assign({p: flood(e, set(), False) for p, e in objs.items()})
+    # every named routine, stopping at the others
+    named = {(b, a): n for (b, a), n in cfg.names.items()
+             if a in t.labels.get(b, {}) and t.in_bank(b, a) and t.cls[b][a - t.base[b]] == CODE}
+    stop = set(named)
+    assign({n: flood([k], stop, True) for k, n in named.items()})
 
 def progress(t, cfg, prg, writer):
     """Measure how complete the disassembly is.

@@ -74,20 +74,20 @@ loc_45_A408:
 	LDX #$C6
 loc_45_A40C:
 	LDA #$80
-	JSR sub_62_9588
+	JSR TileMem_SetAllScreensLow
 	INY
 	CPY #$10
 	BNE loc_45_A40C
 loc_45_A416:
 	LDA #$80
-	JSR sub_62_9588
+	JSR TileMem_SetAllScreensLow
 	INY
 	CPY #$20
 	BNE loc_45_A416
 	LDX #$02
 loc_45_A422:
-	LDY dat_45_A456,X
-	LDA dat_45_A453,X
+	LDY Level_InitByTileset_Data5,X
+	LDA Level_InitByTileset_Data4,X
 	STA Temp_00
 	CLC
 	ADC #$01
@@ -95,27 +95,27 @@ loc_45_A422:
 	CLC
 	ADC #$01
 	STA Temp_02
-	LDA dat_45_A457,X
+	LDA Level_InitByTileset_Data6,X
 	STA Temp_03
-	JSR sub_45_A45A
+	JSR Level_InitByTileset_Sub3
 	DEX
 	BPL loc_45_A422
 	LDY #$30
 loc_45_A441:
 	LDA #$80
-	JSR sub_62_9588
-	JSR sub_62_9559
+	JSR TileMem_SetAllScreensLow
+	JSR TileMem_SetAllScreens
 	CPY #$F0
 	BNE loc_45_A441
-	JSR sub_45_A4A5
+	JSR Level_InitByTileset_Sub4
 	JMP loc_62_9644
-dat_45_A453:
+Level_InitByTileset_Data4:
 	.byte $C0, $C3, $C6
-dat_45_A456:
+Level_InitByTileset_Data5:
 	.byte $00
-dat_45_A457:
+Level_InitByTileset_Data6:
 	.byte $10, $20, $30
-sub_45_A45A:
+Level_InitByTileset_Sub3:
 	LDA Temp_00
 	STA $6000,Y
 	STA $6510,Y
@@ -144,13 +144,13 @@ sub_45_A45A:
 	STA Temp_02
 	INY
 	CPY Temp_03
-	BNE sub_45_A45A
+	BNE Level_InitByTileset_Sub3
 	RTS
-dat_45_A4A1:
+Level_InitByTileset_Data7:
 	.byte $C9
-dat_45_A4A2:
+Level_InitByTileset_Data8:
 	.byte $CA, $CB, $C9
-sub_45_A4A5:
+Level_InitByTileset_Sub4:
 	LDA #$09
 	STA $05CD
 loc_45_A4AA:
@@ -169,18 +169,18 @@ loc_45_A4AA:
 	SBC #$02
 loc_45_A4C2:
 	TAX
-	LDA dat_45_A4A1,X
+	LDA Level_InitByTileset_Data7,X
 	LDY Temp_0F
-	JSR sub_62_9588
+	JSR TileMem_SetAllScreensLow
 	TYA
 	EOR #$0F
 	TAY
-	LDA dat_45_A4A2,X
-	JSR sub_62_9559
+	LDA Level_InitByTileset_Data8,X
+	JSR TileMem_SetAllScreens
 	DEC $05CD
 	BPL loc_45_A4AA
 	RTS
-dat_45_A4DB:
+LevelGen_B45_Variable_Data1:
 	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69
 LevelGen_B45_Variable:
 	LDA Temp_0E
@@ -197,7 +197,7 @@ LevelGen_B45_Variable:
 	LSR A
 	LSR A
 	CLC
-	ADC dat_45_A4DB,X
+	ADC LevelGen_B45_Variable_Data1,X
 	TAX
 	DEX
 	TXA
@@ -311,7 +311,7 @@ dat_45_A577:
 	.word loc_45_A82E
 	.word $0000
 	.word loc_14_D8AC
-sub_45_A5D1:
+LevelGen_B45_Variable_Sub1:
 	LDA Temp_00
 	STA TileMem_Ptr
 	LDA Temp_01
@@ -326,11 +326,11 @@ sub_45_A5D1:
 	STA TileMem_Ptr+1
 	STA Temp_01
 	RTS
-dat_45_A5EC:
+LevelGen_B45_Variable_Data2:
 	.byte $A6, $A3, $A0
-dat_45_A5EF:
+LevelGen_B45_Variable_Data3:
 	.byte $A7, $A4, $A1
-dat_45_A5F2:
+LevelGen_B45_Variable_Data4:
 	.byte $A8, $A5, $A2
 loc_45_A5F5:
 	LDX #$02
@@ -362,20 +362,20 @@ loc_45_A61A:
 	STA Temp_01
 	LDA Temp_02
 	STA Temp_04
-	LDA dat_45_A5EC,X
-	JSR sub_45_A66E
-	JSR sub_14_DDE5
+	LDA LevelGen_B45_Variable_Data2,X
+	JSR LevelGen_B45_Variable_Sub2
+	JSR TileMem_StepRight
 loc_45_A633:
 	LDA Temp_04
 	BEQ loc_45_A645
-	LDA dat_45_A5EF,X
-	JSR sub_45_A66E
-	JSR sub_14_DDE5
+	LDA LevelGen_B45_Variable_Data3,X
+	JSR LevelGen_B45_Variable_Sub2
+	JSR TileMem_StepRight
 	DEC Temp_04
 	JMP loc_45_A633
 loc_45_A645:
-	LDA dat_45_A5F2,X
-	JSR sub_45_A66E
+	LDA LevelGen_B45_Variable_Data4,X
+	JSR LevelGen_B45_Variable_Sub2
 	LDA Temp_00
 	STA TileMem_Ptr
 	LDA Temp_01
@@ -395,7 +395,7 @@ loc_45_A66A:
 	DEX
 	BPL loc_45_A60A
 	RTS
-sub_45_A66E:
+LevelGen_B45_Variable_Sub2:
 	PHA
 	CMP (TileMem_Ptr),Y
 	BEQ loc_45_A681
@@ -411,7 +411,7 @@ loc_45_A681:
 	PLA
 	STA (TileMem_Ptr),Y
 	RTS
-sub_45_A685:
+LevelGen_B45_Variable_Sub3:
 	DEY
 	TYA
 	AND #$0F
@@ -431,7 +431,7 @@ sub_45_A685:
 loc_45_A69F:
 	STY TileMem_Offset
 	RTS
-dat_45_A6A3:
+LevelGen_B45_Variable_Data5:
 	.byte $81, $82, $83, $83
 loc_45_A6A7:
 	LDA $0706
@@ -452,13 +452,13 @@ loc_45_A6A7:
 	STA Temp_04
 	LDY TileMem_Offset
 loc_45_A6C6:
-	LDA dat_45_A6A3,X
+	LDA LevelGen_B45_Variable_Data5,X
 	STA (TileMem_Ptr),Y
 	TXA
 	EOR #$01
 	TAX
-	JSR sub_45_A685
-	JSR sub_14_D2FA
+	JSR LevelGen_B45_Variable_Sub3
+	JSR TileMem_StepDown
 	DEC Temp_02
 	BPL loc_45_A6C6
 	RTS
@@ -478,16 +478,16 @@ loc_45_A6EE:
 	STA (TileMem_Ptr),Y
 	EOR #$01
 	TAX
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	TXA
 	STA (TileMem_Ptr),Y
 	EOR #$01
 	TAX
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEC Temp_02
 	BPL loc_45_A6EE
 	RTS
-dat_45_A705:
+LevelGen_B45_Variable_Data6:
 	.byte $F4, $7A
 loc_45_A707:
 	LDX #$01
@@ -517,19 +517,19 @@ loc_45_A732:
 	LDA Temp_02
 	STA Temp_04
 loc_45_A736:
-	LDA dat_45_A705,X
+	LDA LevelGen_B45_Variable_Data6,X
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEC Temp_04
 	BPL loc_45_A736
-	JSR sub_45_A5D1
+	JSR LevelGen_B45_Variable_Sub1
 	DEC Temp_03
 	BPL loc_45_A732
 	RTS
 loc_45_A74A:
 	LDX #$00
 	BEQ loc_45_A752
-dat_45_A74E:
+LevelGen_B45_Variable_Data7:
 	.byte $01, $03
 loc_45_A750:
 	LDX #$01
@@ -544,7 +544,7 @@ loc_45_A752:
 	STA Temp_03
 loc_45_A763:
 	LDX Temp_0B
-	LDA dat_45_A74E,X
+	LDA LevelGen_B45_Variable_Data7,X
 	STA Temp_02
 	LDY TileMem_Offset
 	LDA #$86
@@ -554,7 +554,7 @@ loc_45_A774:
 	LDA #$87
 	STA (TileMem_Ptr),Y
 loc_45_A778:
-	JSR sub_14_D2FA
+	JSR TileMem_StepDown
 	DEC Temp_02
 	BNE loc_45_A774
 	LDA #$87
@@ -592,7 +592,7 @@ loc_45_A7AD:
 loc_45_A7B8:
 	LDX #$00
 	BEQ loc_45_A7C0
-dat_45_A7BC:
+LevelGen_B45_Variable_Data8:
 	.byte $AA, $AB
 loc_45_A7BE:
 	LDX #$01
@@ -602,9 +602,9 @@ loc_45_A7C0:
 	STA Temp_03
 	LDY TileMem_Offset
 loc_45_A7CA:
-	LDA dat_45_A7BC,X
+	LDA LevelGen_B45_Variable_Data8,X
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEC Temp_03
 	BPL loc_45_A7CA
 	RTS
@@ -630,7 +630,7 @@ loc_45_A7F6:
 	LDA #$88
 loc_45_A7F8:
 	STA (TileMem_Ptr),Y
-	JSR sub_14_D2FA
+	JSR TileMem_StepDown
 	DEC Temp_03
 	BPL loc_45_A7E8
 	RTS
@@ -642,7 +642,7 @@ loc_45_A802:
 loc_45_A80C:
 	LDA #$7B
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEC Temp_03
 	BPL loc_45_A80C
 	RTS
@@ -654,7 +654,7 @@ loc_45_A818:
 loc_45_A822:
 	LDA #$7B
 	STA (TileMem_Ptr),Y
-	JSR sub_14_D2FA
+	JSR TileMem_StepDown
 	DEC Temp_03
 	BPL loc_45_A822
 	RTS
@@ -682,7 +682,7 @@ loc_45_A851:
 	LDY TileMem_Offset
 	TXA
 	STA (TileMem_Ptr),Y
-	JSR sub_14_D2FA
+	JSR TileMem_StepDown
 	TXA
 	STA (TileMem_Ptr),Y
 	RTS

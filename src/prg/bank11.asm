@@ -1723,16 +1723,16 @@ sub_11_AEA1:
 	LDA Objects_TimerHold+6,X
 	STA $05AD,X
 	RTS
-dat_11_AEAE:
+LevelGen_B11_Variable_Data1:
 	.byte $00, $00, $10, $F0, $00, $00, $20, $E0
-dat_11_AEB6:
+LevelGen_B11_Variable_Data2:
 	.byte $10, $F0, $00, $00, $20, $E0, $00, $00
-dat_11_AEBE:
+LevelGen_B11_Variable_Data3:
 	.byte $00, $FF, $00, $00, $00, $FF, $00
-dat_11_AEC5:
+LevelGen_B11_Variable_Data4:
 	.byte $00, $40, $41, $00, $01, $BB, $B4, $BC, $E8, $5F, $DF, $60, $80, $81, $C0, $C1
 	.byte $EE, $E5, $6A, $65, $63, $5E
-dat_11_AEDB:
+LevelGen_B11_Variable_Data5:
 	.byte $5D, $50, $E0, $C9, $66
 sub_11_AEE0:
 	STA Temp_00
@@ -1767,7 +1767,7 @@ LevelGen_B11_Variable:
 	STA Temp_00
 loc_11_AF16:
 	LDX Temp_00
-	JSR sub_11_AF7E
+	JSR LevelGen_B11_Variable_Sub1
 	LDA Temp_00
 	ASL A
 	TAX
@@ -1790,12 +1790,12 @@ loc_11_AF38:
 	CLC
 	ADC #$04
 	TAX
-	JSR sub_11_AF7E
+	JSR LevelGen_B11_Variable_Sub1
 	LDY Temp_02
 	LDA (TileMem_Ptr),Y
 	LDY #$16
 loc_11_AF49:
-	CMP dat_11_AEC5,Y
+	CMP LevelGen_B11_Variable_Data4,Y
 	BNE loc_11_AF51
 	JMP loc_11_AEE6
 loc_11_AF51:
@@ -1804,7 +1804,7 @@ loc_11_AF51:
 	LDX Temp_0C
 	LDY #$04
 loc_11_AF58:
-	CMP dat_11_AEDB,Y
+	CMP LevelGen_B11_Variable_Data5,Y
 	BEQ loc_11_AF6D
 	DEY
 	BNE loc_11_AF58
@@ -1827,17 +1827,17 @@ loc_11_AF78:
 	LDA Temp_00
 	STA $052D,X
 	RTS
-sub_11_AF7E:
+LevelGen_B11_Variable_Sub1:
 	LDA $0500,Y
 	CLC
-	ADC dat_11_AEAE,X
+	ADC LevelGen_B11_Variable_Data1,X
 	STA Temp_02
 	LDA Objects_Timer+7,Y
 	CLC
-	ADC dat_11_AEB6,X
+	ADC LevelGen_B11_Variable_Data2,X
 	STA Temp_03
 	LDA Objects_TimerHold+6,Y
-	ADC dat_11_AEBE,X
+	ADC LevelGen_B11_Variable_Data3,X
 	ASL A
 	TAX
 	LDA dat_62_8000,X

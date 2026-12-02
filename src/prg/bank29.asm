@@ -1494,7 +1494,7 @@ loc_29_CC5A:
 	DEY
 	BPL loc_29_CC5A
 loc_29_CC78:
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	JSR sub_62_923F
 	LDA $03FD
 	ASL A
@@ -1525,7 +1525,7 @@ loc_29_CCA8:
 	LDA #$40
 	STA Sound_RequestSFX
 loc_29_CCB8:
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	JSR sub_62_923F
 	LDA $04E2
 	BNE loc_29_CCB8

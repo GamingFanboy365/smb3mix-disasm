@@ -73,12 +73,12 @@ loc_15_A408:
 	LDY #$00
 loc_15_A40A:
 	LDA #$80
-	JSR sub_62_9588
-	JSR sub_62_9559
+	JSR TileMem_SetAllScreensLow
+	JSR TileMem_SetAllScreens
 	CPY #$F0
 	BNE loc_15_A40A
 	JMP loc_62_9644
-dat_15_A419:
+LevelGen_B15_Variable_Data24:
 	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69
 LevelGen_B15_Variable:
 	LDA Temp_0E
@@ -95,7 +95,7 @@ LevelGen_B15_Variable:
 	LSR A
 	LSR A
 	CLC
-	ADC dat_15_A419,X
+	ADC LevelGen_B15_Variable_Data24,X
 	TAX
 	DEX
 	TXA
@@ -211,11 +211,11 @@ loc_15_A505:
 	LDY TileMem_Offset
 	LDA #$D2
 	STA (TileMem_Ptr),Y
-	JSR sub_14_D2FA
+	JSR TileMem_StepDown
 loc_15_A516:
 	LDA #$D3
 	STA (TileMem_Ptr),Y
-	JSR sub_14_D2FA
+	JSR TileMem_StepDown
 	DEC Temp_02
 	BNE loc_15_A516
 	LDA #$D4
@@ -235,7 +235,7 @@ loc_15_A52C:
 loc_15_A537:
 	LDA Temp_04
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEX
 	BPL loc_15_A537
 	RTS

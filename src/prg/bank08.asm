@@ -817,7 +817,7 @@ loc_08_A6FB:
 	LDY #$02
 	LDA Player_XVel
 	BPL loc_08_A70A
-	JSR sub_00_DF3B
+	JSR Math_Negate
 	DEY
 loc_08_A70A:
 	BNE loc_08_A70D
@@ -1297,7 +1297,7 @@ loc_08_AA3B:
 loc_08_AA5E:
 	LDA Player_XVel
 	BPL loc_08_AA65
-	JSR sub_00_DF3B
+	JSR Math_Negate
 loc_08_AA65:
 	LSR A
 	LSR A
@@ -1556,7 +1556,7 @@ loc_08_AC1A:
 sub_08_AC1B:
 	LDA Player_XVel
 	BPL loc_08_AC22
-	JSR sub_00_DF3B
+	JSR Math_Negate
 loc_08_AC22:
 	LSR A
 	LSR A
@@ -1736,7 +1736,7 @@ loc_08_AD56:
 	LDA Player_XVel
 	BPL loc_08_AD69
 	LDY #$01
-	JSR sub_00_DF3B
+	JSR Math_Negate
 loc_08_AD69:
 	CMP #$18
 	BMI loc_08_AD73
@@ -2432,7 +2432,7 @@ loc_08_B2D0:
 	INY
 	STY $0563
 	LDA $79AA
-	JSR sub_00_DF3B
+	JSR Math_Negate
 	BPL loc_08_B2F2
 	LDA #$01
 loc_08_B2F2:
@@ -2985,14 +2985,14 @@ loc_08_B745:
 loc_08_B750:
 	LDY #$05
 loc_08_B752:
-	LDA $0443,Y
+	LDA ExtraObj_ID,Y
 	BEQ loc_08_B75D
 	DEY
 	BPL loc_08_B752
 	JMP loc_08_B767
 loc_08_B75D:
 	LDA #$16
-	STA $0443,Y
+	STA ExtraObj_ID,Y
 	LDA #$20
 	STA $06A4,Y
 loc_08_B767:
@@ -3254,7 +3254,7 @@ loc_08_B92B:
 	LDA Player_Y
 	CLC
 	ADC dat_08_B0F5,X
-	JSR sub_00_DF3B
+	JSR Math_Negate
 	AND #$0F
 	CLC
 	ADC Player_Y
@@ -3467,7 +3467,7 @@ loc_08_BA92:
 	LDA Player_YVel
 	BPL loc_08_BAA6
 	LDA $79AA
-	JSR sub_00_DF3B
+	JSR Math_Negate
 	BPL loc_08_BAA4
 	LDA #$00
 loc_08_BAA4:
@@ -3585,7 +3585,7 @@ loc_08_BB56:
 	LDY $0538
 	BEQ loc_08_BB65
 	BPL loc_08_BB61
-	JSR sub_00_DF3B
+	JSR Math_Negate
 loc_08_BB61:
 	CMP #$00
 	BMI loc_08_BBA3
@@ -3611,7 +3611,7 @@ loc_08_BB86:
 	ADC $0538
 	STA $0538
 	BPL loc_08_BB93
-	JSR sub_00_DF3B
+	JSR Math_Negate
 loc_08_BB93:
 	CMP #$40
 	BMI loc_08_BBA3

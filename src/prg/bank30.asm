@@ -3,7 +3,7 @@
 
 .segment "PRG30"
 
-sub_30_C000:
+Object_Run_Sub8:
 	LDA $ED
 	CMP #$04
 	BEQ loc_30_C00C
@@ -32,11 +32,11 @@ loc_30_C030:
 	LDA Objects_Frozen
 	PHA
 	INC Objects_Frozen
-	LDA #<sub_00_CBA1
+	LDA #<Object_Run_Sub1
 	STA FarCall_Target
-	LDA #>sub_00_CBA1
+	LDA #>Object_Run_Sub1
 	STA FarCall_Target+1
-	LDA #.bank(sub_00_CBA1)
+	LDA #.bank(Object_Run_Sub1)
 	JSR FarCall_MapC000
 	PLA
 	STA Objects_Frozen
@@ -64,25 +64,25 @@ loc_30_C060:
 	DEC Temp_00
 	BNE loc_30_C060
 loc_30_C070:
-	JSR sub_30_C0F2
-	LDA #<sub_00_D5B6
+	JSR Object_Run_Sub9
+	LDA #<Object_DeleteIfOffscreen
 	STA FarCall_Target
-	LDA #>sub_00_D5B6
+	LDA #>Object_DeleteIfOffscreen
 	STA FarCall_Target+1
-	LDA #.bank(sub_00_D5B6)
+	LDA #.bank(Object_DeleteIfOffscreen)
 	JMP FarCall_MapC000
 loc_30_C080:
-	LDA #<sub_00_D1A9
+	LDA #<Object_Run_Sub4
 	STA FarCall_Target
-	LDA #>sub_00_D1A9
+	LDA #>Object_Run_Sub4
 	STA FarCall_Target+1
-	LDA #.bank(sub_00_D1A9)
+	LDA #.bank(Object_Run_Sub4)
 	JSR FarCall_MapC000
-	LDA #<sub_00_CE22
+	LDA #<Object_Run_Sub3
 	STA FarCall_Target
-	LDA #>sub_00_CE22
+	LDA #>Object_Run_Sub3
 	STA FarCall_Target+1
-	LDA #.bank(sub_00_CE22)
+	LDA #.bank(Object_Run_Sub3)
 	JSR FarCall_MapC000
 	LDA a:$00D9,X
 	AND #$04
@@ -123,7 +123,7 @@ sub_30_C0C7:
 	STA $042D
 loc_30_C0F1:
 	RTS
-sub_30_C0F2:
+Object_Run_Sub9:
 	LDA #<sub_00_DA26
 	STA FarCall_Target
 	LDA #>sub_00_DA26
@@ -138,7 +138,7 @@ sub_30_C0F2:
 	BCS loc_30_C113
 	LDA Player_YVel
 	BMI loc_30_C112
-	JSR sub_30_C1A9
+	JSR Object_Run_Sub10
 	SEC
 loc_30_C112:
 	RTS
@@ -165,11 +165,11 @@ loc_30_C132:
 	CLC
 	RTS
 loc_30_C134:
-	LDA #<sub_00_DF19
+	LDA #<Object_PlayerDistX
 	STA FarCall_Target
-	LDA #>sub_00_DF19
+	LDA #>Object_PlayerDistX
 	STA FarCall_Target+1
-	LDA #.bank(sub_00_DF19)
+	LDA #.bank(Object_PlayerDistX)
 	JSR FarCall_MapC000
 	INY
 	LDA Pad_HeldNow
@@ -178,7 +178,7 @@ loc_30_C134:
 	CPY Temp_00
 	CLC
 	BNE loc_30_C153
-	LDA dat_30_C1A6,Y
+	LDA Object_Run_Data9,Y
 	STA Player_XVel
 	RTS
 loc_30_C153:
@@ -198,15 +198,15 @@ loc_30_C153:
 	STA Objects_TimerHold,X
 	LDA #$0C
 	STA $0545
-	LDA #<sub_00_DF19
+	LDA #<Object_PlayerDistX
 	STA FarCall_Target
-	LDA #>sub_00_DF19
+	LDA #>Object_PlayerDistX
 	STA FarCall_Target+1
-	LDA #.bank(sub_00_DF19)
+	LDA #.bank(Object_PlayerDistX)
 	JSR FarCall_MapC000
-	LDA dat_30_C1A3,Y
+	LDA Object_Run_Data7,Y
 	STA $EF
-	LDA dat_30_C1A5,Y
+	LDA Object_Run_Data8,Y
 	STA Objects_XVel,X
 	EOR Player_XVel
 	BMI loc_30_C1A2
@@ -215,17 +215,17 @@ loc_30_C153:
 	ASL Temp_00
 	ROR A
 	CLC
-	ADC dat_30_C1A5,Y
+	ADC Object_Run_Data8,Y
 	STA Objects_XVel,X
 loc_30_C1A2:
 	RTS
-dat_30_C1A3:
+Object_Run_Data7:
 	.byte $00, $40
-dat_30_C1A5:
+Object_Run_Data8:
 	.byte $D0
-dat_30_C1A6:
+Object_Run_Data9:
 	.byte $30, $04, $FC
-sub_30_C1A9:
+Object_Run_Sub10:
 	LDA #$1C
 	STA Temp_00
 	LDA Objects_ID,X
@@ -1211,7 +1211,7 @@ loc_30_C911:
 	STA Objects_Timer,X
 	LDA #$03
 	STA $0460,X
-	JSR sub_00_DF19
+	JSR Object_PlayerDistX
 	LDA dat_07_AE7D,Y
 	STA $065F,X
 	LDX Object_Slot
@@ -1731,7 +1731,7 @@ loc_30_CDAD:
 sub_30_CDC4:
 	LDY #$05
 loc_30_CDC6:
-	LDA $0443,Y
+	LDA ExtraObj_ID,Y
 	BEQ loc_30_CDD1
 	DEY
 	BPL loc_30_CDC6
@@ -1757,7 +1757,7 @@ sub_30_CDD7:
 	LDA $0522
 	STA $0450,Y
 	LDA #$16
-	STA $0443,Y
+	STA ExtraObj_ID,Y
 	LDA #$20
 	STA $06A4,Y
 	RTS
@@ -1779,12 +1779,12 @@ loc_30_CE20:
 	BNE loc_30_CE11
 	LDX #$07
 loc_30_CE25:
-	LDA $0443,X
+	LDA ExtraObj_ID,X
 	BEQ loc_30_CE34
 	LDA #$1F
 	STA $06A4,X
 	LDA #$16
-	STA $0443,X
+	STA ExtraObj_ID,X
 loc_30_CE34:
 	DEX
 	BNE loc_30_CE25
@@ -1817,7 +1817,7 @@ loc_30_CE34:
 	RTS
 	JSR sub_30_CDC4
 	LDA #$16
-	STA $0443,Y
+	STA ExtraObj_ID,Y
 	LDA Objects_X,X
 	STA $05B5,Y
 	LDA Objects_Y,X

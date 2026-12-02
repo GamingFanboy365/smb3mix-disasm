@@ -77,18 +77,18 @@ loc_16_A408:
 	LDY #$00
 loc_16_A40A:
 	LDA #$02
-	JSR sub_62_9588
-	JSR sub_62_9559
+	JSR TileMem_SetAllScreensLow
+	JSR TileMem_SetAllScreens
 	CPY #$10
 	BNE loc_16_A40A
 loc_16_A416:
 	LDA #$02
-	JSR sub_62_9588
-	JSR sub_62_9559
+	JSR TileMem_SetAllScreensLow
+	JSR TileMem_SetAllScreens
 	CPY #$F0
 	BNE loc_16_A416
 	JMP loc_62_9644
-dat_16_A425:
+LevelGen_B16_Variable_Data1:
 	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69
 LevelGen_B16_Variable:
 	LDA Temp_0E
@@ -105,7 +105,7 @@ LevelGen_B16_Variable:
 	LSR A
 	LSR A
 	CLC
-	ADC dat_16_A425,X
+	ADC LevelGen_B16_Variable_Data1,X
 	TAX
 	DEX
 	TXA

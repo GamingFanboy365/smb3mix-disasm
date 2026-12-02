@@ -17,7 +17,7 @@ loc_43_A020:
 loc_43_A028:
 	RTS
 sub_43_A029:
-	LDA $0443,X
+	LDA ExtraObj_ID,X
 	BEQ loc_43_A028
 	LDA $05DE
 	BEQ loc_43_A050
@@ -42,7 +42,7 @@ loc_43_A050:
 loc_43_A05C:
 	LDA #$00
 	STA $04B5,X
-	LDY $0443,X
+	LDY ExtraObj_ID,X
 	LDA dat_62_9FFF,Y
 	AND #$04
 	BNE loc_43_A0B5
@@ -71,7 +71,7 @@ loc_43_A081:
 	SBC $0535
 	STA Temp_0D
 	BEQ loc_43_A0D8
-	LDY $0443,X
+	LDY ExtraObj_ID,X
 	LDA dat_62_9FFF,Y
 	AND #$01
 	BEQ loc_43_A0B2
@@ -100,7 +100,7 @@ loc_43_A0B5:
 	STA Level_SpawnState,Y
 	JMP sub_43_A9F9
 loc_43_A0D8:
-	LDA $0443,X
+	LDA ExtraObj_ID,X
 	JSR JumpTable_Dispatch
 dat_43_A0DE:
 	.word loc_43_A028
@@ -396,7 +396,7 @@ loc_43_A322:
 	BNE loc_43_A347
 	INC $069C,X
 	JSR sub_43_A509
-	LDA $0443,X
+	LDA ExtraObj_ID,X
 	CMP #$13
 	BNE loc_43_A347
 	LDA $05BD,X
@@ -411,7 +411,7 @@ loc_43_A344:
 	INC $05BD,X
 loc_43_A347:
 	JSR sub_43_ACDD
-	LDA $0443,X
+	LDA ExtraObj_ID,X
 	CMP #$13
 	BNE loc_43_A391
 	LDA $06A4,X
@@ -1127,7 +1127,7 @@ loc_43_A8C1:
 	ROL A
 	AND #$01
 	STA Temp_00
-	LDA $0443,X
+	LDA ExtraObj_ID,X
 	CMP #$01
 	BEQ loc_43_A8DA
 	INC Temp_00
@@ -1168,7 +1168,7 @@ loc_43_A919:
 	CMP Temp_02
 	BEQ loc_43_A929
 	LDA $05C5,X
-	JSR sub_00_DF3B
+	JSR Math_Negate
 	STA $05C5,X
 	INC $058D,X
 loc_43_A929:
@@ -1183,7 +1183,7 @@ sub_43_A932:
 loc_43_A938:
 	STY Temp_01
 	LDA $05C5,X
-	LDY $0443,X
+	LDY ExtraObj_ID,X
 	CPY #$01
 	BEQ loc_43_A946
 	EOR #$80
@@ -1271,7 +1271,7 @@ loc_43_A9CD:
 	ORA $057D
 	ORA Temp_0D
 	BNE loc_43_AA23
-	LDA $0443,X
+	LDA ExtraObj_ID,X
 	CMP #$06
 	BNE loc_43_A9EF
 	LDA #$05
@@ -1285,7 +1285,7 @@ loc_43_A9EF:
 	SEC
 	RTS
 sub_43_A9F9:
-	LDY $0443,X
+	LDY ExtraObj_ID,X
 	LDA dat_62_9FFF,Y
 	AND #$04
 	BEQ loc_43_AA0E
@@ -1295,14 +1295,14 @@ sub_43_A9F9:
 	STA Level_SpawnState,Y
 loc_43_AA0E:
 	LDA #$00
-	STA $0443,X
+	STA ExtraObj_ID,X
 	RTS
 loc_43_AA14:
 	LDA #$08
 	STA $04F1
 loc_43_AA19:
 	LDA #$16
-	STA $0443,X
+	STA ExtraObj_ID,X
 	LDA #$1F
 	STA $06A4,X
 loc_43_AA23:
@@ -1544,7 +1544,7 @@ loc_43_ABE2:
 	LDA Objects_Frozen
 	BNE loc_43_AC1D
 	INC $069C,X
-	LDA $0443,X
+	LDA ExtraObj_ID,X
 	CMP #$05
 	BEQ loc_43_AC17
 	CMP #$12
@@ -1556,7 +1556,7 @@ loc_43_ABE2:
 	INC $05BD,X
 	INC $05BD,X
 loc_43_AC04:
-	LDA $0443,X
+	LDA ExtraObj_ID,X
 	CMP #$0C
 	BNE loc_43_AC0E
 	JSR sub_43_AD6B
@@ -1571,7 +1571,7 @@ loc_43_AC1D:
 	JSR sub_43_ACDD
 	BNE loc_43_AC8E
 	JSR sub_43_A653
-	LDA $0443,X
+	LDA ExtraObj_ID,X
 	CMP #$12
 	BNE loc_43_AC51
 	LDA $055B
@@ -1683,7 +1683,7 @@ loc_43_ACE9:
 	BNE loc_43_AD16
 	JSR sub_00_D904
 	BNE loc_43_AD16
-	LDA $0443,X
+	LDA ExtraObj_ID,X
 	CMP #$04
 	BEQ loc_43_AD16
 	CMP #$05
@@ -1804,7 +1804,7 @@ sub_43_AD6B:
 	BCC loc_43_ADFF
 	CMP $7CE7,Y
 	BCC loc_43_ADEA
-	LDA $0443,X
+	LDA ExtraObj_ID,X
 	CMP #$0C
 	BEQ loc_43_ADCE
 	SEC
@@ -1825,7 +1825,7 @@ loc_43_ADE4:
 loc_43_ADE9:
 	RTS
 loc_43_ADEA:
-	LDA $0443,X
+	LDA ExtraObj_ID,X
 	CMP #$19
 	BEQ loc_43_ADE9
 	CMP #$0C
@@ -1837,7 +1837,7 @@ loc_43_ADEA:
 	BCC loc_43_ADE4
 	RTS
 loc_43_ADFF:
-	LDA $0443,X
+	LDA ExtraObj_ID,X
 	CMP #$14
 	CLC
 	BNE loc_43_AE1B

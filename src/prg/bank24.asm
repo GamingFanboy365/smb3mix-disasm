@@ -3,7 +3,7 @@
 
 .segment "PRG24"
 
-sub_24_A000:
+Objects_UpdateAll_Sub4:
 	LDA $05DD
 	LSR A
 	BNE loc_24_A03A
@@ -35,11 +35,11 @@ loc_24_A03A:
 	STA $0544
 	LDA a:Objects_Frozen
 	BNE loc_24_A04A
-	JSR sub_24_A493
-	JSR sub_24_A04D
+	JSR Objects_UpdateAll_Sub6
+	JSR Objects_UpdateAll_Sub5
 loc_24_A04A:
 	JMP loc_24_A38E
-sub_24_A04D:
+Objects_UpdateAll_Sub5:
 	LDA #$5E
 	STA CHRBank_Regs+1
 	LDA Objects_Var2
@@ -48,7 +48,7 @@ dat_24_A057:
 	.word loc_24_A0A7
 	.word loc_24_A20A
 	.word loc_24_A261
-dat_24_A05D:
+Objects_UpdateAll_Data3:
 	.byte $94
 	.res 20, $90
 	.byte $96, $92
@@ -56,7 +56,7 @@ dat_24_A05D:
 	.byte $93, $95
 	.res 20, $91
 	.byte $97
-dat_24_A09F:
+Objects_UpdateAll_Data4:
 	.byte $00, $16, $16, $16, $16, $16, $16, $2C
 loc_24_A0A7:
 	LDA Objects_Timer
@@ -79,10 +79,10 @@ loc_24_A0CD:
 	STA $0303,X
 	STA Temp_00
 	LDY $070D
-	LDA dat_24_A09F,Y
+	LDA Objects_UpdateAll_Data4,Y
 	TAY
 loc_24_A0DB:
-	LDA dat_24_A05D,Y
+	LDA Objects_UpdateAll_Data3,Y
 	STA $0304,X
 	INY
 	INX
@@ -113,7 +113,7 @@ loc_24_A105:
 	INC Objects_Var2
 loc_24_A119:
 	RTS
-dat_24_A11A:
+Objects_UpdateAll_Data5:
 	.byte $BE, $D7, $9A, $D8, $CD, $AB, $CC, $FE, $CD, $D4, $CB, $CB, $D8, $D1, $DB, $D4
 	.byte $EA, $FE, $FE, $FE, $C3, $D7, $D4, $FE, $BA, $D8, $DD, $D6, $FE, $D7, $D0, $CC
 	.byte $FE, $D1, $D4, $D4, $DD, $FE, $FE, $FE, $CD, $CB, $D0, $DD, $CC, $D5, $DE, $CB
@@ -131,7 +131,7 @@ loc_24_A20A:
 	LDA Objects_Timer
 	BNE loc_24_A260
 	LDY $070D
-	LDA dat_24_A11A,Y
+	LDA Objects_UpdateAll_Data5,Y
 	LDY $0300
 	STA $0304,Y
 	LDA $070B
@@ -179,61 +179,61 @@ loc_24_A26B:
 	INC a:$0014
 loc_24_A273:
 	RTS
-dat_24_A274:
+Objects_UpdateAll_Data6:
 	.byte $27, $27, $27, $26, $26, $26, $27
-dat_24_A27B:
+Objects_UpdateAll_Data7:
 	.byte $02, $02, $03, $02, $02, $02, $02
-dat_24_A282:
+Objects_UpdateAll_Data8:
 	.byte $06, $02, $05, $06, $06, $02, $04
-dat_24_A289:
+Objects_UpdateAll_Data9:
 	.byte $00, $00, $22, $22, $2B, $25, $1B, $1B, $14, $14, $11, $11, $0C, $07
-dat_24_A297:
+Objects_UpdateAll_Data10:
 	.byte $09, $10, $10, $10, $20, $20, $20, $02, $10, $10, $20, $20, $03, $10, $10, $20
 	.byte $20, $00, $16, $16, $EA, $F0, $F0, $F0, $00, $00, $00, $0B, $10, $10, $10, $20
 	.byte $20, $20, $00, $00, $00, $0D, $10, $10, $20, $20, $20, $0E, $10, $10, $20, $20
 	.byte $20
-dat_24_A2C8:
+Objects_UpdateAll_Data11:
 	.byte $D7, $CC, $D4, $DC, $CC, $D4, $DC, $CC, $C8, $D0, $C8, $D0, $CC, $C8, $D0, $C8
 	.byte $D0, $C8, $C8, $D0, $D4, $D0, $D8, $E0, $D0, $D8, $E0, $D2, $D0, $D8, $E0, $D0
 	.byte $D8, $E0, $CC, $C8, $D0, $D3, $D0, $D8, $D0, $D8, $E0, $D1, $D0, $D8, $D0, $D8
 	.byte $E0
-dat_24_A2F9:
+Objects_UpdateAll_Data12:
 	.byte $06, $00, $30, $32, $39, $34, $2A, $24, $18, $1E, $14, $16, $10, $0C
-dat_24_A307:
+Objects_UpdateAll_Data13:
 	.byte $E1, $E3, $E5, $E7, $E9, $EB, $E1, $ED, $E5, $E7, $EF, $EB, $F1, $F3, $F5, $F7
 	.byte $F9, $D5, $FD, $FF, $C1, $C3, $C5, $C7, $DB, $DD, $DF, $E1, $E3, $E5, $DB, $E7
 	.byte $E9, $E1, $EB, $ED, $D5, $CB, $CD, $D7, $D9, $D3, $C9, $CB, $CD, $CF, $D1, $D3
 	.byte $D9, $DB, $DD, $DF, $CB, $CD, $CF, $D1, $D3, $C1, $C3, $C5, $C7, $C9
-dat_24_A345:
+Objects_UpdateAll_Data14:
 	.byte $06, $04, $0A, $09, $09, $02, $04, $06
-dat_24_A34D:
+Objects_UpdateAll_Data15:
 	.byte $FB, $FD, $FD, $FB, $FD, $FD, $FB, $FB
-dat_24_A355:
+Objects_UpdateAll_Data16:
 	.byte $03, $03, $83, $83, $C3, $43, $03, $03
-dat_24_A35D:
+Objects_UpdateAll_Data17:
 	.byte $30, $40, $50, $60
-dat_24_A361:
+Objects_UpdateAll_Data18:
 	.byte $80, $00, $01, $B8, $80, $00, $01, $B0, $80, $00, $01, $A8, $70, $00, $01, $B8
 	.byte $70, $00, $01, $B0, $70, $00, $01, $A8
-dat_24_A379:
+Objects_UpdateAll_Data19:
 	.byte $A1, $A3, $A5, $A7, $A9, $AB, $B9, $BB, $71, $BD, $BF, $71, $AD, $AF, $B1, $B3
 	.byte $B5, $B7
-dat_24_A38B:
+Objects_UpdateAll_Data20:
 	.byte $00, $06, $0C
 loc_24_A38E:
 	LDA #$2A
 	STA CHRBank_Regs+4
 	LDY #$17
 loc_24_A395:
-	LDA dat_24_A361,Y
+	LDA Objects_UpdateAll_Data18,Y
 	STA Sprite_RAM+64,Y
 	DEY
 	BPL loc_24_A395
 	LDY Objects_Frame
-	LDX dat_24_A38B,Y
+	LDX Objects_UpdateAll_Data20,Y
 	LDY #$14
 loc_24_A3A6:
-	LDA dat_24_A379,X
+	LDA Objects_UpdateAll_Data19,X
 	STA Sprite_RAM+65,Y
 	INX
 	DEY
@@ -242,13 +242,13 @@ loc_24_A3A6:
 	DEY
 	BPL loc_24_A3A6
 	LDY World_Current
-	LDA dat_24_A274,Y
+	LDA Objects_UpdateAll_Data6,Y
 	STA CHRBank_Regs+5
 	LDA $0774
 	STA Temp_00
-	LDA dat_24_A27B,Y
+	LDA Objects_UpdateAll_Data7,Y
 	STA Temp_01
-	LDA dat_24_A282,Y
+	LDA Objects_UpdateAll_Data8,Y
 	STA Temp_03
 	STA Temp_04
 	TYA
@@ -256,16 +256,16 @@ loc_24_A3A6:
 	ORA $0406
 	PHA
 	TAY
-	LDX dat_24_A289,Y
+	LDX Objects_UpdateAll_Data9,Y
 	LDY #$60
 loc_24_A3D9:
 	LDA Temp_00
 	CLC
-	ADC dat_24_A297,X
+	ADC Objects_UpdateAll_Data10,X
 	STA Sprite_RAM,Y
 	LDA Temp_01
 	STA Sprite_RAM+2,Y
-	LDA dat_24_A2C8,X
+	LDA Objects_UpdateAll_Data11,X
 	STA Sprite_RAM+3,Y
 	INX
 	INY
@@ -276,10 +276,10 @@ loc_24_A3D9:
 	BPL loc_24_A3D9
 	PLA
 	TAY
-	LDX dat_24_A2F9,Y
+	LDX Objects_UpdateAll_Data12,Y
 	LDY #$64
 loc_24_A3FD:
-	LDA dat_24_A307,X
+	LDA Objects_UpdateAll_Data13,X
 	STA Sprite_RAM+1,Y
 	INX
 	INY
@@ -324,7 +324,7 @@ loc_24_A44C:
 	LDA Temp_02
 	CMP #$20
 	BCC loc_24_A457
-	CMP dat_24_A35D,X
+	CMP Objects_UpdateAll_Data17,X
 	BCC loc_24_A46F
 loc_24_A457:
 	LDA Temp_02
@@ -351,15 +351,15 @@ loc_24_A47B:
 	LDY $D9
 	LDA Temp_00
 	CLC
-	ADC dat_24_A345,Y
+	ADC Objects_UpdateAll_Data14,Y
 	STA Sprite_RAM+96
-	LDA dat_24_A34D,Y
+	LDA Objects_UpdateAll_Data15,Y
 	STA Sprite_RAM+97
-	LDA dat_24_A355,Y
+	LDA Objects_UpdateAll_Data16,Y
 	STA Sprite_RAM+98
 loc_24_A492:
 	RTS
-sub_24_A493:
+Objects_UpdateAll_Sub6:
 	LDA Frame_Counter
 	AND #$07
 	BNE loc_24_A4A3
@@ -378,9 +378,9 @@ dat_24_A4A9:
 	.word loc_24_A522
 	.word loc_24_A4C7
 	.word sub_24_A512
-dat_24_A4B7:
+Objects_UpdateAll_Data21:
 	.byte $01, $01, $01, $00, $00, $00, $00, $01
-dat_24_A4BF:
+Objects_UpdateAll_Data22:
 	.byte $00, $01, $02, $03, $04, $05, $00, $01
 loc_24_A4C7:
 	LDA Frame_Counter
@@ -389,16 +389,16 @@ loc_24_A4C7:
 	LSR A
 	AND #$07
 	TAY
-	LDA dat_24_A4B7,Y
+	LDA Objects_UpdateAll_Data21,Y
 	STA $0406
-	LDA dat_24_A4BF,Y
+	LDA Objects_UpdateAll_Data22,Y
 	STA $D9
 	RTS
-dat_24_A4DB:
+Objects_UpdateAll_Data23:
 	.byte $01
-dat_24_A4DC:
+Objects_UpdateAll_Data24:
 	.byte $FF, $01
-dat_24_A4DE:
+Objects_UpdateAll_Data25:
 	.byte $70, $68
 loc_24_A4E0:
 	JSR sub_24_A512
@@ -414,21 +414,21 @@ loc_24_A4EE:
 	LDY Objects_Var1
 	LDA $0774
 	CLC
-	ADC dat_24_A4DB,Y
+	ADC Objects_UpdateAll_Data23,Y
 	STA $0774
-	CMP dat_24_A4DE,Y
+	CMP Objects_UpdateAll_Data25,Y
 	BNE loc_24_A50A
 	TYA
 	EOR #$01
 	STA Objects_Var1
 loc_24_A50A:
 	RTS
-dat_24_A50B:
+Objects_UpdateAll_Data26:
 	.byte $24, $08, $28, $28, $10, $00, $10
 sub_24_A512:
 	LDY World_Current
 	LDA Frame_Counter
-	AND dat_24_A50B,Y
+	AND Objects_UpdateAll_Data26,Y
 	BEQ loc_24_A51E
 	LDA #$01
 loc_24_A51E:
@@ -442,7 +442,7 @@ loc_24_A522:
 	BNE loc_24_A536
 	LDA $0774
 	CLC
-	ADC dat_24_A4DC,Y
+	ADC Objects_UpdateAll_Data24,Y
 	STA $0774
 loc_24_A536:
 	RTS
@@ -488,7 +488,7 @@ loc_24_A55C:
 	STA PPUSCROLL
 	STA MMC3_IRQ_DISABLE
 	JMP loc_63_F8A9
-sub_24_A58A:
+TitleScreen_Sub3:
 	LDY #$00
 	LDA ($69),Y
 	BNE loc_24_A591
@@ -535,7 +535,7 @@ loc_24_A5BC:
 	LDA $6A
 	ADC #$00
 	STA $6A
-	JMP sub_24_A58A
+	JMP TitleScreen_Sub3
 TitleScreen:
 	JSR sub_63_FD4A
 	JSR sub_63_FD6F
@@ -569,7 +569,7 @@ loc_24_A5ED:
 	STA $69
 	LDA PPUStrings+1,Y
 	STA $6A
-	JSR sub_24_A58A
+	JSR TitleScreen_Sub3
 	LDA #$00
 	STA PPUADDR
 	STA PPUADDR
@@ -593,7 +593,7 @@ loc_24_A63A:
 	STA $16
 loc_24_A64C:
 	JSR sub_24_A537
-	JSR sub_24_A66D
+	JSR TitleScreen_Sub4
 	LDA Title_State
 	CMP #$0B
 	BNE loc_24_A64C
@@ -608,7 +608,7 @@ loc_24_A65C:
 	STA $795C
 	STA $7966
 	RTS
-sub_24_A66D:
+TitleScreen_Sub4:
 	LDA #$00
 	STA Objects_Y+7
 	STA Player_ScreenX
@@ -650,14 +650,14 @@ loc_24_A6A9:
 	STA $69
 	LDA PPUStrings+1,Y
 	STA $6A
-	JSR sub_24_A58A
+	JSR TitleScreen_Sub3
 	DEC Objects_ScreenX+1
 	LDA Objects_ScreenX+1
 	CMP #$08
 	BCS loc_24_A6A9
 	LDA #$18
 	STA $16
-	JSR sub_24_B41E
+	JSR TitleScreen_Sub12
 	LDA #$03
 	STA Objects_ScreenX+1
 	INC Title_State
@@ -722,14 +722,14 @@ loc_24_A72D:
 	STA $69
 	LDA PPUStrings+1,Y
 	STA $6A
-	JSR sub_24_A58A
+	JSR TitleScreen_Sub3
 	DEC Objects_ScreenX+1
 	LDA Objects_ScreenX+1
 	CMP #$2A
 	BCS loc_24_A72D
 	LDA #$1E
 	STA $16
-	JSR sub_24_B41E
+	JSR TitleScreen_Sub12
 	LDA #$00
 	STA CHRBank_Regs
 	LDA #$02
@@ -768,7 +768,7 @@ loc_24_A78D:
 	LDA #$04
 	STA Objects_Y+4
 	LDY Objects_ScreenX+3
-	LDA dat_24_A871,Y
+	LDA TitleScreen_Data2,Y
 	STA $0304
 	LDA #$3F
 	STA $0301
@@ -784,12 +784,12 @@ loc_24_A78D:
 	STA Objects_ScreenX+3
 loc_24_A7B9:
 	RTS
-sub_24_A7BA:
+TitleScreen_Sub5:
 	LDX #$00
 loc_24_A7BC:
-	LDA dat_24_A87C,X
+	LDA TitleScreen_Data3+3,X
 	STA Objects_Var1+2,X
-	LDA dat_24_A879,X
+	LDA TitleScreen_Data3,X
 	STA Objects_XHi+5,X
 	LDA #$A2
 	STA $7E,X
@@ -816,16 +816,16 @@ loc_24_A7E8:
 	CPX #$03
 	BCC loc_24_A7BC
 	RTS
-dat_24_A7F1:
+TitleScreen_Data1:
 	.byte $50, $78, $A0
-sub_24_A7F4:
+TitleScreen_Sub6:
 	LDA #$04
 	STA Temp_07
 	LDA #$00
 	STA Temp_01
 	LDX #$02
 loc_24_A7FE:
-	LDA dat_24_A87C,X
+	LDA TitleScreen_Data3+3,X
 	STA Objects_Var1+2,X
 	LDA #$01
 	STA a:$0099,X
@@ -835,7 +835,7 @@ loc_24_A7FE:
 	STA Player_X,X
 	LDA Objects_Var2+5,X
 	BEQ loc_24_A835
-	JSR sub_24_AD41
+	JSR TitleScreen_Sub11
 	LDA Objects_Var2+5,X
 	CLC
 	ADC #$07
@@ -859,7 +859,7 @@ loc_24_A835:
 	LDA #$F0
 	BNE loc_24_A843
 loc_24_A840:
-	LDA dat_24_A7F1,X
+	LDA TitleScreen_Data1,X
 loc_24_A843:
 	CMP Objects_XHi+5,X
 	BEQ loc_24_A862
@@ -888,21 +888,20 @@ loc_24_A866:
 	BPL loc_24_A7FE
 	LDA Temp_01
 	RTS
-dat_24_A871:
+TitleScreen_Data2:
 	.byte $27, $17, $07, $17, $27, $37, $37, $27
-dat_24_A879:
+TitleScreen_Data3:
 	.byte $C0, $80, $40
-dat_24_A87C:
 	.byte $00, $18, $30
 ; Button code on the title screen (Up Up Down Down Left Right Left Right B A, $FF ends it): sets Debug_Unlocked to $80. Holding A after that leads to the debug menu.
 Title_DebugCode:
 	.byte $08, $08, $04, $04, $02, $01, $02, $01, $40, $80, $FF
-sub_24_A88A:
-	JSR sub_24_A7BA
+TitleScreen_Sub7:
+	JSR TitleScreen_Sub5
 	INC Objects_Y
 	JMP loc_24_A78D
 loc_24_A892:
-	JSR sub_24_A88A
+	JSR TitleScreen_Sub7
 	LDA Pad_PressedNow
 	AND #$10
 	BEQ loc_24_A89D
@@ -935,7 +934,7 @@ loc_24_A8B6:
 loc_24_A8D3:
 	RTS
 loc_24_A8D4:
-	JSR sub_24_A88A
+	JSR TitleScreen_Sub7
 	LDA a:Objects_Y+3
 	JSR JumpTable_Dispatch
 dat_24_A8DD:
@@ -944,7 +943,7 @@ dat_24_A8DD:
 	.word loc_24_A913
 	.word loc_24_A913
 	.word loc_24_A949
-dat_24_A8E7:
+TitleScreen_Data4:
 	.byte $20, $FC, $FC, $FC, $FC, $FC, $FC, $FC, $FC, $FC, $12, $00, $15, $04, $FC, $FF
 	.byte $FC, $04, $0C, $0F, $13, $18, $FC, $FC, $FC, $FC, $FC, $FC, $FC, $FC, $FC, $FC
 	.byte $FC, $00
@@ -967,7 +966,7 @@ loc_24_A913:
 	STA $0302
 	LDY #$21
 loc_24_A926:
-	LDA dat_24_A8E7,Y
+	LDA TitleScreen_Data4,Y
 	STA $0303,Y
 	DEY
 	BPL loc_24_A926
@@ -975,7 +974,7 @@ loc_24_A926:
 	CLC
 	ADC #$1A
 	STA $0312
-	JSR sub_24_A94C
+	JSR TitleScreen_Sub8
 	LDA #$22
 	STA $0300
 	LDA #$57
@@ -986,7 +985,7 @@ loc_24_A926:
 loc_24_A949:
 	INC Title_State
 	RTS
-sub_24_A94C:
+TitleScreen_Sub8:
 	LDA Objects_Y+3
 	SEC
 	SBC #$01
@@ -1038,9 +1037,9 @@ loc_24_A99D:
 	INY
 	STA (Temp_00),Y
 	RTS
-dat_24_A9A7:
+TitleScreen_Data5:
 	.byte $00, $00, $00
-dat_24_A9AA:
+TitleScreen_Data6:
 	.byte $01, $0A, $64, $0F, $42, $3F
 loc_24_A9B0:
 	LDY #$00
@@ -1048,10 +1047,10 @@ loc_24_A9B0:
 loc_24_A9B4:
 	LDA Temp_00
 	SEC
-	SBC dat_24_A9AA,X
+	SBC TitleScreen_Data6,X
 	STA Temp_00
 	LDA Temp_01
-	SBC dat_24_A9A7,X
+	SBC TitleScreen_Data5,X
 	STA Temp_01
 	BCC loc_24_A9CB
 	INC $0683
@@ -1059,10 +1058,10 @@ loc_24_A9B4:
 loc_24_A9CB:
 	LDA Temp_00
 	CLC
-	ADC dat_24_A9AA,X
+	ADC TitleScreen_Data6,X
 	STA Temp_00
 	LDA Temp_01
-	ADC dat_24_A9A7,X
+	ADC TitleScreen_Data5,X
 	STA Temp_01
 	LDA $0683
 	CLC
@@ -1088,7 +1087,7 @@ loc_24_A9ED:
 	STA Sprite_RAM+254
 	LDA #$3E
 	STA Sprite_RAM+255
-	JSR sub_24_A88A
+	JSR TitleScreen_Sub7
 	LDA Pad_PressedNow
 	AND #$0C
 	BEQ loc_24_AA2E
@@ -1098,7 +1097,7 @@ loc_24_A9ED:
 	TAY
 	LDA $7DD9
 	CLC
-	ADC dat_24_ACA1,Y
+	ADC TitleScreen_Data8,Y
 	BPL loc_24_AA20
 	LDA #$02
 loc_24_AA20:
@@ -1142,9 +1141,9 @@ loc_24_AA67:
 	INC Title_State
 loc_24_AA69:
 	RTS
-dat_24_AA6A:
+TitleScreen_Data7:
 	.byte $07, $04, $0C, $0F, $13, $18, $FC, $FC, $00
-sub_24_AA73:
+TitleScreen_Sub9:
 	LDA $7DD9
 	ASL A
 	TAY
@@ -1161,7 +1160,7 @@ sub_24_AA73:
 	ORA (Temp_00),Y
 	RTS
 loc_24_AA8F:
-	JSR sub_24_AA73
+	JSR TitleScreen_Sub9
 	BNE loc_24_AA95
 	RTS
 loc_24_AA95:
@@ -1185,7 +1184,7 @@ loc_24_AA99:
 	STA $0302
 	LDY #$08
 loc_24_AAB8:
-	LDA dat_24_AA6A,Y
+	LDA TitleScreen_Data7,Y
 	STA $0303,Y
 	DEY
 	BPL loc_24_AAB8
@@ -1195,7 +1194,7 @@ loc_24_AAB8:
 loc_24_AAC8:
 	LDA $7C29
 	BNE loc_24_AB29
-	JSR sub_24_AA73
+	JSR TitleScreen_Sub9
 	BEQ loc_24_AB29
 	LDY #$00
 	LDA (Temp_00),Y
@@ -1261,17 +1260,17 @@ loc_24_AB29:
 loc_24_AB41:
 	RTS
 loc_24_AB42:
-	JSR sub_24_A7F4
+	JSR TitleScreen_Sub6
 	BNE loc_24_AB41
 	LDA #$58
 	STA $5E
 	INC Title_State
 loc_24_AB4D:
-	JSR sub_24_A7F4
+	JSR TitleScreen_Sub6
 	LDX $072C
 	LDA a:Objects_ScreenX
-	AND dat_24_ACA5,X
-	CMP dat_24_ACA5,X
+	AND TitleScreen_Data9,X
+	CMP TitleScreen_Data9,X
 	BNE loc_24_AB99
 	LDA Temp_01
 	BNE loc_24_AB99
@@ -1371,7 +1370,7 @@ loc_24_AC0B:
 	CLC
 	ADC Temp_02
 	STA Temp_01
-	JSR sub_24_AC90
+	JSR TitleScreen_Sub10
 	LDA $072C
 	BEQ loc_24_AC40
 	TXA
@@ -1388,7 +1387,7 @@ loc_24_AC0B:
 	CLC
 	ADC Temp_02
 	STA Temp_01
-	JSR sub_24_AC90
+	JSR TitleScreen_Sub10
 loc_24_AC40:
 	LDA Temp_01
 	STA Player_Character,X
@@ -1412,7 +1411,7 @@ loc_24_AC4A:
 	LDX Temp_00
 	LDA Player_Character,X
 	TAX
-	LDA dat_24_A7F1,X
+	LDA TitleScreen_Data1,X
 	STA Sprite_RAM+3,Y
 	CLC
 	ADC #$08
@@ -1431,7 +1430,7 @@ loc_24_AC7B:
 	JMP loc_24_ABD8
 loc_24_AC8F:
 	RTS
-sub_24_AC90:
+TitleScreen_Sub10:
 	LDA Temp_01
 	BPL loc_24_AC98
 	LDA #$02
@@ -1444,11 +1443,10 @@ loc_24_AC9E:
 	STA Temp_01
 dat_24_ACA0:
 	RTS
-dat_24_ACA1:
+TitleScreen_Data8:
 	.byte $01, $FF, $40, $80
-dat_24_ACA5:
+TitleScreen_Data9:
 	.byte $40, $C0
-dat_24_ACA7:
 	.byte $00, $06, $0C, $12, $18, $1E, $24, $2A, $30
 dat_24_ACB0:
 	.byte $01, $03, $F1
@@ -1493,7 +1491,7 @@ loc_24_AD29:
 	ADC Temp_0C
 	STA Player_XHi,X
 	RTS
-sub_24_AD41:
+TitleScreen_Sub11:
 	LDA Objects_Var2+5,X
 	BMI sub_24_AD4D
 	CMP #$40
@@ -1550,7 +1548,7 @@ loc_24_AD96:
 	LDA Objects_Var1+5,X
 	STA Temp_0C
 	LDY Objects_X+5,X
-	LDA dat_24_ACA7,Y
+	LDA TitleScreen_Data9+2,Y
 	STA Temp_00
 	LDA Objects_Var1+2,X
 	PHA
@@ -1792,6 +1790,7 @@ dat_24_B117:
 	.byte $E9, $FE, $F3, $BC, $D8, $88, $00, $D1, $8C, $FE, $C2, $DE, $CE, $CD, $D7, $D1
 	.byte $D8, $CB, $D3, $FE, $F2, $F0, $F1, $F4, $FF
 Ending_TextOffsets:
+Ending_TextPointer_Data1 = * + 1
 	.word Ending_Text - Ending_Text
 	.word dat_24_AF63 - Ending_Text
 	.word dat_24_AFAA - Ending_Text
@@ -1898,7 +1897,7 @@ loc_24_B2BE:
 	LDA #$0F
 	STA Music_Request
 loc_24_B2CD:
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	JSR sub_62_923F
 	JSR sub_62_8D68
 	JSR Ending_TextPointer
@@ -1929,7 +1928,7 @@ loc_24_B300:
 	STA FarCall_Target+1
 	LDA #.bank(sub_26_ABF2)
 	JSR FarCall_MapA000
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	LDA $0787
 	CMP #$09
 	BCC loc_24_B31D
@@ -1955,7 +1954,7 @@ loc_24_B32F:
 	ADC Ending_TextOffsets,Y
 	STA Temp_00
 	LDA #>Ending_Text
-	ADC Ending_TextOffsets+1,Y
+	ADC Ending_TextPointer_Data1,Y
 	STA Temp_01
 loc_24_B346:
 	LDY $05F0
@@ -2031,7 +2030,7 @@ loc_24_B3B6:
 	ASL A
 	STA Objects_Var2+5,X
 loc_24_B3CE:
-	LDA dat_24_A87C,X
+	LDA TitleScreen_Data3+3,X
 	STA Objects_Var1+2,X
 	LDA dat_24_B3AD,X
 	STA Objects_XHi+5,X
@@ -2073,7 +2072,7 @@ loc_24_B415:
 	CPX #$03
 	BCC loc_24_B3B6
 	RTS
-sub_24_B41E:
+TitleScreen_Sub12:
 	LDA Music_Current
 	BNE loc_24_B428
 	LDA #$E0
@@ -2109,22 +2108,22 @@ loc_24_B45A:
 	STA $69
 	LDA PPUStrings+1,Y
 	STA $6A
-	JSR sub_24_A58A
+	JSR TitleScreen_Sub3
 	DEC Objects_ScreenX+1
 	LDA Objects_ScreenX+1
 	CMP #$4E
 	BCS loc_24_B45A
 	INC Title_State
 	RTS
-dat_24_B476:
+TitleScreen_Data10:
 	.byte $10, $38, $48, $50, $78, $88, $98
-dat_24_B47D:
+TitleScreen_Data11:
 	.byte $01, $FF
-dat_24_B47F:
+TitleScreen_Data12:
 	.byte $1A, $1B, $1C, $1D, $1E, $1F, $20, $21, $22, $23, $00, $01, $02, $03, $04, $05
-dat_24_B48F:
+TitleScreen_Data13:
 	.byte $01, $FF
-dat_24_B491:
+TitleScreen_Data14:
 	.byte $01, $02, $04, $08, $10, $20, $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A
 	.byte $0B, $0C, $0D, $0E, $0F, $10, $20, $30, $40, $50, $60, $70, $80, $90, $A0, $B0
 	.byte $C0, $D0, $E0, $F0, $14, $1C, $24, $2C, $34, $3C, $44, $4C, $54, $5C, $64, $6C
@@ -2133,7 +2132,7 @@ dat_24_B491:
 	.byte $04, $08, $10, $80
 loc_24_B4E5:
 	LDY DebugMenu_Cursor
-	LDA dat_24_B476,Y
+	LDA TitleScreen_Data10,Y
 	STA Sprite_RAM
 	LDA #$F9
 	STA Sprite_RAM+1
@@ -2150,7 +2149,7 @@ loc_24_B4E5:
 	TAY
 	LDA DebugMenu_Cursor
 	CLC
-	ADC dat_24_B47D,Y
+	ADC TitleScreen_Data11,Y
 	BPL loc_24_B510
 	LDA #$00
 loc_24_B510:
@@ -2160,7 +2159,7 @@ loc_24_B510:
 loc_24_B516:
 	STA DebugMenu_Cursor
 loc_24_B518:
-	JSR sub_24_B593
+	JSR TitleScreen_Sub15
 	LDA DebugMenu_Cursor
 	JSR JumpTable_Dispatch
 dat_24_B520:
@@ -2171,7 +2170,7 @@ dat_24_B520:
 	.word loc_24_B6F0
 	.word loc_24_B757
 	.word loc_24_B826
-sub_24_B52E:
+TitleScreen_Sub13:
 	PHA
 	PHA
 	LDY $0300
@@ -2188,12 +2187,12 @@ sub_24_B52E:
 	LSR A
 	LSR A
 	TAX
-	LDA dat_24_B47F,X
+	LDA TitleScreen_Data12,X
 	STA $0304,Y
 	PLA
 	AND #$0F
 	TAX
-	LDA dat_24_B47F,X
+	LDA TitleScreen_Data12,X
 	STA $0305,Y
 	LDA #$00
 	STA $0306,Y
@@ -2202,7 +2201,7 @@ sub_24_B52E:
 	ADC #$05
 	STA $0300
 	RTS
-sub_24_B567:
+TitleScreen_Sub14:
 	PHA
 	LDY $0300
 	LDA Temp_00
@@ -2220,15 +2219,15 @@ sub_24_B567:
 	ADC #$04
 	STA $0300
 	RTS
-dat_24_B58B:
+TitleScreen_Data15:
 	.byte $82, $86, $8B, $90, $94, $98, $9C, $00
-sub_24_B593:
+TitleScreen_Sub15:
 	LDA Frame_Counter
 	AND #$07
 	TAY
 	LDA #$20
 	STA Temp_09
-	LDA dat_24_B58B,Y
+	LDA TitleScreen_Data15,Y
 	STA Temp_0A
 	TYA
 	JSR JumpTable_Dispatch
@@ -2246,7 +2245,7 @@ loc_24_B5B5:
 	STY Temp_00
 	LDY Temp_0A
 	STY Temp_01
-	JMP sub_24_B52E
+	JMP TitleScreen_Sub13
 loc_24_B5C0:
 	LDA $04EE
 	JMP loc_24_B5B5
@@ -2294,7 +2293,7 @@ loc_24_B5FD:
 	LDA #$5A
 	STA Temp_01
 	LDA #$FC
-	JSR sub_24_B567
+	JSR TitleScreen_Sub14
 loc_24_B61C:
 	JMP loc_24_B6A1
 loc_24_B61F:
@@ -2318,7 +2317,7 @@ loc_24_B634:
 	LDA #$5A
 	STA Temp_01
 	LDA #$07
-	JSR sub_24_B567
+	JSR TitleScreen_Sub14
 loc_24_B64B:
 	LDA Pad_PressedNow
 	AND #$20
@@ -2336,18 +2335,18 @@ loc_24_B64B:
 	LSR A
 	LSR A
 	TAY
-	LDA dat_24_B671,Y
-	JSR sub_24_B567
+	LDA TitleScreen_Data16,Y
+	JSR TitleScreen_Sub14
 loc_24_B670:
 	RTS
-dat_24_B671:
+TitleScreen_Data16:
 	.byte $FC, $08
 loc_24_B673:
 	LSR A
 	TAY
 	LDA Objects_ScreenX+6
 	CLC
-	ADC dat_24_B48F,Y
+	ADC TitleScreen_Data13,Y
 	BPL loc_24_B67F
 	LDA #$53
 loc_24_B67F:
@@ -2360,7 +2359,7 @@ loc_24_B685:
 	STY Temp_00
 	LDY #$50
 	STY Temp_01
-	JSR sub_24_B52E
+	JSR TitleScreen_Sub13
 	RTS
 loc_24_B693:
 	LDA Objects_ScreenX+6
@@ -2372,7 +2371,7 @@ loc_24_B693:
 	JMP loc_24_B685
 loc_24_B6A1:
 	LDY Objects_ScreenX+6
-	LDA dat_24_B491,Y
+	LDA TitleScreen_Data14,Y
 	CPY #$4E
 	BCC loc_24_B6AE
 	STA $04F6
@@ -2400,17 +2399,17 @@ loc_24_B6C6:
 loc_24_B6CE:
 	STA Music_RequestB
 	RTS
-dat_24_B6D2:
+TitleScreen_Data17:
 	.byte $0D
-dat_24_B6D3:
+TitleScreen_Data18:
 	.byte $0E
-dat_24_B6D4:
+TitleScreen_Data19:
 	.byte $0D
-dat_24_B6D5:
+TitleScreen_Data20:
 	.byte $04
-dat_24_B6D6:
+TitleScreen_Data21:
 	.byte $FC
-dat_24_B6D7:
+TitleScreen_Data22:
 	.byte $FC, $01, $00, $12, $04, $FC, $FC, $1B, $12, $07, $0E, $11, $13, $00, $0B, $0B
 	.byte $FC, $FC, $FC, $00, $06, $0C, $12, $18, $1E
 loc_24_B6F0:
@@ -2421,7 +2420,7 @@ loc_24_B6F0:
 	TAY
 	LDA Objects_ScreenX+7
 	CLC
-	ADC dat_24_B48F,Y
+	ADC TitleScreen_Data13,Y
 	BPL loc_24_B702
 	LDA #$03
 loc_24_B702:
@@ -2445,17 +2444,17 @@ loc_24_B708:
 	STA $0302,Y
 	LDA #$06
 	STA $0303,Y
-	LDA dat_24_B6D2,X
+	LDA TitleScreen_Data17,X
 	STA $0304,Y
-	LDA dat_24_B6D3,X
+	LDA TitleScreen_Data18,X
 	STA $0305,Y
-	LDA dat_24_B6D4,X
+	LDA TitleScreen_Data19,X
 	STA $0306,Y
-	LDA dat_24_B6D5,X
+	LDA TitleScreen_Data20,X
 	STA $0307,Y
-	LDA dat_24_B6D6,X
+	LDA TitleScreen_Data21,X
 	STA $0308,Y
-	LDA dat_24_B6D7,X
+	LDA TitleScreen_Data22,X
 	STA $0309,Y
 	LDA #$00
 	STA $030A,Y
@@ -2473,7 +2472,7 @@ loc_24_B757:
 	TAY
 	LDA DebugMenu_World
 	CLC
-	ADC dat_24_B48F,Y
+	ADC TitleScreen_Data13,Y
 	BPL loc_24_B769
 	LDA #$00
 loc_24_B769:
@@ -2492,7 +2491,7 @@ loc_24_B777:
 	STY Temp_01
 	CLC
 	ADC #$1B
-	JSR sub_24_B567
+	JSR TitleScreen_Sub14
 loc_24_B785:
 	RTS
 loc_24_B786:
@@ -2503,7 +2502,7 @@ loc_24_B786:
 	TAY
 	LDA Objects_ScreenY
 	CLC
-	ADC dat_24_B48F,Y
+	ADC TitleScreen_Data13,Y
 	BPL loc_24_B798
 	LDA #$00
 loc_24_B798:
@@ -2522,7 +2521,7 @@ loc_24_B7A6:
 	STY Temp_01
 	CLC
 	ADC #$1B
-	JSR sub_24_B567
+	JSR TitleScreen_Sub14
 loc_24_B7B4:
 	LDA Pad_PressedNow
 	AND #$10
@@ -2543,7 +2542,7 @@ loc_24_B7CD:
 loc_24_B7D4:
 	STA $7981,X
 	STA World_Current
-	JSR sub_62_9E7B
+	JSR TitleScreen_Sub16
 	JMP loc_62_88BD
 loc_24_B7E0:
 	RTS
@@ -2551,7 +2550,7 @@ loc_24_B7E1:
 	LDA Pad_PressedNow
 	AND #$10
 	BEQ loc_24_B801
-	JSR sub_62_9E7B
+	JSR TitleScreen_Sub16
 	LDX #$00
 	STX Player_Current
 	LDA #$01
@@ -2567,7 +2566,7 @@ loc_24_B802:
 	LDA Pad_PressedNow
 	AND #$10
 	BEQ loc_24_B825
-	JSR sub_62_9E7B
+	JSR TitleScreen_Sub16
 	LDX #$00
 	STX Player_Current
 	LDA #$01
@@ -2595,7 +2594,7 @@ loc_24_B83A:
 	STA $7981
 	STA $7982
 	STA World_Current
-	JSR sub_62_9E7B
+	JSR TitleScreen_Sub16
 	LDA #$06
 	STA Title_State
 loc_24_B84A:
@@ -2656,7 +2655,7 @@ loc_24_B8B2:
 	LDA #$C0
 	STA Music_Request
 loc_24_B8C8:
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	JSR sub_62_923F
 	JSR sub_62_8D68
 	JSR sub_63_FD4A

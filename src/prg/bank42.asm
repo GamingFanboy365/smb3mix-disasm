@@ -4,9 +4,9 @@
 .segment "PRG42"
 
 sub_42_A000:
-	LDA #<sub_00_D1F1
+	LDA #<Object_MoveXY
 	STA FarCall_Target
-	LDA #>sub_00_D1F1
+	LDA #>Object_MoveXY
 	STA FarCall_Target+1
 	LDA #$29
 	JMP FarCall_MapA000
@@ -207,7 +207,7 @@ loc_42_A195:
 	RTS
 loc_42_A196:
 	JSR Obj_E1_Sub7
-	JSR sub_00_DEBD
+	JSR Object_MoveX
 	LDA a:Objects_XHi,X
 	CMP Scroll_XHi
 	BEQ loc_42_A1AD
@@ -956,8 +956,8 @@ loc_42_A72F:
 	CLC
 	ADC Obj_E1_Data16,Y
 	STA Objects_YVel,X
-	JSR sub_00_DEBD
-	JSR sub_00_DE96
+	JSR Object_MoveX
+	JSR Object_MoveYCapped
 	RTS
 Obj_E1_Sub16:
 	JSR Obj_E1_Sub6
@@ -1045,7 +1045,7 @@ loc_42_A7DA:
 loc_42_A7DB:
 	JSR Obj_E1_Sub16
 	JSR sub_42_A00D
-	JSR sub_00_DEBD
+	JSR Object_MoveX
 	LDA Objects_X,X
 	CMP #$90
 	BCC loc_42_A80B
@@ -1069,7 +1069,7 @@ loc_42_A80B:
 loc_42_A80C:
 	JSR Obj_E1_Sub16
 	JSR sub_42_A00D
-	JSR sub_00_DEBD
+	JSR Object_MoveX
 	LDA Objects_X,X
 	CMP #$30
 	BCS loc_42_A841
@@ -1696,7 +1696,7 @@ loc_42_ACDC:
 loc_42_ACE2:
 	LDA Objects_Timer,X
 	BNE loc_42_ACFD
-	JSR sub_00_DF19
+	JSR Object_PlayerDistX
 	LDA Temp_0F
 	CLC
 	ADC #$04
@@ -1755,7 +1755,7 @@ loc_42_AD40:
 loc_42_AD5C:
 	JMP loc_42_ADA0
 Obj_F2_Sub2:
-	JSR sub_00_DF19
+	JSR Object_PlayerDistX
 	LDA Obj_E0_Data4+2,Y
 	STA $065F,X
 	LDA Obj_F2_Data2,Y
@@ -1883,7 +1883,7 @@ Obj_F2_Sub5:
 	BEQ loc_42_AE58
 	DEC $0762,X
 loc_42_AE58:
-	JSR sub_00_D722
+	JSR Object_CalcScreenPos
 	LDA Objects_Frame,X
 	AND #$80
 	LSR A
@@ -2074,7 +2074,7 @@ loc_42_AFC6:
 loc_42_AFC7:
 	JSR sub_00_D986
 	JSR sub_00_D9CA
-	JSR sub_00_DF41
+	JSR Object_IsOffscreen
 	BNE loc_42_AFDC
 	LDA #$50
 	STA Music_Request
@@ -2133,8 +2133,8 @@ loc_42_B03A:
 	CLC
 	ADC #$01
 	STA a:Objects_XVel,X
-	JSR sub_00_DEBD
-	JSR sub_00_DEBD
+	JSR Object_MoveX
+	JSR Object_MoveX
 	LDA Objects_Var2,X
 	EOR #$01
 	STA Objects_Var2,X
@@ -2145,7 +2145,7 @@ loc_42_B051:
 	STA Objects_Frame,X
 	JSR sub_00_D82E
 loc_42_B05F:
-	JSR sub_00_DF19
+	JSR Object_PlayerDistX
 	LDA Obj_E0_Data4+2,Y
 	STA $065F,X
 	JSR Obj_E0_Sub4
@@ -2260,7 +2260,7 @@ loc_42_B126:
 	STA FarCall_Target+1
 	LDA #.bank(sub_41_BE92)
 	JSR FarCall_MapA000
-	JMP sub_00_D5FB
+	JMP Object_Delete
 dat_42_B139:
 	.byte $E0, $E4, $00, $EE, $F2
 sub_42_B13E:
@@ -2298,7 +2298,7 @@ loc_42_B156:
 	JSR sub_00_D993
 	LDY #$00
 	JSR sub_00_D9D5
-	JSR sub_00_DF41
+	JSR Object_IsOffscreen
 	BNE loc_42_B197
 	LDA #$1F
 	STA Objects_Timer,X
@@ -2512,7 +2512,7 @@ loc_42_B30C:
 	AND #$01
 	STA $044B,X
 	STA a:Objects_Var2,X
-	JSR sub_00_DEBD
+	JSR Object_MoveX
 	LDA $7BF4,X
 	BNE loc_42_B30B
 	JSR Obj_E2_Sub8
@@ -2530,7 +2530,7 @@ Obj_E2_Data3:
 Obj_E2_Data4:
 	.byte $C0, $C8, $D0, $D8, $E0
 Obj_E2_Sub9:
-	JSR sub_00_C430
+	JSR ExtraObj_FindSlot
 	LDA Temp_00
 	STA $05AD,Y
 	LDA Temp_01
@@ -2553,7 +2553,7 @@ Obj_E2_Sub10:
 	STA Temp_00
 	LDA Obj_E2_Data4,Y
 	STA Temp_01
-	JSR sub_00_C430
+	JSR ExtraObj_FindSlot
 	LDA Objects_Y,X
 	CLC
 	ADC #$10
@@ -2567,7 +2567,7 @@ Obj_E2_Sub10:
 	STA $05B5,Y
 Obj_E2_Sub11:
 	LDA #$07
-	STA $0443,Y
+	STA ExtraObj_ID,Y
 	LDA #$03
 	STA $06A4,Y
 	LDA Temp_01
@@ -2583,7 +2583,7 @@ loc_42_B39F:
 	STA $0460,X
 	LDA #$10
 	STA Objects_YVel,X
-	JSR sub_00_DE96
+	JSR Object_MoveYCapped
 	INC $076A,X
 	LDA $076A,X
 	CMP #$30
@@ -2643,7 +2643,7 @@ loc_42_B426:
 loc_42_B427:
 	LDA #$F0
 	STA Objects_YVel,X
-	JSR sub_00_DE96
+	JSR Object_MoveYCapped
 	DEC $076A,X
 	LDA $076A,X
 	BNE loc_42_B442
@@ -2675,7 +2675,7 @@ loc_42_B456:
 	LDA Objects_ScreenY,X
 	CMP #$C0
 	BCC loc_42_B442
-	JMP sub_00_D5FB
+	JMP Object_Delete
 Obj_E1_Data17:
 	.byte $10, $F0
 Obj_E1_Data18:
@@ -2777,8 +2777,8 @@ loc_42_B527:
 	LDA #$01
 	JSR Obj_E1_Sub8
 	JSR sub_00_D9CA
-	JSR sub_00_D1F1
-	JSR sub_00_DF41
+	JSR Object_MoveXY
+	JSR Object_IsOffscreen
 	BEQ loc_42_B54E
 	INC Objects_Var1,X
 	LDA Music_RequestB
@@ -2828,7 +2828,7 @@ Obj_E1_Sub18:
 	ADC Obj_E1_Data18,Y
 	STA Objects_YVel,X
 loc_42_B599:
-	JSR sub_00_DE96
+	JSR Object_MoveYCapped
 	LDA Frame_Counter
 	CMP #$5F
 	BCS loc_42_B5AB
@@ -2839,7 +2839,7 @@ loc_42_B599:
 loc_42_B5AB:
 	RTS
 Obj_E1_Sub19:
-	JSR sub_00_DF19
+	JSR Object_PlayerDistX
 	LDA Obj_E0_Data4+2,Y
 	STA $065F,X
 	RTS
@@ -3063,9 +3063,9 @@ loc_42_B783:
 	RTS
 Obj_E1_Sub22:
 	STA Temp_00
-	JSR sub_00_C430
+	JSR ExtraObj_FindSlot
 	LDA #$16
-	STA $0443,Y
+	STA ExtraObj_ID,Y
 	LDA Objects_X,X
 	SEC
 	SBC #$08
@@ -3164,7 +3164,7 @@ loc_42_B83E:
 	JSR Obj_E1_Sub24
 	LDA #$C0
 	STA Objects_YVel,X
-	JSR sub_00_DE96
+	JSR Object_MoveYCapped
 	LDA Objects_YHi,X
 	BNE loc_42_B883
 	LDX #$05
@@ -3181,7 +3181,7 @@ loc_42_B856:
 	JSR Obj_E1_Sub22
 	LDA #$18
 	JSR Obj_E1_Sub22
-	JSR sub_00_D5FB
+	JSR Object_Delete
 	JMP loc_42_B87B
 loc_42_B878:
 	DEX
@@ -3189,7 +3189,7 @@ loc_42_B878:
 loc_42_B87B:
 	LDX Object_Slot
 	JSR Obj_E1_Sub26
-	JMP sub_00_D5FB
+	JMP Object_Delete
 loc_42_B883:
 	RTS
 Obj_E1_Sub26:
@@ -3214,7 +3214,7 @@ loc_42_B8A4:
 	LDA Objects_XHi,X
 	SBC Scroll_XHi
 	BEQ loc_42_B8B1
-	JMP sub_00_D5FB
+	JMP Object_Delete
 loc_42_B8B1:
 	LDA #$90
 	STA CHRBank_Regs+4
@@ -3231,8 +3231,8 @@ loc_42_B8CC:
 	CLC
 	ADC Obj_E1_Data16,Y
 	STA Objects_YVel,X
-	JSR sub_00_DEBD
-	JSR sub_00_DE96
+	JSR Object_MoveX
+	JSR Object_MoveYCapped
 	JSR Obj_E1_Sub6
 	JMP Obj_E1_Sub9
 Obj_F5_Data5:
@@ -3285,7 +3285,7 @@ Obj_F5_Sub5:
 	CLC
 	ADC #$08
 	STA Objects_ScreenX,X
-	JSR sub_00_DF41
+	JSR Object_IsOffscreen
 	BNE loc_42_B9A8
 	LDA $0762,X
 	BNE loc_42_B9A8
@@ -3337,7 +3337,7 @@ Obj_F5_Data6:
 loc_42_B9AB:
 	LDA #$00
 	STA Objects_Frame,X
-	JSR sub_00_DF19
+	JSR Object_PlayerDistX
 	LDA Obj_E0_Data4+2,Y
 	STA $065F,X
 	LDA $066F,X
@@ -3395,8 +3395,8 @@ loc_42_BA13:
 	TAY
 	LDA Obj_F5_Data6,Y
 	STA Objects_YVel,X
-	JSR sub_00_DEBD
-	JSR sub_00_DE96
+	JSR Object_MoveX
+	JSR Object_MoveYCapped
 	LDA Objects_Y,X
 	AND #$3F
 	CMP #$30
@@ -3463,7 +3463,7 @@ loc_42_BAA1:
 	LDA $055B
 	AND #$07
 	BEQ loc_42_BAD6
-	JSR sub_00_DF19
+	JSR Object_PlayerDistX
 	CPY #$01
 	BEQ loc_42_BABE
 	LDA Player_XVel
@@ -3488,9 +3488,9 @@ loc_42_BAC5:
 loc_42_BAD6:
 	RTS
 Obj_F6_Sub1:
-	JSR sub_00_DEBD
-	JSR sub_00_DE96
-	JSR sub_00_D5B6
+	JSR Object_MoveX
+	JSR Object_MoveYCapped
+	JSR Object_DeleteIfOffscreen
 	LDA #<sub_00_D7B5
 	STA FarCall_Target
 	LDA #>sub_00_D7B5
@@ -3507,7 +3507,7 @@ Obj_F6_Sub1:
 	LDA Objects_Frame,X
 	CMP #$03
 	BNE loc_42_BB07
-	JMP sub_00_D5FB
+	JMP Object_Delete
 loc_42_BB07:
 	RTS
 loc_42_BB08:
@@ -3592,7 +3592,7 @@ Obj_F5_Sub7:
 	STY Temp_02
 	LDA Temp_0F
 	BPL loc_42_BBA7
-	JSR sub_00_DF3B
+	JSR Math_Negate
 loc_42_BBA7:
 	STA Temp_0C
 	LDY Temp_0A
@@ -3600,7 +3600,7 @@ loc_42_BBA7:
 	STY Temp_03
 	LDA Temp_0F
 	BPL loc_42_BBB7
-	JSR sub_00_DF3B
+	JSR Math_Negate
 loc_42_BBB7:
 	STA Temp_0D
 	LDY #$00
@@ -3642,13 +3642,13 @@ loc_42_BBF1:
 	LDA Temp_00
 	LDY Temp_02
 	BEQ loc_42_BBFC
-	JSR sub_00_DF3B
+	JSR Math_Negate
 	STA Temp_00
 loc_42_BBFC:
 	LDA Temp_01
 	LDY Temp_03
 	BEQ loc_42_BC07
-	JSR sub_00_DF3B
+	JSR Math_Negate
 	STA Temp_01
 loc_42_BC07:
 	PLA

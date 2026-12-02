@@ -7,9 +7,9 @@ dat_62_8000:
 	.byte $00
 dat_62_8001:
 	.byte $60
-dat_62_8002:
+LevelGen_B40_Fixed_Data2:
 	.byte $B0
-dat_62_8003:
+LevelGen_B40_Fixed_Data3:
 	.byte $61, $60, $63, $10, $65, $C0, $66, $70, $68, $20, $6A, $D0, $6B, $80, $6D, $30
 	.byte $6F, $E0, $70, $90, $72, $40, $74, $F0, $75, $A0, $77
 dat_62_801E:
@@ -481,7 +481,7 @@ loc_62_86AE:
 	STA Page_A000
 	JSR MapPage_A000
 loc_62_86EA:
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	JSR sub_63_FD4A
 	LDA #.bank(sub_11_B6D2)
 	STA Page_A000
@@ -534,7 +534,7 @@ loc_62_875A:
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_ABF2
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	LDA #$00
 	STA $16
 	STA PPUMASK
@@ -580,7 +580,7 @@ loc_62_87B5:
 	JSR sub_10_CE9F
 	JMP loc_62_848A
 loc_62_87CC:
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	LDX Player_Current
 	LDA Scroll_X
 	STA $0722,X
@@ -601,21 +601,21 @@ loc_62_87CC:
 	STA Map_State
 	JSR sub_62_93FC
 	LDA #$28
-	STA $0447
+	STA ExtraObj_ID+4
 	STA $0449
 	STA $044A
 	LDA #$2A
-	STA $0448
+	STA ExtraObj_ID+5
 	LDA #$00
 	STA $044B
 	STA $044E
 	LDA #$1F
 	STA $044D
-	STA $0445
+	STA ExtraObj_ID+2
 	LDA #$E0
 	STA $044C
 	LDA #$17
-	STA $0446
+	STA ExtraObj_ID+3
 	LDX #$03
 loc_62_882D:
 	LDA $24
@@ -641,7 +641,7 @@ loc_62_884E:
 	STA PPUCTRL
 	STA $FF
 loc_62_885C:
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	LDA #$01
 	STA $20
 	LDX $044F
@@ -674,7 +674,7 @@ loc_62_888F:
 	LDA $044B,X
 	AND #$C0
 	STA Temp_00
-	LDA $0447,X
+	LDA ExtraObj_ID+4,X
 	LSR A
 	ROR Temp_00
 	LSR A
@@ -700,7 +700,7 @@ loc_62_88B5:
 loc_62_88BD:
 	LDA #$18
 	STA $16
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	INC $7955
 	LDA #$28
 	STA $FF
@@ -908,7 +908,7 @@ loc_62_8A21:
 	JSR sub_26_AB9C
 	LDA #$02
 	STA $03D8
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	LDA #$C0
 	STA NMI_Mode
 	LDA #$01
@@ -966,7 +966,7 @@ loc_62_8AC9:
 	JSR MapPage_A000
 	JSR sub_26_AB9C
 loc_62_8B10:
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	JSR sub_00_D894
 	JSR sub_26_B448
 	LDA $14
@@ -1123,7 +1123,7 @@ loc_62_8C52:
 	LDA #$0E
 	STA $04EB
 loc_62_8C80:
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	LDA $04E6
 	AND #$04
 	BNE loc_62_8C97
@@ -1175,7 +1175,7 @@ loc_62_8CE3:
 	JSR sub_26_ABF2
 	LDA #$18
 	STA $16
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	LDA #$00
 	STA PPUMASK
 	LDA $0680
@@ -1247,7 +1247,7 @@ loc_62_8D7A:
 loc_62_8D80:
 	JMP sub_62_94E2
 loc_62_8D83:
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	LDA $04E6
 	AND #$04
 	BNE loc_62_8D9F
@@ -1388,7 +1388,7 @@ loc_62_8EA3:
 loc_62_8EBF:
 	LDA #$18
 	STA $16
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 loc_62_8EC6:
 	LDA #$00
 	STA Map_State
@@ -1472,7 +1472,7 @@ loc_62_8F2A:
 	STA Page_A000
 	JSR MapPage_A000
 loc_62_8F88:
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	JSR sub_27_A000
 	LDA $14
 	BEQ loc_62_8F88
@@ -1716,7 +1716,7 @@ loc_62_9189:
 	STA Page_A000
 	JSR MapPage_A000
 loc_62_91B0:
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	JSR sub_63_FD4A
 	JSR WorldMap_Update
 	LDA Map_State
@@ -1848,7 +1848,7 @@ loc_62_9281:
 	STA Page_A000
 	JSR MapPage_A000
 loc_62_92CF:
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	LDA $04E6
 	AND #$04
 	BNE loc_62_92E6
@@ -1870,7 +1870,7 @@ loc_62_92E6:
 	STA Music_RequestB
 	LDA #$18
 	STA $16
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	LDA #$00
 	STA PPUCTRL
 	STA PPUMASK
@@ -1942,6 +1942,7 @@ DrawPPUString:
 loc_62_9395:
 	JMP MapTilesetBanks
 Tileset_ThresholdPtrs:
+Tileset_LoadThresholds_Data1 = * + 1
 	.word Tileset_Thresholds
 	.word Tileset_Thresholds
 	.word Tileset_Thresholds
@@ -1970,7 +1971,7 @@ Tileset_LoadThresholds:
 	TAY
 	LDA Tileset_ThresholdPtrs,Y
 	STA Temp_00
-	LDA Tileset_ThresholdPtrs+1,Y
+	LDA Tileset_LoadThresholds_Data1,Y
 	STA Temp_01
 	LDY #$07
 loc_62_93D5:
@@ -1985,7 +1986,7 @@ sub_62_93FC:
 	LDY #$1C
 loc_62_93FE:
 	LDA #$00
-	STA $0444,Y
+	STA ExtraObj_ID+1,Y
 	DEY
 	BPL loc_62_93FE
 	RTS
@@ -2005,7 +2006,7 @@ Unused_9407:
 	CMP #$FF
 	BNE loc_62_9456
 	LDY $044F
-	LDA $0447,Y
+	LDA ExtraObj_ID+4,Y
 	CMP #$28
 	BCS loc_62_9456
 	LDA $0451
@@ -2167,7 +2168,8 @@ loc_62_9531:
 	DEC Temp_01
 	BPL loc_62_9529
 	RTS
-sub_62_9539:
+; Points $69 at PPUStringPtrs entry $5E and waits for the NMI to draw it.
+DrawPPUStringNow:
 	LDA $5E
 	ASL A
 	TAY
@@ -2186,7 +2188,8 @@ loc_62_954F:
 	STA $1C
 	CLI
 	RTS
-sub_62_9559:
+; Stores A at offset Y of every one of the 15 screens of tile memory ($1B0 bytes each), then INY.
+TileMem_SetAllScreens:
 	STA $6000,Y
 	STA $61B0,Y
 	STA $6360,Y
@@ -2204,7 +2207,8 @@ sub_62_9559:
 	STA $77A0,Y
 	INY
 	RTS
-sub_62_9588:
+; As TileMem_SetAllScreens, from row 12 of each screen.
+TileMem_SetAllScreensLow:
 	STA $60C0,Y
 	STA $6270,Y
 	STA $6420,Y
@@ -2227,18 +2231,18 @@ dat_62_95B6:
 dat_62_95D2:
 	.byte $00, $60, $60, $60, $60, $60, $60, $60, $60, $60, $6A, $60, $60, $60, $60, $5E
 	.byte $2E, $5E, $60, $60, $60, $50, $60, $60, $60, $60, $60, $60
-dat_62_95EE:
+Level_InitByTileset_Data9:
 	.byte $01, $00, $00, $01, $00, $00, $00, $01
-dat_62_95F6:
+Level_InitByTileset_Data10:
 	.byte $70, $40, $00, $40, $70, $B0, $F0, $80
-dat_62_95FE:
+Level_InitByTileset_Data11:
 	.byte $EF, $00, $00, $EF, $30, $70, $B0, $EF
-dat_62_9606:
+Level_InitByTileset_Data12:
 	.byte $04, $05, $03, $00
-dat_62_960A:
+Level_InitByTileset_Data13:
 	.byte $10, $20, $30, $40, $50, $60, $70, $80, $90, $0D, $09, $1C, $14, $2C, $34, $3C
 	.byte $44, $4C, $54, $5C, $64, $6C, $74, $84, $C0, $8C, $00
-dat_62_9625:
+Level_InitByTileset_Data14:
 	.byte $00, $18
 sub_62_9627:
 	LDY Level_Tileset
@@ -2287,13 +2291,13 @@ loc_62_9644:
 	LSR A
 	LSR A
 	TAX
-	LDA dat_62_95EE,X
+	LDA Level_InitByTileset_Data9,X
 	STA Player_YHi
-	LDA dat_62_95F6,X
+	LDA Level_InitByTileset_Data10,X
 	STA Player_Y
 	LDA #$00
 	STA Player_XHi
-	LDA dat_62_95FE,X
+	LDA Level_InitByTileset_Data11,X
 	STA Scroll_Y
 loc_62_9697:
 	LDA (Level_LayoutPtr),Y
@@ -2329,7 +2333,7 @@ loc_62_9697:
 	ROL A
 	AND #$01
 	TAX
-	LDA dat_62_9625,X
+	LDA Level_InitByTileset_Data14,X
 	STA $04EF
 	INY
 	LDA (Level_LayoutPtr),Y
@@ -2402,7 +2406,7 @@ loc_62_972C:
 	ROL A
 	ROL A
 	TAX
-	LDA dat_62_9606,X
+	LDA Level_InitByTileset_Data12,X
 	STA $05CE
 	BNE loc_62_9761
 	INC $05D3
@@ -2421,7 +2425,7 @@ loc_62_9773:
 	LDA (Level_LayoutPtr),Y
 	AND #$1F
 	TAX
-	LDA dat_62_960A,X
+	LDA Level_InitByTileset_Data13,X
 	LDX Music_Current
 	CPX #$A0
 	BEQ loc_62_9789
@@ -2463,7 +2467,7 @@ loc_62_97B7:
 	AND #$E0
 	CMP #$E0
 	BNE loc_62_97C9
-	JSR sub_14_DDFF
+	JSR Level_InitByTileset_Sub1
 	JMP loc_62_9799
 loc_62_97C9:
 	JSR sub_62_97E0
@@ -3414,7 +3418,7 @@ loc_62_9E5F:
 	DEX
 	BPL loc_62_9E5F
 	JMP loc_63_FA22
-sub_62_9E66:
+ReadControllers_Sub1:
 	PHA
 	PHA
 	AND #$08
@@ -3429,14 +3433,14 @@ sub_62_9E66:
 	AND #$F3
 	ORA Temp_00
 	RTS
-sub_62_9E7B:
-	LDA #.bank(sub_10_D76A)
+TitleScreen_Sub16:
+	LDA #.bank(TitleScreen_Sub1)
 	STA Page_C000
 	LDA #$0C
 	STA Page_A000
 	JSR MapPage_Both
-	JSR sub_10_D76A
-	JSR sub_10_D814
+	JSR TitleScreen_Sub1
+	JSR TitleScreen_Sub2
 	LDA #$19
 	STA Page_C000
 	LDA #$18

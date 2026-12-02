@@ -209,7 +209,7 @@ loc_07_A17B:
 	BCC loc_07_A193
 	CMP #$AA
 	BCS loc_07_A193
-	JSR sub_00_D623
+	JSR Object_Erase
 	JMP loc_07_A191
 loc_07_A191:
 	STX Temp_02
@@ -494,7 +494,7 @@ loc_07_A393:
 	LDA dat_07_A3EE,Y
 	LDY $EF
 	BNE loc_07_A3D3
-	JSR sub_00_DF3B
+	JSR Math_Negate
 	INC Temp_00
 loc_07_A3D3:
 	LDY $7C0D,X
@@ -1499,7 +1499,7 @@ loc_07_AB5C:
 	BCS loc_07_AB80
 	LDY #$07
 loc_07_AB78:
-	LDA $0443,Y
+	LDA ExtraObj_ID,Y
 	BEQ loc_07_AB81
 	DEY
 	BPL loc_07_AB78
@@ -1514,7 +1514,7 @@ loc_07_AB81:
 	STA $04F1
 loc_07_AB90:
 	LDA #$15
-	STA $0443,Y
+	STA ExtraObj_ID,Y
 	LDA $79D0,X
 	SEC
 	SBC #$08
@@ -1668,7 +1668,7 @@ loc_07_ACA5:
 	STA Objects_X,X
 	LDA $79C8,Y
 	STA Objects_XHi,X
-	JSR sub_00_DF19
+	JSR Object_PlayerDistX
 	STY Temp_01
 	LDY Object_Slot
 	LDA $79B0,Y
@@ -1786,14 +1786,14 @@ loc_07_ADF1:
 sub_07_ADFB:
 	LDY #$05
 loc_07_ADFD:
-	LDA $0443,Y
+	LDA ExtraObj_ID,Y
 	BEQ loc_07_AE06
 	DEY
 	BPL loc_07_ADFD
 	RTS
 loc_07_AE06:
 	LDA #$0B
-	STA $0443,Y
+	STA ExtraObj_ID,Y
 	LDA $79D0,X
 	CLC
 	LDX Temp_00
@@ -1919,7 +1919,7 @@ loc_07_AEE4:
 	STA Objects_Timer,X
 	LDA #$20
 	STA $044B,X
-	JSR sub_00_DF19
+	JSR Object_PlayerDistX
 	LDA dat_07_AE8C,Y
 	STA Objects_XVel,X
 	LDA dat_07_AE8E,Y

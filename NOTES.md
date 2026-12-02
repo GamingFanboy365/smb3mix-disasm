@@ -143,8 +143,9 @@ Objects (enemies, items, platforms...) live in 8 slots of parallel arrays
 after the player's (`Objects_X`, `Objects_ID`, `Objects_State`, ...). Their
 code is grouped by id, 36 ids per bank: $00-$23 bank 1, $24-$47 bank 2,
 $48-$6B bank 3, $6C-$8F bank 4, $90-$B3 bank 5, and $E0-$FF bank 41 (32
-ids). `Object_MapGroupBank` (bank 0) maps an object's bank at $A000 and sets
-`Object_GroupIndex`. Each such bank starts with the group's init routines
+ids). `Object_Run` (bank 0) maps an object's bank at $A000, sets
+`Object_GroupIndex` and the CHR bank, and runs the routine for its state
+(`Object_StateRoutines`). Each such bank starts with the group's init routines
 ($A000, run when Objects_State is 1) and main routines ($A048, run while it
 is 2), followed by tables of per-object attributes; the routines are named
 `Obj_<id>_Init` / `Obj_<id>_Main`, and `Object_DoNothing` fills unused ids.
@@ -208,6 +209,18 @@ Next, roughly in order:
 3. Run more of the game in nesemu.py (bonus games, battle mode, later
    worlds) to find callers for the "No caller found" code.
 4. The one linked area in info/levels.txt whose load did not finish.
+
+## Names
+
+Names come from `info/disasm.cfg` (`name`, `ram`, and `ramin` for a RAM
+name that holds in one bank only, where the same zero page bytes mean
+something else elsewhere). On top of those, `name_by_owner` in the tracer
+names a routine or table after its owner when every reference to it comes
+from one owner's code: first each object (`Obj_29_Sub1`, `Obj_29_Data2`),
+then each named routine, following its code until another named routine
+(`Objects_UpdateAll_Sub1`). Such names say whose code it is, not what it
+does; naming a routine by hand also renames what belongs only to it. The
+README's count leaves out branch targets inside routines (`loc_` labels).
 
 ## Later: the Genesis port
 

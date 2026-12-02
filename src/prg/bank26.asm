@@ -843,13 +843,13 @@ dat_26_A832:
 loc_26_A83A:
 	JSR sub_26_AB53
 loc_26_A83D:
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	JSR sub_26_AB5D
 	LDA $0402
 	BNE loc_26_A83D
 	LDA #$18
 	STA $16
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	LDA #$00
 	STA PPUMASK
 	STA $05DC
@@ -1304,7 +1304,7 @@ loc_26_ABDD:
 	LDA #$5E
 	STA CHRBank_Regs+1
 loc_26_ABE6:
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	JSR sub_26_AB0F
 	LDA $0402
 	BNE loc_26_ABE6
@@ -1321,7 +1321,7 @@ loc_26_ABF5:
 	LDA #$18
 	STA $16
 loc_26_AC07:
-	JSR sub_62_9539
+	JSR DrawPPUStringNow
 	JSR sub_26_AB5D
 	LDA $0402
 	BNE loc_26_AC07
@@ -1331,20 +1331,20 @@ dat_26_AC13:
 sub_26_AC19:
 	LDA PPUSTATUS
 	LDX $044F
-	LDA $0447,X
+	LDA ExtraObj_ID+4,X
 	STA $0451
 	LDA $044B,X
 	STA $0453
 	LDA $044F
 	AND #$02
 	BEQ loc_26_AC3E
-	LDY $0446
+	LDY ExtraObj_ID+3
 	LDA $FF
 	ORA #$04
 	STA $FF
 	JMP loc_26_AC47
 loc_26_AC3E:
-	LDY $0445
+	LDY ExtraObj_ID+2
 	LDA $FF
 	AND #$FB
 	STA $FF
@@ -1418,18 +1418,18 @@ loc_26_ACBE:
 	CLC
 	ADC #$21
 	STA $044B,X
-	LDA $0447,X
+	LDA ExtraObj_ID+4,X
 	ADC #$00
-	STA $0447,X
+	STA ExtraObj_ID+4,X
 	RTS
 loc_26_ACDC:
 	LDA $044B,X
 	CLC
 	ADC #$01
 	STA $044B,X
-	LDA $0447,X
+	LDA ExtraObj_ID+4,X
 	ADC #$00
-	STA $0447,X
+	STA ExtraObj_ID+4,X
 	RTS
 loc_26_ACEE:
 	LDX $044F
@@ -1437,9 +1437,9 @@ loc_26_ACEE:
 	CLC
 	ADC #$1F
 	STA $044B,X
-	LDA $0447,X
+	LDA ExtraObj_ID+4,X
 	ADC #$00
-	STA $0447,X
+	STA ExtraObj_ID+4,X
 	RTS
 loc_26_AD03:
 	LDX $044F
@@ -1447,11 +1447,11 @@ loc_26_AD03:
 	SEC
 	SBC #$1F
 	STA $044B,X
-	LDA $0447,X
+	LDA ExtraObj_ID+4,X
 	SBC #$00
-	STA $0447,X
-	DEC $0445
-	DEC $0445
+	STA ExtraObj_ID+4,X
+	DEC ExtraObj_ID+2
+	DEC ExtraObj_ID+2
 	RTS
 loc_26_AD1E:
 	LDX $044F
@@ -1459,24 +1459,24 @@ loc_26_AD1E:
 	CLC
 	ADC #$21
 	STA $044B,X
-	LDA $0447,X
+	LDA ExtraObj_ID+4,X
 	ADC #$00
-	STA $0447,X
-	DEC $0446
-	DEC $0446
+	STA ExtraObj_ID+4,X
+	DEC ExtraObj_ID+3
+	DEC ExtraObj_ID+3
 	RTS
 sub_26_AD39:
 	LDA PPUSTATUS
 	LDA $044F
 	AND #$02
 	BEQ loc_26_AD4F
-	LDY $0446
+	LDY ExtraObj_ID+3
 	LDA $FF
 	ORA #$04
 	STA $FF
 	JMP loc_26_AD58
 loc_26_AD4F:
-	LDY $0445
+	LDY ExtraObj_ID+2
 	LDA $FF
 	AND #$FB
 	STA $FF
@@ -1484,7 +1484,7 @@ loc_26_AD58:
 	LDA $FF
 	STA PPUCTRL
 	LDX $044F
-	LDA $0447,X
+	LDA ExtraObj_ID+4,X
 	STA PPUADDR
 	LDA $044B,X
 	STA PPUADDR
@@ -1534,7 +1534,7 @@ loc_26_ADC3:
 	LDX $0460
 	LDA dat_26_ADAB,X
 	LDX $044F
-	CMP $0447,X
+	CMP ExtraObj_ID+4,X
 	BNE loc_26_ADDA
 	LDA $044B,X
 	CMP #$20
@@ -1546,15 +1546,15 @@ loc_26_ADDA:
 	SEC
 	SBC #$21
 	STA $044B,X
-	LDA $0447,X
+	LDA ExtraObj_ID+4,X
 	SBC #$00
-	STA $0447,X
+	STA ExtraObj_ID+4,X
 loc_26_ADEE:
-	LDA $0447,X
+	LDA ExtraObj_ID+4,X
 	CMP #$27
 	BNE loc_26_AE03
 	LDA #$23
-	STA $0447,X
+	STA ExtraObj_ID+4,X
 	LDA $044B,X
 	SEC
 	SBC #$40
@@ -1565,7 +1565,7 @@ loc_26_AE04:
 	LDX $0460
 	LDA dat_26_ADAB,X
 	LDX $044F
-	CMP $0447,X
+	CMP ExtraObj_ID+4,X
 	BNE loc_26_AE1F
 	LDA $044B,X
 	CMP #$1E
@@ -1577,15 +1577,15 @@ loc_26_AE1F:
 	SEC
 	SBC #$1F
 	STA $044B,X
-	LDA $0447,X
+	LDA ExtraObj_ID+4,X
 	SBC #$00
-	STA $0447,X
+	STA ExtraObj_ID+4,X
 loc_26_AE30:
-	LDA $0447,X
+	LDA ExtraObj_ID+4,X
 	CMP #$27
 	BNE loc_26_AE45
 	LDA #$23
-	STA $0447,X
+	STA ExtraObj_ID+4,X
 	LDA $044B,X
 	SEC
 	SBC #$40
@@ -1596,7 +1596,7 @@ loc_26_AE46:
 	LDX $0460
 	LDA dat_26_ADB0,X
 	LDX $044F
-	CMP $0447,X
+	CMP ExtraObj_ID+4,X
 	BNE loc_26_AE64
 	LDA $0460
 	CMP #$04
@@ -1610,20 +1610,20 @@ loc_26_AE64:
 	CLC
 	ADC #$1F
 	STA $044B,X
-	LDA $0447,X
+	LDA ExtraObj_ID+4,X
 	ADC #$00
-	STA $0447,X
-	INC $0445
-	INC $0445
+	STA ExtraObj_ID+4,X
+	INC ExtraObj_ID+2
+	INC ExtraObj_ID+2
 loc_26_AE7B:
-	LDA $0447,X
+	LDA ExtraObj_ID+4,X
 	CMP #$23
 	BNE loc_26_AE96
 	LDA $044B,X
 	CMP #$C0
 	BCC loc_26_AE96
 	LDA #$28
-	STA $0447,X
+	STA ExtraObj_ID+4,X
 	LDA $044B,X
 	AND #$1F
 	STA $044B,X
@@ -1633,7 +1633,7 @@ loc_26_AE97:
 	LDX $0460
 	LDA dat_26_ADAB,X
 	LDX $044F
-	CMP $0447,X
+	CMP ExtraObj_ID+4,X
 	BNE loc_26_AEB8
 	LDA $044B,X
 	CMP #$02
@@ -1648,18 +1648,18 @@ loc_26_AEB8:
 	SEC
 	SBC #$21
 	STA $044B,X
-	LDA $0447,X
+	LDA ExtraObj_ID+4,X
 	SBC #$00
-	STA $0447,X
-	INC $0446
+	STA ExtraObj_ID+4,X
+	INC ExtraObj_ID+3
 loc_26_AECC:
-	INC $0446
+	INC ExtraObj_ID+3
 loc_26_AECF:
-	LDA $0447,X
+	LDA ExtraObj_ID+4,X
 	CMP #$27
 	BNE loc_26_AEE4
 	LDA #$23
-	STA $0447,X
+	STA ExtraObj_ID+4,X
 	LDA $044B,X
 	SEC
 	SBC #$40

@@ -639,7 +639,7 @@ loc_10_C7D6:
 	DEY
 	BPL loc_10_C7D6
 	JMP loc_10_C7E7
-dat_10_C7DF:
+WorldMap_Update_Data1:
 	.byte $64, $61, $00, $50, $64, $61, $40, $58
 loc_10_C7E7:
 	LDA $7C41
@@ -653,7 +653,7 @@ loc_10_C7E7:
 loc_10_C7FC:
 	LDY #$07
 loc_10_C7FE:
-	LDA dat_10_C7DF,Y
+	LDA WorldMap_Update_Data1,Y
 	STA Sprite_RAM+132,Y
 	DEY
 	BPL loc_10_C7FE
@@ -2034,11 +2034,11 @@ loc_10_D38F:
 	LDX $045C
 	JSR sub_10_D463
 	LDA Temp_0E
-	STA $0447
+	STA ExtraObj_ID+4
 	LDA Temp_0F
 	STA $044B
 	JSR sub_10_D41D
-	LDA $0447
+	LDA ExtraObj_ID+4
 	STA $0451
 	LDA $044B
 	STA $0453
@@ -2560,7 +2560,7 @@ loc_10_D764:
 	CPX Temp_0F
 	BCC loc_10_D744
 	RTS
-sub_10_D76A:
+TitleScreen_Sub1:
 	LDX #$7F
 	LDA #$00
 loc_10_D76E:
@@ -2658,7 +2658,7 @@ loc_10_D80B:
 	STA Temp_09
 loc_10_D813:
 	RTS
-sub_10_D814:
+TitleScreen_Sub2:
 	LDA #$10
 	LDX Player_ScreenY
 	CPX #$08

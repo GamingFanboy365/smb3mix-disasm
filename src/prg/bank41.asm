@@ -268,7 +268,7 @@ Obj_E1_Main:
 Obj_E1_Sub1:
 	JSR sub_00_D986
 	JSR sub_00_D9CA
-	JMP sub_00_D722
+	JMP Object_CalcScreenPos
 Obj_E1_Sub2:
 	JSR sub_00_D757
 	LDA Temp_03
@@ -590,18 +590,18 @@ loc_41_A5AF:
 	BNE loc_41_A5CF
 	LDA #$10
 	STA Objects_XVel,X
-	JSR sub_00_DEBD
+	JSR Object_MoveX
 loc_41_A5CF:
-	JSR sub_00_D5B6
+	JSR Object_DeleteIfOffscreen
 	LDX Object_Slot
 loc_41_A5D4:
-	JSR sub_00_D722
+	JSR Object_CalcScreenPos
 	JSR sub_00_D2DC
 loc_41_A5DA:
 	RTS
 sub_41_A5DB:
-	JSR sub_00_DEBD
-	JSR sub_00_DE96
+	JSR Object_MoveX
+	JSR Object_MoveYCapped
 	LDA #$90
 	SEC
 	SBC Objects_Y,X
@@ -619,7 +619,7 @@ sub_41_A5DB:
 	PHA
 	ADC #$00
 	STA Objects_XHi,X
-	JSR sub_00_DF19
+	JSR Object_PlayerDistX
 	PLA
 	STA Objects_XHi,X
 	PLA
@@ -794,7 +794,7 @@ Obj_E3_Sub3:
 	STA $0460,X
 	JSR sub_00_D986
 	JSR sub_00_D9CA
-	JSR sub_00_C430
+	JSR ExtraObj_FindSlot
 	LDA Objects_Y,X
 	STA $05AD,Y
 	LDA Objects_YHi,X
@@ -802,7 +802,7 @@ Obj_E3_Sub3:
 	LDA Objects_X,X
 	STA $05B5,Y
 	LDA #$16
-	STA $0443,Y
+	STA ExtraObj_ID,Y
 	LDA #$17
 	STA $06A4,Y
 	RTS
@@ -1036,7 +1036,7 @@ Obj_E7_Sub2:
 	LDA #$00
 	STA $0637,X
 	STA $0667,X
-	JSR sub_00_C430
+	JSR ExtraObj_FindSlot
 	LDA Objects_Y,X
 	STA $05AD,Y
 	LDA Objects_YHi,X
@@ -1044,7 +1044,7 @@ Obj_E7_Sub2:
 	LDA Objects_X,X
 	STA $05B5,Y
 	LDA #$16
-	STA $0443,Y
+	STA ExtraObj_ID,Y
 	LDA #$17
 	STA $06A4,Y
 	RTS
@@ -1187,7 +1187,7 @@ sub_41_AA23:
 	STA $076A,X
 loc_41_AA36:
 	JSR Obj_E6_Sub1
-	JSR sub_00_D1F1
+	JSR Object_MoveXY
 	LDA a:$00D9,X
 	AND #$04
 	BEQ loc_41_AA4E
@@ -1651,7 +1651,7 @@ Obj_E8_Data1:
 	.byte $20, $1F, $1F, $1D, $1D, $1D, $1C, $1B, $1B, $1B, $1B, $1B, $1B, $1B, $1B, $1C
 	.byte $1D, $1D, $1D, $1F, $1F
 loc_41_ADBD:
-	JSR sub_00_DF19
+	JSR Object_PlayerDistX
 	LDA Objects_Timer,X
 	CMP #$01
 	BNE loc_41_ADCC
@@ -1673,7 +1673,7 @@ loc_41_ADD9:
 Obj_E8_Sub1:
 	LDA #$00
 	STA Temp_00
-	JSR sub_00_C430
+	JSR ExtraObj_FindSlot
 	LDA #$10
 	STA Objects_Timer,X
 	LDA #$01
@@ -1827,7 +1827,7 @@ loc_41_AEF5:
 	LDA #$03
 	STA Temp_00
 	JSR sub_41_BE92
-	JMP sub_00_D5FB
+	JMP Object_Delete
 loc_41_AF0B:
 	LDA #<sub_42_B13E
 	STA FarCall_Target
@@ -1957,7 +1957,7 @@ Obj_E8_Sub3:
 	BNE loc_41_B000
 	JSR sub_00_D986
 	JSR sub_00_D9CA
-	JSR sub_00_D722
+	JSR Object_CalcScreenPos
 	JMP sub_00_D7E6
 loc_41_B000:
 	LDY #$02
@@ -2099,7 +2099,7 @@ Obj_E9_Main:
 	BNE loc_41_B11D
 	LDA Objects_Frozen
 	BNE loc_41_B11D
-	JSR sub_00_D5B6
+	JSR Object_DeleteIfOffscreen
 	LDA Objects_Timer,X
 	BEQ loc_41_B102
 	CMP #$01
@@ -2113,7 +2113,7 @@ loc_41_B102:
 	STA Objects_XVel,X
 	LDA Obj_E9_Data2,Y
 	STA Objects_YVel,X
-	JSR sub_00_D1F1
+	JSR Object_MoveXY
 	LDA $D9,X
 	BEQ loc_41_B11A
 	LDA #$40
@@ -2172,14 +2172,14 @@ Obj_EB_Init:
 Obj_EB_Main:
 	JSR sub_41_B1CB
 	JSR sub_00_D2DC
-	JSR sub_00_DF19
+	JSR Object_PlayerDistX
 	LDA dat_41_A28E,Y
 	STA $065F,X
 	LDA Objects_Timer,X
 	BNE loc_41_B1C8
 	LDY Objects_Frame,X
 	BNE loc_41_B1BC
-	JSR sub_00_DF41
+	JSR Object_IsOffscreen
 	BNE loc_41_B1BC
 	JSR sub_00_DF2A
 	LDA Temp_0F
@@ -2205,13 +2205,13 @@ loc_41_B1BC:
 	EOR #$01
 	STA Objects_Frame,X
 loc_41_B1C8:
-	JMP sub_00_D5B6
+	JMP Object_DeleteIfOffscreen
 sub_41_B1CB:
 	JSR sub_00_D986
 	JSR sub_00_D9CA
 	JMP sub_00_D7B5
 Obj_EB_Sub1:
-	JSR sub_00_C430
+	JSR ExtraObj_FindSlot
 	JMP loc_41_ADF3
 Obj_EC_Data1:
 	.byte $F8, $08
@@ -2232,9 +2232,9 @@ loc_41_B1F4:
 	BNE loc_41_B1F4
 	RTS
 Obj_EC_Sub1:
-	JSR sub_00_C430
+	JSR ExtraObj_FindSlot
 	LDA #$18
-	STA $0443,Y
+	STA ExtraObj_ID,Y
 	LDA Objects_Y,X
 	SEC
 	SBC $066F,X
@@ -2287,7 +2287,7 @@ Obj_EC_Main:
 	ASL A
 	ASL A
 	STA $065F,X
-	JSR sub_00_D1F1
+	JSR Object_MoveXY
 	LDA a:$00D9,X
 	AND #$04
 	BEQ loc_41_B27A
@@ -2302,7 +2302,7 @@ loc_41_B27A:
 	ADC #$01
 	STA Objects_XVel,X
 loc_41_B28A:
-	JMP sub_00_D5B6
+	JMP Object_DeleteIfOffscreen
 loc_41_B28D:
 	LDA $066F,X
 	BEQ loc_41_B2B5
@@ -2460,7 +2460,7 @@ Obj_ED_Sub3:
 Obj_ED_Data1:
 	.byte $80, $40
 loc_41_B39E:
-	JMP sub_00_D5FB
+	JMP Object_Delete
 loc_41_B3A1:
 	LDA $0677,X
 	BMI loc_41_B39E
@@ -2773,7 +2773,7 @@ Obj_EE_Sub1:
 	LDX Object_Slot
 	RTS
 Obj_EE_Sub2:
-	JSR sub_00_D1F1
+	JSR Object_MoveXY
 	LDA Objects_Var1,X
 	CMP #$03
 	BCC loc_41_B615
@@ -2982,7 +2982,7 @@ Obj_EF_Init:
 	STA $7C23,X
 	RTS
 Obj_EF_Main:
-	JSR sub_00_DF19
+	JSR Object_PlayerDistX
 	LDA dat_41_A28E,Y
 	STA $065F,X
 	JSR Obj_EF_Sub6
@@ -3052,7 +3052,7 @@ Obj_EF_Sub1:
 	LDA #$23
 	STA $0460,X
 	INC Objects_YVel,X
-	JSR sub_00_DE96
+	JSR Object_MoveYCapped
 	JMP loc_41_B806
 Obj_EF_Sub2:
 	LDA $04E3
@@ -3076,7 +3076,7 @@ Obj_EF_Sub3:
 	LDA #$01
 	STA $0450,Y
 	LDA #$16
-	STA $0443,Y
+	STA ExtraObj_ID,Y
 	LDA #$17
 	STA $06A4,Y
 	RTS
@@ -3102,7 +3102,7 @@ Obj_EF_Sub4:
 	TAY
 	LDA Obj_EF_Data1,Y
 	STA Temp_00
-	JSR sub_00_C430
+	JSR ExtraObj_FindSlot
 	LDA Objects_X,X
 	CLC
 	ADC Temp_00
@@ -3141,7 +3141,7 @@ Obj_EF_Sub5:
 loc_41_B8CB:
 	LDA Obj_EF_Data2,Y
 	STA Objects_XVel,X
-	JSR sub_00_DEBD
+	JSR Object_MoveX
 	RTS
 loc_41_B8D4:
 	LDA #$08
@@ -3153,7 +3153,7 @@ loc_41_B8D4:
 	INC Objects_Var1,X
 	RTS
 loc_41_B8E4:
-	JSR sub_00_D1F1
+	JSR Object_MoveXY
 	LDA a:$00D9,X
 	AND #$04
 	BEQ loc_41_B8FA
@@ -3313,7 +3313,7 @@ loc_41_BA10:
 	JSR Obj_EF_Sub1
 	LDA Objects_Timer,X
 	BNE loc_41_BA0F
-	JMP sub_00_D5FB
+	JMP Object_Delete
 Obj_F0_Init:
 	LDA #<Obj_F0_Sub2
 	STA FarCall_Target
@@ -3392,7 +3392,7 @@ loc_41_BA9D:
 Obj_F1_Data1:
 	.byte $70, $90
 Obj_F1_Main:
-	JSR sub_00_D5B6
+	JSR Object_DeleteIfOffscreen
 	JSR sub_00_D7E6
 	JSR sub_00_DA2A
 	LDA Objects_Var2,X
@@ -3436,7 +3436,7 @@ loc_41_BAEF:
 	STA Objects_Timer,X
 	BNE loc_41_BB06
 loc_41_BAFD:
-	JSR sub_00_DF19
+	JSR Object_PlayerDistX
 	LDA dat_41_A28E,Y
 	STA $065F,X
 loc_41_BB06:
@@ -3731,7 +3731,7 @@ loc_41_BD4D:
 	LDA Objects_YHi,X
 	CMP #$02
 	BCS loc_41_BD60
-	JSR sub_00_D1F1
+	JSR Object_MoveXY
 	LDA a:$00D9,X
 	AND #$04
 	BEQ loc_41_BD67
@@ -3758,7 +3758,7 @@ loc_41_BD7D:
 	RTS
 loc_41_BD7E:
 	JSR sub_00_D2DC
-	JSR sub_00_DF19
+	JSR Object_PlayerDistX
 	LDA dat_41_A28E,Y
 	STA $065F,X
 	LDA Objects_Timer,X
@@ -3816,7 +3816,7 @@ Obj_F4_Init:
 	STA $03FC
 	LDA #$80
 	STA Music_RequestB
-	JMP sub_00_D5FB
+	JMP Object_Delete
 loc_41_BDF7:
 	RTS
 dat_41_BDF8:

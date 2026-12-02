@@ -679,6 +679,7 @@ loc_63_E77E:
 	LDY #$7F
 	RTS
 Sound_EnvelopePtrs:
+Sound_EnvelopeValue_Data1 = * + 1
 	.word dat_28_A391
 	.word dat_28_A3E8
 	.word dat_28_A43F
@@ -688,6 +689,7 @@ Sound_EnvelopePtrs:
 	.word dat_28_A3E8
 	.word dat_28_A59C
 Sound_EnvelopePtrsShort:
+Sound_EnvelopeValue_Data2 = * + 1
 	.word dat_28_A3D1
 	.word dat_28_A428
 	.word dat_28_A47F
@@ -709,13 +711,13 @@ Sound_EnvelopeValue:
 	BCC loc_63_E7BC
 	LDA Sound_EnvelopePtrs,X
 	STA $71
-	LDA Sound_EnvelopePtrs+1,X
+	LDA Sound_EnvelopeValue_Data1,X
 	STA $72
 	BNE loc_63_E7C6
 loc_63_E7BC:
 	LDA Sound_EnvelopePtrsShort,X
 	STA $71
-	LDA Sound_EnvelopePtrsShort+1,X
+	LDA Sound_EnvelopeValue_Data2,X
 	STA $72
 loc_63_E7C6:
 	LDA ($71),Y
@@ -1019,9 +1021,9 @@ DMC_SampleData2:
 	.byte $22, $24, $69, $DF, $5E, $95, $12, $29, $69, $5B, $AB, $A9, $20, $A9, $6D, $6F
 	.byte $5B, $51, $2A, $55, $96, $AC, $4A, $B5, $2D, $4B, $A9, $65, $55, $95, $AD, $2A
 	.byte $95, $A5, $D4, $6A, $57, $25, $92, $AA, $DA, $6D
-dat_63_F480:
+NMI_Data1:
 	.byte $A0, $40, $A0, $60
-dat_63_F484:
+NMI_Data2:
 	.byte $40, $60, $A0, $40
 NMI:
 	SEI
@@ -1043,9 +1045,9 @@ loc_63_F49B:
 	AND #$7F
 	TAY
 	DEY
-	LDA dat_63_F480,Y
+	LDA NMI_Data1,Y
 	STA NMI_Mode
-	LDA dat_63_F484,Y
+	LDA NMI_Data2,Y
 	STA IRQ_Mode
 loc_63_F4AD:
 	LDA $7955
@@ -1058,13 +1060,14 @@ loc_63_F4B5:
 	LSR A
 	LSR A
 	TAX
-	LDA NMI_ModeTable+1,X
+	LDA NMI_Data3,X
 	PHA
 	LDA NMI_ModeTable,X
 	PHA
 	RTS
 ; NMI handlers by mode ($0100 / 16), through RTS.
 NMI_ModeTable:
+NMI_Data3 = * + 1
 	.word loc_63_F4D4 - 1
 	.word loc_63_F70F - 1
 	.word loc_22_CF89 - 1
@@ -1385,9 +1388,9 @@ IRQ:
 	LDA $7957
 	CMP #$5A
 	BEQ loc_63_F79C
-	LDA Vectors+2
+	LDA IRQ_Data2
 	STA Temp_00
-	LDA Vectors+3
+	LDA IRQ_Data3
 	STA Temp_01
 	JMP (Temp_00)
 loc_63_F79C:
@@ -1401,13 +1404,14 @@ loc_63_F79C:
 	LSR A
 	LSR A
 	TAX
-	LDA IRQ_ModeTable+1,X
+	LDA IRQ_Data1,X
 	PHA
 	LDA IRQ_ModeTable,X
 	PHA
 	RTS
 ; IRQ handlers by screen split mode ($0101 / 16, in steps of 2), through RTS.
 IRQ_ModeTable:
+IRQ_Data1 = * + 1
 	.word loc_63_F7C2 - 1
 	.word IRQ_TitleScreen - 1
 	.word loc_63_F982 - 1
@@ -1763,9 +1767,9 @@ loc_63_FA50:
 	LDA #$00
 	STA $0378
 	JMP loc_63_F8A6
-dat_63_FAD2:
+LevelGen_B23_Fixed_Data11:
 	.byte $02, $02, $02, $06
-dat_63_FAD6:
+LevelGen_B23_Fixed_Data12:
 	.byte $34, $34, $34, $00
 loc_63_FADA:
 	STA MMC3_IRQ_DISABLE
@@ -1774,11 +1778,11 @@ loc_63_FADA:
 loc_63_FAE3:
 	CPY #$03
 	BEQ loc_63_FAF0
-	LDA dat_63_FAD6,Y
+	LDA LevelGen_B23_Fixed_Data12,Y
 	STA MMC3_IRQ_LATCH
 	STA MMC3_IRQ_ENABLE
 loc_63_FAF0:
-	LDX dat_63_FAD2,Y
+	LDX LevelGen_B23_Fixed_Data11,Y
 loc_63_FAF3:
 	NOP
 	DEX
@@ -2312,10 +2316,10 @@ loc_63_FF1C:
 	LDA $06CC
 	BEQ loc_63_FF2F
 	LDA Pad_PressedNow
-	JSR sub_62_9E66
+	JSR ReadControllers_Sub1
 	STA Pad_PressedNow
 	LDA Pad_HeldNow
-	JSR sub_62_9E66
+	JSR ReadControllers_Sub1
 	STA Pad_HeldNow
 loc_63_FF2F:
 	RTS
@@ -2421,5 +2425,7 @@ MapPage_C000:
 	.res 18, $FF
 Vectors:
 	.word NMI
+IRQ_Data2:
+IRQ_Data3 = * + 1
 	.word RESET
 	.word IRQ

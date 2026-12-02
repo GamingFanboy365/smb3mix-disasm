@@ -73,8 +73,8 @@ loc_19_A408:
 	LDY #$00
 loc_19_A40A:
 	LDA #$80
-	JSR sub_62_9588
-	JSR sub_62_9559
+	JSR TileMem_SetAllScreensLow
+	JSR TileMem_SetAllScreens
 	CPY #$F0
 	BNE loc_19_A40A
 	JMP loc_62_9644
@@ -82,12 +82,12 @@ loc_19_A419:
 	LDY #$00
 loc_19_A41B:
 	LDA #$CC
-	JSR sub_62_9588
-	JSR sub_62_9559
+	JSR TileMem_SetAllScreensLow
+	JSR TileMem_SetAllScreens
 	CPY #$F0
 	BNE loc_19_A41B
 	JMP loc_62_9644
-dat_19_A42A:
+LevelGen_B19_Variable_Data1:
 	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69
 LevelGen_B19_Variable:
 	LDA Temp_0E
@@ -104,7 +104,7 @@ LevelGen_B19_Variable:
 	LSR A
 	LSR A
 	CLC
-	ADC dat_19_A42A,X
+	ADC LevelGen_B19_Variable_Data1,X
 	TAX
 	DEX
 	TXA
@@ -215,13 +215,13 @@ dat_19_A4C6:
 	.word loc_14_C90C
 	.word loc_14_C90C
 	.word loc_14_C87C
-dat_19_A51A:
+LevelGen_B19_Variable_Data2:
 	.byte $1F, $7A, $4B, $5B, $4F, $53, $57
-dat_19_A521:
+LevelGen_B19_Variable_Data3:
 	.byte $20, $7B, $4C, $5C, $50, $54, $58
-dat_19_A528:
+LevelGen_B19_Variable_Data4:
 	.byte $02, $7C, $4D, $5D, $51, $55, $59
-dat_19_A52F:
+LevelGen_B19_Variable_Data5:
 	.byte $06, $7D, $4E, $5E, $52, $56, $5A
 loc_19_A536:
 	LDA TileMem_Ptr
@@ -244,30 +244,30 @@ loc_19_A536:
 	LDA Temp_02
 	STA Temp_03
 loc_19_A556:
-	LDA dat_19_A51A,X
+	LDA LevelGen_B19_Variable_Data2,X
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
-	LDA dat_19_A521,X
+	JSR TileMem_StepRight
+	LDA LevelGen_B19_Variable_Data3,X
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEC Temp_03
 	BPL loc_19_A556
 	JSR sub_19_AA06
 loc_19_A56D:
-	LDA dat_19_A528,X
+	LDA LevelGen_B19_Variable_Data4,X
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
-	LDA dat_19_A52F,X
+	JSR TileMem_StepRight
+	LDA LevelGen_B19_Variable_Data5,X
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEC Temp_02
 	BPL loc_19_A56D
 	RTS
-dat_19_A582:
+LevelGen_B19_Variable_Data6:
 	.byte $A4, $A7, $AA
-dat_19_A585:
+LevelGen_B19_Variable_Data7:
 	.byte $A5, $A8, $AB
-dat_19_A588:
+LevelGen_B19_Variable_Data8:
 	.byte $A6, $A9, $AC
 loc_19_A58B:
 	LDA TileMem_Ptr
@@ -280,13 +280,13 @@ loc_19_A58B:
 	LDY TileMem_Offset
 	LDX #$00
 loc_19_A59F:
-	LDA dat_19_A582,X
+	LDA LevelGen_B19_Variable_Data6,X
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
-	LDA dat_19_A585,X
+	JSR TileMem_StepRight
+	LDA LevelGen_B19_Variable_Data7,X
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
-	LDA dat_19_A588,X
+	JSR TileMem_StepRight
+	LDA LevelGen_B19_Variable_Data8,X
 	STA (TileMem_Ptr),Y
 	JSR sub_19_AA06
 	CPX #$02
@@ -296,9 +296,9 @@ loc_19_A5BC:
 	DEC Temp_02
 	BPL loc_19_A59F
 	RTS
-dat_19_A5C1:
+LevelGen_B19_Variable_Data9:
 	.byte $F4, $F5
-dat_19_A5C3:
+LevelGen_B19_Variable_Data10:
 	.byte $F6, $F7
 loc_19_A5C5:
 	LDA TileMem_Ptr
@@ -314,7 +314,7 @@ loc_19_A5D9:
 	LDA Temp_02
 	STA Temp_03
 loc_19_A5DD:
-	LDA dat_19_A5C1,X
+	LDA LevelGen_B19_Variable_Data9,X
 	STA (TileMem_Ptr),Y
 	TYA
 	CLC
@@ -323,7 +323,7 @@ loc_19_A5DD:
 	LDA TileMem_Ptr+1
 	ADC #$00
 	STA TileMem_Ptr+1
-	LDA dat_19_A5C3,X
+	LDA LevelGen_B19_Variable_Data10,X
 	STA (TileMem_Ptr),Y
 	TYA
 	CLC
@@ -339,7 +339,7 @@ loc_19_A5DD:
 	LDA Temp_01
 	STA TileMem_Ptr+1
 	LDY TileMem_Offset
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	STY TileMem_Offset
 	LDA TileMem_Ptr
 	STA Temp_00
@@ -349,7 +349,7 @@ loc_19_A5DD:
 	CPX #$02
 	BNE loc_19_A5D9
 	RTS
-dat_19_A620:
+LevelGen_B19_Variable_Data11:
 	.byte $B8, $B9
 loc_19_A622:
 	LDA TileMem_Ptr
@@ -365,9 +365,9 @@ loc_19_A633:
 	LDA Temp_02
 	STA Temp_03
 loc_19_A63A:
-	LDA dat_19_A620,X
+	LDA LevelGen_B19_Variable_Data11,X
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEC Temp_03
 	BPL loc_19_A63A
 	JSR sub_19_AA06
@@ -375,13 +375,13 @@ loc_19_A63A:
 	CPX #$02
 	BNE loc_19_A633
 	RTS
-dat_19_A64F:
+LevelGen_B19_Fixed_Data1:
 	.byte $CC, $CC, $CC, $CC, $CD, $C7, $CC, $CC, $CC, $CC, $FF, $CC, $CC, $CC, $C6, $C5
 	.byte $C5, $CE, $CC, $CC, $CC, $FF, $CC, $CC, $CD, $C5, $C5, $C5, $C5, $C7, $CC, $CC
 	.byte $FF, $CC, $C6, $C5, $C5, $C5, $C5, $C5, $C5, $CE, $CC, $FF, $CD, $C5, $C5, $C5
 	.byte $C5, $C5, $C5, $C5, $C5, $CE, $FF, $C8, $C5, $C5, $C5, $C5, $C5, $C5, $C5, $C5
 	.byte $D0, $FF, $CC, $CF, $C5, $C5, $C5, $C5, $C5, $C5, $C9, $CC, $FF
-dat_19_A69C:
+LevelGen_B19_Fixed_Data2:
 	.byte $C6, $CD, $C7, $CE, $C8, $CF, $C9, $D0
 loc_19_A6A4:
 	LDA TileMem_Ptr
@@ -393,7 +393,7 @@ loc_19_A6A4:
 	LDX #$00
 	LDY TileMem_Offset
 loc_19_A6B5:
-	LDA dat_19_A64F,X
+	LDA LevelGen_B19_Fixed_Data1,X
 	CMP #$CC
 	BEQ loc_19_A6FE
 	CMP #$FF
@@ -406,7 +406,7 @@ loc_19_A6B5:
 	STY Temp_04
 	LDY #$07
 loc_19_A6CE:
-	CMP dat_19_A69C,Y
+	CMP LevelGen_B19_Fixed_Data2,Y
 	BEQ loc_19_A6DB
 	DEY
 	BPL loc_19_A6CE
@@ -419,10 +419,10 @@ loc_19_A6DB:
 	TAY
 	INY
 loc_19_A6E0:
-	LDA dat_19_A64F,X
+	LDA LevelGen_B19_Fixed_Data1,X
 	CMP #$C5
 	BEQ loc_19_A6F4
-	CMP dat_19_A69C,Y
+	CMP LevelGen_B19_Fixed_Data2,Y
 	BEQ loc_19_A6F4
 	DEY
 	TYA
@@ -433,11 +433,11 @@ loc_19_A6F4:
 	LDY Temp_04
 	JMP loc_19_A6FC
 loc_19_A6F9:
-	LDA dat_19_A64F,X
+	LDA LevelGen_B19_Fixed_Data1,X
 loc_19_A6FC:
 	STA (TileMem_Ptr),Y
 loc_19_A6FE:
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	INX
 	JMP loc_19_A6B5
 loc_19_A705:
@@ -450,23 +450,23 @@ loc_19_A70E:
 	LDY #$50
 loc_19_A710:
 	LDA #$C5
-	JSR sub_62_9588
-	JSR sub_62_9559
+	JSR TileMem_SetAllScreensLow
+	JSR TileMem_SetAllScreens
 	CPY #$F0
 	BNE loc_19_A710
 	LDY #$00
 loc_19_A71E:
 	LDA #$C5
-	JSR sub_62_9588
+	JSR TileMem_SetAllScreensLow
 	INY
 	CPY #$F0
 	BNE loc_19_A71E
 	RTS
-dat_19_A729:
+LevelGen_B19_Fixed_Data3:
 	.byte $07, $08, $09
-dat_19_A72C:
+LevelGen_B19_Fixed_Data4:
 	.byte $84, $81
-dat_19_A72E:
+LevelGen_B19_Fixed_Data5:
 	.byte $87, $88
 loc_19_A730:
 	LDA #$60
@@ -499,36 +499,36 @@ loc_19_A75A:
 	PLA
 	TAX
 	LDY TileMem_Offset
-	LDA dat_19_A729,X
+	LDA LevelGen_B19_Fixed_Data3,X
 	STA Temp_00
 	LDX #$01
 	LDA (TileMem_Ptr),Y
 loc_19_A76C:
-	CMP dat_19_A72C,X
+	CMP LevelGen_B19_Fixed_Data4,X
 	BEQ loc_19_A783
 	DEX
 	BPL loc_19_A76C
 	LDX #$01
 loc_19_A776:
-	CMP dat_19_A72E,X
+	CMP LevelGen_B19_Fixed_Data5,X
 	BEQ loc_19_A788
 	DEX
 	BPL loc_19_A776
 	LDA Temp_00
 	JMP loc_19_A786
 loc_19_A783:
-	LDA dat_19_A72E,X
+	LDA LevelGen_B19_Fixed_Data5,X
 loc_19_A786:
 	STA (TileMem_Ptr),Y
 loc_19_A788:
 	DEC $05CD
 	BPL loc_19_A735
 	RTS
-dat_19_A78E:
+LevelGen_B19_Variable_Data12:
 	.byte $D4, $EB, $D1, $E8
-dat_19_A792:
+LevelGen_B19_Variable_Data13:
 	.byte $D5, $EC, $D2, $E9
-dat_19_A796:
+LevelGen_B19_Variable_Data14:
 	.byte $D6, $ED, $D3, $EA
 loc_19_A79A:
 	LDA TileMem_Ptr
@@ -551,16 +551,16 @@ loc_19_A7B4:
 	LDY TileMem_Offset
 	LDA Temp_02
 	STA Temp_03
-	LDA dat_19_A78E,X
+	LDA LevelGen_B19_Variable_Data12,X
 	JMP loc_19_A7C4
 loc_19_A7C1:
-	LDA dat_19_A792,X
+	LDA LevelGen_B19_Variable_Data13,X
 loc_19_A7C4:
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEC Temp_03
 	BNE loc_19_A7C1
-	LDA dat_19_A796,X
+	LDA LevelGen_B19_Variable_Data14,X
 	STA (TileMem_Ptr),Y
 	JSR sub_19_AA06
 	INX
@@ -568,14 +568,14 @@ loc_19_A7C4:
 	AND #$01
 	BNE loc_19_A7B4
 	RTS
-dat_19_A7DC:
+LevelGen_B19_Variable_Data15:
 	.byte $0E, $26, $25, $0D
-dat_19_A7E0:
+LevelGen_B19_Variable_Data16:
 	.byte $0A, $22, $21, $0B
-dat_19_A7E4:
+LevelGen_B19_Variable_Data17:
 	.byte $0F, $24, $23, $0C
 loc_19_A7E8:
-	JSR sub_19_A9EA
+	JSR LevelGen_B19_Variable_Sub1
 	LDA $0706
 	AND #$0F
 	STA Temp_03
@@ -584,16 +584,16 @@ loc_19_A7F4:
 	LDY TileMem_Offset
 	LDA Temp_02
 	STA Temp_04
-	LDA dat_19_A7DC,X
+	LDA LevelGen_B19_Variable_Data15,X
 	JMP loc_19_A804
 loc_19_A801:
-	LDA dat_19_A7E0,X
+	LDA LevelGen_B19_Variable_Data16,X
 loc_19_A804:
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEC Temp_04
 	BNE loc_19_A801
-	LDA dat_19_A7E4,X
+	LDA LevelGen_B19_Variable_Data17,X
 	STA (TileMem_Ptr),Y
 	JSR sub_19_AA06
 	DEC Temp_03
@@ -629,7 +629,7 @@ loc_19_A844:
 loc_19_A84E:
 	TXA
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEC Temp_02
 	BNE loc_19_A844
 	LDX #$E4
@@ -641,14 +641,14 @@ loc_19_A862:
 	TXA
 	STA (TileMem_Ptr),Y
 	RTS
-dat_19_A866:
+LevelGen_B19_Variable_Data18:
 	.byte $0A, $36
-dat_19_A868:
+LevelGen_B19_Variable_Data19:
 	.byte $00, $01
-dat_19_A86A:
+LevelGen_B19_Variable_Data20:
 	.byte $10, $11
 loc_19_A86C:
-	JSR sub_19_A9EA
+	JSR LevelGen_B19_Variable_Sub1
 	LDX #$00
 loc_19_A871:
 	LDY TileMem_Offset
@@ -656,24 +656,24 @@ loc_19_A871:
 	STA Temp_04
 loc_19_A878:
 	STX Temp_03
-	LDA dat_19_A866,X
+	LDA LevelGen_B19_Variable_Data18,X
 	CMP #$36
 	BEQ loc_19_A895
 	LDX #$01
 	LDA (TileMem_Ptr),Y
 loc_19_A885:
-	CMP dat_19_A868,X
+	CMP LevelGen_B19_Variable_Data19,X
 	BEQ loc_19_A892
 	DEX
 	BPL loc_19_A885
 	LDA #$0A
 	JMP loc_19_A895
 loc_19_A892:
-	LDA dat_19_A86A,X
+	LDA LevelGen_B19_Variable_Data20,X
 loc_19_A895:
 	LDX Temp_03
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEC Temp_04
 	BPL loc_19_A878
 	JSR sub_19_AA06
@@ -681,14 +681,14 @@ loc_19_A895:
 	CPX #$02
 	BNE loc_19_A871
 	RTS
-dat_19_A8A9:
+LevelGen_B19_Variable_Data21:
 	.byte $C3, $EE
-dat_19_A8AB:
+LevelGen_B19_Variable_Data22:
 	.byte $C8, $CF, $D0, $C9, $C5
-dat_19_A8B0:
+LevelGen_B19_Variable_Data23:
 	.byte $CA, $CA, $CB, $CB, $C4
 loc_19_A8B5:
-	JSR sub_19_A9EA
+	JSR LevelGen_B19_Variable_Sub1
 	LDX #$00
 loc_19_A8BA:
 	LDY TileMem_Offset
@@ -696,24 +696,24 @@ loc_19_A8BA:
 	STA Temp_04
 loc_19_A8C1:
 	STX Temp_03
-	LDA dat_19_A8A9,X
+	LDA LevelGen_B19_Variable_Data21,X
 	CMP #$EE
 	BEQ loc_19_A8DE
 	LDX #$04
 	LDA (TileMem_Ptr),Y
 loc_19_A8CE:
-	CMP dat_19_A8AB,X
+	CMP LevelGen_B19_Variable_Data22,X
 	BEQ loc_19_A8DB
 	DEX
 	BPL loc_19_A8CE
 	LDA #$C3
 	JMP loc_19_A8DE
 loc_19_A8DB:
-	LDA dat_19_A8B0,X
+	LDA LevelGen_B19_Variable_Data23,X
 loc_19_A8DE:
 	LDX Temp_03
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEC Temp_04
 	BPL loc_19_A8C1
 	JSR sub_19_AA06
@@ -742,7 +742,7 @@ loc_19_A913:
 	LDA #$8B
 loc_19_A915:
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEX
 	BNE loc_19_A913
 	LDA #$8C
@@ -786,13 +786,13 @@ loc_19_A953:
 	JMP loc_19_A908
 loc_19_A961:
 	RTS
-dat_19_A962:
+LevelGen_B19_Fixed_Data6:
 	.byte $C5, $C5, $C5, $C9, $CF, $FF, $C9, $CF, $D0, $CC, $CD, $FF, $CE, $CC, $CC, $C6
 	.byte $C5, $FF, $C5, $C7, $CD, $C5, $C5, $FF, $C9, $CF, $C9, $CF, $C5, $FF, $CE, $CC
 	.byte $CC, $CC, $C8, $FF, $C5, $C7, $C6, $CE, $CD, $FF
-dat_19_A98C:
+LevelGen_B19_Fixed_Data7:
 	.byte $00, $18
-dat_19_A98E:
+LevelGen_B19_Fixed_Data8:
 	.byte $03, $02
 loc_19_A990:
 	LDA TileMem_Ptr
@@ -803,17 +803,17 @@ loc_19_A990:
 	SEC
 	SBC #$06
 	TAX
-	LDA dat_19_A98E,X
+	LDA LevelGen_B19_Fixed_Data8,X
 	STA Temp_02
-	LDA dat_19_A98C,X
+	LDA LevelGen_B19_Fixed_Data7,X
 	TAX
 	LDY TileMem_Offset
 loc_19_A9AB:
-	LDA dat_19_A962,X
+	LDA LevelGen_B19_Fixed_Data6,X
 	CMP #$FF
 	BEQ loc_19_A9BB
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	INX
 	JMP loc_19_A9AB
 loc_19_A9BB:
@@ -823,7 +823,7 @@ loc_19_A9BB:
 	BPL loc_19_A9AB
 	RTS
 loc_19_A9C4:
-	JSR sub_19_A9EA
+	JSR LevelGen_B19_Variable_Sub1
 	LDA $0706
 	AND #$0F
 	TAX
@@ -834,7 +834,7 @@ loc_19_A9CD:
 loc_19_A9D4:
 	LDA #$C5
 	STA (TileMem_Ptr),Y
-	JSR sub_14_DDE5
+	JSR TileMem_StepRight
 	DEC Temp_03
 	LDA Temp_03
 	CMP #$FF
@@ -843,7 +843,7 @@ loc_19_A9D4:
 	DEX
 	BPL loc_19_A9CD
 	RTS
-sub_19_A9EA:
+LevelGen_B19_Variable_Sub1:
 	LDY #$00
 	LDA (Level_LayoutPtr),Y
 	STA Temp_02

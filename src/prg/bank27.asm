@@ -765,6 +765,7 @@ Palettes_TS15:
 dat_27_B78D:
 	.byte $FF, $17, $36, $0F, $FF, $17, $36, $0F, $FF, $17, $36, $0F, $FF, $17, $36, $0F
 Tileset_Palettes:
+LoadLevelPalettes_Data1 = * + 1
 	.word Palettes_TS0
 	.word Palettes_TS1
 	.word Palettes_TS2
@@ -785,18 +786,18 @@ Tileset_Palettes:
 	.word Palettes_TS16
 	.word Palettes_TS18
 	.word Palettes_TS16
-dat_27_B7C5:
+LoadLevelPalettes_Data2:
 	.byte $0F, $16, $30, $36, $0F, $16, $30, $21, $0F, $1A, $30, $36, $0F, $1A, $30, $31
 	.byte $0F, $16, $30, $36, $0F, $16, $30, $21
-dat_27_B7DD:
+LoadLevelPalettes_Data3:
 	.byte $16, $1A, $16, $00, $00, $00
-dat_27_B7E3:
+LoadLevelPalettes_Data4:
 	.byte $00, $01, $02, $03, $04, $05, $06, $07, $08, $FF
-dat_27_B7ED:
+LoadLevelPalettes_Data5:
 	.byte $16
-dat_27_B7EE:
+LoadLevelPalettes_Data6:
 	.byte $36
-dat_27_B7EF:
+LoadLevelPalettes_Data7:
 	.byte $0F, $FF, $16, $36, $0F, $FF, $27, $36, $16, $FF, $17, $36, $0F, $FF, $21, $31
 	.byte $02, $FF, $30, $36, $0F, $FF, $30, $36, $0F, $FF, $30, $36, $0F, $FF, $16, $36
 	.byte $0F
@@ -806,13 +807,13 @@ LoadLevelPalettes:
 	TAY
 	LDA Tileset_Palettes,Y
 	STA Temp_00
-	LDA Tileset_Palettes+1,Y
+	LDA LoadLevelPalettes_Data1,Y
 	STA Temp_01
 	LDY $1A
 	BEQ loc_27_B83E
 	LDA Tileset_Palettes,Y
 	STA Temp_00
-	LDA Tileset_Palettes+1,Y
+	LDA LoadLevelPalettes_Data1,Y
 	STA Temp_01
 	LDY #$1F
 loc_27_B82F:
@@ -889,7 +890,7 @@ loc_27_B882:
 	TAY
 	LDX #$00
 loc_27_B8B4:
-	LDA dat_27_B7C5,Y
+	LDA LoadLevelPalettes_Data2,Y
 	STA $7C47,X
 	INY
 	INX
@@ -902,7 +903,7 @@ loc_27_B8C3:
 	LDX Player_Current
 	LDA Player_Character,X
 	TAX
-	LDA dat_27_B7DD,X
+	LDA LoadLevelPalettes_Data3,X
 	STA $7C54
 	BNE loc_27_B910
 loc_27_B8D6:
@@ -912,7 +913,7 @@ loc_27_B8D6:
 	LDY #$08
 	LDA $0742,X
 loc_27_B8E2:
-	CMP dat_27_B7E3,Y
+	CMP LoadLevelPalettes_Data4,Y
 	BEQ loc_27_B8EC
 	DEY
 	BPL loc_27_B8E2
@@ -922,17 +923,17 @@ loc_27_B8EC:
 	ASL A
 	ASL A
 	TAY
-	LDA dat_27_B7EF,Y
+	LDA LoadLevelPalettes_Data7,Y
 	STA $7C56
-	LDA dat_27_B7EE,Y
+	LDA LoadLevelPalettes_Data6,Y
 	STA $7C55
-	LDA dat_27_B7ED,Y
+	LDA LoadLevelPalettes_Data5,Y
 	STA $7C54
 	CMP #$16
 	BNE loc_27_B910
 	LDA Player_Character,X
 	TAX
-	LDA dat_27_B7DD,X
+	LDA LoadLevelPalettes_Data3,X
 	STA $7C54
 loc_27_B910:
 	LDA Level_Tileset
@@ -1102,7 +1103,7 @@ loc_27_BA3B:
 	LDA $7C13,X
 	LDY $06CC
 	BEQ loc_27_BA46
-	JSR sub_00_DF3B
+	JSR Math_Negate
 loc_27_BA46:
 	STA Temp_00
 	LDY #$00
