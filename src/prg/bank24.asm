@@ -450,9 +450,9 @@ sub_24_A537:
 	LDA $5E
 	ASL A
 	TAY
-	LDA dat_25_C000,Y
+	LDA PPUStrings,Y
 	STA $69
-	LDA dat_25_C001,Y
+	LDA PPUStrings+1,Y
 	STA $6A
 	LDA #$01
 	STA $1C
@@ -565,9 +565,9 @@ loc_24_A5ED:
 	LDA #$01
 	ASL A
 	TAY
-	LDA dat_25_C000,Y
+	LDA PPUStrings,Y
 	STA $69
-	LDA dat_25_C001,Y
+	LDA PPUStrings+1,Y
 	STA $6A
 	JSR sub_24_A58A
 	LDA #$00
@@ -646,9 +646,9 @@ loc_24_A6A9:
 	LDA $AD
 	ASL A
 	TAY
-	LDA dat_25_C000,Y
+	LDA PPUStrings,Y
 	STA $69
-	LDA dat_25_C001,Y
+	LDA PPUStrings+1,Y
 	STA $6A
 	JSR sub_24_A58A
 	DEC $AD
@@ -718,9 +718,9 @@ loc_24_A72D:
 	LDA $AD
 	ASL A
 	TAY
-	LDA dat_25_C000,Y
+	LDA PPUStrings,Y
 	STA $69
-	LDA dat_25_C001,Y
+	LDA PPUStrings+1,Y
 	STA $6A
 	JSR sub_24_A58A
 	DEC $AD
@@ -2033,9 +2033,9 @@ loc_24_B45A:
 	LDA $AD
 	ASL A
 	TAY
-	LDA dat_25_C000,Y
+	LDA PPUStrings,Y
 	STA $69
-	LDA dat_25_C001,Y
+	LDA PPUStrings+1,Y
 	STA $6A
 	JSR sub_24_A58A
 	DEC $AD

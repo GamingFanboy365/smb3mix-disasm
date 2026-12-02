@@ -1279,6 +1279,8 @@ def main():
             if t.in_bank(eb, target):
                 t.add_data_label(eb, target)
                 t.items[b][slot] = ('word', eb, target, 0)
+            else:
+                t.items[b][slot] = ('word', None, target, 0)   # e.g. a RAM address
         cfg.data.append((b, a, a + 2 * n - 1, 'word'))
     w = Writer(t, cfg, prg)
     os.makedirs(os.path.join(args.outdir, 'prg'), exist_ok=True)

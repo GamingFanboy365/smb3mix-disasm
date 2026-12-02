@@ -2437,7 +2437,7 @@ Tileset_BlockTables:
 	.word Blocks_B21
 	.word Blocks_B16
 	.word Blocks_B17
-	.byte $00, $A0
+	.word $A000
 	.word Blocks_B18
 	.word Blocks_B44
 	.word Blocks_B18
