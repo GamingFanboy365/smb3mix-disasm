@@ -1396,7 +1396,7 @@ loc_27_BC38:
 	TAY
 loc_27_BC5F:
 	LDA (Temp_00),Y
-	JSR sub_00_C9AB
+	JSR Slope_LookupTile
 	PHA
 	ASL A
 	ROL A
@@ -1571,7 +1571,7 @@ loc_27_BD78:
 	SBC #$2C
 	TAX
 loc_27_BD94:
-	LDA dat_00_C32B,X
+	LDA ObjBox_ByID,X
 	STA Temp_00
 	AND #$20
 	BNE loc_27_BDA5

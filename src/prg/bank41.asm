@@ -134,7 +134,7 @@ ObjGroup41_SpriteTiles:
 	.byte $C1
 Obj_F5_Data1:
 	.byte $C3
-Objects_SharedData84:
+Objects_SharedData86:
 	.byte $C5, $C7, $CD, $CF, $D1, $D3, $DD, $DF, $E1, $E3, $C1, $C3, $C5, $D9, $C1, $C3
 	.byte $C5, $C7, $C9, $CB
 Obj_E2_Data1:
@@ -157,7 +157,7 @@ Obj_E0_Init:
 	STA FarCall_Target+1
 	LDA #.bank(Obj_E0_Sub2)
 	JMP FarCall_MapA000
-Objects_SharedData85:
+Objects_SharedData87:
 	.byte $40, $00
 Obj_E0_Main:
 	LDA #<Obj_E0_Sub3
@@ -1573,7 +1573,7 @@ Obj_E6_Sub4:
 	LDA Objects_Var7,X
 	BPL loc_41_AD42
 	INC $0504
-	JSR sub_00_DB54
+	JSR Object_CalcBoxB
 	LDX #$05
 	JSR Objects_SharedSub25
 	DEC $0504
@@ -1668,7 +1668,7 @@ loc_41_ADCC:
 	BNE loc_41_ADD9
 	JSR Obj_E8_Sub1
 loc_41_ADD9:
-	LDA Objects_SharedData85,Y
+	LDA Objects_SharedData87,Y
 	STA Objects_SpriteAttr,X
 	JMP Obj_E8_Sub3
 Obj_E8_Sub1:
@@ -1778,7 +1778,7 @@ loc_41_AE97:
 	STA $0520
 loc_41_AEA6:
 	LDA #$02
-	STA $055A
+	STA Block_ChangeType
 	LDA #<Objects_SharedSub38
 	STA FarCall_Target
 	LDA #>Objects_SharedSub38
@@ -2037,7 +2037,7 @@ loc_41_B080:
 	SBC #$04
 	TAX
 	STA Object_Slot
-	JSR sub_00_DD51
+	JSR Object_Defeat
 	PLA
 	STA Object_Slot
 	TAX
@@ -2160,7 +2160,7 @@ Obj_E9_Sub1:
 	LDX Temp_05
 	LDA ObjGroup41_SpriteTiles,X
 	STA Sprite_RAM+1,Y
-	LDA Objects_SharedData84,X
+	LDA Objects_SharedData86,X
 	STA Sprite_RAM+5,Y
 	LDX Object_Slot
 loc_41_B173:
@@ -2175,7 +2175,7 @@ Obj_EB_Main:
 	JSR Objects_SharedSub94
 	JSR Object_PlayerInteract
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData85,Y
+	LDA Objects_SharedData87,Y
 	STA Objects_SpriteAttr,X
 	LDA Objects_Timer,X
 	BNE loc_41_B1C8
@@ -2352,7 +2352,7 @@ loc_41_B2D9:
 Obj_ED_Main:
 	LDA Objects_Frozen
 	BNE loc_41_B2FD
-	LDA $055A
+	LDA Block_ChangeType
 	BNE loc_41_B2FD
 	TXA
 	CLC
@@ -2386,7 +2386,7 @@ loc_41_B312:
 	JSR Obj_ED_Sub2
 	BCC loc_41_B332
 	LDA #$15
-	STA $055A
+	STA Block_ChangeType
 	INC Objects_Var2,X
 	LDA a:$00E5
 	CMP #$4E
@@ -2457,7 +2457,7 @@ Obj_ED_Sub3:
 	STA $0522
 	PLA
 	ORA #$80
-	STA $055A
+	STA Block_ChangeType
 	RTS
 Obj_ED_Data1:
 	.byte $80, $40
@@ -2533,7 +2533,7 @@ loc_41_B418:
 	LDA Objects_XHi,X
 	ADC Temp_08
 	STA $04A4
-	JSR sub_00_C915
+	JSR Object_ProbeTile
 	JSR Obj_ED_Sub1
 	BCC loc_41_B459
 	LDY Temp_04
@@ -2541,7 +2541,7 @@ loc_41_B418:
 	ORA Obj_ED_Data1,Y
 	STA Objects_Var5,X
 	LDY #$00
-	STY $055A
+	STY Block_ChangeType
 	AND #$C0
 	CMP #$C0
 	BNE loc_41_B459
@@ -2552,7 +2552,7 @@ loc_41_B418:
 	INC Objects_Var3,X
 	DEC Objects_Var6,X
 loc_41_B459:
-	LDA $055A
+	LDA Block_ChangeType
 	CMP #$B3
 	BNE loc_41_B47D
 	LDA $04A3
@@ -2562,11 +2562,11 @@ loc_41_B459:
 	LDA $04A2
 	ADC #$00
 	STA $04A2
-	JSR sub_00_C915
+	JSR Object_ProbeTile
 	CMP #$4E
 	BEQ loc_41_B47D
 	LDA #$94
-	STA $055A
+	STA Block_ChangeType
 loc_41_B47D:
 	LDA Objects_Var3,X
 	EOR #$80
@@ -2617,7 +2617,7 @@ Obj_ED_Sub6:
 	STA $04A3
 	LDA Objects_YHi,X
 	STA $04A2
-	JSR sub_00_C915
+	JSR Object_ProbeTile
 	JMP Obj_ED_Sub2
 Obj_EE_Init:
 	LDA #$50
@@ -2985,7 +2985,7 @@ Obj_EF_Init:
 	RTS
 Obj_EF_Main:
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData85,Y
+	LDA Objects_SharedData87,Y
 	STA Objects_SpriteAttr,X
 	JSR Obj_EF_Sub6
 	LDA Objects_Frozen
@@ -3439,7 +3439,7 @@ loc_41_BAEF:
 	BNE loc_41_BB06
 loc_41_BAFD:
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData85,Y
+	LDA Objects_SharedData87,Y
 	STA Objects_SpriteAttr,X
 loc_41_BB06:
 	RTS
@@ -3583,7 +3583,7 @@ loc_41_BC21:
 loc_41_BC23:
 	RTS
 Obj_F3_Sub2:
-	JSR sub_00_C915
+	JSR Object_ProbeTile
 	JSR Objects_SharedSub95
 	PHP
 	LDA $04A3
@@ -3761,7 +3761,7 @@ loc_41_BD7D:
 loc_41_BD7E:
 	JSR Object_PlayerInteract
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData85,Y
+	LDA Objects_SharedData87,Y
 	STA Objects_SpriteAttr,X
 	LDA Objects_Timer,X
 	BNE loc_41_BDB2
@@ -3992,7 +3992,7 @@ loc_41_BF4D:
 	STA Sprite_RAM+1,Y
 	LDA Obj_F5_Data1,X
 	STA Sprite_RAM+5,Y
-	LDA Objects_SharedData84,X
+	LDA Objects_SharedData86,X
 	STA Sprite_RAM+9,Y
 	LDA Temp_08
 	ORA Temp_02

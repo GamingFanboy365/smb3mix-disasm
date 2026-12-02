@@ -342,17 +342,17 @@ loc_43_A29A:
 	LDA Objects_Var3+5,X
 	STA $0522
 	LDA ExtraObj_Update_Data6,Y
-	STA $055A
+	STA Block_ChangeType
 	CPY #$02
 	BNE loc_43_A2E5
 	LDA $057E
 	EOR #$01
 	STA $057E
-	LDA #<sub_08_ACD1
+	LDA #<Player_ClimbAnim
 	STA FarCall_Target
-	LDA #>sub_08_ACD1
+	LDA #>Player_ClimbAnim
 	STA FarCall_Target+1
-	LDA #.bank(sub_08_ACD1)
+	LDA #.bank(Player_ClimbAnim)
 	JSR FarCall_MapA000
 	LDA $EF
 	EOR #$40
@@ -360,11 +360,11 @@ loc_43_A29A:
 loc_43_A2E5:
 	LDA Player_X
 	STA Temp_00
-	LDA #<sub_08_BEAE
+	LDA #<Player_LimitSpeedX
 	STA FarCall_Target
-	LDA #>sub_08_BEAE
+	LDA #>Player_LimitSpeedX
 	STA FarCall_Target+1
-	LDA #.bank(sub_08_BEAE)
+	LDA #.bank(Player_LimitSpeedX)
 	JSR FarCall_MapA000
 	LDA Level_IsVertical
 	BNE loc_43_A321
@@ -452,7 +452,7 @@ loc_43_A391:
 	BMI loc_43_A3A6
 	JSR ExtraObj_Delete
 	INC $03D3
-	JSR sub_00_C494
+	JSR ScorePopup_FindSlot
 	LDA #$89
 	JMP loc_43_A5C6
 loc_43_A3A6:
@@ -728,7 +728,7 @@ loc_43_A5BD:
 loc_43_A5C0:
 	RTS
 loc_43_A5C1:
-	JSR sub_00_C494
+	JSR ScorePopup_FindSlot
 	LDA #$85
 loc_43_A5C6:
 	CLC
@@ -1333,7 +1333,7 @@ loc_43_AA43:
 ExtraObj_Update_Sub10:
 	PHA
 	STY Temp_0E
-	JSR sub_00_C494
+	JSR ScorePopup_FindSlot
 	PLA
 	STA ScorePopup_Value,Y
 	LDA ExtraObj_Y,X
@@ -1848,7 +1848,7 @@ loc_43_ADFF:
 	CLC
 	ADC Temp_01
 	TAY
-	LDA dat_00_C20A,Y
+	LDA Tile_TypeTable,Y
 	CMP Temp_00
 	BCC loc_43_AE1A
 	DEC $7A03,X
@@ -2285,7 +2285,7 @@ loc_43_B1A8:
 	BNE loc_43_B1D7
 	TYA
 	TAX
-	JSR sub_00_CEAF
+	JSR Object_KnockOut
 	LDX Object_Slot
 	RTS
 loc_43_B1D7:

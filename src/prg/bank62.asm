@@ -127,7 +127,7 @@ Tileset_PropB:
 	.byte $FF, $FF, $FC, $FF
 Tileset_PropC:
 	.byte $FF, $E3, $FF, $FF, $FF, $0D, $FF, $0D, $7E, $FF, $FF, $FF, $FF, $FF, $AB
-Player_Update_Data72:
+Player_Update_Data69:
 	.byte $00, $35, $00, $35, $35, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 Tileset_PropD:
 	.byte $66, $66, $66, $66, $66, $F4, $66, $F4, $66, $66, $66, $F4, $66, $66, $66
@@ -968,7 +968,7 @@ loc_62_8AC9:
 	JSR sub_26_AB9C
 loc_62_8B10:
 	JSR DrawPPUStringNow
-	JSR sub_00_D894
+	JSR Return_D894
 	JSR sub_26_B448
 	LDA Level_ExitRequest
 	BEQ loc_62_8B10
@@ -1134,7 +1134,7 @@ loc_62_8C80:
 	LDA #$00
 	STA $04EB
 loc_62_8C97:
-	JSR sub_00_C85A
+	JSR Spawn_CheckRow
 	JSR sub_26_B0F0
 	LDA Level_ExitRequest
 	BEQ loc_62_8C80
@@ -3210,7 +3210,7 @@ Level_PackAttrBits:
 	ASL A
 	ROL $03B3,X
 	RTS
-Player_Update_Sub49:
+Player_DetectTiles_Sub2:
 	LDA Temp_0C
 	PHA
 	TAY
@@ -3256,7 +3256,7 @@ loc_62_9D3E:
 	INY
 loc_62_9D42:
 	RTS
-Player_Update_Sub50:
+Player_Update_Sub48:
 	CPY #$00
 	BMI loc_62_9D4E
 	SEC

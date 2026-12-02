@@ -385,7 +385,7 @@ Obj_94_Sub1:
 	LDA Objects_YHi,X
 	ADC Obj_94_Data6,Y
 	STA $04A2
-	JSR sub_00_C915
+	JSR Object_ProbeTile
 	LDY Level_Tileset
 	CPY #$02
 	BNE loc_05_A40C
@@ -1108,9 +1108,9 @@ loc_05_A94C:
 	BCS loc_05_A91F
 loc_05_A968:
 	RTS
-Objects_SharedData77:
+Objects_SharedData79:
 	.byte $0B, $05
-Objects_SharedData78:
+Objects_SharedData80:
 	.byte $0B, $0E
 Obj_A0_Sub1:
 	LDY #$00
@@ -1120,7 +1120,7 @@ Obj_A0_Sub1:
 loc_05_A976:
 	STY Temp_00
 	LDY #$03
-	JSR sub_00_C432
+	JSR ExtraObj_FindSlotBelow
 Objects_SharedSub79:
 	LDA Objects_X,X
 	CLC
@@ -1150,13 +1150,13 @@ Objects_SharedSub80:
 	INX
 loc_05_A9B1:
 	LDY Temp_00
-	LDA Objects_SharedData77,X
+	LDA Objects_SharedData79,X
 	LSR Temp_05
 	BCC loc_05_A9BD
 	JSR Math_Negate
 loc_05_A9BD:
 	STA ExtraObj_XVel,Y
-	LDA Objects_SharedData78,X
+	LDA Objects_SharedData80,X
 	LSR Temp_06
 	BCC loc_05_A9CA
 	JSR Math_Negate
@@ -1627,7 +1627,7 @@ Obj_AE_Sub2:
 	AND #$C0
 	CMP #$C0
 	BEQ Obj_AF_Init
-	JSR sub_00_DB54
+	JSR Object_CalcBoxB
 	TXA
 	BEQ Obj_AF_Init
 	DEX
@@ -1645,8 +1645,8 @@ loc_05_AD25:
 	CMP #$C0
 	BEQ loc_05_AD7D
 	JSR Object_CalcScreenPos
-	JSR sub_00_DB2E
-	JSR sub_00_DB7A
+	JSR Object_CalcBoxA
+	JSR Box_Overlap
 	BCC loc_05_AD7D
 	LDY Object_Slot
 	LDA Objects_X,X
@@ -2381,10 +2381,10 @@ loc_05_B292:
 	STA Objects_Var1,X
 loc_05_B2A3:
 	RTS
-Objects_SharedData79:
+Objects_SharedData81:
 	.byte $18, $18, $17, $17, $16, $15, $14, $13, $11, $0F, $0D, $0B, $09, $07, $05, $02
 	.byte $00
-Objects_SharedData80:
+Objects_SharedData82:
 	.byte $00, $01, $01, $02, $FF, $FF, $FE, $00, $FF, $FF, $FE, $01, $01, $02
 Obj_90_Data1:
 	.byte $01, $FF
@@ -2559,7 +2559,7 @@ loc_05_B3D8:
 	AND #$03
 	BNE loc_05_B3F2
 loc_05_B3E2:
-	LDA Objects_SharedData80,Y
+	LDA Objects_SharedData82,Y
 	LDY Player_YVel
 	BPL loc_05_B3ED
 	JSR Math_Negate
@@ -2671,7 +2671,7 @@ Objects_SharedSub84:
 	LDA $C6,X
 	AND #$0F
 	TAY
-	LDA Objects_SharedData79,Y
+	LDA Objects_SharedData81,Y
 	STA Temp_09
 	TYA
 	EOR #$FF
@@ -2679,7 +2679,7 @@ Objects_SharedSub84:
 	CLC
 	ADC #$01
 	TAY
-	LDA Objects_SharedData79,Y
+	LDA Objects_SharedData81,Y
 	STA Temp_08
 	LDA $C6,X
 	AND #$10
@@ -2832,7 +2832,7 @@ loc_05_B5B5:
 	CMP #$C2
 	BCS loc_05_B5C3
 	LDA Temp_0C
-	AND Objects_SharedData83,X
+	AND Objects_SharedData85,X
 	BEQ loc_05_B5CA
 loc_05_B5C3:
 	LDA #$F8
@@ -2884,11 +2884,11 @@ loc_05_B603:
 	STA $C6,X
 loc_05_B60A:
 	RTS
-Objects_SharedData81:
-	.byte $05, $03, $01, $01, $03, $05
-Objects_SharedData82:
-	.byte $80, $40, $20, $10, $08, $04, $02
 Objects_SharedData83:
+	.byte $05, $03, $01, $01, $03, $05
+Objects_SharedData84:
+	.byte $80, $40, $20, $10, $08, $04, $02
+Objects_SharedData85:
 	.byte $80, $40, $20, $02, $04, $08, $10
 Objects_SharedSub88:
 	LDA #$00
@@ -2919,12 +2919,12 @@ loc_05_B644:
 	LDA Temp_0A
 	SBC Scroll_XHi
 	BEQ loc_05_B655
-	LDA Objects_SharedData82,Y
+	LDA Objects_SharedData84,Y
 	ORA Temp_0C
 	STA Temp_0C
 loc_05_B655:
 	STX Temp_0E
-	LDX Objects_SharedData81,Y
+	LDX Objects_SharedData83,Y
 	LDA Temp_00,X
 	PHA
 	CLC
@@ -3833,7 +3833,7 @@ loc_05_BCA1:
 	STA $0691,Y
 	STA $7C0D,Y
 loc_05_BCBA:
-	STA $042F,Y
+	STA Effect42F_Active,Y
 loc_05_BCBD:
 	DEY
 	BPL loc_05_BC8D

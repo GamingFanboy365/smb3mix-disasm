@@ -1756,7 +1756,7 @@ loc_42_AD5C:
 	JMP loc_42_ADA0
 Obj_F2_Sub2:
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData86,Y
+	LDA Objects_SharedData88,Y
 	STA Objects_SpriteAttr,X
 	LDA Obj_F2_Data2,Y
 	STA Objects_XVel,X
@@ -2084,7 +2084,7 @@ loc_42_AFDC:
 	RTS
 Obj_E0_Data4:
 	.byte $40, $C0
-Objects_SharedData86:
+Objects_SharedData88:
 	.byte $40, $00
 Obj_E0_Data5:
 	.byte $F0, $10
@@ -2147,7 +2147,7 @@ loc_42_B051:
 	JSR Objects_SharedSub19
 loc_42_B05F:
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData86,Y
+	LDA Objects_SharedData88,Y
 	STA Objects_SpriteAttr,X
 	JSR Obj_E0_Sub4
 	RTS
@@ -2247,7 +2247,7 @@ sub_42_B10D:
 	BNE Objects_SharedSub99
 	LDY #$04
 loc_42_B11B:
-	LDA Objects_SharedData87,Y
+	LDA Objects_SharedData89,Y
 	CMP Objects_ID,X
 	BEQ loc_42_B126
 	DEY
@@ -2262,7 +2262,7 @@ loc_42_B126:
 	LDA #.bank(Objects_SharedSub96)
 	JSR FarCall_MapA000
 	JMP Object_Delete
-Objects_SharedData87:
+Objects_SharedData89:
 	.byte $E0, $E4, $00, $EE, $F2
 Objects_SharedSub99:
 	LDA #<Objects_SharedSub91
@@ -2841,7 +2841,7 @@ loc_42_B5AB:
 	RTS
 Obj_E1_Sub19:
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData86,Y
+	LDA Objects_SharedData88,Y
 	STA Objects_SpriteAttr,X
 	RTS
 Obj_E1_Sub20:
@@ -3339,7 +3339,7 @@ loc_42_B9AB:
 	LDA #$00
 	STA Objects_Frame,X
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData86,Y
+	LDA Objects_SharedData88,Y
 	STA Objects_SpriteAttr,X
 	LDA Objects_Var5,X
 	AND #$02
@@ -3920,7 +3920,7 @@ loc_42_BE1A:
 	LDA #$00
 	STA $0522
 	LDA #$08
-	STA $055A
+	STA Block_ChangeType
 loc_42_BE27:
 	RTS
 Obj_F7_Data5:

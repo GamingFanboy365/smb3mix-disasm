@@ -140,9 +140,9 @@ ObjGroup2_Attr5:
 	.byte $28, $0C, $B2, $08
 ObjGroup2_SpriteTiles:
 	.byte $AD
-Objects_SharedData48:
+Objects_SharedData50:
 	.byte $AF
-Objects_SharedData49:
+Objects_SharedData51:
 	.byte $B5, $B7, $81, $83, $85, $87, $95, $97, $B9, $BF, $85, $87, $89, $8B, $81, $83
 	.byte $A1, $A3, $A5, $A7, $A1, $A3, $AB, $AD, $A1, $A3, $A5, $A7, $B9, $BB, $BD, $BF
 	.byte $89, $8B, $8B, $8B, $8B, $8D, $8F, $9D, $9D, $9D, $9D, $9F, $A9, $AB, $AD, $AF
@@ -232,12 +232,12 @@ loc_02_A2F1:
 	PHA
 	STA Temp_0F
 	LDA #$F3
-	JSR sub_00_DE28
+	JSR TileMem_PointAtXY
 	PLA
 	ORA #$10
 	STA Temp_0F
 	LDA #$F3
-	JSR sub_00_DE28
+	JSR TileMem_PointAtXY
 	PLA
 loc_02_A31A:
 	TAY
@@ -310,7 +310,7 @@ loc_02_A396:
 	LDA Objects_X,X
 	ORA #$0E
 	STA Temp_01
-	JSR sub_00_C4A1
+	JSR Effect42F_Spawn
 	JMP loc_02_A42D
 loc_02_A3A9:
 	LDA Player_X
@@ -611,10 +611,10 @@ Obj_25_Sub3:
 loc_02_A600:
 	AND #$0F
 	RTS
-Objects_SharedData50:
+Objects_SharedData52:
 	.byte $13, $D7, $F9, $36, $7F
 Obj_45_Init:
-	LDA Objects_SharedData50,X
+	LDA Objects_SharedData52,X
 	STA Objects_Var1,X
 Obj_30_Init:
 	LDA Objects_X,X
@@ -1246,9 +1246,9 @@ Objects_SharedSub51:
 	AND #$04
 	BEQ loc_02_AA73
 	JMP Object_LandOnFloor
-Objects_SharedData51:
+Objects_SharedData53:
 	.byte $F0, $10
-Objects_SharedData52:
+Objects_SharedData54:
 	.byte $FF, $01
 Obj_27_Main:
 	LDA Objects_Frozen
@@ -1256,7 +1256,7 @@ Obj_27_Main:
 	JSR Objects_SharedSub52
 	JSR Object_MoveX
 	JMP Objects_SharedSub57
-Objects_SharedData53:
+Objects_SharedData55:
 	.byte $41, $23
 Objects_SharedSub52:
 	LDA Objects_Timer,X
@@ -1266,15 +1266,15 @@ Objects_SharedSub52:
 	BCS Objects_SharedSub53
 	LDY Objects_Var1,X
 	LDA Objects_XVel,X
-	ADC Objects_SharedData52,Y
+	ADC Objects_SharedData54,Y
 	STA Objects_XVel,X
-	CMP Objects_SharedData51,Y
+	CMP Objects_SharedData53,Y
 	BNE Objects_SharedSub53
 	TYA
 	EOR #$01
 	STA Objects_Var1,X
 	LDY Objects_Var2,X
-	LDA Objects_SharedData53,Y
+	LDA Objects_SharedData55,Y
 	STA Objects_Timer,X
 Objects_SharedSub53:
 	JSR Object_DeleteIfOffscreen
@@ -1596,7 +1596,7 @@ loc_02_AD71:
 	AND #$01
 	STA Objects_Frame,X
 	LDA Frame_Counter
-	ADC Objects_SharedData50,X
+	ADC Objects_SharedData52,X
 	BMI loc_02_ADC7
 	JSR Object_OffsetFromPlayerX
 	EOR Objects_SpriteAttr,X
@@ -1754,7 +1754,7 @@ loc_02_AE83:
 	LSR A
 	LSR A
 	TAX
-	LDA Objects_SharedData54,X
+	LDA Objects_SharedData56,X
 	JSR Math_Negate
 	ASL A
 	ASL A
@@ -1763,10 +1763,10 @@ loc_02_AE83:
 	STA ExtraObj_XVel,Y
 	LDX Object_Slot
 	JMP loc_02_AF62
-Objects_SharedData54:
+Objects_SharedData56:
 	.byte $00, $FF, $FE, $FD, $FD, $FD, $FE, $FF, $00, $01, $02, $03, $03, $03, $02, $01
 	.byte $00, $FF, $FF, $FF, $00, $01, $01, $01
-Objects_SharedData55:
+Objects_SharedData57:
 	.byte $00, $FF, $00, $01
 Obj_2A_Main:
 	LDA Objects_State,X
@@ -1781,7 +1781,7 @@ loc_02_AEF0:
 	AND #$04
 	BEQ loc_02_AF13
 	LDA Frame_Counter
-	ADC Objects_SharedData50,X
+	ADC Objects_SharedData52,X
 	AND #$9F
 	BNE loc_02_AF09
 	LDA Objects_XVel,X
@@ -1836,7 +1836,7 @@ loc_02_AF4F:
 	TAY
 	LDA Objects_Var1,X
 	CLC
-	ADC Objects_SharedData54,Y
+	ADC Objects_SharedData56,Y
 	STA Objects_Var1,X
 	JSR Object_HitTestPlayer
 loc_02_AF62:
@@ -1915,7 +1915,7 @@ loc_02_AFC8:
 	TAX
 	LDA Temp_01
 	CLC
-	ADC Objects_SharedData55,X
+	ADC Objects_SharedData57,X
 	STA Temp_01
 	TYA
 	CLC
@@ -2731,7 +2731,7 @@ loc_02_B75D:
 	AND #$C0
 	CMP #$C0
 	BEQ loc_02_B751
-	JSR sub_00_DB54
+	JSR Object_CalcBoxB
 	TXA
 	BEQ loc_02_B75C
 	DEX
@@ -2743,7 +2743,7 @@ loc_02_B772:
 	BNE loc_02_B7E9
 loc_02_B77D:
 	JSR Object_IDToIndex
-	LDA dat_00_C32B,Y
+	LDA ObjBox_ByID,Y
 	AND #$10
 	BEQ loc_02_B7E9
 	LDA Objects_OffscreenV,X
@@ -2752,8 +2752,8 @@ loc_02_B77D:
 	AND #$C0
 	CMP #$C0
 	BEQ loc_02_B7E9
-	JSR sub_00_DB2E
-	JSR sub_00_DB7A
+	JSR Object_CalcBoxA
+	JSR Box_Overlap
 	BCC loc_02_B7E9
 	LDY Object_Slot
 	LDA Objects_X,X
@@ -2799,18 +2799,18 @@ loc_02_B7E9:
 	BPL loc_02_B772
 	LDX Object_Slot
 	RTS
-Objects_SharedData56:
+Objects_SharedData58:
 	.byte $40, $C0
-Objects_SharedData57:
+Objects_SharedData59:
 	.byte $00, $FF
 loc_02_B7F3:
 	LDY $5B
 	LDA Player_X
 	CLC
-	ADC Objects_SharedData56,Y
+	ADC Objects_SharedData58,Y
 	STA Objects_X,X
 	LDA Player_XHi
-	ADC Objects_SharedData57,Y
+	ADC Objects_SharedData59,Y
 	STA Objects_XHi,X
 	TYA
 	STA Objects_Var1,X

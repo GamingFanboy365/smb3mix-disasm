@@ -255,7 +255,7 @@ loc_04_A399:
 	LDA Random_Bytes+1,X
 	STA Objects_Var7,X
 	RTS
-Objects_SharedData73:
+Objects_SharedData75:
 	.byte $40, $00
 Obj_82_Main:
 	JSR Object_DeleteIfOffscreen
@@ -273,7 +273,7 @@ loc_04_A3BB:
 	AND #$0F
 	BNE loc_04_A3CA
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData73,Y
+	LDA Objects_SharedData75,Y
 	STA Objects_SpriteAttr,X
 loc_04_A3CA:
 	LDA Objects_Var1,X
@@ -431,7 +431,7 @@ loc_04_A4CB:
 	STA Objects_Y,X
 	JSR Object_CalcScreenPos
 	JMP sub_04_ABC3
-Objects_SharedData74:
+Objects_SharedData76:
 	.byte $12, $EE
 Objects_SharedSub76:
 	LDA Objects_OffscreenH,X
@@ -454,7 +454,7 @@ loc_04_A4FF:
 	STA ExtraObj_XVel,Y
 	STY Temp_00
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData74,Y
+	LDA Objects_SharedData76,Y
 	LDY Temp_00
 	STA ExtraObj_YVel,Y
 	LDA #$00
@@ -1549,7 +1549,7 @@ loc_04_AD38:
 	JMP Object_MoveY
 Obj_74_Sub1:
 	LDY #$05
-	JSR sub_00_C432
+	JSR ExtraObj_FindSlotBelow
 	LDA #$06
 	STA ExtraObj_ID,Y
 	LDA #$00
@@ -1876,9 +1876,9 @@ loc_04_AFC3:
 	JSR Object_LandOnFloor
 loc_04_AFC6:
 	JMP sub_04_ABC3
-Objects_SharedData75:
+Objects_SharedData77:
 	.byte $01, $FF
-Objects_SharedData76:
+Objects_SharedData78:
 	.byte $10, $F0
 Obj_80_Main:
 	JSR Objects_SharedSub15
@@ -1914,9 +1914,9 @@ loc_04_AFE5:
 	TAY
 	LDA Objects_XVel,X
 	CLC
-	ADC Objects_SharedData75,Y
+	ADC Objects_SharedData77,Y
 	STA Objects_XVel,X
-	CMP Objects_SharedData76,Y
+	CMP Objects_SharedData78,Y
 	BNE loc_04_B01F
 	INC Objects_Var3,X
 	LDA #$30
@@ -1954,9 +1954,9 @@ Obj_6F_Main:
 	TAY
 	LDA Objects_YVel,X
 	CLC
-	ADC Objects_SharedData75,Y
+	ADC Objects_SharedData77,Y
 	STA Objects_YVel,X
-	CMP Objects_SharedData76,Y
+	CMP Objects_SharedData78,Y
 	BNE loc_04_B06F
 	INC Objects_Var3,X
 	LDA #$30
@@ -2097,7 +2097,7 @@ loc_04_B160:
 	AND #$C0
 	CMP #$C0
 	BEQ loc_04_B1E5
-	JSR sub_00_DB54
+	JSR Object_CalcBoxB
 	TXA
 	BEQ loc_04_B1E5
 	DEX
@@ -2109,7 +2109,7 @@ loc_04_B175:
 	BNE loc_04_B1E0
 loc_04_B180:
 	JSR Object_IDToIndex
-	LDA dat_00_C32B,Y
+	LDA ObjBox_ByID,Y
 	AND #$10
 	BEQ loc_04_B1E0
 	LDA Objects_Var5,X
@@ -2121,8 +2121,8 @@ loc_04_B180:
 	CMP #$C0
 	BEQ loc_04_B1E0
 	JSR Object_CalcScreenPos
-	JSR sub_00_DB2E
-	JSR sub_00_DB7A
+	JSR Object_CalcBoxA
+	JSR Box_Overlap
 	BCC loc_04_B1E0
 	LDY Object_Slot
 	LDA Objects_X,X
@@ -3599,7 +3599,7 @@ Obj_8C_Main:
 	JSR Object_DeleteIfOffscreen
 	JSR Object_MoveXY
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData73,Y
+	LDA Objects_SharedData75,Y
 	STA Objects_SpriteAttr,X
 	LDA Objects_Collision,X
 	AND #$04

@@ -111,7 +111,7 @@ loc_07_A0B9:
 	CPY #$02
 	BNE loc_07_A08C
 loc_07_A0D0:
-	LDA $055A
+	LDA Block_ChangeType
 	BNE loc_07_A08C
 	JSR Object_FindFreeSlot
 	LDA #$54
@@ -132,7 +132,7 @@ loc_07_A0D0:
 	LDA #$03
 	STA Objects_SpriteAttr2,X
 	LDA #$02
-	STA $055A
+	STA Block_ChangeType
 	LDA Temp_02
 	STA $0522
 	LDA Temp_04
@@ -757,7 +757,7 @@ loc_07_A581:
 	BEQ loc_07_A5AF
 	CMP #$E1
 	BEQ loc_07_A5AF
-	LDA dat_00_C20A,Y
+	LDA Tile_TypeTable,Y
 	CMP Temp_01
 	BCC loc_07_A5C0
 loc_07_A5AF:
@@ -1352,7 +1352,7 @@ Level_UpdateExtras_Sub13:
 	LDX #$03
 loc_07_AA55:
 	STX Object_Slot
-	LDA $042F,X
+	LDA Effect42F_Active,X
 	BEQ loc_07_AA5F
 	JSR Level_UpdateExtras_Sub14
 loc_07_AA5F:
@@ -1408,7 +1408,7 @@ loc_07_AAA5:
 	LDX Object_Slot
 	RTS
 loc_07_AACB:
-	JSR sub_00_C494
+	JSR ScorePopup_FindSlot
 	LDA #$85
 	STA ScorePopup_Value,Y
 	LDA #$30
@@ -1425,7 +1425,7 @@ loc_07_AAE1:
 	STA ScorePopup_X,Y
 loc_07_AAED:
 	LDA #$00
-	STA $042F,X
+	STA Effect42F_Active,X
 	RTS
 Level_UpdateExtras_Sub15:
 	LDA Objects_Frozen
@@ -1757,7 +1757,7 @@ loc_07_ADB4:
 	CMP #$1D
 	BNE loc_07_ADDB
 	LDA #$20
-	STA $055A
+	STA Block_ChangeType
 	LDA $79C0,X
 	STA $0523
 	LDA $79B8,X
@@ -1826,7 +1826,7 @@ Level_UpdateExtras_Sub19:
 	LDA Sound_RequestSFX
 	ORA #$08
 	STA Sound_RequestSFX
-	JSR sub_00_CED0
+	JSR ObjectRAM_ShiftPrev
 	LDA #$01
 	STA $041A
 	LDA $79D0,X

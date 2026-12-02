@@ -491,17 +491,17 @@ loc_03_A524:
 	RTS
 Obj_6B_Data2:
 	.byte $01, $00, $02, $04, $05, $02
-Objects_SharedData58:
-	.byte $FC, $FC, $04, $04, $00
-Objects_SharedData59:
-	.byte $FF, $FF, $00, $00, $00, $00, $08, $00, $08, $04
 Objects_SharedData60:
-	.byte $C0, $C0, $D0, $D0, $D0
+	.byte $FC, $FC, $04, $04, $00
 Objects_SharedData61:
+	.byte $FF, $FF, $00, $00, $00, $00, $08, $00, $08, $04
+Objects_SharedData62:
+	.byte $C0, $C0, $D0, $D0, $D0
+Objects_SharedData63:
 	.byte $F8, $08, $F8, $08, $00
 Objects_SharedSub59:
 	LDY #$07
-	JSR sub_00_C432
+	JSR ExtraObj_FindSlotBelow
 	LDA Objects_Y,X
 	STA Temp_00
 	LDA Objects_YHi,X
@@ -511,16 +511,16 @@ Objects_SharedSub59:
 	LDX Temp_0F
 	LDA Temp_00
 	CLC
-	ADC Objects_SharedData58,X
+	ADC Objects_SharedData60,X
 	STA ExtraObj_Y,Y
 	LDA Temp_02
-	ADC Objects_SharedData59,X
+	ADC Objects_SharedData61,X
 	STA Objects_Var3+5,Y
 	LDA Temp_01
 	STA ExtraObj_X,Y
-	LDA Objects_SharedData60,X
+	LDA Objects_SharedData62,X
 	STA ExtraObj_XVel,Y
-	LDA Objects_SharedData61,X
+	LDA Objects_SharedData63,X
 	STA ExtraObj_YVel,Y
 	LDA #$13
 	CPX #$04
@@ -656,7 +656,7 @@ loc_03_A66C:
 	JSR Object_HitTestPlayer1
 	LDA $0788,X
 	BNE loc_03_A691
-	LDA $055A
+	LDA Block_ChangeType
 	BNE loc_03_A690
 	JSR Obj_54_Sub2
 loc_03_A68D:
@@ -707,7 +707,7 @@ loc_03_A6DB:
 	RTS
 Obj_54_Sub2:
 	LDA #$0F
-	STA $055A
+	STA Block_ChangeType
 	LDA Objects_Y,X
 	CLC
 	ADC #$01
@@ -987,7 +987,7 @@ loc_03_A8EA:
 	LDA Objects_ID,Y
 	CMP #$E0
 	BEQ loc_03_A913
-	LDA dat_00_C32B,Y
+	LDA ObjBox_ByID,Y
 	AND #$80
 	BNE loc_03_A955
 loc_03_A913:
@@ -1719,7 +1719,7 @@ loc_03_AECF:
 	RTS
 loc_03_AED7:
 	JMP Objects_SharedSub74
-Objects_SharedData62:
+Objects_SharedData64:
 	.byte $E0, $E9, $00, $17, $20, $17, $00, $E9
 Objects_SharedSub62:
 	LDY #$07
@@ -1739,14 +1739,14 @@ loc_03_AEE4:
 	STA Objects_Var3+5,Y
 	LDA #$00
 	STA ExtraObj_Var1,X
-	LDA Objects_SharedData62,Y
+	LDA Objects_SharedData64,Y
 	STA ExtraObj_XVel,Y
 	TYA
 	CLC
 	ADC #$02
 	AND #$07
 	TAX
-	LDA Objects_SharedData62,X
+	LDA Objects_SharedData64,X
 	STA ExtraObj_YVel,Y
 	LDA #$3F
 	STA $06AC,Y
@@ -2084,7 +2084,7 @@ loc_03_B194:
 	RTS
 Obj_65_Sub1:
 	LDY #$05
-	JSR sub_00_C432
+	JSR ExtraObj_FindSlotBelow
 	LDA #$28
 	STA $06AC,Y
 	LDA #$0E
@@ -2464,7 +2464,7 @@ Obj_58_Data1:
 	.byte $0A, $F6, $10, $F0
 Obj_58_Data2:
 	.byte $01, $FF, $01, $FF
-Objects_SharedData63:
+Objects_SharedData65:
 	.byte $40, $00
 Obj_58_Data3:
 	.byte $12, $EE
@@ -2493,7 +2493,7 @@ loc_03_B47A:
 	STA Objects_Timer,X
 loc_03_B48E:
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData63,Y
+	LDA Objects_SharedData65,Y
 	STA Objects_SpriteAttr,X
 	LDA Objects_Var4,X
 	BNE loc_03_B49E
@@ -2561,9 +2561,9 @@ loc_03_B4F2:
 	BPL loc_03_B4F2
 	LDX Object_Slot
 	RTS
-Objects_SharedData64:
+Objects_SharedData66:
 	.byte $65, $67, $65, $67
-Objects_SharedData65:
+Objects_SharedData67:
 	.byte $01, $01, $C1, $C1
 loc_03_B515:
 	JSR Object_CalcOffscreenH
@@ -2665,9 +2665,9 @@ loc_03_B596:
 	LSR A
 	AND #$03
 	TAX
-	LDA Objects_SharedData64,X
+	LDA Objects_SharedData66,X
 	STA Sprite_RAM+1,Y
-	LDA Objects_SharedData65,X
+	LDA Objects_SharedData67,X
 	STA Sprite_RAM+2,Y
 	LDX Object_Slot
 	JMP loc_03_B60F
@@ -2817,9 +2817,9 @@ loc_03_B6D0:
 	PLA
 	TAX
 	RTS
-Objects_SharedData66:
+Objects_SharedData68:
 	.byte $12, $04
-Objects_SharedData67:
+Objects_SharedData69:
 	.byte $0E, $18
 Objects_SharedSub67:
 	LDA Temp_0F
@@ -2845,8 +2845,8 @@ loc_03_B6F2:
 	SEC
 	SBC Player_ScreenY
 	SEC
-	SBC Objects_SharedData66,Y
-	CMP Objects_SharedData67,Y
+	SBC Objects_SharedData68,Y
+	CMP Objects_SharedData69,Y
 	BCS loc_03_B728
 	LDA Temp_01
 	CLC
@@ -2879,7 +2879,7 @@ Obj_49_Main:
 	BEQ loc_03_B746
 	LDA #$00
 	STA Objects_TimerHold,X
-	JSR sub_00_DD51
+	JSR Object_Defeat
 loc_03_B746:
 	LDA Objects_XVel,X
 	LSR A
@@ -3020,9 +3020,9 @@ loc_03_B845:
 loc_03_B850:
 	STY Objects_XVel,X
 	JMP loc_03_B811
-Objects_SharedData68:
+Objects_SharedData70:
 	.byte $50
-Objects_SharedData69:
+Objects_SharedData71:
 	.byte $00, $4F, $03, $4F, $07, $4F, $0B, $4E, $0F, $4D, $13, $4C, $17, $4B, $1A, $49
 	.byte $1E, $48, $22, $46, $25, $44, $29, $42, $2C, $40, $2F, $3D, $32, $3B, $35, $38
 	.byte $38, $35, $3B, $32, $3D, $2F, $40, $2C, $42, $29, $44, $25, $46, $22, $48, $1E
@@ -3123,11 +3123,11 @@ Obj_51_Sub2:
 	JMP Object_Draw
 Obj_51_Data1:
 	.byte $40, $00
-Objects_SharedData70:
-	.byte $00, $3E, $00, $3E
-Objects_SharedData71:
-	.byte $FF, $00, $00, $FF
 Objects_SharedData72:
+	.byte $00, $3E, $00, $3E
+Objects_SharedData73:
+	.byte $FF, $00, $00, $FF
+Objects_SharedData74:
 	.byte $00, $00, $FF, $FF
 Objects_SharedSub70:
 	LDA Temp_00
@@ -3138,18 +3138,18 @@ Objects_SharedSub71:
 	ROL A
 	AND #$03
 	TAY
-	LDA Objects_SharedData72,Y
+	LDA Objects_SharedData74,Y
 	STA Temp_03
-	LDA Objects_SharedData71,Y
+	LDA Objects_SharedData73,Y
 	STA Temp_01
 	PLA
 	AND #$3E
-	EOR Objects_SharedData70,Y
+	EOR Objects_SharedData72,Y
 	TAY
-	LDA Objects_SharedData68,Y
+	LDA Objects_SharedData70,Y
 	EOR Temp_01
 	STA Temp_00
-	LDA Objects_SharedData69,Y
+	LDA Objects_SharedData71,Y
 	EOR Temp_03
 	STA Temp_02
 	RTS
@@ -3508,7 +3508,7 @@ loc_03_BBEA:
 	LDX Object_Slot
 loc_03_BC2D:
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData63,Y
+	LDA Objects_SharedData65,Y
 	STA Objects_SpriteAttr,X
 	JSR Object_MoveXY
 	LDA Objects_Collision,X
@@ -3979,7 +3979,7 @@ loc_03_BF94:
 Obj_48_Data2:
 	.byte $1F, $0F
 loc_03_BF99:
-	LDA $055A
+	LDA Block_ChangeType
 	BNE loc_03_BFC4
 	LDA #$00
 	STA Objects_Var2,X
@@ -3992,7 +3992,7 @@ loc_03_BF99:
 	LDA Objects_Var7,X
 	STA $0521
 	LDA #$13
-	STA $055A
+	STA Block_ChangeType
 	LDA #$FF
 	STA Objects_Var5,X
 loc_03_BFC4:

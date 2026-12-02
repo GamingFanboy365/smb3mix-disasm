@@ -1996,7 +1996,7 @@ loc_22_D75D:
 	DEY
 	BPL loc_22_D75D
 	LDA #$20
-	STA $0432
+	STA Effect42F_Active+3
 	LDA #$DA
 	STA $0433
 	LDA #$CE
@@ -2111,7 +2111,7 @@ loc_22_D925:
 	STA $042D
 	RTS
 loc_22_D92B:
-	INC $0430
+	INC Effect42F_Active+1
 	JSR sub_22_DC0D
 	RTS
 loc_22_D932:
@@ -2230,13 +2230,13 @@ loc_22_DA08:
 	BPL loc_22_DA08
 	LDY Temp_0A
 	LDA dat_22_D831,Y
-	STA $042F
+	STA Effect42F_Active
 	LDA dat_22_D843,Y
 	STA $042E
 	LDY #$00
 	LDX #$03
 loc_22_DA23:
-	LDA $042F
+	LDA Effect42F_Active
 	STA PPU_Buffer,Y
 	INY
 	LDA $042E
@@ -2249,9 +2249,9 @@ loc_22_DA23:
 	CLC
 	ADC #$20
 	STA $042E
-	LDA $042F
+	LDA Effect42F_Active
 	ADC #$00
-	STA $042F
+	STA Effect42F_Active
 	DEX
 	BPL loc_22_DA23
 	LDY Temp_0A
@@ -2318,13 +2318,13 @@ loc_22_DAC0:
 	BPL loc_22_DAC0
 	LDY Temp_0A
 	LDA dat_22_D831,Y
-	STA $042F
+	STA Effect42F_Active
 	LDA dat_22_D843,Y
 	STA $042E
 	LDY #$00
 	LDX #$03
 loc_22_DADB:
-	LDA $042F
+	LDA Effect42F_Active
 	STA PPU_Buffer,Y
 	INY
 	LDA $042E
@@ -2337,9 +2337,9 @@ loc_22_DADB:
 	CLC
 	ADC #$20
 	STA $042E
-	LDA $042F
+	LDA Effect42F_Active
 	ADC #$00
-	STA $042F
+	STA Effect42F_Active
 	DEX
 	BPL loc_22_DADB
 	LDX Temp_0A
@@ -2373,7 +2373,7 @@ sub_22_DB31:
 	ASL A
 	TAX
 loc_22_DB42:
-	LDA $0432
+	LDA Effect42F_Active+3
 	STA PPU_Buffer,Y
 	INY
 	LDA $0433
@@ -2394,9 +2394,9 @@ loc_22_DB42:
 	CLC
 	ADC #$20
 	STA $0433
-	LDA $0432
+	LDA Effect42F_Active+3
 	ADC #$00
-	STA $0432
+	STA Effect42F_Active+3
 	DEC Temp_0A
 	BPL loc_22_DB42
 	LDX Temp_0B
@@ -2444,7 +2444,7 @@ loc_22_DBC6:
 	BPL loc_22_DBC6
 	LDY Temp_0A
 	LDA dat_22_D831,Y
-	STA $042F
+	STA Effect42F_Active
 	LDA dat_22_D843,Y
 	STA $042E
 	LDA #$1C
@@ -2452,7 +2452,7 @@ loc_22_DBC6:
 	LDY #$00
 	LDX #$03
 loc_22_DBE6:
-	LDA $042F
+	LDA Effect42F_Active
 	STA PPU_Buffer,Y
 	INY
 	LDA $042E
@@ -2465,9 +2465,9 @@ loc_22_DBE6:
 	CLC
 	ADC #$20
 	STA $042E
-	LDA $042F
+	LDA Effect42F_Active
 	ADC #$00
-	STA $042F
+	STA Effect42F_Active
 	DEX
 	BPL loc_22_DBE6
 	RTS

@@ -5,21 +5,21 @@
 
 Slope_ListPtrs:
 	.word Slope_ListPtrs_00
-	.word dat_00_C031
-	.word dat_00_C04E
-	.word dat_00_C075
+	.word Slope_List1
+	.word Slope_List2
+	.word Slope_List3
 Slope_ListPtrs_00:
 	.byte $03, $03, $08, $05, $06, $11, $12, $13, $14, $01, $07, $02, $0C, $0D, $0E, $0F
 	.byte $07, $03, $03, $03, $03, $03, $03, $07, $04, $07, $04, $04, $03, $03, $03, $03
 	.byte $03, $07, $04, $07, $04, $04, $04, $04, $04
-dat_00_C031:
+Slope_List1:
 	.res 29, $03
-dat_00_C04E:
+Slope_List2:
 	.byte $01, $07, $02, $0C, $0D, $0E, $0F, $05, $06, $11, $12, $13, $14, $08, $07, $04
 	.byte $07, $04, $04, $08
 	.res 18, $03
 	.byte $08
-dat_00_C075:
+Slope_List3:
 	.byte $01, $07, $02, $0C, $0D, $0E, $0F, $05, $06, $11, $12, $13, $14, $07, $03, $03
 	.byte $03, $03, $08, $07, $04, $07, $04, $04, $08, $08, $04
 Slope_Heights:
@@ -49,16 +49,17 @@ Player_Update_Data1:
 Slope_RowOffset:
 	.byte $00, $FE, $02, $00, $00, $FE, $02, $00, $00, $80, $00, $80, $FF, $FF, $01, $01
 	.byte $00, $FF, $FF, $01, $01
-dat_00_C20A:
+Tile_TypeTable:
 	.byte $FF, $FF, $FF, $DA, $FF, $FF, $FF, $DA, $FF, $FF, $FF, $C1, $FF, $FF, $FF, $DA
 	.byte $FF, $FF, $FF, $DB, $02, $3F, $8A, $C0, $FF, $FF, $FF, $DA, $FF, $FF, $8A, $DA
 	.byte $FF, $FF, $FF, $DA, $FF, $FF, $FF, $DA, $FF, $FF, $FF, $DA, $FF, $FF, $FF, $DA
 	.byte $FF, $FF, $FF, $DA, $FF, $FF, $FF, $C1, $FF, $FF, $FF, $DB
-dat_00_C246:
+; Offsets from an object's position to the points tested against the level's tiles.
+Probe_OffsetX:
 	.byte $00
-dat_00_C247:
+Probe_OffsetY:
 	.byte $10
-dat_00_C248:
+Probe_Offsets:
 	.byte $03, $10, $00, $03, $06, $0A, $01, $06, $0A, $07, $00, $10, $08, $10, $00, $08
 	.byte $07, $09, $00, $07, $09, $0F, $0C, $20, $08, $20, $0C, $08, $0B, $15, $00, $0B
 	.byte $15, $0F, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $10
@@ -70,18 +71,18 @@ dat_00_C248:
 	.byte $0A, $1F, $00, $30, $08, $30, $00, $08, $20, $10, $01, $20, $10, $0E, $00, $30
 	.byte $08, $30, $00, $08, $0D, $23, $01, $0D, $23, $0E, $0E, $02, $01, $0E, $02, $0E
 	.byte $04, $04, $08
-dat_00_C2EB:
+ObjBox_Offsets:
 	.byte $02
-dat_00_C2EC:
+Objects_SharedData1:
 	.byte $04
-dat_00_C2ED:
+Objects_SharedData2:
 	.byte $02
-dat_00_C2EE:
+Objects_SharedData3:
 	.byte $08, $01, $0D, $02, $08, $02, $0C, $02, $18, $0A, $1B, $FE, $12, $08, $38, $08
 	.byte $38, $02, $1F, $FE, $12, $02, $1B, $FE, $22, $02, $14, $02, $0C, $02, $2B, $FE
 	.byte $12, $02, $14, $02, $1C, $02, $0C, $02, $14, $00, $1F, $FF, $0E, $01, $0E, $FE
 	.byte $0D, $04, $11, $0A, $13, $04, $08, $05, $28, $02, $2B, $02, $0C
-dat_00_C32B:
+ObjBox_ByID:
 	.byte $00, $E2, $E2, $E2, $E2, $0D, $C1, $51, $E0, $0D, $C1, $C1, $C1, $C1, $4B, $11
 	.byte $11, $11, $11, $51, $11, $11, $41, $01, $0D, $C1, $C1, $C1, $02, $01, $C1, $C0
 	.byte $C0, $EB, $C1, $CB, $A5, $E0, $A8, $A8, $A8, $01, $02, $02, $A8, $07, $AB, $41
@@ -96,7 +97,7 @@ dat_00_C32B:
 	.byte $4D, $AF, $AE, $01, $C9, $69, $46, $64, $64, $64, $E1, $E1, $A5, $09, $09, $01
 	.byte $11, $E0, $0D, $0D, $E2, $E2, $06, $02, $E0, $E6, $E1, $E0, $00, $00, $00, $00
 	.byte $00, $00, $00, $00
-Objects_SharedData1:
+Objects_SharedData4:
 	.byte $40, $E8, $58, $D0, $70, $B8, $88, $A0, $40, $E8, $58, $D0, $70, $B8, $88
 ; Y = the index for per-object tables: Objects_ID,X, with ids $E0 and up moved down by $2C.
 Object_IDToIndex:
@@ -124,11 +125,12 @@ loc_00_C42F:
 ; Y = a free slot among extra objects 0-5; if none, returns from the caller.
 ExtraObj_FindSlot:
 	LDY #$05
-sub_00_C432:
+; Y = a free extra object slot at or below Y; if none, returns from the caller.
+ExtraObj_FindSlotBelow:
 	LDA ExtraObj_ID,Y
 	BEQ loc_00_C43D
 	DEY
-	BPL sub_00_C432
+	BPL ExtraObj_FindSlotBelow
 loc_00_C43A:
 	PLA
 	PLA
@@ -172,7 +174,7 @@ Object_AwardPoints:
 ScorePopup_Spawn:
 	PHA
 	STY Temp_0E
-	JSR sub_00_C494
+	JSR ScorePopup_FindSlot
 	PLA
 	STA ScorePopup_Value,Y
 	LDA a:Objects_ScreenY,X
@@ -189,7 +191,8 @@ loc_00_C483:
 	STA $0795,Y
 	LDY Temp_0E
 	RTS
-sub_00_C494:
+; Y = a free score pop-up slot (or 4 if all are busy).
+ScorePopup_FindSlot:
 	LDY #$04
 loc_00_C496:
 	LDA ScorePopup_Value,Y
@@ -199,10 +202,11 @@ loc_00_C496:
 	LDY #$04
 loc_00_C4A0:
 	RTS
-sub_00_C4A1:
+; Starts a short effect in one of four slots at $042F (sound effect 1 with it).
+Effect42F_Spawn:
 	LDY #$03
 loc_00_C4A3:
-	LDA $042F,Y
+	LDA Effect42F_Active,Y
 	BEQ loc_00_C4AD
 	DEY
 	BPL loc_00_C4A3
@@ -212,7 +216,7 @@ loc_00_C4AD:
 	ORA #$01
 	STA Sound_RequestSFX
 	LDA #$01
-	STA $042F,Y
+	STA Effect42F_Active,Y
 	LDA Temp_00
 	SEC
 	SBC Camera_Y
@@ -227,9 +231,9 @@ loc_00_C4AD:
 	LDA #$01
 	STA $043F,Y
 	RTS
-Objects_SharedData2:
+Objects_SharedData5:
 	.byte $FF, $01
-Objects_SharedData3:
+Objects_SharedData6:
 	.byte $FF, $00
 Objects_SharedSub3:
 	LDA Objects_Collision,X
@@ -242,10 +246,10 @@ Objects_SharedSub3:
 	BCS loc_00_C4FB
 	TAY
 	LDA Objects_X,X
-	ADC Objects_SharedData2,Y
+	ADC Objects_SharedData5,Y
 	STA Objects_X,X
 	LDA Objects_XHi,X
-	ADC Objects_SharedData3,Y
+	ADC Objects_SharedData6,Y
 	STA Objects_XHi,X
 loc_00_C4FB:
 	RTS
@@ -258,7 +262,7 @@ Obj_3F_Main_Sub1:
 	CMP #$02
 	BCS loc_00_C4FB
 	TAY
-	LDA Objects_SharedData2,Y
+	LDA Objects_SharedData5,Y
 	LDY #$FF
 	EOR Objects_XVel,X
 	BMI loc_00_C517
@@ -599,7 +603,7 @@ loc_00_C759:
 	CLC
 	ADC Temp_00
 	TAY
-	LDA dat_00_C20A,Y
+	LDA Tile_TypeTable,Y
 	CMP $E5
 	BCS loc_00_C76A
 	INX
@@ -741,8 +745,8 @@ loc_00_C850:
 	BPL loc_00_C86D
 	LDA Objects_Y,X
 	CLC
-sub_00_C85A:
-	ADC dat_00_C247,Y
+Spawn_CheckRow:
+	ADC Probe_OffsetY,Y
 	SEC
 	SBC Camera_Y
 	CMP #$20
@@ -753,7 +757,7 @@ sub_00_C85A:
 loc_00_C86D:
 	LDA Objects_Y,X
 	CLC
-	ADC dat_00_C247,Y
+	ADC Probe_OffsetY,Y
 	SEC
 	SBC Camera_Y
 	CMP #$A0
@@ -772,12 +776,12 @@ loc_00_C890:
 	BEQ loc_00_C89E
 	LDA Objects_Y,X
 	CLC
-	ADC dat_00_C246,Y
+	ADC Probe_OffsetX,Y
 	JMP loc_00_C8A4
 loc_00_C89E:
 	LDA Objects_Y,X
 	CLC
-	ADC dat_00_C247,Y
+	ADC Probe_OffsetY,Y
 loc_00_C8A4:
 	AND #$F0
 	STA $04A3
@@ -797,7 +801,7 @@ loc_00_C8BF:
 	AND #$01
 	STA Temp_02
 	LDA Objects_X,X
-	ADC dat_00_C248,Y
+	ADC Probe_Offsets,Y
 	STA $04A5
 	LDA Objects_XHi,X
 	ADC #$00
@@ -836,14 +840,14 @@ loc_00_C8EF:
 	TAY
 loc_00_C908:
 	LDA (Temp_00),Y
-	JSR sub_00_C9AB
+	JSR Slope_LookupTile
 	JMP loc_00_C912
 loc_00_C910:
 	LDA #$00
 loc_00_C912:
 	STA $E5
 	RTS
-sub_00_C915:
+Object_ProbeTile:
 	LDA Level_IsVertical
 	BNE loc_00_C93F
 	LDA $04A2
@@ -880,12 +884,12 @@ loc_00_C95A:
 	BEQ loc_00_C968
 	LDA Objects_Y,X
 	CLC
-	ADC dat_00_C246,Y
+	ADC Probe_OffsetX,Y
 	JMP loc_00_C96E
 loc_00_C968:
 	LDA Objects_Y,X
 	CLC
-	ADC dat_00_C247,Y
+	ADC Probe_OffsetY,Y
 loc_00_C96E:
 	AND #$F0
 	STA $04A3
@@ -901,7 +905,7 @@ loc_00_C96E:
 	STA $04A4
 	LDA Objects_X,X
 	CLC
-	ADC dat_00_C248,Y
+	ADC Probe_Offsets,Y
 	STA $04A5
 loc_00_C992:
 	LSR A
@@ -912,22 +916,22 @@ loc_00_C992:
 	STA Temp_00
 	LDY #$00
 	JMP loc_00_C908
-dat_00_C99F:
+Slope_LookupTile_Data1:
 	.byte $40, $67, $66, $05
-dat_00_C9A3:
+Slope_LookupTile_Data2:
 	.byte $67, $40, $40, $40
-dat_00_C9A7:
+Slope_LookupTile_Data3:
 	.byte $03, $00, $00, $00
-sub_00_C9AB:
+Slope_LookupTile:
 	LDY $055D
 	BEQ loc_00_C9C3
 	LDY #$03
 loc_00_C9B2:
-	CMP dat_00_C99F,Y
+	CMP Slope_LookupTile_Data1,Y
 	BNE loc_00_C9C0
-	LDA dat_00_C9A7,Y
+	LDA Slope_LookupTile_Data3,Y
 	STA $E6
-	LDA dat_00_C9A3,Y
+	LDA Slope_LookupTile_Data2,Y
 	RTS
 loc_00_C9C0:
 	DEY
@@ -1059,7 +1063,7 @@ loc_00_CAB0:
 	CLC
 	ADC Objects_FlickerCycle
 	TAY
-	LDA Objects_SharedData1,Y
+	LDA Objects_SharedData4,Y
 	STA Objects_SpriteOffset,X
 	JSR Object_Run
 	JSR Objects_UpdateAll_Sub1
@@ -1088,7 +1092,7 @@ loc_00_CAF0:
 	LDA #$00
 	STA $053D
 loc_00_CAF5:
-	LDA $055A
+	LDA Block_ChangeType
 	BNE loc_00_CB2D
 	LDY #$00
 	LDA $0526,Y
@@ -1100,7 +1104,7 @@ loc_00_CAF5:
 	LDA $0526,Y
 	BEQ loc_00_CB2D
 loc_00_CB0D:
-	STA $055A
+	STA Block_ChangeType
 	LDA $0529,Y
 	STA $0520
 	LDA $052C,Y
@@ -1225,9 +1229,9 @@ loc_00_CBC5:
 	LDX Object_Slot
 loc_00_CC07:
 	RTS
-Objects_SharedData4:
+Objects_SharedData7:
 	.byte $02, $02, $04, $08, $10, $10
-Objects_SharedData5:
+Objects_SharedData8:
 	.byte $0A, $F6
 loc_00_CC10:
 	LDY Object_GroupIndex
@@ -1340,7 +1344,7 @@ loc_00_CCCB:
 	LSR A
 	TAY
 	LDA Objects_Timer4,X
-	AND Objects_SharedData4,Y
+	AND Objects_SharedData7,Y
 	BEQ loc_00_CD3A
 	LDA #$01
 	LDY Objects_SpriteAttr,X
@@ -1353,7 +1357,7 @@ loc_00_CCEB:
 	CMP #$F8
 	BEQ loc_00_CD01
 	CLC
-	ADC Objects_SharedData5,X
+	ADC Objects_SharedData8,X
 	CMP #$C5
 	BCS loc_00_CD0F
 	STA Sprite_RAM+8,Y
@@ -1362,7 +1366,7 @@ loc_00_CD01:
 	CMP #$F8
 	BEQ loc_00_CD0F
 	CLC
-	ADC Objects_SharedData5,X
+	ADC Objects_SharedData8,X
 	STA Sprite_RAM+12,Y
 loc_00_CD0F:
 	LDA Sprite_RAM+3,Y
@@ -1393,13 +1397,13 @@ Object_Run_Sub2:
 	BCS loc_00_CD82
 	JSR Object_IsOffscreen
 	BNE loc_00_CD82
-	JSR sub_00_DB54
+	JSR Object_CalcBoxB
 	TXA
 	BEQ loc_00_CD82
 	DEX
 loc_00_CD4E:
 	JSR Object_IDToIndex
-	LDA dat_00_C32B,Y
+	LDA ObjBox_ByID,Y
 	AND #$10
 	BEQ loc_00_CD7D
 	LDA Objects_State,X
@@ -1407,8 +1411,8 @@ loc_00_CD4E:
 	BNE loc_00_CD7D
 	JSR Object_IsOffscreen
 	BNE loc_00_CD7D
-	JSR sub_00_DB2E
-	JSR sub_00_DB7A
+	JSR Object_CalcBoxA
+	JSR Box_Overlap
 	BCC loc_00_CD7D
 	LDY Object_Slot
 	LDA Objects_ScreenX,X
@@ -1523,7 +1527,7 @@ loc_00_CE38:
 	BNE loc_00_CE57
 	LDA $05D5,Y
 	JSR Object_AwardPoints
-	JSR sub_00_CEAF
+	JSR Object_KnockOut
 	LDA a:Objects_XVel,Y
 	ASL A
 	LDA #$10
@@ -1534,7 +1538,7 @@ loc_00_CE55:
 loc_00_CE57:
 	TYA
 	TAX
-	JSR sub_00_CEAF
+	JSR Object_KnockOut
 	LDX Object_Slot
 	LDA $05D5,X
 	INC $05D5,X
@@ -1573,7 +1577,8 @@ loc_00_CEA3:
 	JMP Object_DrawMirrored
 loc_00_CEAC:
 	JMP sub_04_A1B0
-sub_00_CEAF:
+; Object state 6 (falling off the screen), its position kept in $79E2/$79E3.
+Object_KnockOut:
 	LDA #$06
 	STA Objects_State,X
 	LDA #$D0
@@ -1590,7 +1595,7 @@ Object_Run_Data4:
 	.byte $00, $00, $00, $40
 Object_Run_Data5:
 	.byte $04, $06, $05, $06
-sub_00_CED0:
+ObjectRAM_ShiftPrev:
 	LDA $041A
 	STA $041B
 	LDA $041D
@@ -1628,17 +1633,17 @@ Obj_4B_Sub3_Sub1:
 	STA Page_A000
 	JSR MapPage_A000
 	RTS
-Objects_SharedData6:
-	.byte $D0, $30
-Objects_SharedData7:
-	.byte $00, $40
-Objects_SharedData8:
-	.byte $D8, $28
 Objects_SharedData9:
-	.byte $0B, $F5, $04, $FC, $04, $0B, $ED, $04, $F8, $04, $00
+	.byte $D0, $30
 Objects_SharedData10:
-	.byte $00, $FF, $00, $FF, $00, $00, $FF, $00, $FF, $00, $00
+	.byte $00, $40
 Objects_SharedData11:
+	.byte $D8, $28
+Objects_SharedData12:
+	.byte $0B, $F5, $04, $FC, $04, $0B, $ED, $04, $F8, $04, $00
+Objects_SharedData13:
+	.byte $00, $FF, $00, $FF, $00, $00, $FF, $00, $FF, $00, $00
+Objects_SharedData14:
 	.byte $F8, $08
 loc_00_CF4A:
 	LDA $F1
@@ -1671,7 +1676,7 @@ loc_00_CF7D:
 	LDA #$E0
 	STA Objects_YVel,X
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData8,Y
+	LDA Objects_SharedData11,Y
 	STA Objects_XVel,X
 	EOR Player_XVel
 	BMI loc_00_CF9F
@@ -1680,7 +1685,7 @@ loc_00_CF7D:
 	ASL Temp_00
 	ROR A
 	CLC
-	ADC Objects_SharedData6,Y
+	ADC Objects_SharedData9,Y
 	STA Objects_XVel,X
 loc_00_CF9F:
 	JMP Object_Draw
@@ -1721,10 +1726,10 @@ loc_00_CFE4:
 	JMP loc_00_CFEF
 loc_00_CFE7:
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData7,Y
+	LDA Objects_SharedData10,Y
 	STA $EF
 loc_00_CFEF:
-	LDA Objects_SharedData6,Y
+	LDA Objects_SharedData9,Y
 	STA Objects_XVel,X
 	EOR Player_XVel
 	BMI loc_00_D005
@@ -1733,7 +1738,7 @@ loc_00_CFEF:
 	ASL Temp_00
 	ROR A
 	CLC
-	ADC Objects_SharedData6,Y
+	ADC Objects_SharedData9,Y
 	STA Objects_XVel,X
 loc_00_D005:
 	LDA Objects_State,X
@@ -1779,10 +1784,10 @@ loc_00_D043:
 loc_00_D048:
 	LDA Player_X
 	CLC
-	ADC Objects_SharedData9,Y
+	ADC Objects_SharedData12,Y
 	STA Objects_X,X
 	LDA Player_XHi
-	ADC Objects_SharedData10,Y
+	ADC Objects_SharedData13,Y
 	STA Objects_XHi,X
 	LDY #$00
 	LDA $0470,X
@@ -1798,7 +1803,7 @@ loc_00_D064:
 	INY
 	INY
 loc_00_D06C:
-	LDA Objects_SharedData12,Y
+	LDA Objects_SharedData15,Y
 	PHA
 	CLC
 	ADC Player_Y
@@ -1848,7 +1853,7 @@ loc_00_D09B:
 	TYA
 	TAX
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData11,Y
+	LDA Objects_SharedData14,Y
 	STA Objects_XVel,X
 loc_00_D0DD:
 	LDX Object_Slot
@@ -1875,7 +1880,7 @@ Objects_SharedSub12:
 	BEQ loc_00_D106
 loc_00_D106:
 	RTS
-Objects_SharedData12:
+Objects_SharedData15:
 	.byte $FE, $0D, $0F, $02, $02, $02
 loc_00_D10D:
 	JSR Object_Run_Sub5
@@ -2142,7 +2147,7 @@ Object_PlayerInteract:
 	LDA #$D0
 	STA Objects_YVel,X
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData24,Y
+	LDA Objects_SharedData27,Y
 	STA Objects_XVel,X
 	LDA #$80
 	STA Objects_SpriteAttr,X
@@ -2192,7 +2197,7 @@ loc_00_D34A:
 	CMP #$02
 	BEQ loc_00_D373
 	STA Temp_03
-	JSR sub_00_DD51
+	JSR Object_Defeat
 	LDA Random_Bytes+1,X
 	AND #$1F
 	ADC #$B4
@@ -2451,7 +2456,7 @@ loc_00_D540:
 	BEQ loc_00_D569
 loc_00_D54F:
 	JSR Object_IDToIndex
-	LDA dat_00_C32B,Y
+	LDA ObjBox_ByID,Y
 	AND #$10
 	BEQ loc_00_D569
 	JSR Object_PlayerDistX
@@ -2491,13 +2496,13 @@ Objects_SharedSub13:
 	AND #$03
 	STA Objects_SpriteAttr2,X
 	RTS
-Objects_SharedData13:
-	.byte $40, $B0
-Objects_SharedData14:
-	.byte $01, $FF
-Objects_SharedData15:
-	.byte $20, $D0, $80, $80, $40, $B0
 Objects_SharedData16:
+	.byte $40, $B0
+Objects_SharedData17:
+	.byte $01, $FF
+Objects_SharedData18:
+	.byte $20, $D0, $80, $80, $40, $B0
+Objects_SharedData19:
 	.byte $01, $FF, $01, $FF, $01, $FF
 Objects_SharedSub14:
 	LDA #$04
@@ -2528,13 +2533,13 @@ loc_00_D5B8:
 	TAY
 	LDA Scroll_X
 	CLC
-	ADC Objects_SharedData15,Y
+	ADC Objects_SharedData18,Y
 	ROL Temp_00
 	CMP Objects_X,X
 	PHP
 	LDA Scroll_XHi
 	LSR Temp_00
-	ADC Objects_SharedData16,Y
+	ADC Objects_SharedData19,Y
 	PLP
 	SBC Objects_XHi,X
 	STA Temp_00
@@ -2580,13 +2585,13 @@ loc_00_D629:
 	TAY
 	LDA Camera_Y
 	CLC
-	ADC Objects_SharedData13,Y
+	ADC Objects_SharedData16,Y
 	ROL Temp_00
 	CMP Objects_Y,X
 	PHP
 	LDA $0535
 	LSR Temp_00
-	ADC Objects_SharedData14,Y
+	ADC Objects_SharedData17,Y
 	PLP
 	SBC Objects_YHi,X
 	STA Temp_00
@@ -2772,7 +2777,7 @@ loc_00_D78D:
 	STA Temp_06
 	TAY
 	RTS
-Objects_SharedData17:
+Objects_SharedData20:
 	.byte $08, $04, $02, $01
 Object_Draw:
 	JSR Object_DrawPrepare
@@ -2857,7 +2862,7 @@ loc_00_D838:
 	LSR A
 	LSR A
 	TAY
-	LDA Objects_SharedData17,Y
+	LDA Objects_SharedData20,Y
 	LDY #$00
 	AND Frame_Counter
 	BEQ loc_00_D849
@@ -2870,7 +2875,7 @@ loc_00_D849:
 Object_DrawSpritePair:
 	LDA Temp_04
 	LSR A
-	BCS sub_00_D894
+	BCS Return_D894
 	LDA Temp_00
 	BIT Temp_07
 	BMI loc_00_D85C
@@ -2893,14 +2898,14 @@ loc_00_D861:
 	STA Sprite_RAM+2,Y
 	STA Sprite_RAM+6,Y
 	BIT Temp_02
-	BVC sub_00_D894
+	BVC Return_D894
 	LDA Sprite_RAM+1,Y
 	PHA
 	LDA Sprite_RAM+5,Y
 	STA Sprite_RAM+1,Y
 	PLA
 	STA Sprite_RAM+5,Y
-sub_00_D894:
+Return_D894:
 	RTS
 Objects_SharedSub20:
 	LDA Temp_04
@@ -2930,9 +2935,9 @@ loc_00_D8B2:
 	STA Sprite_RAM+11,Y
 	LDA ObjGroup2_SpriteTiles,X
 	STA Sprite_RAM+1,Y
-	LDA Objects_SharedData48,X
+	LDA Objects_SharedData50,X
 	STA Sprite_RAM+5,Y
-	LDA Objects_SharedData49,X
+	LDA Objects_SharedData51,X
 	STA Sprite_RAM+9,Y
 	LDA Temp_02
 	ORA Temp_03
@@ -2940,7 +2945,7 @@ loc_00_D8B2:
 	STA Sprite_RAM+6,Y
 	STA Sprite_RAM+10,Y
 	BIT Temp_02
-	BVC sub_00_D894
+	BVC Return_D894
 	LDA Sprite_RAM+1,Y
 	PHA
 	LDA Sprite_RAM+9,Y
@@ -2983,7 +2988,7 @@ loc_00_D931:
 	CLC
 	ADC Objects_FlickerCycle
 	TAY
-	LDX Objects_SharedData1,Y
+	LDX Objects_SharedData4,Y
 	LDY #$05
 	LDA Temp_08
 	CMP #$05
@@ -3020,12 +3025,12 @@ Object_PickSpriteOffset2:
 	CLC
 	ADC Objects_FlickerCycle
 	TAY
-	LDA Objects_SharedData1,Y
+	LDA Objects_SharedData4,Y
 	TAY
 	RTS
-Objects_SharedData18:
+Objects_SharedData21:
 	.byte $00, $08, $10, $18, $20, $28
-Objects_SharedData19:
+Objects_SharedData22:
 	.byte $80, $40, $20, $10, $08, $04
 ; Objects_OffscreenH: which of the object's columns (width from ObjGroup_Attr1 bits 4-6) are off screen.
 Object_CalcOffscreenH:
@@ -3050,7 +3055,7 @@ loc_00_D9A0:
 loc_00_D9A5:
 	LDA Objects_X,X
 	CLC
-	ADC Objects_SharedData18,Y
+	ADC Objects_SharedData21,Y
 	STA Temp_0E
 	LDA Objects_XHi,X
 	ADC #$00
@@ -3061,7 +3066,7 @@ loc_00_D9A5:
 	SBC Scroll_XHi
 	BEQ loc_00_D9C6
 	LDA Objects_OffscreenH,X
-	ORA Objects_SharedData19,Y
+	ORA Objects_SharedData22,Y
 	STA Objects_OffscreenH,X
 loc_00_D9C6:
 	DEY
@@ -3112,15 +3117,15 @@ loc_00_DA0E:
 	BPL loc_00_D9E6
 loc_00_DA13:
 	RTS
-Objects_SharedData20:
-	.byte $04
-Objects_SharedData21:
-	.byte $08
-Objects_SharedData22:
-	.byte $11
 Objects_SharedData23:
-	.byte $0D, $03, $0A, $05, $19, $04, $08, $00, $0D, $03, $0A, $00, $19
+	.byte $04
 Objects_SharedData24:
+	.byte $08
+Objects_SharedData25:
+	.byte $11
+Objects_SharedData26:
+	.byte $0D, $03, $0A, $05, $19, $04, $08, $00, $0D, $03, $0A, $00, $19
+Objects_SharedData27:
 	.byte $F8, $08
 Object_HitTestPlayer1:
 	LDA #$01
@@ -3140,7 +3145,7 @@ loc_00_DA2C:
 	LDA $0468,X
 	EOR $057D
 	BNE loc_00_DA13
-	JSR sub_00_DB2E
+	JSR Object_CalcBoxA
 	LDA Player_Power
 	BEQ loc_00_DA56
 	LDA #$00
@@ -3158,17 +3163,17 @@ loc_00_DA5E:
 	TAY
 	LDA Player_ScreenX
 	CLC
-	ADC Objects_SharedData20,Y
+	ADC Objects_SharedData23,Y
 	STA Temp_02
 	LDA Player_ScreenY
 	CLC
-	ADC Objects_SharedData22,Y
+	ADC Objects_SharedData25,Y
 	STA Temp_06
-	LDA Objects_SharedData21,Y
+	LDA Objects_SharedData24,Y
 	STA Temp_03
-	LDA Objects_SharedData23,Y
+	LDA Objects_SharedData26,Y
 	STA Temp_07
-	JSR sub_00_DB7A
+	JSR Box_Overlap
 	BCC loc_00_DA13
 	STA Temp_00
 	LDA Level_IsVertical
@@ -3232,7 +3237,7 @@ loc_00_DAE7:
 	LDA $0541
 	BEQ loc_00_DB25
 	JSR Object_IDToIndex
-	LDA dat_00_C32B,Y
+	LDA ObjBox_ByID,Y
 	AND #$80
 	BNE loc_00_DB25
 	LDA #$06
@@ -3248,7 +3253,7 @@ loc_00_DAE7:
 	ADC #$05
 	JSR ScorePopup_Spawn
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData24,Y
+	LDA Objects_SharedData27,Y
 	STA Objects_XVel,X
 loc_00_DB23:
 	CLC
@@ -3260,47 +3265,48 @@ loc_00_DB25:
 loc_00_DB2C:
 	SEC
 	RTS
-sub_00_DB2E:
+; The object's collision box (by its id's entry in $C32B, offsets from $C2EB) into Temp_00/Temp_04.
+Object_CalcBoxA:
 	JSR Object_IDToIndex
-	LDA dat_00_C32B,Y
+	LDA ObjBox_ByID,Y
 	AND #$0F
 	ASL A
 	ASL A
 	TAY
 	LDA Objects_ScreenX,X
 	CLC
-	ADC dat_00_C2EB,Y
+	ADC ObjBox_Offsets,Y
 	STA Temp_00
 	LDA Objects_ScreenY,X
 	CLC
-	ADC dat_00_C2ED,Y
+	ADC Objects_SharedData2,Y
 	STA Temp_04
-	LDA dat_00_C2EC,Y
+	LDA Objects_SharedData1,Y
 	STA Temp_01
-	LDA dat_00_C2EE,Y
+	LDA Objects_SharedData3,Y
 	STA Temp_05
 	RTS
-sub_00_DB54:
+Object_CalcBoxB:
 	JSR Object_IDToIndex
-	LDA dat_00_C32B,Y
+	LDA ObjBox_ByID,Y
 	AND #$0F
 	ASL A
 	ASL A
 	TAY
 	LDA Objects_ScreenX,X
 	CLC
-	ADC dat_00_C2EB,Y
+	ADC ObjBox_Offsets,Y
 	STA Temp_02
 	LDA Objects_ScreenY,X
 	CLC
-	ADC dat_00_C2ED,Y
+	ADC Objects_SharedData2,Y
 	STA Temp_06
-	LDA dat_00_C2EC,Y
+	LDA Objects_SharedData1,Y
 	STA Temp_03
-	LDA dat_00_C2EE,Y
+	LDA Objects_SharedData3,Y
 	STA Temp_07
 	RTS
-sub_00_DB7A:
+Box_Overlap:
 	LDY #$00
 	STY Temp_0B
 	LDA Temp_02
@@ -3461,7 +3467,7 @@ loc_00_DCA8:
 	AND #$7F
 	STA $EF
 	RTS
-Objects_SharedData25:
+Object_Defeat_Data1:
 	.byte $F8, $08
 Objects_UpdateAll_Data1:
 	.byte $11, $F6
@@ -3513,12 +3519,12 @@ loc_00_DCF0:
 	STA Temp_07
 Objects_UpdateAll_Sub3:
 	LDY Objects_State,X
-	LDA Objects_SharedData26,Y
+	LDA Objects_SharedData28,Y
 	BNE loc_00_DCD7
 	JSR Object_IsOffscreen
 	BNE loc_00_DCD7
-	JSR sub_00_DB2E
-	JSR sub_00_DB7A
+	JSR Object_CalcBoxA
+	JSR Box_Overlap
 	BCC loc_00_DCD7
 	LDA $0788,X
 	ORA #$08
@@ -3529,7 +3535,7 @@ Objects_UpdateAll_Sub3:
 	BNE loc_00_DCD7
 	LDA Temp_03
 	CMP #$0F
-	BEQ sub_00_DD51
+	BEQ Object_Defeat
 	LDY #$00
 	LDA $EF
 	BEQ loc_00_DD3B
@@ -3545,7 +3551,8 @@ loc_00_DD3B:
 	STA $79E2
 	LDA #$0A
 	STA $79E1
-sub_00_DD51:
+; Sound effect, Objects_Timer2, and points (unless the object's attributes say not).
+Object_Defeat:
 	LDA #$0C
 	STA Objects_Timer2,X
 	LDA Sound_RequestSFX1
@@ -3586,13 +3593,13 @@ loc_00_DD90:
 loc_00_DD9D:
 	STA Objects_YVel,X
 	JSR Object_PlayerDistX
-	LDA Objects_SharedData25,Y
+	LDA Object_Defeat_Data1,Y
 	STA Objects_XVel,X
 	LDA Objects_SpriteAttr,X
 	ORA #$80
 	STA Objects_SpriteAttr,X
 	RTS
-Objects_SharedData26:
+Objects_SharedData28:
 	.byte $01, $01, $00, $00, $00, $00, $01, $01, $01
 Objects_SharedSub23:
 	LDA Objects_OffscreenV,X
@@ -3601,14 +3608,14 @@ Objects_SharedSub23:
 	AND #$C0
 	CMP #$C0
 	BEQ loc_00_DE1D
-	JSR sub_00_DB54
+	JSR Object_CalcBoxB
 Objects_SharedSub24:
 	LDX #$04
 Objects_SharedSub25:
 	CPX Object_Slot
 	BEQ loc_00_DE1A
 	LDY Objects_State,X
-	LDA Objects_SharedData26,Y
+	LDA Objects_SharedData28,Y
 	BNE loc_00_DE1A
 	LDA Objects_OffscreenV,X
 	BNE loc_00_DE1A
@@ -3616,8 +3623,8 @@ Objects_SharedSub25:
 	AND #$C0
 	CMP #$C0
 	BEQ loc_00_DE1A
-	JSR sub_00_DB2E
-	JSR sub_00_DB7A
+	JSR Object_CalcBoxA
+	JSR Box_Overlap
 	BCC loc_00_DE1A
 	LDY Object_Slot
 	LDA Objects_X,X
@@ -3634,7 +3641,7 @@ Objects_SharedSub25:
 	BNE loc_00_DE1A
 	JSR Object_IDToIndex
 	SEC
-	LDA dat_00_C32B,Y
+	LDA ObjBox_ByID,Y
 	AND #$80
 	BEQ loc_00_DE20
 	LDA $0504
@@ -3654,7 +3661,7 @@ loc_00_DE20:
 loc_00_DE25:
 	LDX Object_Slot
 	RTS
-sub_00_DE28:
+TileMem_PointAtXY:
 	PHA
 	LDA Level_IsVertical
 	BEQ loc_00_DE44
@@ -3844,7 +3851,8 @@ Object_IsOffscreen:
 	LDA Objects_OffscreenH,X
 	ORA Objects_OffscreenV,X
 	RTS
-sub_00_DF48:
+; Records an effect in one of two slots at $0526 (positions at $0529/$052C).
+Effect526_Spawn:
 	LDY #$00
 	LDA $0526,Y
 	BEQ loc_00_DF55
@@ -3867,7 +3875,7 @@ loc_00_DF6E:
 Player_Update_Sub1:
 	LDA $05DF
 	STA $05DE
-	JSR sub_00_DFE1
+	JSR Object_SkipUnless5DE
 	LDY #$00
 	LDA $79AE
 	LSR A
@@ -3911,7 +3919,7 @@ loc_00_DFBA:
 	STA Player_YHi
 	RTS
 Object_Run_Sub7:
-	JSR sub_00_DFE1
+	JSR Object_SkipUnless5DE
 	LDA Objects_X,X
 	CLC
 	ADC $7952
@@ -3927,7 +3935,8 @@ loc_00_DFD4:
 	INC Objects_YHi,X
 loc_00_DFE0:
 	RTS
-sub_00_DFE1:
+; Returns from the caller unless $05DE and Objects_Frozen are both set.
+Object_SkipUnless5DE:
 	LDA $05DE
 	BEQ loc_00_DFEA
 	LDA Objects_Frozen

@@ -1959,11 +1959,11 @@ MMC3_RestorePages:
 	LDA Page_A000
 	STA MMC3_BANK_DATA
 	RTS
-Player_Update_Data73:
+Player_Update_Data70:
 	.byte $00
 Objects_Update_Data21:
 	.byte $00, $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E
-Player_Update_Data74:
+Player_Update_Data71:
 	.byte $00
 Objects_Update_Data22:
 	.byte $F0, $E0, $D0, $C0, $B0, $A0, $90, $80, $70, $60, $50, $40, $30, $20, $10
@@ -1991,7 +1991,7 @@ loc_63_FCB9:
 	DEC Temp_01
 	BPL loc_63_FCB9
 	RTS
-Player_Update_Sub51:
+Player_Update_Sub49:
 	TAY
 	LDA #$01
 	STA Player_Cards,Y
