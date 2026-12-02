@@ -3253,7 +3253,13 @@ Obj_F0_Main:
 	STA FarCall_Target+1
 	LDA #.bank(sub_42_A976)
 	JMP FarCall_MapA000
-	.byte $A9, $EA, $85, $67, $A9, $AB, $85, $68, $A9, $2A
+; A far-call stub like Obj_F0's (to bank 42); no caller found yet.
+sub_41_BA35:
+	LDA #<sub_42_ABEA
+	STA FarCall_Target
+	LDA #>sub_42_ABEA
+	STA FarCall_Target+1
+	LDA #.bank(sub_42_ABEA)
 	JMP FarCall_MapA000
 sub_41_BA42:
 	LDA Objects_Y,X

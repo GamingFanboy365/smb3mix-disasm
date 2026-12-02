@@ -738,9 +738,9 @@ loc_62_8904:
 	LDA $0478
 	ASL A
 	TAX
-	LDA $C48E,X
+	LDA Layout_B14_Ptrs,X
 	STA Level_LayoutPtr
-	LDA $C48F,X
+	LDA Layout_B14_Ptrs+1,X
 	STA Level_LayoutPtr+1
 	JMP loc_62_8933
 loc_62_891E:

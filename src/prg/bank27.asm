@@ -156,9 +156,9 @@ loc_27_A139:
 	STA FarCall_Target+1
 	LDA #.bank(sub_26_ABF2)
 	JSR FarCall_MapA000
-	LDA #$40
+	LDA #<sub_10_D840
 	STA FarCall_Target
-	LDA #$D8
+	LDA #>sub_10_D840
 	STA FarCall_Target+1
 	LDA #$0C
 	JSR FarCall_MapA000
@@ -382,9 +382,9 @@ sub_27_A980:
 loc_27_A98E:
 	TXA
 	PHA
-	LDA #$32
+	LDA #<sub_10_D732
 	STA FarCall_Target
-	LDA #$D7
+	LDA #>sub_10_D732
 	STA FarCall_Target+1
 	LDA #$0C
 	JSR FarCall_MapA000
@@ -1475,9 +1475,9 @@ loc_27_BCDF:
 	TYA
 	ASL A
 	TAX
-	LDA $C000,X
+	LDA Slope_ListPtrs,X
 	STA Temp_02
-	LDA $C001,X
+	LDA Slope_ListPtrs+1,X
 	STA Temp_03
 	LDX $CD
 	LDA Temp_00
@@ -1486,7 +1486,7 @@ loc_27_BCDF:
 	TAY
 	LDA (Temp_02),Y
 	TAY
-	LDA $C1F5,Y
+	LDA Slope_RowOffset,Y
 	CMP #$80
 	BEQ loc_27_BD67
 	STA Temp_06
@@ -1560,7 +1560,7 @@ loc_27_BD78:
 	ORA $0667,Y
 	BNE loc_27_BDA5
 	LDX Objects_State,Y
-	LDA $DDB0,X
+	LDA dat_14_DDB0,X
 	BNE loc_27_BDA5
 	LDX Objects_ID,Y
 	CPX #$E0
@@ -1570,7 +1570,7 @@ loc_27_BD78:
 	SBC #$2C
 	TAX
 loc_27_BD94:
-	LDA $C32B,X
+	LDA dat_00_C32B,X
 	STA Temp_00
 	AND #$20
 	BNE loc_27_BDA5

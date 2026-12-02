@@ -391,8 +391,11 @@ class Tracer:
     def resolve_at(self, insn, addr, bank, state, call=True):
         """resolve() for an operand of the instruction at `insn`, using the
         code/data log's record of which bank it reached, if there is one.
-        `callbank` rules apply only to jumps and calls (call=True)."""
-        cb = self.cfg.callbank.get((bank, addr)) if call else None
+        `callbank` rules apply to data reads (call=False) too, except at
+        addresses named by romconst, whose bank varies."""
+        cb = self.cfg.callbank.get((bank, addr))
+        if not call and (addr in self.cfg.romconst or addr - 1 in self.cfg.romconst):
+            cb = None
         if cb is not None and self.in_bank(cb, addr):
             return cb
         seen = self.cfg.xref.get((bank, insn))
@@ -829,7 +832,9 @@ class Tracer:
         st2 = dict(st)
         st2[('page', win)] = tbank
         st2[('pagevar', win)] = tbank
-        tb = self.resolve(target, bank, st2, mapped=tbank)
+        tb = self.cfg.callbank.get((bank, target))
+        if tb is None or not self.in_bank(tb, target):
+            tb = self.resolve(target, bank, st2, mapped=tbank)
         if self.base.get(tbank) != win:
             self.conflicts.append((bank, addr, f'far call maps bank {tbank} at ${win:04X}, '
                                                f'which the configuration puts elsewhere'))

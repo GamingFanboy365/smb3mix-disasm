@@ -1526,9 +1526,26 @@ sub_42_ABCD:
 	LDA dat_42_A972,Y
 	STA Temp_09
 	RTS
-	.byte $B5, $7F, $0A, $A8, $B9, $6C, $A9, $18, $65, $CD, $85, $00, $B9, $6D, $A9, $69
-	.byte $00, $85, $01, $A0, $00, $B1, $00, $30, $0D, $09, $80, $91, $00, $A9, $04, $8D
-	.byte $F1, $04, $A9, $00, $85, $CF
+sub_42_ABEA:
+	LDA $7F,X
+	ASL A
+	TAY
+	LDA dat_42_A96C,Y
+	CLC
+	ADC $CD
+	STA Temp_00
+	LDA dat_42_A96D,Y
+	ADC #$00
+	STA Temp_01
+	LDY #$00
+	LDA (Temp_00),Y
+	BMI loc_42_AC10
+	ORA #$80
+	STA (Temp_00),Y
+	LDA #$04
+	STA $04F1
+	LDA #$00
+	STA Player_YVel
 loc_42_AC10:
 	RTS
 sub_42_AC11:

@@ -2526,7 +2526,7 @@ loc_10_D7E3:
 	LDA $7D4E,Y
 	AND #$10
 	BEQ loc_10_D7F8
-	LDA $B65D,X
+	LDA Map_RowTileset_W9,X
 	AND #$0F
 	CMP Temp_09
 	BCC loc_10_D7F8
@@ -2579,8 +2579,8 @@ loc_10_D838:
 	CPY dat_10_D4D1
 	BCC loc_10_D825
 	RTS
-; Unused: nothing calls this; runs the routine below for X = 6..0.
-Unused_D840:
+; Runs the routine below for X = 6..0 (far-called from bank 27).
+sub_10_D840:
 	LDX #$06
 loc_10_D842:
 	JSR sub_10_D849
