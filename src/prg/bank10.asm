@@ -2494,7 +2494,7 @@ loc_10_D7E3:
 	LDA $7D4E,Y
 	AND #$10
 	BEQ loc_10_D7F8
-	LDA $B65D,X
+	LDA Map_RowTileset_W9,X
 	AND #$0F
 	CMP Temp_09
 	BCC loc_10_D7F8

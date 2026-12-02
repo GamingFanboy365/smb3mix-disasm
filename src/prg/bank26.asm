@@ -1265,18 +1265,65 @@ loc_26_AD1E:
 	DEC $0446
 	DEC $0446
 	RTS
-	.byte $AD, $02, $20, $AD, $4F, $04, $29, $02, $F0, $0C, $AC, $46, $04, $A5, $FF, $09
-	.byte $04, $85, $FF, $4C, $58, $AD, $AC, $45, $04, $A5, $FF, $29, $FB, $85, $FF, $A5
-	.byte $FF, $8D, $00, $20, $AE, $4F, $04, $BD, $47, $04, $8D, $06, $20, $BD, $4B, $04
-	.byte $8D, $06, $20, $B9, $25, $00, $8D, $07, $20, $CC, $5F, $04, $F0, $06, $88, $10
-	.byte $F2, $4C, $99, $AD, $A9, $FF, $8D, $5F, $04, $A9, $28, $8D, $06, $20, $BD, $4B
-	.byte $04, $29, $1F, $8D, $06, $20, $88, $B9, $25, $00, $8D, $07, $20, $88, $10, $F7
-	.byte $20, $B5, $AD, $EE, $4F, $04, $AD, $4F, $04, $29, $03, $8D, $4F, $04, $EE, $50
-	.byte $04, $60
+sub_26_AD39:
+	LDA PPUSTATUS
+	LDA $044F
+	AND #$02
+	BEQ loc_26_AD4F
+	LDY $0446
+	LDA $FF
+	ORA #$04
+	STA $FF
+	JMP loc_26_AD58
+loc_26_AD4F:
+	LDY $0445
+	LDA $FF
+	AND #$FB
+	STA $FF
+loc_26_AD58:
+	LDA $FF
+	STA PPUCTRL
+	LDX $044F
+	LDA $0447,X
+	STA PPUADDR
+	LDA $044B,X
+	STA PPUADDR
+loc_26_AD6C:
+	LDA a:$0025,Y
+	STA PPUDATA
+	CPY $045F
+	BEQ loc_26_AD7D
+	DEY
+	BPL loc_26_AD6C
+	JMP loc_26_AD99
+loc_26_AD7D:
+	LDA #$FF
+	STA $045F
+	LDA #$28
+	STA PPUADDR
+	LDA $044B,X
+	AND #$1F
+	STA PPUADDR
+	DEY
+loc_26_AD90:
+	LDA a:$0025,Y
+	STA PPUDATA
+	DEY
+	BPL loc_26_AD90
+loc_26_AD99:
+	JSR sub_26_ADB5
+	INC $044F
+	LDA $044F
+	AND #$03
+	STA $044F
+	INC $0450
+	RTS
 dat_26_ADAB:
 	.byte $20, $00, $00, $00, $28
 dat_26_ADB0:
-	.byte $23, $00, $00, $00, $2A, $AD, $4F, $04
+	.byte $23, $00, $00, $00, $2A
+sub_26_ADB5:
+	LDA $044F
 	JSR JumpTable_Dispatch
 dat_26_ADBB:
 	.word loc_26_ADC3
