@@ -699,13 +699,13 @@ loc_12_B20B:
 	BPL loc_12_B202
 	BNE loc_12_B1B3
 loc_12_B215:
-	LDA #$DB
+	LDA #<Area_21_B3DB_Layout
 	STA Level_LayoutPtr
-	LDA #$B3
+	LDA #>Area_21_B3DB_Layout
 	STA Level_LayoutPtr+1
-	LDA #$08
+	LDA #<Objects_C008
 	STA Level_ObjectsPtr
-	LDA #$C0
+	LDA #>Objects_C008
 	STA Level_ObjectsPtr+1
 	LDA #$02
 	STA Level_Tileset
@@ -722,27 +722,80 @@ loc_12_B231:
 	LDA #$00
 	STA $0742,Y
 	RTS
-	.byte $A9, $13, $8D, $0A, $07, $A9, $02, $8D, $42, $04, $A0, $00, $8C, $43, $04, $8C
-	.byte $34, $04, $B9, $1F, $C4, $85, $61, $B9, $20, $C4, $85, $62, $A9, $03, $8D, $2A
-	.byte $07, $60
-	.res 17, $00
-	.byte $02, $00, $0A, $00, $02, $00, $0A, $00, $02, $00, $0A, $00, $02, $00, $0A, $AD
-	.byte $29, $07, $0A, $A8, $B9, $64, $B2, $85, $61, $B9, $65, $B2, $85, $62, $B9, $74
-	.byte $B2, $85, $65, $B9, $75, $B2, $85, $66, $A9, $07, $8D, $0A, $07, $60, $03, $B8
-	.byte $03, $B8, $03, $B8, $03, $B8, $03, $B8, $03, $B8, $03, $B8, $03, $B8, $41, $CB
-	.byte $41, $CB, $41, $CB, $41, $CB, $41, $CB, $41, $CB, $41, $CB, $41, $CB, $AD, $29
-	.byte $07, $0A, $A8, $B9, $A3, $B2, $85, $61, $B9, $A4, $B2, $85, $62, $B9, $B3, $B2
-	.byte $85, $65, $B9, $B4, $B2, $85, $66, $A9, $0A, $8D, $0A, $07, $60
-loc_12_B2E2:
-	LDA #$AA
+; Unused: nothing calls this. Its table at $C41F (bank 10) lands inside code.
+Unused_SetLevelPtrs1:
+	LDA #$13
+	STA Level_Tileset
+	LDA #$02
+	STA $0442
+	LDY #$00
+	STY $0443
+	STY $0434
+	LDA dat_10_C41F,Y
 	STA Level_LayoutPtr
-	LDA #$BB
+	LDA dat_10_C420,Y
 	STA Level_LayoutPtr+1
-	LDA #$7B
+	LDA #$03
+	STA Map_State
+	RTS
+dat_12_B264:
+	.byte $00
+dat_12_B265:
+	.byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
+dat_12_B274:
+	.byte $00
+dat_12_B275:
+	.byte $02, $00, $0A, $00, $02, $00, $0A, $00, $02, $00, $0A, $00, $02, $00, $0A
+; Unused: nothing calls this. Layout and object pointers by world, from the tables below (all but empty).
+Unused_SetLevelPtrs2:
+	LDA World_Current
+	ASL A
+	TAY
+	LDA dat_12_B264,Y
+	STA Level_LayoutPtr
+	LDA dat_12_B265,Y
+	STA Level_LayoutPtr+1
+	LDA dat_12_B274,Y
+	STA Level_ObjectsPtr
+	LDA dat_12_B275,Y
+	STA Level_ObjectsPtr+1
+	LDA #$07
+	STA Level_Tileset
+	RTS
+dat_12_B2A3:
+	.byte $03
+dat_12_B2A4:
+	.byte $B8, $03, $B8, $03, $B8, $03, $B8, $03, $B8, $03, $B8, $03, $B8, $03, $B8
+dat_12_B2B3:
+	.byte $41
+dat_12_B2B4:
+	.byte $CB, $41, $CB, $41, $CB, $41, $CB, $41, $CB, $41, $CB, $41, $CB, $41, $CB
+; Unused: nothing calls this. Layout and object pointers by world, from the tables below.
+Unused_SetLevelPtrs3:
+	LDA World_Current
+	ASL A
+	TAY
+	LDA dat_12_B2A3,Y
+	STA Level_LayoutPtr
+	LDA dat_12_B2A4,Y
+	STA Level_LayoutPtr+1
+	LDA dat_12_B2B3,Y
+	STA Level_ObjectsPtr
+	LDA dat_12_B2B4,Y
+	STA Level_ObjectsPtr+1
+	LDA #$0A
+	STA Level_Tileset
+	RTS
+loc_12_B2E2:
+	LDA #<Area_17_BBAA_Layout
+	STA Level_LayoutPtr
+	LDA #>Area_17_BBAA_Layout
+	STA Level_LayoutPtr+1
+	LDA #<Objects_DF7B
 	STA Level_ObjectsPtr
 dat_12_B2EE:
 dat_12_B2EF = * + 1
-	LDA #$DF
+	LDA #>Objects_DF7B
 	STA Level_ObjectsPtr+1
 	LDA #$04
 	STA Level_Tileset

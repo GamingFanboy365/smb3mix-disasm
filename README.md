@@ -27,11 +27,11 @@ bytes), since only their start is known for certain; they are listed apart.
 
 | Measure | Done | Of | % |
 |---|---:|---:|---:|
-| PRG bytes mapped (code, typed data, lookup tables, free space) | 504,407 | 524,288 | 96.2% |
-| ...of which traced code | 136,977 | | |
+| PRG bytes mapped (code, typed data, lookup tables, free space) | 504,143 | 524,288 | 96.2% |
+| ...of which traced code | 137,073 | | |
 | ...of which free space ($FF fill) | 196,746 | | |
-| ...of which lookup tables (read as table,X/Y; end taken at the next label) | 15,887 | | |
-| Labels with real names | 1,689 | 11,341 | 14.9% |
+| ...of which lookup tables (read as table,X/Y; end taken at the next label) | 15,447 | | |
+| Labels with real names | 1,696 | 11,362 | 14.9% |
 | RAM addresses named | 81 | | |
 
 Mapped bytes by bank:
@@ -39,9 +39,9 @@ Mapped bytes by bank:
 | | | | | | | | |
 |---|---|---|---|---|---|---|---|
 | 00: 93% | 01: 95% | 02: 94% | 03: 95% | 04: 96% | 05: 97% | 06: 91% | 07: 100% |
-| 08: 98% | 09: 96% | 10: 67% | 11: 95% | 12: 96% | 13: 73% | 14: 88% | 15: 98% |
+| 08: 98% | 09: 96% | 10: 67% | 11: 95% | 12: 98% | 13: 73% | 14: 88% | 15: 98% |
 | 16: 100% | 17: 99% | 18: 99% | 19: 99% | 20: 98% | 21: 96% | 22: 81% | 23: 100% |
-| 24: 95% | 25: 99% | 26: 92% | 27: 76% | 28: 89% | 29: 92% | 30: 100% | 31: 100% |
+| 24: 89% | 25: 99% | 26: 92% | 27: 76% | 28: 89% | 29: 92% | 30: 100% | 31: 100% |
 | 32: 100% | 33: 100% | 34: 100% | 35: 100% | 36: 100% | 37: 100% | 38: 100% | 39: 99% |
 | 40: 99% | 41: 97% | 42: 97% | 43: 99% | 44: 96% | 45: 97% | 46: 100% | 47: 100% |
 | 48: 100% | 49: 100% | 50: 100% | 51: 100% | 52: 100% | 53: 100% | 54: 100% | 55: 100% |

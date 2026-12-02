@@ -89,6 +89,8 @@ class Config:
         self.jumptables = []       # (bank, addr, count, adjust) tables of code addresses
         self.table_bank = {}       # (bank, table entry addr) -> bank the entry points into
         self.wordtables = []       # (bank, addr, count, target bank) tables of data pointers
+        self.offtables = []        # (bank, addr, count, base) words of offsets from base
+        self.immptrs = []          # (bank, lo insn, hi insn, target bank) pointers loaded as immediates
         self.chr_incbin = True
         self.xref = collections.defaultdict(set)   # (bank, insn) -> banks (code/data log)
         self.cdl_entries = []
@@ -161,6 +163,10 @@ class Config:
                     self.jumptables.append((int(w[1]), int(w[2], 16), int(w[3]), 1))
                 elif k == 'wordtable':  # wordtable BANK ADDR COUNT TARGETBANK: data pointers
                     self.wordtables.append((int(w[1]), int(w[2], 16), int(w[3]), int(w[4])))
+                elif k == 'offtable':  # offtable BANK ADDR COUNT BASE: words of offsets from BASE (same bank)
+                    self.offtables.append((int(w[1]), int(w[2], 16), int(w[3]), int(w[4], 16)))
+                elif k == 'immptr':  # immptr BANK LOINSN HIINSN TARGETBANK: LDA #lo / LDA #hi make a pointer
+                    self.immptrs.append((int(w[1]), int(w[2], 16), int(w[3], 16), int(w[4])))
                 elif k == 'tablebank':  # tablebank BANK ENTRYADDR TARGETBANK
                     self.table_bank[(int(w[1]), int(w[2], 16))] = int(w[3])
                 elif k == 'ptrtable':  # ptrtable BANK ADDR COUNT [code]
@@ -1099,7 +1105,9 @@ class Writer:
                 flush_data()
                 kind, tb, target, adjust = items[a]
                 expr = self.addr_expr(tb, target, bank)
-                if adjust:
+                if isinstance(adjust, tuple):      # offset from a base label
+                    expr = f'{expr} - {self.addr_expr(adjust[0], adjust[1], bank)}'
+                elif adjust:
                     expr += f' - {adjust}' if not expr.startswith('$') else ''
                     if expr.startswith('$'):
                         expr = h4((target - adjust) & 0xFFFF)
@@ -1528,6 +1536,19 @@ def main():
     t.discover()
     t.resolve_jsr_pointers()
     t.type_pointer_tables()
+    for b, a, n, basea in cfg.offtables:
+        t.add_data_label(b, basea, (b, a, 'base'))
+        for i in range(n):
+            target = basea + (t.byte(b, a + 2 * i) | t.byte(b, a + 2 * i + 1) << 8)
+            t.add_data_label(b, target, (b, a, 'off'))
+            t.items[b][a + 2 * i] = ('word', b, target, (b, basea))
+        cfg.data.append((b, a, a + 2 * n - 1, 'word'))
+    for b, lo, hi, tb in cfg.immptrs:
+        assert t.byte(b, lo) == t.byte(b, hi) == 0xA9, (b, hex(lo))
+        target = t.byte(b, lo + 1) | t.byte(b, hi + 1) << 8
+        t.add_data_label(tb, target, (b, lo, 'ptr'))
+        t.imm_symbol[(b, lo)] = ('<', tb, target)
+        t.imm_symbol[(b, hi)] = ('>', tb, target)
     if args.levels and os.path.exists(args.levels):
         apply_levels(t, cfg, prg, args.levels)
     apply_music(t, cfg, prg)
