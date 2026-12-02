@@ -308,9 +308,9 @@ loc_43_A29A:
 loc_43_A2E5:
 	LDA Player_X
 	STA Temp_00
-	LDA #$AE
+	LDA #<sub_08_BEAE
 	STA FarCall_Target
-	LDA #$BE
+	LDA #>sub_08_BEAE
 	STA FarCall_Target+1
 	LDA #$08
 	JSR FarCall_MapA000

@@ -3227,9 +3227,9 @@ loc_05_B87A:
 	ORA #$10
 	TAY
 loc_05_B899:
-	LDA #$16
+	LDA #<sub_09_BF16
 	STA FarCall_Target
-	LDA #$BF
+	LDA #>sub_09_BF16
 	STA FarCall_Target+1
 	LDA #$09
 	JSR FarCall_MapA000
@@ -3878,9 +3878,9 @@ loc_05_BD57:
 	STA Objects_State,X
 	DEX
 	BPL loc_05_BD57
-	LDA #$2D
+	LDA #<sub_30_C62D
 	STA FarCall_Target
-	LDA #$C6
+	LDA #>sub_30_C62D
 	STA FarCall_Target+1
 	LDA #$1E
 	JSR FarCall_MapC000

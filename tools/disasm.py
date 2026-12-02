@@ -199,6 +199,8 @@ class Tracer:
         self.trimmed = []
         self.corrected = []
         self.indexed_reads = set()                    # (bank, addr) read as table,X/Y
+        self.imm_symbol = {}                          # (bank, insn) -> ('<'|'>', bank, addr)
+        self.cur_insn = None
         self.queue = collections.deque()
         self.pending = set()
         self.done_entries = set()
@@ -457,6 +459,7 @@ class Tracer:
                 if cls[off + i] != CODE:
                     cls[off + i] = CODECONT
             nxt = addr + size
+            self.cur_insn = (bank, addr)
             self.step_state(state, mnem, mode, val)
             via = (bank, addr, mnem)
             recent.append((addr, mnem, mode, val))
@@ -581,6 +584,7 @@ class Tracer:
             # Only immediates count: memory can change behind the code's back
             # (an interrupt handler, or a wait loop polling a variable).
             st[regs[mnem]] = val if mode == 'imm' else None
+            st['src_' + regs[mnem]] = self.cur_insn if mode == 'imm' else None
         elif mnem in ('STA', 'STX', 'STY') and mode == 'abs' and val in (0x8000, 0x8001):
             # Direct MMC3 bank switching (PRG mode 1: register 6 is $C000,
             # register 7 is $A000).
@@ -593,6 +597,7 @@ class Tracer:
         elif mnem in ('STA', 'STX', 'STY') and mode in ('zp', 'abs'):
             r = st.get(mnem[2])
             st[('mem', val)] = r
+            st[('memsrc', val)] = st.get('src_' + mnem[2])
             if val in self.cfg.page_vars:
                 st[('pagevar', self.cfg.page_vars[val])] = r
         elif mnem in ('TAX', 'TAY'):
@@ -639,6 +644,11 @@ class Tracer:
             self.conflicts.append((bank, addr, f'far call maps bank {tbank} at ${win:04X}, '
                                                f'which the configuration puts elsewhere'))
         self.farcalls.append((bank, addr, tbank, target, tb))
+        if tb is not None:
+            for ram, part in ((lo, '<'), (hi, '>')):
+                src = st.get(('memsrc', ram))
+                if src is not None:
+                    self.imm_symbol[src] = (part, tb, target)
         if tb is None:
             self.unresolved[(bank, f'farcall {target:04X}')] += 1
             return
@@ -865,6 +875,12 @@ class Writer:
         if mode == 'acc':
             return 'A'
         if mode == 'imm':
+            sym = self.t.imm_symbol.get((bank, addr))
+            if sym:
+                part, tb, target = sym
+                lab = self.label_of(tb, target)
+                if lab:
+                    return f'#{part}{lab}'
             return '#' + h2(val)
         if mode == 'rel':
             tb, target = self.t.operand_target.get((bank, addr), (None, None))

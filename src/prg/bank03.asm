@@ -3739,9 +3739,9 @@ loc_03_BE2B:
 	BNE loc_03_BE4B
 	LDA #$00
 	STA Temp_00
-	LDA #$92
+	LDA #<sub_41_BE92
 	STA FarCall_Target
-	LDA #$BE
+	LDA #>sub_41_BE92
 	STA FarCall_Target+1
 	LDA #$29
 	JSR FarCall_MapA000
@@ -3816,9 +3816,9 @@ loc_03_BEC7:
 	BPL loc_03_BEBA
 	RTS
 sub_03_BECB:
-	LDA #$12
+	LDA #<sub_30_C312
 	STA FarCall_Target
-	LDA #$C3
+	LDA #>sub_30_C312
 	STA FarCall_Target+1
 	LDA #$1E
 	JSR FarCall_MapC000

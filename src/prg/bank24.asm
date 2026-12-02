@@ -1851,9 +1851,9 @@ loc_24_B2CD:
 	JMP loc_24_B2BE
 loc_24_B300:
 	INC $0787
-	LDA #$F2
+	LDA #<sub_26_ABF2
 	STA FarCall_Target
-	LDA #$AB
+	LDA #>sub_26_ABF2
 	STA FarCall_Target+1
 	LDA #$1A
 	JSR FarCall_MapA000
@@ -2693,9 +2693,9 @@ sub_24_B976:
 sub_24_B9A1:
 	LDX #$00
 	STA Objects_ID,X
-	LDA #$5E
+	LDA #<sub_00_D65E
 	STA FarCall_Target
-	LDA #$D6
+	LDA #>sub_00_D65E
 	STA FarCall_Target+1
 	LDA #$00
 	JSR FarCall_MapC000

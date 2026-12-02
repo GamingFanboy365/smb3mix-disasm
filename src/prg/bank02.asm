@@ -533,9 +533,9 @@ loc_02_A5C7:
 	PHA
 	TYA
 	PHA
-	LDA #$2B
+	LDA #<sub_26_B02B
 	STA FarCall_Target
-	LDA #$B0
+	LDA #>sub_26_B02B
 	STA FarCall_Target+1
 	LDA #$1A
 	JSR FarCall_MapA000
@@ -2137,9 +2137,9 @@ loc_02_B1CD:
 	INY
 loc_02_B1D7:
 	STY $9A,X
-	LDA #$12
+	LDA #<sub_30_C312
 	STA FarCall_Target
-	LDA #$C3
+	LDA #>sub_30_C312
 	STA FarCall_Target+1
 	LDA #$1E
 	JSR FarCall_MapC000

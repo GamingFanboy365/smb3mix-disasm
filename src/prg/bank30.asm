@@ -51,18 +51,18 @@ loc_30_C080:
 	STA FarCall_Target+1
 	LDA #$00
 	JSR FarCall_MapC000
-	LDA #$22
+	LDA #<sub_00_CE22
 	STA FarCall_Target
-	LDA #$CE
+	LDA #>sub_00_CE22
 	STA FarCall_Target+1
 	LDA #$00
 	JSR FarCall_MapC000
 	LDA a:$00D9,X
 	AND #$04
 	BEQ loc_30_C0AE
-	LDA #$1B
+	LDA #<sub_00_C51B
 	STA FarCall_Target
-	LDA #$C5
+	LDA #>sub_00_C51B
 	STA FarCall_Target+1
 	LDA #$00
 	JSR FarCall_MapC000
@@ -235,9 +235,9 @@ sub_30_C1E5:
 	STA $04A3
 	LDA Temp_0C
 	STA $04A2
-	LDA #$15
+	LDA #<sub_00_C915
 	STA FarCall_Target
-	LDA #$C9
+	LDA #>sub_00_C915
 	STA FarCall_Target+1
 	LDA #$00
 	JSR FarCall_MapC000
@@ -268,9 +268,9 @@ loc_30_C224:
 	STA $04A3
 	LDA Temp_0C
 	STA $04A2
-	LDA #$15
+	LDA #<sub_00_C915
 	STA FarCall_Target
-	LDA #$C9
+	LDA #>sub_00_C915
 	STA FarCall_Target+1
 	LDA #$00
 	JSR FarCall_MapC000
@@ -286,9 +286,9 @@ loc_30_C224:
 	STA $E6
 	LDA a:$00E5
 	STA Temp_01
-	LDA #$97
+	LDA #<sub_62_9D97
 	STA FarCall_Target
-	LDA #$9D
+	LDA #>sub_62_9D97
 	STA FarCall_Target+1
 	LDA #$00
 	JSR FarCall_MapC000
@@ -330,9 +330,9 @@ sub_30_C285:
 	LDA #$00
 	ADC #$00
 	STA $04A2
-	LDA #$15
+	LDA #<sub_00_C915
 	STA FarCall_Target
-	LDA #$C9
+	LDA #>sub_00_C915
 	STA FarCall_Target+1
 	LDA #$00
 	JSR FarCall_MapC000
@@ -773,9 +773,9 @@ loc_30_C634:
 	DEX
 	BNE loc_30_C634
 loc_30_C63C:
-	LDA #$5E
+	LDA #<sub_00_D65E
 	STA FarCall_Target
-	LDA #$D6
+	LDA #>sub_00_D65E
 	STA FarCall_Target+1
 	LDA #$00
 	JSR FarCall_MapC000
@@ -1338,9 +1338,9 @@ loc_30_CE34:
 	DEX
 	BNE loc_30_CE25
 	LDX #$00
-	LDA #$5E
+	LDA #<sub_00_D65E
 	STA FarCall_Target
-	LDA #$D6
+	LDA #>sub_00_D65E
 	STA FarCall_Target+1
 	LDA #$00
 	JSR FarCall_MapC000

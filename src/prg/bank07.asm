@@ -361,16 +361,16 @@ sub_07_A2AC:
 	JSR sub_07_A4F9
 	JSR sub_07_A60A
 	JSR sub_07_AA53
-	LDA #$19
+	LDA #<sub_43_A019
 	STA FarCall_Target
-	LDA #$A0
+	LDA #>sub_43_A019
 	STA FarCall_Target+1
 	LDA #$2B
 	JSR FarCall_MapA000
 	JSR sub_07_AAF3
-	LDA #$FC
+	LDA #<sub_27_B9FC
 	STA FarCall_Target
-	LDA #$B9
+	LDA #>sub_27_B9FC
 	STA FarCall_Target+1
 	LDA #$1B
 	JSR FarCall_MapA000

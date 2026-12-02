@@ -108,9 +108,9 @@ loc_08_A10C:
 	STA $04BE
 	ORA $04BD
 	BNE loc_08_A13C
-	LDA #$05
+	LDA #<sub_30_CE05
 	STA FarCall_Target
-	LDA #$CE
+	LDA #>sub_30_CE05
 	STA FarCall_Target+1
 	LDA #$1E
 	JSR FarCall_MapC000
@@ -198,9 +198,9 @@ loc_08_A1C4:
 sub_08_A1D1:
 	LDA $0555
 	BEQ loc_08_A1E5
-	LDA #$F3
+	LDA #<sub_30_C5F3
 	STA FarCall_Target
-	LDA #$C5
+	LDA #>sub_30_C5F3
 	STA FarCall_Target+1
 	LDA #$1E
 	JSR FarCall_MapC000
@@ -374,9 +374,9 @@ loc_08_A327:
 	JSR sub_08_B7F3
 	JSR sub_08_BC15
 	JSR sub_08_A355
-	LDA #$86
+	LDA #<sub_29_D586
 	STA FarCall_Target
-	LDA #$D5
+	LDA #>sub_29_D586
 	STA FarCall_Target+1
 	LDA #$1D
 	JSR FarCall_MapC000
@@ -872,9 +872,9 @@ loc_08_A74E:
 	LDA a:Pad_Held,Y
 	AND #$20
 	BEQ loc_08_A77D
-	LDA #$95
+	LDA #<sub_30_CD95
 	STA FarCall_Target
-	LDA #$CD
+	LDA #>sub_30_CD95
 	STA FarCall_Target+1
 	LDA #$1E
 	JSR FarCall_MapC000
@@ -2126,9 +2126,9 @@ loc_08_B1A9:
 	CPY #$04
 	BNE loc_08_B1C4
 	PHA
-	LDA #$E5
+	LDA #<sub_30_C1E5
 	STA FarCall_Target
-	LDA #$C1
+	LDA #>sub_30_C1E5
 	STA FarCall_Target+1
 	LDA #$1E
 	JSR FarCall_MapC000
@@ -2317,9 +2317,9 @@ loc_08_B2F4:
 loc_08_B2F5:
 	LDA Player_YVel
 	BMI loc_08_B2D0
-	LDA #$61
+	LDA #<sub_30_C661
 	STA FarCall_Target
-	LDA #$C6
+	LDA #>sub_30_C661
 	STA FarCall_Target+1
 	LDA #$1E
 	JSR FarCall_MapC000

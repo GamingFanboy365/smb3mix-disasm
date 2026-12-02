@@ -280,9 +280,9 @@ loc_62_857A:
 	LDA #$0C
 	STA Page_A000
 	JSR MapPage_A000
-	LDA #$78
+	LDA #<sub_11_B778
 	STA FarCall_Target
-	LDA #$B7
+	LDA #>sub_11_B778
 	STA FarCall_Target+1
 	LDA #$0B
 	JSR FarCall_MapA000

@@ -52,9 +52,9 @@ loc_27_A050:
 	BEQ loc_27_A073
 	LDA #$80
 	STA Music_RequestB
-	LDA #$F2
+	LDA #<sub_26_ABF2
 	STA FarCall_Target
-	LDA #$AB
+	LDA #>sub_26_ABF2
 	STA FarCall_Target+1
 	LDA #$1A
 	JSR FarCall_MapA000
@@ -140,9 +140,9 @@ loc_27_A126:
 loc_27_A139:
 	LDA Pad_PressedNow
 	BPL loc_27_A182
-	LDA #$D3
+	LDA #<sub_10_D4D3
 	STA FarCall_Target
-	LDA #$D4
+	LDA #>sub_10_D4D3
 	STA FarCall_Target+1
 	LDA #$0A
 	JSR FarCall_MapC000
@@ -150,9 +150,9 @@ loc_27_A139:
 	BEQ loc_27_A17B
 	LDA #$80
 	STA Music_RequestB
-	LDA #$F2
+	LDA #<sub_26_ABF2
 	STA FarCall_Target
-	LDA #$AB
+	LDA #>sub_26_ABF2
 	STA FarCall_Target+1
 	LDA #$1A
 	JSR FarCall_MapA000

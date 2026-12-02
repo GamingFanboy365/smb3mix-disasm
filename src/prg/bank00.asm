@@ -792,9 +792,9 @@ loc_00_C8BF:
 	BPL loc_00_C8EE
 	LDA Temp_02
 	PHA
-	LDA #$85
+	LDA #<sub_30_C285
 	STA FarCall_Target
-	LDA #$C2
+	LDA #>sub_30_C285
 	STA FarCall_Target+1
 	LDA #$1E
 	JSR FarCall_MapC000

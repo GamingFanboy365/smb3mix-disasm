@@ -469,9 +469,9 @@ loc_41_A504:
 	DEC $7C23,X
 	BNE loc_41_A53B
 	INC $7F,X
-	LDA #$54
+	LDA #<sub_42_B154
 	STA FarCall_Target
-	LDA #$B1
+	LDA #>sub_42_B154
 	STA FarCall_Target+1
 	LDA #$2A
 	JSR FarCall_MapA000
@@ -1035,15 +1035,15 @@ loc_41_A936:
 	LDA Sound_RequestSFX
 	ORA #$08
 	STA Sound_RequestSFX
-	LDA #$E2
+	LDA #<sub_03_AEE2
 	STA FarCall_Target
-	LDA #$AE
+	LDA #>sub_03_AEE2
 	STA FarCall_Target+1
 	LDA #$03
 	JSR FarCall_MapA000
-	LDA #$54
+	LDA #<sub_42_B154
 	STA FarCall_Target
-	LDA #$B1
+	LDA #>sub_42_B154
 	STA FarCall_Target+1
 	LDA #$2A
 	JSR FarCall_MapA000
@@ -1744,9 +1744,9 @@ loc_41_AE97:
 loc_41_AEA6:
 	LDA #$02
 	STA $055A
-	LDA #$64
+	LDA #<sub_01_B164
 	STA FarCall_Target
-	LDA #$B1
+	LDA #>sub_01_B164
 	STA FarCall_Target+1
 	LDA #$01
 	JSR FarCall_MapA000
@@ -1796,9 +1796,9 @@ loc_41_AEF5:
 	JSR sub_41_BE92
 	JMP sub_00_D5FB
 loc_41_AF0B:
-	LDA #$3E
+	LDA #<sub_42_B13E
 	STA FarCall_Target
-	LDA #$B1
+	LDA #>sub_42_B13E
 	STA FarCall_Target+1
 	LDA #$2A
 	JSR FarCall_MapA000
@@ -1812,9 +1812,9 @@ loc_41_AF19:
 loc_41_AF23:
 	LDA $0406,X
 	STA Temp_00
-	LDA #$62
+	LDA #<sub_03_B962
 	STA FarCall_Target
-	LDA #$B9
+	LDA #>sub_03_B962
 	STA FarCall_Target+1
 	LDA #$03
 	JSR FarCall_MapA000
@@ -2754,9 +2754,9 @@ loc_41_B659:
 loc_41_B686:
 	LDA #$04
 	STA $9A,X
-	LDA #$54
+	LDA #<sub_42_B154
 	STA FarCall_Target
-	LDA #$B1
+	LDA #>sub_42_B154
 	STA FarCall_Target+1
 	LDA #$2A
 	JSR FarCall_MapA000
@@ -3029,9 +3029,9 @@ sub_41_B875:
 	STA $05B5,Y
 	LDA #$00
 	STA Temp_00
-	LDA #$85
+	LDA #<sub_05_A985
 	STA FarCall_Target
-	LDA #$A9
+	LDA #>sub_05_A985
 	STA FarCall_Target+1
 	LDA #$05
 	JSR FarCall_MapA000
@@ -3191,9 +3191,9 @@ sub_41_B98C:
 loc_41_B9C3:
 	LDA #$04
 	STA $9A,X
-	LDA #$54
+	LDA #<sub_42_B154
 	STA FarCall_Target
-	LDA #$B1
+	LDA #>sub_42_B154
 	STA FarCall_Target+1
 	LDA #$2A
 	JSR FarCall_MapA000
@@ -3659,9 +3659,9 @@ loc_41_BD7E:
 	LDA $066F,X
 	CMP #$05
 	BCC loc_41_BDB2
-	LDA #$2A
+	LDA #<sub_03_B62A
 	STA FarCall_Target
-	LDA #$B6
+	LDA #>sub_03_B62A
 	STA FarCall_Target+1
 	LDA #$03
 	JSR FarCall_MapA000

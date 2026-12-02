@@ -198,9 +198,9 @@ dat_11_A36A:
 	.byte $00, $00, $80, $A3, $A3, $A3, $B6, $A3, $EC, $A3, $12, $A4, $75, $AC, $75, $AC
 	.byte $75, $AC, $75, $AC, $AC, $AC
 loc_11_A380:
-	LDA #$37
+	LDA #<sub_30_CC37
 	STA FarCall_Target
-	LDA #$CC
+	LDA #>sub_30_CC37
 	STA FarCall_Target+1
 	LDA #$1E
 	JSR FarCall_MapC000
@@ -861,9 +861,9 @@ loc_11_AC1E:
 	PHA
 	LDA $7DD8
 	BEQ loc_11_AC61
-	LDA #$2E
+	LDA #<sub_10_D72E
 	STA FarCall_Target
-	LDA #$D7
+	LDA #>sub_10_D72E
 	STA FarCall_Target+1
 	LDA #$0C
 	JSR FarCall_MapA000

@@ -812,9 +812,9 @@ loc_10_C9B3:
 	ASL A
 	ASL A
 	TAY
-	LDA #$D7
+	LDA #<sub_26_A5D7
 	STA FarCall_Target
-	LDA #$A5
+	LDA #>sub_26_A5D7
 	STA FarCall_Target+1
 	LDA #$1A
 	JSR FarCall_MapA000

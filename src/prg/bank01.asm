@@ -1475,9 +1475,9 @@ loc_01_ACA1:
 loc_01_ACB3:
 	LDA $0508,X
 	BNE loc_01_ACD2
-	LDA #$12
+	LDA #<sub_30_C312
 	STA FarCall_Target
-	LDA #$C3
+	LDA #>sub_30_C312
 	STA FarCall_Target+1
 	LDA #$1E
 	JSR FarCall_MapC000
@@ -2372,9 +2372,9 @@ loc_01_B46A:
 	BNE loc_01_B485
 	LDA #$07
 	STA Temp_00
-	LDA #$92
+	LDA #<sub_41_BE92
 	STA FarCall_Target
-	LDA #$BE
+	LDA #>sub_41_BE92
 	STA FarCall_Target+1
 	LDA #$29
 	JSR FarCall_MapA000
@@ -3001,9 +3001,9 @@ loc_01_B998:
 	ASL A
 	STA Player_XVel
 	LDX #$00
-	LDA #$D1
+	LDA #<sub_08_BED1
 	STA FarCall_Target
-	LDA #$BE
+	LDA #>sub_08_BED1
 	STA FarCall_Target+1
 	LDA #$08
 	JSR FarCall_MapA000
@@ -3391,17 +3391,17 @@ loc_01_BC76:
 	BNE loc_01_BC96
 	LDA #$06
 	STA Temp_00
-	LDA #$92
+	LDA #<sub_41_BE92
 	STA FarCall_Target
-	LDA #$BE
+	LDA #>sub_41_BE92
 	STA FarCall_Target+1
 	LDA #$29
 	JSR FarCall_MapA000
 	JMP sub_00_D5FB
 loc_01_BC96:
-	LDA #$12
+	LDA #<sub_30_C312
 	STA FarCall_Target
-	LDA #$C3
+	LDA #>sub_30_C312
 	STA FarCall_Target+1
 	LDA #$1E
 	JSR FarCall_MapC000
