@@ -249,7 +249,7 @@ loc_62_8523:
 	STA World_Current
 	LDA #$00
 	STA Level_Tileset
-	STA $072A
+	STA Map_State
 	STA $20
 	STA $CC
 	STA Objects_YHi+3
@@ -548,7 +548,7 @@ loc_62_87CC:
 	STA $20
 	STA $044F
 	STA NMI_Mode
-	STA $072A
+	STA Map_State
 	JSR sub_62_93FC
 	LDA #$28
 	STA $0447
@@ -1341,7 +1341,7 @@ loc_62_8EBF:
 	JSR sub_62_9539
 loc_62_8EC6:
 	LDA #$00
-	STA $072A
+	STA Map_State
 	STA $16
 	STA PPUMASK
 loc_62_8ED0:
@@ -1390,7 +1390,7 @@ loc_62_8F2A:
 	LDA #$00
 	STA IRQ_Mode
 	LDA #$00
-	STA $072A
+	STA Map_State
 	STA $14
 	LDA #$0A
 	STA Page_C000
@@ -1624,7 +1624,7 @@ loc_62_9158:
 	JSR sub_62_9374
 	LDA $03C9
 	BNE loc_62_9158
-	LDA $072A
+	LDA Map_State
 	BNE loc_62_9189
 	LDA #$0B
 	STA Page_A000
@@ -1659,8 +1659,8 @@ loc_62_9189:
 loc_62_91B0:
 	JSR sub_62_9539
 	JSR sub_63_FD4A
-	JSR $C77C
-	LDA $072A
+	JSR WorldMap_Update
+	LDA Map_State
 	CMP #$06
 	BEQ loc_62_91CB
 	CMP #$09
@@ -1675,13 +1675,13 @@ loc_62_91CB:
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_ABF2
-	LDA $072A
+	LDA Map_State
 	CMP #$09
 	BEQ loc_62_91E5
 	JMP loc_62_90A2
 loc_62_91E5:
 	LDA #$00
-	STA $072A
+	STA Map_State
 	LDX Player_Current
 	LDA $7C41
 	AND #$08
@@ -1702,7 +1702,7 @@ loc_62_91E5:
 	STA $7981,X
 	LDA #$00
 	STA $073C,X
-	STA $072A
+	STA Map_State
 	STA $7C41
 loc_62_9223:
 	LDA #$80

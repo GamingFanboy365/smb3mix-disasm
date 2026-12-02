@@ -281,7 +281,7 @@ loc_11_A477:
 	LDX Player_Current
 	LDA #$00
 	STA $073C,X
-	STA $072A
+	STA Map_State
 	STA $072E
 	RTS
 loc_11_A498:
@@ -1491,7 +1491,7 @@ loc_11_B1D2:
 	LDX Player_Current
 	LDA #$00
 	STA $073C,X
-	STA $072A
+	STA Map_State
 	LDA $05B6,Y
 	STA $1E
 	LDA $05BF,Y

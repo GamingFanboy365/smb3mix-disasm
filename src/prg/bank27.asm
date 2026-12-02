@@ -11,7 +11,7 @@ loc_27_A008:
 	JSR sub_63_FD4A
 	JMP loc_27_A00E
 loc_27_A00E:
-	LDA $072A
+	LDA Map_State
 	JSR JumpTable_Dispatch
 dat_27_A014:
 	.word loc_27_A01C
@@ -31,7 +31,7 @@ loc_27_A025:
 	STA CHRBank_Regs+1
 	LDA #$1E
 	STA $0711
-	INC $072A
+	INC Map_State
 	LDA $0787
 	BNE loc_27_A042
 	LDA #$F0
@@ -43,7 +43,7 @@ loc_27_A043:
 	BNE loc_27_A050
 	LDA #$1E
 	STA $0711
-	INC $072A
+	INC Map_State
 loc_27_A050:
 	LDA $0787
 	BEQ loc_27_A073
@@ -58,7 +58,7 @@ loc_27_A050:
 	STA FarCall_Target+1
 	LDA #$1A
 	JSR FarCall_MapA000
-	INC $072A
+	INC Map_State
 	JMP loc_27_A0A7
 loc_27_A073:
 	RTS
@@ -95,7 +95,7 @@ loc_27_A0AE:
 	LDA #$D0
 loc_27_A0CC:
 	STA Music_Request
-	INC $072A
+	INC Map_State
 loc_27_A0D2:
 	RTS
 dat_27_A0D3:
@@ -170,7 +170,7 @@ loc_27_A139:
 loc_27_A17B:
 	INC $14
 	LDA #$00
-	STA $072A
+	STA Map_State
 loc_27_A182:
 	LDY #$01
 	LDA Frame_Counter

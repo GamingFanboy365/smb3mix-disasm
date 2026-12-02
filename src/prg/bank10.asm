@@ -260,7 +260,7 @@ loc_10_C53D:
 	LDA $03C9
 	BNE loc_10_C54E
 	LDA #$01
-	STA $072A
+	STA Map_State
 	RTS
 loc_10_C54E:
 	LDA $0500
@@ -282,7 +282,7 @@ dat_10_C570:
 	.byte $8E, $C5, $2A, $C8, $36, $A7, $91, $A8, $E1, $A8, $2E, $A9, $32, $C8, $AE, $A9
 	.byte $47, $C8, $1E, $AC, $32, $C8, $6D, $C9, $B3, $C9, $7B, $CD, $3E, $A4
 loc_10_C58E:
-	LDA $072A
+	LDA Map_State
 	JSR JumpTable_Dispatch
 dat_10_C594:
 	.word loc_10_C59A
@@ -298,7 +298,7 @@ sub_10_C59D:
 loc_10_C5A7:
 	DEC $0711
 	BNE loc_10_C5AF
-	INC $072A
+	INC Map_State
 loc_10_C5AF:
 	RTS
 dat_10_C5B0:
@@ -502,7 +502,7 @@ loc_10_C734:
 	BNE loc_10_C745
 	LDA #$00
 	STA $20
-	INC $072A
+	INC Map_State
 loc_10_C745:
 	LDA #$0B
 	STA Page_A000
@@ -514,14 +514,15 @@ loc_10_C74E:
 	BNE loc_10_C761
 	INC $072B
 	LDA #$00
-	STA $072A
+	STA Map_State
 	JMP loc_10_CF63
 loc_10_C761:
 	RTS
 	.byte $AD, $11, $07, $D0, $05, $A9, $10, $8D, $11, $07, $20, $A7, $C5, $AD, $11, $07
 	.byte $D0, $05, $A9, $00, $8D, $00, $05
 	JMP sub_10_CE86
-	.byte $AD, $2A, $07
+WorldMap_Update:
+	LDA Map_State
 	JSR JumpTable_Dispatch
 dat_10_C782:
 	.word loc_10_C794
@@ -532,7 +533,7 @@ dat_10_C782:
 loc_10_C794:
 	LDA Music_CurrentB
 	BNE loc_10_C79C
-	INC $072A
+	INC Map_State
 loc_10_C79C:
 	JMP loc_10_C7FC
 loc_10_C79F:
@@ -557,7 +558,7 @@ loc_10_C7B5:
 	BNE loc_10_C7CB
 	LDX #$02
 loc_10_C7CB:
-	STX $072A
+	STX Map_State
 	LDA #$F8
 	STA $C7
 loc_10_C7D2:
@@ -594,7 +595,7 @@ loc_10_C808:
 	STA $0711
 loc_10_C812:
 	JSR sub_10_C59D
-	LDA $072A
+	LDA Map_State
 	CMP #$04
 	BNE loc_10_C827
 	LDA Scroll_XHi
@@ -602,7 +603,7 @@ loc_10_C812:
 	LDA Scroll_X
 	BEQ loc_10_C827
 loc_10_C824:
-	INC $072A
+	INC Map_State
 loc_10_C827:
 	JMP sub_10_CE86
 loc_10_C82A:
@@ -856,7 +857,7 @@ loc_10_CA17:
 loc_10_CA2E:
 	INC $072B
 	LDA #$00
-	STA $072A
+	STA Map_State
 loc_10_CA36:
 	JMP sub_10_CE86
 	.byte $AD, $2A, $07
@@ -1205,7 +1206,7 @@ loc_10_CCC2:
 loc_10_CCED:
 	JMP sub_10_D122
 loc_10_CCF0:
-	INC $072A
+	INC Map_State
 	JMP sub_10_CE86
 	.byte $AE, $26, $07, $A9, $00, $8D, $3A, $07, $8D, $0F, $07
 	JMP sub_10_CE86
@@ -1287,7 +1288,7 @@ loc_10_CDEC:
 	LDA #$00
 	STA $073C,X
 	LDA #$00
-	STA $072A
+	STA Map_State
 	STA $7973
 	JMP sub_10_CE86
 loc_10_CDFF:

@@ -27,12 +27,12 @@ bytes), since only their start is known for certain; they are listed apart.
 
 | Measure | Done | Of | % |
 |---|---:|---:|---:|
-| PRG bytes mapped (code, typed data, lookup tables, free space) | 500,392 | 524,288 | 95.4% |
-| ...of which traced code | 133,238 | | |
+| PRG bytes mapped (code, typed data, lookup tables, free space) | 500,395 | 524,288 | 95.4% |
+| ...of which traced code | 133,241 | | |
 | ...of which free space ($FF fill) | 196,746 | | |
 | ...of which lookup tables (read as table,X/Y; end taken at the next label) | 17,856 | | |
-| Labels with real names | 1,495 | 10,620 | 14.1% |
-| RAM addresses named | 80 | | |
+| Labels with real names | 1,496 | 10,621 | 14.1% |
+| RAM addresses named | 81 | | |
 
 Mapped bytes by bank:
 

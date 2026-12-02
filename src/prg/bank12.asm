@@ -651,7 +651,7 @@ loc_12_B194:
 	JMP loc_12_B33D
 loc_12_B1B3:
 	LDA #$03
-	STA $072A
+	STA Map_State
 	RTS
 loc_12_B1B9:
 	JSR JumpTable_Dispatch
@@ -801,7 +801,7 @@ loc_12_B33D:
 	LDA dat_10_C420,Y
 	STA Level_LayoutPtr+1
 	LDA #$03
-	STA $072A
+	STA Map_State
 	RTS
 Map_ScreenStarts:
 	.word Map_ScreenStarts_W1
