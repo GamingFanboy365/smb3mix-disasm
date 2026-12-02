@@ -1115,7 +1115,7 @@ loc_63_F559:
 	LDA $1C
 	BEQ loc_63_F565
 	JSR sub_62_982F
-	JSR sub_63_FEC9
+	JSR ReadControllers
 	DEC Frame_SyncFlag
 loc_63_F565:
 	LDA #$47
@@ -1342,7 +1342,7 @@ loc_63_F740:
 	LDA $1C
 	BEQ loc_63_F77E
 	JSR sub_62_982F
-	JSR sub_63_FEC9
+	JSR ReadControllers
 	DEC Frame_SyncFlag
 loc_63_F77E:
 	JMP loc_63_F565
@@ -1914,16 +1914,17 @@ FarCall_MapC000:
 	RTS
 FarCall_Jump:
 	JMP (FarCall_Target)
-dat_63_FEB9:
+Pad_NoOpposites:
 	.byte $00, $01, $02, $00, $04, $05, $06, $04, $08, $09, $0A, $08, $00, $01, $02, $00
-sub_63_FEC9:
+; Reads both pads (each until two reads agree, against DMC read glitches) into Pad_Held/Pad_Pressed per pad, then the current player's into Pad_HeldNow/Pad_PressedNow. Opposite directions held together are dropped (table below).
+ReadControllers:
 	LDY #$01
 loc_63_FECB:
-	JSR sub_63_FF30
+	JSR ReadPadBits
 loc_63_FECE:
 	LDA $00
 	PHA
-	JSR sub_63_FF30
+	JSR ReadPadBits
 	PLA
 	CMP $00
 	BNE loc_63_FECE
@@ -1933,46 +1934,47 @@ loc_63_FECE:
 	TAX
 	PLA
 	AND #$F0
-	ORA dat_63_FEB9,X
+	ORA Pad_NoOpposites,X
 	PHA
 	STA $02
-	EOR a:$00F7,Y
+	EOR a:Pad_Held,Y
 	AND $02
-	STA a:$00F5,Y
-	STA $18
+	STA a:Pad_Pressed,Y
+	STA Pad_PressedNow
 	PLA
-	STA a:$00F7,Y
-	STA $17
+	STA a:Pad_Held,Y
+	STA Pad_HeldNow
 	DEY
 	BPL loc_63_FECB
 	LDY Player_Current
 	BEQ loc_63_FF1C
-	LDA $F7
+	LDA Pad_Held
 	AND #$30
 	STA $00
-	LDA $F8
+	LDA Pad_Held+1
 	AND #$CF
 	ORA $00
-	STA $17
-	LDA $F5
+	STA Pad_HeldNow
+	LDA Pad_Pressed
 	AND #$30
 	STA $00
-	LDA $F6
+	LDA Pad_Pressed+1
 	AND #$CF
 	ORA $00
-	STA $18
+	STA Pad_PressedNow
 loc_63_FF1C:
 	LDA $06CC
 	BEQ loc_63_FF2F
-	LDA $18
+	LDA Pad_PressedNow
 	JSR sub_62_9E66
-	STA $18
-	LDA $17
+	STA Pad_PressedNow
+	LDA Pad_HeldNow
 	JSR sub_62_9E66
-	STA $17
+	STA Pad_HeldNow
 loc_63_FF2F:
 	RTS
-sub_63_FF30:
+; Y = pad (0 or 1). Strobes the pads and shifts eight bits of pad Y into $00 (and the expansion bits into $01).
+ReadPadBits:
 	LDA #$01
 	STA JOY1
 	LSR A

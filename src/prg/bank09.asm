@@ -47,7 +47,7 @@ loc_09_A10D:
 	RTS
 sub_09_A12C:
 	LDX Player_Current
-	LDA $F5,X
+	LDA Pad_Pressed,X
 	AND #$10
 	BEQ loc_09_A169
 	LDA #$00
@@ -426,7 +426,7 @@ dat_09_A437:
 loc_09_A443:
 	LDA $68BB
 	BNE loc_09_A46A
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$0C
 	BEQ loc_09_A46A
 	AND $6897,X
@@ -441,7 +441,7 @@ loc_09_A443:
 	STA $6802,X
 	JMP sub_09_A96E
 loc_09_A46A:
-	LDA $17
+	LDA Pad_HeldNow
 	BEQ loc_09_A473
 	LDA #$00
 	STA $690C,X
@@ -459,13 +459,13 @@ loc_09_A47F:
 	NOP
 	NOP
 loc_09_A485:
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$03
 	BEQ loc_09_A4E1
 	STA $6866,X
 	LSR A
 	BCC loc_09_A4B9
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$40
 	BEQ loc_09_A4A4
 	LDA $6846,X
@@ -489,7 +489,7 @@ loc_09_A4B3:
 loc_09_A4B6:
 	JMP loc_09_A4DE
 loc_09_A4B9:
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$40
 	BEQ loc_09_A4CC
 	LDA $6846,X
@@ -559,7 +559,7 @@ loc_09_A528:
 dat_09_A53A:
 	.byte $BE, $BE, $BE, $BE, $BE, $BE, $BE, $CA, $C8, $C6, $C4, $C2, $C0, $BE
 loc_09_A548:
-	LDA $18
+	LDA Pad_PressedNow
 	BPL loc_09_A56C
 	LDA $04F1
 	ORA #$01
@@ -579,7 +579,7 @@ loc_09_A563:
 loc_09_A569:
 	STA $6835,X
 loc_09_A56C:
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$03
 	BNE loc_09_A588
 	LDA $6846,X
@@ -604,7 +604,7 @@ loc_09_A588:
 loc_09_A598:
 	AND $6897,X
 	BEQ loc_09_A5AB
-	AND $17
+	AND Pad_HeldNow
 	BEQ loc_09_A5A5
 	TAY
 	LDA dat_09_A434,Y
@@ -647,7 +647,7 @@ loc_09_A5DF:
 loc_09_A5EB:
 	LDA $6835,X
 	BPL loc_09_A5F4
-	LDY $17
+	LDY Pad_HeldNow
 	BMI loc_09_A5F7
 loc_09_A5F4:
 	CLC
@@ -724,7 +724,7 @@ loc_09_A670:
 	JSR sub_09_A76D
 	RTS
 loc_09_A677:
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$0C
 	BEQ loc_09_A699
 	AND $6897,X
@@ -742,7 +742,7 @@ loc_09_A691:
 	ADC $6824,X
 	STA $6824,X
 loc_09_A699:
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$0C
 	BEQ loc_09_A6CF
 	STA $00
@@ -767,7 +767,7 @@ loc_09_A6C9:
 	INC $6813,X
 	INC $6857,X
 loc_09_A6CF:
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$03
 	STA $00
 	AND $6897,X
@@ -922,7 +922,7 @@ loc_09_A803:
 	LDA $0D
 	AND #$04
 	BEQ loc_09_A882
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$40
 	BEQ loc_09_A882
 	LDA #$0C

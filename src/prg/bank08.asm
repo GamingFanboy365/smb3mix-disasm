@@ -487,14 +487,14 @@ sub_08_A483:
 loc_08_A49A:
 	LDA #$00
 	STA $BD
-	STA $17
-	STA $18
+	STA Pad_HeldNow
+	STA Pad_PressedNow
 loc_08_A4A2:
 	LDA $0538
 	BEQ loc_08_A4AD
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$BF
-	STA $18
+	STA Pad_PressedNow
 loc_08_A4AD:
 	LDA $7A6D
 	LDY $ED
@@ -523,7 +523,7 @@ loc_08_A4D6:
 	LDA $055F
 	BNE loc_08_A4F0
 loc_08_A4E5:
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$0F
 	CMP #$04
 	BNE loc_08_A4F0
@@ -577,7 +577,7 @@ loc_08_A534:
 	ORA $0567
 	BNE loc_08_A55F
 	STA $BD
-	STA $18
+	STA Pad_PressedNow
 	LDA #$01
 	STA $057B
 	CLC
@@ -629,13 +629,13 @@ loc_08_A59C:
 	INY
 loc_08_A5A3:
 	STY $CF
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$7F
-	STA $18
-	LDA $17
+	STA Pad_PressedNow
+	LDA Pad_HeldNow
 	TAY
 	AND #$F7
-	STA $17
+	STA Pad_HeldNow
 	TYA
 	AND #$88
 	CMP #$88
@@ -682,7 +682,7 @@ loc_08_A5FE:
 	LDA $1E
 	CMP #$04
 	BEQ loc_08_A631
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$08
 	BEQ loc_08_A631
 	LDA $D8
@@ -716,7 +716,7 @@ loc_08_A631:
 	BNE loc_08_A656
 	LDA $0561
 	BNE loc_08_A660
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$0C
 	BEQ loc_08_A656
 	LDY $D8
@@ -742,7 +742,7 @@ loc_08_A66E:
 	STA $BD
 	STA $CF
 	LDY #$10
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$0C
 	BEQ loc_08_A6A1
 	AND #$08
@@ -764,7 +764,7 @@ loc_08_A69F:
 	STY $CF
 loc_08_A6A1:
 	LDY #$10
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$03
 	BEQ loc_08_A6B1
 	AND #$02
@@ -775,7 +775,7 @@ loc_08_A6AF:
 loc_08_A6B1:
 	LDA $0561
 	BEQ loc_08_A6D2
-	LDA $18
+	LDA Pad_PressedNow
 	BPL loc_08_A6C5
 	LDA #$00
 	STA $0561
@@ -784,7 +784,7 @@ loc_08_A6B1:
 loc_08_A6C5:
 	LDA $D8
 	BNE loc_08_A6D2
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$0C
 	BNE loc_08_A6D2
 	STA $0561
@@ -866,7 +866,7 @@ loc_08_A74E:
 	CMP #$80
 	BNE loc_08_A77D
 	LDY Player_Current
-	LDA a:$00F7,Y
+	LDA a:Pad_Held,Y
 	AND #$20
 	BEQ loc_08_A77D
 	LDA #$95
@@ -977,7 +977,7 @@ sub_08_A91F:
 	BEQ loc_08_A931
 	INC $056A
 	LDY #$0A
-	BIT $17
+	BIT Pad_HeldNow
 	BVC loc_08_A936
 	LDY #$01
 	BNE loc_08_A936
@@ -990,7 +990,7 @@ loc_08_A936:
 	JMP loc_08_A95E
 loc_08_A93D:
 	LDY #$18
-	BIT $17
+	BIT Pad_HeldNow
 	BVC loc_08_A95E
 	LDA $D8
 	ORA $0538
@@ -1027,14 +1027,14 @@ loc_08_A973:
 	ASL A
 	TAY
 loc_08_A979:
-	BIT $17
+	BIT Pad_HeldNow
 	BVC loc_08_A981
 	INY
 	INY
 	INY
 	INY
 loc_08_A981:
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$03
 	BNE loc_08_A993
 	LDA $D8
@@ -1057,7 +1057,7 @@ loc_08_A993:
 	BNE loc_08_A9DC
 	DEY
 loc_08_A9A8:
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$01
 	BNE loc_08_A9C6
 loc_08_A9AE:
@@ -1097,7 +1097,7 @@ sub_08_AA1A:
 	BEQ loc_08_AA22
 	DEC $0404
 loc_08_AA22:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$80
 	STA $00
 	BEQ loc_08_AA95
@@ -1178,7 +1178,7 @@ loc_08_AAB7:
 	BPL loc_08_AAC8
 	LDA $056F
 	BNE loc_08_AACD
-	LDA $17
+	LDA Pad_HeldNow
 	BPL loc_08_AAC8
 	LDY #$01
 	BNE loc_08_AACD
@@ -1198,7 +1198,7 @@ loc_08_AAD9:
 	LDA dat_08_A000,X
 	AND #$01
 	BEQ loc_08_AAF0
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$80
 	BEQ loc_08_AAF0
 	LDA $F0
@@ -1298,7 +1298,7 @@ loc_08_AC22:
 	LDA #$00
 	STA $EC
 loc_08_AC45:
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$03
 	BNE loc_08_AC53
 	LDA $BD
@@ -1308,7 +1308,7 @@ loc_08_AC45:
 loc_08_AC53:
 	LDA $0507
 	BNE loc_08_AC68
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$03
 	BEQ loc_08_AC68
 	LDY #$00
@@ -1333,7 +1333,7 @@ loc_08_AC68:
 	CMP #$03
 	BCC loc_08_ACA0
 	LDA $0569
-	AND $17
+	AND Pad_HeldNow
 	BEQ loc_08_ACA0
 	LDY $ED
 	BEQ loc_08_AC8F
@@ -1360,7 +1360,7 @@ loc_08_ACB2:
 	BEQ loc_08_ACD0
 	LDA $D8
 	BNE loc_08_ACC1
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$0B
 	BEQ sub_08_ACC6
 loc_08_ACC1:
@@ -1385,7 +1385,7 @@ sub_08_ACD1:
 	TAY
 	LDA dat_08_A071,Y
 	STA $EE
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$0F
 	BEQ loc_08_ACF2
 	LDA $15
@@ -1406,7 +1406,7 @@ sub_08_ACF3:
 	BEQ loc_08_AD73
 	LDA $0565
 	BNE loc_08_AD56
-	LDA $17
+	LDA Pad_HeldNow
 	BPL loc_08_AD2D
 	LDA $04F1
 	CMP #$01
@@ -1492,10 +1492,10 @@ loc_08_AD99:
 sub_08_AD9A:
 	LDA $053C
 	BNE loc_08_ADE3
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$04
 	BNE loc_08_ADE2
-	BIT $18
+	BIT Pad_PressedNow
 	BVC loc_08_ADBB
 	LDA $0507
 	BNE loc_08_ADBB
@@ -2265,7 +2265,7 @@ sub_08_B3A6:
 	BNE loc_08_B3E0
 	LDA $BD
 	BNE loc_08_B3E0
-	BIT $18
+	BIT Pad_PressedNow
 	BVC loc_08_B3E0
 	CPX #$02
 	BCS loc_08_B3E0
@@ -3322,7 +3322,7 @@ loc_08_BB65:
 	BNE loc_08_BBB3
 	LDA $056D
 	BNE loc_08_BBB3
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$07
 	CMP #$04
 	BNE loc_08_BBB3
@@ -3435,7 +3435,7 @@ loc_08_BC55:
 	LDA $1E
 	CMP #$04
 	BEQ loc_08_BC73
-	LDA $17
+	LDA Pad_HeldNow
 	AND dat_08_BC0D,X
 	BEQ loc_08_BC73
 	TYA
@@ -3504,7 +3504,7 @@ loc_08_BCC3:
 	LDA $1E
 	CMP #$04
 	BEQ loc_08_BD1A
-	LDA $17
+	LDA Pad_HeldNow
 	AND dat_08_BC0D,X
 	BEQ loc_08_BD1A
 	LDA $0567
@@ -3710,7 +3710,7 @@ loc_08_BE2B:
 	BCS loc_08_BE46
 	LDY #$D0
 loc_08_BE46:
-	LDA $18
+	LDA Pad_PressedNow
 	BMI loc_08_BE51
 	INC $0580
 	LDY #$06

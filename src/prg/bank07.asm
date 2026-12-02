@@ -390,7 +390,7 @@ loc_07_A2EF:
 	BNE loc_07_A310
 	LDA $053C
 	BNE loc_07_A30B
-	BIT $18
+	BIT Pad_PressedNow
 	BVC loc_07_A310
 	JSR sub_07_A362
 loc_07_A30B:
@@ -590,7 +590,7 @@ loc_07_A481:
 	RTS
 loc_07_A482:
 	LDY #$7F
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$83
 	BEQ loc_07_A48C
 	LDY #$3F

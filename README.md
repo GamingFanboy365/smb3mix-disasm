@@ -25,11 +25,11 @@ tracer each time the source is regenerated (`tools/build.py --regen`).
 
 | Measure | Done | Of | % |
 |---|---:|---:|---:|
-| PRG bytes mapped (code, typed data, free space) | 320,838 | 524,288 | 61.2% |
+| PRG bytes mapped (code, typed data, free space) | 320,854 | 524,288 | 61.2% |
 | ...of which traced code | 121,082 | | |
 | ...of which free space ($FF fill) | 198,148 | | |
-| Labels with real names | 14 | 8,344 | 0.2% |
-| RAM addresses named | 16 | | |
+| Labels with real names | 17 | 8,344 | 0.2% |
+| RAM addresses named | 20 | | |
 
 Mapped bytes by bank:
 

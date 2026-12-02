@@ -1338,7 +1338,7 @@ loc_11_B09D:
 	LDY $05
 	STA $029A,Y
 	STA $029E,Y
-	LDA $18
+	LDA Pad_PressedNow
 	BPL loc_11_B0BB
 	JSR sub_11_B1FF
 	BCC loc_11_B0BB

@@ -132,7 +132,7 @@ loc_30_C134:
 	LDA #$00
 	JSR FarCall_MapC000
 	INY
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$03
 	STA $00
 	CPY $00
@@ -1030,7 +1030,7 @@ loc_30_CCBA:
 	STA $0202,Y
 	LDA #$50
 	STA $0203,Y
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$0C
 	BEQ loc_30_CCF8
 	LSR A
@@ -1052,7 +1052,7 @@ loc_30_CCF5:
 	STA $03FD
 loc_30_CCF8:
 	LDX Player_Current
-	LDA $F5,X
+	LDA Pad_Pressed,X
 	AND #$10
 	BEQ loc_30_CD49
 	LDA Level_Tileset
@@ -1081,7 +1081,7 @@ loc_30_CD34:
 	LDA $0786
 	AND #$30
 	BEQ loc_30_CD49
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$20
 	BEQ loc_30_CD49
 	INC $14
@@ -1112,14 +1112,14 @@ loc_30_CD6C:
 	STA $04F6
 	RTS
 sub_30_CD72:
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$88
 	CMP #$88
 	BNE loc_30_CD7F
 	INC $0740
 	BNE loc_30_CD87
 loc_30_CD7F:
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$84
 	CMP #$84
 	BNE loc_30_CD91
@@ -1134,7 +1134,7 @@ dat_30_CD92:
 	.byte $00, $30, $D0
 sub_30_CD95:
 	INC $04BF
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$08
 	BNE loc_30_CDAD
 	LDA $03D5
@@ -1145,12 +1145,12 @@ sub_30_CD95:
 	LDA #$EE
 	STA $FC
 loc_30_CDAD:
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$03
 	TAY
 	LDA dat_30_CD92,Y
 	STA $BD
-	LDA $17
+	LDA Pad_HeldNow
 	LSR A
 	LSR A
 	AND #$03

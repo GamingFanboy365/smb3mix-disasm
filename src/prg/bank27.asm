@@ -47,7 +47,7 @@ loc_27_A043:
 loc_27_A050:
 	LDA $0787
 	BEQ loc_27_A073
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$90
 	BEQ loc_27_A073
 	LDA #$80
@@ -138,7 +138,7 @@ loc_27_A126:
 	BEQ loc_27_A139
 	JSR sub_27_A1A2
 loc_27_A139:
-	LDA $18
+	LDA Pad_PressedNow
 	BPL loc_27_A182
 	LDA #$D3
 	STA FarCall_Target

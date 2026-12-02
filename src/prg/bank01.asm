@@ -253,7 +253,7 @@ loc_01_A3EF:
 loc_01_A408:
 	STA $D0,X
 	STA $CF
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$80
 	BEQ loc_01_A417
 	LDA #$0B
@@ -957,7 +957,7 @@ loc_01_AACC:
 	BNE loc_01_AB09
 	LDA $D8
 	BNE loc_01_AB09
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$08
 	BEQ loc_01_AB09
 	JSR sub_00_DE6B
@@ -2150,7 +2150,7 @@ loc_01_B55A:
 	CMP #$02
 	BCS loc_01_B5D3
 	TAY
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$03
 	BEQ loc_01_B5B2
 	LSR A
@@ -2178,7 +2178,7 @@ loc_01_B5D0:
 loc_01_B5D3:
 	AND #$01
 	TAY
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$0C
 	BEQ loc_01_B5E5
 	LSR A

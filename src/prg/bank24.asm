@@ -168,7 +168,7 @@ loc_24_A25B:
 loc_24_A260:
 	RTS
 loc_24_A261:
-	LDA $18
+	LDA Pad_PressedNow
 	BPL loc_24_A273
 	LDA $05B6
 	BEQ loc_24_A26B
@@ -898,18 +898,18 @@ sub_24_A88A:
 	JMP loc_24_A78D
 loc_24_A892:
 	JSR sub_24_A88A
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$10
 	BEQ loc_24_A89D
 	INC Title_State
 loc_24_A89D:
-	LDA $18
+	LDA Pad_PressedNow
 	BEQ loc_24_A8D3
 	LDY a:$00B0
 	LDA Title_DebugCode,Y
 	CMP #$FF
 	BEQ loc_24_A8D3
-	CMP $18
+	CMP Pad_PressedNow
 	BEQ loc_24_A8B6
 	LDA #$00
 	STA a:$00B0
@@ -1084,7 +1084,7 @@ loc_24_A9ED:
 	LDA #$3E
 	STA $02FF
 	JSR sub_24_A88A
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$0C
 	BEQ loc_24_AA2E
 	LSR A
@@ -1107,10 +1107,10 @@ loc_24_AA26:
 loc_24_AA2E:
 	LDA $A5
 	BNE loc_24_AA4B
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$10
 	BEQ loc_24_AA69
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$C0
 	CMP #$C0
 	BEQ loc_24_AA8F
@@ -1127,7 +1127,7 @@ loc_24_AA4B:
 	LDA Debug_Unlocked
 	CMP #$80
 	BNE loc_24_AA67
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$80
 	BEQ loc_24_AA67
 	LDA #$0C
@@ -1298,7 +1298,7 @@ loc_24_AB93:
 	DEX
 	BPL loc_24_AB93
 loc_24_AB99:
-	LDA $F6
+	LDA Pad_Pressed+1
 	AND #$10
 	BEQ loc_24_ABD2
 	LDA $072C
@@ -1343,7 +1343,7 @@ loc_24_ABD8:
 	STA $0204,Y
 	JMP loc_24_AC7B
 loc_24_ABF2:
-	LDA $F5,X
+	LDA Pad_Pressed,X
 	BPL loc_24_AC0B
 	LDA Player_Character,X
 	TAX
@@ -2060,7 +2060,7 @@ loc_24_B4E5:
 	STA $0202
 	LDA #$08
 	STA $0203
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$0C
 	BEQ loc_24_B518
 	LSR A
@@ -2190,17 +2190,17 @@ loc_24_B5E4:
 loc_24_B5EA:
 	RTS
 loc_24_B5EB:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$03
 	BEQ loc_24_B5F4
 	JMP loc_24_B673
 loc_24_B5F4:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$80
 	BEQ loc_24_B5FD
 	JMP loc_24_B693
 loc_24_B5FD:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$10
 	BEQ loc_24_B61F
 	LDA $04E4
@@ -2217,7 +2217,7 @@ loc_24_B5FD:
 loc_24_B61C:
 	JMP loc_24_B6A1
 loc_24_B61F:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$40
 	BEQ loc_24_B64B
 	LDA $04E5
@@ -2239,7 +2239,7 @@ loc_24_B634:
 	LDA #$07
 	JSR sub_24_B567
 loc_24_B64B:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$20
 	BEQ loc_24_B670
 	LDA $04EF
@@ -2333,7 +2333,7 @@ dat_24_B6D7:
 	.byte $FC, $01, $00, $12, $04, $FC, $FC, $1B, $12, $07, $0E, $11, $13, $00, $0B, $0B
 	.byte $FC, $FC, $FC, $00, $06, $0C, $12, $18, $1E
 loc_24_B6F0:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$03
 	BEQ loc_24_B756
 	LSR A
@@ -2385,7 +2385,7 @@ loc_24_B708:
 loc_24_B756:
 	RTS
 loc_24_B757:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$03
 	BEQ loc_24_B785
 	LSR A
@@ -2415,7 +2415,7 @@ loc_24_B777:
 loc_24_B785:
 	RTS
 loc_24_B786:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$03
 	BEQ loc_24_B7B4
 	LSR A
@@ -2443,7 +2443,7 @@ loc_24_B7A6:
 	ADC #$1B
 	JSR sub_24_B567
 loc_24_B7B4:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$10
 	BEQ loc_24_B7E0
 	LDX #$00
@@ -2467,7 +2467,7 @@ loc_24_B7D4:
 loc_24_B7E0:
 	RTS
 loc_24_B7E1:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$10
 	BEQ loc_24_B801
 	JSR sub_62_9E7B
@@ -2483,7 +2483,7 @@ loc_24_B7E1:
 loc_24_B801:
 	RTS
 loc_24_B802:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$10
 	BEQ loc_24_B825
 	JSR sub_62_9E7B
@@ -2500,7 +2500,7 @@ loc_24_B802:
 loc_24_B825:
 	RTS
 loc_24_B826:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$10
 	BEQ loc_24_B84A
 	LDA #$01
@@ -2691,8 +2691,8 @@ loc_24_B9B9:
 	STA CHRBank_Regs+1
 	LDA $05F7
 	BNE loc_24_B9E5
-	LDA a:$00F5
-	ORA a:$00F6
+	LDA a:Pad_Pressed
+	ORA a:Pad_Pressed+1
 	AND #$90
 	BEQ loc_24_B9FF
 	LDA #$01

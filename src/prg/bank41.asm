@@ -1030,10 +1030,10 @@ loc_41_AAB7:
 loc_41_AAC7:
 	LDA $056B
 	BNE loc_41_AAFB
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$08
 	BEQ loc_41_AAFB
-	BIT $18
+	BIT Pad_PressedNow
 	BPL loc_41_AAFB
 	LDA #$D0
 	STA $CF
@@ -1120,7 +1120,7 @@ loc_41_AB6E:
 	BNE loc_41_AB89
 	LDA $7BF9,X
 	BNE loc_41_AB99
-	BIT $18
+	BIT Pad_PressedNow
 	BVC loc_41_AB89
 	LDA #$20
 	STA $9A,X
@@ -1149,7 +1149,7 @@ loc_41_AB99:
 	STA a:$0088,Y
 	LDA #$02
 	STA $0677,X
-	BIT $18
+	BIT Pad_PressedNow
 	BVC loc_41_AB89
 	LDA #$00
 	STA $7BF9,X

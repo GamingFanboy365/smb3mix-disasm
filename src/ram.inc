@@ -2,12 +2,16 @@
 ; info/disasm.cfg; names are added as they are worked out)
 
 Frame_SyncFlag          = $0010
+Pad_HeldNow             = $0017
+Pad_PressedNow          = $0018
 Level_LayoutPtr         = $0061
 Level_ObjectsPtr        = $0065
 FarCall_Target          = $0067
 Title_State             = $00A4
 DebugMenu_Cursor        = $00B1
 DebugMenu_World         = $00B4
+Pad_Pressed             = $00F5
+Pad_Held                = $00F7
 Debug_Unlocked          = $0160
 Level_Tileset           = $070A
 CHRBank_Regs            = $0719

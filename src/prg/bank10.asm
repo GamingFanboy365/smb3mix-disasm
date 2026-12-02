@@ -201,7 +201,7 @@ loc_10_C4B8:
 	BEQ loc_10_C4C9
 	INC $7950,X
 loc_10_C4C9:
-	LDA $17
+	LDA Pad_HeldNow
 	BNE loc_10_C4D2
 	LDA #$FF
 	STA $7950,X
@@ -218,7 +218,7 @@ loc_10_C4D9:
 	LDA $072B
 	CMP #$0D
 	BNE loc_10_C538
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$40
 	BEQ loc_10_C538
 	LDA #$08
@@ -536,7 +536,7 @@ loc_10_C794:
 loc_10_C79C:
 	JMP loc_10_C7FC
 loc_10_C79F:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$0C
 	BEQ loc_10_C7B5
 	LDA #$02
@@ -546,7 +546,7 @@ loc_10_C79F:
 	STA $7C41
 	JMP loc_10_C7D2
 loc_10_C7B5:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$10
 	BEQ loc_10_C7D2
 	LDA #$01
@@ -703,10 +703,10 @@ loc_10_C9EC:
 	BNE loc_10_CA36
 	LDX Player_Current
 	LDA #$00
-	STA $F7
-	STA $F5
-	STA $F8
-	STA $F6
+	STA Pad_Held
+	STA Pad_Pressed
+	STA Pad_Held+1
+	STA Pad_Pressed+1
 	LDA #$FF
 	STA $7950,X
 	LDA $7973
@@ -1115,7 +1115,7 @@ loc_10_CD8D:
 	DEC $0711
 	JMP sub_10_CE86
 loc_10_CD9D:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$0F
 	BEQ loc_10_CDA8
 	LDA #$02
@@ -1140,7 +1140,7 @@ loc_10_CDBF:
 	JMP loc_10_CE3E
 loc_10_CDC9:
 	LDX Player_Current
-	LDA $F5,X
+	LDA Pad_Pressed,X
 	AND #$10
 	BEQ loc_10_CDDF
 	INC a:$008B
@@ -1149,7 +1149,7 @@ loc_10_CDC9:
 	LDA #$01
 	STA $04F7
 loc_10_CDDF:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$80
 	BEQ loc_10_CE21
 	BNE loc_10_CDFF
@@ -1165,7 +1165,7 @@ loc_10_CDEC:
 	STA $7973
 	JMP sub_10_CE86
 loc_10_CDFF:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$80
 	BEQ loc_10_CE21
 	LDA $E5
@@ -1587,13 +1587,13 @@ dat_10_D1FE:
 dat_10_D202:
 	.byte $00, $FF, $00, $00
 sub_10_D206:
-	LDA $17
+	LDA Pad_HeldNow
 	STA $03
 	LDA Debug_Unlocked
 	CMP #$80
 	BNE loc_10_D223
 	LDX Player_Current
-	LDA $F7,X
+	LDA Pad_Held,X
 	AND #$20
 	BEQ loc_10_D223
 	LDA $03
@@ -1673,7 +1673,7 @@ loc_10_D280:
 	ADC dat_10_D202,Y
 	STA $02
 loc_10_D2A3:
-	LDA a:$0018
+	LDA a:Pad_PressedNow
 	AND #$0F
 	BEQ loc_10_D2AF
 	LDA #$02

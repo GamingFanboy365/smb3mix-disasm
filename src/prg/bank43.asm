@@ -230,7 +230,7 @@ dat_43_A240:
 loc_43_A244:
 	LDA $0561
 	BEQ loc_43_A28A
-	BIT $18
+	BIT Pad_PressedNow
 	BVC loc_43_A28A
 	JSR sub_43_AE2C
 	LDA $0E
@@ -912,7 +912,7 @@ loc_43_A782:
 	BNE loc_43_A79C
 	INC $06A4,X
 loc_43_A79C:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$FF
 	BEQ loc_43_A7BD
 	DEC $06A4,X

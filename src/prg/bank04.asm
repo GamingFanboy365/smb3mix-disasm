@@ -1193,7 +1193,7 @@ loc_04_ABD3:
 	JMP sub_00_D2DC
 loc_04_ABD6:
 	INC $053C
-	BIT $18
+	BIT Pad_PressedNow
 	BVC loc_04_ABE7
 	LDA #$01
 	STA $0684

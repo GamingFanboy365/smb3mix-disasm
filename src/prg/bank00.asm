@@ -1618,7 +1618,7 @@ loc_00_CF4A:
 	JMP loc_00_D0DD
 loc_00_CF51:
 	JSR sub_00_D24A
-	BIT $17
+	BIT Pad_HeldNow
 	BVC sub_00_CF5B
 loc_00_CF58:
 	JMP loc_00_D018
@@ -2366,7 +2366,7 @@ loc_00_D4FE:
 loc_00_D510:
 	LDA $0685
 	BNE loc_00_D56C
-	BIT $17
+	BIT Pad_HeldNow
 	BVS loc_00_D51C
 	JMP sub_00_CF5B
 loc_00_D51C:

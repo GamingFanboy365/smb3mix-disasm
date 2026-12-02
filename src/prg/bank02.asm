@@ -1547,7 +1547,7 @@ loc_02_B169:
 	LDA $0544
 	ORA $03CD
 	BNE loc_02_B27D
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$10
 	BEQ loc_02_B27D
 	LDA #$01
@@ -1558,11 +1558,11 @@ loc_02_B27D:
 	LDA $03CD
 	CMP #$04
 	BNE loc_02_B28E
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$F3
 	BEQ loc_02_B28E
 	LDA #$40
-	STA $18
+	STA Pad_PressedNow
 loc_02_B28E:
 	JSR sub_00_D7E6
 	LDA $9A,X
@@ -2473,7 +2473,7 @@ loc_02_BAC8:
 loc_02_BACD:
 	JSR sub_00_DF19
 	INY
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$03
 	STA $00
 	CPY $00
@@ -2795,7 +2795,7 @@ loc_02_BDBD:
 	RTS
 loc_02_BDC1:
 	INC $053C
-	BIT $18
+	BIT Pad_PressedNow
 	BVC loc_02_BDD2
 	LDA #$01
 	STA $0684

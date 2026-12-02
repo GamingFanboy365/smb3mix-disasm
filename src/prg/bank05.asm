@@ -2014,7 +2014,7 @@ loc_05_B1FE:
 	LDA #$00
 	STA $CF
 	STA $D8
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$03
 	BNE loc_05_B230
 	JSR sub_00_D738
@@ -2119,7 +2119,7 @@ loc_05_B34F:
 	STA $CF
 	RTS
 loc_05_B36B:
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$03
 	BNE loc_05_B37D
 	LDA $BD
@@ -2465,7 +2465,7 @@ loc_05_B699:
 loc_05_B69C:
 	JSR sub_00_DF19
 	INY
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$03
 	STA $00
 	LDA #$00

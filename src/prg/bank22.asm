@@ -796,7 +796,7 @@ loc_22_CCB9:
 	LDA #$00
 	STA $7997
 loc_22_CCD2:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$80
 	BEQ loc_22_CD14
 	LDA #$00
@@ -1164,7 +1164,7 @@ loc_22_CFCE:
 	STA MMC3_IRQ_RELOAD
 	STA MMC3_IRQ_ENABLE
 	CLI
-	JSR sub_63_FEC9
+	JSR ReadControllers
 	LDX #$00
 	LDY #$02
 	LDA $077B
@@ -1265,7 +1265,7 @@ loc_22_D119:
 	INC $040B
 	JMP loc_22_CF37
 loc_22_D141:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$C0
 	BEQ loc_22_D199
 	LDA $040C
@@ -1473,7 +1473,7 @@ loc_22_D2DD:
 loc_22_D2DE:
 	LDA $0419
 	BEQ loc_22_D2F2
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$D0
 	BEQ loc_22_D2F1
 	DEC $0419
@@ -2184,20 +2184,20 @@ sub_22_DC50:
 	DEC $042B
 	RTS
 loc_22_DC59:
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$80
 	BEQ loc_22_DC63
 	INC $0434
 	RTS
 loc_22_DC63:
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$0F
 	BEQ loc_22_DCD1
 	LDA #$08
 	STA $042B
 	LDA #$10
 	STA $04F2
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$08
 	BEQ loc_22_DC8D
 	LDA $0428
@@ -2210,7 +2210,7 @@ loc_22_DC63:
 	ADC #$12
 	STA $0428
 loc_22_DC8D:
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$04
 	BEQ loc_22_DCAC
 	LDA $0428
@@ -2225,7 +2225,7 @@ loc_22_DC8D:
 	SBC #$12
 	STA $0428
 loc_22_DCAC:
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$01
 	BEQ loc_22_DCC1
 	INC $0428
@@ -2235,7 +2235,7 @@ loc_22_DCAC:
 	LDA #$00
 	STA $0428
 loc_22_DCC1:
-	LDA $17
+	LDA Pad_HeldNow
 	AND #$02
 	BEQ loc_22_DCD1
 	DEC $0428

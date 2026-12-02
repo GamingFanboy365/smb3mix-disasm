@@ -373,7 +373,7 @@ loc_26_A446:
 	BEQ loc_26_A452
 	JMP loc_26_A4D3
 loc_26_A452:
-	LDA a:$0018
+	LDA a:Pad_PressedNow
 	AND #$50
 	BEQ loc_26_A483
 	LDA #$08
@@ -400,7 +400,7 @@ loc_26_A483:
 	LDX Player_Current
 	JMP loc_26_A48B
 loc_26_A48B:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$03
 	BEQ loc_26_A4CD
 	LSR A
@@ -430,7 +430,7 @@ loc_26_A4BD:
 	JSR sub_26_A4F1
 	JMP loc_26_A4E0
 loc_26_A4CD:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$80
 	BEQ loc_26_A4E0
 loc_26_A4D3:

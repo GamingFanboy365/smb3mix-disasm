@@ -1209,7 +1209,7 @@ loc_62_8D9F:
 	LDA $F1
 	BNE loc_62_8DE3
 	LDX Player_Current
-	LDA $F5,X
+	LDA Pad_Pressed,X
 	AND #$10
 	BEQ loc_62_8DE3
 	LDX #$01
@@ -1219,9 +1219,9 @@ loc_62_8D9F:
 	LDA #$00
 	STA $03FD
 	LDX Player_Current
-	LDA $F5,X
+	LDA Pad_Pressed,X
 	AND #$EF
-	STA $F5,X
+	STA Pad_Pressed,X
 loc_62_8DCC:
 	JSR sub_62_8DD6
 	LDA #$06

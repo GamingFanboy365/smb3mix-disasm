@@ -1280,14 +1280,14 @@ loc_29_CC78:
 	STA $02FE
 	LDA #$60
 	STA $02FF
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$0C
 	BEQ loc_29_CCA8
 	LDA $03FD
 	EOR #$01
 	STA $03FD
 loc_29_CCA8:
-	LDA $18
+	LDA Pad_PressedNow
 	AND #$90
 	BEQ loc_29_CCE6
 	LDA $03FD
