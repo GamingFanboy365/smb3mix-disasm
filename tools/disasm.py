@@ -192,6 +192,7 @@ class Tracer:
         self.item_table = {}                          # (bank, addr) -> table key
         self.trimmed = []
         self.corrected = []
+        self.indexed_reads = set()                    # (bank, addr) read as table,X/Y
         self.queue = collections.deque()
         self.pending = set()
         self.done_entries = set()
@@ -506,6 +507,8 @@ class Tracer:
                     if tb is not None:
                         self.operand_target[(bank, addr)] = (tb, val)
                         self.add_data_label(tb, val, via)
+                        if mode in ('abx', 'aby'):
+                            self.indexed_reads.add((tb, val))
                     else:
                         self.unresolved[(bank, val)] += 1
             if mnem == 'RTS':
@@ -990,6 +993,7 @@ def progress(t, cfg, prg, writer):
     code = 0
     free = 0
     per_bank = []
+    known_all = []
     for b in range(NBANKS):
         c = t.cls[b]
         data = prg[b * BANK_SIZE:(b + 1) * BANK_SIZE]
@@ -1014,11 +1018,35 @@ def progress(t, cfg, prg, writer):
             i = max(j, i + 1)
         n = sum(known)
         mapped += n
-        per_bank.append(n * 100.0 / BANK_SIZE)
+        known_all.append(known)
+    # Tables read with an index (LDA table,X/Y) and nothing else typed: from
+    # the label to the next label or code, at most 256 bytes.
+    tables = 0
+    for b, a in t.indexed_reads:
+        if b not in t.base:
+            continue
+        base = t.base[b]
+        o = a - base
+        if not 0 <= o < BANK_SIZE:
+            continue
+        labels = t.labels.get(b, {})
+        k = o
+        while k < BANK_SIZE and k - o < 256:
+            if k > o and (base + k) in labels:
+                break
+            if t.cls[b][k] in (CODE, CODECONT) or typed[b][k] or known_all[b][k]:
+                break
+            k += 1
+        for i in range(o, k):
+            if not known_all[b][i]:
+                known_all[b][i] = 1
+                tables += 1
+    mapped += tables
+    per_bank = [sum(k) * 100.0 / BANK_SIZE for k in known_all]
     total_labels = sum(len(v) for v in t.labels.values())
     named = sum(1 for (b, a) in writer.names if (b, a) in cfg.names and a in t.labels.get(b, {}))
     named_ram = len(cfg.ram)
-    return dict(mapped=mapped, total=NBANKS * BANK_SIZE, code=code, free=free,
+    return dict(mapped=mapped, total=NBANKS * BANK_SIZE, code=code, free=free, tables=tables,
                 labels=total_labels, named=named, ram_named=named_ram, per_bank=per_bank)
 
 
@@ -1036,9 +1064,10 @@ def update_readme(path, p):
         '',
         '| Measure | Done | Of | % |',
         '|---|---:|---:|---:|',
-        f'| PRG bytes mapped (code, typed data, free space) | {p["mapped"]:,} | {p["total"]:,} | {mapped_pct:.1f}% |',
+        f'| PRG bytes mapped (code, typed data, lookup tables, free space) | {p["mapped"]:,} | {p["total"]:,} | {mapped_pct:.1f}% |',
         f'| ...of which traced code | {p["code"]:,} | | |',
         f'| ...of which free space ($FF fill) | {p["free"]:,} | | |',
+        f'| ...of which lookup tables (read as table,X/Y; end taken at the next label) | {p["tables"]:,} | | |',
         f'| Labels with real names | {p["named"]:,} | {p["labels"]:,} | {named_pct:.1f}% |',
         f'| RAM addresses named | {p["ram_named"]:,} | | |',
         '',
