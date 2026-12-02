@@ -3195,9 +3195,9 @@ loc_62_9D99:
 	TYA
 	ASL A
 	TAX
-	LDA dat_00_C000,X
+	LDA Slope_ListPtrs,X
 	STA Temp_02
-	LDA dat_00_C001,X
+	LDA Slope_ListPtrs+1,X
 	STA Temp_03
 	LDX Temp_00
 	LDA Temp_01

@@ -171,7 +171,7 @@ class Config:
                     self.ppustrings.append((int(w[1]), int(w[2], 16), int(w[3])))
                 elif k == 'ptr':  # ptr BANK ADDR TARGETBANK: a word at ADDR pointing into TARGETBANK
                     self.ptrs.append((int(w[1]), int(w[2], 16), int(w[3])))
-                elif k == 'immptr':  # immptr BANK LOINSN HIINSN TARGETBANK: LDA #lo / LDA #hi make a pointer
+                elif k == 'immptr':  # immptr BANK LOINSN HIINSN TARGETBANK: LDA #lo / LDA (or ADC) #hi make a pointer
                     self.immptrs.append((int(w[1]), int(w[2], 16), int(w[3], 16), int(w[4])))
                 elif k == 'tablebank':  # tablebank BANK ENTRYADDR TARGETBANK
                     self.table_bank[(int(w[1]), int(w[2], 16))] = int(w[3])
@@ -1618,7 +1618,7 @@ def main():
         t.add_data_label(tb, target, (b, a, 'ptr'))
         t.items[b][a] = ('word', tb, target, 0)
     for b, lo, hi, tb in cfg.immptrs:
-        assert t.byte(b, lo) == t.byte(b, hi) == 0xA9, (b, hex(lo))
+        assert t.byte(b, lo) in (0xA9, 0x69) and t.byte(b, hi) in (0xA9, 0x69), (b, hex(lo))
         target = t.byte(b, lo + 1) | t.byte(b, hi + 1) << 8
         t.add_data_label(tb, target, (b, lo, 'ptr'))
         t.imm_symbol[(b, lo)] = ('<', tb, target)

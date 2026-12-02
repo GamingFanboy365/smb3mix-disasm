@@ -23,22 +23,22 @@ Lookup tables are counted from their label to the next label (at most 256
 bytes), since only their start is known for certain; they are listed apart.
 
 <!-- progress:start (written by tools/disasm.py; do not edit by hand) -->
-**Overall: 73.4%** (70% weight on mapped bytes, 30% on named labels)
+**Overall: 73.5%** (70% weight on mapped bytes, 30% on named labels)
 
 | Measure | Done | Of | % |
 |---|---:|---:|---:|
-| PRG bytes mapped (code, typed data, lookup tables, free space) | 515,991 | 524,288 | 98.4% |
+| PRG bytes mapped (code, typed data, lookup tables, free space) | 516,463 | 524,288 | 98.5% |
 | ...of which traced code | 138,033 | | |
 | ...of which free space ($FF fill) | 196,744 | | |
 | ...of which lookup tables (read as table,X/Y; end taken at the next label) | 14,889 | | |
-| Labels with real names | 1,728 | 11,510 | 15.0% |
+| Labels with real names | 1,731 | 11,511 | 15.0% |
 | RAM addresses named | 81 | | |
 
 Mapped bytes by bank:
 
 | | | | | | | | |
 |---|---|---|---|---|---|---|---|
-| 00: 94% | 01: 95% | 02: 94% | 03: 95% | 04: 96% | 05: 97% | 06: 91% | 07: 100% |
+| 00: 99% | 01: 95% | 02: 94% | 03: 95% | 04: 96% | 05: 97% | 06: 91% | 07: 100% |
 | 08: 98% | 09: 96% | 10: 96% | 11: 95% | 12: 98% | 13: 100% | 14: 91% | 15: 100% |
 | 16: 100% | 17: 100% | 18: 100% | 19: 100% | 20: 100% | 21: 100% | 22: 95% | 23: 100% |
 | 24: 99% | 25: 99% | 26: 93% | 27: 100% | 28: 96% | 29: 99% | 30: 100% | 31: 100% |

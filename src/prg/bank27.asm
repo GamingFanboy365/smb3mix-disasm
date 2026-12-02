@@ -1475,9 +1475,9 @@ loc_27_BCDF:
 	TYA
 	ASL A
 	TAX
-	LDA dat_00_C000,X
+	LDA Slope_ListPtrs,X
 	STA Temp_02
-	LDA dat_00_C001,X
+	LDA Slope_ListPtrs+1,X
 	STA Temp_03
 	LDX $CD
 	LDA Temp_00
@@ -1486,14 +1486,14 @@ loc_27_BCDF:
 	TAY
 	LDA (Temp_02),Y
 	TAY
-	LDA dat_00_C1F5,Y
+	LDA Slope_RowOffset,Y
 	CMP #$80
 	BEQ loc_27_BD67
 	STA Temp_06
 	LDA $7C0D,X
 	CMP #$02
 	BEQ loc_27_BD67
-	LDA #$90
+	LDA #<Slope_Heights
 	STA $84
 	TYA
 	LSR A
@@ -1501,7 +1501,7 @@ loc_27_BCDF:
 	LSR A
 	LSR A
 	CLC
-	ADC #$C0
+	ADC #>Slope_Heights
 	STA $85
 	TYA
 	ASL A

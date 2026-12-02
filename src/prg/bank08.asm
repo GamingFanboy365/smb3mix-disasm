@@ -2190,9 +2190,9 @@ sub_08_B1F8:
 	BEQ loc_08_B206
 	RTS
 loc_08_B206:
-	LDA #$90
+	LDA #<Slope_Heights
 	STA $84
-	LDA #$C0
+	LDA #>Slope_Heights
 	STA $85
 	LDA $0559
 	BEQ loc_08_B229

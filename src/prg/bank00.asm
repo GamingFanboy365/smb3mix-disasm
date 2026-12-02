@@ -3,8 +3,7 @@
 
 .segment "PRG00"
 
-dat_00_C000:
-dat_00_C001 = * + 1
+Slope_ListPtrs:
 	.word dat_00_C008
 	.word dat_00_C031
 	.word dat_00_C04E
@@ -23,6 +22,7 @@ dat_00_C04E:
 dat_00_C075:
 	.byte $01, $07, $02, $0C, $0D, $0E, $0F, $05, $06, $11, $12, $13, $14, $07, $03, $03
 	.byte $03, $03, $08, $07, $04, $07, $04, $04, $08, $08, $04
+Slope_Heights:
 	.res 16, $10
 	.byte $0F, $0E, $0D, $0C, $0B, $0A, $09, $08, $07, $06, $05, $04, $03, $02, $01, $00
 	.byte $00, $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F
@@ -46,7 +46,7 @@ dat_00_C075:
 dat_00_C1E0:
 	.byte $00, $FD, $03, $00, $00, $FD, $03, $00, $00, $00, $00, $00, $FE, $FE, $02, $02
 	.byte $00, $FE, $FE, $02, $02
-dat_00_C1F5:
+Slope_RowOffset:
 	.byte $00, $FE, $02, $00, $00, $FE, $02, $00, $00, $80, $00, $80, $FF, $FF, $01, $01
 	.byte $00, $FF, $FF, $01, $01
 dat_00_C20A:
@@ -391,12 +391,12 @@ loc_00_C5FF:
 	AND #$0F
 	STA Temp_0F
 	LDY $060A
-	LDA dat_00_C1F5,Y
+	LDA Slope_RowOffset,Y
 	CMP #$80
 	BNE loc_00_C616
 	JMP loc_00_C6B4
 loc_00_C616:
-	LDA #$90
+	LDA #<Slope_Heights
 	STA $84
 	TYA
 	LSR A
@@ -404,7 +404,7 @@ loc_00_C616:
 	LSR A
 	LSR A
 	CLC
-	ADC #$C0
+	ADC #>Slope_Heights
 	STA $85
 	TYA
 	ASL A
@@ -457,7 +457,7 @@ loc_00_C670:
 	BCC loc_00_C676
 	ORA #$F0
 loc_00_C676:
-	LDX dat_00_C1F5,Y
+	LDX Slope_RowOffset,Y
 	CPX #$00
 	BNE loc_00_C680
 	LDX #$00
@@ -674,9 +674,9 @@ loc_00_C7D5:
 	TYA
 	ASL A
 	TAX
-	LDA dat_00_C000,X
+	LDA Slope_ListPtrs,X
 	STA Temp_02
-	LDA dat_00_C001,X
+	LDA Slope_ListPtrs+1,X
 	STA Temp_03
 	PLA
 	SEC
