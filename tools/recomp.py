@@ -153,6 +153,26 @@ class Recomp:
     def set_nz(self, reg):
         self.flags['N'] = self.flags['Z'] = ('reg', reg)
 
+    def ccr_has_nz(self, reg):
+        """Whether the last 68000 instruction emitted (Scc aside, which leaves
+        the CCR alone) set N and Z from reg's low byte."""
+        for line in reversed(self.out):
+            s = line.strip()
+            if not line.startswith('\t') or s.startswith(('jsr', 'jmp', 'bsr', 'jb', '.')):
+                return False                  # a label, call or directive
+            m = re.match(r's(cs|cc|vs|vc|ne|eq|t|f)\s+d\d$', s)
+            if m:
+                continue
+            m = re.match(r'(move|add|sub|and|or|eor|addq|subq|addi|subi|andi|ori|eori|'
+                         r'lsl|lsr|asl|asr|rol|ror|roxl|roxr|neg|not|clr|tst)\.b\s+(\S+)$', s)
+            if not m:
+                return False
+            ops = m.group(2).split(',')
+            if ops[-1] == reg:
+                return True
+            return m.group(1) == 'move' and ops[0] == reg and not ops[-1].startswith('a')
+        return False
+
     def materialize(self, need='NZCV'):
         st = self.flags
         if 'C' in need:
@@ -515,17 +535,21 @@ class Recomp:
     def branch(self, bank, insn):
         flag, want = BRANCH[insn['mnem']]
         target = lab(bank, insn['value'])
+        # the flags read after the branch (either way) go home first; the
+        # one tested is tested where it is
+        if flag in 'NZ' and self.flags[flag][0] != 'bit':
+            self.materialize(''.join(sorted(self.block_live_out)))
+        else:                                 # C and V are tested at home
+            self.materialize(''.join(sorted(self.block_live_out | {flag})))
         src = self.flags[flag]
-        # the flags read after the branch (either way) go home first
-        self.materialize(''.join(sorted(self.block_live_out | {flag})))
         if flag in 'NZ':
             if src[0] == 'bit' and flag == 'Z':
-                self.out.append('\tmove.b d3,d4' if False else '\tmove.b d0,d4')
+                self.out.append('\tmove.b d0,d4')
                 self.out.append('\tand.b d7,d4')
-            elif src[0] == 'reg':
-                self.out.append(f'\ttst.b {src[1]}')
             else:
-                self.out.append('\ttst.b d7')
+                reg = src[1] if src[0] == 'reg' else 'd7'
+                if not self.ccr_has_nz(reg):
+                    self.out.append(f'\ttst.b {reg}')
             cc = {('N', 0): 'jbpl', ('N', 1): 'jbmi', ('Z', 0): 'jbne', ('Z', 1): 'jbeq'}[(flag, want)]
             self.out.append(f'\t{cc} {target}')
             return

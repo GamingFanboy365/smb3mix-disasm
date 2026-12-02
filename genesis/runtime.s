@@ -39,7 +39,11 @@ mmc3_irq_on:	.space 2
 ppu_ctrl:	.space 2
 ppu_mask:	.space 2
 ppu_status:	.space 2
-ppu_addr:	.space 2		| v
+ppu_addr:	.space 2		| v (less what the write cache below has added)
+ppu_wptr:	.space 4		| write cache: where the next $2007 write goes,
+ppu_wbase:	.space 4		|   where it went when v was last brought up to date,
+ppu_wstep:	.space 2		|   1 or 32,
+ppu_wleft:	.space 2		|   and how many writes before the mapping changes
 ppu_toggle:	.space 2		| the $2005/$2006 write latch
 ppu_tmp:	.space 2
 ppu_scroll_x:	.space 2
@@ -138,6 +142,14 @@ rt_open_bus:
 	.globl	rt_vint
 rt_vint:
 	movem.l	d0-d7/a0-a6, -(sp)
+	.ifdef	LOCKSTEP			| test builds: where VBlank found the 68000, 256 frames' worth
+	move.w	0xFF1FFE, d0
+	lea	0xFF2000, a0
+	move.l	66(sp), (a0,d0.w)		| the interrupted PC (after the 60 saved bytes, the JSR's 4 and SR's 2)
+	addq.w	#4, d0
+	andi.w	#0x3FF, d0
+	move.w	d0, 0xFF1FFE
+	.endif
 	bsr	rt_read_pad
 	ori.w	#0x80, ppu_status	| the NES's VBlank flag
 	tst.w	rt_in_nmi
@@ -284,6 +296,7 @@ rt_read_2002:
 	clr.w	ppu_toggle
 	rts
 rt_read_2007:
+	bsr	ppu_sync
 	move.w	ppu_readbuf, d3
 	movem.l	d4/a0, -(sp)
 	bsr	ppu_vram_ptr		| a0 = byte at v (or 0 if CHR)
@@ -296,6 +309,7 @@ rt_read_2007:
 | Register writes take the value in d3.
 	.globl	rt_write_2000, rt_write_2001, rt_write_2003, rt_write_2005, rt_write_2006, rt_write_2007
 rt_write_2000:
+	bsr	ppu_sync		| (the step may change)
 	move.b	d3, ppu_ctrl+1
 	rts
 rt_write_2001:
@@ -319,17 +333,67 @@ rt_write_2006:
 	move.b	d3, ppu_tmp		| high byte
 	move.w	#1, ppu_toggle
 	rts
-1:	move.b	d3, ppu_tmp+1
+1:	bsr	ppu_sync
+	move.b	d3, ppu_tmp+1
 	move.w	ppu_tmp, ppu_addr
 	andi.w	#0x3FFF, ppu_addr
 	clr.w	ppu_toggle
 	rts
+| Runs of nametable writes (the game clears and fills whole screens this
+| way) take the fast path: the cache says where the byte goes.
 rt_write_2007:
-	movem.l	a0, -(sp)
-	bsr.s	ppu_vram_ptr
+	subq.w	#1, ppu_wleft
+	bmi	9f
+	move.l	a0, -(sp)
+	movea.l	ppu_wptr, a0
 	move.b	d3, (a0)
-	bsr.s	ppu_increment
-	movem.l	(sp)+, a0
+	adda.w	ppu_wstep, a0
+	move.l	a0, ppu_wptr
+	movea.l	(sp)+, a0
+	rts
+9:	bsr	ppu_sync		| v up to date, the cache empty
+	movem.l	d4-d5/a0, -(sp)
+	move.w	ppu_addr, d4
+	cmpi.w	#0x2000, d4
+	bcs.s	8f
+	cmpi.w	#0x3F00, d4
+	bcc.s	8f
+	bsr	ppu_vram_ptr		| a nametable: fill the cache
+	move.l	a0, ppu_wptr
+	move.l	a0, ppu_wbase
+	move.w	d4, d5			| the end of this 1 KB (or $3F00)
+	ori.w	#0x03FF, d5
+	addq.w	#1, d5
+	cmpi.w	#0x3F00, d5
+	bls.s	1f
+	move.w	#0x3F00, d5
+1:	sub.w	d4, d5			| bytes left in it
+	moveq	#1, d4
+	btst	#2, ppu_ctrl+1
+	beq.s	2f
+	moveq	#32, d4
+	addi.w	#31, d5
+	lsr.w	#5, d5
+2:	move.w	d4, ppu_wstep
+	move.w	d5, ppu_wleft
+	movem.l	(sp)+, d4-d5/a0
+	bra	rt_write_2007
+8:	bsr	ppu_vram_ptr		| CHR or the palette: one at a time
+	move.b	d3, (a0)
+	bsr	ppu_increment
+	movem.l	(sp)+, d4-d5/a0
+	rts
+
+| v brought up to date with the writes the cache took; the cache emptied.
+ppu_sync:
+	move.l	d4, -(sp)
+	move.l	ppu_wptr, d4
+	sub.l	ppu_wbase, d4
+	add.w	d4, ppu_addr
+	andi.w	#0x3FFF, ppu_addr
+	move.l	ppu_wptr, ppu_wbase
+	clr.w	ppu_wleft
+	move.l	(sp)+, d4
 	rts
 
 ppu_increment:
@@ -429,6 +493,7 @@ rt_write_mmc3_8001:
 2:	movem.l	(sp)+, d4/a0
 	rts
 rt_write_mmc3_A000:
+	bsr	ppu_sync		| (the mapping changes)
 	moveq	#1, d4
 	and.b	d3, d4
 	move.w	d4, mmc3_mirror
