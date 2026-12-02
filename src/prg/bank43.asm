@@ -101,7 +101,7 @@ loc_43_A0B5:
 	JMP sub_43_A9F9
 loc_43_A0D8:
 	LDA $0443,X
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_43_A0DE:
 	.word loc_43_A028
 	.word loc_43_A892
@@ -223,7 +223,7 @@ loc_43_A236:
 loc_43_A237:
 	JMP sub_43_A9F9
 	.byte $BD, $A4, $06
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_43_A240:
 	.word loc_43_A244
 	.word loc_43_A28F
@@ -297,11 +297,11 @@ loc_43_A29A:
 	EOR #$01
 	STA $057E
 	LDA #$D1
-	STA $67
+	STA FarCall_Target
 	LDA #$AC
-	STA $68
+	STA FarCall_Target+1
 	LDA #$08
-	JSR sub_63_FE74
+	JSR FarCall_MapA000
 	LDA $EF
 	EOR #$40
 	STA $EF
@@ -309,11 +309,11 @@ loc_43_A2E5:
 	LDA $90
 	STA $00
 	LDA #$AE
-	STA $67
+	STA FarCall_Target
 	LDA #$BE
-	STA $68
+	STA FarCall_Target+1
 	LDA #$08
-	JSR sub_63_FE74
+	JSR FarCall_MapA000
 	LDA $03D6
 	BNE loc_43_A321
 	LDA #$00
@@ -455,7 +455,7 @@ loc_43_A406:
 	JMP sub_43_A9F9
 loc_43_A409:
 	LDA #$1B
-	STA $071E
+	STA CHRBank_Regs+5
 	LDA $CE
 	BNE loc_43_A465
 	LDA $058D,X
@@ -600,7 +600,7 @@ dat_43_A521:
 	.byte $10, $20
 loc_43_A523:
 	LDA #$36
-	STA $071D
+	STA CHRBank_Regs+4
 	LDA $CE
 	BNE loc_43_A53D
 	JSR sub_43_A509
@@ -887,7 +887,7 @@ dat_43_A75C:
 	.byte $00, $04, $08, $0C, $10, $14, $18, $1C, $20, $24
 loc_43_A766:
 	LDA #$4F
-	STA $071E
+	STA CHRBank_Regs+5
 	LDA $CE
 	BEQ loc_43_A772
 	JMP loc_43_A834
@@ -1338,7 +1338,7 @@ dat_43_AB07:
 	.byte $89, $8D, $8B, $8F
 loc_43_AB0B:
 	LDA #$4E
-	STA $071D
+	STA CHRBank_Regs+4
 	LDA $CE
 	BEQ loc_43_AB17
 	JMP sub_43_A932
@@ -1480,7 +1480,7 @@ loc_43_AC1D:
 	LSR A
 	LSR A
 	PHP
-	LDA $071D
+	LDA CHRBank_Regs+4
 	CMP #$F9
 	BNE loc_43_AC42
 	PLP
@@ -1938,7 +1938,7 @@ loc_43_AFE5:
 	RTS
 	.byte $AD, $D2, $03, $F0, $04, $CE, $D2, $03, $60, $A5, $CE, $D0, $F2, $A5, $1E, $C9
 	.byte $04, $F0, $EC, $BD, $8D, $05, $D0, $66, $BD, $AD, $05
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_43_B006:
 	.word loc_43_B038
 	.word loc_43_B038
@@ -2047,7 +2047,7 @@ loc_43_B08C:
 	.byte $05, $07, $99, $A4, $06, $BD, $A4, $06, $29, $0F, $C9, $0F, $F0, $0D, $AA, $BD
 	.byte $8D, $05, $38, $E9, $10, $9D, $8D, $05, $4C, $35, $B2, $A6, $CD, $A9, $EE, $9D
 	.byte $A4, $06, $68, $A8, $60, $20, $D8, $B2, $A5, $CE, $D0, $42, $BD, $9C, $06
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_43_B262:
 	.word loc_43_B268
 	.word loc_43_B29F

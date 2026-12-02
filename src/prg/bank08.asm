@@ -29,11 +29,11 @@ dat_08_A071:
 	.byte $4F, $50, $4F, $4F, $4F
 sub_08_A086:
 	LDA #$49
-	STA $67
+	STA FarCall_Target
 	LDA #$C4
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1E
-	JMP sub_63_FE95
+	JMP FarCall_MapC000
 sub_08_A093:
 	LDA #$04
 	LDY $0556
@@ -41,7 +41,7 @@ sub_08_A093:
 	BNE loc_08_A09E
 	LDA #$3C
 loc_08_A09E:
-	STA $071C
+	STA CHRBank_Regs+3
 	LDY $070A
 	DEY
 	STY $0556
@@ -105,11 +105,11 @@ loc_08_A10C:
 	ORA $04BD
 	BNE loc_08_A13C
 	LDA #$05
-	STA $67
+	STA FarCall_Target
 	LDA #$CE
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1E
-	JSR sub_63_FE95
+	JSR FarCall_MapC000
 loc_08_A13C:
 	JMP loc_08_A14E
 loc_08_A13F:
@@ -160,11 +160,11 @@ loc_08_A194:
 	RTS
 sub_08_A195:
 	LDA #$6D
-	STA $67
+	STA FarCall_Target
 	LDA #$C3
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1D
-	JMP sub_63_FE95
+	JMP FarCall_MapC000
 sub_08_A1A2:
 	LDA #$1D
 	JSR sub_08_A1B9
@@ -178,28 +178,28 @@ loc_08_A1B2:
 	LDA #$00
 	JMP sub_08_A1B9
 sub_08_A1B9:
-	STA $071F
-	JMP sub_63_FFD9
+	STA Page_C000
+	JMP MapPage_C000
 sub_08_A1BF:
 	LDA $EB
 	BEQ loc_08_A1C4
 	RTS
 loc_08_A1C4:
 	LDA #$71
-	STA $67
+	STA FarCall_Target
 	LDA #$C5
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1E
-	JMP sub_63_FE95
+	JMP FarCall_MapC000
 sub_08_A1D1:
 	LDA $0555
 	BEQ loc_08_A1E5
 	LDA #$F3
-	STA $67
+	STA FarCall_Target
 	LDA #$C5
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1E
-	JSR sub_63_FE95
+	JSR FarCall_MapC000
 	PLA
 	PLA
 loc_08_A1E5:
@@ -303,7 +303,7 @@ loc_08_A2A9:
 	LDA #$00
 	STA $ED
 	JSR sub_00_DC58
-	LDX $0726
+	LDX Player_Current
 	LDA $0734,X
 	BNE loc_08_A2BE
 	LDA #$04
@@ -371,11 +371,11 @@ loc_08_A327:
 	JSR sub_08_BC15
 	JSR sub_08_A355
 	LDA #$86
-	STA $67
+	STA FarCall_Target
 	LDA #$D5
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1D
-	JSR sub_63_FE95
+	JSR FarCall_MapC000
 	LDA #$00
 	STA $0405
 	RTS
@@ -383,28 +383,28 @@ sub_08_A355:
 	LDA $7C20
 	BEQ loc_08_A367
 	LDA #$CE
-	STA $67
+	STA FarCall_Target
 	LDA #$D4
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1D
-	JMP sub_63_FE95
+	JMP FarCall_MapC000
 loc_08_A367:
 	STA $7C1F
 	RTS
 sub_08_A36B:
 	LDA #$EA
-	STA $67
+	STA FarCall_Target
 	LDA #$D4
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1D
-	JMP sub_63_FE95
+	JMP FarCall_MapC000
 sub_08_A378:
 	LDA #$F1
-	STA $67
+	STA FarCall_Target
 	LDA #$C3
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1E
-	JMP sub_63_FE95
+	JMP FarCall_MapC000
 dat_08_A385:
 	.byte $FF, $00, $02, $00, $FF, $00, $02, $00, $FF, $00, $02, $00, $FF, $00, $02, $00
 	.byte $FF, $00, $02, $00, $FF, $00, $02, $00, $FF, $00, $02, $00, $FF, $00, $02, $00
@@ -864,16 +864,16 @@ loc_08_A74E:
 	LDA $0160
 	CMP #$80
 	BNE loc_08_A77D
-	LDY $0726
+	LDY Player_Current
 	LDA a:$00F7,Y
 	AND #$20
 	BEQ loc_08_A77D
 	LDA #$95
-	STA $67
+	STA FarCall_Target
 	LDA #$CD
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1E
-	JSR sub_63_FE95
+	JSR FarCall_MapC000
 loc_08_A77D:
 	JMP ($0000)
 dat_08_A780:
@@ -1971,11 +1971,11 @@ loc_08_B1A9:
 	BNE loc_08_B1C4
 	PHA
 	LDA #$E5
-	STA $67
+	STA FarCall_Target
 	LDA #$C1
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1E
-	JSR sub_63_FE95
+	JSR FarCall_MapC000
 	PLA
 loc_08_B1C4:
 	LDY $09
@@ -2162,11 +2162,11 @@ loc_08_B2F5:
 	LDA $CF
 	BMI loc_08_B2D0
 	LDA #$61
-	STA $67
+	STA FarCall_Target
 	LDA #$C6
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1E
-	JSR sub_63_FE95
+	JSR FarCall_MapC000
 	BNE loc_08_B2D0
 	RTS
 loc_08_B309:
@@ -2395,11 +2395,11 @@ loc_08_B4CC:
 	RTS
 sub_08_B4CF:
 	LDA #$D7
-	STA $67
+	STA FarCall_Target
 	LDA #$CD
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1E
-	JMP sub_63_FE95
+	JMP FarCall_MapC000
 dat_08_B4DC:
 	.byte $00, $00, $00, $01, $02, $03, $0C, $0D, $0E, $0F, $01, $02, $03, $04, $05, $04
 	.byte $00, $06, $01, $02, $03, $04, $05, $08, $09, $07, $0A, $04, $09, $00, $00, $0B
@@ -3749,11 +3749,11 @@ loc_08_BE7F:
 	RTS
 sub_08_BE85:
 	LDA #$E0
-	STA $67
+	STA FarCall_Target
 	LDA #$C4
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1E
-	JMP sub_63_FE95
+	JMP FarCall_MapC000
 sub_08_BE92:
 	STA $055A
 	LDA $0C

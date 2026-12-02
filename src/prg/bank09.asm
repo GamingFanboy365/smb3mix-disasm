@@ -46,7 +46,7 @@ loc_09_A10D:
 	TAX
 	RTS
 sub_09_A12C:
-	LDX $0726
+	LDX Player_Current
 	LDA $F5,X
 	AND #$10
 	BEQ loc_09_A169
@@ -57,7 +57,7 @@ sub_09_A12C:
 	STA $76
 	BNE loc_09_A159
 	LDA #$07
-	STA $071E
+	STA CHRBank_Regs+5
 	LDA #$02
 	STA $04F7
 	LDX #$0E
@@ -88,7 +88,7 @@ loc_09_A171:
 	JMP sub_62_8DD6
 loc_09_A17A:
 	LDA a:$0075
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_09_A180:
 	.word loc_09_A190
 	.byte $56, $A2
@@ -112,7 +112,7 @@ loc_09_A194:
 	LDA dat_09_A184,Y
 	STA $699C
 	TYA
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_09_A1B9:
 	.word loc_09_A1D1
 	.word loc_09_A1D1
@@ -187,7 +187,7 @@ loc_09_A23B:
 	BPL loc_09_A23B
 	RTS
 	.byte $20, $18, $A0, $AD, $78, $04
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_09_A25F:
 	.word loc_09_A277
 	.word loc_09_A277
@@ -378,7 +378,7 @@ loc_09_A3DC:
 	JMP sub_09_A96E
 loc_09_A3E4:
 	LDA $6802,X
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_09_A3EA:
 	.word loc_09_A3F8
 	.word loc_09_A443
@@ -1147,8 +1147,8 @@ loc_09_A9CE:
 	ORA #$40
 	STA $0226,Y
 loc_09_A9E5:
-	LDX $0726
-	LDA $0727,X
+	LDX Player_Current
+	LDA Player_Character,X
 	CMP #$02
 	BNE loc_09_A9FF
 	LDA $0221,Y
@@ -1418,7 +1418,7 @@ loc_09_ABEF:
 	ADC $68CC
 	TAY
 	LDA dat_09_AB1F,Y
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_09_AC0F:
 	.word sub_09_AC3D
 	.word loc_09_AC31
@@ -1522,7 +1522,7 @@ loc_09_ACD4:
 loc_09_ACDC:
 	LDA $6804,X
 	BEQ loc_09_ACCB
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_09_ACE4:
 	.word loc_09_ACCB
 	.word loc_09_ACEC
@@ -1564,7 +1564,7 @@ loc_09_AD25:
 loc_09_AD31:
 	STA $6964,X
 	LDA $68BD,X
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_09_AD3A:
 	.word loc_09_AF6A
 	.word loc_09_AEB3
@@ -3026,7 +3026,7 @@ loc_09_B8BD:
 	DEC $79A4
 loc_09_B8C8:
 	LDA $799C
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_09_B8CE:
 	.word loc_09_BB5A
 	.word loc_09_BB5A

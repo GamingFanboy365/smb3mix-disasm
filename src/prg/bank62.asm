@@ -119,17 +119,17 @@ loc_62_840B:
 	JSR sub_63_FD5D
 	JSR sub_63_FD6F
 	LDA #$78
-	STA $0719
+	STA CHRBank_Regs
 	LDA #$7A
-	STA $071A
+	STA CHRBank_Regs+1
 	LDA #$20
-	STA $071B
+	STA CHRBank_Regs+2
 	LDA #$21
-	STA $071C
+	STA CHRBank_Regs+3
 	LDA #$04
-	STA $071D
+	STA CHRBank_Regs+4
 	LDA #$7F
-	STA $071E
+	STA CHRBank_Regs+5
 	JSR sub_62_8F10
 	LDA #$20
 	STA $0100
@@ -140,10 +140,10 @@ loc_62_840B:
 	JSR sub_24_A5D4
 loc_62_8460:
 	LDA #$0A
-	STA $071F
+	STA Page_C000
 	LDA #$0B
-	STA $0720
-	JSR sub_63_FFC7
+	STA Page_A000
+	JSR MapPage_Both
 	JSR sub_11_A2A9
 	LDA #$00
 	STA $072B
@@ -180,33 +180,33 @@ loc_62_848A:
 	LDA #$C0
 	STA $0100
 	LDA #$14
-	STA $0719
+	STA CHRBank_Regs
 	LDA #$16
-	STA $071A
+	STA CHRBank_Regs+1
 	LDX #$F1
-	STX $071B
-	LDX $0726
-	LDA $0727,X
+	STX CHRBank_Regs+2
+	LDX Player_Current
+	LDA Player_Character,X
 	CLC
 	ADC #$F2
 	TAX
-	STX $071C
+	STX CHRBank_Regs+3
 	LDA #$94
 	LDX $7DD8
 	BNE loc_62_84EE
 	LDX $0729
 loc_62_84EE:
 	LDA #$94
-	STA $071D
+	STA CHRBank_Regs+4
 	LDA #$95
 	LDX $0729
 	CPX #$08
 	BNE loc_62_84FE
 	LDA #$91
 loc_62_84FE:
-	STA $071E
+	STA CHRBank_Regs+5
 	JSR sub_62_9362
-	LDX $0726
+	LDX Player_Current
 	LDA #$0C
 	CPX #$00
 	BEQ loc_62_8510
@@ -235,7 +235,7 @@ loc_62_8523:
 	STA $7F,X
 	DEX
 	BPL loc_62_8523
-	LDX $0726
+	LDX Player_Current
 	LDA $7981,X
 	STA $0729
 	LDA #$00
@@ -251,7 +251,7 @@ loc_62_8553:
 	JSR sub_63_FD6F
 	LDA #$01
 	STA MMC3_MIRRORING
-	LDX $0726
+	LDX Player_Current
 	LDA $0742,X
 	STA $03DA
 	LDY #$00
@@ -269,27 +269,27 @@ loc_62_857A:
 	JSR sub_62_9362
 	JSR sub_10_D122
 	LDA #$0C
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	LDA #$78
-	STA $67
+	STA FarCall_Target
 	LDA #$B7
-	STA $68
+	STA FarCall_Target+1
 	LDA #$0B
-	JSR sub_63_FE74
+	JSR FarCall_MapA000
 	JSR sub_10_D692
 	JSR sub_12_A457
 	JSR sub_62_93C4
 	LDA $05D2
 	BNE loc_62_85B3
-	LDX $0726
+	LDX Player_Current
 	LDA $7998,X
 	STA $7D,X
 loc_62_85B3:
 	LDA #$28
 	STA PPUCTRL
 	STA $FF
-	LDY $0726
+	LDY Player_Current
 	LDA $0722,Y
 	STA $E9
 	LDA $0724,Y
@@ -328,9 +328,9 @@ loc_62_860A:
 	BNE loc_62_8619
 	LDA #$2B
 	JSR sub_62_9374
-	JSR sub_63_FFCA
+	JSR MapPage_A000
 loc_62_8619:
-	LDY $0726
+	LDY Player_Current
 	LDA $0722,Y
 	STA $FD
 	STA $E9
@@ -366,16 +366,16 @@ loc_62_8664:
 	LDA $05D2
 	BNE loc_62_86AE
 	LDA #$0B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_10_C393
 	LDX #$0E
 	LDA $FD
 	BEQ loc_62_867C
 	LDX #$11
 loc_62_867C:
-	LDY $0726
-	LDA $0727,Y
+	LDY Player_Current
+	LDA Player_Character,Y
 	STA $00
 	TXA
 	CLC
@@ -405,28 +405,28 @@ loc_62_86AE:
 	LDA #$C0
 	STA $0100
 	LDA #$0B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_11_B6D2
 	LDA #$00
 	STA $7955
 	LDA #$1B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_27_B810
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_26_AB9C
 	LDA #$0B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 loc_62_86EA:
 	JSR sub_62_9539
 	JSR sub_63_FD4A
 	LDA #$0B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_11_B6D2
 	LDA $03CD
 	BNE loc_62_8705
@@ -434,25 +434,25 @@ loc_62_86EA:
 	BEQ loc_62_871E
 loc_62_8705:
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_26_A070
 	LDA #$0B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_10_CE86
 	JMP loc_62_86EA
 loc_62_871E:
 	LDA #$0B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_10_C491
 	LDA $072B
 	CMP #$02
 	BCC loc_62_873B
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_26_B448
 loc_62_873B:
 	LDY $072B
@@ -467,13 +467,13 @@ loc_62_874A:
 	BEQ loc_62_875A
 	CPY #$0F
 	BCC loc_62_86EA
-	LDX $0726
+	LDX Player_Current
 	LDA $073C,X
 	BEQ loc_62_87CC
 loc_62_875A:
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_26_ABF2
 	JSR sub_62_9539
 	LDA #$00
@@ -488,7 +488,7 @@ loc_62_875A:
 loc_62_877D:
 	JMP loc_62_8553
 loc_62_8780:
-	LDX $0726
+	LDX Player_Current
 	LDA $FD
 	STA $0722,X
 	LDA $12
@@ -505,13 +505,13 @@ loc_62_8780:
 	STA $073C,X
 loc_62_87A7:
 	INX
-	STX $0726
+	STX Player_Current
 	CPX $072C
 	BNE loc_62_87B5
 	LDA #$00
-	STA $0726
+	STA Player_Current
 loc_62_87B5:
-	LDA $0726
+	LDA Player_Current
 	TAX
 	LDA $0734,X
 	BMI loc_62_87A7
@@ -522,7 +522,7 @@ loc_62_87B5:
 	JMP loc_62_848A
 loc_62_87CC:
 	JSR sub_62_9539
-	LDX $0726
+	LDX Player_Current
 	LDA $FD
 	STA $0722,X
 	LDA $12
@@ -689,10 +689,10 @@ loc_62_891E:
 	LDA $0787
 	BNE loc_62_8933
 	LDA #$16
-	STA $071F
+	STA Page_C000
 	LDA #$0C
-	STA $0720
-	JSR sub_63_FFC7
+	STA Page_A000
+	JSR MapPage_Both
 	JSR sub_12_B05A
 loc_62_8933:
 	LDA $0729
@@ -700,7 +700,7 @@ loc_62_8933:
 	BNE loc_62_894E
 	LDA #$80
 	STA $04F4
-	LDX $0726
+	LDX Player_Current
 	LDA $03DB
 	STA $0729
 	STA $7981,X
@@ -732,10 +732,10 @@ loc_62_896E:
 	BEQ loc_62_89F9
 	LDY $070A
 	LDA dat_62_83B0,Y
-	STA $071F
+	STA Page_C000
 	LDA dat_62_83C4,Y
-	STA $0720
-	JSR sub_63_FFC7
+	STA Page_A000
+	JSR MapPage_Both
 	LDA $1E
 	CMP #$04
 	BNE loc_62_89CC
@@ -773,7 +773,7 @@ loc_62_89CC:
 	JSR sub_62_98CA
 	JSR sub_63_FD4A
 	JSR sub_62_93C4
-	LDX $0726
+	LDX Player_Current
 	LDA dat_62_8A1F,X
 	TAX
 	LDA $03C7
@@ -794,13 +794,13 @@ loc_62_89F9:
 	JSR sub_63_FD4A
 	LDY $06D8
 	LDA dat_62_95B6,Y
-	STA $0719
+	STA CHRBank_Regs
 	LDA dat_62_95D2,Y
 	LDX $055D
 	BEQ loc_62_8A12
 	LDA #$3E
 loc_62_8A12:
-	STA $071A
+	STA CHRBank_Regs+1
 	LDA $070A
 	CMP #$10
 	BEQ loc_62_8A21
@@ -809,13 +809,13 @@ dat_62_8A1F:
 	.byte $00, $0A
 loc_62_8A21:
 	LDY #$20
-	STY $071B
+	STY CHRBank_Regs+2
 	INY
-	STY $071C
+	STY CHRBank_Regs+3
 	INY
-	STY $071D
+	STY CHRBank_Regs+4
 	INY
-	STY $071E
+	STY CHRBank_Regs+5
 	LDA #$00
 	STA MMC3_MIRRORING
 	JSR $D630
@@ -840,12 +840,12 @@ loc_62_8A21:
 	STA $FC
 	STA $7955
 	LDA #$1B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_27_B810
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_26_AB9C
 	LDA #$02
 	STA $03D8
@@ -863,14 +863,14 @@ loc_62_8A9E:
 	JMP loc_62_8B30
 loc_62_8AA5:
 	LDY #$28
-	STY $071B
+	STY CHRBank_Regs+2
 	INY
-	STY $071C
+	STY CHRBank_Regs+3
 	INY
 	INY
-	STY $071E
+	STY CHRBank_Regs+5
 	LDA #$5A
-	STA $071D
+	STA CHRBank_Regs+4
 	LDA #$0E
 	STA $0428
 	LDA #$20
@@ -899,12 +899,12 @@ loc_62_8AC9:
 	STA $FC
 	STA $7955
 	LDA #$1B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_27_B810
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_26_AB9C
 loc_62_8B10:
 	JSR sub_62_9539
@@ -915,8 +915,8 @@ loc_62_8B10:
 	LDA #$80
 	STA $04F4
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_26_ABF2
 	JMP loc_62_8EBF
 loc_62_8B30:
@@ -944,8 +944,8 @@ loc_62_8B53:
 	BNE loc_62_8B77
 	JSR sub_62_9374
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_63_FCB1
 	JSR sub_26_B448
 	JSR sub_26_B079
@@ -958,17 +958,17 @@ loc_62_8B77:
 	CMP #$13
 	BEQ loc_62_8BD1
 	LDA #$06
-	STA $071F
+	STA Page_C000
 	LDA $0787
 	BPL loc_62_8B95
 	LDA #$19
-	STA $071F
+	STA Page_C000
 loc_62_8B95:
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFC7
+	STA Page_A000
+	JSR MapPage_Both
 	JSR sub_26_B4FD
-	LDX $0726
+	LDX Player_Current
 	LDA $073A
 	BNE loc_62_8BD1
 	LDA $05D2
@@ -989,7 +989,7 @@ loc_62_8BB5:
 	STA $05D2
 	STA $03C7
 loc_62_8BD1:
-	LDX $0726
+	LDX Player_Current
 	LDA $073A
 	BEQ loc_62_8BDC
 	JMP loc_62_8F2A
@@ -998,28 +998,28 @@ loc_62_8BDC:
 	STA $0101
 	STA $7955
 	LDA #$1B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_27_B810
 	LDA $070A
 	CMP #$13
 	BNE loc_62_8BFE
 	LDA #$16
-	STA $071F
-	JSR sub_63_FFC7
+	STA Page_C000
+	JSR MapPage_Both
 loc_62_8BFE:
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_26_AB9C
 	LDY $070A
 	LDA dat_62_83C4,Y
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	LDY $070A
 	LDA dat_62_83C4,Y
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	LDA #$00
 	STA $20
 	LDX #$C0
@@ -1053,7 +1053,7 @@ loc_62_8C52:
 	STA $05E8
 	LDA #$2B
 	STA $070B
-	STA $071D
+	STA CHRBank_Regs+4
 	LDA #$35
 	STA $070C
 	LDA #$A0
@@ -1096,8 +1096,8 @@ loc_62_8CB2:
 	LDA $0680
 	BNE loc_62_8CE3
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_26_ABF2
 	LDA #$00
 	STA PPUMASK
@@ -1111,8 +1111,8 @@ loc_62_8CE3:
 	STA $070D
 	STA $070F
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_26_ABF2
 	LDA #$18
 	STA $16
@@ -1206,7 +1206,7 @@ loc_62_8D9F:
 	BNE loc_62_8DCC
 	LDA $F1
 	BNE loc_62_8DE3
-	LDX $0726
+	LDX Player_Current
 	LDA $F5,X
 	AND #$10
 	BEQ loc_62_8DE3
@@ -1216,7 +1216,7 @@ loc_62_8D9F:
 	STA $0376
 	LDA #$00
 	STA $03FD
-	LDX $0726
+	LDX Player_Current
 	LDA $F5,X
 	AND #$EF
 	STA $F5,X
@@ -1227,11 +1227,11 @@ loc_62_8DCC:
 	JMP loc_62_8D83
 sub_62_8DD6:
 	LDA #$37
-	STA $67
+	STA FarCall_Target
 	LDA #$CC
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1E
-	JMP sub_63_FE95
+	JMP FarCall_MapC000
 loc_62_8DE3:
 	LDA $F1
 	BNE loc_62_8DEA
@@ -1240,58 +1240,58 @@ loc_62_8DEA:
 	LDA $03C7
 	BEQ loc_62_8E05
 	LDA #$1B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_27_B810
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JMP loc_26_A83A
 loc_62_8E05:
 	JSR sub_62_9A27
 	LDA #$00
-	STA $071F
+	STA Page_C000
 	LDA #$00
 	STA $077A
 	STA $0779
 	LDA #$08
-	STA $0720
-	JSR sub_63_FFC7
+	STA Page_A000
+	JSR MapPage_Both
 	JSR sub_08_A093
 	LDA $F1
 	CMP #$03
 	BEQ loc_62_8E4F
 	LDA #$00
-	STA $071F
-	JSR sub_63_FFC7
+	STA Page_C000
+	JSR MapPage_Both
 	JSR sub_00_CA18
 	LDY #$07
-	STY $0720
-	JSR sub_63_FFCA
+	STY Page_A000
+	JSR MapPage_A000
 	JSR sub_07_A71F
 	JSR sub_07_A2AC
 	LDA $0576
 	BEQ loc_62_8E4F
 	LDA #$09
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_09_B8A6
 loc_62_8E4F:
 	LDA $14
 	BEQ loc_62_8E60
-	LDX $0726
+	LDX Player_Current
 	LDA $ED
 	STA $0742,X
 	LDA #$00
 	STA $07AF
 loc_62_8E60:
 	LDA #$1D
-	STA $071F
-	JSR sub_63_FFD9
+	STA Page_C000
+	JSR MapPage_C000
 	JSR sub_29_CE69
 	LDA #$00
-	STA $071F
-	JSR sub_63_FFD9
+	STA Page_C000
+	JSR MapPage_C000
 	LDA $0379
 	BNE loc_62_8E9E
 	LDA $03B1
@@ -1301,8 +1301,8 @@ loc_62_8E60:
 	LDA $5E
 	BNE loc_62_8E9E
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	LDA $03CD
 	BNE loc_62_8E9B
 	JSR sub_26_B448
@@ -1318,12 +1318,12 @@ loc_62_8EA3:
 	STA $0377
 	LDA $14
 	BEQ loc_62_8F27
-	LDX $0726
+	LDX Player_Current
 	LDA #$01
 	STA $0744,X
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_26_ABF2
 loc_62_8EBF:
 	LDA #$18
@@ -1337,7 +1337,7 @@ loc_62_8EC6:
 loc_62_8ED0:
 	LDA #$01
 	STA MMC3_MIRRORING
-	LDX $0726
+	LDX Player_Current
 	LDA $073A
 	BEQ loc_62_8EE8
 	LDA $0713
@@ -1363,10 +1363,10 @@ loc_62_8EE8:
 	JMP $B24E
 sub_62_8F10:
 	LDA #$19
-	STA $071F
+	STA Page_C000
 	LDA #$18
-	STA $0720
-	JMP sub_63_FFC7
+	STA Page_A000
+	JMP MapPage_Both
 loc_62_8F1D:
 	LDA #$28
 	STA $FF
@@ -1383,34 +1383,34 @@ loc_62_8F2A:
 	STA $072A
 	STA $14
 	LDA #$0A
-	STA $071F
-	JSR sub_63_FFD9
+	STA Page_C000
+	JSR MapPage_C000
 	LDA #$0B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_62_9067
 	JSR sub_11_B4D8
 	LDA #$1B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_27_A980
 	LDA #$EF
 	STA $FC
 	LDA #$00
 	STA $7955
 	LDA #$1B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_27_B810
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_26_AB9C
 	LDA #$5E
-	STA $071A
+	STA CHRBank_Regs+1
 	LDA #$1B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 loc_62_8F88:
 	JSR sub_62_9539
 	JSR sub_27_A000
@@ -1426,7 +1426,7 @@ loc_62_8F9D:
 	STA $0713
 	DEX
 	BPL loc_62_8F9D
-	LDX $0726
+	LDX Player_Current
 	LDA #$0C
 	CPX #$00
 	BEQ loc_62_8FB2
@@ -1447,7 +1447,7 @@ loc_62_8FB5:
 	LDA $0729
 	CMP #$09
 	BEQ loc_62_8FD9
-	LDX $0726
+	LDX Player_Current
 	INC $0729
 	INC $7981,X
 	JMP loc_62_8460
@@ -1456,7 +1456,7 @@ loc_62_8FD9:
 	STA $0100
 	LDA #$00
 	STA $0101
-	LDX $0726
+	LDX Player_Current
 	LDA #$0C
 	CPX #$00
 	BEQ loc_62_8FEF
@@ -1482,7 +1482,7 @@ loc_62_9006:
 	LDA $070A
 	CMP #$10
 	BCS loc_62_9057
-	LDX $0726
+	LDX Player_Current
 	LDA $7983,X
 	STA $7970
 	LDA $7985,X
@@ -1502,7 +1502,7 @@ loc_62_9006:
 	JMP loc_62_9057
 loc_62_904A:
 	LDY #$0B
-	LDX $0726
+	LDX Player_Current
 	LDA $0785
 	BNE loc_62_9057
 	DEC $0734,X
@@ -1527,7 +1527,7 @@ loc_62_906B:
 	STA $7D,X
 	DEX
 	BPL loc_62_906B
-	LDX $0726
+	LDX Player_Current
 	LDA $7981,X
 	STA $0729
 	RTS
@@ -1541,25 +1541,25 @@ loc_62_90A2:
 	STA PPUCTRL
 	STA $FF
 	LDA #$14
-	STA $0719
+	STA CHRBank_Regs
 	LDA #$16
-	STA $071A
+	STA CHRBank_Regs+1
 	LDX #$20
-	STX $071B
+	STX CHRBank_Regs+2
 	INX
-	STX $071C
+	STX CHRBank_Regs+3
 	INX
-	STX $071D
+	STX CHRBank_Regs+4
 	INX
-	STX $071E
+	STX CHRBank_Regs+5
 	JSR sub_62_9362
 	JSR sub_62_9067
 	JSR $D122
 	LDA #$0C
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_12_A457
-	LDX $0726
+	LDX Player_Current
 	LDA $7998,X
 	STA $7D,X
 	LDA #$28
@@ -1569,14 +1569,14 @@ loc_62_90A2:
 	LDA $0729
 	CMP #$07
 	BNE loc_62_9103
-	LDX $0726
+	LDX Player_Current
 	LDA $77,X
 	CMP #$02
 	BNE loc_62_9103
 	INY
 loc_62_9103:
 	STY $0598
-	LDY $0726
+	LDY Player_Current
 	LDA $0722,Y
 	STA $E9
 	LDA $0724,Y
@@ -1588,8 +1588,8 @@ loc_62_9103:
 	LDA #$02
 	JSR sub_62_9374
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_63_FCB1
 	JSR sub_26_B448
 	JSR sub_26_B079
@@ -1601,7 +1601,7 @@ loc_62_9103:
 	BEQ loc_62_9146
 	JSR $C469
 loc_62_9146:
-	LDY $0726
+	LDY Player_Current
 	LDA $0722,Y
 	STA $FD
 	STA $E9
@@ -1617,8 +1617,8 @@ loc_62_9158:
 	LDA $072A
 	BNE loc_62_9189
 	LDA #$0B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR $C393
 	LDX #$12
 	LDA $FD
@@ -1636,16 +1636,16 @@ loc_62_9189:
 	LDA #$C0
 	STA $0100
 	LDA #$1B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_27_B810
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_26_AB9C
 	LDA #$0B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 loc_62_91B0:
 	JSR sub_62_9539
 	JSR sub_63_FD4A
@@ -1662,8 +1662,8 @@ loc_62_91CB:
 	LDA #$80
 	STA $04F4
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_26_ABF2
 	LDA $072A
 	CMP #$09
@@ -1672,7 +1672,7 @@ loc_62_91CB:
 loc_62_91E5:
 	LDA #$00
 	STA $072A
-	LDX $0726
+	LDX Player_Current
 	LDA $7C41
 	AND #$08
 	BNE loc_62_9223
@@ -1709,13 +1709,13 @@ sub_62_923F:
 	LDA $055D
 	BEQ loc_62_9254
 	LDA #$3E
-	STA $071A
+	STA CHRBank_Regs+1
 loc_62_9251:
 	JMP loc_62_9280
 loc_62_9254:
 	CPY #$0A
 	BNE loc_62_9272
-	LDY $071A
+	LDY CHRBank_Regs+1
 	CPY #$6A
 	BEQ loc_62_9280
 	LDA $15
@@ -1727,7 +1727,7 @@ loc_62_9254:
 	BNE loc_62_926D
 	LDY #$50
 loc_62_926D:
-	STY $071A
+	STY CHRBank_Regs+1
 	BNE loc_62_9280
 loc_62_9272:
 	LDA $15
@@ -1737,41 +1737,41 @@ loc_62_9272:
 	LSR A
 	TAX
 	LDA dat_62_83D8,X
-	STA $071A
+	STA CHRBank_Regs+1
 loc_62_9280:
 	RTS
 loc_62_9281:
 	LDA #$0E
-	STA $071F
-	JSR sub_63_FFC7
+	STA Page_C000
+	JSR MapPage_Both
 	JSR sub_62_996E
 	LDA #$C0
 	STA $0100
 	LDA #$80
 	STA $0101
 	LDY #$04
-	STY $071B
+	STY CHRBank_Regs+2
 	INY
-	STY $071C
+	STY CHRBank_Regs+3
 	INY
-	STY $071D
+	STY CHRBank_Regs+4
 	INY
-	STY $071E
+	STY CHRBank_Regs+5
 	LDA #$70
 	STA $04EB
 	LDA #$1B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_27_B810
 	LDA #$00
 	STA $7955
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_26_AB9C
 	LDA #$09
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 loc_62_92CF:
 	JSR sub_62_9539
 	LDA $04E6
@@ -1788,8 +1788,8 @@ loc_62_92E6:
 	LDA a:$0014
 	BEQ loc_62_92CF
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_26_ABF2
 	LDA #$80
 	STA $04F4
@@ -1827,10 +1827,10 @@ loc_62_9343:
 sub_62_9362:
 	LDY $070A
 	LDA dat_62_83B0,Y
-	STA $071F
+	STA Page_C000
 	LDA dat_62_83C4,Y
-	STA $0720
-	JMP sub_63_FFC7
+	STA Page_A000
+	JMP MapPage_Both
 sub_62_9374:
 	PHA
 	ASL A
@@ -1840,8 +1840,8 @@ sub_62_9374:
 	LDA dat_62_803F,Y
 	STA $6A
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_26_B291
 	PLA
 	BNE loc_62_9395
@@ -1917,7 +1917,7 @@ sub_62_94BC:
 	PHA
 	LDA #$00
 	STA $0F
-	LDY $0726
+	LDY Player_Current
 	CPY #$00
 	BEQ loc_62_94D5
 loc_62_94CB:
@@ -2007,9 +2007,9 @@ sub_62_9539:
 	LDA #$01
 	STA $1C
 	LDA #$00
-	STA $10
+	STA Frame_SyncFlag
 loc_62_954F:
-	LDA $10
+	LDA Frame_SyncFlag
 	BPL loc_62_954F
 	LDA #$00
 	STA $1C
@@ -2072,15 +2072,15 @@ dat_62_9625:
 sub_62_9627:
 	LDY $070A
 	LDA dat_62_83C4,Y
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	LDY #$04
 	LDA ($61),Y
 	AND #$0F
 	TAY
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	TYA
 	RTS
 loc_62_9644:
@@ -2433,21 +2433,21 @@ dat_62_98A3:
 	.byte $C0, $00, $C0, $00, $C0, $00, $C0
 sub_62_98CA:
 	LDA $070A
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_62_98D0:
 	.byte $00, $00, $08, $A4, $08, $A4, $08, $A4, $08, $A4, $08, $A4, $08, $A4, $08, $A4
 	.byte $4B, $A4, $0A, $A4, $08, $A4, $08, $A4, $08, $A4, $19, $A4, $08, $A4, $08, $A4
 	.byte $00, $C4, $00, $C4, $08, $C4, $00, $C4
 sub_62_98F8:
 	LDA $070A
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_62_98FE:
 	.byte $0D, $AF, $21, $A4, $76, $A4, $2D, $A4, $49, $A4, $34, $A5, $64, $A4, $21, $A4
 	.byte $64, $A4, $3D, $A4, $21, $A4, $32, $A4, $49, $A4, $32, $A4, $2D, $A4, $E3, $A4
 	.byte $85, $C4, $85, $C4, $2C, $C4, $85, $C4
 sub_62_9926:
 	LDA $070A
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_62_992C:
 	.byte $0D, $AF, $A4, $A4, $15, $A5, $EE, $A4, $DE, $A4, $BB, $A5, $FB, $A4, $BA, $A4
 	.byte $FB, $A4, $D2, $A4, $B4, $A4, $B9, $A4, $DE, $A4, $B9, $A4, $EE, $A4, $6A, $A5
@@ -2470,12 +2470,12 @@ sub_62_996E:
 loc_62_9979:
 	LDY $070A
 	LDA dat_62_995A,Y
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_62_9A89
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_26_B2DA
 	LDX $5B
 	LDA $5C,X
@@ -2516,12 +2516,12 @@ loc_62_99C4:
 loc_62_99DA:
 	LDY $070A
 	LDA dat_62_995A,Y
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_62_9A74
 	LDA #$1A
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_26_B38D
 	JSR sub_26_B38D
 	LDA $FC
@@ -2597,8 +2597,8 @@ loc_62_9A66:
 sub_62_9A74:
 	LDY $070A
 	LDA dat_62_995A,Y
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_62_9BC8
 	JSR sub_62_9BF3
 loc_62_9A86:
@@ -2607,8 +2607,8 @@ loc_62_9A86:
 sub_62_9A89:
 	LDY $070A
 	LDA dat_62_995A,Y
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	LDX $5B
 	LDA $5C,X
 	AND #$08
@@ -3161,17 +3161,17 @@ sub_62_9E66:
 	RTS
 sub_62_9E7B:
 	LDA #$0A
-	STA $071F
+	STA Page_C000
 	LDA #$0C
-	STA $0720
-	JSR sub_63_FFC7
+	STA Page_A000
+	JSR MapPage_Both
 	JSR $D76A
 	JSR $D814
 	LDA #$19
-	STA $071F
+	STA Page_C000
 	LDA #$18
-	STA $0720
-	JSR sub_63_FFC7
+	STA Page_A000
+	JSR MapPage_Both
 	RTS
 dat_62_9E9C:
 	.byte $00
@@ -3201,22 +3201,22 @@ sub_62_9EB1:
 sub_62_9EBF:
 	TXA
 	PHA
-	LDA $0720
+	LDA Page_A000
 	PHA
-	LDA $071F
+	LDA Page_C000
 	PHA
 	LDA #$0A
-	STA $071F
+	STA Page_C000
 	LDA #$0C
-	STA $0720
-	JSR sub_63_FFC7
+	STA Page_A000
+	JSR MapPage_Both
 	JSR sub_10_D732
 	JSR sub_10_D7CF
 	PLA
-	STA $071F
+	STA Page_C000
 	PLA
-	STA $0720
-	JSR sub_63_FFC7
+	STA Page_A000
+	JSR MapPage_Both
 	PLA
 	TAX
 	RTS
@@ -3338,23 +3338,23 @@ sub_62_9F38:
 	STA ($00),Y
 	RTS
 sub_62_9FD5:
-	LDA $071F
+	LDA Page_C000
 	PHA
-	LDA $0720
+	LDA Page_A000
 	PHA
 	LDA #$00
-	STA $071F
-	JSR sub_63_FFC7
+	STA Page_C000
+	JSR MapPage_Both
 	JSR $CA18
 	LDA #$2B
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	JSR sub_43_A019
 	PLA
-	STA $0720
+	STA Page_A000
 	PLA
-	STA $071F
-	JMP sub_63_FFC7
+	STA Page_C000
+	JMP MapPage_Both
 	.byte $FF
 dat_62_9FFF:
 	.byte $FF

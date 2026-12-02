@@ -21,15 +21,15 @@ real name, which is what a port needs. The numbers below are measured by the
 tracer each time the source is regenerated (`tools/build.py --regen`).
 
 <!-- progress:start (written by tools/disasm.py; do not edit by hand) -->
-**Overall: 40.3%** (70% weight on mapped bytes, 30% on named labels)
+**Overall: 40.4%** (70% weight on mapped bytes, 30% on named labels)
 
 | Measure | Done | Of | % |
 |---|---:|---:|---:|
 | PRG bytes mapped (code, typed data, free space) | 301,953 | 524,288 | 57.6% |
 | ...of which traced code | 102,281 | | |
 | ...of which free space ($FF fill) | 198,148 | | |
-| Labels with real names | 3 | 7,217 | 0.0% |
-| RAM addresses named | 0 | | |
+| Labels with real names | 11 | 7,217 | 0.2% |
+| RAM addresses named | 8 | | |
 
 Mapped bytes by bank:
 

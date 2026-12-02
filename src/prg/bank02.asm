@@ -67,7 +67,7 @@ dat_02_A32F:
 	.byte $A5, $90, $18, $69, $08, $90, $02, $F6, $76, $29, $E0, $95, $91, $B5, $91, $8D
 	.byte $2E, $05, $B5, $76, $8D, $2B, $05, $B5, $88, $8D, $31, $05, $B5, $A3, $8D, $34
 	.byte $05, $A9, $21, $8D, $28, $05, $BD, $6F, $06
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_02_A38B:
 	.word loc_02_A393
 	.word loc_02_A396
@@ -230,7 +230,7 @@ loc_02_A4C4:
 	.byte $A9, $09, $95, $7F, $B5, $7F, $8D, $29, $07, $AD, $28, $7C, $D0, $14, $A9, $1E
 	.byte $8D, $28, $7C, $A9, $90, $8D, $F2, $04, $A9, $08, $8D, $F3, $04, $A5, $0E, $8D
 	.byte $EF, $04, $8A, $48, $98, $48, $A9, $2B, $85, $67, $A9, $B0, $85, $68, $A9, $1A
-	JSR sub_63_FE74
+	JSR FarCall_MapA000
 	PLA
 	TAY
 	PLA
@@ -431,7 +431,7 @@ loc_02_A4C4:
 	.byte $A6, $CD, $4C, $D7, $B1, $B5, $76, $F0, $04, $A0, $03, $D0, $0A, $B4, $88, $F0
 	.byte $06, $AD, $1E, $00, $F0, $01, $C8, $94, $9A, $A9, $12, $85, $67, $A9, $C3, $85
 	.byte $68, $A9, $1E
-	JSR sub_63_FE95
+	JSR FarCall_MapC000
 	LDA #$01
 	STA $88,X
 	STA $05D3
@@ -455,7 +455,7 @@ loc_02_A4C4:
 	.byte $D0, $0A, $A5, $18, $29, $F3, $F0, $04, $A9, $40, $85, $18, $20, $E6, $D7, $B5
 	.byte $9A, $38, $E9, $01, $C9, $02, $B0, $10, $BC, $85, $05, $B9, $02, $02, $29, $FC
 	.byte $09, $01, $99, $02, $02, $99, $06, $02, $60, $B5, $7F
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_02_B2B0:
 	.word loc_02_B2F3
 	.word loc_02_B305
@@ -474,7 +474,7 @@ loc_02_B2F3:
 	LDA #$81
 	STA $05D3
 	LDA #$5E
-	STA $071A
+	STA CHRBank_Regs+1
 	INC $7F,X
 	RTS
 loc_02_B305:
@@ -627,11 +627,11 @@ loc_02_B570:
 	RTS
 loc_02_B571:
 	LDA #$1F
-	STA $67
+	STA FarCall_Target
 	LDA #$C3
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1E
-	JMP sub_63_FE95
+	JMP FarCall_MapC000
 	.byte $20, $57, $D7, $A5, $02, $29, $BF, $85, $02, $A5, $15, $4A, $08, $90, $04, $98
 	.byte $69, $0B, $A8, $20, $95, $D8, $A5, $06, $28, $B0, $02, $69, $0C, $A8, $E8, $E8
 	.byte $E8, $A9, $18, $18, $65, $01, $85, $01, $06, $07, $06, $07, $06, $07, $20, $95
@@ -728,7 +728,7 @@ loc_02_B571:
 	.byte $00, $95, $91, $B9, $76, $00, $95, $76, $B9, $A3, $00, $95, $A3, $B9, $88, $00
 	.byte $95, $88, $A9, $0A, $8D, $56, $79, $A6, $CD, $4C, $FB, $D5, $01, $02, $03, $04
 	.byte $00, $01, $02, $03, $B5, $D9
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_02_BB77:
 	.word loc_02_BB87
 	.byte $00, $00, $00, $00, $00, $00, $DB, $BB, $4D, $BC, $00, $00, $7D, $BC
@@ -784,7 +784,7 @@ loc_02_BBD2:
 	.byte $C9, $10, $D0, $03, $20, $73, $BC, $60, $A9, $07, $95, $D9, $A9, $80, $9D, $08
 	.byte $05, $60, $20, $6D, $BD, $20, $A7, $BC, $A0, $00, $BD, $08, $05, $D0, $16, $A9
 	.byte $12, $85, $67, $A9, $C3, $85, $68, $A9, $1E
-	JSR sub_63_FE95
+	JSR FarCall_MapC000
 	LDA #$00
 	STA $0713
 	INC a:$0014

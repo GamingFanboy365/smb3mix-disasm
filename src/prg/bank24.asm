@@ -41,9 +41,9 @@ loc_24_A04A:
 	JMP loc_24_A38E
 sub_24_A04D:
 	LDA #$5E
-	STA $071A
+	STA CHRBank_Regs+1
 	LDA $7F
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_24_A057:
 	.word loc_24_A0A7
 	.word loc_24_A20A
@@ -222,7 +222,7 @@ dat_24_A38B:
 	.byte $00, $06, $0C
 loc_24_A38E:
 	LDA #$2A
-	STA $071D
+	STA CHRBank_Regs+4
 	LDY #$17
 loc_24_A395:
 	LDA dat_24_A361,Y
@@ -243,7 +243,7 @@ loc_24_A3A6:
 	BPL loc_24_A3A6
 	LDY $0729
 	LDA dat_24_A274,Y
-	STA $071E
+	STA CHRBank_Regs+5
 	LDA $0774
 	STA $00
 	LDA dat_24_A27B,Y
@@ -369,7 +369,7 @@ sub_24_A493:
 	STA $064F
 loc_24_A4A3:
 	LDA $0729
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_24_A4A9:
 	.word sub_24_A512
 	.word loc_24_A4E0
@@ -457,9 +457,9 @@ sub_24_A537:
 	LDA #$01
 	STA $1C
 	LDA #$00
-	STA $10
+	STA Frame_SyncFlag
 loc_24_A54D:
-	LDA $10
+	LDA Frame_SyncFlag
 	BPL loc_24_A54D
 	LDA #$00
 	STA $1C
@@ -613,7 +613,7 @@ sub_24_A66D:
 	STA $AA
 	STA $AB
 	LDA $A4
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_24_A678:
 	.word loc_24_A697
 	.word loc_24_A6D0
@@ -718,13 +718,13 @@ loc_24_A72D:
 	STA $16
 	JSR sub_24_B41E
 	LDA #$00
-	STA $0719
+	STA CHRBank_Regs
 	LDA #$02
-	STA $071A
+	STA CHRBank_Regs+1
 	LDA #$4A
 	STA $AD
 	LDA #$00
-	STA $0727
+	STA Player_Character
 	STA $072C
 	STA $AC
 	LDA #$01
@@ -918,7 +918,7 @@ loc_24_A8D3:
 loc_24_A8D4:
 	JSR sub_24_A88A
 	LDA a:$00A6
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_24_A8DD:
 	.word loc_24_A909
 	.word loc_24_A913
@@ -1305,7 +1305,7 @@ loc_24_ABB7:
 	INC $072C
 	LDA #$01
 	STA $0728
-	LDA $0727
+	LDA Player_Character
 	CMP #$01
 	BNE loc_24_ABD2
 	DEC $0728
@@ -1331,7 +1331,7 @@ loc_24_ABD8:
 loc_24_ABF2:
 	LDA $F5,X
 	BPL loc_24_AC0B
-	LDA $0727,X
+	LDA Player_Character,X
 	TAX
 	LDA #$A1
 	STA $84,X
@@ -1348,7 +1348,7 @@ loc_24_AC0B:
 	LDA dat_24_ACA0,X
 	STA $02
 	LDX $00
-	LDA $0727,X
+	LDA Player_Character,X
 	CLC
 	ADC $02
 	STA $01
@@ -1358,7 +1358,7 @@ loc_24_AC0B:
 	TXA
 	EOR #$01
 	TAX
-	LDA $0727,X
+	LDA Player_Character,X
 	PHA
 	TXA
 	EOR #$01
@@ -1372,7 +1372,7 @@ loc_24_AC0B:
 	JSR sub_24_AC90
 loc_24_AC40:
 	LDA $01
-	STA $0727,X
+	STA Player_Character,X
 	LDA #$10
 	STA $04F2
 loc_24_AC4A:
@@ -1391,7 +1391,7 @@ loc_24_AC4A:
 	STA $0202,Y
 	STA $0206,Y
 	LDX $00
-	LDA $0727,X
+	LDA Player_Character,X
 	TAX
 	LDA dat_24_A7F1,X
 	STA $0203,Y
@@ -1511,7 +1511,7 @@ sub_24_AD6B:
 	CLC
 	ADC $00
 loc_24_AD82:
-	STA $071B,X
+	STA CHRBank_Regs+2,X
 	LDA #$00
 	STA $0B
 	LDA $99,X
@@ -1769,7 +1769,7 @@ loc_24_B256:
 	LDA dat_24_AEEC,Y
 	AND #$7F
 	STA $070A
-	LDX $0726
+	LDX Player_Current
 	LDA dat_62_8A1F,X
 	TAX
 	LDA #$80
@@ -1829,11 +1829,11 @@ loc_24_B2CD:
 loc_24_B300:
 	INC $0787
 	LDA #$F2
-	STA $67
+	STA FarCall_Target
 	LDA #$AB
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1A
-	JSR sub_63_FE74
+	JSR FarCall_MapA000
 	JSR sub_62_9539
 	LDA $0787
 	CMP #$09
@@ -2030,7 +2030,7 @@ dat_24_B491:
 	.byte $02, $A9, $00, $8D, $02, $02, $A9, $08, $8D, $03, $02, $A5, $18, $29, $0C, $F0
 	.byte $16, $4A, $4A, $4A, $A8, $A5, $B1, $18, $79, $7D, $B4, $10, $02, $A9, $00, $C9
 	.byte $07, $90, $02, $A9, $06, $85, $B1, $20, $93, $B5, $A5, $B1
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_24_B520:
 	.word loc_24_B5EB
 	.word loc_24_B786
@@ -2090,7 +2090,7 @@ sub_24_B567:
 	RTS
 	.byte $82, $86, $8B, $90, $94, $98, $9C, $00, $A5, $15, $29, $07, $A8, $A9, $20, $85
 	.byte $09, $B9, $8B, $B5, $85, $0A, $98
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_24_B5A5:
 	.word loc_24_B5C0
 	.word loc_24_B5C6
@@ -2387,7 +2387,7 @@ loc_24_B7B4:
 	AND #$10
 	BEQ loc_24_B7E0
 	LDX #$00
-	STX $0726
+	STX Player_Current
 	LDA #$01
 	STA $073A
 	STA $072C
@@ -2412,7 +2412,7 @@ loc_24_B7E1:
 	BEQ loc_24_B801
 	JSR sub_62_9E7B
 	LDX #$00
-	STX $0726
+	STX Player_Current
 	LDA #$01
 	STA $072C
 	LDA #$07
@@ -2428,7 +2428,7 @@ loc_24_B802:
 	BEQ loc_24_B825
 	JSR sub_62_9E7B
 	LDX #$00
-	STX $0726
+	STX Player_Current
 	LDA #$01
 	STA $072C
 	LDA #$09
@@ -2470,7 +2470,7 @@ loc_24_B84B:
 	STA $66
 	LDA #$0A
 	STA $070A
-	LDX $0726
+	LDX Player_Current
 	LDA dat_62_8A1F,X
 	TAX
 	LDA #$80
@@ -2613,11 +2613,11 @@ sub_24_B9A1:
 	LDX #$00
 	STA $0657,X
 	LDA #$5E
-	STA $67
+	STA FarCall_Target
 	LDA #$D6
-	STA $68
+	STA FarCall_Target+1
 	LDA #$00
-	JSR sub_63_FE95
+	JSR FarCall_MapC000
 	LDA #$02
 	STA $0647,X
 	RTS
@@ -2628,7 +2628,7 @@ loc_24_B9B9:
 	LDA #$80
 	STA $05D3
 	LDA #$92
-	STA $071A
+	STA CHRBank_Regs+1
 	LDA $05F7
 	BNE loc_24_B9E5
 	LDA a:$00F5

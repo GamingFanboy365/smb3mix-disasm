@@ -12,7 +12,7 @@ loc_27_A008:
 	JMP loc_27_A00E
 loc_27_A00E:
 	LDA $072A
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_27_A014:
 	.word loc_27_A01C
 	.word loc_27_A043
@@ -28,7 +28,7 @@ loc_27_A025:
 	DEY
 	BNE loc_27_A025
 	LDA #$92
-	STA $071A
+	STA CHRBank_Regs+1
 	LDA #$1E
 	STA $0711
 	INC $072A
@@ -53,11 +53,11 @@ loc_27_A050:
 	LDA #$80
 	STA $04F4
 	LDA #$F2
-	STA $67
+	STA FarCall_Target
 	LDA #$AB
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1A
-	JSR sub_63_FE74
+	JSR FarCall_MapA000
 	INC $072A
 	JMP loc_27_A0A7
 loc_27_A073:
@@ -77,7 +77,7 @@ loc_27_A09F:
 	BNE loc_27_A0D2
 loc_27_A0A7:
 	LDA #$5E
-	STA $071A
+	STA CHRBank_Regs+1
 	LDY #$1F
 loc_27_A0AE:
 	LDA dat_27_A074,Y
@@ -105,9 +105,9 @@ dat_27_A0D8:
 	.byte $40, $88, $91, $01, $30, $88, $93, $01, $38, $88, $95, $01, $40
 loc_27_A0F5:
 	LDA #$05
-	STA $071C
+	STA CHRBank_Regs+3
 	LDA #$7F
-	STA $071D
+	STA CHRBank_Regs+4
 	LDA #$00
 	STA $00
 	LDA $0729
@@ -141,27 +141,27 @@ loc_27_A139:
 	LDA $18
 	BPL loc_27_A182
 	LDA #$D3
-	STA $67
+	STA FarCall_Target
 	LDA #$D4
-	STA $68
+	STA FarCall_Target+1
 	LDA #$0A
-	JSR sub_63_FE95
+	JSR FarCall_MapC000
 	LDY $0787
 	BEQ loc_27_A17B
 	LDA #$80
 	STA $04F4
 	LDA #$F2
-	STA $67
+	STA FarCall_Target
 	LDA #$AB
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1A
-	JSR sub_63_FE74
+	JSR FarCall_MapA000
 	LDA #$40
-	STA $67
+	STA FarCall_Target
 	LDA #$D8
-	STA $68
+	STA FarCall_Target+1
 	LDA #$0C
-	JSR sub_63_FE74
+	JSR FarCall_MapA000
 	LDA #$01
 	STA $7DD8
 	JSR sub_62_9F38
@@ -360,11 +360,11 @@ loc_27_A98E:
 	TXA
 	PHA
 	LDA #$32
-	STA $67
+	STA FarCall_Target
 	LDA #$D7
-	STA $68
+	STA FarCall_Target+1
 	LDA #$0C
-	JSR sub_63_FE74
+	JSR FarCall_MapA000
 	PLA
 	TAX
 	LDA $7C1B
@@ -826,8 +826,8 @@ loc_27_B882:
 	LDA $070A
 	CMP #$13
 	BNE loc_27_B8C3
-	LDY $0726
-	LDA $0727,Y
+	LDY Player_Current
+	LDA Player_Character,Y
 	ASL A
 	ASL A
 	ASL A
@@ -844,8 +844,8 @@ loc_27_B8B4:
 loc_27_B8C3:
 	CMP #$12
 	BNE loc_27_B8D6
-	LDX $0726
-	LDA $0727,X
+	LDX Player_Current
+	LDA Player_Character,X
 	TAX
 	LDA dat_27_B7DD,X
 	STA $7C54
@@ -853,7 +853,7 @@ loc_27_B8C3:
 loc_27_B8D6:
 	CMP #$10
 	BCS loc_27_B910
-	LDX $0726
+	LDX Player_Current
 	LDY #$08
 	LDA $0742,X
 loc_27_B8E2:
@@ -875,7 +875,7 @@ loc_27_B8EC:
 	STA $7C54
 	CMP #$16
 	BNE loc_27_B910
-	LDA $0727,X
+	LDA Player_Character,X
 	TAX
 	LDA dat_27_B7DD,X
 	STA $7C54

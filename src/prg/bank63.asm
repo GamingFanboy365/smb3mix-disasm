@@ -1066,8 +1066,8 @@ loc_63_F4E1:
 	STA OAMADDR
 	LDA #$02
 	STA OAMDMA
-	JSR sub_63_FFB5
-	LDA $10
+	JSR SetCHRBanks
+	LDA Frame_SyncFlag
 	BNE loc_63_F51B
 	LDA #$47
 	STA MMC3_BANK_SELECT
@@ -1116,7 +1116,7 @@ loc_63_F559:
 	BEQ loc_63_F565
 	JSR sub_62_982F
 	JSR sub_63_FEC9
-	DEC $10
+	DEC Frame_SyncFlag
 loc_63_F565:
 	LDA #$47
 	STA MMC3_BANK_SELECT
@@ -1125,7 +1125,7 @@ loc_63_F565:
 	JSR sub_28_A000
 	JSR sub_63_FC68
 	INC $15
-	LDA $0721
+	LDA MMC3_SelectShadow
 	STA MMC3_BANK_SELECT
 	PLA
 	STA $02
@@ -1141,8 +1141,8 @@ loc_63_F565:
 	PLP
 	RTI
 	.byte $A9, $00, $8D, $01, $20, $8D, $03, $20, $A9, $02, $8D, $14, $40
-	JSR sub_63_FFB5
-	LDA $10
+	JSR SetCHRBanks
+	LDA Frame_SyncFlag
 	BNE loc_63_F5C7
 	LDA #$47
 	STA MMC3_BANK_SELECT
@@ -1191,7 +1191,7 @@ loc_63_F604:
 	STA OAMADDR
 	LDA #$02
 	STA OAMDMA
-	JSR sub_63_FFB5
+	JSR SetCHRBanks
 	LDA $20
 	BEQ loc_63_F625
 	CMP #$01
@@ -1232,11 +1232,11 @@ loc_63_F660:
 	STA MMC3_IRQ_RELOAD
 	STA MMC3_IRQ_ENABLE
 	CLI
-	DEC $10
+	DEC Frame_SyncFlag
 	JMP loc_63_F565
 	.byte $A9, $00, $8D, $01, $20, $8D, $03, $20, $A9, $02, $8D, $14, $40
-	JSR sub_63_FFB5
-	LDA $10
+	JSR SetCHRBanks
+	LDA Frame_SyncFlag
 	BNE loc_63_F6B0
 	LDA #$47
 	STA MMC3_BANK_SELECT
@@ -1302,8 +1302,8 @@ loc_63_F70F:
 	STA OAMADDR
 	LDA #$02
 	STA OAMDMA
-	JSR sub_63_FFB5
-	LDA $10
+	JSR SetCHRBanks
+	LDA Frame_SyncFlag
 	BNE loc_63_F740
 	LDA #$47
 	STA MMC3_BANK_SELECT
@@ -1343,7 +1343,7 @@ loc_63_F740:
 	BEQ loc_63_F77E
 	JSR sub_62_982F
 	JSR sub_63_FEC9
-	DEC $10
+	DEC Frame_SyncFlag
 loc_63_F77E:
 	JMP loc_63_F565
 IRQ:
@@ -1483,7 +1483,7 @@ loc_63_F892:
 loc_63_F8A6:
 	STA MMC3_IRQ_DISABLE
 loc_63_F8A9:
-	LDA $0721
+	LDA MMC3_SelectShadow
 	STA MMC3_BANK_SELECT
 	PLA
 	STA DMC_FREQ
@@ -1628,11 +1628,11 @@ loc_63_F966:
 sub_63_FC68:
 	LDA #$46
 	STA MMC3_BANK_SELECT
-	LDA $071F
+	LDA Page_C000
 	STA MMC3_BANK_DATA
 	LDA #$47
 	STA MMC3_BANK_SELECT
-	LDA $0720
+	LDA Page_A000
 	STA MMC3_BANK_DATA
 	RTS
 dat_63_FC7F:
@@ -1859,7 +1859,8 @@ sub_63_FE47:
 	JMP loc_63_FE26
 loc_63_FE5E:
 	RTS
-sub_63_FE5F:
+; A = index; JSR here is followed by a table of code addresses. Jumps to entry A (the return address is discarded).
+JumpTable_Dispatch:
 	ASL A
 	TAY
 	PLA
@@ -1873,44 +1874,46 @@ sub_63_FE5F:
 	LDA ($00),Y
 	STA $03
 	JMP ($0002)
-sub_63_FE74:
+; A = bank: maps it at $A000, calls the routine at (FarCall_Target), then maps back the bank that was there. Flags from the routine are kept.
+FarCall_MapA000:
 	STA $1B
-	LDA $0720
+	LDA Page_A000
 	PHA
 	LDA $1B
-	STA $0720
-	JSR sub_63_FFCA
-	JSR sub_63_FEB6
+	STA Page_A000
+	JSR MapPage_A000
+	JSR FarCall_Jump
 	PHP
 	PLA
 	STA $11
 	PLA
-	STA $0720
-	JSR sub_63_FFCA
+	STA Page_A000
+	JSR MapPage_A000
 	LDA $11
 	PHA
 	PLP
 	RTS
-sub_63_FE95:
+; A = bank: as FarCall_MapA000, with the bank mapped at $C000.
+FarCall_MapC000:
 	STA $1B
-	LDA $071F
+	LDA Page_C000
 	PHA
 	LDA $1B
-	STA $071F
-	JSR sub_63_FFD9
-	JSR sub_63_FEB6
+	STA Page_C000
+	JSR MapPage_C000
+	JSR FarCall_Jump
 	PHP
 	PLA
 	STA $11
 	PLA
-	STA $071F
-	JSR sub_63_FFD9
+	STA Page_C000
+	JSR MapPage_C000
 	LDA $11
 	PHA
 	PLP
 	RTS
-sub_63_FEB6:
-	JMP ($0067)
+FarCall_Jump:
+	JMP (FarCall_Target)
 dat_63_FEB9:
 	.byte $00, $01, $02, $00, $04, $05, $06, $04, $08, $09, $0A, $08, $00, $01, $02, $00
 sub_63_FEC9:
@@ -1942,7 +1945,7 @@ loc_63_FECE:
 	STA $17
 	DEY
 	BPL loc_63_FECB
-	LDY $0726
+	LDY Player_Current
 	BEQ loc_63_FF1C
 	LDA $F7
 	AND #$30
@@ -2028,39 +2031,43 @@ loc_63_FF88:
 	LDY #$07
 	JSR sub_62_9522
 	LDA #$19
-	STA $071F
+	STA Page_C000
 	LDA #$18
-	STA $0720
-	JSR sub_63_FFC7
+	STA Page_A000
+	JSR MapPage_Both
 	NOP
 	NOP
 	NOP
 	JMP loc_62_83F6
-sub_63_FFB5:
+; Writes the six CHR bank numbers in CHRBank_Regs to MMC3 registers 0-5.
+SetCHRBanks:
 	LDY #$05
 loc_63_FFB7:
 	TYA
 	ORA #$40
 	STA MMC3_BANK_SELECT
-	LDA $0719,Y
+	LDA CHRBank_Regs,Y
 	STA MMC3_BANK_DATA
 	DEY
 	BPL loc_63_FFB7
 	RTS
-sub_63_FFC7:
-	JSR sub_63_FFD9
-sub_63_FFCA:
+; Maps the banks in Page_C000 and Page_A000.
+MapPage_Both:
+	JSR MapPage_C000
+; Maps the bank in Page_A000 at $A000.
+MapPage_A000:
 	LDA #$47
-	STA $0721
+	STA MMC3_SelectShadow
 	STA MMC3_BANK_SELECT
-	LDA $0720
+	LDA Page_A000
 	STA MMC3_BANK_DATA
 	RTS
-sub_63_FFD9:
+; Maps the bank in Page_C000 at $C000.
+MapPage_C000:
 	LDA #$46
-	STA $0721
+	STA MMC3_SelectShadow
 	STA MMC3_BANK_SELECT
-	LDA $071F
+	LDA Page_C000
 	STA MMC3_BANK_DATA
 	RTS
 	.res 18, $FF

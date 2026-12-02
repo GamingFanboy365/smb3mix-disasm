@@ -133,7 +133,7 @@ sub_11_A2A9:
 	LDA $7974
 	BNE loc_11_A2C7
 	LDY $0729
-	LDX $0726
+	LDX Player_Current
 	JSR sub_11_A2E0
 	LDX #$FF
 	BNE loc_11_A2D4
@@ -192,17 +192,17 @@ loc_11_A35E:
 	STA $0597
 	LDA $8B
 	AND #$7F
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_11_A36A:
 	.byte $00, $00, $80, $A3, $A3, $A3, $B6, $A3, $EC, $A3, $12, $A4, $75, $AC, $75, $AC
 	.byte $75, $AC, $75, $AC, $AC, $AC
 loc_11_A380:
 	LDA #$37
-	STA $67
+	STA FarCall_Target
 	LDA #$CC
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1E
-	JSR sub_63_FE95
+	JSR FarCall_MapC000
 	RTS
 sub_11_A38E:
 	LDA $89
@@ -219,7 +219,7 @@ loc_11_A3A0:
 	STY $16
 	RTS
 loc_11_A3A3:
-	LDX $0726
+	LDX Player_Current
 	LDA $75,X
 	SEC
 	SBC #$04
@@ -238,13 +238,13 @@ loc_11_A3B3:
 	.byte $07, $AC, $DB, $03, $AE, $26, $07, $B5, $75, $18, $69, $04, $95, $75, $D9, $D8
 	.byte $A3, $D0, $12, $A9, $00, $85, $8C, $A5, $8B, $10, $04, $E6, $8B, $D0, $06, $A9
 	.byte $00, $85, $89, $85, $8B, $4C, $86, $CE, $AD, $2E, $07
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_11_A444:
 	.word loc_11_A44A
 	.word loc_11_A465
 	.word loc_11_A477
 loc_11_A44A:
-	LDX $0726
+	LDX Player_Current
 	LDA $75,X
 	STA $797A
 	CLC
@@ -274,7 +274,7 @@ loc_11_A477:
 	BNE loc_11_A498
 	LDA #$10
 	STA $072B
-	LDX $0726
+	LDX Player_Current
 	LDA #$00
 	STA $073C,X
 	STA $072A
@@ -282,7 +282,7 @@ loc_11_A477:
 	RTS
 loc_11_A498:
 	JSR $CE86
-	LDX $0726
+	LDX Player_Current
 	LDA $75,X
 	CLC
 	ADC #$10
@@ -307,7 +307,7 @@ sub_11_A4B5:
 	LSR A
 	LSR A
 	TAY
-	LDX $0726
+	LDX Player_Current
 	LDA $86
 	CLC
 	ADC dat_11_A4B3,Y
@@ -509,7 +509,7 @@ dat_11_A981:
 	LDA $0786
 	AND #$30
 	STA $7C1B
-	LDY $0726
+	LDY Player_Current
 	LDX $79,Y
 	LDA a:$0075,Y
 	JSR sub_11_AB48
@@ -530,7 +530,7 @@ loc_11_AAC9:
 	LDA $7978
 	BNE loc_11_AAC0
 	LDY #$08
-	LDX $0726
+	LDX Player_Current
 loc_11_AAD3:
 	LDA $05B6,Y
 	BEQ loc_11_AAF1
@@ -691,7 +691,7 @@ loc_11_ABFF:
 	.byte $AD, $8B, $00, $D0, $4C, $AC, $D0, $D4, $B9, $4E, $7D, $29, $20, $D0, $3C, $AD
 	.byte $5F, $04, $48, $AD, $60, $04, $48, $AD, $D8, $7D, $F0, $27, $A9, $2E, $85, $67
 	.byte $A9, $D7, $85, $68, $A9, $0C
-	JSR sub_63_FE74
+	JSR FarCall_MapA000
 	LDA $7C1B
 	BEQ loc_11_AC61
 	LDA $045F
@@ -757,7 +757,7 @@ sub_11_AD13:
 	BEQ loc_11_AD12
 loc_11_AD22:
 	LDA $05B6,X
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_11_AD28:
 	.word loc_11_AD12
 	.word loc_11_AD12
@@ -1127,7 +1127,7 @@ loc_11_B01E:
 	LDX $0C
 	LDA $05B6,X
 	STA $07
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_11_B042:
 	.word loc_11_AD12
 	.word loc_11_B0DA
@@ -1308,7 +1308,7 @@ loc_11_B180:
 loc_11_B1D2:
 	JSR sub_11_B1F8
 	BCC loc_11_B1F7
-	LDX $0726
+	LDX Player_Current
 	LDA #$00
 	STA $073C,X
 	STA $072A
@@ -1335,7 +1335,7 @@ sub_11_B1FF:
 	BNE loc_11_B229
 	LDA $0710
 	BNE loc_11_B229
-	LDX $0726
+	LDX Player_Current
 	LDA $059B,Y
 	CMP $75,X
 	BNE loc_11_B229
@@ -1353,7 +1353,7 @@ loc_11_B229:
 	.byte $AE, $26, $07, $B5, $7D, $49, $03, $C9, $03, $D0, $02, $49, $0F, $95, $7D, $60
 sub_11_B23B:
 	LDA a:$008B
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_11_B241:
 	.word loc_11_B261
 	.word loc_11_A3A3
@@ -1382,7 +1382,7 @@ loc_11_B268:
 loc_11_B27C:
 	CPX #$01
 	BNE loc_11_B29B
-	LDX $0726
+	LDX Player_Current
 	LDA $79,X
 	CLC
 	ADC $FD
@@ -1399,7 +1399,7 @@ loc_11_B29B:
 	STA $B1
 	LDA #$5C
 	STA $B2
-	LDX $0726
+	LDX Player_Current
 	LDA $79,X
 	CLC
 	ADC $FD
@@ -1718,7 +1718,7 @@ loc_11_B4D2:
 	LDX $02
 	RTS
 sub_11_B4D8:
-	LDX $0726
+	LDX Player_Current
 	LDA $073C,X
 	BNE loc_11_B52C
 	JSR sub_10_D504
@@ -1809,7 +1809,7 @@ dat_11_B60B:
 sub_11_B612:
 	LDY $0598
 	BEQ loc_11_B61F
-	LDX $0726
+	LDX Player_Current
 	LDA $073C,X
 	BEQ loc_11_B620
 loc_11_B61F:
@@ -1830,7 +1830,7 @@ loc_11_B620:
 	LSR A
 	BCC sub_11_B612
 loc_11_B63F:
-	LDX $0726
+	LDX Player_Current
 	LDY #$00
 	LDA $7B,X
 	AND #$07
@@ -1850,7 +1850,7 @@ loc_11_B651:
 	JSR $D32D
 loc_11_B660:
 	LDY #$54
-	LDX $0726
+	LDX Player_Current
 	LDA $75,X
 	STA $00
 	LDA $79,X
@@ -1902,7 +1902,7 @@ sub_11_B6D2:
 loc_11_B6DD:
 	CPX #$07
 	BNE loc_11_B6EF
-	LDY $0726
+	LDY Player_Current
 	LDA a:$0077,Y
 	CMP #$03
 	BNE loc_11_B6EF
@@ -1926,7 +1926,7 @@ loc_11_B6EF:
 	STA $059A
 loc_11_B70C:
 	LDA dat_11_B6CE,Y
-	STA $0719
+	STA CHRBank_Regs
 	RTS
 sub_11_B713:
 	LDA $7DCE,X
@@ -1961,7 +1961,7 @@ loc_11_B73F:
 dat_11_B745:
 	.byte $00, $09
 sub_11_B747:
-	LDX $0726
+	LDX Player_Current
 	LDA $7981,X
 	STA $00
 	LDX $072C
@@ -1973,7 +1973,7 @@ sub_11_B747:
 	INX
 	CMP $7D4C,X
 	BEQ loc_11_B774
-	LDA $0726
+	LDA Player_Current
 	EOR #$01
 	TAX
 	LDA $7981,X

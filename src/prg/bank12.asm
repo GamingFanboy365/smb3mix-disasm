@@ -458,13 +458,13 @@ loc_12_B062:
 	STA $08
 	LDA dat_12_B384,Y
 	STA $09
-	LDX $0726
+	LDX Player_Current
 	LDY $77,X
 	LDA ($08),Y
 	TAY
 	LDA #$00
 	STA $0E
-	LDX $0726
+	LDX Player_Current
 loc_12_B0A8:
 	LDA ($00),Y
 	AND #$F0
@@ -515,7 +515,7 @@ loc_12_B0E3:
 	STA $03DB
 	RTS
 loc_12_B0F9:
-	LDX $0726
+	LDX Player_Current
 	LDA dat_62_8A1F,X
 	TAX
 	TYA
@@ -529,7 +529,7 @@ loc_12_B10C:
 	LDA $072C
 	CMP #$02
 	BCC loc_12_B140
-	LDA $0726
+	LDA Player_Current
 	EOR #$01
 	TAY
 	LDA dat_62_8A1F,Y
@@ -625,7 +625,7 @@ loc_12_B1B3:
 	STA $072A
 	RTS
 loc_12_B1B9:
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_12_B1BC:
 	.word loc_12_B22B
 	.word loc_12_B2E2
@@ -686,7 +686,7 @@ loc_12_B22B:
 	STA $04EB
 	RTS
 loc_12_B231:
-	LDY $0726
+	LDY Player_Current
 	LDA $0742,Y
 	ORA #$80
 	STA $7956
@@ -745,7 +745,7 @@ loc_12_B31B:
 	STA $070A
 	RTS
 loc_12_B33D:
-	LDY $0726
+	LDY Player_Current
 	LDA a:$0075,Y
 	STA $797B,Y
 	LDA a:$0077,Y

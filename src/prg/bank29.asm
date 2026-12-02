@@ -73,8 +73,8 @@ sub_29_C36D:
 	LDX $EE
 	LDA dat_29_C2E8,X
 	STA $00
-	LDY $0726
-	LDA $0727,Y
+	LDY Player_Current
+	LDA Player_Character,Y
 	TAY
 	LDA $ED
 	CLC
@@ -83,7 +83,7 @@ sub_29_C36D:
 	LDA dat_29_C355,Y
 	CLC
 	ADC $00
-	STA $071B
+	STA CHRBank_Regs+2
 	LDA $90
 	SEC
 	SBC $FD
@@ -521,8 +521,8 @@ loc_29_C706:
 	LDA dat_08_A023,X
 	STA $EE
 	JSR sub_29_C36D
-	LDY $0726
-	LDA $0727,Y
+	LDY Player_Current
+	LDA Player_Character,Y
 	TAY
 	LDA dat_29_C36A,Y
 	TAY
@@ -533,7 +533,7 @@ loc_29_C706:
 	CLC
 	ADC #$01
 loc_29_C728:
-	STA $071B
+	STA CHRBank_Regs+2
 	DEC $053F
 	RTS
 loc_29_C72F:
@@ -618,7 +618,7 @@ loc_29_C7A8:
 	DEC $8C
 loc_29_C7C1:
 	PLA
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_29_C7C5:
 	.word loc_29_C7CF
 	.word loc_29_C7D0
@@ -1222,7 +1222,7 @@ loc_29_CC1C:
 	INC $14
 	LDA #$01
 	STA $0713
-	LDX $0726
+	LDX Player_Current
 	LDA $0734,X
 	BNE loc_29_CC16
 	JSR sub_63_FD4A
@@ -1300,7 +1300,7 @@ loc_29_CCB8:
 	LDA $04E2
 	BNE loc_29_CCB8
 	JSR sub_63_FD4A
-	LDX $0726
+	LDX Player_Current
 	LDA #$05
 	STA $0734,X
 	LDA #$00
@@ -1319,7 +1319,7 @@ loc_29_CCE9:
 	LDA $072C
 	CMP #$01
 	BEQ loc_29_CCFD
-	LDA $0726
+	LDA Player_Current
 	EOR #$01
 	TAX
 	LDA $0734,X
@@ -1389,7 +1389,7 @@ loc_29_CD80:
 	LDA $0500
 	BEQ loc_29_CDBB
 	LDA #$32
-	STA $071B
+	STA CHRBank_Regs+2
 	LDX $0584
 	LDY #$06
 	LDA $F1
@@ -1594,7 +1594,7 @@ loc_29_CEEB:
 	JMP loc_29_D268
 sub_29_CF09:
 	LDA $055A
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_29_CF0F:
 	.word loc_29_D043
 	.word loc_29_CFEF

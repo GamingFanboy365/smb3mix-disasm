@@ -76,7 +76,7 @@ dat_04_A1B1 = * + 1
 	.byte $B6, $D5, $20, $BB, $A4, $A5, $CE, $D0, $EC, $20, $F1, $D1, $20, $DC, $D2, $B5
 	.byte $D9, $29, $04, $F0, $03, $20, $1B, $C5, $A5, $15, $29, $0F, $D0, $09, $20, $19
 	.byte $DF, $B9, $A0, $A3, $9D, $5F, $06, $B5, $9A, $29, $03
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_04_A3D1:
 	.word loc_04_A3D9
 	.word loc_04_A3EE
@@ -199,7 +199,7 @@ sub_04_A52E:
 	.byte $DE, $6F, $06, $FE, $6A, $07, $BD, $6A, $07, $29, $1F, $D0, $18, $BD, $7C, $07
 	.byte $29, $01, $D0, $11, $B5, $D9, $29, $04, $F0, $0B, $F6, $9A, $A9, $D8, $95, $D0
 	.byte $A9, $00, $95, $BE, $60, $B5, $7F, $29, $03
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_04_A6A5:
 	.word loc_04_A6AD
 	.word loc_04_A6C0
@@ -276,7 +276,7 @@ loc_04_A707:
 	.byte $06, $F0, $03, $DE, $6F, $06, $8A, $0A, $0A, $0A, $0A, $6D, $5B, $05, $29, $7F
 	.byte $D0, $12, $BD, $7C, $07, $29, $03, $F0, $0B, $F6, $9A, $A9, $A8, $95, $D0, $A9
 	.byte $00, $95, $BE, $60, $B5, $7F, $29, $03
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_04_A833:
 	.word loc_04_A83B
 	.word loc_04_A84E
@@ -408,7 +408,7 @@ dat_04_AC3B:
 	.byte $14, $EC, $20, $B6, $D5, $A5, $CE, $F0, $03, $4C, $E8, $AB, $AC, $A6, $07, $C8
 	.byte $C8, $B9, $72, $B0, $A0, $00, $35, $9A, $F0, $01, $C8, $98, $9D, $4F, $06, $20
 	.byte $E8, $AB, $20, $C3, $AB, $B5, $7F
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_04_AC65:
 	.word loc_04_AC6B
 	.word loc_04_ACB9
@@ -1234,7 +1234,7 @@ dat_04_B50E:
 	.byte $37, $06, $4C, $34, $B5, $AD, $5B, $05, $4A, $4A, $4A, $29, $01, $9D, $4F, $06
 	.byte $20, $A7, $B5, $20, $29, $D3, $A5, $CE, $D0, $5C, $FE, $4B, $04, $B5, $7F, $29
 	.byte $03
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_04_B542:
 	.word loc_04_B595
 	.word loc_04_B54A
@@ -1412,7 +1412,7 @@ dat_04_B7F2:
 	.byte $0C, $0A, $0A, $08, $20, $FF, $B9, $A5, $CE, $D0, $71, $20, $29, $D3, $20, $AE
 	.byte $D5, $20, $C7, $BB, $FE, $4B, $04, $F6, $7F, $B5, $7F, $4A, $4A, $4A, $29, $01
 	.byte $9D, $4F, $06, $B5, $9A
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_04_B81A:
 	.word loc_04_B820
 	.word loc_04_B86F
@@ -1862,7 +1862,7 @@ loc_04_BBC6:
 	.byte $30, $02, $A0, $C0, $C4, $01, $5D, $37, $06, $30, $04, $90, $04, $B0, $04, $90
 	.byte $02, $38, $60, $18, $60, $20, $6E, $BC, $4C, $4B, $AF, $BD, $47, $06, $C9, $02
 	.byte $D0, $0D, $BD, $57, $06, $38, $E9, $8A
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_04_BC12:
 	.word loc_04_B088
 	.word loc_04_AF74
@@ -1914,7 +1914,7 @@ loc_04_BC6D:
 	.byte $A0, $A3, $9D, $5F, $06, $B5, $D9, $29, $04, $F0, $03, $20, $1B, $C5, $B5, $D9
 	.byte $29, $08, $F0, $04, $A9, $00, $95, $D0, $20, $9F, $BC, $20, $B5, $D7, $4C, $DC
 	.byte $D2, $B5, $7F
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_04_BCA4:
 	.word loc_04_BCAA
 	.word loc_04_BCC5
@@ -1980,7 +1980,7 @@ loc_04_BD0E:
 	RTS
 	.byte $20, $90, $BD, $A5, $CE, $D0, $F8, $A5, $15, $29, $08, $4A, $4A, $4A, $9D, $4F
 	.byte $06, $B5, $7F
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_04_BD25:
 	.word loc_04_BD2D
 	.word loc_04_BD45

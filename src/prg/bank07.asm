@@ -362,18 +362,18 @@ sub_07_A2AC:
 	JSR sub_07_A60A
 	JSR sub_07_AA53
 	LDA #$19
-	STA $67
+	STA FarCall_Target
 	LDA #$A0
-	STA $68
+	STA FarCall_Target+1
 	LDA #$2B
-	JSR sub_63_FE74
+	JSR FarCall_MapA000
 	JSR sub_07_AAF3
 	LDA #$FC
-	STA $67
+	STA FarCall_Target
 	LDA #$B9
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1B
-	JSR sub_63_FE74
+	JSR FarCall_MapA000
 	LDA $ED
 	CMP #$06
 	BEQ loc_07_A2EF
@@ -984,7 +984,7 @@ loc_07_A76D:
 	LDA $04F2
 	ORA #$40
 	STA $04F2
-	LDX $0726
+	LDX Player_Current
 	LDA $0734,X
 	BMI loc_07_A7A0
 	INC $0734,X
@@ -1451,7 +1451,7 @@ loc_07_AB13:
 	DEC $79F2,X
 loc_07_AB1B:
 	PLA
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_07_AB1F:
 	.word loc_07_AB04
 	.word loc_07_AE93
@@ -1479,11 +1479,11 @@ dat_07_AB1F:
 	.word loc_07_AB4F
 loc_07_AB4F:
 	LDA #$82
-	STA $67
+	STA FarCall_Target
 	LDA #$C8
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1E
-	JMP sub_63_FE95
+	JMP FarCall_MapC000
 loc_07_AB5C:
 	LDA $79D0,X
 	CMP $FD
@@ -1725,7 +1725,7 @@ dat_07_AD60:
 	.byte $00, $00, $00, $00, $00, $00
 loc_07_AD76:
 	LDA #$36
-	STA $071D
+	STA CHRBank_Regs+4
 	LDA $79F2,X
 	BNE loc_07_ADB4
 	LDA #$3D
@@ -1781,7 +1781,7 @@ loc_07_ADDB:
 loc_07_ADF1:
 	STA $00
 	LDA #$36
-	STA $071D
+	STA CHRBank_Regs+4
 	JMP sub_07_ADFB
 sub_07_ADFB:
 	LDY #$05
@@ -1848,11 +1848,11 @@ sub_07_AE48:
 	.byte $60, $20
 loc_07_AE7F:
 	LDA #$FC
-	STA $67
+	STA FarCall_Target
 	LDA #$C8
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1E
-	JMP sub_63_FE95
+	JMP FarCall_MapC000
 dat_07_AE8C:
 	.byte $18, $E8
 dat_07_AE8E:
@@ -1936,11 +1936,11 @@ sub_07_AF31:
 	LDA $054E
 	BEQ loc_07_AF43
 	LDA #$4B
-	STA $67
+	STA FarCall_Target
 	LDA #$C9
-	STA $68
+	STA FarCall_Target+1
 	LDA #$1E
-	JMP sub_63_FE95
+	JMP FarCall_MapC000
 loc_07_AF43:
 	RTS
 	.res 4284, $FF

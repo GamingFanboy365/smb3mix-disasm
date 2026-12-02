@@ -98,7 +98,7 @@ loc_15_A421:
 	TAX
 	DEX
 	TXA
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_15_A43C:
 	.byte $87, $CF, $87, $CF, $87, $CF, $87, $CF, $9A, $D0, $9A, $D0, $9A, $D0, $9A, $D0
 	.byte $8B, $D1, $9F, $D1, $C8, $CE, $0E, $D2, $0E, $D2, $AB, $D2, $AF, $D1, $C2, $C9
@@ -114,7 +114,7 @@ loc_15_A4A4:
 	CLC
 	ADC $0706
 	TAX
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_15_A4B1:
 	.byte $57, $CA, $5E, $CA, $65, $CA, $18, $D1, $1D, $C6, $06, $C6, $5D, $D1, $0D, $CF
 	.byte $66, $C9, $62, $C9, $5E, $C9, $08, $C9, $10, $DE, $14, $DE, $18, $DE, $1C, $DE

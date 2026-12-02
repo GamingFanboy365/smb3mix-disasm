@@ -93,7 +93,7 @@ loc_17_A432:
 	JMP loc_62_9644
 	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69, $A5, $0E, $29, $E0, $4A, $4A, $4A, $4A
 	.byte $4A, $AA, $AD, $06, $07, $4A, $4A, $4A, $4A, $18, $7D, $41, $A4, $AA, $CA, $8A
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_17_A464:
 	.word loc_17_A555
 	.word loc_17_A5B5
@@ -110,7 +110,7 @@ dat_17_A464:
 	.byte $F4, $A6, $15, $CF, $EC, $CE, $EC, $CE, $E1, $CE, $19, $A7, $C8, $CE, $F1, $A7
 	.byte $73, $A5, $32, $A8, $56, $A8, $74, $A8, $8E, $C9, $21, $CE, $A5, $0E, $29, $E0
 	.byte $4A, $18, $6D, $06, $07, $AA
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_17_A4EB:
 	.word loc_17_A78E
 	.word loc_17_A796

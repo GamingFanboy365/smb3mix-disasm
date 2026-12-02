@@ -21,7 +21,7 @@ loc_26_A078:
 	STA $0544
 loc_26_A082:
 	LDA $03CD
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_26_A088:
 	.word loc_26_A092
 	.word loc_26_A0BF
@@ -310,7 +310,7 @@ loc_26_A3B2:
 sub_26_A3D9:
 	LDA $03CC
 	AND #$07
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_26_A3E1:
 	.word loc_26_A39C
 	.word loc_26_A39C
@@ -397,7 +397,7 @@ sub_26_A46E:
 	RTS
 loc_26_A483:
 	LDY #$00
-	LDX $0726
+	LDX Player_Current
 	JMP loc_26_A48B
 loc_26_A48B:
 	LDA $18
@@ -465,7 +465,7 @@ loc_26_A512:
 	TXA
 	CLC
 	ADC #$01
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_26_A519:
 	.byte $00, $00, $76, $A5, $76, $A5, $76, $A5, $76, $A5, $76, $A5, $76, $A5, $EA, $A5
 	.byte $34, $A6
@@ -490,7 +490,7 @@ dat_26_A540:
 	LDA dat_26_A52B,X
 	STA $04F2
 	LDA dat_26_A534,X
-	LDX $0726
+	LDX Player_Current
 	STA $03DA
 	CMP #$07
 	BEQ loc_26_A5B6
@@ -502,7 +502,7 @@ loc_26_A5B3:
 loc_26_A5B6:
 	LDA #$14
 	STA $03D4
-	LDX $0726
+	LDX Player_Current
 	LDA $75,X
 	STA $D8
 	LDA $79,X
@@ -751,7 +751,7 @@ loc_26_A89F:
 	JMP loc_62_896E
 sub_26_A8A2:
 	LDA $03C7
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_26_A8A8:
 	.byte $00, $00, $B4, $A8, $E3, $A8, $96, $A9, $6F, $AA, $B5, $AA
 sub_26_A8B4:
@@ -1041,7 +1041,7 @@ loc_26_ABDD:
 	LDA #$1A
 	STA $16
 	LDA #$5E
-	STA $071A
+	STA CHRBank_Regs+1
 loc_26_ABE6:
 	JSR sub_62_9539
 	JSR sub_26_AB0F
@@ -1141,7 +1141,7 @@ loc_26_ACAF:
 	RTS
 sub_26_ACB0:
 	LDA $044F
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_26_ACB6:
 	.word loc_26_ACBE
 	.word loc_26_AD03
@@ -1216,7 +1216,7 @@ dat_26_ADAB:
 	.byte $20, $00, $00, $00, $28
 dat_26_ADB0:
 	.byte $23, $00, $00, $00, $2A, $AD, $4F, $04
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_26_ADBB:
 	.word loc_26_ADC3
 	.word loc_26_AE46
@@ -1410,7 +1410,7 @@ sub_26_AF84:
 	LDA $F1
 	CMP #$04
 	BEQ loc_26_AF96
-	LDX $0726
+	LDX Player_Current
 	LDY #$00
 	LDA $0734,X
 	CMP #$FF
@@ -1446,7 +1446,7 @@ loc_26_AFBE:
 	RTS
 sub_26_AFC5:
 	LDA #$0F
-	LDX $0726
+	LDX Player_Current
 	BEQ loc_26_AFCF
 	CLC
 	ADC #$04
@@ -1462,7 +1462,7 @@ loc_26_AFCF:
 	SEC
 	SBC #$64
 	STA $7C2D,X
-	LDX $0726
+	LDX Player_Current
 	INC $0734,X
 	LDA #$40
 	STA $04F2
@@ -1540,9 +1540,9 @@ loc_26_B05B:
 dat_26_B073:
 	.byte $74, $75, $76, $77, $60, $61
 sub_26_B079:
-	LDA $0726
+	LDA Player_Current
 	TAX
-	LDA $0727,X
+	LDA Player_Character,X
 	CMP #$02
 	BCC loc_26_B086
 	LDA #$02

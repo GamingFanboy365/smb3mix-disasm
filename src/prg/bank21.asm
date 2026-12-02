@@ -117,7 +117,7 @@ loc_21_A45F:
 	JMP loc_62_9644
 	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69, $A5, $0E, $29, $E0, $4A, $4A, $4A, $4A
 	.byte $4A, $AA, $AD, $06, $07, $4A, $4A, $4A, $4A, $18, $7D, $6E, $A4, $AA, $CA, $8A
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_21_A491:
 	.byte $44, $CC, $54, $CC, $1D, $CD, $78, $A5, $78, $A5, $99, $A5, $9F, $A5, $07, $A6
 	.byte $28, $A6, $B5, $DE, $1C, $C6, $E6, $A6, $EC, $A6, $65, $A6, $C7, $A6, $C2, $C9
@@ -128,7 +128,7 @@ dat_21_A491:
 	.byte $E7, $CB, $EC, $CE, $EC, $CE, $DF, $CA, $F1, $CA, $0B, $CB, $2B, $CB, $4D, $CB
 	.byte $7F, $CB, $5F, $A6, $15, $CF, $FD, $A7, $89, $DF, $E2, $A6, $19, $A8, $19, $A8
 	.byte $8E, $C9, $21, $CE, $A5, $0E, $29, $E0, $4A, $18, $6D, $06, $07, $AA
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_21_A522:
 	.byte $1D, $C6, $78, $A7, $96, $A7, $68, $DD, $9E, $A7, $A6, $A7, $06, $C6, $E0, $A7
 	.byte $66, $C9, $62, $C9, $5E, $C9, $08, $C9, $10, $DE, $14, $DE, $18, $DE, $1C, $DE

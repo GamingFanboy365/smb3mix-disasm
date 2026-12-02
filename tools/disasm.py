@@ -82,6 +82,7 @@ class Config:
         self.page_set = {}         # routine address -> window it maps from page var
         self.data = []             # (bank, start, end, fmt)
         self.ram = {}              # address -> name
+        self.ram_part = {}         # address inside a multi-byte variable -> NAME+n
         self.tables = []           # (bank, addr, count, kind) pointer tables
         self.chr_incbin = True
         self.xref = collections.defaultdict(set)   # (bank, insn) -> banks (code/data log)
@@ -152,8 +153,11 @@ class Config:
                 elif k == 'ptrtable':  # ptrtable BANK ADDR COUNT [code]
                     self.tables.append((int(w[1]), int(w[2], 16), int(w[3]),
                                         w[4] if len(w) > 4 else 'data'))
-                elif k == 'ram':      # ram ADDR NAME
-                    self.ram[int(w[1], 16)] = w[2]
+                elif k == 'ram':      # ram ADDR NAME [SIZE]
+                    a = int(w[1], 16)
+                    self.ram[a] = w[2]
+                    for i in range(1, int(w[3]) if len(w) > 3 else 1):
+                        self.ram_part[a + i] = f'{w[2]}+{i}'
                 else:
                     raise ValueError(f'unknown keyword {k}')
             except (IndexError, ValueError) as e:
@@ -782,7 +786,7 @@ class Writer:
             return MMC3_NAMES[addr]
         if addr in self.cfg.ram:
             return self.cfg.ram[addr]
-        return None
+        return self.cfg.ram_part.get(addr)
 
     def operand(self, bank, addr, mnem, mode, size, val):
         if mode == 'imp':
@@ -1063,6 +1067,11 @@ def main():
     for b in range(NBANKS):
         w.write_bank(b, os.path.join(args.outdir, 'prg', f'bank{b:02d}.asm'))
     write_cfg(os.path.join(args.outdir, 'layout.cfg'), t.base)
+    with open(os.path.join(args.outdir, 'ram.inc'), 'w') as f:
+        f.write('; RAM variables (written by tools/disasm.py from the "ram" lines of\n'
+                '; info/disasm.cfg; names are added as they are worked out)\n\n')
+        for a, n in sorted(cfg.ram.items()):
+            f.write(f'{n:<24}= ${a:04X}\n')
     if args.readme:
         update_readme(args.readme, progress(t, cfg, prg, w))
     if args.report:

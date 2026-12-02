@@ -69,11 +69,11 @@ loc_22_C40E:
 	.byte $0F, $00, $11, $01, $05, $10, $00, $02, $14, $01, $00, $16, $07, $06, $18, $01
 	.byte $1D, $FF, $00, $00, $00, $00, $00, $00, $09, $0F, $00, $FF, $00, $00, $00, $00
 	.byte $00, $00, $09, $0F, $00, $FF, $AD, $06, $07, $4A, $4A, $4A, $4A, $AA, $CA, $8A
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_22_C492:
 	.word loc_22_C65B
 	.byte $AD, $06, $07
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_22_C49A:
 	.word loc_22_C572
 	.word loc_22_C5AD
@@ -175,8 +175,8 @@ dat_22_C557:
 dat_22_C56F:
 	.byte $00, $08, $10
 loc_22_C572:
-	LDY $0726
-	LDX $0727,Y
+	LDY Player_Current
+	LDX Player_Character,Y
 	LDA dat_22_C56F,X
 	TAX
 	LDA #$00
@@ -339,7 +339,7 @@ loc_22_C668:
 	.byte $85, $04, $E6, $04, $AD, $00, $07, $29, $F0, $A8, $8C, $00, $07, $60
 sub_22_C6CD:
 	LDA $0434
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_22_C6D3:
 	.word loc_22_C6DB
 	.word loc_22_C6DF
@@ -539,7 +539,7 @@ loc_22_C87E:
 	STA $14
 loc_22_C887:
 	LDA $0440
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_22_C88D:
 	.word sub_22_C8A3
 	.word loc_22_C911
@@ -784,7 +784,7 @@ sub_22_CC85:
 	LDA $0443
 	ASL A
 	STA $00
-	LDY $0726
+	LDY Player_Current
 	LDA $7998,Y
 	AND #$0A
 	BEQ loc_22_CC97
@@ -945,13 +945,13 @@ loc_22_CE0B:
 	INC $0440
 	RTS
 loc_22_CE1F:
-	LDX $0726
+	LDX Player_Current
 	INC $0734,X
 	INC $0440
 	RTS
 loc_22_CE29:
 	LDA a:$008B
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_22_CE2F:
 	.word loc_22_CE33
 	.word loc_22_CE65
@@ -1132,7 +1132,7 @@ loc_22_CF7F:
 	BPL loc_22_CF7F
 	RTS
 	.byte $A9, $00, $8D, $01, $20, $8D, $03, $20, $A9, $02, $8D, $14, $40
-	JSR sub_63_FFB5
+	JSR SetCHRBanks
 	LDA $5E
 	ASL A
 	TAX
@@ -1214,7 +1214,7 @@ loc_22_D036:
 	LDA #$1C
 	STA MMC3_BANK_DATA
 	JSR $A000
-	JSR sub_63_FFCA
+	JSR MapPage_A000
 	INC $15
 	PLA
 	STA $02
@@ -1242,13 +1242,13 @@ dat_22_D070:
 	.byte $E8, $48, $55, $00
 sub_22_D0E4:
 	LDA $0409
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_22_D0EA:
 	.word loc_22_D0EE
 	.byte $09, $D1
 loc_22_D0EE:
 	LDA $040A
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_22_D0F4:
 	.word loc_22_D0F8
 	.word loc_22_D100
@@ -1263,7 +1263,7 @@ loc_22_D100:
 	STA $0419
 	RTS
 	.byte $AD, $0B, $04
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_22_D10F:
 	.word loc_22_D119
 	.word loc_22_D141
@@ -1339,7 +1339,7 @@ loc_22_D1A5:
 	RTS
 sub_22_D1AC:
 	LDA $040C,X
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_22_D1B2:
 	.word loc_22_D1BE
 	.word loc_22_D1D9
@@ -1538,9 +1538,9 @@ dat_22_D329:
 	.byte $01, $F3, $F5, $01, $F7
 loc_22_D32F:
 	LDA #$32
-	STA $071D
+	STA CHRBank_Regs+4
 	LDA #$55
-	STA $071E
+	STA CHRBank_Regs+5
 	LDA $0412
 	BEQ loc_22_D36E
 	DEC $0412
@@ -1557,7 +1557,7 @@ loc_22_D346:
 	LDA $04F2
 	ORA #$40
 	STA $04F2
-	LDX $0726
+	LDX Player_Current
 	LDA $0734,X
 	BMI loc_22_D36B
 	INC $0734,X
@@ -1705,7 +1705,7 @@ loc_22_D416:
 	.byte $0C, $E6, $04, $A5, $04, $C9, $03, $D0, $8A, $A9, $24, $85, $00, $C6, $04, $30
 	.byte $09, $A5, $04, $C9, $02, $F0, $04, $4C, $75, $D6, $60, $4C, $6F, $D6, $AD, $41
 	.byte $04
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_22_D706:
 	.word loc_22_D70C
 	.word loc_22_D730
@@ -1808,7 +1808,7 @@ dat_22_D87D:
 	.byte $C9, $CA, $CB, $CC, $CD, $CE, $D9, $DA, $DB, $DC, $DD, $DE, $E1, $E2, $E3, $E4
 	.byte $E5, $E6, $7F, $BF, $FF, $7F, $7F, $AD, $3E, $04, $F0, $0B, $EE, $D3, $03, $A9
 	.byte $0A, $8D, $81, $06, $CE, $3E, $04, $AD, $34, $04
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_22_D8AA:
 	.word loc_22_D8BE
 	.word loc_22_D8C5

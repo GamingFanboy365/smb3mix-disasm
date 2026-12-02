@@ -59,7 +59,7 @@ loc_14_C418:
 	JMP loc_62_9644
 	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69, $A5, $0E, $29, $E0, $4A, $4A, $4A, $4A
 	.byte $4A, $AA, $AD, $06, $07, $4A, $4A, $4A, $4A, $18, $7D, $24, $C4, $AA, $CA, $8A
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_14_C447:
 	.word loc_14_C56D
 	.word loc_14_C572
@@ -68,7 +68,7 @@ dat_14_C447:
 	.word loc_14_C591
 	.res 38, $00
 	.byte $3E, $C6, $A5, $0E, $29, $E0, $4A, $18, $6D, $06, $07, $AA
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_14_C486:
 	.word loc_14_C5A7
 	.word loc_14_C5B4

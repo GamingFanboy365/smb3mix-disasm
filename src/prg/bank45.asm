@@ -178,7 +178,7 @@ loc_45_A4C2:
 	RTS
 	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69, $A5, $0E, $29, $E0, $4A, $4A, $4A, $4A
 	.byte $4A, $AA, $AD, $06, $07, $4A, $4A, $4A, $4A, $18, $7D, $DB, $A4, $AA, $CA, $8A
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_45_A4FE:
 	.word loc_45_A5F5
 	.word loc_45_A6A7
@@ -191,7 +191,7 @@ dat_45_A4FE:
 	.byte $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $B8, $A7
 	.byte $EE, $C6, $BE, $A7, $25, $CE, $D7, $A7, $02, $A8, $55, $C7, $2B, $C8, $18, $A8
 	.byte $8E, $C9, $21, $CE, $A5, $0E, $29, $E0, $4A, $18, $6D, $06, $07, $AA
-	JSR sub_63_FE5F
+	JSR JumpTable_Dispatch
 dat_45_A577:
 	.word loc_45_A6DA
 	.byte $1D, $C6, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $66, $C9
