@@ -174,6 +174,13 @@ def main():
         if ts is None:
             continue
         spans = sorted(set(spans))
+        # also the edges: after the block tables ($A000-$A3FF), and up to the
+        # bank's trailing $FF fill
+        d = prg[bank * 0x2000:(bank + 1) * 0x2000]
+        end = 0x2000
+        while end and d[end - 1] == 0xFF:
+            end -= 1
+        spans = [(0xA3FF - 0, 0xA3FF)] + spans + [(0xA000 + end, 0xA000 + end)]
         for (s0, e0), (s1, e1) in zip(spans, spans[1:]):
             if e0 + 1 >= s1:
                 continue

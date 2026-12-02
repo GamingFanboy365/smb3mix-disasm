@@ -6,8 +6,12 @@
 dat_62_8000:
 	.byte $00
 dat_62_8001:
-	.byte $60, $B0, $61, $60, $63, $10, $65, $C0, $66, $70, $68, $20, $6A, $D0, $6B, $80
-	.byte $6D, $30, $6F, $E0, $70, $90, $72, $40, $74, $F0, $75, $A0, $77
+	.byte $60
+dat_62_8002:
+	.byte $B0
+dat_62_8003:
+	.byte $61, $60, $63, $10, $65, $C0, $66, $70, $68, $20, $6A, $D0, $6B, $80, $6D, $30
+	.byte $6F, $E0, $70, $90, $72, $40, $74, $F0, $75, $A0, $77
 dat_62_801E:
 	.byte $00, $F0, $E0, $D0, $C0, $B0, $A0, $90, $80, $70, $60, $50, $40, $30, $20, $10
 dat_62_802E:
@@ -2437,7 +2441,7 @@ Tileset_BlockTables:
 	.word Blocks_B21
 	.word Blocks_B16
 	.word Blocks_B17
-	.word $A000
+	.word Blocks_B40
 	.word Blocks_B18
 	.word Blocks_B44
 	.word Blocks_B18
@@ -2468,7 +2472,7 @@ Level_VariableGenByTileset:
 	.word LevelGen_B21_Variable
 	.word LevelGen_B16_Variable
 	.word LevelGen_B17_Variable
-	.word $A534
+	.word LevelGen_B40_Variable
 	.word LevelGen_B18_Variable
 	.word LevelGen_B44_Variable
 	.word LevelGen_B18_Variable
@@ -2492,7 +2496,7 @@ Level_FixedGenByTileset:
 	.word LevelGen_B21_Fixed
 	.word LevelGen_B16_Fixed
 	.word LevelGen_B17_Fixed
-	.word $A5BB
+	.word LevelGen_B40_Fixed
 	.word LevelGen_B18_Fixed
 	.word LevelGen_B44_Fixed
 	.word LevelGen_B18_Fixed

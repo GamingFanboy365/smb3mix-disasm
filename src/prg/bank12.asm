@@ -881,7 +881,8 @@ Map_LayoutPtrs_W1:
 	.word Lvl_W1_00_Layout
 	.word Lvl_W1_01_Layout
 	.word Lvl_W1_02_Layout
-	.byte $E3, $A8, $6F, $00
+	.word Lvl_W1_03_Layout
+	.byte $6F, $00
 	.word Lvl_W1_05_Layout
 	.word Lvl_W1_06_Layout
 	.word Lvl_W1_07_Layout
@@ -914,7 +915,7 @@ Map_LayoutPtrs_W2:
 	.word Lvl_W2_03_Layout
 	.word Lvl_W2_04_Layout
 	.word Lvl_W2_05_Layout
-	.byte $5E, $AA
+	.word Lvl_W2_06_Layout
 	.word Lvl_W2_07_Layout
 	.word Lvl_W2_08_Layout
 	.word Lvl_W2_09_Layout
@@ -945,7 +946,7 @@ Map_LayoutPtrs_W3:
 	.word Lvl_W3_05_Layout
 	.word Lvl_W3_06_Layout
 	.word Lvl_W3_07_Layout
-	.byte $77, $AC
+	.word Lvl_W3_08_Layout
 	.word Lvl_W3_09_Layout
 Map_ScreenStarts_W4:
 	.byte $00, $08, $0D, $0D
@@ -978,7 +979,7 @@ Map_LayoutPtrs_W4:
 	.word Lvl_W4_07_Layout
 	.byte $00, $00
 	.word Lvl_W2_05_Layout
-	.byte $CE, $AD
+	.word Lvl_W4_10_Layout
 	.word Lvl_W4_11_Layout
 	.word Lvl_W4_12_Layout
 Map_ScreenStarts_W5:
@@ -1006,7 +1007,8 @@ Map_LayoutPtrs_W5:
 	.word Lvl_W5_02_Layout
 	.word Lvl_W5_03_Layout
 	.word Lvl_W5_04_Layout
-	.byte $00, $00, $B6, $B0
+	.byte $00, $00
+	.word Lvl_W5_06_Layout
 	.word Lvl_W5_07_Layout
 	.word Lvl_W5_08_Layout
 	.word Lvl_W5_09_Layout
@@ -1043,7 +1045,7 @@ Map_LayoutPtrs_W6:
 	.word Lvl_W6_06_Layout
 	.word Lvl_W6_07_Layout
 	.word Lvl_W6_08_Layout
-	.byte $95, $B1
+	.word Lvl_W6_09_Layout
 	.word Lvl_W2_05_Layout
 	.word Lvl_W6_11_Layout
 	.word Lvl_W6_12_Layout
