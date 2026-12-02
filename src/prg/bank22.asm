@@ -571,7 +571,7 @@ sub_22_C8A3:
 	BNE loc_22_C8F9
 loc_22_C8DF:
 	LDA #$80
-	STA $04F5
+	STA Music_Request
 	LDA #$07
 	STA $0440
 	JSR sub_22_C8F0
@@ -607,7 +607,7 @@ loc_22_C91B:
 	AND #$01
 	BEQ loc_22_C927
 	LDA #$10
-	STA $04F2
+	STA Sound_RequestSFX
 loc_22_C927:
 	LDY $070D
 	LDA (TileMem_Ptr),Y
@@ -1548,9 +1548,9 @@ loc_22_D346:
 	LDA #$A0
 	STA $0412
 	DEC $040D
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$40
-	STA $04F2
+	STA Sound_RequestSFX
 	LDX Player_Current
 	LDA $0734,X
 	BMI loc_22_D36B
@@ -1905,7 +1905,7 @@ loc_22_D963:
 	LDA #$06
 	STA $0434
 	LDA #$01
-	STA $04F4
+	STA Music_RequestB
 loc_22_D985:
 	RTS
 loc_22_D986:
@@ -1932,7 +1932,7 @@ loc_22_D9A7:
 	BPL loc_22_D9C2
 	LDA $0435
 	BPL loc_22_D9C0
-	LDA $04E4
+	LDA Music_CurrentB
 	BEQ loc_22_D9C0
 	INC $042B
 	BEQ loc_22_D9C2
@@ -2212,7 +2212,7 @@ loc_22_DC63:
 	LDA #$08
 	STA $042B
 	LDA #$10
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA Pad_HeldNow
 	AND #$08
 	BEQ loc_22_DC8D
@@ -2421,7 +2421,7 @@ dat_22_DE3B:
 	.byte $0F, $0F, $0F, $00
 loc_22_DEA9:
 	LDA #$20
-	STA $04F4
+	STA Music_RequestB
 	JSR sub_22_C8A3
 	INC $0680
 	LDA $0440

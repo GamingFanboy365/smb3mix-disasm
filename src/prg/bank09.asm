@@ -2321,9 +2321,9 @@ loc_09_B33E:
 loc_09_B35C:
 	CMP #$07
 	BNE loc_09_B394
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$01
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$0F
 	STA $68EB,X
 	LDA $6930,Y
@@ -2366,9 +2366,9 @@ loc_09_B39F:
 	LDA #$20
 	STA $6859,X
 	STA $68E9,Y
-	LDA $04F4
+	LDA Music_RequestB
 	ORA #$01
-	STA $04F4
+	STA Music_RequestB
 	LDA #$02
 	STA $6802,Y
 	INC $0785
@@ -2683,9 +2683,9 @@ loc_09_B620:
 	BCC loc_09_B653
 	LDA $6835,X
 	BPL loc_09_B653
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	INC $6940
 	LDA #$00
 	STA $6835,X
@@ -3375,9 +3375,9 @@ loc_09_BD50:
 	EOR #$01
 	STA $799E
 	BEQ loc_09_BD77
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 loc_09_BD77:
 	LDA #$20
 	STA $79A4

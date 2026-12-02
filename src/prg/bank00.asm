@@ -103,7 +103,7 @@ loc_00_C41A:
 	RTS
 	.byte $32, $05
 sub_00_C41D:
-	LDA $04E4
+	LDA Music_CurrentB
 	BNE loc_00_C42F
 	LDA #$E2
 	STA FarCall_Target
@@ -196,9 +196,9 @@ loc_00_C4A3:
 	BPL loc_00_C4A3
 	LDY #$03
 loc_00_C4AD:
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$01
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$01
 	STA $042F,Y
 	LDA Temp_00
@@ -3289,7 +3289,7 @@ sub_00_DBCB:
 	STA $F3
 	LDA #$30
 	STA $053F
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$10
 	STA $04F1
 	LDA #$02
@@ -3303,9 +3303,9 @@ loc_00_DC05:
 	BNE loc_00_DC11
 	RTS
 loc_00_DC11:
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$A0
-	STA $04F2
+	STA Sound_RequestSFX
 	LDX $056D
 	DEX
 	LDA #$03
@@ -3339,9 +3339,9 @@ loc_00_DC49:
 loc_00_DC56:
 	LDX $CD
 sub_00_DC58:
-	LDA $04F4
+	LDA Music_RequestB
 	ORA #$01
-	STA $04F4
+	STA Music_RequestB
 	LDA #$00
 	STA Player_XVel
 	STA $053D
@@ -3367,7 +3367,7 @@ sub_00_DC58:
 	STA $84
 	STA $85
 	LDA #$02
-	STA $04F4
+	STA Music_RequestB
 	PLA
 	TAX
 	JMP loc_00_DCA8

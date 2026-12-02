@@ -523,7 +523,7 @@ loc_02_A5A9:
 	LDA #$1E
 	STA $7C28
 	LDA #$90
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$08
 	STA $04F3
 	LDA Temp_0E
@@ -2357,9 +2357,9 @@ loc_02_B4F7:
 	LDA $070C
 	LSR A
 	BCC loc_02_B50E
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$10
-	STA $04F2
+	STA Sound_RequestSFX
 loc_02_B50E:
 	TYA
 	LDY $0300
@@ -3296,7 +3296,7 @@ loc_02_BC08:
 	LDA Objects_YVel,X
 	BNE loc_02_BC31
 	LDA #$20
-	STA $04F4
+	STA Music_RequestB
 	INC $D9,X
 	LDA #$60
 	STA $0508,X
@@ -3426,9 +3426,9 @@ loc_02_BCFF:
 	JSR sub_00_D9D5
 	JSR sub_00_DF41
 	BNE loc_02_BD3D
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$01
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$11
 	STA $0443,X
 	LDA Objects_X,X
@@ -3465,7 +3465,7 @@ loc_02_BD42:
 	LDA #$04
 	STA $D9,X
 	LDA #$80
-	STA $04F4
+	STA Music_RequestB
 	LDA #$01
 	STA $04F6
 	RTS

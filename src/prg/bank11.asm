@@ -266,7 +266,7 @@ loc_11_A465:
 	BNE loc_11_A474
 	INC $072E
 	LDA #$02
-	STA $04F2
+	STA Sound_RequestSFX
 loc_11_A474:
 	JMP sub_10_CE86
 loc_11_A477:
@@ -714,7 +714,7 @@ loc_11_AAF7:
 	LDA $20
 	BNE loc_11_AB02
 	LDA #$80
-	STA $04F2
+	STA Sound_RequestSFX
 loc_11_AB02:
 	LDA Frame_Counter
 	AND #$03
@@ -875,7 +875,7 @@ loc_11_AC1E:
 	LDA #$82
 	STA a:Objects_YHi+3
 	LDA #$04
-	STA $04F2
+	STA Sound_RequestSFX
 	INC $7973
 loc_11_AC61:
 	PLA
@@ -1377,7 +1377,7 @@ dat_11_B0BC:
 	.byte $05, $08, $08, $08, $08, $08, $08, $14, $88, $54, $08, $08, $08, $08
 loc_11_B0DA:
 	LDX Temp_0C
-	LDA $04DF
+	LDA Music_Segment
 	CMP #$0E
 	BNE loc_11_B108
 	LDA Frame_Counter

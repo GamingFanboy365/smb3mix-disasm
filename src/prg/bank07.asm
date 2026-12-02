@@ -981,9 +981,9 @@ loc_07_A76D:
 	STA $0682
 	CPY #$0D
 	BNE loc_07_A7A0
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$40
-	STA $04F2
+	STA Sound_RequestSFX
 	LDX Player_Current
 	LDA $0734,X
 	BMI loc_07_A7A0
@@ -1822,9 +1822,9 @@ loc_07_AE2E:
 loc_07_AE47:
 	RTS
 sub_07_AE48:
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	JSR sub_00_CED0
 	LDA #$01
 	STA $041A

@@ -3725,7 +3725,7 @@ loc_05_BC24:
 	STA Objects_ID,X
 	JSR sub_05_BBF6
 	LDA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$78
 	STA Objects_ID,X
 	LDA dat_05_BC1E,Y

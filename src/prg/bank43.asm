@@ -246,7 +246,7 @@ loc_43_A244:
 	LDA #$21
 	STA $06AC,X
 	LDA #$A0
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$30
 	STA $0544
 	LDA $05B5,X
@@ -2330,9 +2330,9 @@ loc_43_B2B8:
 	LDA #$10
 	STA $06AC,X
 	STA $7C28
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	INC $069C,X
 	RTS
 loc_43_B2CC:

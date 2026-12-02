@@ -96,7 +96,7 @@ loc_42_A066:
 	LDA #$08
 	STA $9A,X
 	LDA #$80
-	STA $04F4
+	STA Music_RequestB
 	LDA #$80
 	STA $0508,X
 loc_42_A0D3:
@@ -189,9 +189,9 @@ loc_42_A196:
 	LDA a:Objects_XHi,X
 	CMP Scroll_XHi
 	BEQ loc_42_A1AD
-	LDA $04F4
+	LDA Music_RequestB
 	ORA #$04
-	STA $04F4
+	STA Music_RequestB
 	INC $9A,X
 loc_42_A1AD:
 	RTS
@@ -940,9 +940,9 @@ sub_42_A774:
 	STA $9A,X
 	LDA #$00
 	STA $066F,X
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$E2
 	STA FarCall_Target
 	LDA #$AE
@@ -1495,9 +1495,9 @@ loc_42_AD24:
 	BEQ loc_42_AD3D
 	LDA #$0C
 	STA $7C20
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$40
 	STA $0508,X
 loc_42_AD3D:
@@ -1597,9 +1597,9 @@ loc_42_ADB4:
 	STA $05D3
 	LDA #$40
 	STA $0508,X
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$E2
 	STA FarCall_Target
 	LDA #$AE
@@ -1631,9 +1631,9 @@ loc_42_AE36:
 	LDA World_Current
 	CMP #$09
 	BEQ loc_42_AE4A
-	LDA $04F4
+	LDA Music_RequestB
 	ORA #$04
-	STA $04F4
+	STA Music_RequestB
 loc_42_AE4A:
 	INC $9A,X
 loc_42_AE4C:
@@ -1798,9 +1798,9 @@ dat_42_AF81:
 	LDA World_Current
 	CMP #$09
 	BEQ loc_42_AFBF
-	LDA $04F4
+	LDA Music_RequestB
 	ORA #$04
-	STA $04F4
+	STA Music_RequestB
 loc_42_AFBF:
 	LDA #$02
 	STA Objects_State,X
@@ -1813,7 +1813,7 @@ loc_42_AFC7:
 	JSR sub_00_DF41
 	BNE loc_42_AFDC
 	LDA #$50
-	STA $04F5
+	STA Music_Request
 	INC $06D5
 	INC $9A,X
 loc_42_AFDC:
@@ -2175,7 +2175,7 @@ loc_42_B2B4:
 	BNE loc_42_B2C7
 	JSR sub_42_B35C
 	LDA #$90
-	STA $04F2
+	STA Sound_RequestSFX
 loc_42_B2C7:
 	LDA $CE
 	BNE loc_42_B2E2
@@ -2478,9 +2478,9 @@ loc_42_B527:
 	JSR sub_00_DF41
 	BEQ loc_42_B54E
 	INC $9A,X
-	LDA $04F4
+	LDA Music_RequestB
 	ORA #$04
-	STA $04F4
+	STA Music_RequestB
 loc_42_B54E:
 	RTS
 dat_42_B54F:
@@ -2745,7 +2745,7 @@ loc_42_B761:
 	LDA $0508,X
 	BNE loc_42_B783
 	LDA #$80
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$18
 	STA Temp_01
 	LDA #$00
@@ -2846,7 +2846,7 @@ loc_42_B81B:
 	CMP #$2F
 	BNE loc_42_B83A
 	LDA #$04
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$10
 	STA $0508,X
 	INC $9A,X
@@ -3397,7 +3397,7 @@ loc_42_BC98:
 	CMP #$08
 	BEQ loc_42_BCA4
 	LDA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 loc_42_BCA4:
 	LDA $0508,X
 	BNE loc_42_BCE0

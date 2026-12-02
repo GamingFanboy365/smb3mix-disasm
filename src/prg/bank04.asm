@@ -836,9 +836,9 @@ loc_04_A7E2:
 	STA $9A,X
 	LDA #$0C
 	STA $7C20
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	JSR sub_00_C51B
 	LDA $D8
 	BNE loc_04_A805

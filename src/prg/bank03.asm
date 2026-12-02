@@ -145,9 +145,9 @@ Obj_52_Main:
 	BEQ loc_03_A2F4
 	CMP #$18
 	BNE loc_03_A2F3
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$80
-	STA $04F2
+	STA Sound_RequestSFX
 	JSR sub_03_A38B
 loc_03_A2F3:
 	RTS
@@ -158,7 +158,7 @@ loc_03_A2F4:
 	JSR sub_00_DA26
 	BCC loc_03_A311
 	LDA #$02
-	STA $04F2
+	STA Sound_RequestSFX
 	STA $05D3
 	INC $7F,X
 	LDA #$D0
@@ -210,7 +210,7 @@ loc_03_A361:
 	LDX $CD
 	JSR sub_00_D623
 loc_03_A366:
-	LDA $04E4
+	LDA Music_CurrentB
 	BNE loc_03_A366
 	JMP sub_03_BECB
 loc_03_A36E:
@@ -376,9 +376,9 @@ loc_03_A490:
 	LDA Objects_YVel,X
 	CMP #$20
 	BCC loc_03_A4A4
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 loc_03_A4A4:
 	JSR sub_00_C51B
 	LDA #$00
@@ -793,9 +793,9 @@ loc_03_A7C3:
 	STA $9A,X
 	LDA #$28
 	STA $0508,X
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	INC $79E4,X
 	LDA #$10
 	STA $7C28
@@ -1039,9 +1039,9 @@ loc_03_A999:
 	ORA #$01
 	STA $05D3
 	INC $0740
-	LDA $04F4
+	LDA Music_RequestB
 	ORA #$20
-	STA $04F4
+	STA Music_RequestB
 loc_03_A9C0:
 	JSR sub_00_D7B5
 sub_03_A9C3:
@@ -1218,7 +1218,7 @@ sub_03_AAFA:
 	BNE loc_03_AB1E
 	STA $055D
 	LDA #$50
-	STA $04F5
+	STA Music_Request
 	INC $06D5
 	LDA #$02
 	STA $03D5
@@ -1654,11 +1654,11 @@ loc_03_AE96:
 	LDA #$01
 	STA $05D3
 	LDA #$04
-	STA $04F4
+	STA Music_RequestB
 	INC $9A,X
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	JSR sub_03_AEE2
 	LDA #$FF
 	STA Objects_Y,X
@@ -2682,7 +2682,7 @@ loc_03_B627:
 sub_03_B62A:
 	JSR sub_00_C430
 	LDA #$80
-	STA $04F2
+	STA Sound_RequestSFX
 	BNE loc_03_B637
 sub_03_B634:
 	JSR sub_00_C430
@@ -3169,9 +3169,9 @@ loc_03_B9E0:
 	JSR sub_00_C51B
 	LDA #$18
 	STA $7C20
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$40
 	STA $0508,X
 	INC $9A,X
@@ -3651,7 +3651,7 @@ loc_03_BD83:
 	CMP #$08
 	BNE loc_03_BD97
 	LDA #$90
-	STA $04F2
+	STA Sound_RequestSFX
 	JSR sub_03_BE56
 loc_03_BD97:
 	RTS
@@ -3716,9 +3716,9 @@ loc_03_BE0B:
 	LDA World_Current
 	CMP #$09
 	BEQ loc_03_BE1A
-	LDA $04F4
+	LDA Music_RequestB
 	ORA #$04
-	STA $04F4
+	STA Music_RequestB
 loc_03_BE1A:
 	LDA #$02
 	STA Objects_State,X
@@ -3931,7 +3931,7 @@ loc_03_BF8A:
 	AND dat_03_BF97,X
 	BNE loc_03_BF94
 	LDA #$10
-	STA $04F2
+	STA Sound_RequestSFX
 loc_03_BF94:
 	LDX $CD
 	RTS

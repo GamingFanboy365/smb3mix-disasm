@@ -124,7 +124,7 @@ loc_29_C3CB:
 	LDY $055D
 	BNE loc_29_C3E6
 	LDY $04EC
-	STY $04F5
+	STY Music_Request
 loc_29_C3E6:
 	BCS loc_29_C3EA
 loc_29_C3E8:
@@ -1293,7 +1293,7 @@ loc_29_CCA8:
 	LDA $03FD
 	BNE loc_29_CCE9
 	LDA #$40
-	STA $04F2
+	STA Sound_RequestSFX
 loc_29_CCB8:
 	JSR sub_62_9539
 	JSR sub_62_923F

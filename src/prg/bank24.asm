@@ -754,7 +754,7 @@ loc_24_A72D:
 	STA $80,X
 	INC Title_State
 	LDA #$0E
-	STA $04F5
+	STA Music_Request
 	RTS
 	.byte $A9, $08, $85, $AD, $E6, $A4, $60
 loc_24_A78D:
@@ -921,7 +921,7 @@ loc_24_A8B6:
 	CMP #$FF
 	BNE loc_24_A8D3
 	LDA #$40
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$32
 	STA $0734
 	STA $0735
@@ -1115,7 +1115,7 @@ loc_24_AA2E:
 	CMP #$C0
 	BEQ loc_24_AA8F
 	LDA #$01
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$40
 	STA Objects_Y+2
 	BNE loc_24_AA69
@@ -1271,7 +1271,7 @@ loc_24_AB4D:
 	LDA Temp_01
 	BNE loc_24_AB99
 	LDA #$80
-	STA $04F4
+	STA Music_RequestB
 	LDA #$00
 	STA World_Current
 	INC Title_State
@@ -1313,7 +1313,7 @@ loc_24_AB99:
 	BEQ loc_24_ABD2
 loc_24_ABB7:
 	LDA #$01
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$59
 	STA $5E
 	INC $072C
@@ -1388,7 +1388,7 @@ loc_24_AC40:
 	LDA Temp_01
 	STA Player_Character,X
 	LDA #$10
-	STA $04F2
+	STA Sound_RequestSFX
 loc_24_AC4A:
 	LDA #$70
 	STA Sprite_RAM,Y
@@ -1820,11 +1820,11 @@ loc_24_B2A8:
 	STA $05F3
 loc_24_B2BE:
 	JSR sub_24_B3B4
-	LDA $04E5
+	LDA Music_Current
 	CMP #$0F
 	BEQ loc_24_B2CD
 	LDA #$0F
-	STA $04F5
+	STA Music_Request
 loc_24_B2CD:
 	JSR sub_62_9539
 	JSR sub_62_923F
@@ -2002,15 +2002,15 @@ loc_24_B415:
 	BCC loc_24_B3B6
 	RTS
 sub_24_B41E:
-	LDA $04E5
+	LDA Music_Current
 	BNE loc_24_B428
 	LDA #$E0
-	STA $04F5
+	STA Music_Request
 loc_24_B428:
 	RTS
 loc_24_B429:
 	LDA #$80
-	STA $04F4
+	STA Music_RequestB
 	LDA #$00
 	STA PPUCTRL
 	STA PPUMASK
@@ -2179,22 +2179,22 @@ loc_24_B5C0:
 	LDA $04EE
 	JMP loc_24_B5B5
 loc_24_B5C6:
-	LDA $04DF
+	LDA Music_Segment
 	JMP loc_24_B5B5
 loc_24_B5CC:
 	LDA $04FE
 	JMP loc_24_B5B5
 loc_24_B5D2:
-	LDA $04FF
+	LDA Music_Sq1Pos
 	JMP loc_24_B5B5
 loc_24_B5D8:
-	LDA $04D0
+	LDA Music_TriPos
 	JMP loc_24_B5B5
 loc_24_B5DE:
-	LDA $04D1
+	LDA Music_NoisePos
 	JMP loc_24_B5B5
 loc_24_B5E4:
-	LDA $04D2
+	LDA Music_DMCPos
 	JMP loc_24_B5B5
 loc_24_B5EA:
 	RTS
@@ -2212,7 +2212,7 @@ loc_24_B5FD:
 	LDA Pad_PressedNow
 	AND #$10
 	BEQ loc_24_B61F
-	LDA $04E4
+	LDA Music_CurrentB
 	CMP #$40
 	BEQ loc_24_B61C
 	LDA #$00
@@ -2229,7 +2229,7 @@ loc_24_B61F:
 	LDA Pad_PressedNow
 	AND #$40
 	BEQ loc_24_B64B
-	LDA $04E5
+	LDA Music_Current
 	CMP #$0A
 	BEQ loc_24_B634
 	CMP #$09
@@ -2237,10 +2237,10 @@ loc_24_B61F:
 	CMP #$10
 	BCC loc_24_B64B
 loc_24_B634:
-	LDA $04E4
+	LDA Music_CurrentB
 	BNE loc_24_B64B
 	LDA #$40
-	STA $04F4
+	STA Music_RequestB
 	LDA #$20
 	STA Temp_00
 	LDA #$5A
@@ -2313,7 +2313,7 @@ loc_24_B6AE:
 loc_24_B6B6:
 	CPY #$3C
 	BCC loc_24_B6BE
-	STA $04F2
+	STA Sound_RequestSFX
 	RTS
 loc_24_B6BE:
 	CPY #$34
@@ -2323,10 +2323,10 @@ loc_24_B6BE:
 loc_24_B6C6:
 	CPY #$06
 	BCC loc_24_B6CE
-	STA $04F5
+	STA Music_Request
 	RTS
 loc_24_B6CE:
-	STA $04F4
+	STA Music_RequestB
 	RTS
 dat_24_B6D2:
 	.byte $0D
@@ -2578,11 +2578,11 @@ loc_24_B8B2:
 	STA $04BF
 	LDA Scroll_Y
 	STA $0536
-	LDA $04E5
+	LDA Music_Current
 	CMP #$C0
 	BEQ loc_24_B8C8
 	LDA #$C0
-	STA $04F5
+	STA Music_Request
 loc_24_B8C8:
 	JSR sub_62_9539
 	JSR sub_62_923F

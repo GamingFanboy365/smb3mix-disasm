@@ -35,11 +35,11 @@ loc_27_A025:
 	LDA $0787
 	BNE loc_27_A042
 	LDA #$F0
-	STA $04F5
+	STA Music_Request
 loc_27_A042:
 	RTS
 loc_27_A043:
-	LDA $04E5
+	LDA Music_Current
 	BNE loc_27_A050
 	LDA #$1E
 	STA $0711
@@ -51,7 +51,7 @@ loc_27_A050:
 	AND #$90
 	BEQ loc_27_A073
 	LDA #$80
-	STA $04F4
+	STA Music_RequestB
 	LDA #$F2
 	STA FarCall_Target
 	LDA #$AB
@@ -94,7 +94,7 @@ loc_27_A0AE:
 	BEQ loc_27_A0CC
 	LDA #$D0
 loc_27_A0CC:
-	STA $04F5
+	STA Music_Request
 	INC $072A
 loc_27_A0D2:
 	RTS
@@ -149,7 +149,7 @@ loc_27_A139:
 	LDY $0787
 	BEQ loc_27_A17B
 	LDA #$80
-	STA $04F4
+	STA Music_RequestB
 	LDA #$F2
 	STA FarCall_Target
 	LDA #$AB

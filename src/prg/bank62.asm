@@ -405,7 +405,7 @@ loc_62_86A1:
 	BEQ loc_62_86AB
 	LDY #$0C
 loc_62_86AB:
-	STY $04F5
+	STY Music_Request
 loc_62_86AE:
 	LDA #$00
 	STA $05D2
@@ -708,7 +708,7 @@ loc_62_8933:
 	CMP #$08
 	BNE loc_62_894E
 	LDA #$80
-	STA $04F4
+	STA Music_RequestB
 	LDX Player_Current
 	LDA $03DB
 	STA World_Current
@@ -864,7 +864,7 @@ loc_62_8A21:
 	LDA #$01
 	STA ObjGroup_Init
 	LDA #$80
-	STA $04F4
+	STA Music_RequestB
 	JMP loc_62_8EBF
 loc_62_8A9E:
 	CMP #$11
@@ -922,7 +922,7 @@ loc_62_8B10:
 	LDA $14
 	BEQ loc_62_8B10
 	LDA #$80
-	STA $04F4
+	STA Music_RequestB
 	LDA #$1A
 	STA Page_A000
 	JSR MapPage_A000
@@ -1079,7 +1079,7 @@ loc_62_8C80:
 	BNE loc_62_8C97
 	LDA $04EB
 	BEQ loc_62_8C97
-	STA $04F5
+	STA Music_Request
 	LDA #$00
 	STA $04EB
 loc_62_8C97:
@@ -1203,9 +1203,9 @@ loc_62_8D83:
 	BNE loc_62_8D9F
 	LDA $04EB
 	BEQ loc_62_8D9F
-	CMP $04E5
+	CMP Music_Current
 	BEQ loc_62_8D9A
-	STA $04F5
+	STA Music_Request
 loc_62_8D9A:
 	LDA #$00
 	STA $04EB
@@ -1360,7 +1360,7 @@ loc_62_8EE8:
 	LDA #$00
 	STA $7C1F
 	LDA #$80
-	STA $04F4
+	STA Music_RequestB
 	LDA $0713
 	BNE loc_62_8F1D
 	LDA $0787
@@ -1453,7 +1453,7 @@ loc_62_8FB5:
 	CPX #$03
 	BNE loc_62_8FB5
 	LDA #$80
-	STA $04F4
+	STA Music_RequestB
 	LDA World_Current
 	CMP #$09
 	BEQ loc_62_8FD9
@@ -1520,7 +1520,7 @@ loc_62_9057:
 	LDA #$00
 	STA $0785
 	LDA #$80
-	STA $04F4
+	STA Music_RequestB
 	STY $072B
 	JMP loc_62_848A
 sub_62_9067:
@@ -1670,7 +1670,7 @@ loc_62_91B0:
 	BEQ loc_62_91E5
 loc_62_91CB:
 	LDA #$80
-	STA $04F4
+	STA Music_RequestB
 	LDA #$1A
 	STA Page_A000
 	JSR MapPage_A000
@@ -1706,7 +1706,7 @@ loc_62_91E5:
 	STA $7C41
 loc_62_9223:
 	LDA #$80
-	STA $04F4
+	STA Music_RequestB
 	JMP Reset_Main
 	.byte $20, $49, $93, $A0, $00, $8C, $2B, $07, $AE, $26, $07, $4C, $A7, $87
 sub_62_9239:
@@ -1789,7 +1789,7 @@ loc_62_92CF:
 	BNE loc_62_92E6
 	LDA $04EB
 	BEQ loc_62_92E6
-	STA $04F5
+	STA Music_Request
 	LDA #$00
 	STA $04EB
 loc_62_92E6:
@@ -1802,7 +1802,7 @@ loc_62_92E6:
 	JSR MapPage_A000
 	JSR sub_26_ABF2
 	LDA #$80
-	STA $04F4
+	STA Music_RequestB
 	LDA #$18
 	STA $16
 	JSR sub_62_9539
@@ -2261,7 +2261,7 @@ loc_62_9773:
 	AND #$1F
 	TAX
 	LDA dat_62_960A,X
-	LDX $04E5
+	LDX Music_Current
 	CPX #$A0
 	BEQ loc_62_9789
 	CPX #$0A

@@ -38,9 +38,9 @@ loc_28_A037:
 	JSR sub_39_C3B8
 	JSR sub_39_C000
 loc_28_A04D:
-	LDA $04E4
+	LDA Music_CurrentB
 	BNE loc_28_A067
-	LDA $04E5
+	LDA Music_Current
 	CMP #$A0
 	BEQ loc_28_A067
 	CMP #$0A
@@ -63,12 +63,12 @@ loc_28_A067:
 	JSR sub_63_E2CC
 loc_28_A083:
 	LDA #$00
-	STA $04F5
-	STA $04F4
+	STA Music_Request
+	STA Music_RequestB
 	STA $04F0
 	LDA #$00
 	STA $04F1
-	STA $04F2
+	STA Sound_RequestSFX
 	STA $04F3
 	STA $04F6
 MusicSegBmentPtrs = * + 2

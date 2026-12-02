@@ -267,9 +267,9 @@ loc_01_A32E:
 loc_01_A368:
 	LDA #$80
 	STA $0568
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$04
-	STA $04F2
+	STA Sound_RequestSFX
 loc_01_A375:
 	RTS
 loc_01_A376:
@@ -564,9 +564,9 @@ loc_01_A5A3:
 loc_01_A5E5:
 	LDA #$30
 	STA $053F
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$20
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$00
 	STA $0564
 	BNE loc_01_A5FC
@@ -652,9 +652,9 @@ loc_01_A68A:
 	STA Objects_State,X
 	RTS
 sub_01_A695:
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$20
-	STA $04F2
+	STA Sound_RequestSFX
 	RTS
 loc_01_A69E:
 	JMP loc_01_A73B
@@ -665,9 +665,9 @@ sub_01_A6A4:
 	BEQ loc_01_A69E
 	CMP #$2D
 	BNE loc_01_A6B5
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$02
-	STA $04F2
+	STA Sound_RequestSFX
 loc_01_A6B5:
 	BCS loc_01_A6A1
 	LDA #$08
@@ -1074,9 +1074,9 @@ loc_01_A9B9:
 	.byte $A5, $ED, $C9, $03, $D0, $05
 	JSR sub_01_A695
 	BNE loc_01_A9E3
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$20
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$30
 	STA $053F
 	LDA #$04
@@ -1378,7 +1378,7 @@ loc_01_ABE5:
 	LDA #$2C
 	STA $7C20
 	LDA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$35
 	STA $0508,X
 	LDA #$07
@@ -1427,7 +1427,7 @@ loc_01_AC3A:
 	LDA #$0A
 	STA $9A,X
 	LDA #$10
-	STA $04F4
+	STA Music_RequestB
 	LDA #$01
 	STA $05D3
 	LDA #$06
@@ -1497,7 +1497,7 @@ loc_01_ACD3:
 	BEQ loc_01_ACED
 	INC $9A,X
 	LDA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$10
 	STA $0508,X
 loc_01_ACED:
@@ -1589,7 +1589,7 @@ loc_01_AD8E:
 	BNE loc_01_AD9D
 	LDA #$54
 loc_01_AD9D:
-	STA $04F5
+	STA Music_Request
 	INC $06D5
 	LDA #$02
 	STA $03D5
@@ -1804,7 +1804,7 @@ loc_01_AF3E:
 	LDA #$2C
 	STA $7C20
 	LDA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$35
 	STA $0508,X
 	LDA $077C,X
@@ -2260,7 +2260,7 @@ loc_01_B390:
 	DEY
 	BNE loc_01_B39B
 	LDA #$10
-	STA $04F4
+	STA Music_RequestB
 loc_01_B39B:
 	LDA $7C23,X
 	CMP #$01
@@ -2316,7 +2316,7 @@ loc_01_B3FA:
 	LDA #$80
 	STA $7C20
 	LDA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA $D8
 	BNE loc_01_B41B
 	LDA #$C0
@@ -2361,7 +2361,7 @@ loc_01_B452:
 	BNE loc_01_B464
 	LDA #$08
 loc_01_B464:
-	STA $04F4
+	STA Music_RequestB
 loc_01_B467:
 	INC $9A,X
 loc_01_B469:
@@ -2406,9 +2406,9 @@ Obj_0F_Init:
 	JMP loc_00_D56E
 Obj_20_Init:
 	LDA #$A0
-	STA $04F5
+	STA Music_Request
 	LDA #$04
-	STA $04F2
+	STA Sound_RequestSFX
 	JSR sub_00_D65E
 	LDA #$01
 	STA $066F,X
@@ -2573,7 +2573,7 @@ loc_01_B63A:
 	LDA $055D
 	BNE loc_01_B645
 	LDA $04EC
-	STA $04F5
+	STA Music_Request
 loc_01_B645:
 	LDA #$00
 	STA Objects_State,X
@@ -2803,9 +2803,9 @@ loc_01_B80C:
 	JSR sub_00_DF41
 	BNE loc_01_B833
 	INC $9A,X
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$02
-	STA $04F2
+	STA Sound_RequestSFX
 loc_01_B833:
 	RTS
 Obj_22_Init:
@@ -2821,9 +2821,9 @@ Obj_22_Init:
 	LSR A
 	LSR A
 	ORA Temp_00
-	CMP $04E5
+	CMP Music_Current
 	BEQ loc_01_B84C
-	STA $04F5
+	STA Music_Request
 loc_01_B84C:
 	JMP sub_00_D5FB
 dat_01_B84F:
@@ -3226,7 +3226,7 @@ loc_01_BB39:
 	CMP #$16
 	BEQ loc_01_BB64
 	LDA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$D0
 	STA Objects_YVel,X
 	LDA Objects_XVel,X
@@ -3334,13 +3334,13 @@ loc_01_BC0C:
 	LDA World_Current
 	CMP #$09
 	BEQ loc_01_BC1B
-	LDA $04F4
+	LDA Music_RequestB
 	ORA #$04
-	STA $04F4
+	STA Music_RequestB
 loc_01_BC1B:
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$E2
 	STA FarCall_Target
 	LDA #$AE
@@ -3373,7 +3373,7 @@ sub_01_BC31:
 	ADC Temp_00
 	STA $05B5,Y
 	LDA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	RTS
 loc_01_BC69:
 	JSR sub_00_C41D

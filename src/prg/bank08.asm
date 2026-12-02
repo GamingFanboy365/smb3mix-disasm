@@ -60,7 +60,7 @@ loc_08_A09E:
 	LDA #$FF
 	STA $0541
 	LDA #$0A
-	STA $04F5
+	STA Music_Request
 loc_08_A0C6:
 	LDY #$1C
 	LDA #$F8
@@ -152,7 +152,7 @@ loc_08_A178:
 	CMP #$20
 	BEQ loc_08_A18B
 loc_08_A186:
-	STY $04F5
+	STY Music_Request
 	BNE loc_08_A191
 loc_08_A18B:
 	LDA Frame_Counter
@@ -1569,9 +1569,9 @@ sub_08_ACF3:
 	LDA Player_YVel
 	BMI loc_08_AD23
 loc_08_AD1B:
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$B0
-	STA $04F2
+	STA Sound_RequestSFX
 loc_08_AD23:
 	LDA $0501
 	BNE loc_08_AD2D
@@ -1654,9 +1654,9 @@ sub_08_AD9A:
 	BNE loc_08_ADBB
 	LDA #$12
 	STA $0507
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$B0
-	STA $04F2
+	STA Sound_RequestSFX
 loc_08_ADBB:
 	LDA $0507
 	BEQ loc_08_ADE2
@@ -2449,9 +2449,9 @@ loc_08_B3F3:
 	LDA #$01
 	JSR sub_08_BE92
 	JSR sub_62_9855
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$01
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$00
 	STA $0602
 	JMP loc_08_B4CC
@@ -2469,13 +2469,13 @@ loc_08_B40B:
 	LDA #$10
 	STA $7C20
 loc_08_B427:
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$DF
 	STA $055D
 	LDA #$A0
-	STA $04F5
+	STA Music_Request
 	JMP loc_08_B4CC
 loc_08_B43C:
 	CPX #$02
@@ -2837,9 +2837,9 @@ loc_08_B6E2:
 	RTS
 loc_08_B724:
 	LDY #$00
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$04
-	STA $04F2
+	STA Sound_RequestSFX
 	LDY #$06
 	RTS
 loc_08_B731:

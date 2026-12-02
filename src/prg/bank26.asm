@@ -406,7 +406,7 @@ loc_26_A48B:
 	LSR A
 	TAX
 	LDA #$10
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA $03D0
 	CLC
 	ADC dat_26_A442,X
@@ -506,7 +506,7 @@ loc_26_A592:
 	LDA #$06
 	STA $5E
 	LDA dat_26_A52B,X
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA dat_26_A534,X
 	LDX Player_Current
 	STA $03DA
@@ -636,9 +636,9 @@ loc_26_A677:
 	CLC
 	ADC #$0A
 	STA $0300
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$02
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$14
 	STA $03D4
 	JSR sub_26_A6EC
@@ -1453,7 +1453,7 @@ loc_26_AF24:
 	ORA $05D0
 	BNE loc_26_AF38
 	LDA #$40
-	STA $04F4
+	STA Music_RequestB
 loc_26_AF38:
 	LDX #$02
 loc_26_AF3A:
@@ -1526,7 +1526,7 @@ loc_26_AFCF:
 	LDX Player_Current
 	INC $0734,X
 	LDA #$40
-	STA $04F2
+	STA Sound_RequestSFX
 loc_26_AFF1:
 	LDX $1E
 	CPX #$04

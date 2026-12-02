@@ -49,7 +49,7 @@ Sound_UpdateDMC:
 	BNE loc_63_E261
 	LDA Sound_DMCPlaying
 	BEQ loc_63_E256
-	DEC $04F8
+	DEC DMC_Timer
 	BNE loc_63_E260
 loc_63_E256:
 	LDA #$00
@@ -69,7 +69,7 @@ loc_63_E261:
 	LDA DMC_SampleLength,Y
 	STA DMC_LEN
 	LDA #$A0
-	STA $04F8
+	STA DMC_Timer
 	LDA #$0F
 	STA SND_CHN
 	LDA #$1F
@@ -85,19 +85,19 @@ DMC_SampleRate:
 sub_63_E2BB:
 	AND #$0F
 	CLC
-	ADC $04FD
+	ADC Music_NoteLengths
 	TAY
 	LDA dat_63_E8AE,Y
 	RTS
-loc_63_E2C6:
+Sound_UpdateMusic:
 	JMP loc_63_E3DF
 	.byte $4C, $14, $E5
 sub_63_E2CC:
-	LDA $04F4
-	BNE loc_63_E2C6
-	LDA $04E4
+	LDA Music_RequestB
+	BNE Sound_UpdateMusic
+	LDA Music_CurrentB
 	BEQ loc_63_E339
-	LDA $04F5
+	LDA Music_Request
 	BEQ loc_63_E2DE
 	STA $07D9
 loc_63_E2DE:
@@ -111,22 +111,22 @@ loc_63_E2E1:
 	LDA Music_SongBank,Y
 	JSR sub_28_AFDB
 	LDA Music_FirstSegment,Y
-	STA $7A0C
+	STA Music_SegFirst
 	LDA Music_LastSegment,Y
 	CLC
 	ADC #$02
-	STA $7A0D
+	STA Music_SegEnd
 	LDA Music_LoopSegment,Y
-	STA $7A0E
-	LDA $7A0C
+	STA Music_SegLoop
+	LDA Music_SegFirst
 loc_63_E304:
-	STA $04DF
+	STA Music_Segment
 loc_63_E307:
-	INC $04DF
-	LDY $04DF
-	CPY $7A0D
+	INC Music_Segment
+	LDY Music_Segment
+	CPY Music_SegEnd
 	BNE loc_63_E31A
-	LDA $7A0E
+	LDA Music_SegLoop
 	BNE loc_63_E304
 	JMP loc_63_E514
 loc_63_E31A:
@@ -146,20 +146,20 @@ loc_63_E32C:
 	STA Temp_01
 	JMP loc_63_E3AB
 loc_63_E339:
-	LDA $04F4
-	BNE loc_63_E2C6
-	LDA $04F5
+	LDA Music_RequestB
+	BNE Sound_UpdateMusic
+	LDA Music_Request
 	AND #$F0
-	BEQ loc_63_E2C6
-	LDA $04F5
+	BEQ Sound_UpdateMusic
+	LDA Music_Request
 	BNE loc_63_E350
-	LDA $04E5
+	LDA Music_Current
 	BNE loc_63_E39B
 	RTS
 loc_63_E350:
-	STA $04E5
+	STA Music_Current
 	LDY #$00
-	STY $04E4
+	STY Music_CurrentB
 	PHA
 	AND #$04
 	BEQ loc_63_E361
@@ -175,22 +175,22 @@ loc_63_E361:
 	LDA dat_28_A94C,Y
 	JSR sub_28_AFDB
 	LDA dat_28_A91F,Y
-	STA $7A0C
+	STA Music_SegFirst
 	LDA dat_28_A92E,Y
 	CLC
 	ADC #$02
-	STA $7A0D
+	STA Music_SegEnd
 	LDA dat_28_A93D,Y
-	STA $7A0E
-	LDA $7A0C
+	STA Music_SegLoop
+	LDA Music_SegFirst
 loc_63_E385:
-	STA $04DF
+	STA Music_Segment
 loc_63_E388:
-	INC $04DF
-	LDY $04DF
-	CPY $7A0D
+	INC Music_Segment
+	LDY Music_Segment
+	CPY Music_SegEnd
 	BNE loc_63_E39E
-	LDA $7A0E
+	LDA Music_SegLoop
 	BNE loc_63_E385
 	JMP loc_63_E514
 loc_63_E39B:
@@ -208,39 +208,39 @@ loc_63_E3AB:
 	TAY
 	LDA (Temp_00),Y
 	INY
-	STA $04FD
+	STA Music_NoteLengths
 	LDA (Temp_00),Y
 	INY
-	STA $6B
+	STA Music_DataPtr
 	LDA (Temp_00),Y
 	INY
-	STA $6C
+	STA Music_DataPtr+1
 	LDA (Temp_00),Y
 	INY
-	STA $04D0
+	STA Music_TriPos
 	LDA (Temp_00),Y
 	INY
-	STA $04FF
+	STA Music_Sq1Pos
 	LDA (Temp_00),Y
 	INY
-	STA $04D1
+	STA Music_NoisePos
 	STA $07D7
 	LDA (Temp_00),Y
 	INY
-	STA $04D2
+	STA Music_DMCPos
 	STA $04DE
 	JMP loc_63_E495
 loc_63_E3DF:
-	LDA $04F4
+	LDA Music_RequestB
 	BNE loc_63_E43C
-	LDA $04F5
+	LDA Music_Request
 	BNE loc_63_E3F2
-	LDA $04E4
-	ORA $04E5
+	LDA Music_CurrentB
+	ORA Music_Current
 	BNE loc_63_E39B
 	RTS
 loc_63_E3F2:
-	STA $04E5
+	STA Music_Current
 	CMP #$09
 	BEQ loc_63_E402
 	CMP #$0A
@@ -249,35 +249,35 @@ loc_63_E3F2:
 	STY $7A23
 loc_63_E402:
 	LDY #$00
-	STY $04E4
+	STY Music_CurrentB
 	TAY
 	LDA MusicB_SongBank,Y
 	JSR sub_28_AFDB
 	LDA MusicB_FirstSegment,Y
-	STA $7A0C
+	STA Music_SegFirst
 	LDA MusicB_LastSegment,Y
 	CLC
 	ADC #$02
-	STA $7A0D
+	STA Music_SegEnd
 	LDA MusicB_LoopSegment,Y
-	STA $7A0E
-	LDA $7A0C
+	STA Music_SegLoop
+	LDA Music_SegFirst
 loc_63_E426:
-	STA $04DF
+	STA Music_Segment
 loc_63_E429:
-	INC $04DF
-	LDY $04DF
-	CPY $7A0D
+	INC Music_Segment
+	LDY Music_Segment
+	CPY Music_SegEnd
 	BNE loc_63_E457
-	LDA $7A0E
+	LDA Music_SegLoop
 	BNE loc_63_E426
 	JMP loc_63_E514
 loc_63_E43C:
-	STA $04E4
-	LDY $04E5
+	STA Music_CurrentB
+	LDY Music_Current
 	STY $07D9
 	LDY #$00
-	STY $04E5
+	STY Music_Current
 	STY $7A23
 loc_63_E44D:
 	INY
@@ -297,26 +297,26 @@ loc_63_E457:
 	TAY
 	LDA (Temp_00),Y
 	INY
-	STA $04FD
+	STA Music_NoteLengths
 	LDA (Temp_00),Y
 	INY
-	STA $6B
+	STA Music_DataPtr
 	LDA (Temp_00),Y
 	INY
-	STA $6C
+	STA Music_DataPtr+1
 	LDA (Temp_00),Y
 	INY
-	STA $04D0
+	STA Music_TriPos
 	LDA (Temp_00),Y
 	INY
-	STA $04FF
+	STA Music_Sq1Pos
 	LDA (Temp_00),Y
 	INY
-	STA $04D1
+	STA Music_NoisePos
 	STA $07D7
 	LDA (Temp_00),Y
 	INY
-	STA $04D2
+	STA Music_DMCPos
 	STA $04DE
 loc_63_E495:
 	LDA #$01
@@ -330,7 +330,7 @@ loc_63_E495:
 	STA $04FA
 	STA $7A1C
 	STA $7A20
-	LDA $04E4
+	LDA Music_CurrentB
 	CMP #$01
 	BNE loc_63_E4C4
 	LDA #$00
@@ -350,12 +350,12 @@ loc_63_E4CE:
 loc_63_E4D6:
 	LDY $04FE
 	INC $04FE
-	LDA ($6B),Y
+	LDA (Music_DataPtr),Y
 	BEQ loc_63_E4E4
 	BPL loc_63_E550
 	BNE loc_63_E531
 loc_63_E4E4:
-	LDA $04E4
+	LDA Music_CurrentB
 	BEQ loc_63_E500
 	CMP #$40
 	BNE loc_63_E514
@@ -368,10 +368,10 @@ loc_63_E4E4:
 	BEQ loc_63_E52E
 	JMP loc_63_E350
 loc_63_E500:
-	LDA $04E5
+	LDA Music_Current
 	AND #$F0
 	BEQ loc_63_E52B
-	LDA $04E5
+	LDA Music_Current
 	AND #$04
 	BNE loc_63_E511
 	JMP loc_63_E388
@@ -379,8 +379,8 @@ loc_63_E511:
 	JMP loc_63_E307
 loc_63_E514:
 	LDA #$00
-	STA $04E4
-	STA $04E5
+	STA Music_CurrentB
+	STA Music_Current
 	STA $07D9
 	STA $7A23
 	STA SND_CHN
@@ -406,7 +406,7 @@ loc_63_E53B:
 loc_63_E548:
 	LDY $04FE
 	INC $04FE
-	LDA ($6B),Y
+	LDA (Music_DataPtr),Y
 loc_63_E550:
 	TAX
 	LDA $04E2
@@ -426,7 +426,7 @@ loc_63_E56F:
 	STA $04D5
 	LDY $04FE
 	INC $04FE
-	LDA ($6B),Y
+	LDA (Music_DataPtr),Y
 	CMP #$FF
 	BNE loc_63_E587
 	LDA $07DA
@@ -464,13 +464,13 @@ loc_63_E5C2:
 	DEC $04D6
 	BNE loc_63_E644
 loc_63_E5C7:
-	LDY $04FF
-	INC $04FF
-	LDA ($6B),Y
+	LDY Music_Sq1Pos
+	INC Music_Sq1Pos
+	LDA (Music_DataPtr),Y
 	BPL loc_63_E5F0
 	CMP #$FF
 	BNE loc_63_E5DB
-	INC $04FF
+	INC Music_Sq1Pos
 	JMP loc_63_E5C7
 loc_63_E5DB:
 	TAX
@@ -480,9 +480,9 @@ loc_63_E5DB:
 	JSR sub_63_E2BB
 	STA $04F9
 loc_63_E5E8:
-	LDY $04FF
-	INC $04FF
-	LDA ($6B),Y
+	LDY Music_Sq1Pos
+	INC Music_Sq1Pos
+	LDA (Music_DataPtr),Y
 loc_63_E5F0:
 	TAY
 	BNE loc_63_E602
@@ -509,16 +509,16 @@ loc_63_E61A:
 	JSR sub_63_E774
 loc_63_E623:
 	STA $04D7
-	LDY $04FF
-	INC $04FF
-	LDA ($6B),Y
+	LDY Music_Sq1Pos
+	INC Music_Sq1Pos
+	LDA (Music_DataPtr),Y
 	CMP #$FF
 	BNE loc_63_E63B
 	LDA $07D6
 	STA $7A1C
 	JMP loc_63_E5E8
 loc_63_E63B:
-	DEC $04FF
+	DEC Music_Sq1Pos
 loc_63_E63E:
 	LDA $04F9
 	STA $04D6
@@ -550,21 +550,21 @@ loc_63_E679:
 	LDA #$00
 	STA $7A1C
 loc_63_E67E:
-	LDA $04D0
+	LDA Music_TriPos
 	BEQ loc_63_E6D6
 	DEC $04D9
 	BNE loc_63_E6D6
-	LDY $04D0
-	INC $04D0
-	LDA ($6B),Y
+	LDY Music_TriPos
+	INC Music_TriPos
+	LDA (Music_DataPtr),Y
 	BPL loc_63_E6A7
 	JSR sub_63_E2BB
 	STA $04D8
 	LDA #$1F
 	STA TRI_LINEAR
-	LDY $04D0
-	INC $04D0
-	LDA ($6B),Y
+	LDY Music_TriPos
+	INC Music_TriPos
+	LDA (Music_DataPtr),Y
 	BEQ loc_63_E6CD
 loc_63_E6A7:
 	JSR sub_63_E857
@@ -594,21 +594,21 @@ loc_63_E6CD:
 	LDX $04D8
 	STX $04D9
 loc_63_E6D6:
-	LDA $04D1
+	LDA Music_NoisePos
 	BEQ loc_63_E71B
 	DEC $04DA
 	BNE loc_63_E71B
 loc_63_E6E0:
-	LDY $04D1
-	INC $04D1
-	LDA ($6B),Y
+	LDY Music_NoisePos
+	INC Music_NoisePos
+	LDA (Music_DataPtr),Y
 	BEQ loc_63_E71E
 	BPL loc_63_E6FC
 	JSR sub_63_E2BB
 	STA $04DB
-	LDY $04D1
-	INC $04D1
-	LDA ($6B),Y
+	LDY Music_NoisePos
+	INC Music_NoisePos
+	LDA (Music_DataPtr),Y
 	BEQ loc_63_E71E
 loc_63_E6FC:
 	LSR A
@@ -627,24 +627,24 @@ loc_63_E71B:
 	JMP loc_63_E727
 loc_63_E71E:
 	LDA $07D7
-	STA $04D1
+	STA Music_NoisePos
 	JMP loc_63_E6E0
 loc_63_E727:
-	LDA $04D2
+	LDA Music_DMCPos
 	BEQ loc_63_E756
 	DEC $04DC
 	BNE loc_63_E756
 loc_63_E731:
-	LDY $04D2
-	INC $04D2
-	LDA ($6B),Y
+	LDY Music_DMCPos
+	INC Music_DMCPos
+	LDA (Music_DataPtr),Y
 	BEQ loc_63_E75F
 	BPL loc_63_E74D
 	JSR sub_63_E2BB
 	STA $04DD
-	LDY $04D2
-	INC $04D2
-	LDA ($6B),Y
+	LDY Music_DMCPos
+	INC Music_DMCPos
+	LDA (Music_DataPtr),Y
 	BEQ loc_63_E75F
 loc_63_E74D:
 	STA Sound_DMCRequest
@@ -657,7 +657,7 @@ loc_63_E756:
 	RTS
 loc_63_E75F:
 	LDA $04DE
-	STA $04D2
+	STA Music_DMCPos
 	JMP loc_63_E731
 dat_63_E768:
 	.byte $10, $1E, $1F, $1F

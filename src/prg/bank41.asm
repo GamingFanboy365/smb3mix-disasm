@@ -644,9 +644,9 @@ loc_41_A65B:
 	LDA World_Current
 	CMP #$09
 	BEQ loc_41_A674
-	LDA $04F4
+	LDA Music_RequestB
 	ORA #$04
-	STA $04F4
+	STA Music_RequestB
 loc_41_A674:
 	LDA #$00
 	STA Objects_YVel,X
@@ -741,7 +741,7 @@ loc_41_A724:
 	RTS
 sub_41_A725:
 	LDA #$80
-	STA $04F2
+	STA Sound_RequestSFX
 	JSR sub_00_C448
 	LDA $077C
 	AND #$7F
@@ -976,7 +976,7 @@ sub_41_A8C8:
 	TAY
 	JSR sub_00_C448
 	LDA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$78
 	STA Objects_ID,X
 	LDA Temp_02
@@ -1032,9 +1032,9 @@ loc_41_A936:
 	LDA Objects_YHi,X
 	ADC #$00
 	STA Objects_YHi,X
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$E2
 	STA FarCall_Target
 	LDA #$AE
@@ -1478,7 +1478,7 @@ loc_41_AC9D:
 	LDA #$00
 	STA Objects_State,Y
 	LDA #$01
-	STA $04F2
+	STA Sound_RequestSFX
 	INC $03D3
 	INC $795A
 	LDA #$FF
@@ -1572,7 +1572,7 @@ loc_41_AD42:
 	RTS
 Obj_E8_Init:
 	LDA #$50
-	STA $04F5
+	STA Music_Request
 	LDA Objects_Y,X
 	STA Temp_00
 	LDA Objects_YHi,X
@@ -1685,9 +1685,9 @@ loc_41_AE2B:
 	LDA World_Current
 	CMP #$09
 	BEQ loc_41_AE44
-	LDA $04F4
+	LDA Music_RequestB
 	ORA #$04
-	STA $04F4
+	STA Music_RequestB
 loc_41_AE44:
 	LDA #$01
 	STA $05D3
@@ -2539,7 +2539,7 @@ sub_41_B4BD:
 	JMP sub_41_B35C
 Obj_EE_Init:
 	LDA #$50
-	STA $04F5
+	STA Music_Request
 	LDA #$30
 	STA $7C23,X
 	LDA #$80
@@ -2618,9 +2618,9 @@ loc_41_B567:
 	LDA World_Current
 	CMP #$09
 	BEQ loc_41_B580
-	LDA $04F4
+	LDA Music_RequestB
 	ORA #$04
-	STA $04F4
+	STA Music_RequestB
 loc_41_B580:
 	INC $9A,X
 	RTS
@@ -2719,9 +2719,9 @@ loc_41_B615:
 loc_41_B639:
 	LDA #$0C
 	STA $7C20
-	LDA $04F2
+	LDA Sound_RequestSFX
 	ORA #$08
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$00
 	STA Objects_Frame,X
 	INC $066F,X
@@ -3705,7 +3705,7 @@ Obj_F4_Init:
 	LDA #$01
 	STA $03FC
 	LDA #$80
-	STA $04F4
+	STA Music_RequestB
 	JMP sub_00_D5FB
 loc_41_BDF7:
 	RTS

@@ -13,7 +13,7 @@ loc_39_C00B:
 	CMP #$04
 	BNE loc_39_C01C
 	LDX #$00
-	STX $04E5
+	STX Music_Current
 	STX SND_CHN
 	LDX #$0F
 	STX SND_CHN
@@ -432,22 +432,22 @@ sub_39_C3B8:
 	LDA $04E2
 	AND #$40
 	BNE loc_39_C41D
-	LDY $04F2
+	LDY Sound_RequestSFX
 	BEQ loc_39_C3E9
 	BMI loc_39_C3B5
-	LSR $04F2
+	LSR Sound_RequestSFX
 	BCS loc_39_C3AF
-	LSR $04F2
+	LSR Sound_RequestSFX
 	BCS loc_39_C3AC
-	LSR $04F2
+	LSR Sound_RequestSFX
 	BCS loc_39_C3B2
-	LSR $04F2
+	LSR Sound_RequestSFX
 	BCS loc_39_C360
-	LSR $04F2
+	LSR Sound_RequestSFX
 	BCS loc_39_C409
-	LSR $04F2
+	LSR Sound_RequestSFX
 	BCS loc_39_C37E
-	LSR $04F2
+	LSR Sound_RequestSFX
 	BCS loc_39_C415
 loc_39_C3E9:
 	LDA $04E2
@@ -530,7 +530,7 @@ loc_39_C470:
 loc_39_C473:
 	JMP loc_39_C3E9
 loc_39_C476:
-	LDY $04F2
+	LDY Sound_RequestSFX
 	CPY #$80
 	BNE loc_39_C481
 	LDA #$1F

@@ -1252,7 +1252,7 @@ loc_30_CD62:
 	LDA #$02
 	STA Objects_YHi+3
 	LDA #$04
-	STA $04F2
+	STA Sound_RequestSFX
 	RTS
 loc_30_CD6C:
 	LDA #$80
@@ -1314,7 +1314,7 @@ sub_30_CE05:
 	LDA #$FF
 	STA $0544
 	LDA #$20
-	STA $04F4
+	STA Music_RequestB
 	LDX #$04
 loc_30_CE11:
 	LDA Objects_State,X

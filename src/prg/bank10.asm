@@ -189,9 +189,9 @@ loc_10_C4A6:
 	BEQ loc_10_C4B0
 	LDY #$0C
 loc_10_C4B0:
-	LDA $04E5
+	LDA Music_Current
 	BNE loc_10_C4B8
-	STY $04F5
+	STY Music_Request
 loc_10_C4B8:
 	LDX Player_Current
 	LDA Objects_XHi+5,X
@@ -530,7 +530,7 @@ dat_10_C782:
 	.word loc_10_C808
 	.byte $BD, $A5, $9F, $A6, $08, $A7, $1D, $A7, $62, $C7
 loc_10_C794:
-	LDA $04E4
+	LDA Music_CurrentB
 	BNE loc_10_C79C
 	INC $072A
 loc_10_C79C:
@@ -550,7 +550,7 @@ loc_10_C7B5:
 	AND #$10
 	BEQ loc_10_C7D2
 	LDA #$01
-	STA $04F2
+	STA Sound_RequestSFX
 	LDX #$09
 	LDA $7C41
 	AND #$08
@@ -653,7 +653,7 @@ dat_10_C88B:
 loc_10_C88F:
 	DEC $0741
 	LDA #$80
-	STA $04F2
+	STA Sound_RequestSFX
 	LDA #$01
 	STA $20
 	LDY $0300
