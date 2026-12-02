@@ -71,9 +71,9 @@ loc_30_C0AE:
 	AND #$03
 	BEQ loc_30_C0C4
 	LDA #$02
-	STA $0647,X
+	STA Objects_State,X
 	LDA #$60
-	STA $0657,X
+	STA Objects_ID,X
 	LDA #$00
 	STA $0518,X
 loc_30_C0C4:
@@ -188,7 +188,7 @@ dat_30_C1A6:
 sub_30_C1A9:
 	LDA #$1C
 	STA Temp_00
-	LDA $0657,X
+	LDA Objects_ID,X
 	CMP #$EC
 	BNE loc_30_C1BC
 	LDA Temp_00
@@ -753,7 +753,7 @@ sub_30_C62D:
 	BEQ loc_30_C660
 	LDX #$04
 loc_30_C634:
-	LDA $0647,X
+	LDA Objects_State,X
 	BEQ loc_30_C63C
 	DEX
 	BNE loc_30_C634
@@ -765,9 +765,9 @@ loc_30_C63C:
 	LDA #$00
 	JSR FarCall_MapC000
 	LDA #$E6
-	STA $0657,X
+	STA Objects_ID,X
 	LDA #$02
-	STA $0647,X
+	STA Objects_State,X
 	LDA #$02
 	STA $7F,X
 	LDA #$FF
@@ -1302,12 +1302,12 @@ sub_30_CE05:
 	STA $04F4
 	LDX #$04
 loc_30_CE11:
-	LDA $0647,X
+	LDA Objects_State,X
 	BEQ loc_30_CE20
 	LDA #$1F
 	STA $0508,X
 	LDA #$08
-	STA $0647,X
+	STA Objects_State,X
 loc_30_CE20:
 	DEX
 	BNE loc_30_CE11
@@ -1330,9 +1330,9 @@ loc_30_CE34:
 	LDA #$00
 	JSR FarCall_MapC000
 	LDA #$02
-	STA $0647,X
+	STA Objects_State,X
 	LDA #$52
-	STA $0657,X
+	STA Objects_ID,X
 	LDA Player_X
 	STA Objects_X,X
 	LDA Player_XHi

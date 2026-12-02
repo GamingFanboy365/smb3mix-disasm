@@ -115,7 +115,7 @@ loc_07_A0D0:
 	BNE loc_07_A08C
 	JSR sub_00_C448
 	LDA #$54
-	STA $0657,X
+	STA Objects_ID,X
 	LDA Temp_04
 	SEC
 	SBC #$01
@@ -202,9 +202,9 @@ loc_07_A159:
 	STA Temp_02
 	LDX #$04
 loc_07_A17B:
-	LDA $0647,X
+	LDA Objects_State,X
 	BEQ loc_07_A191
-	LDA $0657,X
+	LDA Objects_ID,X
 	CMP #$A8
 	BCC loc_07_A193
 	CMP #$AA
@@ -219,9 +219,9 @@ loc_07_A193:
 	LDX Temp_02
 	BMI loc_07_A205
 	LDA #$02
-	STA $0647,X
+	STA Objects_State,X
 	LDA dat_07_A000,Y
-	STA $0657,X
+	STA Objects_ID,X
 	LDA dat_07_A009,Y
 	STA $7F,X
 	LDA #$FF
@@ -1562,7 +1562,7 @@ loc_07_ABEB:
 loc_07_ABEC:
 	JSR sub_00_C448
 	LDA #$B0
-	STA $0657,X
+	STA Objects_ID,X
 	INC $0470,X
 	LDY $CD
 	LDA $79C0,Y
@@ -1605,7 +1605,7 @@ loc_07_AC22:
 loc_07_AC44:
 	JSR sub_00_C448
 	LDA #$50
-	STA $0657,X
+	STA Objects_ID,X
 	LDA #$80
 	STA $0686,X
 	INC $0406,X
@@ -1691,7 +1691,7 @@ loc_07_ACD9:
 	STA Objects_YHi,X
 	LDY #$02
 	LDA dat_07_AD0F,Y
-	STA $0657,X
+	STA Objects_ID,X
 	LDA dat_07_AD10,Y
 	STA $0460,X
 	LDA #$28
@@ -1708,7 +1708,7 @@ dat_07_AD10:
 	.byte $02, $8D, $01
 loc_07_AD13:
 	LDA #$00
-	STA $0647,X
+	STA Objects_State,X
 	BEQ loc_07_AD0C
 	.byte $00, $08, $10, $18, $20, $28, $30, $38
 dat_07_AD22:
@@ -1899,7 +1899,7 @@ loc_07_AE93:
 	BCS loc_07_AEE4
 	LDA #$79
 loc_07_AEE4:
-	STA $0657,X
+	STA Objects_ID,X
 	LDA #$03
 	STA $0460,X
 	LDA $79C0,Y

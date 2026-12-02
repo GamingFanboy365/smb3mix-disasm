@@ -83,7 +83,7 @@ loc_04_A2F1:
 	AND #$01
 	CLC
 	ADC dat_04_A2BC,Y
-	STA $064F,X
+	STA Objects_Frame,X
 	JSR sub_00_DEBD
 	JSR sub_00_DEA2
 	LDA $7F,X
@@ -118,7 +118,7 @@ loc_04_A33B:
 	LDA dat_04_A2BC,Y
 	CLC
 	ADC #$02
-	STA $064F,X
+	STA Objects_Frame,X
 	ASL $065F,X
 	LDA Frame_Counter
 	LSR A
@@ -302,7 +302,7 @@ loc_04_A4C4:
 	INY
 loc_04_A4CB:
 	TYA
-	STA $064F,X
+	STA Objects_Frame,X
 	LDA Objects_Y,X
 	PHA
 	CLC
@@ -421,7 +421,7 @@ loc_04_A5B4:
 	LSR A
 	LSR A
 	AND #$01
-	STA $064F,X
+	STA Objects_Frame,X
 	JSR sub_04_BBC7
 	JMP sub_04_B6CB
 	.byte $BD, $7C, $07, $9D, $6A, $07, $A9, $90, $9D, $06, $04, $60
@@ -467,7 +467,7 @@ loc_04_A622:
 	LDY #$02
 loc_04_A624:
 	TYA
-	STA $064F,X
+	STA Objects_Frame,X
 	LDA Objects_Y,X
 	PHA
 	CLC
@@ -654,7 +654,7 @@ loc_04_A7A2:
 	INY
 loc_04_A7A9:
 	TYA
-	STA $064F,X
+	STA Objects_Frame,X
 	JSR sub_04_A887
 	LDA $CE
 	BNE loc_04_A805
@@ -841,7 +841,7 @@ loc_04_A8F3:
 	LDA #$95
 loc_04_A907:
 	STA Sprite_RAM+17,Y
-	LDA $064F,X
+	LDA Objects_Frame,X
 	LSR A
 	LDA #$9B
 	BCS loc_04_A914
@@ -866,7 +866,7 @@ dat_04_A92B:
 	LSR A
 	LSR A
 	AND #$01
-	STA $064F,X
+	STA Objects_Frame,X
 	LDA $0694,X
 	BEQ loc_04_A952
 	LDA Objects_XVel,X
@@ -893,7 +893,7 @@ loc_04_A965:
 	AND #$04
 	BEQ loc_04_A988
 	LDA #$71
-	STA $0657,X
+	STA Objects_ID,X
 	JSR sub_00_DF19
 	LDA dat_04_A92B,Y
 	STA $065F,X
@@ -945,7 +945,7 @@ loc_04_A9E2:
 	SBC #$02
 	STA Objects_XHi,X
 	LDA #$02
-	STA $0647,X
+	STA Objects_State,X
 	LDA $0774,X
 	PHA
 	STA Objects_Y,X
@@ -1061,7 +1061,7 @@ loc_04_AABD:
 sub_04_AADC:
 	LDY #$04
 loc_04_AADE:
-	LDA $0647,Y
+	LDA Objects_State,Y
 	BEQ loc_04_AAE7
 	DEY
 	BPL loc_04_AADE
@@ -1072,13 +1072,13 @@ loc_04_AAE7:
 	JSR sub_00_D65E
 	LDX $CD
 	LDA #$02
-	STA $0647,Y
+	STA Objects_State,Y
 	LDA #$01
 	STA $0460,Y
 	LDA #$00
 	CMP $0559
 	LDA #$84
-	STA $0657,Y
+	STA Objects_ID,Y
 	LDA Objects_Y,X
 	SBC #$0C
 	STA a:Objects_Y,Y
@@ -1125,7 +1125,7 @@ loc_04_AB4C:
 	LSR A
 	LSR A
 	AND #$01
-	STA $064F,X
+	STA Objects_Frame,X
 	JSR sub_04_ABE8
 	INC $9A,X
 	LDA $7F,X
@@ -1178,7 +1178,7 @@ loc_04_ABBA:
 	BEQ sub_04_ABC3
 	JSR sub_00_D2D3
 sub_04_ABC3:
-	LDA $0657,X
+	LDA Objects_ID,X
 	CMP #$8A
 	BEQ loc_04_ABCE
 	CMP #$8B
@@ -1195,7 +1195,7 @@ loc_04_ABD6:
 	LDA #$01
 	STA $0684
 	LDA #$04
-	STA $0647,X
+	STA Objects_State,X
 loc_04_ABE7:
 	RTS
 sub_04_ABE8:
@@ -1258,7 +1258,7 @@ loc_04_AC47:
 	INY
 loc_04_AC56:
 	TYA
-	STA $064F,X
+	STA Objects_Frame,X
 	JSR sub_04_ABE8
 	JSR sub_04_ABC3
 	LDA $7F,X
@@ -1421,7 +1421,7 @@ loc_04_AD87:
 	CLC
 	ADC #$03
 loc_04_AD96:
-	STA $064F,X
+	STA Objects_Frame,X
 	JSR sub_04_BBC7
 	JMP sub_04_B6CB
 dat_04_AD9F:
@@ -1438,15 +1438,15 @@ loc_04_ADAF:
 	LDA #$4F
 	STA CHRBank_Regs+5
 loc_04_ADB4:
-	LDA $0647,X
+	LDA Objects_State,X
 	CMP #$02
 	BEQ loc_04_ADCF
 	LDA $066F,X
 	BEQ loc_04_ADC5
 	LDA #$05
-	STA $064F,X
+	STA Objects_Frame,X
 loc_04_ADC5:
-	LDA $0657,X
+	LDA Objects_ID,X
 	CMP #$8F
 	BEQ loc_04_AE2B
 	JMP sub_04_B6CB
@@ -1490,7 +1490,7 @@ loc_04_AE1B:
 	JSR sub_00_D329
 loc_04_AE1E:
 	JSR sub_00_D5AE
-	LDA $0657,X
+	LDA Objects_ID,X
 	CMP #$8F
 	BEQ loc_04_AE2B
 	JMP loc_04_AD87
@@ -1503,7 +1503,7 @@ loc_04_AE2B:
 	LSR A
 	LSR A
 	AND #$01
-	STA $064F,X
+	STA Objects_Frame,X
 loc_04_AE3C:
 	JSR sub_00_D7B5
 	LDA Temp_07
@@ -1511,7 +1511,7 @@ loc_04_AE3C:
 	BNE loc_04_AE65
 	LDA Sprite_RAM,Y
 	STA Sprite_RAM+8,Y
-	LDA $064F,X
+	LDA Objects_Frame,X
 	ASL A
 	ASL A
 	CLC
@@ -1544,7 +1544,7 @@ dat_04_AE7F:
 	JSR sub_00_D5B6
 	JSR sub_00_D329
 	JSR sub_00_DEBD
-	LDA $0657,X
+	LDA Objects_ID,X
 	CMP #$79
 	BNE loc_04_AEFB
 	LDA Frame_Counter
@@ -1596,12 +1596,12 @@ loc_04_AEFB:
 	BEQ loc_04_AF0C
 	DEC $9A,X
 	LDA #$03
-	STA $064F,X
+	STA Objects_Frame,X
 	JSR sub_04_B6C5
 	JMP loc_04_AF3B
 loc_04_AF0C:
 	LDA #$00
-	STA $064F,X
+	STA Objects_Frame,X
 	LDA $0585,X
 	PHA
 	CLC
@@ -1655,7 +1655,7 @@ loc_04_AF74:
 	LSR A
 	LSR A
 	AND #$01
-	STA $064F,X
+	STA Objects_Frame,X
 	JSR sub_04_B1EE
 	LDA $CE
 	BNE loc_04_AFC6
@@ -1713,7 +1713,7 @@ loc_04_AFE5:
 	LSR A
 	LSR A
 	AND #$01
-	STA $064F,X
+	STA Objects_Frame,X
 	JSR sub_00_DEBD
 	JSR sub_00_DEA2
 	LDA $0508,X
@@ -1754,7 +1754,7 @@ loc_04_B02E:
 	LSR A
 	LSR A
 	AND #$01
-	STA $064F,X
+	STA Objects_Frame,X
 	JSR sub_00_DEA2
 	LDA $0508,X
 	BNE loc_04_B06F
@@ -1797,7 +1797,7 @@ loc_04_B095:
 	TAY
 	LDA $076A,X
 	BEQ loc_04_B0BD
-	LDA $0657,X
+	LDA Objects_ID,X
 	CMP #$8D
 	BEQ loc_04_B0AA
 loc_04_B0AA:
@@ -1808,7 +1808,7 @@ loc_04_B0AA:
 	LSR A
 	AND #$01
 	ORA #$04
-	STA $064F,X
+	STA Objects_Frame,X
 	JMP loc_04_B0D8
 loc_04_B0BD:
 	LDA $076F,X
@@ -1826,7 +1826,7 @@ loc_04_B0CA:
 	LSR A
 	LSR A
 	AND #$01
-	STA $064F,X
+	STA Objects_Frame,X
 loc_04_B0D8:
 	LDA $066F,X
 	BEQ loc_04_B0EB
@@ -1860,7 +1860,7 @@ loc_04_B10D:
 	LDA #$01
 	STA Objects_YVel,X
 loc_04_B11D:
-	LDY $0657,X
+	LDY Objects_ID,X
 	CPY #$6E
 	BEQ loc_04_B12D
 	CPY #$7E
@@ -1872,7 +1872,7 @@ loc_04_B12D:
 	JMP loc_04_B14B
 loc_04_B132:
 	JSR sub_00_C51B
-	LDA $0657,X
+	LDA Objects_ID,X
 	CMP #$7E
 	BEQ loc_04_B140
 	CMP #$6E
@@ -1912,7 +1912,7 @@ loc_04_B160:
 	BEQ loc_04_B1E5
 	DEX
 loc_04_B175:
-	LDA $0647,X
+	LDA Objects_State,X
 	CMP #$02
 	BEQ loc_04_B180
 	CMP #$03
@@ -1956,7 +1956,7 @@ loc_04_B1CA:
 	STA Temp_00
 	LDY $CD
 	STA $065F,Y
-	LDA $0647,X
+	LDA Objects_State,X
 	CMP #$02
 	BNE loc_04_B1E0
 	LDA Temp_00
@@ -1986,7 +1986,7 @@ sub_04_B1EE:
 	STA $065F,X
 	RTS
 sub_04_B204:
-	LDA $0657,X
+	LDA Objects_ID,X
 	CMP #$2B
 	BEQ loc_04_B1E5
 	CMP #$85
@@ -2019,7 +2019,7 @@ sub_04_B23C:
 	CLC
 	ADC #$08
 	STA $0585,X
-	LDY $064F,X
+	LDY Objects_Frame,X
 	LDA dat_04_B1E6,Y
 	TAY
 	JSR sub_04_B6CD
@@ -2062,7 +2062,7 @@ loc_04_B294:
 	TYA
 	EOR #$04
 	TAY
-	LDA $0657,X
+	LDA Objects_ID,X
 	CMP #$6E
 	BCC loc_04_B2E3
 	LDA $06CD,X
@@ -2132,7 +2132,7 @@ loc_04_B30F:
 	ORA #$03
 	STA Sprite_RAM+10,Y
 	STA Sprite_RAM+14,Y
-	LDA $064F,X
+	LDA Objects_Frame,X
 	LDX #$00
 	LSR A
 	BCC loc_04_B333
@@ -2152,7 +2152,7 @@ loc_04_B33A:
 	LDX $CD
 	RTS
 loc_04_B349:
-	LDA $0657,X
+	LDA Objects_ID,X
 	CMP #$7C
 	BNE sub_04_B36D
 	LDA $065F,X
@@ -2266,12 +2266,12 @@ loc_04_B3FF:
 	SBC #$08
 	STA Sprite_RAM+20,Y
 loc_04_B421:
-	LDA $0657,X
+	LDA Objects_ID,X
 	CMP #$7C
 	BNE loc_04_B42B
 	JMP loc_04_B4B0
 loc_04_B42B:
-	LDA $0647,X
+	LDA Objects_State,X
 	CMP #$02
 	BEQ loc_04_B435
 	JMP loc_04_B4D5
@@ -2316,17 +2316,17 @@ loc_04_B462:
 	LDY $0585,X
 	LDA #$91
 	STA Sprite_RAM+17,Y
-	LDA $064F,X
+	LDA Objects_Frame,X
 	LSR A
 	LDA #$9F
 	BCS loc_04_B490
 	LDA #$97
 loc_04_B490:
 	STA Sprite_RAM+21,Y
-	LDA $0657,X
+	LDA Objects_ID,X
 	CMP #$7E
 	BCC loc_04_B4A7
-	LDA $064F,X
+	LDA Objects_Frame,X
 	LSR A
 	LDA #$B9
 	BCC loc_04_B4A4
@@ -2339,7 +2339,7 @@ loc_04_B4A7:
 	STA Sprite_RAM+22,Y
 	RTS
 loc_04_B4B0:
-	LDA $0647,X
+	LDA Objects_State,X
 	CMP #$07
 	BEQ loc_04_B4C2
 	LDA #$85
@@ -2384,7 +2384,7 @@ loc_04_B523:
 	LSR A
 	LSR A
 	AND #$01
-	STA $064F,X
+	STA Objects_Frame,X
 	JSR sub_04_B5A7
 	JSR sub_00_D329
 loc_04_B534:
@@ -2513,7 +2513,7 @@ loc_04_B613:
 	EOR #$40
 	STA Sprite_RAM+18,Y
 	STA Sprite_RAM+22,Y
-	LDA $064F,X
+	LDA Objects_Frame,X
 	LSR A
 	LDA #$A1
 	BCC loc_04_B628
@@ -2663,7 +2663,7 @@ loc_04_B71A:
 	ORA #$40
 loc_04_B721:
 	STA Sprite_RAM+6,Y
-	LDA $064F,X
+	LDA Objects_Frame,X
 	LDX $03CA
 	ASL A
 	CLC
@@ -2741,7 +2741,7 @@ dat_04_B7F2:
 	LSR A
 	LSR A
 	AND #$01
-	STA $064F,X
+	STA Objects_Frame,X
 	LDA $9A,X
 	JSR JumpTable_Dispatch
 dat_04_B81A:
@@ -3273,10 +3273,10 @@ loc_04_BBFC:
 	JSR sub_04_BC6E
 	JMP sub_04_AF4B
 loc_04_BC02:
-	LDA $0647,X
+	LDA Objects_State,X
 	CMP #$02
 	BNE loc_04_BC16
-	LDA $0657,X
+	LDA Objects_ID,X
 	SEC
 	SBC #$8A
 	JSR JumpTable_Dispatch
@@ -3289,9 +3289,9 @@ loc_04_BC16:
 	LDA Frame_Counter
 	AND #$01
 	BNE loc_04_BC2A
-	LDA $064F,X
+	LDA Objects_Frame,X
 	EOR #$01
-	STA $064F,X
+	STA Objects_Frame,X
 loc_04_BC2A:
 	JMP sub_04_B6CB
 sub_04_BC2D:
@@ -3373,7 +3373,7 @@ loc_04_BCAA:
 	LSR A
 	LSR A
 	LSR A
-	STA $064F,X
+	STA Objects_Frame,X
 	LDA $9A,X
 	CMP #$30
 	BCC loc_04_BCC2
@@ -3388,7 +3388,7 @@ loc_04_BCC5:
 	AND #$04
 	BEQ loc_04_BCED
 	LDA #$00
-	STA $064F,X
+	STA Objects_Frame,X
 	INC $9A,X
 	LDA $9A,X
 	CMP #$20
@@ -3397,7 +3397,7 @@ loc_04_BCC5:
 	TAY
 	LDA loc_04_BCC2,Y
 	STA Objects_YVel,X
-	INC $064F,X
+	INC Objects_Frame,X
 	LDA #$00
 	STA $9A,X
 	CPY #$01
@@ -3505,7 +3505,7 @@ loc_04_BDB3:
 	LDX $CD
 	RTS
 loc_04_BDB6:
-	LDA $0647,X
+	LDA Objects_State,X
 	CMP #$02
 	BEQ loc_04_BDE2
 	LDA $076A,X
@@ -3521,7 +3521,7 @@ loc_04_BDB6:
 	JSR sub_04_AF4B
 	INC $076A,X
 	LDA #$02
-	STA $0647,X
+	STA Objects_State,X
 loc_04_BDE2:
 	JMP loc_04_B088
 loc_04_BDE5:

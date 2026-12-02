@@ -468,10 +468,10 @@ loc_43_A41F:
 	LDA $06A4,X
 	BEQ loc_43_A459
 	LDY $069C,X
-	LDA $0647,Y
+	LDA Objects_State,Y
 	CMP #$02
 	BNE loc_43_A44F
-	LDA $0657,Y
+	LDA Objects_ID,Y
 	CMP #$67
 	BNE loc_43_A44F
 	LDA a:$009A,Y
@@ -1053,7 +1053,7 @@ loc_43_A8A3:
 	LSR A
 	TAY
 	STY Temp_01
-	LDA $0647,Y
+	LDA Objects_State,Y
 	CMP #$02
 	BNE loc_43_A8BE
 	LDA $0637,Y
@@ -1076,7 +1076,7 @@ loc_43_A8C1:
 	INC Temp_00
 	INC Temp_00
 loc_43_A8DA:
-	LDA $0657,Y
+	LDA Objects_ID,Y
 	CMP #$86
 	BNE loc_43_A8E8
 	LDA Temp_00
@@ -1084,7 +1084,7 @@ loc_43_A8DA:
 	ADC #$04
 	STA Temp_00
 loc_43_A8E8:
-	LDA $0657,Y
+	LDA Objects_ID,Y
 	CMP #$05
 	BNE loc_43_A8F6
 	LDA Temp_00
@@ -1453,10 +1453,10 @@ loc_43_AB8A:
 	LSR A
 	LSR A
 	TAY
-	LDA $0647,Y
+	LDA Objects_State,Y
 	CMP #$02
 	BNE loc_43_ABD9
-	LDA $0657,Y
+	LDA Objects_ID,Y
 	CMP #$82
 	BNE loc_43_ABD9
 	LDA $05AD,X
@@ -2067,7 +2067,7 @@ loc_43_B09D:
 	CMP #$EE
 	BEQ loc_43_B0DA
 	LDY $069C,X
-	LDA $0647,Y
+	LDA Objects_State,Y
 	CMP #$00
 	BNE loc_43_B0C2
 	JMP sub_43_A9F9
@@ -2181,7 +2181,7 @@ loc_43_B18F:
 	STA Temp_02
 	LDY #$04
 loc_43_B198:
-	LDA $0647,Y
+	LDA Objects_State,Y
 	CMP #$04
 	BEQ loc_43_B1A8
 	CMP #$05
@@ -2202,7 +2202,7 @@ loc_43_B1A8:
 	CLC
 	ADC #$05
 	JSR sub_43_AA45
-	LDA $0647,Y
+	LDA Objects_State,Y
 	CMP #$04
 	BNE loc_43_B1D7
 	TYA

@@ -229,7 +229,7 @@ loc_24_A395:
 	STA Sprite_RAM+64,Y
 	DEY
 	BPL loc_24_A395
-	LDY $064F
+	LDY Objects_Frame
 	LDX dat_24_A38B,Y
 	LDY #$14
 loc_24_A3A6:
@@ -363,10 +363,10 @@ sub_24_A493:
 	LDA Frame_Counter
 	AND #$07
 	BNE loc_24_A4A3
-	DEC $064F
+	DEC Objects_Frame
 	BPL loc_24_A4A3
 	LDA #$02
-	STA $064F
+	STA Objects_Frame
 loc_24_A4A3:
 	LDA World_Current
 	JSR JumpTable_Dispatch
@@ -2692,7 +2692,7 @@ sub_24_B976:
 	RTS
 sub_24_B9A1:
 	LDX #$00
-	STA $0657,X
+	STA Objects_ID,X
 	LDA #$5E
 	STA FarCall_Target
 	LDA #$D6
@@ -2700,7 +2700,7 @@ sub_24_B9A1:
 	LDA #$00
 	JSR FarCall_MapC000
 	LDA #$02
-	STA $0647,X
+	STA Objects_State,X
 	RTS
 loc_24_B9B9:
 	LDA $9A

@@ -1535,10 +1535,10 @@ loc_27_BD78:
 	LDA $0637,Y
 	ORA $0667,Y
 	BNE loc_27_BDA5
-	LDX $0647,Y
+	LDX Objects_State,Y
 	LDA $DDB0,X
 	BNE loc_27_BDA5
-	LDX $0657,Y
+	LDX Objects_ID,Y
 	CPX #$E0
 	BCC loc_27_BD94
 	TXA
@@ -1601,7 +1601,7 @@ loc_27_BE2D:
 	LDA $ED
 	CMP #$04
 	BNE loc_27_BE48
-	LDA $0657,Y
+	LDA Objects_ID,Y
 	LDX #$23
 loc_27_BE38:
 	CMP dat_27_BDCB,X
@@ -1647,7 +1647,7 @@ loc_27_BE77:
 	JSR $C46D
 	LDX $CD
 	LDA #$06
-	STA $0647,Y
+	STA Objects_State,Y
 loc_27_BE88:
 	RTS
 loc_27_BE89:
@@ -1655,11 +1655,11 @@ loc_27_BE89:
 loc_27_BE8C:
 	LDA #$FE
 	STA $0518,Y
-	LDA $0647,Y
+	LDA Objects_State,Y
 	CMP #$05
 	BNE loc_27_BEA2
 	LDA #$03
-	STA $0647,Y
+	STA Objects_State,Y
 	LDA #$00
 	STA a:Objects_XVel,Y
 loc_27_BEA2:

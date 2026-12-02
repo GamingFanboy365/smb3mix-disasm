@@ -145,10 +145,10 @@ loc_08_A160:
 	BCS loc_08_A178
 	LDY $04EC
 loc_08_A178:
-	LDA $064C
+	LDA Objects_State+5
 	CMP #$00
 	BEQ loc_08_A186
-	LDA $065C
+	LDA Objects_ID+5
 	CMP #$20
 	BEQ loc_08_A18B
 loc_08_A186:
@@ -2649,7 +2649,7 @@ loc_08_B5C4:
 loc_08_B5C5:
 	STY $0573
 	LDY #$06
-	LDA $0647,Y
+	LDA Objects_State,Y
 	BEQ loc_08_B5D0
 	INY
 loc_08_B5D0:
@@ -2682,10 +2682,10 @@ loc_08_B603:
 	LDA $0572
 	BNE loc_08_B62A
 	LDY #$06
-	LDA $0647,Y
+	LDA Objects_State,Y
 	ORA $0526
 	BEQ loc_08_B61A
-	LDA $0648,Y
+	LDA Objects_State+1,Y
 	ORA $0527
 	BNE loc_08_B62A
 loc_08_B61A:
