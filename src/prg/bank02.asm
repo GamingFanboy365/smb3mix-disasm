@@ -18,18 +18,22 @@
 	.byte $6D, $D5, $CB, $DB, $6D, $D5, $2B, $B7, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5
 	.byte $6D, $D5, $CB, $DB, $CB, $DB, $6D, $D5, $51, $00, $53, $53, $53, $12, $16, $16
 	.byte $51, $25, $32, $11, $01, $25, $11, $12, $16, $16, $53, $53, $53, $12, $52, $11
-	.byte $53, $12, $53, $12, $51, $11, $16, $11, $53, $01, $16, $34, $20, $00, $20, $20
-	.byte $20, $11, $20, $22, $20, $00, $00, $10, $00, $23, $13, $10, $20, $20, $20, $20
-	.byte $20, $10, $90, $11, $90, $11, $90, $10, $20, $00, $12, $11, $90, $00, $20, $10
-	.byte $85, $A5, $85, $85, $85, $03, $0E, $12, $85, $05, $81, $81, $80, $05, $A1, $21
-	.byte $82, $82, $85, $85, $85, $21, $85, $01, $85, $21, $85, $A5, $85, $8B, $11, $01
-	.byte $85, $80, $0E, $85, $00, $00, $0E, $0E, $0E, $0A, $0A, $1E, $0E, $1A, $92, $12
-	.byte $12, $12, $00, $0A, $05, $00, $0E, $0E, $0E, $0A, $93, $CF, $0E, $0A, $1A, $93
-	.byte $00, $00, $00, $CF, $0E, $12, $0A, $00, $00, $00, $00, $00, $00, $00, $05, $03
-	.byte $00, $09, $00, $00, $17, $05, $00, $00, $00, $00, $00, $00, $00, $00, $00, $09
-	.byte $00, $00, $00, $05, $00, $00, $00, $00, $00, $17, $09, $00, $7E, $08, $28, $28
-	.byte $28, $A8, $B2, $2E, $90, $54, $C8, $08, $0C, $12, $1E, $42, $4A, $00, $28, $28
-	.byte $28, $42, $C2, $BC, $28, $4E, $28, $96, $22, $CC, $3A, $BC, $28, $0C, $B2, $08
+	.byte $53, $12, $53, $12, $51, $11, $16, $11, $53, $01, $16, $34
+dat_02_A0FC:
+	.byte $20, $00, $20, $20, $20, $11, $20, $22, $20, $00, $00, $10, $00, $23, $13, $10
+	.byte $20, $20, $20, $20, $20, $10, $90, $11, $90, $11, $90, $10, $20, $00, $12, $11
+	.byte $90, $00, $20, $10, $85, $A5, $85, $85, $85, $03, $0E, $12, $85, $05, $81, $81
+	.byte $80, $05, $A1, $21, $82, $82, $85, $85, $85, $21, $85, $01, $85, $21, $85, $A5
+	.byte $85, $8B, $11, $01, $85, $80, $0E, $85, $00, $00, $0E, $0E, $0E, $0A, $0A, $1E
+	.byte $0E, $1A, $92, $12, $12, $12, $00, $0A, $05, $00, $0E, $0E, $0E, $0A, $93, $CF
+	.byte $0E, $0A, $1A, $93, $00, $00, $00, $CF, $0E, $12, $0A, $00, $00, $00, $00, $00
+	.byte $00, $00, $05, $03, $00, $09, $00, $00, $17, $05, $00, $00, $00, $00, $00, $00
+	.byte $00, $00, $00, $09, $00, $00, $00, $05, $00, $00, $00, $00, $00, $17, $09, $00
+dat_02_A18C:
+	.byte $7E, $08, $28, $28, $28, $A8, $B2, $2E, $90, $54, $C8, $08, $0C, $12, $1E, $42
+	.byte $4A, $00, $28, $28, $28, $42, $C2, $BC, $28, $4E, $28, $96, $22, $CC, $3A, $BC
+	.byte $28, $0C, $B2, $08
+dat_02_A1B0:
 	.byte $AD, $AF, $B5, $B7, $81, $83, $85, $87, $95, $97, $B9, $BF, $85, $87, $89, $8B
 	.byte $81, $83, $A1, $A3, $A5, $A7, $A1, $A3, $AB, $AD, $A1, $A3, $A5, $A7, $B9, $BB
 	.byte $BD, $BF, $89, $8B, $8B, $8B, $8B, $8D, $8F, $9D, $9D, $9D, $9D, $9F, $A9, $AB
@@ -43,17 +47,28 @@
 	.byte $D5, $F9, $DD, $DF, $95, $95, $D9, $DB, $81, $83, $85, $87, $89, $8B, $8D, $8F
 	.byte $97, $99, $E5, $E5, $E1, $E1, $E1, $E1, $BD, $BF, $E3, $E3, $E7, $E9, $E7, $EF
 	.byte $E7, $EF, $71, $E1, $E3, $E1, $E3, $71, $D1, $D3, $D1, $D3, $7F, $57, $23, $22
-	.byte $22, $21, $7A, $4B, $5B, $00, $08, $08, $00, $00, $00, $50, $40, $30, $20, $00
-	.byte $E0, $D0, $C0, $B0, $BD, $08, $05, $D0, $42, $BD, $77, $06, $48, $A9, $00, $9D
-	.byte $77, $06, $68, $85, $0A, $D0, $08, $AD, $63, $05, $F0, $2E, $AD, $02, $06, $85
-	.byte $00, $A0, $02, $A5, $00, $38, $F9, $82, $A2, $C9, $04, $B0, $1A, $B9, $85, $A2
-	.byte $9D, $4F, $06, $98, $D0, $0A, $A5, $0A, $D0, $04, $A5, $ED, $F0, $02, $A0, $03
-	.byte $98, $9D, $6F, $06, $4C, $33, $A3, $88, $10, $D9, $60, $C9, $01, $D0, $0A, $BC
-	.byte $6F, $06, $B9, $7E, $A2, $8D, $28, $05, $60, $20, $5D, $A4, $A5, $CE, $F0, $01
-	.byte $60, $BD, $08, $05, $C9, $0A, $D0, $22, $48, $B5, $88, $85, $0C, $B5, $A3, $85
-	.byte $0D, $B5, $76, $85, $0E, $B5, $91, $48, $85, $0F, $A9, $F3, $20, $28, $DE, $68
-	.byte $09, $10, $85, $0F, $A9, $F3, $20, $28, $DE, $68, $A8, $B9, $89, $A2, $95, $D0
-	.byte $4C, $96, $DE
+	.byte $22, $21, $7A, $4B, $5B, $00, $08, $08, $00
+dat_02_A289:
+	.byte $00, $00, $50, $40, $30, $20, $00, $E0, $D0, $C0, $B0, $BD, $08, $05, $D0, $42
+	.byte $BD, $77, $06, $48, $A9, $00, $9D, $77, $06, $68, $85, $0A, $D0, $08, $AD, $63
+	.byte $05, $F0, $2E, $AD, $02, $06, $85, $00, $A0, $02, $A5, $00, $38, $F9, $82, $A2
+	.byte $C9, $04, $B0, $1A, $B9, $85, $A2, $9D, $4F, $06, $98, $D0, $0A, $A5, $0A, $D0
+	.byte $04, $A5, $ED, $F0, $02, $A0, $03, $98, $9D, $6F, $06, $4C, $33, $A3, $88, $10
+	.byte $D9, $60, $C9, $01, $D0, $0A, $BC, $6F, $06, $B9, $7E, $A2, $8D, $28, $05, $60
+	.byte $20, $5D, $A4, $A5, $CE, $F0, $01, $60, $BD, $08, $05, $C9, $0A, $D0, $22, $48
+	.byte $B5, $88, $85, $0C, $B5, $A3, $85, $0D, $B5, $76, $85, $0E, $B5, $91, $48, $85
+	.byte $0F, $A9, $F3
+	JSR sub_00_DE28
+	PLA
+	ORA #$10
+	STA $0F
+	LDA #$F3
+	JSR sub_00_DE28
+	PLA
+	TAY
+	LDA dat_02_A289,Y
+	STA $D0,X
+	JMP sub_00_DE96
 dat_02_A323:
 	.byte $00, $10, $00, $10
 dat_02_A327:
@@ -82,7 +97,7 @@ loc_02_A396:
 	LDA $91,X
 	ORA #$0E
 	STA $01
-	JSR $C4A1
+	JSR sub_00_C4A1
 	JMP loc_02_A42D
 loc_02_A3A9:
 	LDA $90
@@ -161,7 +176,7 @@ loc_02_A45D:
 	LDA $066F,X
 	CMP #$03
 	BEQ loc_02_A494
-	JSR $D722
+	JSR sub_00_D722
 	LDA $AC,X
 	STA $01
 	PHA
@@ -181,7 +196,7 @@ loc_02_A45D:
 	PLA
 	STA $01
 	JSR sub_02_A495
-	JSR $D904
+	JSR sub_00_D904
 	JSR sub_02_A495
 	LDX $CD
 loc_02_A494:
@@ -240,197 +255,1259 @@ loc_02_A4C4:
 	RTS
 	.byte $B4, $88, $D0, $04, $A5, $AB, $0A, $60, $A5, $87, $4A, $60, $24, $00, $10, $04
 	.byte $0A, $0A, $0A, $0A, $29, $F0, $60, $24, $00, $30, $04, $4A, $4A, $4A, $4A, $29
-	.byte $0F, $60, $13, $D7, $F9, $36, $7F, $BD, $03, $A6, $95, $9A, $B5, $91, $09, $04
-	.byte $95, $91, $60, $BD, $94, $06, $F0, $0F, $A9, $08, $9D, $47, $06, $A9, $1F, $9D
-	.byte $08, $05, $A9, $08, $8D, $F1, $04, $20, $96, $DE, $F6, $D0, $F6, $D0, $F6, $D0
-	.byte $20, $5A, $C5, $B5, $D9, $29, $03, $D0, $03, $20, $BD, $DE, $20, $8C, $AA, $20
-	.byte $DB, $A6, $A0, $04, $B5, $D9, $29, $04, $F0, $1D, $A9, $00, $90, $17, $A5, $EF
-	.byte $9D, $5F, $06, $A5, $15, $4A, $4A, $29, $02, $A8, $BD, $5F, $06, $0A, $0A, $A9
-	.byte $08, $B0, $02, $A9, $F8, $95, $BE, $98, $9D, $4F, $06, $20, $B6, $D5, $20, $2A
-	.byte $DA, $5E, $4F, $06, $A5, $15, $4A, $3E, $4F, $06, $20, $41, $DF, $D0, $2A, $20
-	.byte $22, $D7, $AC, $CA, $03, $B9, $8C, $A1, $18, $7D, $4F, $06, $A8, $B9, $B0, $A1
-	.byte $BC, $85, $05, $99, $01, $02, $B5, $B5, $99, $00, $02, $BD, $60, $04, $1D, $5F
-	.byte $06, $99, $02, $02, $B5, $AC, $99, $03, $02, $60, $20, $C5, $A4, $B0, $C2, $20
-	.byte $74, $AA, $A0, $04, $B5, $D9, $29, $04, $F0, $AD, $F6, $9A, $B5, $9A, $29, $A0
-	.byte $F0, $A3, $0A, $B5, $9A, $A8, $29, $5F, $D0, $0D, $90, $08, $20, $6B, $DE, $49
-	.byte $40, $9D, $5F, $06, $20, $D3, $D2, $4C, $54, $A6, $B4, $9A, $20, $6B, $DE, $45
-	.byte $EF, $0A, $10, $02, $A0, $00, $C0, $14, $B0, $03, $C8, $94, $9A, $60, $01, $FF
+	.byte $0F, $60
+dat_02_A603:
+	.byte $13, $D7, $F9, $36, $7F, $BD, $03, $A6, $95, $9A, $B5, $91, $09, $04, $95, $91
+	.byte $60, $BD, $94, $06, $F0, $0F, $A9, $08, $9D, $47, $06, $A9, $1F, $9D, $08, $05
+	.byte $A9, $08, $8D, $F1, $04
+	JSR sub_00_DE96
+	INC $D0,X
+	INC $D0,X
+	INC $D0,X
+	JSR sub_00_C55A
+	LDA $D9,X
+	AND #$03
+	BNE loc_02_A63D
+	JSR sub_00_DEBD
+loc_02_A63D:
+	JSR sub_02_AA8C
+	JSR sub_02_A6DB
+	LDY #$04
+	LDA $D9,X
+	AND #$04
+	BEQ loc_02_A668
+	LDA #$00
+	BCC loc_02_A666
+	LDA $EF
+	STA $065F,X
+loc_02_A654:
+	LDA $15
+	LSR A
+	LSR A
+	AND #$02
+	TAY
+	LDA $065F,X
+	ASL A
+	ASL A
+	LDA #$08
+	BCS loc_02_A666
+	LDA #$F8
+loc_02_A666:
+	STA $BE,X
+loc_02_A668:
+	TYA
+	STA $064F,X
+	JSR sub_00_D5B6
+	JSR sub_00_DA2A
+	LSR $064F,X
+	LDA $15
+	LSR A
+	ROL $064F,X
+	JSR sub_00_DF41
+	BNE loc_02_A6AA
+	JSR sub_00_D722
+	LDY $03CA
+	LDA dat_02_A18C,Y
+	CLC
+	ADC $064F,X
+	TAY
+	LDA dat_02_A1B0,Y
+	LDY $0585,X
+	STA $0201,Y
+	LDA $B5,X
+	STA $0200,Y
+	LDA $0460,X
+	ORA $065F,X
+	STA $0202,Y
+	LDA $AC,X
+	STA $0203,Y
+loc_02_A6AA:
+	RTS
+	.byte $20, $C5, $A4, $B0, $C2
+	JSR sub_02_AA74
+	LDY #$04
+	LDA $D9,X
+	AND #$04
+	BEQ loc_02_A668
+	INC $9A,X
+	LDA $9A,X
+	AND #$A0
+	BEQ loc_02_A666
+	ASL A
+	LDA $9A,X
+	TAY
+	AND #$5F
+	BNE loc_02_A6D8
+	BCC loc_02_A6D5
+	JSR sub_00_DE6B
+	EOR #$40
+	STA $065F,X
+loc_02_A6D5:
+	JSR sub_00_D2D3
+loc_02_A6D8:
+	JMP loc_02_A654
+sub_02_A6DB:
+	LDY $9A,X
+	JSR sub_00_DE6B
+	EOR $EF
+	ASL A
+	BPL loc_02_A6E7
+	LDY #$00
+loc_02_A6E7:
+	CPY #$14
+	BCS loc_02_A6EE
+	INY
+	STY $9A,X
+loc_02_A6EE:
+	RTS
+dat_02_A6EF:
+	.byte $01, $FF
+dat_02_A6F1:
 	.byte $05, $FB, $A9, $FF, $9D, $6F, $06, $A0, $04, $B9, $47, $06, $F0, $0C, $B9, $57
 	.byte $06, $C9, $48, $D0, $05, $98, $9D, $6F, $06, $60, $88, $10, $EC, $60, $BC, $6F
-	.byte $06, $30, $09, $B9, $7F, $00, $C9, $01, $F0, $02, $D0, $0D, $20, $DB, $A6, $B0
-	.byte $08, $A9, $00, $95, $BE, $95, $D0, $F0, $38, $20, $19, $DF, $B5, $BE, $D9, $F1
-	.byte $A6, $F0, $06, $18, $79, $EF, $A6, $95, $BE, $B9, $74, $A7, $9D, $5F, $06, $20
-	.byte $82, $DE, $A0, $00, $A5, $0E, $38, $E9, $04, $30, $01, $C8, $B5, $D0, $D9, $F1
-	.byte $A6, $F0, $06, $18, $79, $EF, $A6, $95, $D0, $20, $BD, $DE, $20, $96, $DE, $A9
-	.byte $01, $9D, $4F, $06, $20, $2A, $DA, $20, $38, $D7, $20, $B6, $D5, $4C, $B5, $D7
-	.byte $F0, $10, $00, $40, $00, $B7, $AF, $E8, $18, $10, $F8, $FE, $70, $04, $60, $A5
-	.byte $CE, $D0, $59, $BD, $47, $06, $C9, $02, $D0, $52, $20, $2A, $DA, $20, $87, $A8
-	.byte $20, $2E, $D8, $BD, $D9, $00, $29, $03, $F0, $08, $BD, $5F, $06, $49, $40, $9D
-	.byte $5F, $06, $BD, $D9, $00, $29, $04, $F0, $30, $BD, $6F, $06, $D0, $2B, $A5, $15
-	.byte $29, $10, $0A, $0A, $9D, $5F, $06, $20, $6B, $DE, $A5, $0E, $C9, $12, $10, $1C
-	.byte $C9, $EE, $30, $18, $FE, $6F, $06, $A5, $0F, $49, $40, $9D, $5F, $06, $A5, $0F
-	.byte $2A, $2A, $A8, $B9, $78, $A7, $9D, $BE, $00, $20, $29, $D3, $20, $86, $D9, $20
-	.byte $CA, $D9, $BD, $5F, $06, $29, $40, $F0, $0D, $BD, $91, $00, $18, $69, $08, $9D
-	.byte $91, $00, $3E, $37, $06, $08, $20, $E6, $D7, $BD, $85, $05, $18, $69, $10, $A8
-	.byte $A9, $F8, $99, $00, $02, $99, $04, $02, $BD, $5F, $06, $29, $40, $F0, $0E, $BD
-	.byte $91, $00, $38, $E9, $08, $9D, $91, $00, $28, $90, $09, $B0, $24, $BD, $37, $06
-	.byte $29, $20, $D0, $1D, $BD, $67, $06, $29, $02, $D0, $16, $BD, $B5, $00, $99, $00
-	.byte $02, $BD, $67, $06, $29, $01, $D0, $09, $BD, $B5, $00, $18, $69, $10, $99, $04
-	.byte $02, $A9, $A9, $99, $01, $02, $BD, $4F, $06, $29, $01, $AA, $BD, $76, $A7, $99
-	.byte $05, $02, $B9, $FA, $01, $99, $02, $02, $99, $06, $02, $29, $40, $2A, $2A, $2A
-	.byte $AA, $B9, $F3, $01, $18, $7D, $7A, $A7, $99, $03, $02, $99, $07, $02, $A6, $CD
-	.byte $BD, $5F, $06, $10, $0E, $B9, $01, $02, $48, $B9, $05, $02, $99, $01, $02, $68
-	.byte $99, $05, $02, $4C, $B6, $D5, $20, $F1, $D1, $B5, $D9, $A8, $29, $04, $F0, $03
-	.byte $20, $1B, $C5, $98, $29, $08, $F0, $04, $A9, $04, $95, $D0, $AD, $A0, $04, $C9
-	.byte $F3, $D0, $10, $A9, $D0, $95, $D0, $B5, $91, $0A, $0A, $0A, $0A, $55, $BE, $29
-	.byte $80, $D0, $1E, $98, $29, $03, $F0, $1F, $E0, $05, $D0, $15, $4A, $B5, $91, $29
-	.byte $0F, $A0, $03, $B0, $02, $A0, $03, $84, $00, $18, $65, $00, $C9, $08, $B0, $01
-	.byte $60, $20, $CC, $D2, $20, $D3, $D2, $60, $B5, $A3, $18, $69, $0B, $95, $A3, $90
-	.byte $02, $F6, $88, $A9, $80, $9D, $5F, $06, $60, $20, $B6, $D5, $20, $22, $D7, $20
-	.byte $37, $A9, $B5, $9A, $C9, $01, $F0, $0A, $C9, $02, $F0, $29, $A5, $CE, $D0, $E3
-	.byte $F0, $14, $A5, $CE, $D0, $DD, $B5, $D0, $38, $E9, $04, $C9, $F8, $B0, $02, $A9
-	.byte $F8, $95, $D0, $20, $96, $DE, $20, $5A, $C5, $B5, $D9, $29, $0C, $F0, $06, $F6
-	.byte $9A, $A9, $00, $95, $D0, $A9, $00, $8D, $46, $07, $20, $80, $BA, $90, $06, $B5
-	.byte $9A, $D0, $02, $F6, $9A, $60, $20, $57, $D7, $A5, $02, $29, $3F, $85, $02, $A5
-	.byte $15, $4A, $08, $90, $04, $98, $69, $07, $A8, $20, $4E, $D8, $A5, $06, $28, $B0
-	.byte $02, $69, $08, $A8, $E8, $E8, $A9, $10, $18, $65, $01, $85, $01, $06, $07, $06
-	.byte $07, $20, $4E, $D8, $A6, $CD, $60, $A9, $F6, $95, $BE, $60, $A9, $20, $9D, $5F
-	.byte $06, $B5, $A3, $D0, $02, $D6, $88, $D6, $A3, $60, $A9, $FA, $D0, $EB, $A9, $F8
-	.byte $D0, $E7, $F6, $7F, $D0, $EB, $20, $30, $C4, $A9, $19, $99, $43, $04, $A9, $00
-	.byte $99, $AC, $06, $99, $9C, $06, $98, $9D, $06, $04, $8A, $99, $A4, $06, $60, $00
-	.byte $03, $06, $03, $F8, $F8, $FC, $F8, $FF, $FF, $00, $FF, $A9, $56, $8D, $1D, $07
-	.byte $BD, $06, $04, $30, $32, $D0, $12, $BD, $37, $06, $85, $00, $29, $E0, $9D, $37
-	.byte $06, $20, $87, $A9, $A5, $00, $9D, $37, $06, $BC, $06, $04, $30, $19, $B5, $91
-	.byte $18, $69, $08, $99, $B5, $05, $B5, $76, $69, $00, $99, $A5, $05, $B5, $A3, $99
-	.byte $AD, $05, $B5, $88, $99, $50, $04, $A5, $15, $4A, $4A, $29, $03, $A8, $B9, $A0
-	.byte $A9, $9D, $4F, $06, $B5, $A3, $48, $18, $79, $A4, $A9, $95, $A3, $B5, $88, $48
-	.byte $18, $79, $A8, $A9, $95, $88, $20, $CE, $AA, $68, $95, $88, $68, $95, $A3, $20
-	.byte $57, $D7, $A6, $CD, $4C, $1B, $AA, $20, $CE, $AA, $A5, $CE, $D0, $33, $20, $BD
-	.byte $DE, $20, $96, $DE, $4C, $2A, $DA, $A5, $0B, $4A, $90, $25, $A5, $CF, $30, $21
-	.byte $B5, $A3, $38, $E9, $1F, $85, $A2, $B5, $88, $E9, $00, $85, $87, $A0, $00, $84
-	.byte $D8, $AD, $46, $07, $10, $01, $88, $18, $65, $90, $85, $90, $98, $65, $75, $85
-	.byte $75, $60, $20, $CE, $AA, $A5, $CE, $D0, $19, $20, $BD, $DE, $20, $80, $BA, $B5
-	.byte $BE, $D0, $03, $B0, $0B, $60, $C9, $06, $F0, $08, $AD, $5B, $05, $4A, $B0, $02
-	.byte $F6, $BE, $60, $20, $F1, $D1, $B5, $D9, $29, $08, $F0, $02, $95, $D0, $B5, $D9
-	.byte $29, $03, $F0, $07, $B5, $BE, $F0, $03, $20, $CC, $D2, $B5, $D9, $29, $04, $F0
-	.byte $E1, $4C, $1B, $C5, $F0, $10, $FF, $01, $A5, $CE, $D0, $31, $20, $A8, $AA, $20
-	.byte $BD, $DE, $4C, $80, $BA, $41, $23, $BD, $08, $05, $D0, $21, $AD, $5B, $05, $4A
-	.byte $B0, $1B, $B4, $9A, $B5, $BE, $79, $97, $AA, $95, $BE, $D9, $95, $AA, $D0, $0D
-	.byte $98, $49, $01, $95, $9A, $B4, $7F, $B9, $A6, $AA, $9D, $08, $05, $20, $B6, $D5
-	.byte $4C, $7E, $B5, $A5, $CE, $D0, $F6, $B5, $D0, $95, $BE, $20, $A8, $AA, $B5, $BE
-	.byte $95, $D0, $20, $96, $DE, $A9, $00, $8D, $46, $07, $4C, $80, $BA, $AD, $DC, $05
-	.byte $F0, $0F, $AD, $36, $05, $18, $69, $94, $95, $A3, $AD, $35, $05, $69, $00, $95
-	.byte $88, $60, $02, $06, $0A, $02, $FF, $FC, $20, $38, $D7, $20, $CE, $AA, $A5, $CE
-	.byte $D0, $EF, $B4, $7F, $95, $7F, $B9, $03, $AB, $A0, $00, $38, $F5, $9A, $10, $0A
-	.byte $C8, $C9, $FE, $B0, $05, $B5, $D0, $30, $01, $C8, $B5, $D0, $18, $79, $06, $AB
-	.byte $95, $D0, $20, $96, $DE, $B5, $9A, $18, $6D, $46, $07, $95, $9A, $A9, $00, $8D
-	.byte $46, $07, $20, $80, $BA, $90, $14, $2E, $9A, $79, $A5, $CF, $F0, $04, $4A, $4A
-	.byte $95, $D0, $A4, $ED, $F0, $02, $A0, $01, $C8, $94, $7F, $60, $A5, $15, $0A, $0A
-	.byte $0A, $29, $80, $09, $20, $9D, $5F, $06, $20, $CE, $AA, $A5, $CE, $D0, $61, $20
-	.byte $96, $DE, $20, $BD, $DE, $20, $80, $BA, $20, $48, $C8, $C9, $4E, $F0, $07, $C9
-	.byte $4F, $D0, $10, $D6, $D0, $60, $B5, $A3, $29, $0F, $C9, $04, $B0, $F5, $A9, $00
-	.byte $95, $D0, $60, $A5, $E5, $48, $0A, $2A, $2A, $29, $03, $A8, $68, $D9, $E3, $7C
-	.byte $B0, $03, $F6, $D0, $60, $20, $1B, $C5, $B5, $A3, $38, $E9, $01, $95, $A3, $B5
-	.byte $88, $E9, $00, $95, $88, $60, $20, $CE, $AA, $A5, $CE, $D0, $13, $20, $96, $DE
-	.byte $20, $BD, $DE, $20, $80, $BA, $B5, $D0, $D0, $04, $90, $04, $95, $BE, $F6, $D0
-	.byte $60, $F6, $7F, $B5, $91, $09, $08, $95, $91, $B5, $A3, $09, $06, $95, $A3, $60
-	.byte $FA, $06, $FB, $05, $FC, $04, $FD, $03, $FE, $02, $FF, $01, $00, $03, $02, $02
-	.byte $02, $02, $00, $00, $00, $01, $01, $01, $01, $03, $03, $03, $03, $C9, $CF, $CE
-	.byte $CB, $C8, $CA, $CD, $CC, $C9, $CE, $CF, $CB, $C8, $CA, $CC, $CD, $0A, $10, $0F
-	.byte $0C, $09, $0B, $0E, $0D, $0A, $0F, $10, $0C, $09, $0B, $0D, $0E, $F0, $F0, $F0
-	.byte $F0, $00, $10, $10, $10, $10, $10, $10, $10, $00, $F0, $F0, $F0, $00, $00, $08
-	.byte $08, $10, $10, $10, $08, $08, $00, $F8, $F8, $F0, $F0, $F0, $F8, $F8, $00, $20
-	.byte $CE, $AA, $A5, $CE, $D0, $99, $B5, $7F, $F0, $05, $4A, $F0, $05, $F6, $D0, $4C
-	.byte $D9, $AC, $B5, $D0, $F0, $0A, $B5, $A3, $29, $0F, $C9, $06, $D0, $7A, $F0, $08
-	.byte $B5, $91, $29, $0F, $C9, $08, $D0, $70, $A9, $03, $85, $0C, $AC, $CA, $03, $B9
-	.byte $FC, $A0, $29, $F0, $4A, $85, $00, $4A, $18, $65, $00, $A8, $84, $0D, $20, $48
-	.byte $C8, $A4, $0C, $99, $08, $00, $A4, $0D, $C8, $C8, $C8, $C6, $0C, $10, $ED, $A9
-	.byte $0C, $85, $0C, $B5, $9A, $85, $0D, $A4, $0C, $B9, $E1, $AB, $18, $65, $0D, $29
-	.byte $0F, $A8, $BE, $EE, $AB, $B5, $08, $D9, $FE, $AB, $F0, $1D, $D9, $0E, $AC, $F0
-	.byte $18, $C4, $0D, $D0, $0A, $C9, $D0, $D0, $06, $98, $49, $08, $A8, $10, $0A, $C6
-	.byte $0C, $10, $D4, $A6, $CD, $F6, $7F, $A0, $10, $A6, $CD, $98, $95, $9A, $B9, $2F
-	.byte $AC, $95, $BE, $B9, $1E, $AC, $95, $D0, $20, $96, $DE, $20, $BD, $DE, $A5, $CF
-	.byte $30, $0B, $20, $80, $BA, $90, $06, $B5, $7F, $09, $01, $95, $7F, $60, $00, $40
-	.byte $F8, $08, $AC, $5B, $00, $B9, $EF, $AC, $9D, $5F, $06, $B9, $F1, $AC, $95, $BE
-	.byte $60, $04, $04, $04, $04, $04, $02, $02, $03, $03, $03, $03, $02, $02, $02, $02
+	.byte $06, $30, $09, $B9, $7F, $00, $C9, $01, $F0, $02, $D0, $0D
+	JSR sub_02_A6DB
+	BCS loc_02_A72A
+	LDA #$00
+	STA $BE,X
+	STA $D0,X
+	BEQ loc_02_A762
+loc_02_A72A:
+	JSR sub_00_DF19
+	LDA $BE,X
+	CMP dat_02_A6F1,Y
+	BEQ loc_02_A73A
+	CLC
+	ADC dat_02_A6EF,Y
+	STA $BE,X
+loc_02_A73A:
+	LDA dat_02_A774,Y
+	STA $065F,X
+	JSR sub_00_DE82
+	LDY #$00
+	LDA $0E
+	SEC
+	SBC #$04
+	BMI loc_02_A74D
+	INY
+loc_02_A74D:
+	LDA $D0,X
+	CMP dat_02_A6F1,Y
+	BEQ loc_02_A75A
+	CLC
+	ADC dat_02_A6EF,Y
+	STA $D0,X
+loc_02_A75A:
+	JSR sub_00_DEBD
+	JSR sub_00_DE96
+	LDA #$01
+loc_02_A762:
+	STA $064F,X
+	JSR sub_00_DA2A
+	JSR sub_00_D738
+sub_02_A76B:
+	JSR sub_00_D5B6
+	JMP sub_00_D7B5
+	.byte $F0, $10, $00
+dat_02_A774:
+	.byte $40, $00
+dat_02_A776:
+	.byte $B7, $AF
+dat_02_A778:
+	.byte $E8, $18
+dat_02_A77A:
+	.byte $10, $F8, $FE, $70, $04, $60, $A5, $CE, $D0, $59, $BD, $47, $06, $C9, $02, $D0
+	.byte $52
+	JSR sub_00_DA2A
+	JSR sub_02_A887
+	JSR sub_00_D82E
+	LDA a:$00D9,X
+	AND #$03
+	BEQ loc_02_A7A3
+	LDA $065F,X
+	EOR #$40
+	STA $065F,X
+loc_02_A7A3:
+	LDA a:$00D9,X
+	AND #$04
+	BEQ loc_02_A7DA
+	LDA $066F,X
+	BNE loc_02_A7DA
+	LDA $15
+	AND #$10
+	ASL A
+	ASL A
+	STA $065F,X
+	JSR sub_00_DE6B
+	LDA $0E
+	CMP #$12
+	BPL loc_02_A7DD
+	CMP #$EE
+	BMI loc_02_A7DD
+	INC $066F,X
+	LDA $0F
+	EOR #$40
+	STA $065F,X
+	LDA $0F
+	ROL A
+	ROL A
+	TAY
+	LDA dat_02_A778,Y
+	STA a:$00BE,X
+loc_02_A7DA:
+	JSR sub_00_D329
+loc_02_A7DD:
+	JSR sub_00_D986
+	JSR sub_00_D9CA
+	LDA $065F,X
+	AND #$40
+	BEQ loc_02_A7F7
+	LDA a:$0091,X
+	CLC
+	ADC #$08
+	STA a:$0091,X
+	ROL $0637,X
+	PHP
+loc_02_A7F7:
+	JSR sub_00_D7E6
+	LDA $0585,X
+	CLC
+	ADC #$10
+	TAY
+	LDA #$F8
+	STA $0200,Y
+	STA $0204,Y
+	LDA $065F,X
+	AND #$40
+	BEQ loc_02_A81E
+	LDA a:$0091,X
+	SEC
+	SBC #$08
+	STA a:$0091,X
+	PLP
+	BCC loc_02_A825
+	BCS loc_02_A842
+loc_02_A81E:
+	LDA $0637,X
+	AND #$20
+	BNE loc_02_A842
+loc_02_A825:
+	LDA $0667,X
+	AND #$02
+	BNE loc_02_A842
+	LDA a:$00B5,X
+	STA $0200,Y
+	LDA $0667,X
+	AND #$01
+	BNE loc_02_A842
+	LDA a:$00B5,X
+	CLC
+	ADC #$10
+	STA $0204,Y
+loc_02_A842:
+	LDA #$A9
+	STA $0201,Y
+	LDA $064F,X
+	AND #$01
+	TAX
+	LDA dat_02_A776,X
+	STA $0205,Y
+	LDA $01FA,Y
+	STA $0202,Y
+	STA $0206,Y
+	AND #$40
+	ROL A
+	ROL A
+	ROL A
+	TAX
+	LDA $01F3,Y
+	CLC
+	ADC dat_02_A77A,X
+	STA $0203,Y
+	STA $0207,Y
+	LDX $CD
+	LDA $065F,X
+	BPL loc_02_A884
+	LDA $0201,Y
+	PHA
+	LDA $0205,Y
+	STA $0201,Y
+	PLA
+	STA $0205,Y
+loc_02_A884:
+	JMP sub_00_D5B6
+sub_02_A887:
+	JSR sub_00_D1F1
+	LDA $D9,X
+	TAY
+	AND #$04
+	BEQ loc_02_A894
+	JSR sub_00_C51B
+loc_02_A894:
+	TYA
+	AND #$08
+	BEQ loc_02_A89D
+	LDA #$04
+	STA $D0,X
+loc_02_A89D:
+	LDA $04A0
+	CMP #$F3
+	BNE loc_02_A8B4
+	LDA #$D0
+	STA $D0,X
+	LDA $91,X
+	ASL A
+	ASL A
+	ASL A
+	ASL A
+	EOR $BE,X
+	AND #$80
+	BNE loc_02_A8D2
+loc_02_A8B4:
+	TYA
+	AND #$03
+	BEQ loc_02_A8D8
+	CPX #$05
+	BNE loc_02_A8D2
+	LSR A
+	LDA $91,X
+	AND #$0F
+	LDY #$03
+	BCS loc_02_A8C8
+	LDY #$03
+loc_02_A8C8:
+	STY $00
+	CLC
+	ADC $00
+	CMP #$08
+	BCS loc_02_A8D2
+	RTS
+loc_02_A8D2:
+	JSR sub_00_D2CC
+	JSR sub_00_D2D3
+loc_02_A8D8:
+	RTS
+	.byte $B5, $A3, $18, $69, $0B, $95, $A3, $90, $02, $F6, $88
+loc_02_A8E4:
+	LDA #$80
+	STA $065F,X
+	RTS
+	JSR sub_00_D5B6
+	JSR sub_00_D722
+	JSR sub_02_A937
+	LDA $9A,X
+	CMP #$01
+	BEQ loc_02_A903
+	CMP #$02
+	BEQ loc_02_A926
+	LDA $CE
+	BNE loc_02_A8E4
+	BEQ loc_02_A917
+loc_02_A903:
+	LDA $CE
+	BNE loc_02_A8E4
+	LDA $D0,X
+	SEC
+	SBC #$04
+	CMP #$F8
+	BCS loc_02_A912
+	LDA #$F8
+loc_02_A912:
+	STA $D0,X
+	JSR sub_00_DE96
+loc_02_A917:
+	JSR sub_00_C55A
+	LDA $D9,X
+	AND #$0C
+	BEQ loc_02_A926
+	INC $9A,X
+	LDA #$00
+	STA $D0,X
+loc_02_A926:
+	LDA #$00
+	STA $0746
+	JSR sub_02_BA80
+	BCC loc_02_A936
+	LDA $9A,X
+	BNE loc_02_A936
+	INC $9A,X
+loc_02_A936:
+	RTS
+sub_02_A937:
+	JSR sub_00_D757
+	LDA $02
+	AND #$3F
+	STA $02
+	LDA $15
+	LSR A
+	PHP
+	BCC loc_02_A94A
+	TYA
+	ADC #$07
+	TAY
+loc_02_A94A:
+	JSR sub_00_D84E
+	LDA $06
+	PLP
+	BCS loc_02_A954
+	ADC #$08
+loc_02_A954:
+	TAY
+	INX
+	INX
+	LDA #$10
+	CLC
+	ADC $01
+	STA $01
+	ASL $07
+	ASL $07
+	JSR sub_00_D84E
+	LDX $CD
+	RTS
+	.byte $A9, $F6, $95, $BE, $60, $A9, $20, $9D, $5F, $06, $B5, $A3, $D0, $02, $D6, $88
+	.byte $D6, $A3, $60, $A9, $FA, $D0, $EB, $A9, $F8, $D0, $E7, $F6, $7F, $D0, $EB
+	JSR sub_00_C430
+	LDA #$19
+	STA $0443,Y
+	LDA #$00
+	STA $06AC,Y
+	STA $069C,Y
+	TYA
+	STA $0406,X
+	TXA
+	STA $06A4,Y
+	RTS
+	.byte $00, $03, $06, $03, $F8, $F8, $FC, $F8, $FF, $FF, $00, $FF, $A9, $56, $8D, $1D
+	.byte $07, $BD, $06, $04, $30, $32, $D0, $12, $BD, $37, $06, $85, $00, $29, $E0, $9D
+	.byte $37, $06, $20, $87, $A9, $A5, $00, $9D, $37, $06, $BC, $06, $04, $30, $19, $B5
+	.byte $91, $18, $69, $08, $99, $B5, $05, $B5, $76, $69, $00, $99, $A5, $05, $B5, $A3
+	.byte $99, $AD, $05, $B5, $88, $99, $50, $04, $A5, $15, $4A, $4A, $29, $03, $A8, $B9
+	.byte $A0, $A9, $9D, $4F, $06, $B5, $A3, $48, $18, $79, $A4, $A9, $95, $A3, $B5, $88
+	.byte $48, $18, $79, $A8, $A9, $95, $88
+	JSR sub_02_AACE
+	PLA
+	STA $88,X
+	PLA
+	STA $A3,X
+	JSR sub_00_D757
+	LDX $CD
+	JMP loc_02_AA1B
+	JSR sub_02_AACE
+loc_02_AA1B:
+	LDA $CE
+	BNE loc_02_AA52
+	JSR sub_00_DEBD
+	JSR sub_00_DE96
+	JMP sub_00_DA2A
+	.byte $A5, $0B, $4A, $90, $25, $A5, $CF, $30, $21
+sub_02_AA31:
+	LDA $A3,X
+	SEC
+	SBC #$1F
+	STA $A2
+	LDA $88,X
+	SBC #$00
+	STA $87
+	LDY #$00
+	STY $D8
+	LDA $0746
+	BPL loc_02_AA48
+	DEY
+loc_02_AA48:
+	CLC
+	ADC $90
+	STA $90
+	TYA
+	ADC $75
+	STA $75
+loc_02_AA52:
+	RTS
+	JSR sub_02_AACE
+	LDA $CE
+	BNE loc_02_AA73
+	JSR sub_00_DEBD
+	JSR sub_02_BA80
+	LDA $BE,X
+	BNE loc_02_AA67
+	BCS loc_02_AA71
+	RTS
+loc_02_AA67:
+	CMP #$06
+	BEQ loc_02_AA73
+	LDA $055B
+	LSR A
+	BCS loc_02_AA73
+loc_02_AA71:
+	INC $BE,X
+loc_02_AA73:
+	RTS
+sub_02_AA74:
+	JSR sub_00_D1F1
+	LDA $D9,X
+	AND #$08
+	BEQ loc_02_AA7F
+	STA $D0,X
+loc_02_AA7F:
+	LDA $D9,X
+	AND #$03
+	BEQ sub_02_AA8C
+	LDA $BE,X
+	BEQ sub_02_AA8C
+	JSR sub_00_D2CC
+sub_02_AA8C:
+	LDA $D9,X
+	AND #$04
+	BEQ loc_02_AA73
+	JMP sub_00_C51B
+	.byte $F0, $10, $FF, $01, $A5, $CE, $D0, $31, $20, $A8, $AA
+	JSR sub_00_DEBD
+	JMP sub_02_BA80
+	.byte $41, $23, $BD, $08, $05, $D0, $21, $AD, $5B, $05, $4A, $B0, $1B, $B4, $9A, $B5
+	.byte $BE, $79, $97, $AA, $95, $BE, $D9, $95, $AA, $D0, $0D, $98, $49, $01, $95, $9A
+	.byte $B4, $7F, $B9, $A6, $AA, $9D, $08, $05
+sub_02_AACE:
+	JSR sub_00_D5B6
+	JMP loc_02_B57E
+	.byte $A5, $CE, $D0, $F6, $B5, $D0, $95, $BE, $20, $A8, $AA, $B5, $BE, $95, $D0
+	JSR sub_00_DE96
+	LDA #$00
+	STA $0746
+	JMP sub_02_BA80
+	.byte $AD, $DC, $05, $F0, $0F, $AD, $36, $05, $18, $69, $94, $95, $A3, $AD, $35, $05
+	.byte $69, $00, $95, $88
+loc_02_AB02:
+	RTS
+dat_02_AB03:
+	.byte $02, $06, $0A
+dat_02_AB06:
+	.byte $02, $FF, $FC
+	JSR sub_00_D738
+	JSR sub_02_AACE
+	LDA $CE
+	BNE loc_02_AB02
+	LDY $7F,X
+	STA $7F,X
+	LDA dat_02_AB03,Y
+	LDY #$00
+	SEC
+	SBC $9A,X
+	BPL loc_02_AB2B
+	INY
+	CMP #$FE
+	BCS loc_02_AB2B
+	LDA $D0,X
+	BMI loc_02_AB2B
+	INY
+loc_02_AB2B:
+	LDA $D0,X
+	CLC
+	ADC dat_02_AB06,Y
+	STA $D0,X
+	JSR sub_00_DE96
+	LDA $9A,X
+	CLC
+	ADC $0746
+	STA $9A,X
+	LDA #$00
+	STA $0746
+	JSR sub_02_BA80
+	BCC loc_02_AB5C
+	ROL $799A
+	LDA $CF
+	BEQ loc_02_AB53
+	LSR A
+	LSR A
+	STA $D0,X
+loc_02_AB53:
+	LDY $ED
+	BEQ loc_02_AB59
+	LDY #$01
+loc_02_AB59:
+	INY
+	STY $7F,X
+loc_02_AB5C:
+	RTS
+	.byte $A5, $15, $0A, $0A, $0A, $29, $80, $09, $20, $9D, $5F, $06
+	JSR sub_02_AACE
+	LDA $CE
+	BNE loc_02_ABD1
+	JSR sub_00_DE96
+	JSR sub_00_DEBD
+	JSR sub_02_BA80
+	JSR sub_00_C848
+	CMP #$4E
+	BEQ loc_02_AB87
+	CMP #$4F
+	BNE loc_02_AB94
+loc_02_AB84:
+	DEC $D0,X
+	RTS
+loc_02_AB87:
+	LDA $A3,X
+	AND #$0F
+	CMP #$04
+	BCS loc_02_AB84
+	LDA #$00
+	STA $D0,X
+	RTS
+loc_02_AB94:
+	LDA $E5
+	PHA
+	ASL A
+	ROL A
+	ROL A
+	AND #$03
+	TAY
+	PLA
+	CMP $7CE3,Y
+	BCS loc_02_ABA6
+	INC $D0,X
+	RTS
+loc_02_ABA6:
+	JSR sub_00_C51B
+	LDA $A3,X
+	SEC
+	SBC #$01
+	STA $A3,X
+	LDA $88,X
+	SBC #$00
+	STA $88,X
+	RTS
+	JSR sub_02_AACE
+	LDA $CE
+	BNE loc_02_ABD1
+	JSR sub_00_DE96
+	JSR sub_00_DEBD
+	JSR sub_02_BA80
+	LDA $D0,X
+	BNE loc_02_ABCF
+	BCC loc_02_ABD1
+	STA $BE,X
+loc_02_ABCF:
+	INC $D0,X
+loc_02_ABD1:
+	RTS
+	.byte $F6, $7F, $B5, $91, $09, $08, $95, $91, $B5, $A3, $09, $06, $95, $A3
+loc_02_ABE0:
+	RTS
+dat_02_ABE1:
+	.byte $FA, $06, $FB, $05, $FC, $04, $FD, $03, $FE, $02, $FF, $01, $00
+dat_02_ABEE:
+	.byte $03, $02, $02, $02, $02, $00, $00, $00, $01, $01, $01, $01, $03, $03, $03, $03
+dat_02_ABFE:
+	.byte $C9, $CF, $CE, $CB, $C8, $CA, $CD, $CC, $C9, $CE, $CF, $CB, $C8, $CA, $CC, $CD
+dat_02_AC0E:
+	.byte $0A, $10, $0F, $0C, $09, $0B, $0E, $0D, $0A, $0F, $10, $0C, $09, $0B, $0D, $0E
+dat_02_AC1E:
+	.byte $F0, $F0, $F0, $F0, $00, $10, $10, $10, $10, $10, $10, $10, $00, $F0, $F0, $F0
+	.byte $00
+dat_02_AC2F:
+	.byte $00, $08, $08, $10, $10, $10, $08, $08, $00, $F8, $F8, $F0, $F0, $F0, $F8, $F8
+	.byte $00
+	JSR sub_02_AACE
+	LDA $CE
+	BNE loc_02_ABE0
+	LDA $7F,X
+	BEQ loc_02_AC50
+	LSR A
+	BEQ loc_02_AC53
+	INC $D0,X
+loc_02_AC50:
+	JMP loc_02_ACD9
+loc_02_AC53:
+	LDA $D0,X
+	BEQ loc_02_AC61
+	LDA $A3,X
+	AND #$0F
+	CMP #$06
+	BNE loc_02_ACD9
+	BEQ loc_02_AC69
+loc_02_AC61:
+	LDA $91,X
+	AND #$0F
+	CMP #$08
+	BNE loc_02_ACD9
+loc_02_AC69:
+	LDA #$03
+	STA $0C
+	LDY $03CA
+	LDA dat_02_A0FC,Y
+	AND #$F0
+	LSR A
+	STA $00
+	LSR A
+	CLC
+	ADC $00
+	TAY
+loc_02_AC7D:
+	STY $0D
+	JSR sub_00_C848
+	LDY $0C
+	STA a:$0008,Y
+	LDY $0D
+	INY
+	INY
+	INY
+	DEC $0C
+	BPL loc_02_AC7D
+	LDA #$0C
+	STA $0C
+	LDA $9A,X
+	STA $0D
+loc_02_AC98:
+	LDY $0C
+	LDA dat_02_ABE1,Y
+	CLC
+	ADC $0D
+	AND #$0F
+	TAY
+	LDX dat_02_ABEE,Y
+	LDA $08,X
+	CMP dat_02_ABFE,Y
+	BEQ loc_02_ACCA
+	CMP dat_02_AC0E,Y
+	BEQ loc_02_ACCA
+	CPY $0D
+	BNE loc_02_ACC0
+	CMP #$D0
+	BNE loc_02_ACC0
+	TYA
+	EOR #$08
+	TAY
+	BPL loc_02_ACCA
+loc_02_ACC0:
+	DEC $0C
+	BPL loc_02_AC98
+	LDX $CD
+	INC $7F,X
+	LDY #$10
+loc_02_ACCA:
+	LDX $CD
+	TYA
+	STA $9A,X
+	LDA dat_02_AC2F,Y
+	STA $BE,X
+	LDA dat_02_AC1E,Y
+	STA $D0,X
+loc_02_ACD9:
+	JSR sub_00_DE96
+	JSR sub_00_DEBD
+	LDA $CF
+	BMI loc_02_ACEE
+	JSR sub_02_BA80
+	BCC loc_02_ACEE
+	LDA $7F,X
+	ORA #$01
+	STA $7F,X
+loc_02_ACEE:
+	RTS
+	.byte $00, $40, $F8, $08, $AC, $5B, $00, $B9, $EF, $AC, $9D, $5F, $06, $B9, $F1, $AC
+	.byte $95, $BE, $60, $04, $04, $04, $04, $04, $02, $02, $03, $03, $03, $03, $02, $02
+	.byte $02, $02
+dat_02_AD11:
 	.byte $00, $02, $03, $02, $01
-	.res 26, $00
-	.byte $F4, $F4, $F4, $F4, $F4, $F4, $F2, $F0, $EF, $EE, $EE, $EF, $F0, $F2, $F4, $F6
-	.byte $F9, $FC, $FF, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $BD, $08, $05
-	.byte $4A, $95, $7F, $2A, $F0, $1B, $4A, $D0, $0A, $20, $20, $AE, $B5, $9A, $F0, $03
-	.byte $FE, $08, $05, $BD, $08, $05, $4A, $4A, $A8, $B9, $02, $AD, $9D, $4F, $06, $10
-	.byte $56, $20, $4F, $AE, $B5, $D9, $29, $04, $F0, $38, $A5, $15, $4A, $4A, $4A, $29
-	.byte $01, $9D, $4F, $06, $A5, $15, $7D, $03, $A6, $30, $3C, $20, $6B, $DE, $5D, $5F
-	.byte $06, $0A, $10, $0C, $A5, $15, $29, $07, $D0, $18, $20, $D3, $D2, $4C, $B2, $AD
-	.byte $A5, $0E, $18, $69, $20, $C9, $40, $B0, $09, $20, $82, $DE, $A5, $0E, $C9, $08
-	.byte $90, $04, $A9, $00, $F0, $04, $B5, $9A, $69, $10, $95, $9A, $10, $09, $A9, $3A
-	.byte $9D, $08, $05, $A9, $00, $95, $BE, $20, $74, $AA, $20, $DC, $D2, $20, $B6, $D5
-	.byte $20, $57, $D7, $A5, $02, $10, $0F, $A6, $CD, $B5, $7F, $AA, $A5, $00, $18, $7D
-	.byte $2F, $AD, $85, $00, $A6, $05, $20, $4E, $D8, $A6, $CD, $B4, $7F, $B5, $B5, $24
-	.byte $02, $30, $04, $18, $79, $2F, $AD, $85, $00, $B9, $11, $AD, $24, $02, $50, $03
-	.byte $20, $3B, $DF, $18, $65, $01, $85, $01, $A2, $A4, $A5, $06, $18, $69, $08, $A8
-	.byte $20, $4E, $D8, $A9, $02, $99, $02, $02, $09, $C0, $99, $06, $02, $A6, $CD, $60
-	.byte $20, $30, $C4, $95, $9A, $A9, $07, $99, $43, $04, $B5, $91, $99, $B5, $05, $B5
-	.byte $A3, $38, $E9, $0E, $99, $AD, $05, $B5, $88, $E9, $00, $99, $50, $04, $20, $4F
-	.byte $AE, $0A, $0A, $99, $C5, $05, $A9, $00, $99, $BD, $05, $99, $A4, $06, $60, $BD
-	.byte $5F, $06, $0A, $0A, $A9, $08, $B0, $02, $A9, $F8, $95, $BE, $60, $B5, $91, $09
-	.byte $08, $95, $91, $A9, $10, $D0, $05, $20, $F3, $AC, $A9, $0C, $95, $9A, $60, $BD
-	.byte $47, $06, $C9, $06, $F0, $03, $4C, $13, $AF, $A9, $08, $9D, $47, $06, $A9, $1F
-	.byte $9D, $08, $05, $FE, $23, $7C, $20, $30, $C4, $A9, $07, $99, $43, $04, $B5, $91
-	.byte $99, $B5, $05, $B5, $A3, $38, $F5, $9A, $99, $AD, $05, $B5, $88, $E9, $00, $99
-	.byte $50, $04, $A9, $01, $99, $A4, $06, $4A, $99, $C5, $05, $BD, $6A, $07, $29, $7C
-	.byte $4A, $4A, $AA, $BD, $C5, $AE, $20, $3B, $DF, $0A, $0A, $0A, $0A, $99, $BD, $05
-	.byte $A6, $CD, $4C, $62, $AF, $00, $FF, $FE, $FD, $FD, $FD, $FE, $FF, $00, $01, $02
-	.byte $03, $03, $03, $02, $01, $00, $FF, $FF, $FF, $00, $01, $01, $01, $00, $FF, $00
-	.byte $01, $BD, $47, $06, $C9, $06, $D0, $08, $BD, $23, $7C, $F0, $96, $4C, $62, $AF
-	.byte $20, $74, $AA, $B5, $D9, $29, $04, $F0, $1A, $A5, $15, $7D, $03, $A6, $29, $9F
-	.byte $D0, $07, $B5, $BE, $20, $3B, $DF, $95, $BE, $A5, $15, $0A, $0A, $0A, $29, $40
-	.byte $9D, $5F, $06, $BD, $6A, $07, $F0, $09, $AD, $5B, $05, $4A, $90, $03, $DE, $6A
-	.byte $07, $A0, $00, $BD, $6A, $07, $48, $29, $C0, $4A, $4A, $85, $00, $68, $0A, $5D
-	.byte $6A, $07, $25, $00, $F0, $01, $C8, $98, $9D, $4F, $06, $BD, $6A, $07, $29, $3F
-	.byte $D0, $0D, $A0, $BF, $AD, $5B, $05, $10, $02, $A0, $5F, $98, $9D, $6A, $07, $BD
-	.byte $6A, $07, $29, $7C, $4A, $4A, $A8, $B5, $9A, $18, $79, $C5, $AE, $95, $9A, $20
-	.byte $2A, $DA, $20, $B6, $D5, $20, $57, $D7, $A6, $CD, $BD, $57, $06, $C9, $46, $F0
-	.byte $07, $A5, $00, $18, $69, $06, $85, $00, $A6, $05, $A5, $02, $10, $03, $20, $4F
-	.byte $B0, $20, $4E, $D8, $46, $04, $A5, $00, $18, $69, $10, $85, $00, $98, $18, $69
-	.byte $08, $A8, $A6, $05, $A5, $02, $30, $03, $20, $4F, $B0, $20, $4E, $D8, $A5, $02
-	.byte $30, $02, $A4, $06, $A5, $02, $29, $BC, $09, $01, $99, $02, $02, $09, $40, $99
-	.byte $06, $02, $A6, $CD, $BD, $57, $06, $C9, $46, $D0, $0D, $B9, $0A, $02, $29, $BF
-	.byte $99, $0A, $02, $09, $40, $99, $0E, $02, $BD, $47, $06, $C9, $06, $F0, $7D, $B5
-	.byte $88, $48, $B5, $A3, $48, $38, $F5, $9A, $95, $A3, $B5, $88, $E9, $00, $95, $88
-	.byte $A0, $00, $20, $D5, $D9, $20, $57, $D7, $AD, $5B, $05, $4A, $29, $03, $AA, $A5
-	.byte $01, $18, $7D, $DD, $AE, $85, $01, $98, $18, $69, $10, $A8, $A2, $A4, $20, $4E
-	.byte $D8, $AD, $5B, $05, $4A, $4A, $4A, $6A, $29, $80, $09, $02, $99, $02, $02, $49
-	.byte $C0, $99, $06, $02, $A6, $CD, $BD, $47, $06, $C9, $06, $F0, $23, $A5, $CE, $D0
-	.byte $1F, $20, $41, $DF, $D0, $1A, $BD, $57, $06, $48, $A9, $29, $9D, $57, $06, $20
-	.byte $26, $DA, $90, $08, $AD, $41, $05, $D0, $03, $20, $B7, $DB, $68, $9D, $57, $06
-	.byte $68, $95, $A3, $68, $95, $88, $20, $CA, $D9, $20, $22, $D7, $4C, $F0, $B0, $A6
-	.byte $CD, $BD, $57, $06, $A2, $B8, $C9, $2A, $F0, $02, $A2, $BA, $60, $A5, $15, $29
-	.byte $08, $4A, $4A, $4A, $9D, $4F, $06, $20, $B6, $D5, $20, $AE, $B0, $20, $DC, $D2
-	.byte $BD, $47, $06, $C9, $03, $D0, $31, $B5, $BE, $0A, $48, $20, $5E, $D6, $A9, $42
-	.byte $9D, $57, $06, $A9, $02, $9D, $47, $06, $B5, $A3, $18, $69, $10, $95, $A3, $B5
-	.byte $88, $69, $00, $95, $88, $AD, $6D, $05, $F0, $05, $A9, $06, $9D, $47, $06, $68
-	.byte $95, $BE, $4C, $ED, $B0, $4C, $A8, $B0, $20, $E6, $D7, $A6, $CD, $60, $BD, $08
-	.byte $05, $F0, $05, $A9, $20, $9D, $60, $04, $20, $F1, $D1, $B5, $D9, $29, $08, $F0
-	.byte $02, $95, $D0, $B5, $D9, $29, $03, $F0, $07, $B5, $BE, $F0, $03, $20, $CC, $D2
-	.byte $B5, $D9, $29, $04, $F0, $03, $20, $1B, $C5, $60, $A5, $15, $29, $08, $4A, $4A
-	.byte $4A, $9D, $4F, $06, $20, $B6, $D5, $20, $AE, $B0, $20, $DC, $D2, $4C, $B5, $D7
-	.byte $A9, $4F, $8D, $1E, $07, $60, $F6, $7F, $60, $20, $74, $AA, $A5, $15, $4A, $4A
-	.byte $29, $02, $A8, $20, $6B, $DE, $85, $0D, $A5, $0E, $18, $69, $03, $C9, $06, $B0
-	.byte $16, $20, $82, $DE, $A5, $0E, $30, $0F, $C8, $B5, $D9, $29, $04, $F0, $08, $A9
-	.byte $00, $95, $BE, $A9, $D0, $95, $D0, $98, $9D, $4F, $06, $20, $6B, $A7, $20, $2A
-	.byte $DA, $B5, $7F, $D0, $06, $A5, $0D, $9D, $5F, $06, $60, $BD, $08, $05, $F0, $06
-	.byte $4A, $D0, $26, $20, $D3, $D2, $B5, $D9, $29, $04, $F0, $1D, $B5, $D0, $30, $19
-	.byte $D6, $9A, $10, $0E, $A9, $08, $95, $9A, $A9, $20, $9D, $08, $05, $A9, $00, $95
-	.byte $BE, $60, $20, $4F, $AE, $A9, $F0, $95, $D0, $60, $0F, $36, $28, $07, $0F, $36
-	.byte $25, $07, $0F, $36, $39, $07, $0F, $36, $21, $07, $01, $00, $00, $00, $00, $00
-	.byte $12, $00, $AC, $29, $07, $B9, $7A, $B1, $48, $4A, $4A, $4A, $4A, $9D, $4F, $06
-	.byte $0A, $0A, $0A, $0A, $49, $FF, $18, $69, $01, $95, $BE, $68, $29, $0F, $48, $BD
-	.byte $4F, $06, $18, $69, $01, $0A, $0A, $0A, $A8, $88, $A2, $1B, $B9, $6A, $B1, $9D
-	.byte $B3, $07, $9D, $43, $7C, $CA, $88, $98, $29, $07, $C9, $07, $D0, $EE, $68, $A8
-	.byte $A6, $CD, $4C, $D7, $B1, $B5, $76, $F0, $04, $A0, $03, $D0, $0A, $B4, $88, $F0
-	.byte $06, $AD, $1E, $00, $F0, $01, $C8, $94, $9A, $A9, $12, $85, $67, $A9, $C3, $85
-	.byte $68, $A9, $1E
+	.res 25, $00
+dat_02_AD2F:
+	.byte $00, $F4, $F4, $F4, $F4, $F4, $F4, $F2, $F0, $EF, $EE, $EE, $EF, $F0, $F2, $F4
+	.byte $F6, $F9, $FC, $FF, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $BD, $08
+	.byte $05, $4A, $95, $7F, $2A, $F0, $1B, $4A, $D0, $0A, $20, $20, $AE, $B5, $9A, $F0
+	.byte $03, $FE, $08, $05, $BD, $08, $05, $4A, $4A, $A8, $B9, $02, $AD, $9D, $4F, $06
+	.byte $10, $56
+	JSR sub_02_AE4F
+	LDA $D9,X
+	AND #$04
+	BEQ loc_02_ADB2
+	LDA $15
+	LSR A
+	LSR A
+	LSR A
+	AND #$01
+	STA $064F,X
+	LDA $15
+	ADC dat_02_A603,X
+	BMI loc_02_ADC7
+	JSR sub_00_DE6B
+	EOR $065F,X
+	ASL A
+	BPL loc_02_ADA0
+	LDA $15
+	AND #$07
+	BNE loc_02_ADB2
+	JSR sub_00_D2D3
+	JMP loc_02_ADB2
+loc_02_ADA0:
+	LDA $0E
+	CLC
+	ADC #$20
+	CMP #$40
+	BCS loc_02_ADB2
+	JSR sub_00_DE82
+	LDA $0E
+	CMP #$08
+	BCC loc_02_ADB6
+loc_02_ADB2:
+	LDA #$00
+	BEQ loc_02_ADBA
+loc_02_ADB6:
+	LDA $9A,X
+	ADC #$10
+loc_02_ADBA:
+	STA $9A,X
+	BPL loc_02_ADC7
+	LDA #$3A
+	STA $0508,X
+	LDA #$00
+	STA $BE,X
+loc_02_ADC7:
+	JSR sub_02_AA74
+	JSR sub_00_D2DC
+	JSR sub_00_D5B6
+	JSR sub_00_D757
+	LDA $02
+	BPL loc_02_ADE6
+	LDX $CD
+	LDA $7F,X
+	TAX
+	LDA $00
+	CLC
+	ADC dat_02_AD2F,X
+	STA $00
+	LDX $05
+loc_02_ADE6:
+	JSR sub_00_D84E
+	LDX $CD
+	LDY $7F,X
+	LDA $B5,X
+	BIT $02
+	BMI loc_02_ADF7
+	CLC
+	ADC dat_02_AD2F,Y
+loc_02_ADF7:
+	STA $00
+	LDA dat_02_AD11,Y
+	BIT $02
+	BVC loc_02_AE03
+	JSR sub_00_DF3B
+loc_02_AE03:
+	CLC
+	ADC $01
+	STA $01
+	LDX #$A4
+	LDA $06
+	CLC
+	ADC #$08
+	TAY
+	JSR sub_00_D84E
+	LDA #$02
+	STA $0202,Y
+	ORA #$C0
+	STA $0206,Y
+	LDX $CD
+	RTS
+	JSR sub_00_C430
+	STA $9A,X
+	LDA #$07
+	STA $0443,Y
+	LDA $91,X
+	STA $05B5,Y
+	LDA $A3,X
+	SEC
+	SBC #$0E
+	STA $05AD,Y
+	LDA $88,X
+	SBC #$00
+	STA $0450,Y
+	JSR sub_02_AE4F
+	ASL A
+	ASL A
+	STA $05C5,Y
+	LDA #$00
+	STA $05BD,Y
+	STA $06A4,Y
+	RTS
+sub_02_AE4F:
+	LDA $065F,X
+	ASL A
+	ASL A
+	LDA #$08
+	BCS loc_02_AE5A
+	LDA #$F8
+loc_02_AE5A:
+	STA $BE,X
+	RTS
+	.byte $B5, $91, $09, $08, $95, $91, $A9, $10, $D0, $05, $20, $F3, $AC, $A9, $0C, $95
+	.byte $9A, $60, $BD, $47, $06, $C9, $06, $F0, $03, $4C, $13, $AF, $A9, $08, $9D, $47
+	.byte $06, $A9, $1F, $9D, $08, $05, $FE, $23, $7C
+	JSR sub_00_C430
+	LDA #$07
+	STA $0443,Y
+	LDA $91,X
+	STA $05B5,Y
+	LDA $A3,X
+	SEC
+	SBC $9A,X
+	STA $05AD,Y
+	LDA $88,X
+	SBC #$00
+	STA $0450,Y
+	LDA #$01
+	STA $06A4,Y
+	LSR A
+	STA $05C5,Y
+	LDA $076A,X
+	AND #$7C
+	LSR A
+	LSR A
+	TAX
+	LDA dat_02_AEC5,X
+	JSR sub_00_DF3B
+	ASL A
+	ASL A
+	ASL A
+	ASL A
+	STA $05BD,Y
+	LDX $CD
+	JMP loc_02_AF62
+dat_02_AEC5:
+	.byte $00, $FF, $FE, $FD, $FD, $FD, $FE, $FF, $00, $01, $02, $03, $03, $03, $02, $01
+	.byte $00, $FF, $FF, $FF, $00, $01, $01, $01
+dat_02_AEDD:
+	.byte $00, $FF, $00, $01, $BD, $47, $06, $C9, $06, $D0, $08, $BD, $23, $7C, $F0, $96
+	.byte $4C, $62, $AF
+	JSR sub_02_AA74
+	LDA $D9,X
+	AND #$04
+	BEQ loc_02_AF13
+	LDA $15
+	ADC dat_02_A603,X
+	AND #$9F
+	BNE loc_02_AF09
+	LDA $BE,X
+	JSR sub_00_DF3B
+	STA $BE,X
+loc_02_AF09:
+	LDA $15
+	ASL A
+	ASL A
+	ASL A
+	AND #$40
+	STA $065F,X
+loc_02_AF13:
+	LDA $076A,X
+	BEQ loc_02_AF21
+	LDA $055B
+	LSR A
+	BCC loc_02_AF21
+	DEC $076A,X
+loc_02_AF21:
+	LDY #$00
+	LDA $076A,X
+	PHA
+	AND #$C0
+	LSR A
+	LSR A
+	STA $00
+	PLA
+	ASL A
+	EOR $076A,X
+	AND $00
+	BEQ loc_02_AF37
+	INY
+loc_02_AF37:
+	TYA
+	STA $064F,X
+	LDA $076A,X
+	AND #$3F
+	BNE loc_02_AF4F
+	LDY #$BF
+	LDA $055B
+	BPL loc_02_AF4B
+	LDY #$5F
+loc_02_AF4B:
+	TYA
+	STA $076A,X
+loc_02_AF4F:
+	LDA $076A,X
+	AND #$7C
+	LSR A
+	LSR A
+	TAY
+	LDA $9A,X
+	CLC
+	ADC dat_02_AEC5,Y
+	STA $9A,X
+	JSR sub_00_DA2A
+loc_02_AF62:
+	JSR sub_00_D5B6
+	JSR sub_00_D757
+	LDX $CD
+	LDA $0657,X
+	CMP #$46
+	BEQ loc_02_AF78
+	LDA $00
+	CLC
+	ADC #$06
+	STA $00
+loc_02_AF78:
+	LDX $05
+	LDA $02
+	BPL loc_02_AF81
+	JSR sub_02_B04F
+loc_02_AF81:
+	JSR sub_00_D84E
+	LSR $04
+	LDA $00
+	CLC
+	ADC #$10
+	STA $00
+	TYA
+	CLC
+	ADC #$08
+	TAY
+	LDX $05
+	LDA $02
+	BMI loc_02_AF9B
+	JSR sub_02_B04F
+loc_02_AF9B:
+	JSR sub_00_D84E
+	LDA $02
+	BMI loc_02_AFA4
+	LDY $06
+loc_02_AFA4:
+	LDA $02
+	AND #$BC
+	ORA #$01
+	STA $0202,Y
+	ORA #$40
+	STA $0206,Y
+	LDX $CD
+	LDA $0657,X
+	CMP #$46
+	BNE loc_02_AFC8
+	LDA $020A,Y
+	AND #$BF
+	STA $020A,Y
+	ORA #$40
+	STA $020E,Y
+loc_02_AFC8:
+	LDA $0647,X
+	CMP #$06
+	BEQ loc_02_B04C
+	LDA $88,X
+	PHA
+	LDA $A3,X
+	PHA
+	SEC
+	SBC $9A,X
+	STA $A3,X
+	LDA $88,X
+	SBC #$00
+	STA $88,X
+	LDY #$00
+	JSR sub_00_D9D5
+	JSR sub_00_D757
+	LDA $055B
+	LSR A
+	AND #$03
+	TAX
+	LDA $01
+	CLC
+	ADC dat_02_AEDD,X
+	STA $01
+	TYA
+	CLC
+	ADC #$10
+	TAY
+	LDX #$A4
+	JSR sub_00_D84E
+	LDA $055B
+	LSR A
+	LSR A
+	LSR A
+	ROR A
+	AND #$80
+	ORA #$02
+	STA $0202,Y
+	EOR #$C0
+	STA $0206,Y
+	LDX $CD
+	LDA $0647,X
+	CMP #$06
+	BEQ loc_02_B040
+	LDA $CE
+	BNE loc_02_B040
+	JSR sub_00_DF41
+	BNE loc_02_B040
+	LDA $0657,X
+	PHA
+	LDA #$29
+	STA $0657,X
+	JSR sub_00_DA26
+	BCC loc_02_B03C
+	LDA $0541
+	BNE loc_02_B03C
+	JSR sub_00_DBB7
+loc_02_B03C:
+	PLA
+	STA $0657,X
+loc_02_B040:
+	PLA
+	STA $A3,X
+	PLA
+	STA $88,X
+	JSR sub_00_D9CA
+	JSR sub_00_D722
+loc_02_B04C:
+	JMP loc_02_B0F0
+sub_02_B04F:
+	LDX $CD
+	LDA $0657,X
+	LDX #$B8
+	CMP #$2A
+	BEQ loc_02_B05C
+	LDX #$BA
+loc_02_B05C:
+	RTS
+	.byte $A5, $15, $29, $08, $4A, $4A, $4A, $9D, $4F, $06
+	JSR sub_00_D5B6
+	JSR sub_02_B0AE
+	JSR sub_00_D2DC
+	LDA $0647,X
+	CMP #$03
+	BNE loc_02_B0A8
+	LDA $BE,X
+	ASL A
+	PHA
+	JSR sub_00_D65E
+	LDA #$42
+	STA $0657,X
+	LDA #$02
+	STA $0647,X
+	LDA $A3,X
+	CLC
+	ADC #$10
+	STA $A3,X
+	LDA $88,X
+	ADC #$00
+	STA $88,X
+	LDA $056D
+	BEQ loc_02_B09F
+	LDA #$06
+	STA $0647,X
+loc_02_B09F:
+	PLA
+	STA $BE,X
+	JMP loc_02_B0ED
+	.byte $4C, $A8, $B0
+loc_02_B0A8:
+	JSR sub_00_D7E6
+	LDX $CD
+	RTS
+sub_02_B0AE:
+	LDA $0508,X
+	BEQ loc_02_B0B8
+	LDA #$20
+	STA $0460,X
+loc_02_B0B8:
+	JSR sub_00_D1F1
+	LDA $D9,X
+	AND #$08
+	BEQ loc_02_B0C3
+	STA $D0,X
+loc_02_B0C3:
+	LDA $D9,X
+	AND #$03
+	BEQ loc_02_B0D0
+	LDA $BE,X
+	BEQ loc_02_B0D0
+	JSR sub_00_D2CC
+loc_02_B0D0:
+	LDA $D9,X
+	AND #$04
+	BEQ loc_02_B0D9
+	JSR sub_00_C51B
+loc_02_B0D9:
+	RTS
+	.byte $A5, $15, $29, $08, $4A, $4A, $4A, $9D, $4F, $06
+	JSR sub_00_D5B6
+	JSR sub_02_B0AE
+	JSR sub_00_D2DC
+loc_02_B0ED:
+	JMP sub_00_D7B5
+loc_02_B0F0:
+	LDA #$4F
+	STA CHRBank_Regs+5
+	RTS
+	.byte $F6, $7F, $60
+	JSR sub_02_AA74
+	LDA $15
+	LSR A
+	LSR A
+	AND #$02
+	TAY
+	JSR sub_00_DE6B
+	STA $0D
+	LDA $0E
+	CLC
+	ADC #$03
+	CMP #$06
+	BCS loc_02_B127
+	JSR sub_00_DE82
+	LDA $0E
+	BMI loc_02_B127
+	INY
+	LDA $D9,X
+	AND #$04
+	BEQ loc_02_B127
+	LDA #$00
+	STA $BE,X
+	LDA #$D0
+	STA $D0,X
+loc_02_B127:
+	TYA
+	STA $064F,X
+	JSR sub_02_A76B
+	JSR sub_00_DA2A
+	LDA $7F,X
+	BNE loc_02_B13B
+	LDA $0D
+	STA $065F,X
+	RTS
+loc_02_B13B:
+	LDA $0508,X
+	BEQ loc_02_B146
+	LSR A
+	BNE loc_02_B169
+	JSR sub_00_D2D3
+loc_02_B146:
+	LDA $D9,X
+	AND #$04
+	BEQ loc_02_B169
+	LDA $D0,X
+	BMI loc_02_B169
+	DEC $9A,X
+	BPL loc_02_B162
+	LDA #$08
+	STA $9A,X
+	LDA #$20
+	STA $0508,X
+	LDA #$00
+	STA $BE,X
+	RTS
+loc_02_B162:
+	JSR sub_02_AE4F
+	LDA #$F0
+	STA $D0,X
+loc_02_B169:
+	RTS
+	.byte $0F, $36, $28, $07, $0F, $36, $25, $07, $0F, $36, $39, $07, $0F, $36, $21, $07
+	.byte $01, $00, $00, $00, $00, $00, $12, $00, $AC, $29, $07, $B9, $7A, $B1, $48, $4A
+	.byte $4A, $4A, $4A, $9D, $4F, $06, $0A, $0A, $0A, $0A, $49, $FF, $18, $69, $01, $95
+	.byte $BE, $68, $29, $0F, $48, $BD, $4F, $06, $18, $69, $01, $0A, $0A, $0A, $A8, $88
+	.byte $A2, $1B, $B9, $6A, $B1, $9D, $B3, $07, $9D, $43, $7C, $CA, $88, $98, $29, $07
+	.byte $C9, $07, $D0, $EE, $68, $A8, $A6, $CD, $4C, $D7, $B1, $B5, $76, $F0, $04, $A0
+	.byte $03, $D0, $0A, $B4, $88, $F0, $06, $AD, $1E, $00, $F0, $01, $C8, $94, $9A, $A9
+	.byte $12, $85, $67, $A9, $C3, $85, $68, $A9, $1E
 	JSR FarCall_MapC000
 	LDA #$01
 	STA $88,X
@@ -447,14 +1524,62 @@ loc_02_A4C4:
 	.byte $08, $04, $02, $01, $04, $FC, $01, $FF, $BD, $57, $06, $C9, $35, $D0, $3B, $A9
 	.byte $88, $8D, $1D, $07, $B5, $9A, $C9, $02, $D0, $30, $A5, $15, $29, $03, $D0, $16
 	.byte $BC, $4B, $04, $B5, $D0, $D9, $06, $B2, $D0, $06, $98, $49, $01, $9D, $4B, $04
-	.byte $18, $79, $08, $B2, $95, $D0, $20, $BD, $DE, $20, $96, $DE, $B5, $76, $D0, $4C
-	.byte $B5, $91, $C9, $D0, $B0, $46, $A9, $00, $95, $BE, $A5, $FD, $D0, $3E, $20, $86
-	.byte $D9, $20, $41, $DF, $D0, $36, $A9, $01, $8D, $D5, $06, $20, $6B, $DE, $9D, $5F
-	.byte $06, $20, $AB, $B2, $AD, $44, $05, $0D, $CD, $03, $D0, $0F, $A5, $18, $29, $10
-	.byte $F0, $09, $A9, $01, $8D, $D2, $05, $4A, $8D, $CE, $03, $AD, $CD, $03, $C9, $04
-	.byte $D0, $0A, $A5, $18, $29, $F3, $F0, $04, $A9, $40, $85, $18, $20, $E6, $D7, $B5
-	.byte $9A, $38, $E9, $01, $C9, $02, $B0, $10, $BC, $85, $05, $B9, $02, $02, $29, $FC
-	.byte $09, $01, $99, $02, $02, $99, $06, $02, $60, $B5, $7F
+	.byte $18, $79, $08, $B2, $95, $D0
+	JSR sub_00_DEBD
+	JSR sub_00_DE96
+	LDA $76,X
+	BNE loc_02_B28E
+	LDA $91,X
+	CMP #$D0
+	BCS loc_02_B28E
+	LDA #$00
+	STA $BE,X
+	LDA $FD
+	BNE loc_02_B28E
+	JSR sub_00_D986
+	JSR sub_00_DF41
+	BNE loc_02_B28E
+	LDA #$01
+	STA $06D5
+	JSR sub_00_DE6B
+	STA $065F,X
+	JSR sub_02_B2AB
+	LDA $0544
+	ORA $03CD
+	BNE loc_02_B27D
+	LDA $18
+	AND #$10
+	BEQ loc_02_B27D
+	LDA #$01
+	STA $05D2
+	LSR A
+	STA $03CE
+loc_02_B27D:
+	LDA $03CD
+	CMP #$04
+	BNE loc_02_B28E
+	LDA $18
+	AND #$F3
+	BEQ loc_02_B28E
+	LDA #$40
+	STA $18
+loc_02_B28E:
+	JSR sub_00_D7E6
+	LDA $9A,X
+	SEC
+	SBC #$01
+	CMP #$02
+	BCS loc_02_B2AA
+	LDY $0585,X
+	LDA $0202,Y
+	AND #$FC
+	ORA #$01
+	STA $0202,Y
+	STA $0206,Y
+loc_02_B2AA:
+	RTS
+sub_02_B2AB:
+	LDA $7F,X
 	JSR JumpTable_Dispatch
 dat_02_B2B0:
 	.word loc_02_B2F3
@@ -632,108 +1757,764 @@ loc_02_B571:
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000
-	.byte $20, $57, $D7, $A5, $02, $29, $BF, $85, $02, $A5, $15, $4A, $08, $90, $04, $98
-	.byte $69, $0B, $A8, $20, $95, $D8, $A5, $06, $28, $B0, $02, $69, $0C, $A8, $E8, $E8
-	.byte $E8, $A9, $18, $18, $65, $01, $85, $01, $06, $07, $06, $07, $06, $07, $20, $95
-	.byte $D8, $A6, $CD, $60, $20, $74, $AA, $20, $6B, $A7, $20, $2A, $DA, $20, $6B, $DE
-	.byte $9D, $5F, $06, $A5, $15, $4A, $4A, $4A, $29, $01, $9D, $4F, $06, $20, $41, $DF
-	.byte $D0, $5E, $A5, $15, $29, $A0, $D0, $58, $A9, $02, $9D, $4F, $06, $A5, $15, $29
-	.byte $07, $D0, $4D, $A5, $0E, $A8, $18, $69, $10, $C9, $20, $90, $08, $A0, $10, $A5
-	.byte $0E, $10, $02, $A0, $F0, $84, $00, $20, $82, $DE, $A5, $0E, $18, $69, $20, $C9
-	.byte $40, $B0, $2D, $20, $30, $C4, $A9, $04, $99, $43, $04, $B5, $91, $18, $69, $04
-	.byte $99, $B5, $05, $B5, $A3, $99, $AD, $05, $B5, $88, $99, $50, $04, $A5, $00, $0A
-	.byte $20, $3B, $DF, $99, $C5, $05, $A9, $C0, $38, $E5, $0E, $99, $BD, $05, $A6, $CD
-	.byte $60, $08, $08, $0A, $04, $08, $08, $01, $02, $03, $03, $03, $03, $03, $02, $10
-	.byte $0A, $06, $06, $06, $06, $FF, $0A, $20, $C5, $A4, $B0, $66, $20, $74, $AA, $20
-	.byte $B6, $D5, $20, $B0, $B6, $20, $2A, $DA, $20, $55, $B7, $B5, $9A, $D0, $29, $20
-	.byte $FC, $C4, $AC, $A6, $07, $C8, $BD, $5F, $06, $0A, $0A, $B9, $2F, $B6, $B0, $03
-	.byte $20, $3B, $DF, $95, $BE, $B5, $D9, $29, $04, $F0, $0C, $A5, $15, $39, $32, $B6
-	.byte $F0, $02, $A9, $01, $9D, $4F, $06, $60, $BD, $08, $05, $D0, $19, $D6, $9A, $D0
-	.byte $07, $20, $6B, $DE, $9D, $5F, $06, $60, $B4, $9A, $B9, $34, $B6, $9D, $4F, $06
-	.byte $B9, $3C, $B6, $9D, $08, $05, $60, $9E, $A1, $00, $00, $00, $FF, $FE, $FF, $00
-	.byte $00, $00, $BD, $4F, $06, $C9, $02, $B0, $23, $B5, $88, $48, $B5, $A3, $48, $38
-	.byte $E9, $10, $95, $A3, $B0, $02, $D6, $88, $A0, $01, $20, $D5, $D9, $20, $E6, $D7
-	.byte $68, $95, $A3, $68, $95, $88, $20, $CA, $D9, $4C, $22, $D7, $BD, $5F, $06, $0A
-	.byte $0A, $B5, $76, $48, $B5, $91, $48, $B0, $09, $38, $E9, $08, $95, $91, $B0, $02
-	.byte $D6, $76, $A0, $02, $20, $93, $D9, $20, $57, $D7, $A6, $CD, $BC, $4F, $06, $BE
-	.byte $A3, $B6, $A4, $06, $20, $95, $D8, $A6, $CD, $24, $02, $50, $05, $98, $18, $69
-	.byte $08, $A8, $B5, $9A, $AA, $B9, $00, $02, $18, $7D, $A7, $B6, $99, $00, $02, $A6
-	.byte $CD, $68, $95, $91, $68, $95, $76, $20, $86, $D9, $4C, $22, $D7, $B5, $9A, $D0
-	.byte $22, $A5, $0B, $4A, $90, $1E, $A9, $09, $95, $9A, $A9, $00, $95, $BE, $A9, $C0
-	.byte $85, $CF, $AD, $F3, $04, $09, $01, $8D, $F3, $04, $AD, $D4, $05, $20, $64, $C4
-	.byte $EE, $D4, $05, $60, $4C, $CB, $DB, $8A, $18, $65, $15, $4A, $B0, $01, $60, $BD
-	.byte $67, $06, $D0, $EF, $BD, $37, $06, $29, $C0, $C9, $C0, $F0, $E6, $20, $54, $DB
-	.byte $8A, $F0, $EB, $CA, $BD, $47, $06, $C9, $02, $F0, $04, $C9, $03, $D0, $6C, $20
-	.byte $0E, $C4, $B9, $2B, $C3, $29, $10, $F0, $62, $BD, $67, $06, $D0, $5D, $BD, $37
-	.byte $06, $29, $C0, $C9, $C0, $F0, $54, $20, $2E, $DB, $20, $7A, $DB, $90, $4C, $A4
-	.byte $CD, $B5, $91, $38, $F9, $91, $00, $48, $B5, $76, $F9, $76, $00, $85, $00, $26
-	.byte $01, $68, $69, $80, $A5, $00, $69, $00, $D0, $31, $46, $01, $A0, $00, $B0, $02
-	.byte $A0, $40, $98, $85, $00, $A4, $CD, $B9, $9A, $00, $D0, $05, $A5, $00, $99, $5F
-	.byte $06, $BD, $47, $06, $C9, $02, $D0, $13, $BD, $57, $06, $C9, $3F, $D0, $05, $BD
-	.byte $9A, $00, $D0, $07, $A5, $00, $49, $40, $9D, $5F, $06, $CA, $10, $86, $A6, $CD
-	.byte $60, $40, $C0, $00, $FF, $A4, $5B, $A5, $90, $18, $79, $EF, $B7, $95, $91, $A5
-	.byte $75, $79, $F1, $B7, $95, $76, $98, $95, $9A, $AD, $36, $05, $18, $69, $A0, $95
-	.byte $A3, $AD, $35, $05, $69, $00, $95, $88, $A9, $F8, $95, $D0, $A9, $FF, $9D, $4F
-	.byte $06, $60, $08, $F7, $30, $50, $FC, $04, $10, $70, $01, $03, $20, $38, $D7, $20
-	.byte $93, $B9, $A5, $CE, $D0, $36, $BD, $47, $06, $C9, $06, $D0, $30, $BD, $08, $05
-	.byte $F0, $0E, $4A, $D0, $27, $20, $5E, $D6, $A9, $02, $9D, $47, $06, $4C, $F3, $B7
-	.byte $1E, $5F, $06, $38, $7E, $5F, $06, $BD, $06, $04, $F0, $03, $4C, $5A, $B9, $20
-	.byte $F1, $D1, $BD, $67, $06, $F0, $05, $A9, $FF, $9D, $08, $05, $60, $BC, $06, $04
-	.byte $F0, $04, $C8, $8C, $44, $05, $20, $BD, $DE, $20, $96, $DE, $20, $2A, $DA, $BD
-	.byte $4F, $06, $10, $52, $B5, $B5, $C9, $9A, $B0, $04, $A9, $00, $95, $D0, $B4, $9A
-	.byte $B5, $BE, $18, $79, $22, $B8, $30, $08, $B5, $BE, $18, $79, $24, $B8, $95, $BE
-	.byte $B5, $BE, $4A, $29, $40, $49, $40, $9D, $5F, $06, $20, $6B, $DE, $A5, $0E, $18
-	.byte $79, $26, $B8, $10, $05, $98, $49, $01, $95, $9A, $A5, $0E, $D9, $20, $B8, $D0
-	.byte $AB, $20, $82, $DE, $A5, $0E, $C9, $10, $B0, $A2, $B5, $BE, $0A, $76, $BE, $A9
-	.byte $D8, $95, $D0, $FE, $4F, $06, $F6, $D0, $F6, $D0, $B5, $B5, $BC, $4F, $06, $C0
-	.byte $05, $B0, $70, $C0, $04, $90, $08, $C9, $94, $90, $81, $A9, $05, $D0, $7F, $A5
-	.byte $15, $29, $07, $D0, $06, $98, $49, $01, $9D, $4F, $06, $C0, $02, $B0, $38, $20
-	.byte $6B, $DE, $B4, $9A, $A5, $0E, $18, $79, $28, $B8, $C9, $02, $B0, $29, $20, $82
-	.byte $DE, $A5, $0E, $18, $69, $08, $C9, $0A, $B0, $1D, $AD, $41, $05, $05, $F1, $0D
-	.byte $7D, $05, $D0, $13, $FE, $06, $04, $A9, $08, $85, $87, $8D, $79, $05, $A9, $00
-	.byte $8D, $37, $05, $A9, $02, $D0, $37, $B5, $D0, $30, $36, $B5, $B5, $C9, $A0, $90
-	.byte $30, $20, $78, $B9, $B5, $A3, $38, $E9, $18, $95, $A3, $B0, $02, $D6, $88, $A9
-	.byte $04, $D0, $1B, $C9, $A0, $90, $1A, $BD, $06, $04, $F0, $0C, $A9, $00, $8D, $44
-	.byte $05, $8D, $37, $05, $A9, $C4, $85, $B4, $A9, $F8, $95, $D0, $A9, $FF, $9D, $4F
-	.byte $06, $60, $FE, $02, $05, $FB, $01, $02, $03, $00, $A0, $02, $B9, $0E, $04, $F0
-	.byte $01, $88, $A9, $01, $99, $0E, $04, $99, $17, $04, $A9, $93, $99, $11, $04, $B5
-	.byte $91, $99, $14, $04, $60, $BD, $06, $04, $D0, $0C, $BC, $47, $06, $C0, $06, $D0
-	.byte $05, $A9, $01, $9D, $4F, $06, $FE, $4F, $06, $20, $57, $D7, $A6, $CD, $BD, $4F
-	.byte $06, $DE, $4F, $06, $0A, $0A, $18, $65, $05, $85, $05, $AA, $A5, $02, $10, $03
-	.byte $E8, $E8, $E8, $20, $95, $D8, $46, $04, $98, $18, $69, $0C, $A8, $A6, $05, $A5
-	.byte $02, $30, $03, $E8, $E8, $E8, $A9, $10, $18, $65, $00, $85, $00, $20, $95, $D8
-	.byte $A6, $CD, $60, $06, $FA, $20, $60, $FF, $01, $10, $70, $20, $38, $D7, $20, $B5
-	.byte $D7, $BD, $47, $06, $C9, $06, $D0, $03, $4C, $3B, $B8, $A5, $15, $4A, $4A, $29
-	.byte $01, $9D, $4F, $06, $20, $BD, $DE, $20, $96, $DE, $20, $DC, $D2, $B5, $7F, $D0
-	.byte $60, $B5, $B5, $C9, $9C, $B0, $04, $A9, $00, $95, $D0, $B4, $9A, $B5, $BE, $18
-	.byte $79, $E3, $B9, $30, $08, $B5, $BE, $18, $79, $E5, $B9, $95, $BE, $B5, $BE, $4A
-	.byte $29, $40, $49, $40, $9D, $5F, $06, $20, $6B, $DE, $A5, $0E, $18, $69, $40, $C9
-	.byte $80, $90, $03, $4C, $F3, $B7, $A5, $0E, $18, $79, $E7, $B9, $10, $05, $98, $49
-	.byte $01, $95, $9A, $A5, $0E, $D9, $E1, $B9, $D0, $27, $20, $82, $DE, $A5, $0E, $38
-	.byte $E9, $05, $C9, $18, $B0, $1B, $A9, $D8, $95, $D0, $B5, $BE, $0A, $76, $BE, $F6
-	.byte $7F, $F6, $D0, $F6, $D0, $B5, $B5, $C9, $A8, $90, $06, $A9, $F8, $95, $D0, $D6
-	.byte $7F, $60, $20, $26, $DA, $90, $42, $A5, $B4, $18, $69, $18, $D5, $B5, $B0, $09
-	.byte $A5, $CF, $30, $04, $20, $31, $AA, $38, $60, $A9, $F8, $A4, $ED, $F0, $05, $AC
-	.byte $65, $05, $F0, $02, $A9, $08, $18, $65, $B4, $D5, $B5, $90, $0A, $A5, $CF, $10
-	.byte $04, $A9, $10, $85, $CF, $18, $60, $B5, $BE, $F0, $14, $A5, $90, $38, $F5, $91
-	.byte $55, $BE, $18, $30, $05, $B5, $BE, $85, $BD, $60, $A9, $00, $85, $BD, $60, $20
-	.byte $19, $DF, $C8, $A5, $17, $29, $03, $85, $00, $C4, $00, $18, $D0, $EC, $B9, $E1
-	.byte $BA, $85, $BD, $60, $04, $FC, $A5, $1E, $C9, $04, $F0, $12, $C9, $03, $F0, $11
-	.byte $B5, $91, $38, $E9, $08, $95, $91, $B5, $76, $E9, $00, $95, $76, $60, $4C, $FB
-	.byte $D5, $A9, $01, $9D, $47, $06, $A5, $FD, $D0, $F3, $EE, $D5, $06, $A2, $04, $BD
-	.byte $47, $06, $F0, $0E, $E4, $CD, $F0, $0A, $A9, $1F, $9D, $08, $05, $A9, $08, $9D
-	.byte $47, $06, $CA, $D0, $EA, $A2, $07, $BD, $43, $04, $F0, $0A, $A9, $1F, $9D, $A4
-	.byte $06, $A9, $16, $9D, $43, $04, $CA, $D0, $EE, $A6, $CD, $BD, $6A, $BB, $AA, $20
-	.byte $5E, $D6, $A9, $01, $9D, $47, $06, $A9, $52, $9D, $57, $06, $A4, $CD, $B9, $91
-	.byte $00, $95, $91, $B9, $76, $00, $95, $76, $B9, $A3, $00, $95, $A3, $B9, $88, $00
-	.byte $95, $88, $A9, $0A, $8D, $56, $79, $A6, $CD, $4C, $FB, $D5, $01, $02, $03, $04
-	.byte $00, $01, $02, $03, $B5, $D9
+loc_02_B57E:
+	JSR sub_00_D757
+	LDA $02
+	AND #$BF
+	STA $02
+	LDA $15
+	LSR A
+	PHP
+	BCC loc_02_B591
+	TYA
+	ADC #$0B
+	TAY
+loc_02_B591:
+	JSR sub_00_D895
+	LDA $06
+	PLP
+	BCS loc_02_B59B
+	ADC #$0C
+loc_02_B59B:
+	TAY
+	INX
+	INX
+	INX
+	LDA #$18
+	CLC
+	ADC $01
+	STA $01
+	ASL $07
+	ASL $07
+	ASL $07
+	JSR sub_00_D895
+	LDX $CD
+	RTS
+	JSR sub_02_AA74
+	JSR sub_02_A76B
+	JSR sub_00_DA2A
+	JSR sub_00_DE6B
+	STA $065F,X
+	LDA $15
+	LSR A
+	LSR A
+	LSR A
+	AND #$01
+	STA $064F,X
+	JSR sub_00_DF41
+	BNE loc_02_B62E
+	LDA $15
+	AND #$A0
+	BNE loc_02_B62E
+	LDA #$02
+	STA $064F,X
+	LDA $15
+	AND #$07
+	BNE loc_02_B62E
+	LDA $0E
+	TAY
+	CLC
+	ADC #$10
+	CMP #$20
+	BCC loc_02_B5F3
+	LDY #$10
+	LDA $0E
+	BPL loc_02_B5F3
+	LDY #$F0
+loc_02_B5F3:
+	STY $00
+	JSR sub_00_DE82
+	LDA $0E
+	CLC
+	ADC #$20
+	CMP #$40
+	BCS loc_02_B62E
+	JSR sub_00_C430
+	LDA #$04
+	STA $0443,Y
+	LDA $91,X
+	CLC
+	ADC #$04
+	STA $05B5,Y
+	LDA $A3,X
+	STA $05AD,Y
+	LDA $88,X
+	STA $0450,Y
+	LDA $00
+	ASL A
+	JSR sub_00_DF3B
+	STA $05C5,Y
+	LDA #$C0
+	SEC
+	SBC $0E
+	STA $05BD,Y
+	LDX $CD
+loc_02_B62E:
+	RTS
+dat_02_B62F:
+	.byte $08, $08, $0A
+dat_02_B632:
+	.byte $04, $08
+dat_02_B634:
+	.byte $08, $01, $02, $03, $03, $03, $03, $03
+dat_02_B63C:
+	.byte $02, $10, $0A, $06, $06, $06, $06, $FF, $0A, $20, $C5, $A4, $B0, $66
+	JSR sub_02_AA74
+	JSR sub_00_D5B6
+	JSR sub_02_B6B0
+	JSR sub_00_DA2A
+	JSR sub_02_B755
+	LDA $9A,X
+	BNE loc_02_B686
+	JSR sub_00_C4FC
+	LDY $07A6
+	INY
+	LDA $065F,X
+	ASL A
+	ASL A
+	LDA dat_02_B62F,Y
+	BCS loc_02_B671
+	JSR sub_00_DF3B
+loc_02_B671:
+	STA $BE,X
+	LDA $D9,X
+	AND #$04
+	BEQ loc_02_B685
+	LDA $15
+	AND dat_02_B632,Y
+	BEQ loc_02_B682
+	LDA #$01
+loc_02_B682:
+	STA $064F,X
+loc_02_B685:
+	RTS
+loc_02_B686:
+	LDA $0508,X
+	BNE loc_02_B6A4
+	DEC $9A,X
+	BNE loc_02_B696
+	JSR sub_00_DE6B
+	STA $065F,X
+	RTS
+loc_02_B696:
+	LDY $9A,X
+	LDA dat_02_B634,Y
+	STA $064F,X
+	LDA dat_02_B63C,Y
+dat_02_B6A3 = * + 2
+	STA $0508,X
+loc_02_B6A4:
+	RTS
+	.byte $9E, $A1
+dat_02_B6A7:
+	.byte $00, $00, $00, $FF, $FE, $FF, $00, $00, $00
+sub_02_B6B0:
+	LDA $064F,X
+	CMP #$02
+	BCS loc_02_B6DA
+	LDA $88,X
+	PHA
+	LDA $A3,X
+	PHA
+	SEC
+	SBC #$10
+	STA $A3,X
+	BCS loc_02_B6C6
+	DEC $88,X
+loc_02_B6C6:
+	LDY #$01
+	JSR sub_00_D9D5
+	JSR sub_00_D7E6
+	PLA
+	STA $A3,X
+	PLA
+	STA $88,X
+	JSR sub_00_D9CA
+	JMP sub_00_D722
+loc_02_B6DA:
+	LDA $065F,X
+	ASL A
+	ASL A
+	LDA $76,X
+	PHA
+	LDA $91,X
+	PHA
+	BCS loc_02_B6F0
+	SEC
+	SBC #$08
+	STA $91,X
+	BCS loc_02_B6F0
+	DEC $76,X
+loc_02_B6F0:
+	LDY #$02
+	JSR sub_00_D993
+	JSR sub_00_D757
+	LDX $CD
+	LDY $064F,X
+	LDX dat_02_B6A3,Y
+	LDY $06
+	JSR sub_00_D895
+	LDX $CD
+	BIT $02
+	BVC loc_02_B710
+	TYA
+	CLC
+	ADC #$08
+	TAY
+loc_02_B710:
+	LDA $9A,X
+	TAX
+	LDA $0200,Y
+	CLC
+	ADC dat_02_B6A7,X
+	STA $0200,Y
+	LDX $CD
+	PLA
+	STA $91,X
+	PLA
+	STA $76,X
+	JSR sub_00_D986
+	JMP sub_00_D722
+	.byte $B5, $9A, $D0, $22, $A5, $0B, $4A, $90, $1E, $A9, $09, $95, $9A, $A9, $00, $95
+	.byte $BE, $A9, $C0, $85, $CF, $AD, $F3, $04, $09, $01, $8D, $F3, $04, $AD, $D4, $05
+	JSR sub_00_C464
+	INC $05D4
+loc_02_B751:
+	RTS
+	JMP sub_00_DBCB
+sub_02_B755:
+	TXA
+	CLC
+	ADC $15
+	LSR A
+	BCS loc_02_B75D
+loc_02_B75C:
+	RTS
+loc_02_B75D:
+	LDA $0667,X
+	BNE loc_02_B751
+	LDA $0637,X
+	AND #$C0
+	CMP #$C0
+	BEQ loc_02_B751
+	JSR sub_00_DB54
+	TXA
+	BEQ loc_02_B75C
+	DEX
+loc_02_B772:
+	LDA $0647,X
+	CMP #$02
+	BEQ loc_02_B77D
+	CMP #$03
+	BNE loc_02_B7E9
+loc_02_B77D:
+	JSR sub_00_C40E
+	LDA dat_00_C32B,Y
+	AND #$10
+	BEQ loc_02_B7E9
+	LDA $0667,X
+	BNE loc_02_B7E9
+	LDA $0637,X
+	AND #$C0
+	CMP #$C0
+	BEQ loc_02_B7E9
+	JSR sub_00_DB2E
+	JSR sub_00_DB7A
+	BCC loc_02_B7E9
+	LDY $CD
+	LDA $91,X
+	SEC
+	SBC a:$0091,Y
+	PHA
+	LDA $76,X
+	SBC a:$0076,Y
+	STA $00
+	ROL $01
+	PLA
+	ADC #$80
+	LDA $00
+	ADC #$00
+	BNE loc_02_B7E9
+	LSR $01
+	LDY #$00
+	BCS loc_02_B7C0
+	LDY #$40
+loc_02_B7C0:
+	TYA
+	STA $00
+	LDY $CD
+	LDA a:$009A,Y
+	BNE loc_02_B7CF
+	LDA $00
+	STA $065F,Y
+loc_02_B7CF:
+	LDA $0647,X
+	CMP #$02
+	BNE loc_02_B7E9
+	LDA $0657,X
+	CMP #$3F
+	BNE loc_02_B7E2
+	LDA a:$009A,X
+	BNE loc_02_B7E9
+loc_02_B7E2:
+	LDA $00
+	EOR #$40
+	STA $065F,X
+loc_02_B7E9:
+	DEX
+	BPL loc_02_B772
+	LDX $CD
+	RTS
+dat_02_B7EF:
+	.byte $40, $C0
+dat_02_B7F1:
+	.byte $00, $FF
+loc_02_B7F3:
+	LDY $5B
+	LDA $90
+	CLC
+	ADC dat_02_B7EF,Y
+	STA $91,X
+	LDA $75
+	ADC dat_02_B7F1,Y
+	STA $76,X
+	TYA
+	STA $9A,X
+	LDA $0536
+	CLC
+	ADC #$A0
+	STA $A3,X
+	LDA $0535
+	ADC #$00
+	STA $88,X
+	LDA #$F8
+	STA $D0,X
+	LDA #$FF
+	STA $064F,X
+	RTS
+dat_02_B820:
+	.byte $08, $F7
+dat_02_B822:
+	.byte $30, $50
+dat_02_B824:
+	.byte $FC, $04
+dat_02_B826:
+	.byte $10, $70
+dat_02_B828:
+	.byte $01, $03
+	JSR sub_00_D738
+	JSR sub_02_B993
+	LDA $CE
+	BNE loc_02_B86A
+	LDA $0647,X
+	CMP #$06
+	BNE loc_02_B86B
+loc_02_B83B:
+	LDA $0508,X
+	BEQ loc_02_B84E
+	LSR A
+	BNE loc_02_B86A
+	JSR sub_00_D65E
+	LDA #$02
+	STA $0647,X
+	JMP loc_02_B7F3
+loc_02_B84E:
+	ASL $065F,X
+	SEC
+	ROR $065F,X
+	LDA $0406,X
+	BEQ loc_02_B85D
+	JMP loc_02_B95A
+loc_02_B85D:
+	JSR sub_00_D1F1
+	LDA $0667,X
+	BEQ loc_02_B86A
+	LDA #$FF
+	STA $0508,X
+loc_02_B86A:
+	RTS
+loc_02_B86B:
+	LDY $0406,X
+	BEQ loc_02_B874
+	INY
+	STY $0544
+loc_02_B874:
+	JSR sub_00_DEBD
+	JSR sub_00_DE96
+	JSR sub_00_DA2A
+	LDA $064F,X
+	BPL loc_02_B8D4
+	LDA $B5,X
+	CMP #$9A
+	BCS loc_02_B88C
+	LDA #$00
+	STA $D0,X
+loc_02_B88C:
+	LDY $9A,X
+	LDA $BE,X
+	CLC
+	ADC dat_02_B822,Y
+	BMI loc_02_B89E
+	LDA $BE,X
+	CLC
+	ADC dat_02_B824,Y
+	STA $BE,X
+loc_02_B89E:
+	LDA $BE,X
+	LSR A
+	AND #$40
+	EOR #$40
+	STA $065F,X
+	JSR sub_00_DE6B
+	LDA $0E
+	CLC
+	ADC dat_02_B826,Y
+	BPL loc_02_B8B8
+	TYA
+	EOR #$01
+	STA $9A,X
+loc_02_B8B8:
+	LDA $0E
+	CMP dat_02_B820,Y
+	BNE loc_02_B86A
+	JSR sub_00_DE82
+	LDA $0E
+	CMP #$10
+	BCS loc_02_B86A
+	LDA $BE,X
+	ASL A
+	ROR $BE,X
+	LDA #$D8
+	STA $D0,X
+	INC $064F,X
+loc_02_B8D4:
+	INC $D0,X
+	INC $D0,X
+	LDA $B5,X
+	LDY $064F,X
+	CPY #$05
+	BCS loc_02_B951
+	CPY #$04
+	BCC loc_02_B8ED
+	CMP #$94
+	BCC loc_02_B86A
+	LDA #$05
+	BNE loc_02_B96C
+loc_02_B8ED:
+	LDA $15
+	AND #$07
+	BNE loc_02_B8F9
+	TYA
+	EOR #$01
+	STA $064F,X
+loc_02_B8F9:
+	CPY #$02
+	BCS loc_02_B935
+	JSR sub_00_DE6B
+	LDY $9A,X
+	LDA $0E
+	CLC
+	ADC dat_02_B828,Y
+	CMP #$02
+	BCS loc_02_B935
+	JSR sub_00_DE82
+	LDA $0E
+	CLC
+	ADC #$08
+	CMP #$0A
+	BCS loc_02_B935
+	LDA $0541
+	ORA $F1
+	ORA $057D
+	BNE loc_02_B935
+	INC $0406,X
+	LDA #$08
+	STA $87
+	STA $0579
+	LDA #$00
+	STA $0537
+	LDA #$02
+	BNE loc_02_B96C
+loc_02_B935:
+	LDA $D0,X
+	BMI loc_02_B96F
+	LDA $B5,X
+	CMP #$A0
+	BCC loc_02_B96F
+	JSR sub_02_B978
+	LDA $A3,X
+	SEC
+	SBC #$18
+	STA $A3,X
+	BCS loc_02_B94D
+	DEC $88,X
+loc_02_B94D:
+	LDA #$04
+	BNE loc_02_B96C
+loc_02_B951:
+	CMP #$A0
+	BCC loc_02_B96F
+	LDA $0406,X
+	BEQ loc_02_B966
+loc_02_B95A:
+	LDA #$00
+	STA $0544
+	STA $0537
+	LDA #$C4
+	STA $B4
+loc_02_B966:
+	LDA #$F8
+	STA $D0,X
+	LDA #$FF
+loc_02_B96C:
+	STA $064F,X
+loc_02_B96F:
+	RTS
+	.byte $FE, $02, $05, $FB, $01, $02, $03, $00
+sub_02_B978:
+	LDY #$02
+	LDA $040E,Y
+	BEQ loc_02_B980
+	DEY
+loc_02_B980:
+	LDA #$01
+	STA $040E,Y
+	STA $0417,Y
+	LDA #$93
+	STA $0411,Y
+	LDA $91,X
+	STA $0414,Y
+	RTS
+sub_02_B993:
+	LDA $0406,X
+	BNE loc_02_B9A4
+	LDY $0647,X
+	CPY #$06
+	BNE loc_02_B9A4
+	LDA #$01
+	STA $064F,X
+loc_02_B9A4:
+	INC $064F,X
+	JSR sub_00_D757
+	LDX $CD
+	LDA $064F,X
+	DEC $064F,X
+	ASL A
+	ASL A
+	CLC
+	ADC $05
+	STA $05
+	TAX
+	LDA $02
+	BPL loc_02_B9C1
+	INX
+	INX
+	INX
+loc_02_B9C1:
+	JSR sub_00_D895
+	LSR $04
+	TYA
+	CLC
+	ADC #$0C
+	TAY
+	LDX $05
+	LDA $02
+	BMI loc_02_B9D4
+	INX
+	INX
+	INX
+loc_02_B9D4:
+	LDA #$10
+	CLC
+	ADC $00
+	STA $00
+	JSR sub_00_D895
+	LDX $CD
+	RTS
+dat_02_B9E1:
+	.byte $06, $FA
+dat_02_B9E3:
+	.byte $20, $60
+dat_02_B9E5:
+	.byte $FF, $01
+dat_02_B9E7:
+	.byte $10, $70
+	JSR sub_00_D738
+	JSR sub_00_D7B5
+	LDA $0647,X
+	CMP #$06
+	BNE loc_02_B9F9
+	JMP loc_02_B83B
+loc_02_B9F9:
+	LDA $15
+	LSR A
+	LSR A
+	AND #$01
+	STA $064F,X
+	JSR sub_00_DEBD
+	JSR sub_00_DE96
+	JSR sub_00_D2DC
+	LDA $7F,X
+	BNE loc_02_BA6F
+	LDA $B5,X
+	CMP #$9C
+	BCS loc_02_BA19
+	LDA #$00
+	STA $D0,X
+loc_02_BA19:
+	LDY $9A,X
+	LDA $BE,X
+	CLC
+	ADC dat_02_B9E3,Y
+	BMI loc_02_BA2B
+	LDA $BE,X
+	CLC
+	ADC dat_02_B9E5,Y
+	STA $BE,X
+loc_02_BA2B:
+	LDA $BE,X
+	LSR A
+	AND #$40
+	EOR #$40
+	STA $065F,X
+	JSR sub_00_DE6B
+	LDA $0E
+	CLC
+	ADC #$40
+	CMP #$80
+	BCC loc_02_BA44
+	JMP loc_02_B7F3
+loc_02_BA44:
+	LDA $0E
+	CLC
+	ADC dat_02_B9E7,Y
+	BPL loc_02_BA51
+	TYA
+	EOR #$01
+	STA $9A,X
+loc_02_BA51:
+	LDA $0E
+	CMP dat_02_B9E1,Y
+	BNE loc_02_BA7F
+	JSR sub_00_DE82
+	LDA $0E
+	SEC
+	SBC #$05
+	CMP #$18
+	BCS loc_02_BA7F
+	LDA #$D8
+	STA $D0,X
+	LDA $BE,X
+	ASL A
+	ROR $BE,X
+	INC $7F,X
+loc_02_BA6F:
+	INC $D0,X
+	INC $D0,X
+	LDA $B5,X
+	CMP #$A8
+	BCC loc_02_BA7F
+	LDA #$F8
+	STA $D0,X
+	DEC $7F,X
+loc_02_BA7F:
+	RTS
+sub_02_BA80:
+	JSR sub_00_DA26
+	BCC loc_02_BAC7
+	LDA $B4
+	CLC
+	ADC #$18
+	CMP $B5,X
+	BCS loc_02_BA97
+	LDA $CF
+	BMI loc_02_BA96
+	JSR sub_02_AA31
+	SEC
+loc_02_BA96:
+	RTS
+loc_02_BA97:
+	LDA #$F8
+	LDY $ED
+	BEQ loc_02_BAA2
+	LDY $0565
+	BEQ loc_02_BAA4
+loc_02_BAA2:
+	LDA #$08
+loc_02_BAA4:
+	CLC
+	ADC $B4
+	CMP $B5,X
+	BCC loc_02_BAB5
+	LDA $CF
+	BPL loc_02_BAB3
+	LDA #$10
+	STA $CF
+loc_02_BAB3:
+	CLC
+	RTS
+loc_02_BAB5:
+	LDA $BE,X
+	BEQ loc_02_BACD
+	LDA $90
+	SEC
+	SBC $91,X
+	EOR $BE,X
+	CLC
+	BMI loc_02_BAC8
+	LDA $BE,X
+	STA $BD
+loc_02_BAC7:
+	RTS
+loc_02_BAC8:
+	LDA #$00
+	STA $BD
+	RTS
+loc_02_BACD:
+	JSR sub_00_DF19
+	INY
+	LDA $17
+	AND #$03
+	STA $00
+	CPY $00
+	CLC
+	BNE loc_02_BAC8
+	LDA dat_02_BAE1,Y
+	STA $BD
+dat_02_BAE1:
+	RTS
+	.byte $04, $FC, $A5, $1E, $C9, $04, $F0, $12, $C9, $03, $F0, $11, $B5, $91, $38, $E9
+	.byte $08, $95, $91, $B5, $76, $E9, $00, $95, $76, $60
+	JMP sub_00_D5FB
+	.byte $A9, $01, $9D, $47, $06, $A5, $FD, $D0, $F3, $EE, $D5, $06, $A2, $04, $BD, $47
+	.byte $06, $F0, $0E, $E4, $CD, $F0, $0A, $A9, $1F, $9D, $08, $05, $A9, $08, $9D, $47
+	.byte $06, $CA, $D0, $EA, $A2, $07, $BD, $43, $04, $F0, $0A, $A9, $1F, $9D, $A4, $06
+	.byte $A9, $16, $9D, $43, $04, $CA, $D0, $EE, $A6, $CD, $BD, $6A, $BB, $AA
+	JSR sub_00_D65E
+	LDA #$01
+	STA $0647,X
+	LDA #$52
+	STA $0657,X
+	LDY $CD
+	LDA a:$0091,Y
+	STA $91,X
+	LDA a:$0076,Y
+	STA $76,X
+	LDA a:$00A3,Y
+	STA $A3,X
+	LDA a:$0088,Y
+	STA $88,X
+	LDA #$0A
+	STA $7956
+	LDX $CD
+	JMP sub_00_D5FB
+	.byte $01, $02, $03, $04, $00, $01, $02, $03, $B5, $D9
 	JSR JumpTable_Dispatch
 dat_02_BB77:
 	.word loc_02_BB87
 	.byte $00, $00, $00, $00, $00, $00, $DB, $BB, $4D, $BC, $00, $00, $7D, $BC
 loc_02_BB87:
-	JSR $DE6B
+	JSR sub_00_DE6B
 	LDA $0E
 	CMP #$01
 	BCS loc_02_BBD2
@@ -743,9 +2524,9 @@ loc_02_BB87:
 	STA a:$0075
 	LDA #$00
 	STA a:$00BD
-	JSR $DE82
+	JSR sub_00_DE82
 	LDA $0E
-	JSR $DF3B
+	JSR sub_00_DF3B
 	CMP #$FE
 	BMI loc_02_BBD2
 	CMP #$25
@@ -758,7 +2539,7 @@ loc_02_BB87:
 	LDA #$0C
 	SEC
 	SBC $00
-	JSR $C46D
+	JSR sub_00_C46D
 	LDA #$29
 	LDY $ED
 	BNE loc_02_BBC8
@@ -769,32 +2550,132 @@ loc_02_BBC8:
 	STA $0544
 	JSR sub_02_BCC6
 loc_02_BBD2:
-	JSR $DA2A
-	JSR $D5B6
-	JMP loc_02_BD6D
-	.byte $20, $96, $DE, $B5, $D9, $48, $B5, $91, $18, $69, $08, $95, $91, $B5, $76, $69
-	.byte $00, $95, $76, $20, $5A, $C5, $B5, $91, $38, $E9, $08, $95, $91, $B5, $76, $E9
-	.byte $00, $95, $76, $B5, $D9, $29, $04, $F0, $04, $A9, $00, $95, $D0, $68, $95, $D9
-	.byte $B5, $D0, $D0, $22, $A9, $20, $8D, $F4, $04, $F6, $D9, $A9, $60, $9D, $08, $05
-	.byte $A9, $5E, $8D, $1A, $07, $A9, $00, $8D, $44, $05, $A9, $01, $85, $D8, $A9, $30
-	.byte $85, $BD, $A9, $C0, $85, $CF, $20, $6D, $BD, $20, $A7, $BC, $A9, $41, $85, $EF
-	.byte $A0, $FF, $8C, $47, $05, $A5, $AB, $4A, $C9, $10, $D0, $03, $8C, $44, $05, $60
-	.byte $2C, $2D, $20, $6D, $BD, $20, $34, $BC, $BD, $08, $05, $C9, $1E, $D0, $09, $A6
-	.byte $87, $BC, $4B, $BC, $A6, $CD, $84, $5E, $20, $1D, $C4, $D0, $0A, $A5, $AB, $4A
-	.byte $C9, $10, $D0, $03, $20, $73, $BC, $60, $A9, $07, $95, $D9, $A9, $80, $9D, $08
-	.byte $05, $60, $20, $6D, $BD, $20, $A7, $BC, $A0, $00, $BD, $08, $05, $D0, $16, $A9
-	.byte $12, $85, $67, $A9, $C3, $85, $68, $A9, $1E
+	JSR sub_00_DA2A
+	JSR sub_00_D5B6
+	JMP sub_02_BD6D
+	JSR sub_00_DE96
+	LDA $D9,X
+	PHA
+	LDA $91,X
+	CLC
+	ADC #$08
+	STA $91,X
+	LDA $76,X
+	ADC #$00
+	STA $76,X
+	JSR sub_00_C55A
+	LDA $91,X
+	SEC
+	SBC #$08
+	STA $91,X
+	LDA $76,X
+	SBC #$00
+	STA $76,X
+	LDA $D9,X
+	AND #$04
+	BEQ loc_02_BC08
+	LDA #$00
+	STA $D0,X
+loc_02_BC08:
+	PLA
+	STA $D9,X
+	LDA $D0,X
+	BNE loc_02_BC31
+	LDA #$20
+	STA $04F4
+	INC $D9,X
+	LDA #$60
+	STA $0508,X
+	LDA #$5E
+	STA CHRBank_Regs+1
+	LDA #$00
+	STA $0544
+	LDA #$01
+	STA $D8
+	LDA #$30
+	STA $BD
+	LDA #$C0
+	STA $CF
+loc_02_BC31:
+	JSR sub_02_BD6D
+sub_02_BC34:
+	JSR sub_02_BCA7
+	LDA #$41
+	STA $EF
+	LDY #$FF
+	STY $0547
+	LDA $AB
+	LSR A
+	CMP #$10
+	BNE loc_02_BC4A
+	STY $0544
+loc_02_BC4A:
+	RTS
+dat_02_BC4B:
+	.byte $2C, $2D
+	JSR sub_02_BD6D
+	JSR sub_02_BC34
+	LDA $0508,X
+	CMP #$1E
+	BNE loc_02_BC63
+	LDX $87
+	LDY dat_02_BC4B,X
+	LDX $CD
+	STY $5E
+loc_02_BC63:
+	JSR sub_00_C41D
+	BNE loc_02_BC72
+	LDA $AB
+	LSR A
+	CMP #$10
+	BNE loc_02_BC72
+	JSR sub_02_BC73
+loc_02_BC72:
+	RTS
+sub_02_BC73:
+	LDA #$07
+	STA $D9,X
+	LDA #$80
+	STA $0508,X
+	RTS
+	JSR sub_02_BD6D
+	JSR sub_02_BCA7
+	LDY #$00
+	LDA $0508,X
+	BNE loc_02_BCA0
+	LDA #$12
+	STA FarCall_Target
+	LDA #$C3
+	STA FarCall_Target+1
+	LDA #$1E
 	JSR FarCall_MapC000
 	LDA #$00
 	STA $0713
 	INC a:$0014
 	RTS
-	.byte $60
+loc_02_BCA0:
+	RTS
 	JSR sub_63_FCCB
 	LDX $CD
 	RTS
-	.byte $AC, $84, $05, $A9, $05, $85, $00, $B9, $03, $02, $C9, $40, $B0, $05, $A9, $F8
-	.byte $99, $00, $02, $C8, $C8, $C8, $C8, $C6, $00, $10, $EC, $60
+sub_02_BCA7:
+	LDY $0584
+	LDA #$05
+	STA $00
+loc_02_BCAE:
+	LDA $0203,Y
+	CMP #$40
+	BCS loc_02_BCBA
+	LDA #$F8
+	STA $0200,Y
+loc_02_BCBA:
+	INY
+	INY
+	INY
+	INY
+	DEC $00
+	BPL loc_02_BCAE
+	RTS
 dat_02_BCC3:
 	.byte $24, $25, $26
 sub_02_BCC6:
@@ -826,10 +2707,10 @@ loc_02_BCE6:
 	BEQ loc_02_BD42
 loc_02_BCFF:
 	LDY #$00
-	JSR $D993
+	JSR sub_00_D993
 	LDY #$00
-	JSR $D9D5
-	JSR $DF41
+	JSR sub_00_D9D5
+	JSR sub_00_DF41
 	BNE loc_02_BD3D
 	LDA $04F2
 	ORA #$01
@@ -874,8 +2755,8 @@ loc_02_BD42:
 	LDA #$01
 	STA $04F6
 	RTS
-loc_02_BD6D:
-	JSR $D7B5
+sub_02_BD6D:
+	JSR sub_00_D7B5
 	LDX $CD
 	LDA $064F,X
 	CMP #$0F
@@ -889,13 +2770,79 @@ loc_02_BD6D:
 	LDX $CD
 loc_02_BD89:
 	RTS
-	.byte $BD, $47, $06, $C9, $02, $F0, $03, $4C, $B5, $D7, $20, $BD, $DE, $20, $B6, $D5
-	.byte $BD, $4F, $06, $20, $B5, $D7, $BD, $4F, $06, $D0, $10, $A5, $B4, $18, $69, $10
-	.byte $D5, $B5, $B0, $0F, $20, $D3, $BD, $B0, $0E, $90, $08, $BD, $5F, $06, $49, $80
-	.byte $9D, $5F, $06, $20, $29, $D3, $60, $EE, $3C, $05, $24, $18, $50, $0A, $A9, $01
-	.byte $8D, $84, $06, $A9, $04, $9D, $47, $06, $60, $20, $26, $DA, $90, $12, $A5, $B4
-	.byte $18, $69, $18, $D5, $B5, $B0, $09, $A5, $CF, $30, $03, $20, $EC, $BD, $38, $60
-	.byte $18, $60, $B5, $A3, $38, $E9, $1C, $85, $A2, $B5, $88, $E9, $00, $85, $87, $A0
-	.byte $00, $84, $D8, $A5, $AB, $C9, $10, $90, $10, $AD, $46, $07, $10, $01, $88, $18
-	.byte $65, $90, $85, $90, $98, $65, $75, $85, $75, $60
+	.byte $BD, $47, $06, $C9, $02, $F0, $03
+	JMP sub_00_D7B5
+	JSR sub_00_DEBD
+	JSR sub_00_D5B6
+	LDA $064F,X
+	JSR sub_00_D7B5
+	LDA $064F,X
+	BNE loc_02_BDB5
+	LDA $B4
+	CLC
+	ADC #$10
+	CMP $B5,X
+	BCS loc_02_BDBD
+	JSR sub_02_BDD3
+	BCS loc_02_BDC1
+	BCC loc_02_BDBD
+loc_02_BDB5:
+	LDA $065F,X
+	EOR #$80
+	STA $065F,X
+loc_02_BDBD:
+	JSR sub_00_D329
+	RTS
+loc_02_BDC1:
+	INC $053C
+	BIT $18
+	BVC loc_02_BDD2
+	LDA #$01
+	STA $0684
+	LDA #$04
+	STA $0647,X
+loc_02_BDD2:
+	RTS
+sub_02_BDD3:
+	JSR sub_00_DA26
+	BCC loc_02_BDEA
+	LDA $B4
+	CLC
+	ADC #$18
+	CMP $B5,X
+	BCS loc_02_BDEA
+	LDA $CF
+	BMI loc_02_BDE8
+	JSR sub_02_BDEC
+loc_02_BDE8:
+	SEC
+	RTS
+loc_02_BDEA:
+	CLC
+	RTS
+sub_02_BDEC:
+	LDA $A3,X
+	SEC
+	SBC #$1C
+	STA $A2
+	LDA $88,X
+	SBC #$00
+	STA $87
+	LDY #$00
+	STY $D8
+	LDA $AB
+	CMP #$10
+	BCC loc_02_BE13
+	LDA $0746
+	BPL loc_02_BE09
+	DEY
+loc_02_BE09:
+	CLC
+	ADC $90
+	STA $90
+	TYA
+	ADC $75
+	STA $75
+loc_02_BE13:
+	RTS
 	.res 492, $FF

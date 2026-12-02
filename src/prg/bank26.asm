@@ -756,19 +756,19 @@ dat_26_A8A8:
 	.byte $00, $00, $B4, $A8, $E3, $A8, $96, $A9, $6F, $AA, $B5, $AA
 sub_26_A8B4:
 	LDA $06D9
-	STA $61
+	STA Level_LayoutPtr
 	STA $7CED
 	LDA $06DA
-	STA $62
+	STA Level_LayoutPtr+1
 	STA $7CEE
 	LDA $06DB
-	STA $65
+	STA Level_ObjectsPtr
 	STA $7CEF
 	LDA $06DC
-	STA $66
+	STA Level_ObjectsPtr+1
 	STA $7CF0
 	LDA $06D7
-	STA $070A
+	STA Level_Tileset
 	LDA $03C8
 	EOR #$01
 	STA $03C8
@@ -1032,7 +1032,7 @@ loc_26_ABBF:
 	STA $FF
 	LDA #$18
 	STA $16
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$11
 	BEQ loc_26_ABDD
 	LDA $073A
@@ -1359,7 +1359,7 @@ loc_26_AECF:
 loc_26_AEE4:
 	RTS
 sub_26_AEE5:
-	LDA $070A
+	LDA Level_Tileset
 	BEQ loc_26_AF38
 	CMP #$10
 	BCS loc_26_AF38
@@ -1518,7 +1518,7 @@ loc_26_B03D:
 	LDA $03D6
 	BNE loc_26_B05B
 	LDX #$2B
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$10
 	BEQ loc_26_B059
 	CMP #$11
@@ -1566,7 +1566,7 @@ loc_26_B08F:
 	LDA $03D6
 	BNE loc_26_B0B9
 	LDX #$2B
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$10
 	BEQ loc_26_B0B7
 	CMP #$11
@@ -1671,7 +1671,7 @@ loc_26_B177:
 	.byte $09, $8D, $00, $03, $60, $2B, $28, $08, $EF, $EF, $EF, $EF, $EF, $EF, $3C, $3D
 	.byte $00
 sub_26_B1D1:
-	LDA $070A
+	LDA Level_Tileset
 	BNE loc_26_B1D9
 	JMP loc_26_B216
 loc_26_B1D9:
@@ -2039,7 +2039,7 @@ loc_26_B4C9:
 	LDX #$27
 	LDA $03D6
 	BNE loc_26_B4EC
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$10
 	BEQ loc_26_B4EA
 	CMP #$11
@@ -2058,19 +2058,19 @@ loc_26_B4F3:
 	RTS
 sub_26_B4FD:
 	LDY #$00
-	LDA ($65),Y
+	LDA (Level_ObjectsPtr),Y
 	STA $7A6C,Y
 loc_26_B504:
 	INY
-	LDA ($65),Y
+	LDA (Level_ObjectsPtr),Y
 	STA $7A6C,Y
 	CMP #$FF
 	BEQ loc_26_B51D
 	INY
-	LDA ($65),Y
+	LDA (Level_ObjectsPtr),Y
 	STA $7A6C,Y
 	INY
-	LDA ($65),Y
+	LDA (Level_ObjectsPtr),Y
 	STA $7A6C,Y
 	JMP loc_26_B504
 loc_26_B51D:

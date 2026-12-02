@@ -746,7 +746,7 @@ dat_27_B7EF:
 	.byte $02, $FF, $30, $36, $0F, $FF, $30, $36, $0F, $FF, $30, $36, $0F, $FF, $16, $36
 	.byte $0F
 sub_27_B810:
-	LDA $070A
+	LDA Level_Tileset
 	ASL A
 	TAY
 	LDA dat_27_B79D,Y
@@ -823,7 +823,7 @@ loc_27_B882:
 	STA $7C5F
 	LDA $0787
 	BNE loc_27_B910
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$13
 	BNE loc_27_B8C3
 	LDY Player_Current
@@ -880,7 +880,7 @@ loc_27_B8EC:
 	LDA dat_27_B7DD,X
 	STA $7C54
 loc_27_B910:
-	LDA $070A
+	LDA Level_Tileset
 	BNE loc_27_B92B
 	LDA $7DD8
 	BEQ loc_27_B92B

@@ -25,8 +25,9 @@ dat_08_A05F:
 	.byte $38, $37, $36, $37, $38, $36, $50, $50, $50, $0A, $09, $08, $4F, $4F, $4F, $4F
 	.byte $51, $51
 dat_08_A071:
-	.byte $4A, $52, $2C, $53, $2C, $53, $2C, $53, $28, $53, $2C, $53, $2C, $53, $40, $4F
-	.byte $4F, $50, $4F, $4F, $4F
+	.byte $4A, $52, $2C, $53, $2C, $53, $2C, $53, $28, $53, $2C, $53, $2C, $53
+dat_08_A07F:
+	.byte $40, $4F, $4F, $50, $4F, $4F, $4F
 sub_08_A086:
 	LDA #$49
 	STA FarCall_Target
@@ -42,7 +43,7 @@ sub_08_A093:
 	LDA #$3C
 loc_08_A09E:
 	STA CHRBank_Regs+3
-	LDY $070A
+	LDY Level_Tileset
 	DEY
 	STY $0556
 	JSR sub_08_A1BF
@@ -337,7 +338,7 @@ loc_08_A2DC:
 	ORA $05CF
 	ORA $05D0
 	BNE loc_08_A30F
-	JSR $DC58
+	JSR sub_00_DC58
 	LDA #$03
 	STA $F1
 	LDA #$FF
@@ -356,7 +357,7 @@ loc_08_A30F:
 	LDA $03D6
 	ORA $0547
 	BNE loc_08_A327
-	JSR $DC58
+	JSR sub_00_DC58
 	LDA #$01
 	STA $F1
 	JMP loc_08_A302
@@ -902,7 +903,7 @@ loc_08_A7BF:
 	RTS
 sub_08_A7C0:
 	PHA
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$02
 	BNE loc_08_A7DA
 	PLA
@@ -1006,6 +1007,7 @@ loc_08_A953:
 	LDY #$38
 loc_08_A95E:
 	STY $0D
+loc_08_A960:
 	LDY $057F
 	BEQ loc_08_A973
 	INC $056A
@@ -1127,7 +1129,7 @@ loc_08_AA3B:
 loc_08_AA5E:
 	LDA $BD
 	BPL loc_08_AA65
-	JSR $DF3B
+	JSR sub_00_DF3B
 loc_08_AA65:
 	LSR A
 	LSR A
@@ -1456,7 +1458,7 @@ loc_08_AD56:
 	LDA $BD
 	BPL loc_08_AD69
 	LDY #$01
-	JSR $DF3B
+	JSR sub_00_DF3B
 loc_08_AD69:
 	CMP #$18
 	BMI loc_08_AD73
@@ -1692,6 +1694,7 @@ loc_08_AEEF:
 loc_08_AEFB:
 	LDA $05DC
 	BEQ loc_08_AF2D
+sub_08_AF00:
 	LDA $79A8
 	PHA
 	SEC
@@ -2003,7 +2006,7 @@ loc_08_B1DD:
 	JSR sub_62_9CF0
 	LDY $0567
 	BNE loc_08_B1F1
-	JSR $C9AB
+	JSR sub_00_C9AB
 loc_08_B1F1:
 	LDY #$00
 	STY $0E
@@ -2023,7 +2026,7 @@ loc_08_B206:
 	STA $85
 	LDA $0559
 	BEQ loc_08_B229
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$03
 	BEQ loc_08_B226
 	CMP #$0E
@@ -2135,7 +2138,7 @@ loc_08_B2C4:
 	BNE loc_08_B2C9
 	STA $BD
 loc_08_B2C9:
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$05
 	BEQ loc_08_B2F5
 loc_08_B2D0:
@@ -2254,7 +2257,7 @@ sub_08_B3A6:
 	PHA
 	LDY $056D
 	BNE loc_08_B3E0
-	LDY $070A
+	LDY Level_Tileset
 	CPY #$09
 	BNE loc_08_B3E0
 	LDA #$54
@@ -2326,7 +2329,7 @@ loc_08_B43C:
 	BPL loc_08_B49D
 	LDY $054E
 	BNE loc_08_B49D
-	LDY $070A
+	LDY Level_Tileset
 	CPY #$08
 	BNE loc_08_B454
 	CMP #$FD
@@ -2334,7 +2337,7 @@ loc_08_B43C:
 	LDA #$17
 	BNE loc_08_B461
 loc_08_B454:
-	LDY $070A
+	LDY Level_Tileset
 	CPY #$0A
 	BEQ loc_08_B49D
 	CMP #$FE
@@ -2366,7 +2369,7 @@ sub_08_B477:
 	STA $0552
 	RTS
 loc_08_B49D:
-	LDY $070A
+	LDY Level_Tileset
 	SEC
 	SBC dat_62_8360,Y
 	CMP #$03
@@ -2653,7 +2656,7 @@ loc_08_B6E2:
 	LDA $04F3
 	ORA #$01
 	STA $04F3
-	JSR $CED0
+	JSR sub_00_CED0
 	LDA #$02
 	STA $041A
 	LDA $0D
@@ -2760,7 +2763,7 @@ sub_08_B7AB:
 	LDA $0F
 	ORA #$04
 	STA $01
-	JMP loc_00_C4A1
+	JMP sub_00_C4A1
 sub_08_B7BE:
 	LDA $055D
 	BNE loc_08_B7E4
@@ -2973,7 +2976,7 @@ loc_08_B92B:
 	LDA $A2
 	CLC
 	ADC dat_08_B0F5,X
-	JSR $DF3B
+	JSR sub_00_DF3B
 	AND #$0F
 	CLC
 	ADC $A2
@@ -3107,7 +3110,7 @@ loc_08_B9F5:
 	ASL A
 	ORA $00
 	STA $00
-	LDA $C1E0,Y
+	LDA dat_00_C1E0,Y
 	STA $0F
 	LDY $00
 	TXA
@@ -3186,7 +3189,7 @@ loc_08_BA92:
 	LDA $CF
 	BPL loc_08_BAA6
 	LDA $79AA
-	JSR $DF3B
+	JSR sub_00_DF3B
 	BPL loc_08_BAA4
 	LDA #$00
 loc_08_BAA4:
@@ -3304,7 +3307,7 @@ loc_08_BB56:
 	LDY $0538
 	BEQ loc_08_BB65
 	BPL loc_08_BB61
-	JSR $DF3B
+	JSR sub_00_DF3B
 loc_08_BB61:
 	CMP #$00
 	BMI loc_08_BBA3
@@ -3330,7 +3333,7 @@ loc_08_BB86:
 	ADC $0538
 	STA $0538
 	BPL loc_08_BB93
-	JSR $DF3B
+	JSR sub_00_DF3B
 loc_08_BB93:
 	CMP #$40
 	BMI loc_08_BBA3
@@ -3583,7 +3586,7 @@ loc_08_BD5B:
 	LDA $0563
 	BEQ loc_08_BD68
 loc_08_BD65:
-	JMP $DBCB
+	JMP sub_00_DBCB
 loc_08_BD68:
 	LDX #$03
 loc_08_BD6A:
@@ -3607,7 +3610,7 @@ loc_08_BD84:
 	LDA $0563
 	BEQ loc_08_BD94
 loc_08_BD8E:
-	JMP $DBCB
+	JMP sub_00_DBCB
 loc_08_BD91:
 	DEX
 	BPL loc_08_BD6A

@@ -807,15 +807,15 @@ loc_23_ABB8:
 	.byte $10, $A8, $A5, $64, $69, $00, $85, $64, $CA, $10, $EE, $60
 sub_23_ABDD:
 	LDY #$00
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	STA $02
-	LDA $61
+	LDA Level_LayoutPtr
 	CLC
 	ADC #$01
-	STA $61
-	LDA $62
+	STA Level_LayoutPtr
+	LDA Level_LayoutPtr+1
 	ADC #$00
-	STA $62
+	STA Level_LayoutPtr+1
 	LDA $63
 	STA $00
 	LDA $64

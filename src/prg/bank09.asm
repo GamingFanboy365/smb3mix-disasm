@@ -3340,7 +3340,7 @@ dat_09_BD19:
 dat_09_BD1B:
 	.byte $7C, $EF, $CF, $EF
 loc_09_BD1F:
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$0F
 	BNE loc_09_BD30
 	LDA $0601

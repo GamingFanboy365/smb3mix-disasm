@@ -180,6 +180,7 @@ class Tracer:
         self.items = collections.defaultdict(dict)    # bank -> addr -> table item
         self.item_table = {}                          # (bank, addr) -> table key
         self.trimmed = []
+        self.corrected = []
         self.queue = collections.deque()
         self.pending = set()
         self.done_entries = set()
@@ -194,6 +195,17 @@ class Tracer:
 
     def byte(self, bank, addr):
         return self.prg[bank * BANK_SIZE + addr - self.base[bank]]
+
+    def other_code_bank(self, wrong, addr):
+        """The context said `wrong`, but `addr` isn't code there: the one
+        other bank for that window with a subroutine known at `addr`."""
+        win = self.window(addr)
+        cands = [b for b, base in self.base.items()
+                 if base == win and b != wrong and self.labels.get(b, {}).get(addr) == 'sub']
+        if len(cands) == 1:
+            self.corrected.append((wrong, addr, cands[0]))
+            return cands[0]
+        return None
 
     def resolve_at(self, insn, addr, bank, state):
         """resolve() for an operand of the instruction at `insn`, using the
@@ -386,6 +398,10 @@ class Tracer:
     def trace(self, bank, addr, state):
         cls = self.cls[bank]
         base = self.base[bank]
+        if bank not in FIXED:
+            # This bank is mapped while its code runs; anything it calls in
+            # the other window inherits that.
+            state[('page', base)] = bank
         recent = []                       # instructions of this straight run
         while True:
             off = addr - base
@@ -443,6 +459,9 @@ class Tracer:
                         state[r] = None
             elif mnem in ('JSR', 'JMP') and mode == 'abs':
                 tb = self.resolve_at(addr, val, bank, state)
+                if tb is not None and tb != bank and tb not in FIXED and \
+                        not self.looks_like_code(tb, val):
+                    tb = self.other_code_bank(tb, val)
                 self.operand_target[(bank, addr)] = (tb, val)
                 if tb is None:
                     self.unresolved[(bank, val)] += 1

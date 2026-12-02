@@ -78,10 +78,12 @@ dat_62_8392:
 	.byte $66, $66, $66, $66, $66, $F4, $66, $F4, $66, $66, $66, $F4, $66, $66, $66
 dat_62_83A1:
 	.byte $00, $00, $4A, $00, $00, $00, $00, $00, $4F, $00, $00, $00, $00, $4A, $00
-dat_62_83B0:
+; Bank mapped at $C000 for each tileset (Level_Tileset), 20 entries.
+Tileset_BankC000:
 	.byte $0A, $0E, $0E, $0E, $0E, $0E, $0E, $0E, $0E, $0E, $0E, $0E, $0E, $0E, $0E, $0E
 	.byte $16, $16, $0E, $16
-dat_62_83C4:
+; Bank mapped at $A000 for each tileset, 20 entries.
+Tileset_BankA000:
 	.byte $0B, $0F, $15, $10, $11, $28, $12, $2C, $12, $14, $17, $13, $11, $13, $0D, $2D
 	.byte $1A, $1A, $09, $1A
 dat_62_83D8:
@@ -164,7 +166,7 @@ loc_62_848A:
 	LDA #$35
 	STA $070C
 	LDA #$00
-	STA $070A
+	STA Level_Tileset
 	STA $053C
 	STA $0101
 	STA $7955
@@ -239,7 +241,7 @@ loc_62_8523:
 	LDA $7981,X
 	STA $0729
 	LDA #$00
-	STA $070A
+	STA Level_Tileset
 	STA $072A
 	STA $20
 	STA $CC
@@ -675,15 +677,15 @@ loc_62_88F9:
 	BEQ loc_62_891E
 loc_62_8904:
 	LDA #$12
-	STA $070A
+	STA Level_Tileset
 	JSR sub_62_9362
 	LDA $0478
 	ASL A
 	TAX
 	LDA $C48E,X
-	STA $61
+	STA Level_LayoutPtr
 	LDA $C48F,X
-	STA $62
+	STA Level_LayoutPtr+1
 	JMP loc_62_8933
 loc_62_891E:
 	LDA $0787
@@ -706,7 +708,7 @@ loc_62_8933:
 	STA $7981,X
 	JMP loc_62_8460
 loc_62_894E:
-	LDY $070A
+	LDY Level_Tileset
 	LDA dat_62_834C,Y
 	STA $0737
 	LDY #$7F
@@ -725,50 +727,50 @@ loc_62_8968:
 loc_62_896E:
 	LDA #$00
 	STA $7C1F
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$10
 	BEQ loc_62_89F9
 	CMP #$11
 	BEQ loc_62_89F9
-	LDY $070A
-	LDA dat_62_83B0,Y
+	LDY Level_Tileset
+	LDA Tileset_BankC000,Y
 	STA Page_C000
-	LDA dat_62_83C4,Y
+	LDA Tileset_BankA000,Y
 	STA Page_A000
 	JSR MapPage_Both
 	LDA $1E
 	CMP #$04
 	BNE loc_62_89CC
 	LDY #$08
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	AND #$20
 	BEQ loc_62_89CC
 	LDY #$00
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	PHA
 	INY
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	PHA
 	INY
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	PHA
 	INY
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	PHA
 	INY
 	LDY #$06
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	AND #$0F
-	STA $070A
+	STA Level_Tileset
 	JSR sub_62_9362
 	PLA
-	STA a:$0066
+	STA a:Level_ObjectsPtr+1
 	PLA
-	STA a:$0065
+	STA a:Level_ObjectsPtr
 	PLA
-	STA a:$0062
+	STA a:Level_LayoutPtr+1
 	PLA
-	STA a:$0061
+	STA a:Level_LayoutPtr
 loc_62_89CC:
 	JSR sub_62_98CA
 	JSR sub_63_FD4A
@@ -801,7 +803,7 @@ loc_62_89F9:
 	LDA #$3E
 loc_62_8A12:
 	STA CHRBank_Regs+1
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$10
 	BEQ loc_62_8A21
 	JMP loc_62_8A9E
@@ -954,7 +956,7 @@ loc_62_8B77:
 	LDA #$00
 	JSR sub_62_9374
 	JSR sub_62_996E
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$13
 	BEQ loc_62_8BD1
 	LDA #$06
@@ -1001,7 +1003,7 @@ loc_62_8BDC:
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_27_B810
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$13
 	BNE loc_62_8BFE
 	LDA #$16
@@ -1012,12 +1014,12 @@ loc_62_8BFE:
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_26_AB9C
-	LDY $070A
-	LDA dat_62_83C4,Y
+	LDY Level_Tileset
+	LDA Tileset_BankA000,Y
 	STA Page_A000
 	JSR MapPage_A000
-	LDY $070A
-	LDA dat_62_83C4,Y
+	LDY Level_Tileset
+	LDA Tileset_BankA000,Y
 	STA Page_A000
 	JSR MapPage_A000
 	LDA #$00
@@ -1028,7 +1030,7 @@ loc_62_8BFE:
 	LDX #$80
 loc_62_8C2E:
 	STX $0100
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$13
 	BEQ loc_62_8C52
 	LDA $0787
@@ -1074,7 +1076,7 @@ loc_62_8C80:
 	LDA #$00
 	STA $04EB
 loc_62_8C97:
-	JSR sub_22_C85A
+	JSR $C85A
 	JSR $B0F0
 	LDA $14
 	BEQ loc_62_8C80
@@ -1140,7 +1142,7 @@ loc_62_8D1E:
 	STA $0739
 	LDY #$11
 loc_62_8D2E:
-	STY $070A
+	STY Level_Tileset
 	STY $06D8
 	CPY #$00
 	BEQ loc_62_8D4B
@@ -1239,6 +1241,7 @@ loc_62_8DE3:
 loc_62_8DEA:
 	LDA $03C7
 	BEQ loc_62_8E05
+loc_62_8DEF:
 	LDA #$1B
 	STA Page_A000
 	JSR MapPage_A000
@@ -1479,7 +1482,7 @@ loc_62_9006:
 	LDY #$06
 	LDA $0713
 	BNE loc_62_904A
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$10
 	BCS loc_62_9057
 	LDX Player_Current
@@ -1705,7 +1708,7 @@ sub_62_9239:
 sub_62_923F:
 	LDA $05D3
 	BMI loc_62_9251
-	LDY $070A
+	LDY Level_Tileset
 	LDA $055D
 	BEQ loc_62_9254
 	LDA #$3E
@@ -1825,10 +1828,10 @@ loc_62_9343:
 	.byte $AC, $2C, $07, $C0, $01, $F0, $0C, $88, $B9, $34, $07, $10, $05, $88, $10, $F8
 	.byte $30, $01, $60, $A9, $00, $8D, $75, $79, $60
 sub_62_9362:
-	LDY $070A
-	LDA dat_62_83B0,Y
+	LDY Level_Tileset
+	LDA Tileset_BankC000,Y
 	STA Page_C000
-	LDA dat_62_83C4,Y
+	LDA Tileset_BankA000,Y
 	STA Page_A000
 	JMP MapPage_Both
 sub_62_9374:
@@ -1856,7 +1859,7 @@ dat_62_9399:
 	.byte $A4, $00, $A4, $00, $A4, $00, $A4, $00, $A4, $00, $A4, $00, $A4, $00, $A4, $C0
 	.byte $93, $C0, $93, $00, $C4, $C0, $93, $FF, $FF, $FF, $FF
 sub_62_93C4:
-	LDA $070A
+	LDA Level_Tileset
 	ASL A
 	TAY
 	LDA dat_62_9398,Y
@@ -2070,12 +2073,12 @@ dat_62_960A:
 dat_62_9625:
 	.byte $00, $18
 sub_62_9627:
-	LDY $070A
-	LDA dat_62_83C4,Y
+	LDY Level_Tileset
+	LDA Tileset_BankA000,Y
 	STA Page_A000
 	JSR MapPage_A000
 	LDY #$04
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	AND #$0F
 	TAY
 	LDA #$1A
@@ -2094,21 +2097,21 @@ loc_62_9644:
 	CMP #$80
 	BEQ loc_62_9697
 	LDY #$00
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	STA $06D9
 	INY
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	STA $06DA
 	INY
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	STA $06DB
 	INY
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	STA $06DC
 	INY
 	LDA $03C7
 	BNE loc_62_9697
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	AND #$E0
 	LSR A
 	LSR A
@@ -2125,7 +2128,7 @@ loc_62_9644:
 	LDA dat_62_95FE,X
 	STA $FC
 loc_62_9697:
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	PHA
 	AND #$0F
 	STA $22
@@ -2134,17 +2137,17 @@ loc_62_9697:
 	AND #$10
 	STA $03D1
 	INY
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	AND #$07
 	STA $0738
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	AND #$18
 	LSR A
 	LSR A
 	LSR A
 	ORA #$08
 	STA $0739
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	AND #$60
 	LSR A
 	LSR A
@@ -2152,7 +2155,7 @@ loc_62_9697:
 	LSR A
 	LSR A
 	STA $03D7
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	AND #$80
 	ASL A
 	ROL A
@@ -2161,10 +2164,10 @@ loc_62_9697:
 	LDA dat_62_9625,X
 	STA $04EF
 	INY
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	AND #$80
 	STA $0375
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	AND #$60
 	LSR A
 	LSR A
@@ -2183,7 +2186,7 @@ loc_62_96F8:
 	STX $FC
 	STX $7996
 loc_62_96FD:
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	AND #$10
 	STA $03D6
 	BEQ loc_62_972C
@@ -2206,11 +2209,11 @@ loc_62_9727:
 	LDA $13
 	STA $7995
 loc_62_972C:
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	AND #$0F
 	STA $06D7
 	INY
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	AND #$E0
 	LSR A
 	LSR A
@@ -2218,13 +2221,13 @@ loc_62_972C:
 	LSR A
 	LSR A
 	STA $0538
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	AND #$1F
 	STA $06D8
 	INY
 	LDA $03C7
 	BNE loc_62_9761
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	AND #$C0
 	CLC
 	ROL A
@@ -2247,7 +2250,7 @@ loc_62_976B:
 	LDA #$C0
 	BNE loc_62_9786
 loc_62_9773:
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	AND #$1F
 	TAX
 	LDA dat_62_960A,X
@@ -2260,34 +2263,34 @@ loc_62_9786:
 	STA $04EB
 loc_62_9789:
 	STA $04EC
-	LDA $61
+	LDA Level_LayoutPtr
 	CLC
 	ADC #$09
-	STA $61
-	LDA $62
+	STA Level_LayoutPtr
+	LDA Level_LayoutPtr+1
 	ADC #$00
-	STA $62
+	STA Level_LayoutPtr+1
 loc_62_9799:
 	LDY #$00
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	CMP #$FF
 	BEQ loc_62_97DF
 	STA $0E
 	INY
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	STA $0F
 	INY
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	STA $0706
 	INY
 	TYA
 	CLC
-	ADC $61
-	STA $61
-	LDA $62
+	ADC Level_LayoutPtr
+	STA Level_LayoutPtr
+	LDA Level_LayoutPtr+1
 loc_62_97B7:
 	ADC #$00
-	STA $62
+	STA Level_LayoutPtr+1
 	LDA $0E
 	AND #$E0
 	CMP #$E0
@@ -2432,21 +2435,21 @@ dat_62_98A3:
 	.byte $A0, $00, $A0, $00, $A0, $00, $A0, $00, $A0, $00, $A0, $00, $A0, $00, $A0, $00
 	.byte $C0, $00, $C0, $00, $C0, $00, $C0
 sub_62_98CA:
-	LDA $070A
+	LDA Level_Tileset
 	JSR JumpTable_Dispatch
 dat_62_98D0:
 	.byte $00, $00, $08, $A4, $08, $A4, $08, $A4, $08, $A4, $08, $A4, $08, $A4, $08, $A4
 	.byte $4B, $A4, $0A, $A4, $08, $A4, $08, $A4, $08, $A4, $19, $A4, $08, $A4, $08, $A4
 	.byte $00, $C4, $00, $C4, $08, $C4, $00, $C4
 sub_62_98F8:
-	LDA $070A
+	LDA Level_Tileset
 	JSR JumpTable_Dispatch
 dat_62_98FE:
 	.byte $0D, $AF, $21, $A4, $76, $A4, $2D, $A4, $49, $A4, $34, $A5, $64, $A4, $21, $A4
 	.byte $64, $A4, $3D, $A4, $21, $A4, $32, $A4, $49, $A4, $32, $A4, $2D, $A4, $E3, $A4
 	.byte $85, $C4, $85, $C4, $2C, $C4, $85, $C4
 sub_62_9926:
-	LDA $070A
+	LDA Level_Tileset
 	JSR JumpTable_Dispatch
 dat_62_992C:
 	.byte $0D, $AF, $A4, $A4, $15, $A5, $EE, $A4, $DE, $A4, $BB, $A5, $FB, $A4, $BA, $A4
@@ -2468,7 +2471,7 @@ sub_62_996E:
 	LDA $FD
 	STA $5C,X
 loc_62_9979:
-	LDY $070A
+	LDY Level_Tileset
 	LDA dat_62_995A,Y
 	STA Page_A000
 	JSR MapPage_A000
@@ -2514,7 +2517,7 @@ loc_62_99C4:
 	ORA #$E0
 	STA $23
 loc_62_99DA:
-	LDY $070A
+	LDY Level_Tileset
 	LDA dat_62_995A,Y
 	STA Page_A000
 	JSR MapPage_A000
@@ -2595,7 +2598,7 @@ loc_62_9A66:
 	AND #$F8
 	STA $5C
 sub_62_9A74:
-	LDY $070A
+	LDY Level_Tileset
 	LDA dat_62_995A,Y
 	STA Page_A000
 	JSR MapPage_A000
@@ -2605,7 +2608,7 @@ loc_62_9A86:
 	RTS
 	.byte $00, $01
 sub_62_9A89:
-	LDY $070A
+	LDY Level_Tileset
 	LDA dat_62_995A,Y
 	STA Page_A000
 	JSR MapPage_A000
@@ -2631,7 +2634,7 @@ loc_62_9AB5:
 	LDA #$01
 	STA $0707
 loc_62_9ABA:
-	LDA $070A
+	LDA Level_Tileset
 	ASL A
 	TAY
 	LDA dat_62_98A2,Y
@@ -2936,7 +2939,7 @@ loc_62_9CBA:
 loc_62_9CC5:
 	RTS
 sub_62_9CC6:
-	LDA $070A
+	LDA Level_Tileset
 	ASL A
 	TAX
 	LDA dat_62_98A2,X
@@ -3043,7 +3046,7 @@ loc_62_9D75:
 	TAY
 	LDA ($63),Y
 	STA $E5
-	LDY $070A
+	LDY Level_Tileset
 	CPY #$03
 	BEQ loc_62_9D8D
 	CPY #$0E

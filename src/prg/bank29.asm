@@ -436,7 +436,7 @@ sub_29_C663:
 	JSR sub_29_C36D
 	LDA $05DC
 	BEQ loc_29_C676
-	JSR $AF00
+	JSR sub_08_AF00
 loc_29_C676:
 	RTS
 loc_29_C677:
@@ -553,7 +553,7 @@ loc_29_C743:
 	DEC $0547
 	JMP sub_29_C964
 loc_29_C751:
-	JSR $BEAE
+	JSR sub_08_BEAE
 	BNE loc_29_C78B
 loc_29_C756:
 	SEC
@@ -575,9 +575,9 @@ loc_29_C766:
 	STA $ED
 loc_29_C773:
 	LDY $ED
-	LDA $A07F,Y
+	LDA dat_08_A07F,Y
 	STA $EE
-	JSR $A378
+	JSR sub_08_A378
 	JSR sub_29_C36D
 	PLA
 	STA $ED
@@ -646,8 +646,8 @@ loc_29_C7ED:
 	LDA $90
 	CMP #$36
 	BCC loc_29_C811
-	JSR $BF0A
-	JSR $BEAE
+	JSR sub_08_BF0A
+	JSR sub_08_BEAE
 	LDA $CF
 	CLC
 	ADC #$04
@@ -657,7 +657,7 @@ loc_29_C7ED:
 	INC $0548
 sub_29_C807:
 	LDY $ED
-	LDA $A07F,Y
+	LDA dat_08_A07F,Y
 	STA $EE
 	JMP sub_29_C36D
 loc_29_C811:
@@ -677,7 +677,7 @@ loc_29_C814:
 loc_29_C82D:
 	RTS
 loc_29_C82E:
-	JSR $BF0A
+	JSR sub_08_BF0A
 	LDA $CF
 	BMI loc_29_C83D
 	LDA #$00
@@ -688,7 +688,7 @@ loc_29_C83D:
 	CLC
 	ADC #$04
 	STA $CF
-	JSR $ADFE
+	JSR sub_08_ADFE
 	JSR sub_29_C807
 	RTS
 loc_29_C84B:
@@ -705,7 +705,7 @@ loc_29_C84B:
 	INC $87
 loc_29_C861:
 	LDY $ED
-	LDA $A07F,Y
+	LDA dat_08_A07F,Y
 	STA $EE
 	JSR sub_29_C36D
 	JMP loc_29_C911
@@ -838,9 +838,9 @@ sub_29_C964:
 	LDA $EF
 	AND #$02
 	BEQ loc_29_C975
-	JSR $BF0A
+	JSR sub_08_BF0A
 	LDY $ED
-	LDA $A071,Y
+	LDA dat_08_A071,Y
 	JMP loc_29_C995
 loc_29_C975:
 	LDA $EF
@@ -849,7 +849,7 @@ loc_29_C975:
 	LDA dat_29_C962,Y
 	ORA $EF
 	STA $EF
-	JSR $BEAE
+	JSR sub_08_BEAE
 	LDA $15
 	AND #$06
 	LSR A
@@ -860,7 +860,7 @@ sub_29_C98B:
 	ASL A
 	ORA $00
 	TAY
-	LDA $A007,Y
+	LDA dat_08_A007,Y
 loc_29_C995:
 	STA $EE
 	JSR sub_29_C36D
@@ -1013,13 +1013,13 @@ loc_29_CA9C:
 	CLC
 	ADC #$01
 	STA $0373
-	JMP $A1F3
+	JMP sub_08_A1F3
 loc_29_CAA8:
 	LDA dat_29_CA64,X
 	STA $09
 	LDA #$08
 	STA $0A
-	JSR $B112
+	JSR sub_08_B112
 	SEC
 	SBC #$B3
 	CMP #$02
@@ -1121,7 +1121,7 @@ loc_29_CB68:
 	STA $09
 	LDA dat_29_CAD2,Y
 	STA $0A
-	JSR $B112
+	JSR sub_08_B112
 	STA $00
 	SEC
 	SBC #$92
@@ -1168,7 +1168,7 @@ loc_29_CBB8:
 	CLC
 	ADC #$01
 	STA $0373
-	JMP $A1F3
+	JMP sub_08_A1F3
 dat_29_CBC7:
 dat_29_CBC8 = * + 1
 	.word loc_29_C9C8
@@ -1435,7 +1435,7 @@ sub_29_CDCF:
 	TAY
 	LDA dat_29_C9A7,Y
 	STA $BD
-	JSR $BEAE
+	JSR sub_08_BEAE
 	DEC $A2
 	DEC $A2
 	LDA $15

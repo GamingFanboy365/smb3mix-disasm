@@ -227,7 +227,7 @@ loc_17_A61A:
 	JSR $DDE5
 	DEX
 	BPL loc_17_A61A
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$0C
 	BNE loc_17_A63A
 	JSR sub_17_A817
@@ -455,15 +455,15 @@ loc_17_A7F7:
 	RTS
 sub_17_A804:
 	LDY #$00
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	TAX
-	LDA $61
+	LDA Level_LayoutPtr
 	CLC
 	ADC #$01
-	STA $61
-	LDA $62
+	STA Level_LayoutPtr
+	LDA Level_LayoutPtr+1
 	ADC #$00
-	STA $62
+	STA Level_LayoutPtr+1
 	RTS
 sub_17_A817:
 	LDA $00

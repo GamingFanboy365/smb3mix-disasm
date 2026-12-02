@@ -336,9 +336,8 @@ loc_22_C668:
 	.byte $AC, $00, $07, $C8, $98, $29, $0F, $D0, $31, $A0, $00, $A5, $0E, $29, $10, $F0
 	.byte $01, $C8, $84, $09, $A5, $63, $18, $69, $B0, $85, $63, $A5, $64, $65, $09, $85
 	.byte $64, $85, $05, $A5, $0F, $29, $F0, $4A, $4A, $4A, $A8, $C8, $C8, $B9, $01, $80
-	.byte $85, $04, $E6, $04, $AD, $00, $07, $29, $F0, $A8, $8C, $00, $07, $60
-sub_22_C6CD:
-	LDA $0434
+	.byte $85, $04, $E6, $04, $AD, $00, $07, $29, $F0, $A8, $8C, $00, $07, $60, $AD, $34
+	.byte $04
 	JSR JumpTable_Dispatch
 dat_22_C6D3:
 	.word loc_22_C6DB
@@ -514,31 +513,10 @@ dat_22_C842:
 dat_22_C84A:
 	.byte $D2, $DC, $E8, $09, $09, $09, $09, $76
 dat_22_C852:
-	.byte $CB, $CB, $CB, $CC, $CC, $CC, $CC, $CC
-sub_22_C85A:
-	JSR sub_22_C6CD
-	LDA $0440
-	CMP #$04
-	BMI loc_22_C867
-	JSR sub_22_CD14
-loc_22_C867:
-	LDA $0440
-	CMP #$07
-	BCC loc_22_C887
-	LDA $18
-	AND #$C0
-	BEQ loc_22_C887
-	LDA $04E5
-	BNE loc_22_C87E
-	LDA #$0E
-	STA $04F5
-loc_22_C87E:
-	LDA #$09
-	STA $0440
-	LDA #$01
-	STA $14
-loc_22_C887:
-	LDA $0440
+	.byte $CB, $CB, $CB, $CC, $CC, $CC, $CC, $CC, $20, $CD, $C6, $AD, $40, $04, $C9, $04
+	.byte $30, $03, $20, $14, $CD, $AD, $40, $04, $C9, $07, $90, $19, $A5, $18, $29, $C0
+	.byte $F0, $13, $AD, $E5, $04, $D0, $05, $A9, $0E, $8D, $F5, $04, $A9, $09, $8D, $40
+	.byte $04, $A9, $01, $85, $14, $AD, $40, $04
 	JSR JumpTable_Dispatch
 dat_22_C88D:
 	.word sub_22_C8A3
@@ -820,7 +798,7 @@ loc_22_CCB9:
 loc_22_CCD2:
 	LDA $18
 	AND #$80
-	BEQ sub_22_CD14
+	BEQ loc_22_CD14
 	LDA #$00
 	STA $0680
 	STA $070F
@@ -841,7 +819,7 @@ loc_22_CCEE:
 loc_22_CCFE:
 	LDA #$04
 	STA $0440
-	JMP sub_22_CD14
+	JMP loc_22_CD14
 loc_22_CD06:
 	LDX $7997
 	CPX #$02
@@ -850,7 +828,7 @@ loc_22_CD06:
 	STX $0681
 loc_22_CD11:
 	INC $0440
-sub_22_CD14:
+loc_22_CD14:
 	LDA $C7
 	STA $02F8
 	STA $02FC

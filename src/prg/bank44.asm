@@ -129,15 +129,15 @@ loc_44_A548:
 	LSR A
 	TAX
 	LDY #$00
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	STA $02
-	LDA $61
+	LDA Level_LayoutPtr
 	CLC
 	ADC #$01
-	STA $61
-	LDA $62
+	STA Level_LayoutPtr
+	LDA Level_LayoutPtr+1
 	ADC #$00
-	STA $62
+	STA Level_LayoutPtr+1
 	LDA $63
 	STA $00
 	LDA $64

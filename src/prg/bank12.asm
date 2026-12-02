@@ -253,7 +253,7 @@ loc_12_A584:
 	LDY $03
 	STA ($63),Y
 loc_12_A588:
-	JSR $D5B7
+	JSR sub_10_D5B7
 	RTS
 dat_12_A58C:
 	.byte $A0
@@ -573,7 +573,7 @@ loc_12_B156:
 	LDA ($00),Y
 	AND #$0F
 loc_12_B15D:
-	STA $070A
+	STA Level_Tileset
 	LDA $05
 	CLC
 	ADC $0E
@@ -588,11 +588,11 @@ loc_12_B15D:
 	STA $05
 loc_12_B173:
 	LDA ($04),Y
-	STA $65
+	STA Level_ObjectsPtr
 	STA $7CEF
 	INY
 	LDA ($04),Y
-	STA $66
+	STA Level_ObjectsPtr+1
 	STA $7CF0
 	LDA $07
 	CLC
@@ -608,15 +608,15 @@ loc_12_B173:
 loc_12_B194:
 	STY $0F
 	LDA ($06),Y
-	STA $61
+	STA Level_LayoutPtr
 	STA $7CED
 	INY
 	LDA ($06),Y
-	STA $62
+	STA Level_LayoutPtr+1
 	STA $7CEE
 	LDA $1E
 	BNE loc_12_B1B9
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$13
 	BNE loc_12_B1B3
 	JMP loc_12_B33D
@@ -641,20 +641,20 @@ dat_12_B1BC:
 	.word loc_12_B31B
 loc_12_B1D4:
 	LDA $795D,X
-	STA $61
+	STA Level_LayoutPtr
 	STA $7CED
 	LDA $795E,X
-	STA $62
+	STA Level_LayoutPtr+1
 	STA $7CEE
 	LDA $795F,X
-	STA $65
+	STA Level_ObjectsPtr
 	STA $7CEF
 	LDA $7960,X
-	STA $66
+	STA Level_ObjectsPtr+1
 	STA $7CF0
 	LDA $7961,X
 	AND #$0F
-	STA $070A
+	STA Level_Tileset
 	LDY #$02
 	LDA #$40
 	STA $00
@@ -671,15 +671,15 @@ loc_12_B20B:
 	BNE loc_12_B1B3
 loc_12_B215:
 	LDA #$DB
-	STA $61
+	STA Level_LayoutPtr
 	LDA #$B3
-	STA $62
+	STA Level_LayoutPtr+1
 	LDA #$08
-	STA $65
+	STA Level_ObjectsPtr
 	LDA #$C0
-	STA $66
+	STA Level_ObjectsPtr+1
 	LDA #$02
-	STA $070A
+	STA Level_Tileset
 	RTS
 loc_12_B22B:
 	LDA #$70
@@ -706,17 +706,17 @@ loc_12_B231:
 	.byte $85, $65, $B9, $B4, $B2, $85, $66, $A9, $0A, $8D, $0A, $07, $60
 loc_12_B2E2:
 	LDA #$AA
-	STA $61
+	STA Level_LayoutPtr
 	LDA #$BB
-	STA $62
+	STA Level_LayoutPtr+1
 	LDA #$7B
-	STA $65
+	STA Level_ObjectsPtr
 dat_12_B2EE:
 dat_12_B2EF = * + 1
 	LDA #$DF
-	STA $66
+	STA Level_ObjectsPtr+1
 	LDA #$04
-	STA $070A
+	STA Level_Tileset
 	RTS
 	.byte $E9, $BF, $90, $BB
 dat_12_B2FC:
@@ -732,17 +732,17 @@ loc_12_B31B:
 	ASL A
 	TAY
 	LDA dat_12_B2EE,Y
-	STA $61
+	STA Level_LayoutPtr
 	LDA dat_12_B2EF,Y
-	STA $62
+	STA Level_LayoutPtr+1
 	LDA dat_12_B2FC,Y
-	STA $65
+	STA Level_ObjectsPtr
 	LDA dat_12_B2FD,Y
-	STA $66
+	STA Level_ObjectsPtr+1
 	PLA
 	TAY
 	LDA dat_12_B30F,Y
-	STA $070A
+	STA Level_Tileset
 	RTS
 loc_12_B33D:
 	LDY Player_Current
@@ -755,7 +755,7 @@ loc_12_B33D:
 	LDA $0729
 	STA $7981,Y
 	LDA #$13
-	STA $070A
+	STA Level_Tileset
 	LDY $0F
 	LDA ($04),Y
 	STA $0442
@@ -767,10 +767,10 @@ loc_12_B33D:
 	LDA ($06),Y
 	ASL A
 	TAY
-	LDA $C41F,Y
-	STA $61
-	LDA $C420,Y
-	STA $62
+	LDA dat_10_C41F,Y
+	STA Level_LayoutPtr
+	LDA dat_10_C420,Y
+	STA Level_LayoutPtr+1
 	LDA #$03
 	STA $072A
 	RTS

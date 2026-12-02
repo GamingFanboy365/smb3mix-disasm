@@ -1297,16 +1297,16 @@ loc_20_AEF8:
 	RTS
 sub_20_AF06:
 	LDY #$00
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	STA $02
 loc_20_AF0C:
-	LDA $61
+	LDA Level_LayoutPtr
 	CLC
 	ADC #$01
-	STA $61
-	LDA $62
+	STA Level_LayoutPtr
+	LDA Level_LayoutPtr+1
 	ADC #$00
-	STA $62
+	STA Level_LayoutPtr+1
 	LDA $63
 	STA $00
 	LDA $64
@@ -1314,7 +1314,7 @@ loc_20_AF0C:
 	RTS
 sub_20_AF22:
 	LDY #$00
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	STA $04
 	JMP loc_20_AF0C
 sub_20_AF2B:

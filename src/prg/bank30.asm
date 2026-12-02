@@ -436,7 +436,7 @@ sub_30_C394:
 	RTS
 sub_30_C3B3:
 	LDY #$01
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$03
 	BEQ loc_30_C3CD
 	CMP #$0E
@@ -763,7 +763,7 @@ dat_30_C6BF:
 	.byte $4E, $4F, $50
 loc_30_C6C2:
 	LDY #$00
-	JSR $B391
+	JSR sub_08_B391
 	BCS loc_30_C71F
 	LDA $0602
 	CMP #$4E
@@ -959,7 +959,7 @@ sub_30_CC37:
 	JSR sub_30_CD72
 loc_30_CC41:
 	LDA #$FB
-	LDY $070A
+	LDY Level_Tileset
 	BNE loc_30_CC4A
 	LDA #$FC
 loc_30_CC4A:
@@ -970,7 +970,7 @@ loc_30_CC4A:
 	LDA #$00
 	STA $0E
 	LDY #$64
-	LDA $070A
+	LDA Level_Tileset
 	BNE loc_30_CC69
 	LDA #$04
 	STA $0D
@@ -994,7 +994,7 @@ loc_30_CC69:
 	DEY
 	CPY #$FC
 	BNE loc_30_CC69
-	LDA $070A
+	LDA Level_Tileset
 	BEQ loc_30_CCBA
 	LDY #$10
 loc_30_CC93:
@@ -1055,7 +1055,7 @@ loc_30_CCF8:
 	LDA $F5,X
 	AND #$10
 	BEQ loc_30_CD49
-	LDA $070A
+	LDA Level_Tileset
 	BNE loc_30_CD12
 	JSR sub_63_FD4A
 	LDA #$00

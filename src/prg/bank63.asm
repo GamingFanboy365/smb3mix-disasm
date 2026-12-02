@@ -1389,7 +1389,7 @@ loc_63_F7C2:
 loc_63_F7CA:
 	STA MMC3_IRQ_ENABLE
 	LDY #$0B
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$11
 	BNE loc_63_F7D8
 	LDY #$03
@@ -1513,7 +1513,7 @@ loc_63_F8BF:
 	STY PPUADDR
 	STX PPUADDR
 	LDA PPUDATA
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$00
 	BEQ loc_63_F92A
 	LDA #$40
@@ -1706,7 +1706,7 @@ loc_63_FCDC:
 	BEQ loc_63_FD16
 	LDA #$27
 loc_63_FD16:
-	LDX $070A
+	LDX Level_Tileset
 	CPX #$10
 	BEQ loc_63_FD21
 	CPX #$11

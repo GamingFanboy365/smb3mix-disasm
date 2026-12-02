@@ -445,7 +445,7 @@ loc_14_C87C:
 	LDX #$08
 loc_14_C893:
 	LDA dat_14_C86A,X
-	CMP $070A
+	CMP Level_Tileset
 	BEQ loc_14_C89E
 	DEX
 	BPL loc_14_C893
@@ -557,7 +557,7 @@ loc_14_C978:
 loc_14_C97C:
 	TXA
 	STA $00
-	LDY $070A
+	LDY Level_Tileset
 	LDA dat_62_8360,Y
 	CLC
 	ADC $00
@@ -927,15 +927,15 @@ loc_14_CE25:
 	TAX
 loc_14_CE30:
 	LDY #$00
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	STA $02
-	LDA $61
+	LDA Level_LayoutPtr
 	CLC
 	ADC #$01
-	STA $61
-	LDA $62
+	STA Level_LayoutPtr
+	LDA Level_LayoutPtr+1
 	ADC #$00
-	STA $62
+	STA Level_LayoutPtr+1
 	CPX #$0D
 	BNE loc_14_CE52
 	LDA $7957
@@ -1262,13 +1262,13 @@ loc_14_D160:
 	LDA ($63),Y
 	CMP #$80
 	BEQ loc_14_D180
-	LDX $070A
+	LDX Level_Tileset
 	CPX #$06
 	BNE loc_14_D171
 	CMP #$8A
 	BEQ loc_14_D180
 loc_14_D171:
-	LDX $070A
+	LDX Level_Tileset
 	CPX #$0D
 	BNE loc_14_D18A
 	CMP #$C5
@@ -1350,15 +1350,15 @@ dat_14_D20C:
 	.byte $00, $03
 loc_14_D20E:
 	LDY #$00
-	LDA ($61),Y
+	LDA (Level_LayoutPtr),Y
 	STA $02
-	LDA $61
+	LDA Level_LayoutPtr
 	CLC
 	ADC #$01
-	STA $61
-	LDA $62
+	STA Level_LayoutPtr
+	LDA Level_LayoutPtr+1
 	ADC #$00
-	STA $62
+	STA Level_LayoutPtr+1
 	LDA $63
 	STA $00
 	LDA $64
@@ -2322,7 +2322,7 @@ sub_14_DF49:
 	PHA
 	CMP ($63),Y
 	BEQ loc_14_DF83
-	LDA $070A
+	LDA Level_Tileset
 	CMP #$02
 	BNE loc_14_DF65
 	LDA ($63),Y

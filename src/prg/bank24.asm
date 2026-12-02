@@ -8,7 +8,7 @@ sub_24_A000:
 	LSR A
 	BNE loc_24_A03A
 	LDX #$00
-	JSR $D65E
+	JSR sub_00_D65E
 	LDA #$81
 	STA $05D3
 	LDA #$20
@@ -1759,16 +1759,16 @@ loc_24_B24E:
 loc_24_B256:
 	JSR sub_24_B244
 	LDA dat_24_AEEA,Y
-	STA $61
+	STA Level_LayoutPtr
 	LDA dat_24_AEEB,Y
-	STA $62
+	STA Level_LayoutPtr+1
 	LDA #$08
-	STA $65
+	STA Level_ObjectsPtr
 	LDA #$C0
-	STA $66
+	STA Level_ObjectsPtr+1
 	LDA dat_24_AEEC,Y
 	AND #$7F
-	STA $070A
+	STA Level_Tileset
 	LDX Player_Current
 	LDA dat_62_8A1F,X
 	TAX
@@ -2004,9 +2004,9 @@ loc_24_B45A:
 	LDA $AD
 	ASL A
 	TAY
-	LDA $C000,Y
+	LDA dat_25_C000,Y
 	STA $69
-	LDA $C001,Y
+	LDA dat_25_C001,Y
 	STA $6A
 	JSR sub_24_A58A
 	DEC $AD
@@ -2461,15 +2461,15 @@ loc_24_B84A:
 	RTS
 loc_24_B84B:
 	LDA #$8A
-	STA $61
+	STA Level_LayoutPtr
 	LDA #$B5
-	STA $62
+	STA Level_LayoutPtr+1
 	LDA #$E1
-	STA $65
+	STA Level_ObjectsPtr
 	LDA #$CD
-	STA $66
+	STA Level_ObjectsPtr+1
 	LDA #$0A
-	STA $070A
+	STA Level_Tileset
 	LDX Player_Current
 	LDA dat_62_8A1F,X
 	TAX

@@ -1883,7 +1883,7 @@ loc_43_AF0F:
 loc_43_AF74:
 	RTS
 loc_43_AF75:
-	LDA $070A
+	LDA Level_Tileset
 	STA $06D7
 	LDA $7CED
 	STA $06D9
