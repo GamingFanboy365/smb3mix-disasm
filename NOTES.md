@@ -239,4 +239,12 @@ Requirements carried over from the owner's other Genesis work:
   count at startup instead of assuming 262, and map counter values to lines with
   a measured table. Write this code fresh for the port and test it on an
   AtGames-like setup (Genesis Plus GX can be changed to behave like one).
+  The port's runtime (`genesis/`) follows four rules from this: frames are
+  timed by the vertical interrupt only (never by polling the VBlank flag or
+  the V counter); any V counter read is repeated until two agree and mapped
+  through a table measured at startup; VBlank is only 22 lines there, so
+  the DMA budget a frame (CHR tile uploads when the game switches banks) is
+  about half a Mega Drive's and uploads must be prioritised and spread over
+  frames; and the status bar split uses line interrupts counted from the
+  top of the screen.
 - Aim: a steady 60 frames a second.
