@@ -90,3 +90,6 @@ ObjGroup_Attr1          = $A0D8
 ObjGroup_Attr2          = $A0FC
 ObjGroup_Attr3          = $A120
 ObjGroup_CHRBank        = $A144
+ObjGroup_Attr4          = $A168
+ObjGroup_Attr5          = $A18C
+ObjGroup_SpriteTiles    = $A1B0

@@ -1264,7 +1264,7 @@ sub_00_CC78:
 	STA Objects_Frame,X
 	LDA $0470,X
 	BEQ loc_00_CC92
-	JSR $A1B0
+	JSR sub_04_A1B0
 sub_00_CC85:
 	LDA $0686,X
 	CMP #$60
@@ -1545,7 +1545,7 @@ loc_00_CEA3:
 	STA $0762,X
 	JMP sub_00_D7BE
 loc_00_CEAC:
-	JMP $A1B0
+	JMP sub_04_A1B0
 sub_00_CEAF:
 	LDA #$06
 	STA Objects_State,X
@@ -1872,7 +1872,7 @@ loc_00_D142:
 loc_00_D148:
 	JMP sub_00_D6DC
 loc_00_D14B:
-	JSR $A1B0
+	JSR sub_04_A1B0
 	JMP loc_00_D177
 loc_00_D151:
 	LDA #$08
@@ -1944,7 +1944,7 @@ loc_00_D1DA:
 	BNE loc_00_D1E7
 	JMP sub_00_D7BE
 loc_00_D1E7:
-	JMP $A1B0
+	JMP sub_04_A1B0
 loc_00_D1EA:
 	JMP sub_00_D623
 dat_00_D1ED:
@@ -2256,7 +2256,7 @@ loc_00_D41E:
 	LDA $0570
 	ORA $056D
 	BEQ loc_00_D456
-	LDA $A168,Y
+	LDA ObjGroup_Attr4,Y
 	AND #$40
 	BEQ loc_00_D43F
 	JMP loc_00_D522
@@ -2691,7 +2691,7 @@ loc_00_D78D:
 	LDA Objects_Frame,X
 	ASL A
 	STA Temp_05
-	LDA $A18C,Y
+	LDA ObjGroup_Attr5,Y
 	CLC
 	ADC Temp_05
 	STA Temp_05
@@ -2810,9 +2810,9 @@ loc_00_D861:
 	CLC
 	ADC #$08
 	STA Sprite_RAM+7,Y
-	LDA $A1B0,X
+	LDA sub_04_A1B0,X
 	STA Sprite_RAM+1,Y
-	LDA $A1B1,X
+	LDA ObjGroup_SpriteTiles+1,X
 	STA Sprite_RAM+5,Y
 	LDA Temp_02
 	ORA Temp_03
@@ -2854,7 +2854,7 @@ loc_00_D8B2:
 	CLC
 	ADC #$08
 	STA Sprite_RAM+11,Y
-	LDA dat_02_A1B0,X
+	LDA sub_04_A1B0,X
 	STA Sprite_RAM+1,Y
 	LDA dat_02_A1B1,X
 	STA Sprite_RAM+5,Y

@@ -145,7 +145,7 @@ loc_30_C153:
 	LDA #$00
 	STA Player_XVel
 	LDY Object_GroupIndex
-	LDA $A168,Y
+	LDA ObjGroup_Attr4,Y
 	AND #$20
 	BNE loc_30_C1A2
 	LDA $0518,X

@@ -106,7 +106,7 @@ dat_04_A18C:
 	.byte $57, $57, $57, $57, $65, $73, $81, $81, $81, $03, $93, $93, $89, $89, $3B, $3B
 	.byte $47, $33, $3B, $33, $57, $D5, $D5, $AD, $9F, $A5, $B9, $C9, $93, $0F, $15, $15
 	.byte $1B, $21, $ED, $2D
-loc_04_A1B0:
+sub_04_A1B0:
 dat_04_A1B1 = * + 1
 	JMP loc_04_B349
 	.byte $BB, $BD, $BB, $BF, $F3, $F5, $B9, $BB, $B9, $BB, $B9, $BB, $91, $93, $9D, $9F
@@ -2184,7 +2184,7 @@ sub_04_B204:
 	BEQ loc_04_B229
 	CMP #$7A
 	BCC loc_04_B22C
-	JMP loc_04_A1B0
+	JMP sub_04_A1B0
 loc_04_B226:
 	JMP sub_00_D7B5
 loc_04_B229:
@@ -2870,7 +2870,7 @@ loc_04_B721:
 	CLC
 	ADC dat_04_A18C,X
 	TAX
-	LDA loc_04_A1B0,X
+	LDA sub_04_A1B0,X
 	BIT Temp_00
 	BVS loc_04_B743
 	STA Sprite_RAM+1,Y

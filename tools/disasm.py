@@ -84,6 +84,7 @@ class Config:
         self.ram = {}              # address -> name
         self.ram_part = {}         # address inside a multi-byte variable -> NAME+n
         self.romconst = {}         # ROM address -> name, for operands whose bank varies
+        self.callbank = {}         # (bank, target) -> bank the target is in
         self.tables = []           # (bank, addr, count, kind) pointer tables
         self.jumptables = []       # (bank, addr, count, adjust) tables of code addresses
         self.table_bank = {}       # (bank, table entry addr) -> bank the entry points into
@@ -165,6 +166,8 @@ class Config:
                 elif k == 'ptrtable':  # ptrtable BANK ADDR COUNT [code]
                     self.tables.append((int(w[1]), int(w[2], 16), int(w[3]),
                                         w[4] if len(w) > 4 else 'data'))
+                elif k == 'callbank':  # callbank BANK TARGET TBANK: BANK's references to TARGET are in TBANK
+                    self.callbank[(int(w[1]), int(w[2], 16))] = int(w[3])
                 elif k == 'romconst':  # romconst ADDR NAME: a ROM address used in several banks
                     self.romconst[int(w[1], 16)] = w[2]
                 elif k == 'ram':      # ram ADDR NAME [SIZE]
@@ -225,6 +228,9 @@ class Tracer:
     def resolve_at(self, insn, addr, bank, state):
         """resolve() for an operand of the instruction at `insn`, using the
         code/data log's record of which bank it reached, if there is one."""
+        cb = self.cfg.callbank.get((bank, addr))
+        if cb is not None and self.in_bank(cb, addr):
+            return cb
         seen = self.cfg.xref.get((bank, insn))
         if seen and len(seen) == 1:
             tb = next(iter(seen))
@@ -872,7 +878,8 @@ class Writer:
         # absolute forms
         tgt = self.t.operand_target.get((bank, addr))
         rc = self.cfg.romconst
-        if val >= 0x8000 and (tgt is None or tgt[0] is None or not self.label_of(tgt[0], val)) \
+        if val >= 0x8000 and mnem not in ('JSR', 'JMP') and \
+                (tgt is None or tgt[0] is None or not self.label_of(tgt[0], val)) \
                 and (val in rc or (val - 1) in rc):
             v = rc[val] if val in rc else f'{rc[val - 1]}+1'
         elif val >= 0x8000 and tgt is not None:
