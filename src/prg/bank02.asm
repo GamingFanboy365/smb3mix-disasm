@@ -251,7 +251,7 @@ loc_02_A4C4:
 	PLA
 	TAX
 	PLA
-	STA $0729
+	STA World_Current
 	RTS
 	.byte $B4, $88, $D0, $04, $A5, $AB, $0A, $60, $A5, $87, $4A, $60, $24, $00, $10, $04
 	.byte $0A, $0A, $0A, $0A, $29, $F0, $60, $24, $00, $30, $04, $4A, $4A, $4A, $4A, $29
@@ -2261,7 +2261,7 @@ loc_02_B95A:
 	STA $0544
 	STA $0537
 	LDA #$C4
-	STA $B4
+	STA DebugMenu_World
 loc_02_B966:
 	LDA #$F8
 	STA $D0,X
@@ -2422,7 +2422,7 @@ loc_02_BA7F:
 sub_02_BA80:
 	JSR sub_00_DA26
 	BCC loc_02_BAC7
-	LDA $B4
+	LDA DebugMenu_World
 	CLC
 	ADC #$18
 	CMP $B5,X
@@ -2443,7 +2443,7 @@ loc_02_BAA2:
 	LDA #$08
 loc_02_BAA4:
 	CLC
-	ADC $B4
+	ADC DebugMenu_World
 	CMP $B5,X
 	BCC loc_02_BAB5
 	LDA $CF
@@ -2778,7 +2778,7 @@ loc_02_BD89:
 	JSR sub_00_D7B5
 	LDA $064F,X
 	BNE loc_02_BDB5
-	LDA $B4
+	LDA DebugMenu_World
 	CLC
 	ADC #$10
 	CMP $B5,X
@@ -2806,7 +2806,7 @@ loc_02_BDD2:
 sub_02_BDD3:
 	JSR sub_00_DA26
 	BCC loc_02_BDEA
-	LDA $B4
+	LDA DebugMenu_World
 	CLC
 	ADC #$18
 	CMP $B5,X

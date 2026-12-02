@@ -2542,7 +2542,7 @@ loc_03_B6F2:
 	CLC
 	ADC #$08
 	SEC
-	SBC $B4
+	SBC DebugMenu_World
 	SEC
 	SBC dat_03_B6D5,Y
 	CMP dat_03_B6D7,Y
@@ -3368,7 +3368,7 @@ loc_03_BDF8:
 	LDA #$1E
 	JMP FarCall_MapC000
 loc_03_BE0B:
-	LDA $0729
+	LDA World_Current
 	CMP #$09
 	BEQ loc_03_BE1A
 	LDA $04F4
@@ -3389,7 +3389,7 @@ loc_03_BE2A:
 loc_03_BE2B:
 	DEC a:$009A,X
 	BNE loc_03_BE2A
-	LDA $0729
+	LDA World_Current
 	CMP #$09
 	BNE loc_03_BE4B
 	LDA #$00

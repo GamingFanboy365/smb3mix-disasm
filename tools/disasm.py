@@ -84,6 +84,7 @@ class Config:
         self.ram = {}              # address -> name
         self.ram_part = {}         # address inside a multi-byte variable -> NAME+n
         self.tables = []           # (bank, addr, count, kind) pointer tables
+        self.jumptables = []       # (bank, addr, count) tables of code addresses
         self.chr_incbin = True
         self.xref = collections.defaultdict(set)   # (bank, insn) -> banks (code/data log)
         self.cdl_entries = []
@@ -150,6 +151,8 @@ class Config:
                 elif k == 'data':     # data BANK START END [fmt]
                     self.data.append((int(w[1]), int(w[2], 16), int(w[3], 16),
                                       w[4] if len(w) > 4 else 'byte'))
+                elif k == 'jumptable':  # jumptable BANK ADDR COUNT: words of code addresses
+                    self.jumptables.append((int(w[1]), int(w[2], 16), int(w[3])))
                 elif k == 'ptrtable':  # ptrtable BANK ADDR COUNT [code]
                     self.tables.append((int(w[1]), int(w[2], 16), int(w[3]),
                                         w[4] if len(w) > 4 else 'data'))
@@ -1075,6 +1078,8 @@ def main():
     for name, o in (('NMI', 0x1FFA), ('RESET', 0x1FFC), ('IRQ', 0x1FFE)):
         cfg.names.setdefault((63, vec(o)), name)
         t.add_entry(63, vec(o), {}, 'sub')
+    for b, a, n in cfg.jumptables:
+        t.code_table(b, a, a + 1, 0, {}, count=n)
     for b, a in cfg.entries:
         t.add_entry(b, a, {}, 'sub')
     for b, a in cfg.cdl_entries:

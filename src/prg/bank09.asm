@@ -3488,7 +3488,7 @@ sub_09_BE3B:
 	BEQ loc_09_BE50
 	INY
 loc_09_BE50:
-	LDA $B4
+	LDA DebugMenu_World
 	CMP dat_09_BCC4,Y
 	TAY
 	ROR A

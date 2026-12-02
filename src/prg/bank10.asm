@@ -122,7 +122,7 @@ dat_10_C420 = * + 2
 	STA $0302
 	LDA #$01
 	STA $0303
-	LDY $0729
+	LDY World_Current
 	CPY #$09
 	BNE loc_10_C43C
 	LDA #$F0
@@ -177,7 +177,7 @@ sub_10_C491:
 	LDA $072B
 	CMP #$0D
 	BNE loc_10_C4D9
-	LDX $0729
+	LDX World_Current
 	LDY dat_62_83EC,X
 	LDA #$00
 	CPX #$09
@@ -711,7 +711,7 @@ loc_10_C9EC:
 	STA $7950,X
 	LDA $7973
 	BNE loc_10_CA2E
-	LDA $0729
+	LDA World_Current
 	CMP #$02
 	BNE loc_10_CA17
 	LDA $07AD
@@ -1418,13 +1418,13 @@ loc_10_D043:
 loc_10_D056:
 	LDA $0710
 	BNE loc_10_D091
-	LDA $0729
+	LDA World_Current
 	CMP #$07
 	BEQ loc_10_D091
 	LDA $0287
 	CMP #$D0
 	BCC loc_10_D078
-	LDY $0729
+	LDY World_Current
 	LDA $23
 	CMP dat_10_CEBD,Y
 	BEQ loc_10_D091
@@ -1447,7 +1447,7 @@ loc_10_D091:
 	LDA $072C
 	CMP #$01
 	BEQ loc_10_D0DC
-	LDA $0729
+	LDA World_Current
 	CMP #$08
 	BEQ loc_10_D0DC
 	LDA Player_Current
@@ -1464,7 +1464,7 @@ loc_10_D091:
 	CMP $12
 	BNE loc_10_D0DC
 	LDA $7981,X
-	CMP $0729
+	CMP World_Current
 	BNE loc_10_D0DC
 	LDA $75,X
 	STA $0294
@@ -1484,7 +1484,7 @@ loc_10_D0DC:
 	BCC loc_10_D0E6
 	JSR sub_11_AFBE
 loc_10_D0E6:
-	LDA $0729
+	LDA World_Current
 	CMP #$08
 	BNE loc_10_D0F0
 	JSR sub_10_D111
@@ -1589,7 +1589,7 @@ dat_10_D202:
 sub_10_D206:
 	LDA $17
 	STA $03
-	LDA $0160
+	LDA Debug_Unlocked
 	CMP #$80
 	BNE loc_10_D223
 	LDX Player_Current
@@ -1956,7 +1956,7 @@ sub_10_D4D3:
 loc_10_D4EB:
 	LDA dat_27_B65D,X
 	AND #$0F
-	CMP $0729
+	CMP World_Current
 	BEQ loc_10_D4F9
 	DEY
 	DEX
@@ -1970,7 +1970,7 @@ sub_10_D504:
 	LDA #$0C
 	STA Page_A000
 	JSR MapPage_A000
-	LDX $0729
+	LDX World_Current
 	LDA dat_10_D4C9,X
 	SEC
 	SBC dat_10_D4C8,X
@@ -2013,7 +2013,7 @@ loc_10_D54C:
 	AND #$F0
 	CMP $01
 	BNE loc_10_D570
-	LDX $0729
+	LDX World_Current
 	LDA dat_10_D4C8,X
 	STA $00
 	TYA
@@ -2187,7 +2187,7 @@ sub_10_D684:
 	STA $64
 	RTS
 sub_10_D692:
-	LDX $0729
+	LDX World_Current
 	LDA #$00
 	STA $7C29
 sub_10_D69A:
@@ -2292,10 +2292,37 @@ loc_10_D764:
 	CPX $0F
 	BCC loc_10_D744
 	RTS
-	.byte $A2, $7F, $A9, $00, $9D, $4E, $7D, $CA, $10, $FA, $A2, $09, $9D, $CE, $7D, $CA
-	.byte $10, $FA, $A5, $B3, $F0, $4E, $A2, $07, $C9, $02, $90, $1F, $A0, $01, $8C, $D8
-	.byte $7D, $C9, $03, $90, $16, $AE, $D0, $D4, $BD, $4E, $7D, $09, $20, $9D, $4E, $7D
-	.byte $E8, $EC, $D1, $D4, $D0, $F2, $A2, $09, $8E, $29, $7C
+sub_10_D76A:
+	LDX #$7F
+	LDA #$00
+loc_10_D76E:
+	STA $7D4E,X
+	DEX
+	BPL loc_10_D76E
+	LDX #$09
+loc_10_D776:
+	STA $7DCE,X
+	DEX
+	BPL loc_10_D776
+	LDA $B3
+	BEQ loc_10_D7CE
+	LDX #$07
+	CMP #$02
+	BCC loc_10_D7A5
+	LDY #$01
+	STY $7DD8
+	CMP #$03
+	BCC loc_10_D7A5
+	LDX dat_10_D4D0
+loc_10_D792:
+	LDA $7D4E,X
+	ORA #$20
+	STA $7D4E,X
+	INX
+	CPX dat_10_D4D1
+	BNE loc_10_D792
+	LDX #$09
+	STX $7C29
 loc_10_D7A5:
 	LDA #$01
 	STA $7C29
@@ -2363,9 +2390,32 @@ loc_10_D80B:
 	STA $09
 loc_10_D813:
 	RTS
-	.byte $A9, $10, $A6, $B4, $E0, $08, $D0, $02, $A9, $30, $85, $00, $A2, $00, $AC, $D0
-	.byte $D4, $BD, $5D, $B6, $29, $0F, $C5, $B4, $F0, $02, $B0, $08, $B9, $4E, $7D, $05
-	.byte $00, $99, $4E, $7D, $E8, $C8, $CC, $D1, $D4, $90, $E6, $60
+sub_10_D814:
+	LDA #$10
+	LDX DebugMenu_World
+	CPX #$08
+	BNE loc_10_D81E
+	LDA #$30
+loc_10_D81E:
+	STA $00
+	LDX #$00
+	LDY dat_10_D4D0
+loc_10_D825:
+	LDA dat_12_B65D,X
+	AND #$0F
+	CMP DebugMenu_World
+	BEQ loc_10_D830
+	BCS loc_10_D838
+loc_10_D830:
+	LDA $7D4E,Y
+	ORA $00
+	STA $7D4E,Y
+loc_10_D838:
+	INX
+	INY
+	CPY dat_10_D4D1
+	BCC loc_10_D825
+	RTS
 sub_10_D840:
 	LDX #$06
 loc_10_D842:

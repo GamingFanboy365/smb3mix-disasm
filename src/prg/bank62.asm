@@ -196,12 +196,12 @@ loc_62_848A:
 	LDA #$94
 	LDX $7DD8
 	BNE loc_62_84EE
-	LDX $0729
+	LDX World_Current
 loc_62_84EE:
 	LDA #$94
 	STA CHRBank_Regs+4
 	LDA #$95
-	LDX $0729
+	LDX World_Current
 	CPX #$08
 	BNE loc_62_84FE
 	LDA #$91
@@ -239,7 +239,7 @@ loc_62_8523:
 	BPL loc_62_8523
 	LDX Player_Current
 	LDA $7981,X
-	STA $0729
+	STA World_Current
 	LDA #$00
 	STA Level_Tileset
 	STA $072A
@@ -257,7 +257,7 @@ loc_62_8553:
 	LDA $0742,X
 	STA $03DA
 	LDY #$00
-	LDA $0729
+	LDA World_Current
 	CMP #$07
 	BNE loc_62_857A
 	LDA $77,X
@@ -325,7 +325,7 @@ loc_62_85FC:
 	BEQ loc_62_860A
 	JSR sub_10_C469
 loc_62_860A:
-	LDA $0729
+	LDA World_Current
 	CMP #$FF
 	BNE loc_62_8619
 	LDA #$2B
@@ -347,7 +347,7 @@ loc_62_862B:
 	BNE loc_62_862B
 	LDA $072B
 	BNE loc_62_86AE
-	LDY $0729
+	LDY World_Current
 	CPY #$09
 	BNE loc_62_864E
 	LDA $7992
@@ -386,7 +386,7 @@ loc_62_867C:
 	JSR sub_10_C41C
 	LDA #$00
 	JSR sub_62_9374
-	LDX $0729
+	LDX World_Current
 	LDY dat_62_83EC,X
 	LDA #$00
 	CPX #$09
@@ -501,7 +501,7 @@ loc_62_8780:
 	STA $797D,X
 	LDA $79,X
 	STA $797F,X
-	LDA $0729
+	LDA World_Current
 	STA $7981,X
 	LDA #$00
 	STA $073C,X
@@ -535,7 +535,7 @@ loc_62_87CC:
 	STA $797D,X
 	LDA $79,X
 	STA $797F,X
-	LDA $0729
+	LDA World_Current
 	STA $7981,X
 	LDA #$00
 	STA $20
@@ -697,14 +697,14 @@ loc_62_891E:
 	JSR MapPage_Both
 	JSR sub_12_B05A
 loc_62_8933:
-	LDA $0729
+	LDA World_Current
 	CMP #$08
 	BNE loc_62_894E
 	LDA #$80
 	STA $04F4
 	LDX Player_Current
 	LDA $03DB
-	STA $0729
+	STA World_Current
 	STA $7981,X
 	JMP loc_62_8460
 loc_62_894E:
@@ -1447,11 +1447,11 @@ loc_62_8FB5:
 	BNE loc_62_8FB5
 	LDA #$80
 	STA $04F4
-	LDA $0729
+	LDA World_Current
 	CMP #$09
 	BEQ loc_62_8FD9
 	LDX Player_Current
-	INC $0729
+	INC World_Current
 	INC $7981,X
 	JMP loc_62_8460
 loc_62_8FD9:
@@ -1532,7 +1532,7 @@ loc_62_906B:
 	BPL loc_62_906B
 	LDX Player_Current
 	LDA $7981,X
-	STA $0729
+	STA World_Current
 	RTS
 	.byte $A9, $01, $9D, $8C, $00, $A9, $00, $8D, $0A, $07, $85, $20, $85, $8B, $8D, $11
 	.byte $07, $A9, $60, $8D, $41, $7C
@@ -1569,7 +1569,7 @@ loc_62_90A2:
 	STA PPUCTRL
 	STA $FF
 	LDY #$00
-	LDA $0729
+	LDA World_Current
 	CMP #$07
 	BNE loc_62_9103
 	LDX Player_Current
@@ -1691,7 +1691,7 @@ loc_62_91E5:
 	STA $797D,X
 	LDA $79,X
 	STA $797F,X
-	LDA $0729
+	LDA World_Current
 	STA $7981,X
 	LDA #$00
 	STA $073C,X
@@ -3168,8 +3168,8 @@ sub_62_9E7B:
 	LDA #$0C
 	STA Page_A000
 	JSR MapPage_Both
-	JSR $D76A
-	JSR $D814
+	JSR sub_10_D76A
+	JSR sub_10_D814
 	LDA #$19
 	STA Page_C000
 	LDA #$18

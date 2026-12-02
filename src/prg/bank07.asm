@@ -569,7 +569,7 @@ loc_07_A457:
 loc_07_A45A:
 	STA $00
 	LDX $CD
-	LDA $B4
+	LDA DebugMenu_World
 	CLC
 	ADC $00
 	SEC

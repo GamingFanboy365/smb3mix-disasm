@@ -58,7 +58,7 @@ dat_11_A061:
 	.byte $06, $00, $00, $00, $00, $06, $06, $00, $00, $00, $00, $00, $00, $00, $03, $04
 	.byte $05, $01, $03, $05, $01, $01, $00, $00, $00, $00, $00, $00, $00, $00
 sub_11_A219:
-	LDA $0729
+	LDA World_Current
 	ASL A
 	TAX
 	LDA dat_11_A010,X
@@ -82,7 +82,7 @@ sub_11_A219:
 	LDA dat_11_A061,X
 	STA $07
 	LDY #$08
-	LDX $0729
+	LDX World_Current
 loc_11_A255:
 	LDA ($0A),Y
 	STA $059B,Y
@@ -127,18 +127,18 @@ loc_11_A2A5:
 	RTS
 sub_11_A2A9:
 	JSR sub_11_A329
-	LDX $0729
+	LDX World_Current
 	LDA dat_11_A008,X
 	STA $7CF1
 	LDA $7974
 	BNE loc_11_A2C7
-	LDY $0729
+	LDY World_Current
 	LDX Player_Current
 	JSR sub_11_A2E0
 	LDX #$FF
 	BNE loc_11_A2D4
 loc_11_A2C7:
-	LDY $0729
+	LDY World_Current
 	LDX $072C
 	DEX
 loc_11_A2CE:
@@ -175,7 +175,7 @@ dat_11_A311:
 dat_11_A319:
 	.byte $00, $01, $02, $00, $01, $02, $00, $01, $02, $00, $01, $02, $00, $01, $02, $00
 sub_11_A329:
-	LDY $0729
+	LDY World_Current
 	LDA $077C
 	AND #$0F
 	TAX
@@ -719,7 +719,7 @@ loc_11_AB02:
 	BNE loc_11_AAC3
 	CPY #$08
 	BCS loc_11_AB2E
-	LDX $0729
+	LDX World_Current
 	LDA $7DCE,X
 	ORA dat_62_83E4,Y
 	STA $7DCE,X
@@ -1533,7 +1533,7 @@ loc_11_B268:
 	LDX $C4
 	BNE loc_11_B27C
 	LDA #$80
-	STA $B1
+	STA DebugMenu_Cursor
 	STA $B2
 	BNE loc_11_B2CF
 loc_11_B27C:
@@ -1543,7 +1543,7 @@ loc_11_B27C:
 	LDA $79,X
 	CLC
 	ADC $FD
-	STA $B1
+	STA DebugMenu_Cursor
 	LDA $75,X
 	STA $B2
 	LDA #$86
@@ -1553,7 +1553,7 @@ loc_11_B27C:
 	JMP loc_11_B2B5
 loc_11_B29B:
 	LDA #$88
-	STA $B1
+	STA DebugMenu_Cursor
 	LDA #$5C
 	STA $B2
 	LDX Player_Current
@@ -1565,7 +1565,7 @@ loc_11_B29B:
 	STA $03C5
 	INC $8B
 loc_11_B2B5:
-	LDX $B1
+	LDX DebugMenu_Cursor
 	LDA $03C4
 	JSR sub_11_B4A6
 	STA $AF
@@ -1583,7 +1583,7 @@ loc_11_B2CF:
 	LDA #$11
 	STA $B8
 	LDA #$09
-	STA $B4
+	STA DebugMenu_World
 	INC a:$008B
 	LDX $C4
 	CPX #$02
@@ -1607,7 +1607,7 @@ loc_11_B2FF:
 loc_11_B303:
 	LDA $C4
 	BEQ loc_11_B343
-	LDA $B1
+	LDA DebugMenu_Cursor
 	CMP $03C4
 	BCS loc_11_B31A
 	ADC $03C2
@@ -1623,7 +1623,7 @@ loc_11_B31A:
 	BMI loc_11_B323
 	DEX
 loc_11_B323:
-	STX $B1
+	STX DebugMenu_Cursor
 	LDA $B2
 	CMP $03C5
 	BCS loc_11_B338
@@ -1706,7 +1706,7 @@ sub_11_B3A5:
 	LDA dat_11_B24F,Y
 	STA $00
 	LDA $AB
-	LDY $B4
+	LDY DebugMenu_World
 	JSR sub_11_B43D
 	LDA $BC,X
 	AND #$18
@@ -1714,18 +1714,18 @@ sub_11_B3A5:
 	BCC loc_11_B3C9
 	LDA #$FF
 	STA $00
-	LDA $B1
+	LDA DebugMenu_Cursor
 	SBC $02
 	JMP loc_11_B3D1
 loc_11_B3C9:
 	LDA #$01
 	STA $00
-	LDA $B1
+	LDA DebugMenu_Cursor
 	ADC $02
 loc_11_B3D1:
 	STA $9B,X
 	STA $06
-	LDA $B1
+	LDA DebugMenu_Cursor
 	STA $07
 	JSR sub_11_B486
 	LDA $05
@@ -1746,7 +1746,7 @@ loc_11_B3D1:
 	LDA dat_11_B24F,Y
 	STA $00
 	LDA $AB
-	LDY $B4
+	LDY DebugMenu_World
 	JSR sub_11_B43D
 	LDA $BC,X
 	SEC
@@ -2051,7 +2051,7 @@ dat_11_B6A6:
 dat_11_B6CE:
 	.byte $14, $70, $72, $74
 sub_11_B6D2:
-	LDX $0729
+	LDX World_Current
 	CPX #$08
 	BNE loc_11_B6DD
 	LDY #$00

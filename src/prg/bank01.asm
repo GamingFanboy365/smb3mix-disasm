@@ -2045,7 +2045,7 @@ loc_01_B43A:
 	LDA #$1E
 	JMP FarCall_MapC000
 loc_01_B452:
-	LDA $0729
+	LDA World_Current
 	CMP #$09
 	BEQ loc_01_B467
 	LDA #$04
@@ -2060,7 +2060,7 @@ loc_01_B467:
 loc_01_B469:
 	RTS
 loc_01_B46A:
-	LDA $0729
+	LDA World_Current
 	CMP #$09
 	BNE loc_01_B485
 	LDA #$07
@@ -2321,7 +2321,7 @@ loc_01_B70C:
 	LDA $0657,X
 	CMP #$1A
 	BNE loc_01_B72E
-	LDA $0729
+	LDA World_Current
 	CMP #$09
 	BNE loc_01_B72E
 	LDA Level_Tileset
@@ -2851,7 +2851,7 @@ loc_01_BBEB:
 	LDA #$1E
 	JMP FarCall_MapC000
 loc_01_BC0C:
-	LDA $0729
+	LDA World_Current
 	CMP #$09
 	BEQ loc_01_BC1B
 	LDA $04F4
@@ -2906,7 +2906,7 @@ loc_01_BC75:
 loc_01_BC76:
 	DEC $066F,X
 	BNE loc_01_BC75
-	LDA $0729
+	LDA World_Current
 	CMP #$09
 	BNE loc_01_BC96
 	LDA #$06

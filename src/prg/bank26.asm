@@ -1500,7 +1500,7 @@ loc_26_B01F:
 	STA $03D3
 	RTS
 sub_26_B02B:
-	LDX $0729
+	LDX World_Current
 	LDY $0300
 	CPX #$09
 	BNE loc_26_B039
@@ -1709,7 +1709,7 @@ loc_26_B20C:
 	STA $048B,Y
 	RTS
 loc_26_B216:
-	LDA $0729
+	LDA World_Current
 	CMP #$08
 	BEQ loc_26_B268
 	LDA #$E1

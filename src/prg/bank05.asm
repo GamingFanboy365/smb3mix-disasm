@@ -1275,7 +1275,7 @@ loc_05_AC80:
 	JSR sub_00_D722
 	JSR sub_00_DA26
 	BCC loc_05_ACD2
-	LDA $B4
+	LDA DebugMenu_World
 	ADC #$17
 	CMP $B5,X
 	BCS loc_05_ACB2
@@ -1305,7 +1305,7 @@ loc_05_ACB2:
 	LDA #$0C
 loc_05_ACBA:
 	CLC
-	ADC $B4
+	ADC DebugMenu_World
 	CMP $B5,X
 	BCC loc_05_ACCE
 	LDA $CF
@@ -1706,7 +1706,7 @@ dat_05_AFA3:
 	JSR sub_00_DEBD
 	JSR sub_00_DA26
 	BCC loc_05_B054
-	LDA $B4
+	LDA DebugMenu_World
 	CLC
 	ADC #$18
 	CMP $B5,X
@@ -1774,7 +1774,7 @@ loc_05_B055:
 	LDA #$08
 loc_05_B05D:
 	CLC
-	ADC $B4
+	ADC DebugMenu_World
 	CMP $B5,X
 	BCC loc_05_B06D
 	LDA $CF

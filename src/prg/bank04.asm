@@ -3262,7 +3262,7 @@ dat_04_BC12:
 sub_04_BC2D:
 	JSR sub_00_DA26
 	BCC loc_04_BC44
-	LDA $B4
+	LDA DebugMenu_World
 	CLC
 	ADC #$18
 	CMP $B5,X

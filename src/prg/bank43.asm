@@ -654,7 +654,7 @@ loc_43_A56E:
 	SBC $0536
 	SEC
 	SBC #$13
-	CMP $B4
+	CMP DebugMenu_World
 	BCC loc_43_A5BD
 loc_43_A5A1:
 	LDA #$01
@@ -1980,7 +1980,7 @@ loc_43_B045:
 	BEQ loc_43_B067
 	LDA $0537
 	BNE loc_43_B066
-	LDA $B4
+	LDA DebugMenu_World
 	AND #$F0
 	CMP #$B0
 	BNE loc_43_B066

@@ -22,7 +22,7 @@ sub_24_A000:
 	LDA #$A8
 	STA $91
 	LDA #$60
-	LDY $0729
+	LDY World_Current
 	CPY #$01
 	BNE loc_24_A033
 	LDA #$20
@@ -241,7 +241,7 @@ loc_24_A3A6:
 	DEY
 	DEY
 	BPL loc_24_A3A6
-	LDY $0729
+	LDY World_Current
 	LDA dat_24_A274,Y
 	STA CHRBank_Regs+5
 	LDA $0774
@@ -288,7 +288,7 @@ loc_24_A3FD:
 	INY
 	DEC $04
 	BNE loc_24_A3FD
-	LDY $0729
+	LDY World_Current
 	CPY #$05
 	BEQ loc_24_A47B
 	LDA #$FB
@@ -368,7 +368,7 @@ sub_24_A493:
 	LDA #$02
 	STA $064F
 loc_24_A4A3:
-	LDA $0729
+	LDA World_Current
 	JSR JumpTable_Dispatch
 dat_24_A4A9:
 	.word sub_24_A512
@@ -426,7 +426,7 @@ loc_24_A50A:
 dat_24_A50B:
 	.byte $24, $08, $28, $28, $10, $00, $10
 sub_24_A512:
-	LDY $0729
+	LDY World_Current
 	LDA $15
 	AND dat_24_A50B,Y
 	BEQ loc_24_A51E
@@ -594,7 +594,7 @@ loc_24_A63A:
 loc_24_A64C:
 	JSR sub_24_A537
 	JSR sub_24_A66D
-	LDA $A4
+	LDA Title_State
 	CMP #$0B
 	BNE loc_24_A64C
 	LDX #$80
@@ -612,14 +612,27 @@ sub_24_A66D:
 	LDA #$00
 	STA $AA
 	STA $AB
-	LDA $A4
+	LDA Title_State
 	JSR JumpTable_Dispatch
+; Title screen states, by Title_State.
 dat_24_A678:
 	.word loc_24_A697
 	.word loc_24_A6D0
 	.word loc_24_A892
-	.byte $D4, $A8, $ED, $A9, $FB, $A6, $0E, $A7, $D0, $A6, $42, $AB, $4D, $AB, $C8, $AA
-	.byte $96, $A6, $FB, $A6, $29, $B4, $E5, $B4, $60
+	.word loc_24_A8D4
+	.word loc_24_A9ED
+	.word loc_24_A6FB
+	.word loc_24_A70E
+	.word loc_24_A6D0
+	.word loc_24_AB42
+	.word loc_24_AB4D
+	.word loc_24_AAC8
+	.word loc_24_A696
+	.word loc_24_A6FB
+	.word loc_24_B429
+	.word loc_24_B4E5
+loc_24_A696:
+	RTS
 loc_24_A697:
 	LDA #$00
 	STA $FC
@@ -647,7 +660,7 @@ loc_24_A6A9:
 	JSR sub_24_B41E
 	LDA #$03
 	STA $AD
-	INC $A4
+	INC Title_State
 	RTS
 loc_24_A6D0:
 	LDA $15
@@ -661,12 +674,12 @@ loc_24_A6D0:
 	CMP #$06
 	BCC loc_24_A6F4
 loc_24_A6E4:
-	INC $A4
+	INC Title_State
 	LDA #$00
-	STA $B1
+	STA DebugMenu_Cursor
 	STA $B2
 	STA $B3
-	STA $B4
+	STA DebugMenu_World
 	STA $B5
 	STA $A6
 loc_24_A6F4:
@@ -684,7 +697,7 @@ loc_24_A6FB:
 	DEC $AD
 	CMP #$03
 	BCS loc_24_A70D
-	INC $A4
+	INC Title_State
 loc_24_A70D:
 	RTS
 loc_24_A70E:
@@ -739,7 +752,7 @@ loc_24_A72D:
 	STA $7E,X
 	STA $7F,X
 	STA $80,X
-	INC $A4
+	INC Title_State
 	LDA #$0E
 	STA $04F5
 	RTS
@@ -876,7 +889,8 @@ dat_24_A879:
 	.byte $C0, $80, $40
 dat_24_A87C:
 	.byte $00, $18, $30
-dat_24_A87F:
+; Button code on the title screen (Up Up Down Down Left Right Left Right B A, $FF ends it): sets Debug_Unlocked to $80. Holding A after that leads to the debug menu.
+Title_DebugCode:
 	.byte $08, $08, $04, $04, $02, $01, $02, $01, $40, $80, $FF
 sub_24_A88A:
 	JSR sub_24_A7BA
@@ -887,12 +901,12 @@ loc_24_A892:
 	LDA $18
 	AND #$10
 	BEQ loc_24_A89D
-	INC $A4
+	INC Title_State
 loc_24_A89D:
 	LDA $18
 	BEQ loc_24_A8D3
 	LDY a:$00B0
-	LDA dat_24_A87F,Y
+	LDA Title_DebugCode,Y
 	CMP #$FF
 	BEQ loc_24_A8D3
 	CMP $18
@@ -903,7 +917,7 @@ loc_24_A89D:
 loc_24_A8B6:
 	INC a:$00B0
 	INY
-	LDA dat_24_A87F,Y
+	LDA Title_DebugCode,Y
 	CMP #$FF
 	BNE loc_24_A8D3
 	LDA #$40
@@ -912,7 +926,7 @@ loc_24_A8B6:
 	STA $0734
 	STA $0735
 	LDA #$80
-	STA $0160
+	STA Debug_Unlocked
 loc_24_A8D3:
 	RTS
 loc_24_A8D4:
@@ -965,7 +979,7 @@ loc_24_A926:
 	INC $A6
 	RTS
 loc_24_A949:
-	INC $A4
+	INC Title_State
 	RTS
 sub_24_A94C:
 	LDA $A6
@@ -1110,17 +1124,17 @@ loc_24_AA4B:
 	BNE loc_24_AA69
 	LDA #$06
 	STA $AD
-	LDA $0160
+	LDA Debug_Unlocked
 	CMP #$80
 	BNE loc_24_AA67
 	LDA $17
 	AND #$80
 	BEQ loc_24_AA67
 	LDA #$0C
-	STA a:$00A4
+	STA a:Title_State
 	BNE loc_24_AA69
 loc_24_AA67:
-	INC $A4
+	INC Title_State
 loc_24_AA69:
 	RTS
 dat_24_AA6A:
@@ -1181,7 +1195,7 @@ loc_24_AAC8:
 	LDY #$00
 	LDA ($00),Y
 	INY
-	STA $0729
+	STA World_Current
 	STA $7981
 	STA $7982
 	INY
@@ -1235,7 +1249,7 @@ loc_24_AB29:
 	STA $0743
 	STA $7C29
 	INC $072C
-	INC $A4
+	INC Title_State
 	LDA #$FF
 	STA $7D4C
 	STA $7D4D
@@ -1246,7 +1260,7 @@ loc_24_AB42:
 	BNE loc_24_AB41
 	LDA #$58
 	STA $5E
-	INC $A4
+	INC Title_State
 loc_24_AB4D:
 	JSR sub_24_A7F4
 	LDX $072C
@@ -1259,8 +1273,8 @@ loc_24_AB4D:
 	LDA #$80
 	STA $04F4
 	LDA #$00
-	STA $0729
-	INC $A4
+	STA World_Current
+	INC Title_State
 	LDX $072C
 	LDY $0734
 loc_24_AB74:
@@ -1271,9 +1285,9 @@ loc_24_AB74:
 	DEX
 	BPL loc_24_AB74
 	LDA $03C1
-	STA $0729
+	STA World_Current
 	LDA #$00
-	LDX $0160
+	LDX Debug_Unlocked
 	CPX #$80
 	BNE loc_24_AB91
 	LDA #$32
@@ -1985,8 +1999,14 @@ sub_24_B41E:
 	STA $04F5
 loc_24_B428:
 	RTS
-	.byte $A9, $80, $8D, $F4, $04, $A9, $00, $8D, $00, $20, $8D, $01, $20, $85, $16, $AD
-	.byte $02, $20
+loc_24_B429:
+	LDA #$80
+	STA $04F4
+	LDA #$00
+	STA PPUCTRL
+	STA PPUMASK
+	STA $16
+	LDA PPUSTATUS
 	JSR sub_63_FD4A
 	LDA #$C0
 	STA $0100
@@ -2013,9 +2033,12 @@ loc_24_B45A:
 	LDA $AD
 	CMP #$4E
 	BCS loc_24_B45A
-	INC $A4
+	INC Title_State
 	RTS
-	.byte $10, $38, $48, $50, $78, $88, $98, $01, $FF
+dat_24_B476:
+	.byte $10, $38, $48, $50, $78, $88, $98
+dat_24_B47D:
+	.byte $01, $FF
 dat_24_B47F:
 	.byte $1A, $1B, $1C, $1D, $1E, $1F, $20, $21, $22, $23, $00, $01, $02, $03, $04, $05
 dat_24_B48F:
@@ -2026,10 +2049,38 @@ dat_24_B491:
 	.byte $C0, $D0, $E0, $F0, $14, $1C, $24, $2C, $34, $3C, $44, $4C, $54, $5C, $64, $6C
 	.byte $74, $7C, $84, $8C, $01, $02, $04, $08, $10, $20, $40, $80, $01, $02, $04, $08
 	.byte $10, $20, $40, $80, $90, $A0, $B0, $01, $02, $04, $08, $10, $20, $80, $01, $02
-	.byte $04, $08, $10, $80, $A4, $B1, $B9, $76, $B4, $8D, $00, $02, $A9, $F9, $8D, $01
-	.byte $02, $A9, $00, $8D, $02, $02, $A9, $08, $8D, $03, $02, $A5, $18, $29, $0C, $F0
-	.byte $16, $4A, $4A, $4A, $A8, $A5, $B1, $18, $79, $7D, $B4, $10, $02, $A9, $00, $C9
-	.byte $07, $90, $02, $A9, $06, $85, $B1, $20, $93, $B5, $A5, $B1
+	.byte $04, $08, $10, $80
+loc_24_B4E5:
+	LDY DebugMenu_Cursor
+	LDA dat_24_B476,Y
+	STA $0200
+	LDA #$F9
+	STA $0201
+	LDA #$00
+	STA $0202
+	LDA #$08
+	STA $0203
+	LDA $18
+	AND #$0C
+	BEQ loc_24_B518
+	LSR A
+	LSR A
+	LSR A
+	TAY
+	LDA DebugMenu_Cursor
+	CLC
+	ADC dat_24_B47D,Y
+	BPL loc_24_B510
+	LDA #$00
+loc_24_B510:
+	CMP #$07
+	BCC loc_24_B516
+	LDA #$06
+loc_24_B516:
+	STA DebugMenu_Cursor
+loc_24_B518:
+	JSR sub_24_B593
+	LDA DebugMenu_Cursor
 	JSR JumpTable_Dispatch
 dat_24_B520:
 	.word loc_24_B5EB
@@ -2088,8 +2139,17 @@ sub_24_B567:
 	ADC #$04
 	STA $0300
 	RTS
-	.byte $82, $86, $8B, $90, $94, $98, $9C, $00, $A5, $15, $29, $07, $A8, $A9, $20, $85
-	.byte $09, $B9, $8B, $B5, $85, $0A, $98
+dat_24_B58B:
+	.byte $82, $86, $8B, $90, $94, $98, $9C, $00
+sub_24_B593:
+	LDA $15
+	AND #$07
+	TAY
+	LDA #$20
+	STA $09
+	LDA dat_24_B58B,Y
+	STA $0A
+	TYA
 	JSR JumpTable_Dispatch
 dat_24_B5A5:
 	.word loc_24_B5C0
@@ -2330,7 +2390,7 @@ loc_24_B757:
 	BEQ loc_24_B785
 	LSR A
 	TAY
-	LDA $B4
+	LDA DebugMenu_World
 	CLC
 	ADC dat_24_B48F,Y
 	BPL loc_24_B769
@@ -2340,7 +2400,7 @@ loc_24_B769:
 	BCC loc_24_B76F
 	LDA #$08
 loc_24_B76F:
-	STA $B4
+	STA DebugMenu_World
 	CMP #$08
 	BNE loc_24_B777
 	LDA #$FF
@@ -2401,7 +2461,7 @@ loc_24_B7CD:
 	ADC #$01
 loc_24_B7D4:
 	STA $7981,X
-	STA $0729
+	STA World_Current
 	JSR sub_62_9E7B
 	JMP loc_62_88BD
 loc_24_B7E0:
@@ -2433,7 +2493,7 @@ loc_24_B802:
 	STA $072C
 	LDA #$09
 	STA $7981,X
-	STA $0729
+	STA World_Current
 	LDA #$80
 	STA $0787
 	JMP loc_62_8EE8
@@ -2445,7 +2505,7 @@ loc_24_B826:
 	BEQ loc_24_B84A
 	LDA #$01
 	STA $7C29
-	LDA $B4
+	LDA DebugMenu_World
 	CMP #$08
 	BCC loc_24_B83A
 	CLC
@@ -2453,10 +2513,10 @@ loc_24_B826:
 loc_24_B83A:
 	STA $7981
 	STA $7982
-	STA $0729
+	STA World_Current
 	JSR sub_62_9E7B
 	LDA #$06
-	STA $A4
+	STA Title_State
 loc_24_B84A:
 	RTS
 loc_24_B84B:

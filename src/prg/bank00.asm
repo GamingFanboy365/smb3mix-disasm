@@ -3077,7 +3077,7 @@ loc_00_DA5E:
 	CLC
 	ADC dat_00_DA14,Y
 	STA $02
-	LDA $B4
+	LDA DebugMenu_World
 	CLC
 	ADC dat_00_DA16,Y
 	STA $06
@@ -3419,7 +3419,7 @@ loc_00_DCF0:
 	STA $02
 	LDA #$0A
 	STA $03
-	LDA $B4
+	LDA DebugMenu_World
 	CLC
 	ADC #$10
 	STA $06

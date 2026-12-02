@@ -1691,7 +1691,7 @@ dat_22_D706:
 loc_22_D70C:
 	LDA #$00
 	STA $073E
-	LDX $0729
+	LDX World_Current
 	LDA dat_22_D82A,X
 	TAX
 	LDY #$11

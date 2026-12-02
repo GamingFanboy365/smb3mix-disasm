@@ -482,7 +482,7 @@ loc_41_A65B:
 	BEQ loc_41_A67C
 	CMP #$04
 	BEQ loc_41_A689
-	LDA $0729
+	LDA World_Current
 	CMP #$09
 	BEQ loc_41_A674
 	LDA $04F4
@@ -1454,7 +1454,7 @@ loc_41_AE2B:
 	BNE loc_41_AE4C
 	DEY
 	BPL loc_41_AE2B
-	LDA $0729
+	LDA World_Current
 	CMP #$09
 	BEQ loc_41_AE44
 	LDA $04F4
@@ -1560,7 +1560,7 @@ loc_41_AEF4:
 loc_41_AEF5:
 	LDA $0508,X
 	BNE loc_41_AF18
-	LDA $0729
+	LDA World_Current
 	CMP #$09
 	BNE loc_41_AF0B
 	LDA #$03
@@ -2251,7 +2251,7 @@ loc_41_B567:
 	LDA $A3,X
 	CMP #$B0
 	BCC loc_41_B566
-	LDA $0729
+	LDA World_Current
 	CMP #$09
 	BEQ loc_41_B580
 	LDA $04F4

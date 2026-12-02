@@ -91,7 +91,7 @@ sub_30_C0F2:
 	LDA #$00
 	JSR FarCall_MapC000
 	BCC loc_30_C0F1
-	LDA $B4
+	LDA DebugMenu_World
 	CLC
 	ADC #$18
 	CMP $B5,X
@@ -112,7 +112,7 @@ loc_30_C11E:
 	LDA #$08
 loc_30_C120:
 	CLC
-	ADC $B4
+	ADC DebugMenu_World
 	CLC
 	ADC #$08
 	CMP $B5,X
@@ -953,7 +953,7 @@ dat_30_CC31:
 dat_30_CC33:
 	.byte $50, $68, $88, $A8
 sub_30_CC37:
-	LDA $0160
+	LDA Debug_Unlocked
 	CMP #$80
 	BNE loc_30_CC41
 	JSR sub_30_CD72
@@ -1090,7 +1090,7 @@ loc_30_CD34:
 loc_30_CD49:
 	RTS
 loc_30_CD4A:
-	LDA $0729
+	LDA World_Current
 	CMP #$08
 	BEQ loc_30_CD6C
 	CMP #$09

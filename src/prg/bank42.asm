@@ -1628,7 +1628,7 @@ loc_42_AE23:
 loc_42_AE36:
 	LDA $0508,X
 	BNE loc_42_AE4C
-	LDA $0729
+	LDA World_Current
 	CMP #$09
 	BEQ loc_42_AE4A
 	LDA $04F4
@@ -1795,7 +1795,7 @@ dat_42_AF81:
 	CMP #$C0
 	BNE loc_42_AFC6
 	JSR sub_42_B154
-	LDA $0729
+	LDA World_Current
 	CMP #$09
 	BEQ loc_42_AFBF
 	LDA $04F4
@@ -1978,7 +1978,7 @@ loc_42_B10C:
 loc_42_B10D:
 	DEC $066F,X
 	BNE loc_42_B10C
-	LDA $0729
+	LDA World_Current
 	CMP #$09
 	BNE loc_42_B13E
 	LDY #$04
@@ -3711,7 +3711,7 @@ loc_42_BF0D:
 loc_42_BF12:
 	JSR sub_42_BF6E
 loc_42_BF15:
-	LDY $0729
+	LDY World_Current
 	LDA dat_42_BDA6,Y
 	STA $02
 	LDA dat_42_BDAE,Y
@@ -3721,7 +3721,7 @@ loc_42_BF15:
 	STA $01
 	LDY $0585,X
 	LDX #$00
-	LDX $0729
+	LDX World_Current
 	LDA dat_42_BD9E,X
 	TAX
 	LDA #$70

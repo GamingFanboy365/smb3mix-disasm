@@ -114,7 +114,7 @@ loc_12_A45C:
 	LDA dat_62_8001
 	ADC #$01
 	STA $64
-	LDA $0729
+	LDA World_Current
 	ASL A
 	TAY
 	LDA dat_12_A58C,Y
@@ -160,14 +160,14 @@ loc_12_A4AF:
 	JMP loc_12_A494
 loc_12_A4D0:
 	LDY #$E0
-	LDX $0729
+	LDX World_Current
 	LDA dat_12_A44D,X
 loc_12_A4D8:
 	JSR sub_62_9588
 	INY
 	CPY #$F0
 	BNE loc_12_A4D8
-	LDA $0729
+	LDA World_Current
 	TAY
 	LDA dat_12_A41D,Y
 	STA $0738
@@ -181,7 +181,7 @@ loc_12_A4D8:
 	LDY #$00
 	STY $00
 	STY $01
-	LDX $0729
+	LDX World_Current
 	LDA dat_10_D4C8,X
 	STA $02
 	TXA
@@ -196,7 +196,7 @@ loc_12_A4D8:
 	LDA dat_12_B3AC,Y
 	STA $07
 loc_12_A521:
-	LDY $0729
+	LDY World_Current
 	LDA dat_10_D4C9,Y
 	CMP $02
 	BNE loc_12_A52C
@@ -435,7 +435,7 @@ sub_12_B05A:
 	BEQ loc_12_B062
 	JMP loc_12_B215
 loc_12_B062:
-	LDA $0729
+	LDA World_Current
 	ASL A
 	TAY
 	LDA dat_12_B397,Y
@@ -507,7 +507,7 @@ loc_12_B0E3:
 	CLC
 	ADC $0E
 	STA $01
-	LDA $0729
+	LDA World_Current
 	CMP #$08
 	BNE loc_12_B0F9
 	LDA ($00),Y
@@ -752,7 +752,7 @@ loc_12_B33D:
 	STA $797D,Y
 	LDA a:$0079,Y
 	STA $797F,Y
-	LDA $0729
+	LDA World_Current
 	STA $7981,Y
 	LDA #$13
 	STA Level_Tileset
@@ -837,15 +837,16 @@ dat_12_B3D4:
 	.byte $52, $54, $51, $7F, $7E, $77, $79, $7E, $04, $06, $08, $0A, $06, $08, $0A, $0C
 	.byte $0E, $C9, $C4, $D6, $C7, $A0, $DB, $FB, $DB, $0D, $DD, $98, $DC, $61, $DC, $29
 	.byte $DC, $02, $DE, $94, $A5, $F3, $AE, $AB, $BA, $E2, $BE, $AF, $A8, $4D, $BD, $37
-	.byte $B7, $D1, $BC, $14, $B1, $00, $09, $09, $09, $22, $41, $43, $60, $69, $64, $87
-	.byte $85, $A6, $08, $06, $0A, $04, $08, $0C, $06, $0A, $08, $00, $08, $11, $11, $2E
-	.byte $21, $23, $6F, $6F, $AE, $AF, $A3, $2E, $2F, $23, $6F, $6F, $8F, $AE, $AF, $A3
-	.byte $01, $03, $05, $06, $0A, $02, $08, $0A, $11, $13, $15, $10, $1A, $12, $11, $13
-	.byte $15, $C4, $CB, $EC, $CB, $03, $03, $28, $DE, $45, $DE, $C2, $D1, $DB, $DD, $04
-	.byte $03, $B3, $D6, $E9, $DD, $05, $03, $6A, $DE, $2D, $DF, $99, $DE, $02, $DE, $0C
-	.byte $DE, $06, $03, $56, $B1, $F6, $B3, $4B, $01, $23, $B0, $78, $B2, $56, $B1, $BD
-	.byte $AC, $00, $01, $56, $B1, $EA, $AC, $00, $01, $02, $B4, $FB, $B7, $FB, $B5, $56
-	.byte $B1, $8F, $AE, $00, $01
+	.byte $B7, $D1, $BC, $14, $B1, $00, $09, $09, $09
+dat_12_B65D:
+	.byte $22, $41, $43, $60, $69, $64, $87, $85, $A6, $08, $06, $0A, $04, $08, $0C, $06
+	.byte $0A, $08, $00, $08, $11, $11, $2E, $21, $23, $6F, $6F, $AE, $AF, $A3, $2E, $2F
+	.byte $23, $6F, $6F, $8F, $AE, $AF, $A3, $01, $03, $05, $06, $0A, $02, $08, $0A, $11
+	.byte $13, $15, $10, $1A, $12, $11, $13, $15, $C4, $CB, $EC, $CB, $03, $03, $28, $DE
+	.byte $45, $DE, $C2, $D1, $DB, $DD, $04, $03, $B3, $D6, $E9, $DD, $05, $03, $6A, $DE
+	.byte $2D, $DF, $99, $DE, $02, $DE, $0C, $DE, $06, $03, $56, $B1, $F6, $B3, $4B, $01
+	.byte $23, $B0, $78, $B2, $56, $B1, $BD, $AC, $00, $01, $56, $B1, $EA, $AC, $00, $01
+	.byte $02, $B4, $FB, $B7, $FB, $B5, $56, $B1, $8F, $AE, $00, $01
 sub_12_B6D9:
 	TXA
 	PHA

@@ -110,7 +110,7 @@ loc_27_A0F5:
 	STA CHRBank_Regs+4
 	LDA #$00
 	STA $00
-	LDA $0729
+	LDA World_Current
 	CMP #$06
 	BNE loc_27_A10E
 	LDA #$20
@@ -181,7 +181,7 @@ loc_27_A182:
 	AND #$02
 	TAY
 loc_27_A18F:
-	LDA $0729
+	LDA World_Current
 	CMP #$06
 	BNE loc_27_A199
 	INY
@@ -349,7 +349,7 @@ dat_27_A95B:
 	.byte $CB, $DB, $D3, $FE, $F0, $FE, $B2, $DB, $D4, $D0, $CB, $EA, $FF, $C3, $B7, $B4
 	.byte $FE, $B4, $BD, $B3, $FF
 sub_27_A980:
-	LDA $0729
+	LDA World_Current
 	ASL A
 	TAX
 	LDA $0787
@@ -403,7 +403,7 @@ loc_27_A9E3:
 	DEX
 	BPL loc_27_A9BE
 loc_27_A9E6:
-	LDA $0729
+	LDA World_Current
 	CMP #$09
 	BNE loc_27_A9F7
 	LDA $00
@@ -438,7 +438,7 @@ loc_27_AA18:
 	INY
 	CMP #$F0
 	BNE loc_27_AA3C
-	LDA $0729
+	LDA World_Current
 	CMP #$09
 	BNE loc_27_AA37
 	LDA #$F0
@@ -884,7 +884,7 @@ loc_27_B910:
 	BNE loc_27_B92B
 	LDA $7DD8
 	BEQ loc_27_B92B
-	LDA $0729
+	LDA World_Current
 	CMP #$09
 	BEQ loc_27_B92B
 	LDA #$15

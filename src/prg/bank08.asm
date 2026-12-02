@@ -296,7 +296,7 @@ loc_08_A289:
 	BNE loc_08_A2CD
 	LDA $0537
 	BNE loc_08_A2CA
-	LDA $B4
+	LDA DebugMenu_World
 	AND #$F0
 	CMP #$C0
 	BNE loc_08_A2CA
@@ -322,13 +322,13 @@ loc_08_A2CA:
 loc_08_A2CD:
 	LDA $0537
 	BEQ loc_08_A2DC
-	LDA $B4
+	LDA DebugMenu_World
 	AND #$F0
 	CMP #$E0
 	BNE loc_08_A2DC
 	BEQ loc_08_A2A9
 loc_08_A2DC:
-	LDA $0160
+	LDA Debug_Unlocked
 	CMP #$80
 	BEQ loc_08_A30F
 	LDA $05D3
@@ -862,7 +862,7 @@ loc_08_A74E:
 	STA $01
 	LDA #$00
 	STA $04BF
-	LDA $0160
+	LDA Debug_Unlocked
 	CMP #$80
 	BNE loc_08_A77D
 	LDY Player_Current
@@ -1552,7 +1552,7 @@ loc_08_ADFD:
 	RTS
 sub_08_ADFE:
 	LDA a:$00AB
-	ORA a:$00B4
+	ORA a:DebugMenu_World
 	BEQ loc_08_ADFD
 	LDA $03D6
 	BEQ loc_08_AE0E

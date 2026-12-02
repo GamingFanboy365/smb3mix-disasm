@@ -91,7 +91,7 @@ sub_29_C36D:
 	LDA $A2
 	SEC
 	SBC $0536
-	STA $B4
+	STA DebugMenu_World
 	LDA $87
 	SBC $0535
 	STA $0537
@@ -188,7 +188,7 @@ loc_29_C3FF:
 	STA $0206,X
 	STA $0212,X
 loc_29_C467:
-	LDA $B4
+	LDA DebugMenu_World
 	STA $020C,X
 	STA $0210,X
 	STA $0214,X
@@ -248,7 +248,7 @@ loc_29_C467:
 loc_29_C4EF:
 	LDA $06CC
 	BEQ loc_29_C527
-	LDA $B4
+	LDA DebugMenu_World
 	STA $0200,X
 	STA $0204,X
 	STA $0208,X
@@ -304,7 +304,7 @@ loc_29_C55D:
 	CLC
 	ADC $00
 	CLC
-	ADC $B4
+	ADC DebugMenu_World
 	STA $020C,X
 	STA $0210,X
 	STA $0214,X
@@ -350,7 +350,7 @@ loc_29_C5BC:
 	LDY #$FF
 	LDA $0537
 	BPL loc_29_C5D6
-	LDA $B4
+	LDA DebugMenu_World
 	CLC
 	ADC #$10
 	LDA #$00
@@ -359,7 +359,7 @@ loc_29_C5BC:
 	BEQ loc_29_C5FB
 loc_29_C5D6:
 	BNE loc_29_C5E4
-	LDA $B4
+	LDA DebugMenu_World
 	CMP #$C0
 	BCS loc_29_C5E4
 	CMP #$B0
@@ -812,7 +812,7 @@ loc_29_C922:
 	DEC $00
 loc_29_C939:
 	CLC
-	ADC $B4
+	ADC DebugMenu_World
 	BCC loc_29_C940
 	INC $00
 loc_29_C940:
@@ -1057,14 +1057,14 @@ loc_29_CAE9:
 	LDX #$12
 	LDA dat_29_CAE1,Y
 	BPL loc_29_CB0A
-	LDA $B4
+	LDA DebugMenu_World
 	CMP #$68
 	LDA #$00
 	BCC loc_29_CB15
 	DEC $75,X
 	JMP loc_29_CB12
 loc_29_CB0A:
-	LDA $B4
+	LDA DebugMenu_World
 	CMP #$38
 	LDA #$00
 	BCS loc_29_CB15
@@ -1107,7 +1107,7 @@ loc_29_CB4C:
 	LDA $A2
 	SEC
 	SBC $0536
-	STA $B4
+	STA DebugMenu_World
 loc_29_CB5E:
 	PLA
 	CPX #$00
@@ -1194,7 +1194,7 @@ loc_29_CBE9:
 	BNE loc_29_CBE2
 	LDA $0537
 	BNE loc_29_CBFB
-	LDA $B4
+	LDA DebugMenu_World
 	AND #$F0
 	CMP #$B0
 	BEQ loc_29_CC06
@@ -1357,7 +1357,7 @@ loc_29_CD42:
 loc_29_CD4D:
 	LDA $0537
 	BNE loc_29_CD5A
-	LDA $B4
+	LDA DebugMenu_World
 	AND #$F0
 	CMP #$B0
 	BEQ loc_29_CD5C
@@ -1482,7 +1482,7 @@ sub_29_CE1E:
 	LDA #$C1
 	STA $00
 loc_29_CE32:
-	LDA $B4
+	LDA DebugMenu_World
 	CLC
 	ADC #$08
 	STA $0200,Y
