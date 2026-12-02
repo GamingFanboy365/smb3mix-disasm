@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/tmp/claude-0/-home-user-smb3mix-disasm/c7dd3081-f5c6-54e4-b3b4-76e21184266d/scratchpad/furb/furb_cli-main/bin/furb_cli *)"
+    ]
+  }
+}
