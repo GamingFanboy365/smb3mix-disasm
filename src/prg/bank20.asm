@@ -169,8 +169,16 @@ dat_20_A458:
 	.word loc_20_A9C8
 	.word loc_20_A9C8
 	.word loc_14_CEC8
-	.byte $E9, $A9, $EF, $A9, $10, $AA, $24, $AA, $CD, $AA, $E9, $AA, $FD, $AA, $2B, $C8
-	.byte $8E, $C9, $21, $CE
+	.word loc_20_A9E9
+	.word loc_20_A9EF
+	.word loc_20_AA10
+	.word loc_20_AA24
+	.word loc_20_AACD
+	.word loc_20_AAE9
+	.word loc_20_AAFD
+	.word loc_14_C82B
+	.word loc_14_C98E
+	.word loc_14_CE21
 LevelGen_B20_Fixed:
 	LDA Temp_0E
 	AND #$E0
@@ -223,7 +231,10 @@ dat_20_A4DF:
 	.word loc_14_C90C
 	.word loc_14_C87C
 	.word loc_14_C908
-	.byte $10, $DE, $14, $DE, $18, $DE, $1C, $DE
+	.word loc_14_DE10
+	.word loc_14_DE14
+	.word loc_14_DE18
+	.word loc_14_DE1C
 loc_20_A53D:
 	LDA $0706
 	AND #$0F
@@ -850,9 +861,31 @@ loc_20_A9DC:
 	DEC Temp_02
 	BPL loc_20_A9DC
 	RTS
-	.byte $A2, $00, $F0, $04, $52, $53, $A2, $01, $AD, $06, $07, $29, $0F, $85, $02, $AC
-	.byte $00, $07, $BD, $ED, $A9, $91, $63, $98, $18, $69, $10, $A8, $A5, $64, $69, $00
-	.byte $85, $64, $C6, $02, $10, $EC, $60
+loc_20_A9E9:
+	LDX #$00
+	BEQ loc_20_A9F1
+dat_20_A9ED:
+	.byte $52, $53
+loc_20_A9EF:
+	LDX #$01
+loc_20_A9F1:
+	LDA $0706
+	AND #$0F
+	STA Temp_02
+	LDY TileMem_Offset
+loc_20_A9FB:
+	LDA dat_20_A9ED,X
+	STA (TileMem_Ptr),Y
+	TYA
+	CLC
+	ADC #$10
+	TAY
+	LDA TileMem_Ptr+1
+	ADC #$00
+	STA TileMem_Ptr+1
+	DEC Temp_02
+	BPL loc_20_A9FB
+	RTS
 loc_20_AA10:
 	LDA $0706
 	AND #$0F
@@ -959,8 +992,24 @@ loc_20_AA92:
 	DEC Temp_02
 	BPL loc_20_AA83
 	RTS
-	.byte $AD, $06, $07, $29, $0F, $AA, $AC, $00, $07, $A9, $80, $91, $63, $98, $18, $69
-	.byte $10, $A8, $A5, $64, $69, $00, $85, $64, $CA, $10, $EE, $60
+loc_20_AACD:
+	LDA $0706
+	AND #$0F
+	TAX
+	LDY TileMem_Offset
+loc_20_AAD6:
+	LDA #$80
+	STA (TileMem_Ptr),Y
+	TYA
+	CLC
+	ADC #$10
+	TAY
+	LDA TileMem_Ptr+1
+	ADC #$00
+	STA TileMem_Ptr+1
+	DEX
+	BPL loc_20_AAD6
+	RTS
 loc_20_AAE9:
 	LDA $0706
 	AND #$0F
@@ -973,8 +1022,24 @@ loc_20_AAF2:
 	DEX
 	BPL loc_20_AAF2
 	RTS
-	.byte $AD, $06, $07, $29, $0F, $AA, $AC, $00, $07, $A9, $F4, $91, $63, $98, $18, $69
-	.byte $10, $A8, $A5, $64, $69, $00, $85, $64, $CA, $10, $EE, $60
+loc_20_AAFD:
+	LDA $0706
+	AND #$0F
+	TAX
+	LDY TileMem_Offset
+loc_20_AB06:
+	LDA #$F4
+	STA (TileMem_Ptr),Y
+	TYA
+	CLC
+	ADC #$10
+	TAY
+	LDA TileMem_Ptr+1
+	ADC #$00
+	STA TileMem_Ptr+1
+	DEX
+	BPL loc_20_AB06
+	RTS
 loc_20_AB19:
 	LDA TileMem_Ptr
 	STA Temp_00

@@ -3156,6 +3156,7 @@ loc_62_9D8D:
 	STA Temp_01
 sub_62_9D97:
 	LDA Temp_01
+loc_62_9D99:
 	AND #$C0
 	CLC
 	ROL A

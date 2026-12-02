@@ -183,7 +183,12 @@ dat_18_A47F:
 	.word loc_18_A76E
 	.word loc_18_A93B
 	.word loc_14_CF15
-	.byte $11, $A8, $4F, $A9, $29, $AA, $29, $AA, $8E, $C9, $21, $CE
+	.word loc_18_A811
+	.word loc_18_A94F
+	.word loc_18_AA29
+	.word loc_18_AA29
+	.word loc_14_C98E
+	.word loc_14_CE21
 LevelGen_B18_Fixed:
 	LDA Temp_0E
 	AND #$E0
@@ -237,9 +242,13 @@ dat_18_A508:
 	.word loc_14_C87C
 	.word loc_14_D15D
 	.word loc_14_C908
-	.byte $10, $DE, $14, $DE, $18, $DE, $1C, $DE
+	.word loc_14_DE10
+	.word loc_14_DE14
+	.word loc_14_DE18
+	.word loc_14_DE1C
 dat_18_A568:
-	.byte $99, $9D, $97, $B8, $B9
+	.word loc_62_9D99
+	.byte $97, $B8, $B9
 dat_18_A56D:
 	.byte $A3, $A8, $A1, $A3, $A8
 dat_18_A572:
@@ -631,11 +640,14 @@ loc_18_A7EF:
 	LDA dat_18_A7EB,X
 	STA (TileMem_Ptr),Y
 	RTS
-	.byte $A2, $01, $D0, $04
+loc_18_A811:
+	LDX #$01
+	BNE loc_18_A819
 dat_18_A815:
 	.byte $0C, $0D
 loc_18_A817:
 	LDX #$00
+loc_18_A819:
 	LDA $0706
 	AND #$0F
 	STA Temp_02
@@ -806,9 +818,26 @@ loc_18_A944:
 	DEX
 	BPL loc_18_A944
 	RTS
-	.byte $A0, $00, $B1, $61, $85, $02, $A5, $61, $18, $69, $01, $85, $61, $A5, $62, $69
-	.byte $00, $85, $62, $A5, $63, $85, $00, $A5, $64, $85, $01, $AD, $06, $07, $29, $1F
-	.byte $85, $03, $AC, $00, $07, $A6, $02
+loc_18_A94F:
+	LDY #$00
+	LDA (Level_LayoutPtr),Y
+	STA Temp_02
+	LDA Level_LayoutPtr
+	CLC
+	ADC #$01
+	STA Level_LayoutPtr
+	LDA Level_LayoutPtr+1
+	ADC #$00
+	STA Level_LayoutPtr+1
+	LDA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	STA Temp_01
+	LDA $0706
+	AND #$1F
+	STA Temp_03
+	LDY TileMem_Offset
+	LDX Temp_02
 loc_18_A976:
 	LDA #$8B
 	STA (TileMem_Ptr),Y
@@ -907,10 +936,24 @@ loc_18_AA1D:
 	LDY TileMem_Offset
 	STA (TileMem_Ptr),Y
 	RTS
+dat_18_AA25:
 	.byte $11, $12
 dat_18_AA27:
-	.byte $36, $37, $AD, $06, $07, $29, $0F, $85, $02, $AD, $06, $07, $4A, $4A, $4A, $4A
-	.byte $29, $01, $AA, $AC, $00, $07, $BD, $25, $AA, $91, $63
+	.byte $36, $37
+loc_18_AA29:
+	LDA $0706
+	AND #$0F
+	STA Temp_02
+	LDA $0706
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	AND #$01
+	TAX
+	LDY TileMem_Offset
+	LDA dat_18_AA25,X
+	STA (TileMem_Ptr),Y
 loc_18_AA42:
 	JSR sub_14_D2FA
 	LDA dat_18_AA27,X

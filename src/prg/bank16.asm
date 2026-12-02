@@ -270,7 +270,13 @@ dat_16_A4FB:
 	.word loc_14_D929
 	.word loc_14_D929
 	.word loc_14_D929
-	.byte $10, $DE, $14, $DE, $18, $DE, $1C, $DE, $08, $C9, $B2, $DF, $A8, $D8
+	.word loc_14_DE10
+	.word loc_14_DE14
+	.word loc_14_DE18
+	.word loc_14_DE1C
+	.word loc_14_C908
+	.word loc_14_DFB2
+	.word loc_14_D8A8
 loc_16_A58F:
 	LDX #$0A
 	JMP loc_14_CE30

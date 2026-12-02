@@ -1754,14 +1754,26 @@ loc_14_D194:
 	DEX
 	BPL loc_14_D194
 	RTS
-	.byte $A2, $00, $F0, $0E
+loc_14_D19F:
+	LDX #$00
+	BEQ loc_14_D1B1
 dat_14_D1A3:
 	.byte $5A, $5B, $F8, $F9
 dat_14_D1A7:
 	.byte $80, $80, $DE, $DE
 dat_14_D1AB:
-	.byte $58, $59, $F6, $F7, $A2, $02, $A5, $63, $85, $00, $A5, $64, $85, $01, $AD, $06
-	.byte $07, $29, $0F, $85, $02, $AC, $00, $07
+	.byte $58, $59, $F6, $F7
+loc_14_D1AF:
+	LDX #$02
+loc_14_D1B1:
+	LDA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	STA Temp_01
+	LDA $0706
+	AND #$0F
+	STA Temp_02
+	LDY TileMem_Offset
 loc_14_D1C3:
 	LDA Temp_02
 	STA Temp_03
@@ -2739,12 +2751,16 @@ loc_14_D889:
 	RTS
 	.byte $A9, $0E, $8D, $F5, $04, $4C, $9F, $D8, $60
 dat_14_D8A3:
-	.byte $80, $02, $86, $C0, $00, $A2, $04, $D0, $07
+	.byte $80, $02, $86, $C0, $00
+loc_14_D8A8:
+	LDX #$04
+	BNE loc_14_D8B3
 loc_14_D8AC:
 	LDA $0706
 	SEC
 	SBC #$0C
 	TAX
+loc_14_D8B3:
 	LDY TileMem_Offset
 	LDA Temp_0E
 	AND #$10
@@ -3302,7 +3318,15 @@ sub_14_DDFF:
 loc_14_DE10:
 	LDX #$00
 	BEQ loc_14_DE2C
-	.byte $A2, $01, $D0, $14, $A2, $02, $D0, $10, $A2, $03, $D0, $0C
+loc_14_DE14:
+	LDX #$01
+	BNE loc_14_DE2C
+loc_14_DE18:
+	LDX #$02
+	BNE loc_14_DE2C
+loc_14_DE1C:
+	LDX #$03
+	BNE loc_14_DE2C
 dat_14_DE20:
 	.byte $80, $80, $80, $80, $8A, $8A, $8A, $8A, $AD, $AE, $BA, $BB
 loc_14_DE2C:

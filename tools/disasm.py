@@ -987,6 +987,7 @@ class Tracer:
     def looks_like_code(self, bank, addr, depth=24):
         """A quick check that a few instructions from `addr` decode."""
         a = addr
+        prev = None
         for _ in range(depth):
             if not self.in_bank(bank, a):
                 return False
@@ -1001,6 +1002,13 @@ class Tracer:
             mnem, mode, size, val = d
             if mnem in ('RTS', 'RTI', 'JMP'):
                 return True
+            # a branch right after loading a constant that decides it is
+            # always taken (LDX #0 / BEQ): it ends the run like a JMP
+            if mode == 'rel' and prev and prev[1] == 'imm' and prev[0][:2] == 'LD' and \
+                    (mnem == 'BEQ' and prev[2] == 0 or mnem == 'BNE' and prev[2] != 0 or
+                     mnem == 'BPL' and prev[2] < 0x80 or mnem == 'BMI' and prev[2] >= 0x80):
+                return True
+            prev = (mnem, mode, val)
             a += size
         return True
 

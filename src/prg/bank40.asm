@@ -180,12 +180,52 @@ dat_40_A54F:
 	.word loc_40_A78C
 	.word loc_40_A786
 	.word loc_14_C908
-	.byte $10, $DE, $14, $DE, $18, $DE, $1C, $DE, $00, $00, $00, $00, $00, $00, $C2, $C9
-	.byte $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $3E, $C6
-	.byte $3E, $C6, $3E, $C6, $98, $C6, $98, $C6, $67, $C7, $67, $C7, $CC, $C7, $CC, $C7
-	.byte $68, $CD, $AC, $CD, $AC, $CD, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE
-	.byte $25, $CE, $25, $CE, $25, $CE, $00, $00, $EE, $C6, $00, $00, $00, $00, $00, $00
-	.byte $00, $00, $55, $C7, $2B, $C8, $E7, $CB, $8E, $C9, $21, $CE
+	.word loc_14_DE10
+	.word loc_14_DE14
+	.word loc_14_DE18
+	.word loc_14_DE1C
+	.word $0000
+	.word $0000
+	.word $0000
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C63E
+	.word loc_14_C63E
+	.word loc_14_C63E
+	.word loc_14_C698
+	.word loc_14_C698
+	.word loc_14_C767
+	.word loc_14_C767
+	.word loc_14_C7CC
+	.word loc_14_C7CC
+	.word loc_14_CD68
+	.word loc_14_CDAC
+	.word loc_14_CDAC
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word $0000
+	.word loc_14_C6EE
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word loc_14_C755
+	.word loc_14_C82B
+	.word loc_14_CBE7
+	.word loc_14_C98E
+	.word loc_14_CE21
 LevelGen_B40_Fixed:
 	LDA Temp_0E
 	AND #$E0

@@ -116,6 +116,18 @@ def run_loader(base, prg, tileset, layout):
     return page_a, reads
 
 
+def layout_chain(base, prg, ts, p, end):
+    """Layouts one after another from p, if they end exactly at `end`."""
+    chain = []
+    while p < end:
+        res = run_loader(base, prg, ts, p)
+        if res is None or not res[1] or max(res[1]) >= end or min(res[1]) < p:
+            return None
+        chain.append((p, max(res[1])))
+        p = max(res[1]) + 1
+    return chain if p == end else None
+
+
 def main():
     rom = open(sys.argv[1], 'rb').read()
     prg = rom[16:16 + 0x80000]
@@ -185,18 +197,23 @@ def main():
         for (s0, e0), (s1, e1) in zip(spans, spans[1:]):
             if e0 + 1 >= s1:
                 continue
-            chain, p, ok = [], e0 + 1, True
-            while p < s1:
-                res = run_loader(base, prg, ts, p)
-                if res is None or not res[1] or max(res[1]) >= s1:
-                    ok = False
-                    break
-                chain.append((p, max(res[1])))
-                p = max(res[1]) + 1
-            if ok and p == s1:
-                for st, en in chain:
-                    lines.append(f'orphan {bank} {ts} {st:04X} {en:04X}')
-                    found += 1
+            chain = layout_chain(base, prg, ts, e0 + 1, s1)
+            if chain is None:
+                # the gap may start with something else (code or tables
+                # before a bank's first layout): try later starts whose
+                # first four bytes look like a header (no linked area, or a
+                # layout pointer in $A000-$BFFF and objects in $C000-$DFFF)
+                for st in range(e0 + 2, s1 - 9):
+                    o = st - 0xA000
+                    lay, obj = d[o] | d[o + 1] << 8, d[o + 2] | d[o + 3] << 8
+                    if not (lay == obj == 0 or 0xA000 <= lay < 0xC000 and 0xC000 <= obj < 0xE000):
+                        continue
+                    chain = layout_chain(base, prg, ts, st, s1)
+                    if chain is not None:
+                        break
+            for st, en in chain or []:
+                lines.append(f'orphan {bank} {ts} {st:04X} {en:04X}')
+                found += 1
     print(f'{found} more layouts found between known ones')
     open(sys.argv[2], 'w').write('\n'.join(lines) + '\n')
     print(f'{sys.argv[2]}: {sum(1 for l in lines if l.startswith("level"))} levels, '

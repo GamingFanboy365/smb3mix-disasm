@@ -217,8 +217,7 @@ sub_27_A1A2:
 	STY $0300
 	RTS
 	.byte $15, $0E, $07, $00
-dat_27_A1D1:
-dat_27_A1D2 = * + 1
+Story_TextPtrs:
 	.word dat_27_A1E7
 	.word dat_27_A2C3
 	.word dat_27_A39A
@@ -229,7 +228,8 @@ dat_27_A1D2 = * + 1
 	.word dat_27_A7A1
 	.word dat_27_A1E7
 dat_27_A1E3:
-	.byte $58, $A8, $D5, $A8
+	.word dat_27_A858
+	.word dat_27_A8D5
 dat_27_A1E7:
 	.byte $C1, $D4, $CC, $CD, $D8, $DD, $D6, $FE, $D0, $D5, $CD, $D4, $CB, $FE, $CD, $D7
 	.byte $D4, $D8, $CB, $00, $CF, $D8, $D2, $CD, $DE, $CB, $D8, $DE, $CE, $CC, $FE, $D3
@@ -344,29 +344,32 @@ dat_27_A7A1:
 	.byte $CF, $D4, $FE, $CC, $D7, $DE, $81, $DD, $00, $CE, $DF, $9A, $FE, $D2, $D0, $CE
 	.byte $CC, $D8, $DD, $D6, $00, $CC, $CD, $CB, $D0, $DD, $D6, $D4, $FE, $D4, $D5, $D5
 	.byte $D4, $D2, $CD, $CC, $00, $D8, $DD, $FE, $CC, $DE, $DC, $D4, $FE, $D0, $CB, $D4
-	.byte $D0, $CC, $E9, $E9, $E9, $00, $FF, $B2, $DE, $DD, $D6, $CB, $D0, $CD, $CE, $DB
-	.byte $D0, $CD, $D8, $DE, $DD, $CC, $EA, $00, $C8, $DE, $CE, $FE, $D3, $D4, $D5, $D4
-	.byte $D0, $CD, $D4, $D3, $FE, $B2, $DE, $CE, $DD, $CD, $00, $B1, $DB, $D4, $D2, $DA
-	.byte $FE, $D8, $DD, $FE, $C6, $DE, $CB, $DB, $D3, $FE, $C9, $D4, $CB, $DE, $EA, $00
-	.byte $00, $B7, $DE, $81, $D4, $CF, $D4, $CB, $9A, $FE, $CC, $D4, $D4, $DC, $CC, $FE
-	.byte $8C, $DE, $CE, $00, $DC, $D8, $CC, $CC, $D4, $D3, $FE, $D0, $FE, $D5, $D4, $81
-	.byte $FE, $C2, $CD, $D0, $CB, $00, $B2, $DE, $D8, $DD, $CC, $FE, $D5, $DE, $CB, $FE
-	.byte $D5, $CE, $DB, $DB, $00, $D2, $DE, $DC, $DF, $DB, $D4, $CD, $D8, $DE, $DD, $E9
-	.byte $E9, $E9, $00, $FF, $B2, $DE, $DD, $D6, $CB, $D0, $CD, $CE, $DB, $D0, $CD, $D8
-	.byte $DE, $DD, $CC, $EA, $00, $C8, $DE, $CE, $FE, $D3, $D4, $D5, $D4, $D0, $CD, $D4
-	.byte $D3, $FE, $B2, $DE, $CE, $DD, $CD, $00, $B1, $DB, $D4, $D2, $DA, $FE, $D8, $DD
-	.byte $FE, $C6, $DE, $CB, $DB, $D3, $FE, $C9, $D4, $CB, $DE, $00, $D0, $DD, $D3, $FE
-	.byte $D6, $DE, $CD, $FE, $D4, $CF, $D4, $CB, $8C, $FE, $C2, $CD, $D0, $CB, $00, $B2
-	.byte $DE, $D8, $DD, $FE, $D8, $DD, $FE, $CD, $D7, $D4, $FE, $D6, $D0, $DC, $D4, $EA
-	.byte $00, $00, $C8, $DE, $CE, $FE, $D0, $CB, $D4, $FE, $D0, $FE, $C2, $CE, $DF, $D4
-	.byte $CB, $00, $BF, $DB, $D0, $8C, $D4, $CB, $EA, $00, $00, $FF
-dat_27_A94D:
+	.byte $D0, $CC, $E9, $E9, $E9, $00, $FF
+dat_27_A858:
+	.byte $B2, $DE, $DD, $D6, $CB, $D0, $CD, $CE, $DB, $D0, $CD, $D8, $DE, $DD, $CC, $EA
+	.byte $00, $C8, $DE, $CE, $FE, $D3, $D4, $D5, $D4, $D0, $CD, $D4, $D3, $FE, $B2, $DE
+	.byte $CE, $DD, $CD, $00, $B1, $DB, $D4, $D2, $DA, $FE, $D8, $DD, $FE, $C6, $DE, $CB
+	.byte $DB, $D3, $FE, $C9, $D4, $CB, $DE, $EA, $00, $00, $B7, $DE, $81, $D4, $CF, $D4
+	.byte $CB, $9A, $FE, $CC, $D4, $D4, $DC, $CC, $FE, $8C, $DE, $CE, $00, $DC, $D8, $CC
+	.byte $CC, $D4, $D3, $FE, $D0, $FE, $D5, $D4, $81, $FE, $C2, $CD, $D0, $CB, $00, $B2
+	.byte $DE, $D8, $DD, $CC, $FE, $D5, $DE, $CB, $FE, $D5, $CE, $DB, $DB, $00, $D2, $DE
+	.byte $DC, $DF, $DB, $D4, $CD, $D8, $DE, $DD, $E9, $E9, $E9, $00, $FF
+dat_27_A8D5:
+	.byte $B2, $DE, $DD, $D6, $CB, $D0, $CD, $CE, $DB, $D0, $CD, $D8, $DE, $DD, $CC, $EA
+	.byte $00, $C8, $DE, $CE, $FE, $D3, $D4, $D5, $D4, $D0, $CD, $D4, $D3, $FE, $B2, $DE
+	.byte $CE, $DD, $CD, $00, $B1, $DB, $D4, $D2, $DA, $FE, $D8, $DD, $FE, $C6, $DE, $CB
+	.byte $DB, $D3, $FE, $C9, $D4, $CB, $DE, $00, $D0, $DD, $D3, $FE, $D6, $DE, $CD, $FE
+	.byte $D4, $CF, $D4, $CB, $8C, $FE, $C2, $CD, $D0, $CB, $00, $B2, $DE, $D8, $DD, $FE
+	.byte $D8, $DD, $FE, $CD, $D7, $D4, $FE, $D6, $D0, $DC, $D4, $EA, $00, $00, $C8, $DE
+	.byte $CE, $FE, $D0, $CB, $D4, $FE, $D0, $FE, $C2, $CE, $DF, $D4, $CB, $00, $BF, $DB
+	.byte $D0, $8C, $D4, $CB, $EA, $00, $00, $FF
+Story_LineAddrLo:
 	.byte $AA, $8A, $6A, $4A, $2A, $06, $E6, $C6, $A6, $86, $66, $46, $26, $06
-dat_27_A95B:
+Story_LineAddrHi:
 	.byte $22, $22, $22, $22, $22, $22, $21, $21, $21, $21, $21, $21, $21, $21
-dat_27_A969:
+Text_WorldClear:
 	.byte $C6, $DE, $CB, $DB, $D3, $FE, $F0, $FE, $B2, $DB, $D4, $D0, $CB, $EA, $FF
-dat_27_A978:
+Text_TheEnd:
 	.byte $C3, $B7, $B4, $FE, $B4, $BD, $B3, $FF
 sub_27_A980:
 	LDA World_Current
@@ -395,18 +398,18 @@ loc_27_A98E:
 	BNE loc_27_A9B0
 	LDX #$14
 loc_27_A9B0:
-	LDA dat_27_A1D1,X
+	LDA Story_TextPtrs,X
 	STA Temp_00
-	LDA dat_27_A1D2,X
+	LDA Story_TextPtrs+1,X
 	STA Temp_01
 	LDY #$00
 	LDX #$0D
 loc_27_A9BE:
-	LDA dat_27_A94D,X
+	LDA Story_LineAddrLo,X
 	STA Temp_03
 loc_27_A9C3:
 	LDA PPUSTATUS
-	LDA dat_27_A95B,X
+	LDA Story_LineAddrHi,X
 	STA PPUADDR
 	LDA Temp_03
 	STA PPUADDR
@@ -434,17 +437,17 @@ loc_27_A9F7:
 	LDY #$00
 	LDA $0787
 	BEQ loc_27_AA0C
-	LDA #<dat_27_A978
+	LDA #<Text_TheEnd
 	STA Temp_00
-	LDA #>dat_27_A978
+	LDA #>Text_TheEnd
 	STA Temp_01
 	LDA #$CC
 	STA Temp_03
 	BNE loc_27_AA18
 loc_27_AA0C:
-	LDA #<dat_27_A969
+	LDA #<Text_WorldClear
 	STA Temp_00
-	LDA #>dat_27_A969
+	LDA #>Text_WorldClear
 	STA Temp_01
 	LDA #$C9
 	STA Temp_03
@@ -478,9 +481,9 @@ loc_27_AA47:
 	RTS
 sub_27_AA48:
 	LDX #$00
-	LDA dat_27_A95B,X
+	LDA Story_LineAddrHi,X
 	STA PPUADDR
-	LDA dat_27_A94D,X
+	LDA Story_LineAddrLo,X
 	STA PPUADDR
 	LDA #$7B
 	STA PPUDATA

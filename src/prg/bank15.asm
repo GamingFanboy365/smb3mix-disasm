@@ -110,12 +110,49 @@ dat_15_A43C:
 	.word loc_14_D09A
 	.word loc_14_D09A
 	.word loc_14_D18B
-	.byte $9F, $D1, $C8, $CE, $0E, $D2, $0E, $D2, $AB, $D2, $AF, $D1, $C2, $C9, $C2, $C9
-	.byte $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $3E, $C6, $3E, $C6
-	.byte $3E, $C6, $98, $C6, $98, $C6, $67, $C7, $67, $C7, $CC, $C7, $CC, $C7, $68, $CD
-	.byte $AC, $CD, $AC, $CD, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE
-	.byte $25, $CE, $25, $CE, $25, $CE, $25, $CE, $2A, $A5, $EE, $C6, $C2, $CE, $05, $A5
-	.byte $26, $A5, $8E, $C9, $21, $CE
+	.word loc_14_D19F
+	.word loc_14_CEC8
+	.word loc_14_D20E
+	.word loc_14_D20E
+	.word loc_14_D2AB
+	.word loc_14_D1AF
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C63E
+	.word loc_14_C63E
+	.word loc_14_C63E
+	.word loc_14_C698
+	.word loc_14_C698
+	.word loc_14_C767
+	.word loc_14_C767
+	.word loc_14_C7CC
+	.word loc_14_C7CC
+	.word loc_14_CD68
+	.word loc_14_CDAC
+	.word loc_14_CDAC
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_15_A52A
+	.word loc_14_C6EE
+	.word loc_14_CEC2
+	.word loc_15_A505
+	.word loc_15_A526
+	.word loc_14_C98E
+	.word loc_14_CE21
 LevelGen_B15_Fixed:
 	LDA Temp_0E
 	AND #$E0
@@ -137,10 +174,36 @@ dat_15_A4B1:
 	.word loc_14_C962
 	.word loc_14_C95E
 	.word loc_14_C908
-	.byte $10, $DE, $14, $DE, $18, $DE, $1C, $DE, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $7C, $C8
+	.word loc_14_DE10
+	.word loc_14_DE14
+	.word loc_14_DE18
+	.word loc_14_DE1C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C87C
 loc_15_A505:
 	LDA $0706
 	AND #$0F
@@ -161,7 +224,8 @@ loc_15_A516:
 loc_15_A526:
 	LDA #$66
 	BNE loc_15_A52C
-	.byte $A9, $5F
+loc_15_A52A:
+	LDA #$5F
 loc_15_A52C:
 	STA Temp_04
 	LDA $0706
