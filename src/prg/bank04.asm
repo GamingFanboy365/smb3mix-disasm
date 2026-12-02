@@ -1918,7 +1918,7 @@ loc_04_B175:
 	CMP #$03
 	BNE loc_04_B1E0
 loc_04_B180:
-	JSR sub_00_C40E
+	JSR Object_IDToIndex
 	LDA dat_00_C32B,Y
 	AND #$10
 	BEQ loc_04_B1E0

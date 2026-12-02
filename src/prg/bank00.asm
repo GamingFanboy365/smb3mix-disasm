@@ -90,7 +90,8 @@ dat_00_C32B:
 	.byte $00, $00, $00, $00
 dat_00_C3FF:
 	.byte $40, $E8, $58, $D0, $70, $B8, $88, $A0, $40, $E8, $58, $D0, $70, $B8, $88
-sub_00_C40E:
+; Y = the index for per-object tables: Objects_ID,X, with ids $E0 and up moved down by $2C.
+Object_IDToIndex:
 	LDY Objects_ID,X
 	CPY #$E0
 	BCC loc_00_C41A
@@ -1284,7 +1285,7 @@ loc_00_CC9D:
 	JMP sub_00_D7B5
 loc_00_CCA5:
 	JSR sub_00_D7BE
-	JSR sub_00_C40E
+	JSR Object_IDToIndex
 	CPY #$60
 	BEQ loc_00_CCCA
 	JSR sub_00_CC85
@@ -1370,7 +1371,7 @@ sub_00_CD3B:
 	BEQ loc_00_CD82
 	DEX
 loc_00_CD4E:
-	JSR sub_00_C40E
+	JSR Object_IDToIndex
 	LDA dat_00_C32B,Y
 	AND #$10
 	BEQ loc_00_CD7D
@@ -2396,7 +2397,7 @@ loc_00_D540:
 	BNE loc_00_D56C
 	BEQ loc_00_D569
 loc_00_D54F:
-	JSR sub_00_C40E
+	JSR Object_IDToIndex
 	LDA dat_00_C32B,Y
 	AND #$10
 	BEQ loc_00_D569
@@ -3153,7 +3154,7 @@ loc_00_DAE7:
 	STA $0788,X
 	LDA $0541
 	BEQ loc_00_DB25
-	JSR sub_00_C40E
+	JSR Object_IDToIndex
 	LDA dat_00_C32B,Y
 	AND #$80
 	BNE loc_00_DB25
@@ -3183,7 +3184,7 @@ loc_00_DB2C:
 	SEC
 	RTS
 sub_00_DB2E:
-	JSR sub_00_C40E
+	JSR Object_IDToIndex
 	LDA dat_00_C32B,Y
 	AND #$0F
 	ASL A
@@ -3203,7 +3204,7 @@ sub_00_DB2E:
 	STA Temp_05
 	RTS
 sub_00_DB54:
-	JSR sub_00_C40E
+	JSR Object_IDToIndex
 	LDA dat_00_C32B,Y
 	AND #$0F
 	ASL A
@@ -3551,7 +3552,7 @@ sub_00_DDCC:
 	LDA Temp_00
 	ADC #$00
 	BNE loc_00_DE1A
-	JSR sub_00_C40E
+	JSR Object_IDToIndex
 	SEC
 	LDA dat_00_C32B,Y
 	AND #$80

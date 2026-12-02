@@ -2122,7 +2122,7 @@ loc_02_B772:
 	CMP #$03
 	BNE loc_02_B7E9
 loc_02_B77D:
-	JSR sub_00_C40E
+	JSR Object_IDToIndex
 	LDA dat_00_C32B,Y
 	AND #$10
 	BEQ loc_02_B7E9
