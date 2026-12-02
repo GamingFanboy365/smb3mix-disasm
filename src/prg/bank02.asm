@@ -165,10 +165,10 @@ Obj_47_Data4:
 Obj_47_Main:
 	LDA Objects_Timer,X
 	BNE loc_02_A2DB
-	LDA $0677,X
+	LDA Objects_Var6,X
 	PHA
 	LDA #$00
-	STA $0677,X
+	STA Objects_Var6,X
 	PLA
 	STA Temp_0A
 	BNE loc_02_A2AF
@@ -196,7 +196,7 @@ loc_02_A2CE:
 	LDY #$03
 loc_02_A2D0:
 	TYA
-	STA $066F,X
+	STA Objects_Var5,X
 	JMP loc_02_A333
 loc_02_A2D7:
 	DEY
@@ -206,7 +206,7 @@ loc_02_A2DA:
 loc_02_A2DB:
 	CMP #$01
 	BNE loc_02_A2E9
-	LDY $066F,X
+	LDY Objects_Var5,X
 	LDA Obj_47_Data1,Y
 	STA $0528
 	RTS
@@ -292,7 +292,7 @@ loc_02_A36C:
 	STA $0534
 	LDA #$21
 	STA $0528
-	LDA $066F,X
+	LDA Objects_Var5,X
 	JSR JumpTable_Dispatch
 dat_02_A38B:
 	.word loc_02_A393
@@ -365,7 +365,7 @@ loc_02_A3F3:
 	LDA Obj_47_Data8,X
 	STA ExtraObj_XVel,Y
 	LDA #$00
-	STA $06A4,Y
+	STA ExtraObj_Var1,Y
 	DEX
 	BPL loc_02_A3E8
 	LDX Object_Slot
@@ -384,7 +384,7 @@ Obj_47_Data9:
 Obj_47_Data10:
 	.byte $00, $00, $40, $40, $00, $00, $40, $40, $00, $00, $40, $40, $80, $80, $C0, $C0
 Obj_47_Sub1:
-	LDA $066F,X
+	LDA Objects_Var5,X
 	CMP #$03
 	BEQ loc_02_A494
 	JSR Object_CalcScreenPos
@@ -687,7 +687,7 @@ loc_02_A67B:
 	STA Sprite_RAM+1,Y
 	LDA Objects_ScreenY,X
 	STA Sprite_RAM,Y
-	LDA $0460,X
+	LDA Objects_SpriteAttr2,X
 	ORA Objects_SpriteAttr,X
 	STA Sprite_RAM+2,Y
 	LDA Objects_ScreenX,X
@@ -739,7 +739,7 @@ Obj_2F_Data2:
 	.byte $05, $FB
 Obj_2F_Init:
 	LDA #$FF
-	STA $066F,X
+	STA Objects_Var5,X
 	LDY #$04
 loc_02_A6FA:
 	LDA Objects_State,Y
@@ -748,14 +748,14 @@ loc_02_A6FA:
 	CMP #$48
 	BNE loc_02_A70B
 	TYA
-	STA $066F,X
+	STA Objects_Var5,X
 	RTS
 loc_02_A70B:
 	DEY
 	BPL loc_02_A6FA
 	RTS
 Obj_2F_Main:
-	LDY $066F,X
+	LDY Objects_Var5,X
 	BMI loc_02_A71D
 	LDA a:Objects_Var2,Y
 	CMP #$01
@@ -835,7 +835,7 @@ loc_02_A7A3:
 	LDA a:Objects_Collision,X
 	AND #$04
 	BEQ loc_02_A7DA
-	LDA $066F,X
+	LDA Objects_Var5,X
 	BNE loc_02_A7DA
 	LDA Frame_Counter
 	AND #$10
@@ -848,7 +848,7 @@ loc_02_A7A3:
 	BPL loc_02_A7DD
 	CMP #$EE
 	BMI loc_02_A7DD
-	INC $066F,X
+	INC Objects_Var5,X
 	LDA Temp_0F
 	EOR #$40
 	STA Objects_SpriteAttr,X
@@ -1109,7 +1109,7 @@ sub_02_A987:
 	TYA
 	STA Objects_Var4,X
 	TXA
-	STA $06A4,Y
+	STA ExtraObj_Var1,Y
 	RTS
 Obj_24_Data1:
 	.byte $00, $03, $06, $03
@@ -1695,7 +1695,7 @@ Obj_29_Sub1:
 	STA ExtraObj_YVel,Y
 	LDA #$00
 	STA ExtraObj_XVel,Y
-	STA $06A4,Y
+	STA ExtraObj_Var1,Y
 	RTS
 sub_02_AE4F:
 	LDA Objects_SpriteAttr,X
@@ -1744,10 +1744,10 @@ loc_02_AE83:
 	SBC #$00
 	STA Objects_Var3+5,Y
 	LDA #$01
-	STA $06A4,Y
+	STA ExtraObj_Var1,Y
 	LSR A
 	STA ExtraObj_YVel,Y
-	LDA $076A,X
+	LDA Objects_Var7,X
 	AND #$7C
 	LSR A
 	LSR A
@@ -1793,15 +1793,15 @@ loc_02_AF09:
 	AND #$40
 	STA Objects_SpriteAttr,X
 loc_02_AF13:
-	LDA $076A,X
+	LDA Objects_Var7,X
 	BEQ loc_02_AF21
 	LDA $055B
 	LSR A
 	BCC loc_02_AF21
-	DEC $076A,X
+	DEC Objects_Var7,X
 loc_02_AF21:
 	LDY #$00
-	LDA $076A,X
+	LDA Objects_Var7,X
 	PHA
 	AND #$C0
 	LSR A
@@ -1809,14 +1809,14 @@ loc_02_AF21:
 	STA Temp_00
 	PLA
 	ASL A
-	EOR $076A,X
+	EOR Objects_Var7,X
 	AND Temp_00
 	BEQ loc_02_AF37
 	INY
 loc_02_AF37:
 	TYA
 	STA Objects_Frame,X
-	LDA $076A,X
+	LDA Objects_Var7,X
 	AND #$3F
 	BNE loc_02_AF4F
 	LDY #$BF
@@ -1825,9 +1825,9 @@ loc_02_AF37:
 	LDY #$5F
 loc_02_AF4B:
 	TYA
-	STA $076A,X
+	STA Objects_Var7,X
 loc_02_AF4F:
-	LDA $076A,X
+	LDA Objects_Var7,X
 	AND #$7C
 	LSR A
 	LSR A
@@ -2016,7 +2016,7 @@ sub_02_B0AE:
 	LDA Objects_Timer,X
 	BEQ loc_02_B0B8
 	LDA #$20
-	STA $0460,X
+	STA Objects_SpriteAttr2,X
 loc_02_B0B8:
 	JSR Object_MoveXY
 	LDA Objects_Collision,X
@@ -2341,9 +2341,9 @@ loc_02_B32D:
 	BCC loc_02_B36F
 	LDY Objects_Var1,X
 	LDA Message_PtrLo_B2,Y
-	STA $066F,X
+	STA Objects_Var5,X
 	LDA Message_PtrHi_B2,Y
-	STA $0677,X
+	STA Objects_Var6,X
 	LDA #$28
 	STA $070B
 	LDA #$E9
@@ -2394,13 +2394,13 @@ Message_PtrHi_B2:
 loc_02_B4E0:
 	LDA Objects_Timer,X
 	BNE loc_02_B557
-	LDA $066F,X
+	LDA Objects_Var5,X
 	STA Temp_00
-	LDA $0677,X
+	LDA Objects_Var6,X
 	STA Temp_01
-	INC $066F,X
+	INC Objects_Var5,X
 	BNE loc_02_B4F7
-	INC $0677,X
+	INC Objects_Var6,X
 loc_02_B4F7:
 	LDY #$00
 	LDA (Temp_00),Y
@@ -3260,7 +3260,7 @@ loc_02_BB25:
 	LDA ExtraObj_ID,X
 	BEQ loc_02_BB34
 	LDA #$1F
-	STA $06A4,X
+	STA ExtraObj_Var1,X
 	LDA #$16
 	STA ExtraObj_ID,X
 loc_02_BB34:
@@ -3537,7 +3537,7 @@ loc_02_BD42:
 	STA Objects_YVel,X
 	LDY Objects_Frame,X
 	LDA Obj_41_Data3,Y
-	STA $066F,X
+	STA Objects_Var5,X
 	LDX Object_Slot
 	LDA #$04
 	STA Objects_Collision,X

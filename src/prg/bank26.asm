@@ -1032,7 +1032,7 @@ loc_26_A9AB:
 	AND #$0F
 	SEC
 	SBC #$01
-	EOR $06CC
+	EOR Gravity_Inverted
 	CLC
 	ADC #$01
 	STA $0373
@@ -1133,7 +1133,7 @@ loc_26_AA6F:
 	STA $13
 	STA Scroll_XHi
 	STA Level_IsVertical
-	STA $06CC
+	STA Gravity_Inverted
 	LDA #$EF
 	STA Scroll_Y
 	LDA #$28

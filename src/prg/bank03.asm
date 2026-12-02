@@ -258,7 +258,7 @@ loc_03_A36E:
 	BNE loc_03_A37D
 	LDA #$03
 loc_03_A37D:
-	STA $0460,X
+	STA Objects_SpriteAttr2,X
 	LDA Obj_52_Data2,Y
 	BPL loc_03_A388
 	JMP Object_DrawMirrored
@@ -275,7 +275,7 @@ Obj_52_Sub1:
 	LDA Objects_YHi,X
 	STA Objects_Var3+5,Y
 	LDA #$1F
-	STA $06A4,Y
+	STA ExtraObj_Var1,Y
 	RTS
 Obj_53_Init:
 	LDA Objects_Y,X
@@ -529,7 +529,7 @@ sub_03_A54B:
 loc_03_A588:
 	STA ExtraObj_ID,Y
 	LDA #$FF
-	STA $06A4,Y
+	STA ExtraObj_Var1,Y
 	STA $06AC,Y
 	LDX Object_Slot
 	LDA Objects_ID,X
@@ -1122,7 +1122,7 @@ Obj_4B_Main:
 	LDA $0556
 	CMP #$0B
 	BNE loc_03_AA1D
-	STA $0677,X
+	STA Objects_Var6,X
 loc_03_AA1D:
 	LDA $7C23,X
 	CMP #$20
@@ -1184,21 +1184,21 @@ loc_03_AA86:
 	STA Objects_Frame,X
 	RTS
 loc_03_AA8B:
-	LDA $076A,X
+	LDA Objects_Var7,X
 	BEQ loc_03_AACC
-	DEC $076A,X
+	DEC Objects_Var7,X
 	LSR A
 	LSR A
 	LSR A
 	TAY
 	LDA Obj_4B_Data3,Y
 	STA Objects_Frame,X
-	LDA $076A,X
+	LDA Objects_Var7,X
 	CMP #$10
 	BNE loc_03_AAB5
 	LDA #$D3
 	STA Objects_YVel,X
-	LDA $0677,X
+	LDA Objects_Var6,X
 	BNE loc_03_AAB5
 	JSR Object_PlayerDistX
 	LDA Obj_4B_Data1,Y
@@ -1240,7 +1240,7 @@ loc_03_AAE5:
 	STA Objects_Var1,X
 Obj_4B_Sub1:
 	LDA #$2F
-	STA $076A,X
+	STA Objects_Var7,X
 loc_03_AAF9:
 	RTS
 sub_03_AAFA:
@@ -1276,7 +1276,7 @@ Obj_4B_Data6:
 Obj_4B_Data7:
 	.byte $02, $FE
 loc_03_AB2B:
-	LDA $0677,X
+	LDA Objects_Var6,X
 	BEQ loc_03_AB53
 	JSR Object_PlayerDistX
 	LDA Objects_XVel,X
@@ -1287,19 +1287,19 @@ loc_03_AB2B:
 	STA Objects_XVel,X
 	INC Objects_Var3,X
 loc_03_AB43:
-	INC $066F,X
-	LDA $066F,X
+	INC Objects_Var5,X
+	LDA Objects_Var5,X
 	BNE loc_03_AB50
 	LDA #$3F
-	STA $076A,X
+	STA Objects_Var7,X
 loc_03_AB50:
 	JMP Obj_4B_Sub2
 loc_03_AB53:
-	INC $066F,X
-	LDA $066F,X
+	INC Objects_Var5,X
+	LDA Objects_Var5,X
 	BNE loc_03_AB6D
 	LDA #$3F
-	STA $076A,X
+	STA Objects_Var7,X
 	JSR Object_PlayerDistX
 	LDA Obj_4B_Data8,Y
 	STA Objects_XVel,X
@@ -1393,7 +1393,7 @@ loc_03_AC01:
 	STA Objects_YVel,X
 	JSR Obj_4B_Sub5
 loc_03_AC12:
-	LDA $0677,X
+	LDA Objects_Var6,X
 	BEQ loc_03_AC1A
 	JSR Object_MoveX
 loc_03_AC1A:
@@ -1408,7 +1408,7 @@ loc_03_AC24:
 	LDA Objects_Collision,X
 	AND #$04
 	BEQ loc_03_AC64
-	LDA $0677,X
+	LDA Objects_Var6,X
 	BEQ loc_03_AC48
 	JSR Object_PlayerDistX
 	LDA Objects_XVel,X
@@ -1507,7 +1507,7 @@ loc_03_ACCC:
 	AND #$03
 	BNE loc_03_ACE9
 	LDA #$3F
-	STA $076A,X
+	STA Objects_Var7,X
 loc_03_ACE9:
 	LDA #$01
 loc_03_ACEB:
@@ -1527,7 +1527,7 @@ loc_03_ACFF:
 	LDA Objects_Collision,X
 	AND #$04
 	BEQ loc_03_AD32
-	LDA $0677,X
+	LDA Objects_Var6,X
 	BEQ loc_03_AD24
 	JSR Object_PlayerDistX
 	LDA Objects_XVel,X
@@ -1738,7 +1738,7 @@ loc_03_AEE4:
 	ADC #$00
 	STA Objects_Var3+5,Y
 	LDA #$00
-	STA $06A4,X
+	STA ExtraObj_Var1,X
 	LDA dat_03_AEDA,Y
 	STA ExtraObj_XVel,Y
 	TYA
@@ -2007,7 +2007,7 @@ loc_03_B0CE:
 	LDA Obj_67_Data4,X
 	STA ExtraObj_YVel,Y
 	LDA #$01
-	STA $06A4,Y
+	STA ExtraObj_Var1,Y
 	LDX Object_Slot
 	TXA
 	STA ExtraObj_SpawnIndex,Y
@@ -2090,7 +2090,7 @@ Obj_65_Sub1:
 	LDA #$0E
 	STA ExtraObj_ID,Y
 	LDA #$00
-	STA $06A4,Y
+	STA ExtraObj_Var1,Y
 	STY Temp_00
 	TYA
 	ADC Random_Bytes+1,Y
@@ -2286,8 +2286,8 @@ loc_03_B302:
 	BEQ loc_03_B32E
 	CMP #$6A
 	BNE loc_03_B32B
-	INC $0677,X
-	LDA $0677,X
+	INC Objects_Var6,X
+	LDA Objects_Var6,X
 	AND #$3F
 	BNE loc_03_B32B
 	LDA Objects_Var4,X
@@ -2331,7 +2331,7 @@ loc_03_B345:
 	LDA Obj_61_Data5,X
 	STA ExtraObj_YVel,Y
 	LDA Obj_61_Data6,X
-	STA $06A4,Y
+	STA ExtraObj_Var1,Y
 	LDA Obj_61_Data7,X
 	STA ExtraObj_SpawnIndex,Y
 	LDA #$FF
@@ -2407,7 +2407,7 @@ loc_03_B3E0:
 	LDA Objects_ScreenX,X
 	STA Temp_01
 	TYA
-	STA $076A,X
+	STA Objects_Var7,X
 	LSR A
 	ROR A
 	LSR A
@@ -2483,8 +2483,8 @@ Obj_58_Sub1:
 	STA Objects_ID,X
 	JMP loc_03_A7C3
 loc_03_B47A:
-	INC $0677,X
-	LDA $0677,X
+	INC Objects_Var6,X
+	LDA Objects_Var6,X
 	AND #$7F
 	BNE loc_03_B48E
 	LDA Objects_Var4,X
@@ -2538,7 +2538,7 @@ loc_03_B4B4:
 loc_03_B4E2:
 	JMP Object_MoveY
 Obj_58_Sub2:
-	LDA $076A,X
+	LDA Objects_Var7,X
 	LSR A
 	ROR A
 	LSR A
@@ -2567,7 +2567,7 @@ dat_03_B511:
 	.byte $01, $01, $C1, $C1
 loc_03_B515:
 	JSR Object_CalcOffscreenH
-	LDA $076A,X
+	LDA Objects_Var7,X
 	LSR A
 	ROR A
 	LSR A
@@ -2625,7 +2625,7 @@ loc_03_B578:
 	CLC
 	ADC #$08
 	STA Temp_04
-	LDA $076A,X
+	LDA Objects_Var7,X
 	LSR A
 	ROR A
 	LSR A
@@ -2827,7 +2827,7 @@ sub_03_B6D9:
 	ADC Frame_Counter
 	LSR A
 	BCC loc_03_B728
-	LDA $066F,X
+	LDA Objects_Var5,X
 	BNE loc_03_B728
 sub_03_B6E6:
 	LDY #$00
@@ -2884,7 +2884,7 @@ loc_03_B746:
 	LDA Objects_XVel,X
 	LSR A
 	AND #$40
-	LDY $06CD,X
+	LDY Objects_Inverted,X
 	BEQ loc_03_B752
 	ORA #$80
 loc_03_B752:
@@ -2943,7 +2943,7 @@ loc_03_B7C0:
 	JMP loc_03_B44D
 	JSR sub_03_B385
 sub_03_B7C6:
-	LDA $066F,X
+	LDA Objects_Var5,X
 	BEQ loc_03_B7DD
 	LDY Objects_Frozen
 	BEQ loc_03_B7D4
@@ -2960,7 +2960,7 @@ loc_03_B7DD:
 	JSR sub_03_A415
 	BEQ loc_03_B7F7
 	LDA #$01
-	STA $066F,X
+	STA Objects_Var5,X
 	LSR A
 	STA Objects_XVel,X
 	STA $C7,X
@@ -2979,7 +2979,7 @@ loc_03_B801:
 loc_03_B804:
 	LDA Objects_Timer2,X
 	BNE loc_03_B811
-	INC $066F,X
+	INC Objects_Var5,X
 	LDA #$FF
 	STA Objects_Timer2,X
 loc_03_B811:
@@ -2992,7 +2992,7 @@ sub_03_B816:
 loc_03_B817:
 	LDA Objects_Timer2,X
 	BNE loc_03_B82C
-	STA $066F,X
+	STA Objects_Var5,X
 	ASL Objects_SpriteAttr,X
 	LSR Objects_SpriteAttr,X
 	LDA #$F0
@@ -3037,13 +3037,13 @@ Obj_51_Main:
 	INC a:Objects_Var2,X
 loc_03_B8A6:
 	LDA a:Objects_Var2,X
-	STA $066F,X
+	STA Objects_Var5,X
 	LDA #$06
-	STA $0677,X
+	STA Objects_Var6,X
 loc_03_B8B1:
-	LDA $066F,X
+	LDA Objects_Var5,X
 	JSR Obj_51_Sub1
-	LDA $0677,X
+	LDA Objects_Var6,X
 	BEQ loc_03_B8D8
 	CMP #$05
 	BCC loc_03_B8CB
@@ -3061,11 +3061,11 @@ loc_03_B8CB:
 	ADC #$10
 	STA Objects_SpriteOffset,X
 loc_03_B8D8:
-	LDA $066F,X
+	LDA Objects_Var5,X
 	CLC
 	ADC #$20
-	STA $066F,X
-	DEC $0677,X
+	STA Objects_Var5,X
+	DEC Objects_Var6,X
 	BPL loc_03_B8B1
 	JMP sub_00_D5B2
 Obj_51_Sub1:
@@ -3114,7 +3114,7 @@ Obj_51_Sub2:
 	LSR A
 	LSR A
 	LSR A
-	EOR $0677,X
+	EOR Objects_Var6,X
 	AND #$01
 	STA Objects_Frame,X
 	JSR Object_PlayerDistX
@@ -3424,7 +3424,7 @@ Obj_4E_Init:
 	LDA #$20
 	STA a:Objects_Var2,X
 loc_03_BB80:
-	INC $0677,X
+	INC Objects_Var6,X
 	LDA #$2F
 	STA $7C23,X
 	RTS
@@ -3468,7 +3468,7 @@ loc_03_BBD3:
 	LDA #$00
 	STA a:Objects_Var1,X
 	LDA #$02
-	STA $066F,X
+	STA Objects_Var5,X
 	LDA #$01
 	STA $05D3
 	LDA #$06
@@ -3483,7 +3483,7 @@ loc_03_BBEA:
 	BEQ loc_03_BC2D
 	JSR Object_FindFreeSlot
 	LDA #$02
-	STA $0460,X
+	STA Objects_SpriteAttr2,X
 	LDA #$8A
 	STA Objects_ID,X
 	LDA Scroll_X
@@ -3532,7 +3532,7 @@ loc_03_BC4C:
 	STA Temp_00
 	JSR Obj_4E_Sub3
 	LDA #$02
-	STA $066F,X
+	STA Objects_Var5,X
 loc_03_BC68:
 	JSR Obj_4E_Sub1
 	LDA $0762,X
@@ -3554,10 +3554,10 @@ dat_03_BC7B:
 Obj_4E_Sub1:
 	JSR Object_DrawPrepare
 	LDX Object_Slot
-	LDA $066F,X
+	LDA Objects_Var5,X
 	ASL A
 	STA Temp_0D
-	LDA $0677,X
+	LDA Objects_Var6,X
 	CLC
 	ADC #$03
 	ASL A
@@ -3625,7 +3625,7 @@ loc_03_BD04:
 	LSR A
 	LSR A
 	AND #$01
-	STA $0677,X
+	STA Objects_Var6,X
 	LDA Random_Bytes+1
 	CMP #$F0
 	BCS loc_03_BD21
@@ -3681,7 +3681,7 @@ loc_03_BD74:
 	LDA a:Objects_Var1,X
 	BNE loc_03_BD83
 	LDA #$01
-	STA $066F,X
+	STA Objects_Var5,X
 	LDA #$18
 	STA a:Objects_Var1,X
 loc_03_BD83:
@@ -3697,7 +3697,7 @@ loc_03_BD97:
 	RTS
 loc_03_BD98:
 	LDA #$00
-	STA $066F,X
+	STA Objects_Var5,X
 	BEQ loc_03_BD52
 loc_03_BD9F:
 	LDA a:Objects_Var1,X
@@ -3808,7 +3808,7 @@ loc_03_BE61:
 	LDA #$02
 	STA Objects_State,Y
 	LDA #$01
-	STA $0460,Y
+	STA Objects_SpriteAttr2,Y
 	LDA #$32
 	STA Objects_ID,Y
 	LDA a:Objects_Var2,X
@@ -3883,7 +3883,7 @@ loc_03_BEF9:
 	DEY
 	BPL loc_03_BEE3
 	LDA #$FF
-	STA $066F,X
+	STA Objects_Var5,X
 	RTS
 Obj_48_Main:
 	LDA Objects_Var2,X
@@ -3982,18 +3982,18 @@ loc_03_BF99:
 	BNE loc_03_BFC4
 	LDA #$00
 	STA Objects_Var2,X
-	LDA $066F,X
+	LDA Objects_Var5,X
 	STA $0522
-	LDA $0677,X
+	LDA Objects_Var6,X
 	STA $0523
 	LDA Objects_Var3,X
 	STA $0520
-	LDA $076A,X
+	LDA Objects_Var7,X
 	STA $0521
 	LDA #$13
 	STA $055A
 	LDA #$FF
-	STA $066F,X
+	STA Objects_Var5,X
 loc_03_BFC4:
 	RTS
 ; No caller found.

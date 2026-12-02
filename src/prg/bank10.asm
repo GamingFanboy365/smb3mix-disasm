@@ -1006,7 +1006,7 @@ loc_10_CA86:
 	LSR A
 	LSR A
 	ORA Temp_03
-	STA $0461,X
+	STA Objects_SpriteAttr2+1,X
 	INX
 	LDA Temp_04
 	CLC
@@ -1120,7 +1120,7 @@ loc_10_CBC2:
 	LDA PPU_Buffer+1,X
 	EOR Temp_00
 	STA PPU_Buffer+1,X
-	LDA $0461,Y
+	LDA Objects_SpriteAttr2+1,Y
 	AND dat_10_CAD8,Y
 	ORA dat_10_CAE4,Y
 	STA PPU_Buffer+3,X
@@ -1257,7 +1257,7 @@ loc_10_CCC2:
 	LDA PPU_Buffer+1,X
 	EOR Temp_00
 	STA PPU_Buffer+1,X
-	LDA $0461,Y
+	LDA Objects_SpriteAttr2+1,Y
 	STA PPU_Buffer+3,X
 	INX
 	INX

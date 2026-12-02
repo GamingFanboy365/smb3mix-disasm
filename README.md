@@ -32,7 +32,7 @@ bytes), since only their start is known for certain; they are listed apart.
 | ...of which free space ($FF fill) | 196,906 | | |
 | ...of which lookup tables (read as table,X/Y; end taken at the next label) | 13,948 | | |
 | Routines and tables with real names (branch targets inside routines not counted) | 2,793 | 4,737 | 58.9% |
-| RAM addresses named | 129 | | |
+| RAM addresses named | 136 | | |
 
 Mapped bytes by bank:
 

@@ -233,7 +233,7 @@ Object_Run_Sub10:
 	BNE loc_30_C1BC
 	LDA Temp_00
 	CLC
-	ADC $066F,X
+	ADC Objects_Var5,X
 	STA Temp_00
 loc_30_C1BC:
 	LDA Objects_Y,X
@@ -663,7 +663,7 @@ dat_30_C4D8:
 dat_30_C4D9:
 	.byte $00, $00, $00, $00, $20, $00, $F0
 sub_30_C4E0:
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_30_C4EE
 	TXA
 	AND #$02
@@ -714,7 +714,7 @@ loc_30_C52A:
 	AND #$F0
 loc_30_C53C:
 	STA Objects_Var2+5
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_30_C553
 	LDA Player_Y
 	CPX #$04
@@ -852,7 +852,7 @@ loc_30_C63C:
 	LDA #$02
 	STA Objects_Var2,X
 	LDA #$FF
-	STA $076A,X
+	STA Objects_Var7,X
 	INX
 	STX $056D
 loc_30_C660:
@@ -1009,7 +1009,7 @@ Obj_50_Data5:
 	.byte $F8, $08, $18, $E8, $F8, $08, $18, $28, $E8, $F8, $08, $18, $28, $E8, $F8, $08
 	.byte $18, $28, $F8, $08, $18
 Obj_50_Sub3:
-	LDA $066F,X
+	LDA Objects_Var5,X
 	CMP #$15
 	BCS loc_30_C825
 	TAY
@@ -1069,7 +1069,7 @@ loc_30_C7F1:
 	LDA #$01
 	STA Sound_RequestSFX3
 loc_30_C822:
-	INC $066F,X
+	INC Objects_Var5,X
 loc_30_C825:
 	RTS
 Obj_50_Sub4:
@@ -1160,7 +1160,7 @@ loc_30_C8D1:
 	BNE loc_30_C8EF
 	LDA #$01
 loc_30_C8DA:
-	CMP $06CC,Y
+	CMP Gravity_Inverted,Y
 	BEQ loc_30_C8EF
 	PHA
 	LDA a:Player_YVel,Y
@@ -1169,7 +1169,7 @@ loc_30_C8DA:
 	ADC #$01
 	STA a:Player_YVel,Y
 	PLA
-	STA $06CC,Y
+	STA Gravity_Inverted,Y
 loc_30_C8EF:
 	RTS
 loc_30_C8F0:
@@ -1210,7 +1210,7 @@ loc_30_C911:
 	LDA #$28
 	STA Objects_Timer,X
 	LDA #$03
-	STA $0460,X
+	STA Objects_SpriteAttr2,X
 	JSR Object_PlayerDistX
 	LDA dat_07_AE7D,Y
 	STA Objects_SpriteAttr,X
@@ -1383,32 +1383,32 @@ loc_30_CA9C:
 	LDX #$04
 	LDA #$48
 	JSR sub_30_CA7F
-	LDA $066F,X
+	LDA Objects_Var5,X
 	CMP #$FF
 	BEQ loc_30_CACC
 	LDA $055A
 	BNE loc_30_CAFA
-	LDA $066F,X
+	LDA Objects_Var5,X
 	STA $0522
-	LDA $0677,X
+	LDA Objects_Var6,X
 	STA $0523
 	LDA Objects_Var3,X
 	STA $0520
-	LDA $076A,X
+	LDA Objects_Var7,X
 	STA $0521
 	LDA #$13
 	STA $055A
 loc_30_CACC:
 	LDA $054A
-	STA $066F,X
+	STA Objects_Var5,X
 	LDA $054B
 	AND #$F0
-	STA $0677,X
+	STA Objects_Var6,X
 	LDA $054C
 	STA Objects_Var3,X
 	LDA $054D
 	AND #$F0
-	STA $076A,X
+	STA Objects_Var7,X
 	LDA #$01
 	STA Objects_Var2,X
 	LDA #$FF
@@ -1460,9 +1460,9 @@ loc_30_CB4A:
 loc_30_CB4B:
 	LDA $054F
 	BNE loc_30_CB58
-	LDA $06CC
+	LDA Gravity_Inverted
 	EOR #$01
-	STA $06CC
+	STA Gravity_Inverted
 loc_30_CB58:
 	INC $054F
 	LDA $054F
@@ -1759,7 +1759,7 @@ sub_30_CDD7:
 	LDA #$16
 	STA ExtraObj_ID,Y
 	LDA #$20
-	STA $06A4,Y
+	STA ExtraObj_Var1,Y
 	RTS
 sub_30_CE05:
 	LDA #$FF
@@ -1782,7 +1782,7 @@ loc_30_CE25:
 	LDA ExtraObj_ID,X
 	BEQ loc_30_CE34
 	LDA #$1F
-	STA $06A4,X
+	STA ExtraObj_Var1,X
 	LDA #$16
 	STA ExtraObj_ID,X
 loc_30_CE34:
@@ -1825,6 +1825,6 @@ loc_30_CE34:
 	LDA Objects_YHi,X
 	STA Objects_Var3+5,Y
 	LDA #$1F
-	STA $06A4,Y
+	STA ExtraObj_Var1,Y
 	RTS
 	.res 4466, $FF

@@ -1101,7 +1101,7 @@ loc_27_BA34:
 	JMP loc_27_BB0A
 loc_27_BA3B:
 	LDA $7C13,X
-	LDY $06CC
+	LDY Gravity_Inverted
 	BEQ loc_27_BA46
 	JSR Math_Negate
 loc_27_BA46:
@@ -1250,7 +1250,7 @@ loc_27_BB36:
 	STA Sprite_RAM,Y
 	ADC #$0E
 	STA Temp_0C
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_27_BB61
 	LDA Temp_0C
 	SEC
@@ -1440,7 +1440,7 @@ loc_27_BCA7:
 	LDA $7C0D,X
 	CMP #$02
 	BEQ loc_27_BCA0
-	LDA $06CC
+	LDA Gravity_Inverted
 	ASL A
 	TAY
 	LDA $7C0F,X
@@ -1512,7 +1512,7 @@ loc_27_BCDF:
 	CLC
 	ADC Temp_04
 	TAY
-	LDA $06CC
+	LDA Gravity_Inverted
 	BNE loc_27_BD53
 	LDA (Objects_Var2+5),Y
 	AND #$0F
@@ -1811,7 +1811,7 @@ loc_27_BF83:
 	ASL A
 	ROL A
 	AND #$01
-	EOR $06CC
+	EOR Gravity_Inverted
 	TAY
 	LDA $7C13,X
 	CMP dat_27_BF12,Y

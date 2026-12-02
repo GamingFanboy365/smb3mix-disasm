@@ -295,7 +295,7 @@ loc_08_A289:
 	LDA $07AF
 	CMP #$03
 	BPL loc_08_A2C7
-	LDA $06CC
+	LDA Gravity_Inverted
 	BNE loc_08_A2CD
 	LDA $0537
 	BNE loc_08_A2CA
@@ -836,7 +836,7 @@ loc_08_A70D:
 loc_08_A722:
 	LDA Level_IsVertical
 	BNE loc_08_A73E
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_08_A73E
 	LDA Player_YVel
 	BPL loc_08_A73E
@@ -2325,7 +2325,7 @@ loc_08_B229:
 	BNE loc_08_B236
 	LDY #$06
 loc_08_B236:
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_08_B240
 	TYA
 	CLC
@@ -2484,7 +2484,7 @@ loc_08_B32C:
 	STA Player_YHi
 	BPL loc_08_B365
 loc_08_B34A:
-	LDA $06CC
+	LDA Gravity_Inverted
 	BNE loc_08_B376
 	LDA Player_Y
 	AND #$0F
@@ -2996,7 +2996,7 @@ loc_08_B75D:
 	LDA #$16
 	STA ExtraObj_ID,Y
 	LDA #$20
-	STA $06A4,Y
+	STA ExtraObj_Var1,Y
 loc_08_B767:
 	LDA Temp_0D
 	AND #$F0
@@ -3084,7 +3084,7 @@ sub_08_B7F3:
 	BNE loc_08_B802
 	LDY #$02
 loc_08_B802:
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_08_B80B
 	INY
 	INY
@@ -3146,7 +3146,7 @@ loc_08_B85B:
 	CPY #$E0
 	BCS loc_08_B87F
 	LDA $0605
-	STA $0677,X
+	STA Objects_Var6,X
 loc_08_B87F:
 	RTS
 loc_08_B880:
@@ -3163,7 +3163,7 @@ loc_08_B887:
 	BEQ loc_08_B894
 	LDY #$06
 loc_08_B894:
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_08_B89E
 	TYA
 	CLC
@@ -3193,7 +3193,7 @@ loc_08_B8AD:
 	CMP #$04
 	BEQ loc_08_B880
 	PHA
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_08_B8D0
 	PLA
 	CMP #$07
@@ -3216,7 +3216,7 @@ loc_08_B8E2:
 	INX
 	LDA $060A,X
 	PHA
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_08_B8F8
 	PLA
 	CMP #$08
@@ -3237,7 +3237,7 @@ loc_08_B901:
 	BEQ loc_08_B90D
 	DEX
 loc_08_B90D:
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_08_B92B
 	LDA Player_Y
 	SEC
@@ -3268,7 +3268,7 @@ loc_08_B93D:
 loc_08_B942:
 	JMP loc_08_B9A0
 loc_08_B945:
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_08_B954
 	LDA Player_Y
 	AND #$0F
@@ -3283,7 +3283,7 @@ loc_08_B954:
 loc_08_B95C:
 	INY
 loc_08_B95D:
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_08_B979
 	LDA Player_Y
 	AND #$F0
@@ -3312,7 +3312,7 @@ loc_08_B98A:
 	CLC
 	ADC #$20
 loc_08_B994:
-	LDY $06CC
+	LDY Gravity_Inverted
 	BEQ loc_08_B99C
 	CLC
 	ADC #$10
@@ -3364,7 +3364,7 @@ loc_08_B9E5:
 	LDX #$00
 	LDY $060A
 	LDA dat_08_B0FD,Y
-	EOR $06CC
+	EOR Gravity_Inverted
 	BMI loc_08_B9F5
 	BEQ loc_08_B9F5
 	INX
@@ -3404,7 +3404,7 @@ loc_08_BA22:
 	BNE loc_08_BA52
 	LDX #$04
 	LDY #$40
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_08_BA3B
 	TYA
 	CLC
@@ -3434,7 +3434,7 @@ loc_08_BA53:
 	BEQ loc_08_BA5F
 	DEX
 loc_08_BA5F:
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_08_BA7B
 	LDA (Objects_Var2+5),Y
 	AND #$0F
@@ -3481,7 +3481,7 @@ loc_08_BAA6:
 	LDY $057B
 	BNE loc_08_BAC2
 loc_08_BAB2:
-	LDA $06CC
+	LDA Gravity_Inverted
 	BNE loc_08_BAC4
 	PLA
 	CLC
@@ -3526,7 +3526,7 @@ loc_08_BAEF:
 	LDA Player_YVel
 	CMP #$E4
 	BMI loc_08_BB0A
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_08_BB0B
 	LDA Temp_0D
 	ASL A
@@ -3549,7 +3549,7 @@ loc_08_BB14:
 	STA Player_InAir
 	STA Player_YVel
 	STA $05D4
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_08_BB2D
 	LDA (Objects_Var2+5),Y
 	LSR A
@@ -3839,7 +3839,7 @@ loc_08_BD28:
 	SBC $0601,X
 	CMP #$02
 	BCS loc_08_BD42
-	EOR $06CC
+	EOR Gravity_Inverted
 	TAX
 	LDA dat_08_BC11,X
 	STA $055F
@@ -4120,7 +4120,7 @@ loc_08_BF16:
 	LDX #$12
 	LDA $0567
 	BNE sub_08_BED1
-	LDA $06CC
+	LDA Gravity_Inverted
 	BNE loc_08_BEC8
 	BEQ sub_08_BED1
 	.res 220, $FF

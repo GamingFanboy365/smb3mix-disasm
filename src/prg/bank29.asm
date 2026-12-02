@@ -476,7 +476,7 @@ loc_29_C467:
 	STA Sprite_RAM+11,X
 	STA Sprite_RAM+23,X
 loc_29_C4EF:
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_29_C527
 	LDA Player_ScreenY
 	STA Sprite_RAM,X
@@ -685,7 +685,7 @@ loc_29_C67E:
 	BNE loc_29_C697
 	INC $0568
 loc_29_C697:
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_29_C6AA
 	LDA Player_YHi
 	CMP #$01
@@ -1239,7 +1239,7 @@ loc_29_CA91:
 	CLC
 	ADC #$01
 loc_29_CA9C:
-	EOR $06CC
+	EOR Gravity_Inverted
 	CLC
 	ADC #$01
 	STA $0373
@@ -1394,7 +1394,7 @@ loc_29_CBA9:
 	STA Player_X
 loc_29_CBB8:
 	LDA dat_29_CAE5,Y
-	EOR $06CC
+	EOR Gravity_Inverted
 	CLC
 	ADC #$01
 	STA $0373
@@ -1420,7 +1420,7 @@ loc_29_CBE2:
 	BNE loc_29_CC06
 	BEQ loc_29_CBFB
 loc_29_CBE9:
-	LDA $06CC
+	LDA Gravity_Inverted
 	BNE loc_29_CBE2
 	LDA $0537
 	BNE loc_29_CBFB
@@ -1573,7 +1573,7 @@ dat_29_CD18:
 dat_29_CD27:
 	.byte $60, $68, $70, $78, $80, $88, $90, $60, $68, $70, $78, $80, $88, $90, $98
 sub_29_CD36:
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_29_CD42
 	LDA $0537
 	BNE loc_29_CD5C
@@ -1679,7 +1679,7 @@ sub_29_CDCF:
 	RTS
 sub_29_CDF1:
 	LDA $0567
-	EOR $06CC
+	EOR Gravity_Inverted
 	JMP loc_29_CDFD
 sub_29_CDFA:
 	LDA $0567

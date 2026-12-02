@@ -2315,13 +2315,13 @@ loc_63_FED0:
 	ORA Temp_00
 	STA Pad_PressedNow
 loc_63_FF1C:
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_63_FF2F
 	LDA Pad_PressedNow
-	JSR ReadControllers_Sub1
+	JSR Pad_SwapUpDown
 	STA Pad_PressedNow
 	LDA Pad_HeldNow
-	JSR ReadControllers_Sub1
+	JSR Pad_SwapUpDown
 	STA Pad_HeldNow
 loc_63_FF2F:
 	RTS

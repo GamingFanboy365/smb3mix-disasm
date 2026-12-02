@@ -283,7 +283,7 @@ sub_00_C51B:
 	STA Objects_YHi,X
 	JMP loc_00_C548
 loc_00_C539:
-	LDA $06CD,X
+	LDA Objects_Inverted,X
 	BNE loc_00_C54D
 	LDA Objects_Y,X
 	AND #$F0
@@ -324,7 +324,7 @@ loc_00_C571:
 	STA Objects_Collision,X
 	STA $0690
 	STA $07A6
-	LDA $06CD,X
+	LDA Objects_Inverted,X
 	BEQ loc_00_C58A
 	LDA #$0F
 	STA $0690
@@ -421,7 +421,7 @@ loc_00_C616:
 	CLC
 	ADC Temp_0F
 	TAY
-	LDA $06CD,X
+	LDA Objects_Inverted,X
 	BEQ loc_00_C648
 	LDA (Objects_Var2+5),Y
 	LSR A
@@ -487,7 +487,7 @@ loc_00_C697:
 loc_00_C69B:
 	LDA $0581
 	BNE loc_00_C6AD
-	LDA $06CD,X
+	LDA Objects_Inverted,X
 	BNE loc_00_C6E4
 	LDA Objects_Y,X
 	AND #$0F
@@ -503,7 +503,7 @@ loc_00_C6B4:
 	LDA $0559
 	BEQ loc_00_C6E3
 	LDY #$00
-	LDA $06CD,X
+	LDA Objects_Inverted,X
 	BEQ loc_00_C6C9
 	LDA $07A7,X
 	JSR Math_Negate
@@ -542,7 +542,7 @@ loc_00_C6F5:
 	BEQ loc_00_C717
 	CMP #$04
 	BEQ loc_00_C717
-	LDY $06CD,X
+	LDY Objects_Inverted,X
 	BNE loc_00_C718
 	LDA Objects_Y,X
 	AND #$F0
@@ -766,7 +766,7 @@ loc_00_C86D:
 	STA $04A2
 	JMP loc_00_C8B6
 loc_00_C890:
-	LDA $06CD,X
+	LDA Objects_Inverted,X
 	BEQ loc_00_C89E
 	LDA Objects_Y,X
 	CLC
@@ -874,7 +874,7 @@ loc_00_C93F:
 	LDA $04A5
 	JMP loc_00_C992
 loc_00_C95A:
-	LDA $06CD,X
+	LDA Objects_Inverted,X
 	BEQ loc_00_C968
 	LDA Objects_Y,X
 	CLC
@@ -1790,7 +1790,7 @@ loc_00_D048:
 	BNE loc_00_D064
 	INY
 loc_00_D064:
-	LDA $06CC
+	LDA Gravity_Inverted
 	BEQ loc_00_D06C
 	INY
 	INY
@@ -1813,10 +1813,10 @@ loc_00_D07B:
 	STA Objects_XVel,X
 	LDA Player_YVel
 	STA Objects_YVel,X
-	LDA $06CC
-	CMP $06CD,X
+	LDA Gravity_Inverted
+	CMP Objects_Inverted,X
 	BEQ loc_00_D09B
-	STA $06CD,X
+	STA Objects_Inverted,X
 	LDA Objects_SpriteAttr,X
 	EOR #$80
 	STA Objects_SpriteAttr,X
@@ -2217,8 +2217,8 @@ loc_00_D381:
 	AND #$04
 	BNE loc_00_D37E
 sub_00_D387:
-	LDA $06CD,X
-	EOR $06CC
+	LDA Objects_Inverted,X
+	EOR Gravity_Inverted
 	BNE loc_00_D37E
 	LDY #$11
 	LDA Objects_ID,X
@@ -2232,7 +2232,7 @@ sub_00_D387:
 	LDY #$08
 loc_00_D3A5:
 	STY Temp_01
-	LDA $06CD,X
+	LDA Objects_Inverted,X
 	BNE loc_00_D3EE
 	LDA Objects_Y,X
 	SEC
@@ -2398,7 +2398,7 @@ loc_00_D4E6:
 	STA Objects_State,X
 	LDA #$FF
 	STA Objects_Timer4,X
-	LDA $06CD,X
+	LDA Objects_Inverted,X
 	BEQ loc_00_D4FD
 	LDA Objects_SpriteAttr,X
 	ORA #$80
@@ -2485,7 +2485,7 @@ sub_00_D592:
 	LDY Object_GroupIndex
 	LDA ObjGroup_Attr1,Y
 	AND #$03
-	STA $0460,X
+	STA Objects_SpriteAttr2,X
 	RTS
 dat_00_D59E:
 	.byte $40, $B0
@@ -2553,7 +2553,7 @@ Object_Delete:
 	CMP #$59
 	BNE loc_00_D616
 loc_00_D60E:
-	LDY $076A,X
+	LDY Objects_Var7,X
 	LDA #$00
 	STA $0691,Y
 loc_00_D616:
@@ -2597,8 +2597,8 @@ loc_00_D654:
 	.byte $10, $00, $F0, $E0
 Object_ClearVars:
 	LDA #$00
-	STA $066F,X
-	STA $0677,X
+	STA Objects_Var5,X
+	STA Objects_Var6,X
 	STA Objects_ScreenX,X
 	STA Objects_Timer,X
 	STA Objects_Timer2,X
@@ -2607,7 +2607,7 @@ Object_ClearVars:
 	STA Objects_SpriteAttr,X
 	STA Objects_Frame,X
 	STA $0762,X
-	STA $06CD,X
+	STA Objects_Inverted,X
 	STA Objects_TimerHold,X
 	STA $0468,X
 	STA $06E2,X
@@ -2629,8 +2629,8 @@ loc_00_D6A1:
 	STA Objects_Timer4,X
 	STA $07A7,X
 	STA Objects_Var3,X
-	STA $076A,X
-	STA $076F,X
+	STA Objects_Var7,X
+	STA Objects_Var7+5,X
 	STA $0774,X
 	STA $0470,X
 	STA $7C23,X
@@ -2748,7 +2748,7 @@ loc_00_D76E:
 	AND #$03
 	BPL loc_00_D78D
 loc_00_D78A:
-	LDA $0460,X
+	LDA Objects_SpriteAttr2,X
 loc_00_D78D:
 	STA Temp_03
 	LDA Objects_OffscreenV,X
@@ -3143,7 +3143,7 @@ loc_00_DA2C:
 	BNE loc_00_DA56
 	LDA #$01
 loc_00_DA56:
-	LDY $06CC
+	LDY Gravity_Inverted
 	BEQ loc_00_DA5E
 	CLC
 	ADC #$02
@@ -3369,7 +3369,7 @@ sub_00_DBCB:
 loc_00_DC05:
 	TAY
 	DEY
-	LDA $076A,Y
+	LDA Objects_Var7,Y
 	BMI loc_00_DC11
 	CMP Object_Slot
 	BNE loc_00_DC11

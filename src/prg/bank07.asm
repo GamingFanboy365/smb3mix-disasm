@@ -18,7 +18,7 @@ sub_07_A01D:
 	BEQ loc_07_A029
 	JMP loc_07_A124
 loc_07_A029:
-	LDY $06CC
+	LDY Gravity_Inverted
 	LDA Player_Y
 	CLC
 	ADC dat_07_A01B,Y
@@ -130,7 +130,7 @@ loc_07_A0D0:
 	LDA #$20
 	STA Objects_Var1,X
 	LDA #$03
-	STA $0460,X
+	STA Objects_SpriteAttr2,X
 	LDA #$02
 	STA $055A
 	LDA Temp_02
@@ -472,7 +472,7 @@ loc_07_A393:
 	PHA
 	ASL A
 	CLC
-	ADC $06CC
+	ADC Gravity_Inverted
 	TAY
 	LDA Player_Y
 	CLC
@@ -1609,7 +1609,7 @@ loc_07_AC44:
 	LDA #$80
 	STA Objects_Timer4,X
 	INC Objects_Var4,X
-	INC $066F,X
+	INC Objects_Var5,X
 	LDY Object_Slot
 	LDA $79C0,Y
 	SEC
@@ -1647,7 +1647,7 @@ loc_07_AC8C:
 	STA Objects_XHi,X
 sub_07_AC99:
 	LDA #$03
-	STA $0460,X
+	STA Objects_SpriteAttr2,X
 	LDX Object_Slot
 	JMP sub_07_AE48
 dat_07_ACA3:
@@ -1693,9 +1693,9 @@ loc_07_ACD9:
 	LDA dat_07_AD0F,Y
 	STA Objects_ID,X
 	LDA dat_07_AD10,Y
-	STA $0460,X
+	STA Objects_SpriteAttr2,X
 	LDA #$28
-	STA $066F,X
+	STA Objects_Var5,X
 	LDA #$FF
 	STA Objects_OffscreenH,X
 loc_07_AD0C:
@@ -1817,7 +1817,7 @@ loc_07_AE2E:
 	ADC Temp_02
 	STA Objects_Var3+5,Y
 	LDA #$00
-	STA $06A4,Y
+	STA ExtraObj_Var1,Y
 	JMP sub_07_AE48
 loc_07_AE47:
 	RTS
@@ -1902,7 +1902,7 @@ loc_07_AE93:
 loc_07_AEE4:
 	STA Objects_ID,X
 	LDA #$03
-	STA $0460,X
+	STA Objects_SpriteAttr2,X
 	LDA $79C0,Y
 	SEC
 	SBC #$01

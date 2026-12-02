@@ -3420,7 +3420,8 @@ loc_62_9E5F:
 	DEX
 	BPL loc_62_9E5F
 	JMP loc_63_FA22
-ReadControllers_Sub1:
+; Swaps Up and Down in A (pad bits), for inverted gravity.
+Pad_SwapUpDown:
 	PHA
 	PHA
 	AND #$08
