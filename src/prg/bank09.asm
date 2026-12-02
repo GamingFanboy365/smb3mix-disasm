@@ -3456,7 +3456,7 @@ loc_09_BD1F:
 	LDA $0601
 	CMP #$DA
 	BNE loc_09_BD30
-	JSR sub_00_DC58
+	JSR Player_Die
 loc_09_BD30:
 	LDA $79A4
 	BNE loc_09_BD7C
@@ -3548,7 +3548,7 @@ loc_09_BD96:
 	CMP #$02
 	BCS loc_09_BDE6
 loc_09_BDE3:
-	JSR sub_00_DBCB
+	JSR Player_Hurt
 loc_09_BDE6:
 	LDA #$81
 	STA $05DC

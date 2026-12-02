@@ -325,9 +325,9 @@ sub_29_C36D:
 	LDA Player_YHi
 	SBC $0535
 	STA $0537
-	LDA $0540
+	LDA Player_HurtTimer
 	BEQ loc_29_C3B1
-	DEC $0540
+	DEC Player_HurtTimer
 	AND #$02
 	BEQ loc_29_C3B1
 	JMP loc_29_C5BC

@@ -191,7 +191,7 @@ loc_03_A2F4:
 	LDA Objects_Var2,X
 	BNE loc_03_A319
 	JSR sub_03_A9C3
-	JSR sub_00_DA26
+	JSR Object_HitTestPlayer1
 	BCC loc_03_A311
 	LDA #$02
 	STA Sound_RequestSFX
@@ -296,7 +296,7 @@ loc_03_A3C0:
 loc_03_A3C1:
 	LDA Objects_Frozen
 	BNE loc_03_A40F
-	JSR sub_00_D329
+	JSR Object_PlayerContact
 	LDA Objects_YVel,X
 	EOR #$80
 	AND #$80
@@ -399,8 +399,8 @@ loc_03_A479:
 	ADC Objects_YVel,X
 	STA Objects_YVel,X
 loc_03_A480:
-	JSR sub_00_C55A
-	JSR sub_00_D2DC
+	JSR Object_DetectCollisions
+	JSR Object_PlayerInteract
 	LDA Objects_Collision,X
 	AND #$08
 	BEQ loc_03_A490
@@ -417,7 +417,7 @@ loc_03_A490:
 	ORA #$08
 	STA Sound_RequestSFX
 loc_03_A4A4:
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 	LDA #$00
 	STA Objects_XVel,X
 loc_03_A4AB:
@@ -559,7 +559,7 @@ Obj_68_Main:
 	JSR Obj_68_Sub1
 	LDA Objects_Frozen
 	BNE loc_03_A627
-	JSR sub_00_D2DC
+	JSR Object_PlayerInteract
 	LDA Objects_ID,X
 	CMP #$70
 	BNE loc_03_A5D2
@@ -576,7 +576,7 @@ loc_03_A5DB:
 	JSR Object_MoveX
 	LDA #$FF
 	STA Objects_YVel,X
-	JSR sub_00_C55A
+	JSR Object_DetectCollisions
 	LDA Objects_Collision,X
 	AND #$08
 	BNE loc_03_A602
@@ -653,7 +653,7 @@ loc_03_A66C:
 	BNE loc_03_A690
 	LDA Objects_Var4,X
 	BNE loc_03_A6A9
-	JSR sub_00_DA26
+	JSR Object_HitTestPlayer1
 	LDA $0788,X
 	BNE loc_03_A691
 	LDA $055A
@@ -689,7 +689,7 @@ loc_03_A6A9:
 	LDA #$01
 	STA Sound_RequestSFX3
 loc_03_A6C1:
-	JSR sub_00_DA26
+	JSR Object_HitTestPlayer1
 	BCC loc_03_A6DB
 Obj_54_Sub1:
 	LDA Player_YVel
@@ -777,7 +777,7 @@ loc_03_A749:
 loc_03_A75C:
 	TYA
 	STA Objects_Frame,X
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 	LDA Objects_Var4,X
 	BEQ loc_03_A77A
 	INC Objects_Var3,X
@@ -793,7 +793,7 @@ loc_03_A77A:
 	BEQ loc_03_A783
 	JSR Object_TurnAround
 loc_03_A783:
-	JSR sub_00_D2DC
+	JSR Object_PlayerInteract
 	BCC loc_03_A7A8
 	LDA $0788,X
 	BEQ loc_03_A7A8
@@ -859,7 +859,7 @@ loc_03_A801:
 	STA Objects_XVel,X
 	LDA Objects_YVel,X
 	PHA
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 	PLA
 	BMI loc_03_A816
 	LSR A
@@ -877,7 +877,7 @@ loc_03_A816:
 	ASL A
 	ROR Objects_XVel,X
 loc_03_A826:
-	JSR sub_00_DA26
+	JSR Object_HitTestPlayer1
 	BCC loc_03_A83A
 	LDA Objects_Timer2,X
 	BNE loc_03_A83A
@@ -1067,7 +1067,7 @@ loc_03_A999:
 	BNE loc_03_A9C0
 	LDA Objects_YVel,X
 	BMI loc_03_A9C0
-	JSR sub_00_DA26
+	JSR Object_HitTestPlayer1
 	BCC loc_03_A9C0
 	INC Objects_Var1,X
 	LDA #$1E
@@ -1089,7 +1089,7 @@ sub_03_A9C3:
 	JSR sub_00_C4DC
 	LDA Objects_YVel,X
 	PHA
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 	PLA
 	LSR A
 	LSR A
@@ -1327,7 +1327,7 @@ Obj_4B_Sub3:
 	LDA Objects_Collision,X
 	AND #$04
 	BEQ loc_03_AB9B
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 loc_03_AB9B:
 	LDA Objects_Collision,X
 	AND #$08
@@ -1573,7 +1573,7 @@ loc_03_ADA9:
 	RTS
 Obj_4B_Sub7:
 	LDA Objects_OffscreenH,X
-	STA $7C1B
+	STA Object_LastCollision
 	LDA Objects_Y,X
 	PHA
 	LDA Objects_Var4,X
@@ -1606,14 +1606,14 @@ loc_03_ADBC:
 	STA Temp_00
 	LDA Objects_Frame,X
 	TAX
-	LDA $7C1B
+	LDA Object_LastCollision
 	BMI loc_03_ADFB
 	LDA Temp_00
 	CLC
 	ADC Obj_4B_Data14,X
 	STA Sprite_RAM+16,Y
 loc_03_ADFB:
-	LDA $7C1B
+	LDA Object_LastCollision
 	AND #$10
 	BNE loc_03_AE0B
 	LDA Temp_00
@@ -1641,7 +1641,7 @@ Obj_4B_Sub8:
 	LDA Objects_Var1,X
 	CMP #$05
 	BCS loc_03_AE81
-	JSR sub_00_D2DC
+	JSR Object_PlayerInteract
 	LDA $0788,X
 	BEQ loc_03_AE81
 	LDA Objects_Frame,X
@@ -1772,7 +1772,7 @@ Obj_56_Init:
 Obj_56_Main:
 	JSR Object_DeleteIfOffscreen
 	JSR Obj_56_Sub1
-	JSR sub_00_D329
+	JSR Object_PlayerContact
 	LDA Objects_Frozen
 	BNE loc_03_AF8F
 	INC Objects_Var3,X
@@ -1892,7 +1892,7 @@ Obj_67_Main:
 	JSR Object_DeleteIfOffscreen
 	LDA Objects_Frozen
 	BNE loc_03_B05C
-	JSR sub_00_D329
+	JSR Object_PlayerContact
 	LDA Objects_OffscreenH,X
 	AND #$E0
 	CMP #$E0
@@ -2133,7 +2133,7 @@ Obj_64_Main:
 	LDA Objects_Frozen
 	BNE loc_03_B223
 	JSR Object_MoveXY
-	JSR sub_00_D329
+	JSR Object_PlayerContact
 	LDA $0694,X
 	BEQ loc_03_B21A
 	JSR Object_PlayerDistX
@@ -2176,7 +2176,7 @@ Obj_61_Main:
 	BEQ loc_03_B24A
 	JMP Object_DrawMirrored
 loc_03_B24A:
-	JSR sub_00_D329
+	JSR Object_PlayerContact
 	JMP loc_03_B25A
 loc_03_B250:
 	JSR sub_03_B7C6
@@ -2230,7 +2230,7 @@ loc_03_B2A4:
 	LDA #$00
 loc_03_B2AC:
 	STA Objects_XVel,X
-	JSR sub_00_C55A
+	JSR Object_DetectCollisions
 	LDA Objects_Collision,X
 	AND #$03
 	BNE loc_03_B2BA
@@ -2863,7 +2863,7 @@ loc_03_B71A:
 	ORA $0579
 	ORA $057D
 	BNE loc_03_B728
-	JSR sub_00_DBCB
+	JSR Player_Hurt
 loc_03_B728:
 	RTS
 Obj_49_Data1:
@@ -2920,7 +2920,7 @@ loc_03_B784:
 	BNE loc_03_B7C0
 	LDA #$15
 	STA Objects_Timer,X
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 	LDA Random_Bytes+1,X
 	AND #$01
 	TAY
@@ -2973,9 +2973,9 @@ loc_03_B7F7:
 	LDA Objects_ID,X
 	CMP #$59
 	BNE loc_03_B801
-	JMP sub_00_D2DC
+	JMP Object_PlayerInteract
 loc_03_B801:
-	JMP sub_00_D329
+	JMP Object_PlayerContact
 loc_03_B804:
 	LDA Objects_Timer2,X
 	BNE loc_03_B811
@@ -3055,7 +3055,7 @@ loc_03_B8B1:
 loc_03_B8CB:
 	SEC
 	SBC #$01
-	JSR sub_00_D969
+	JSR Object_PickSpriteOffset
 	TYA
 	CLC
 	ADC #$10
@@ -3108,7 +3108,7 @@ Obj_51_Sub1:
 	RTS
 Obj_51_Sub2:
 	JSR Object_CalcScreenPos
-	JSR sub_00_D329
+	JSR Object_PlayerContact
 	LDA Frame_Counter
 	LSR A
 	LSR A
@@ -3173,7 +3173,7 @@ loc_03_B9A3:
 	LDA Objects_Frozen
 	BNE loc_03_B996
 	JSR Object_DeleteIfOffscreen
-	JSR sub_00_D329
+	JSR Object_PlayerContact
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
 dat_03_B9B5:
@@ -3202,11 +3202,11 @@ loc_03_B9D3:
 	ADC #$04
 	STA Objects_YVel,X
 loc_03_B9E0:
-	JSR sub_00_C55A
+	JSR Object_DetectCollisions
 	LDA Objects_Collision,X
 	AND #$04
 	BEQ loc_03_BA00
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 	LDA #$18
 	STA $7C20
 	LDA Sound_RequestSFX
@@ -3283,7 +3283,7 @@ Obj_5B_Main:
 	LDA Objects_Frozen
 	BNE loc_03_BAB7
 	JSR sub_00_D5B2
-	JSR sub_00_D329
+	JSR Object_PlayerContact
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
 dat_03_BA85:
@@ -3372,7 +3372,7 @@ Obj_5D_Main:
 	LDA Objects_Frozen
 	BNE loc_03_BB5D
 	JSR sub_00_D5B2
-	JSR sub_00_D329
+	JSR Object_PlayerContact
 	LDA Objects_Var1,X
 	AND #$03
 	JSR JumpTable_Dispatch
@@ -3519,7 +3519,7 @@ loc_03_BC43:
 	LDA Objects_Collision,X
 	AND #$04
 	BEQ loc_03_BC4C
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 loc_03_BC4C:
 	LDA a:Objects_Var2,X
 	AND #$F0

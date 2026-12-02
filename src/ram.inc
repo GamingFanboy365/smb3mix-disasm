@@ -87,6 +87,7 @@ Objects_Timer           = $0508
 Objects_Timer2          = $0510
 Objects_TimerHold       = $0518
 Camera_Y                = $0536
+Player_HurtTimer        = $0540
 Objects_FlickerCycle    = $0554
 Player_SpriteOffset     = $0584
 Objects_SpriteOffset    = $0585
@@ -107,6 +108,7 @@ Objects_Var5            = $066F
 Objects_Var6            = $0677
 Objects_Timer4          = $0686
 Objects_Timer3          = $068B
+Object_FloorOffset      = $0690
 ExtraObj_SpawnIndex     = $069C
 ExtraObj_Var1           = $06A4
 Gravity_Inverted        = $06CC
@@ -136,6 +138,7 @@ Music_SegFirst          = $7A0C
 Music_SegEnd            = $7A0D
 Music_SegLoop           = $7A0E
 Level_SpawnState        = $7A3C
+Object_LastCollision    = $7C1B
 Player_Cards            = $7C36
 
 ; RAM names used in one bank only (the same addresses mean other things elsewhere)

@@ -84,26 +84,26 @@ ObjGroup2_AttrWords:
 	.word Object_DoNothing
 	.word Object_DoNothing
 	.word Object_DoNothing
-	.word sub_00_DBCB
+	.word Player_Hurt
 	.word Object_DoNothing
 	.word loc_02_AA28
 	.word Object_DoNothing
 	.word Object_DoNothing
-	.word sub_00_DBCB
-	.word sub_00_DBCB
+	.word Player_Hurt
+	.word Player_Hurt
 	.word Object_DoNothing
 	.word Object_DoNothing
-	.word sub_00_DBCB
+	.word Player_Hurt
 	.word Object_DoNothing
 	.word Object_DoNothing
 	.word Object_DoNothing
 	.word Object_DoNothing
 	.word Object_DoNothing
-	.word sub_00_DBCB
+	.word Player_Hurt
 	.word Object_DoNothing
-	.word sub_00_DBCB
+	.word Player_Hurt
 	.word Object_DoNothing
-	.word sub_00_DBCB
+	.word Player_Hurt
 	.word Object_DoNothing
 	.word loc_02_B72B
 	.word Object_DoNothing
@@ -111,8 +111,8 @@ ObjGroup2_AttrWords:
 	.word Object_DoNothing
 	.word Object_DoNothing
 	.word Object_DoNothing
-	.word sub_00_DBCB
-	.word sub_00_DBCB
+	.word Player_Hurt
+	.word Player_Hurt
 	.word Object_DoNothing
 ObjGroup2_Attr1:
 	.byte $51, $00, $53, $53, $53, $12, $16, $16, $51, $25, $32, $11, $01, $25, $11, $12
@@ -407,7 +407,7 @@ Obj_47_Sub1:
 	PLA
 	STA Temp_01
 	JSR Obj_47_Sub2
-	JSR sub_00_D904
+	JSR Object_FindFreeSlotRandom
 	JSR Obj_47_Sub2
 	LDX Object_Slot
 loc_02_A494:
@@ -633,7 +633,7 @@ loc_02_A628:
 	INC Objects_YVel,X
 	INC Objects_YVel,X
 	INC Objects_YVel,X
-	JSR sub_00_C55A
+	JSR Object_DetectCollisions
 	LDA Objects_Collision,X
 	AND #$03
 	BNE loc_02_A63D
@@ -667,7 +667,7 @@ loc_02_A668:
 	TYA
 	STA Objects_Frame,X
 	JSR Object_DeleteIfOffscreen
-	JSR sub_00_DA2A
+	JSR Object_HitTestPlayer
 loc_02_A672:
 	LSR Objects_Frame,X
 	LDA Frame_Counter
@@ -799,7 +799,7 @@ loc_02_A75A:
 	LDA #$01
 loc_02_A762:
 	STA Objects_Frame,X
-	JSR sub_00_DA2A
+	JSR Object_HitTestPlayer
 	JSR sub_00_D738
 sub_02_A76B:
 	JSR Object_DeleteIfOffscreen
@@ -822,7 +822,7 @@ Obj_31_Main:
 	LDA Objects_State,X
 	CMP #$02
 	BNE loc_02_A7DD
-	JSR sub_00_DA2A
+	JSR Object_HitTestPlayer
 	JSR Obj_31_Sub1
 	JSR sub_00_D82E
 	LDA a:Objects_Collision,X
@@ -859,7 +859,7 @@ loc_02_A7A3:
 	LDA Obj_31_Data2,Y
 	STA a:Objects_XVel,X
 loc_02_A7DA:
-	JSR sub_00_D329
+	JSR Object_PlayerContact
 loc_02_A7DD:
 	JSR Object_CalcOffscreenH
 	JSR Object_CalcOffscreenV
@@ -946,7 +946,7 @@ Obj_31_Sub1:
 	TAY
 	AND #$04
 	BEQ loc_02_A894
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 loc_02_A894:
 	TYA
 	AND #$08
@@ -1027,7 +1027,7 @@ loc_02_A912:
 	STA Objects_YVel,X
 	JSR Object_MoveYCapped
 loc_02_A917:
-	JSR sub_00_C55A
+	JSR Object_DetectCollisions
 	LDA Objects_Collision,X
 	AND #$0C
 	BEQ loc_02_A926
@@ -1177,7 +1177,7 @@ loc_02_AA1B:
 	BNE loc_02_AA52
 	JSR Object_MoveX
 	JSR Object_MoveYCapped
-	JMP sub_00_DA2A
+	JMP Object_HitTestPlayer
 loc_02_AA28:
 	LDA Temp_0B
 	LSR A
@@ -1243,7 +1243,7 @@ sub_02_AA8C:
 	LDA Objects_Collision,X
 	AND #$04
 	BEQ loc_02_AA73
-	JMP sub_00_C51B
+	JMP Object_LandOnFloor
 dat_02_AA95:
 	.byte $F0, $10
 dat_02_AA97:
@@ -1396,7 +1396,7 @@ loc_02_AB94:
 	INC Objects_YVel,X
 	RTS
 loc_02_ABA6:
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 	LDA Objects_Y,X
 	SEC
 	SBC #$01
@@ -1630,7 +1630,7 @@ loc_02_ADBA:
 	STA Objects_XVel,X
 loc_02_ADC7:
 	JSR sub_02_AA74
-	JSR sub_00_D2DC
+	JSR Object_PlayerInteract
 	JSR Object_DeleteIfOffscreen
 loc_02_ADD0:
 	JSR Object_DrawPrepare
@@ -1836,7 +1836,7 @@ loc_02_AF4F:
 	CLC
 	ADC dat_02_AEC5,Y
 	STA Objects_Var1,X
-	JSR sub_00_DA2A
+	JSR Object_HitTestPlayer
 loc_02_AF62:
 	JSR Object_DeleteIfOffscreen
 loc_02_AF65:
@@ -1943,7 +1943,7 @@ loc_02_AFC8:
 	PHA
 	LDA #$29
 	STA Objects_ID,X
-	JSR sub_00_DA26
+	JSR Object_HitTestPlayer1
 	BCC loc_02_B03C
 	LDA $0541
 	BNE loc_02_B03C
@@ -1978,7 +1978,7 @@ Obj_2B_Main:
 	STA Objects_Frame,X
 	JSR Object_DeleteIfOffscreen
 	JSR sub_02_B0AE
-	JSR sub_00_D2DC
+	JSR Object_PlayerInteract
 	LDA Objects_State,X
 	CMP #$03
 	BNE loc_02_B0A8
@@ -2034,7 +2034,7 @@ loc_02_B0D0:
 	LDA Objects_Collision,X
 	AND #$04
 	BEQ loc_02_B0D9
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 loc_02_B0D9:
 	RTS
 Obj_42_Main:
@@ -2046,7 +2046,7 @@ Obj_42_Main:
 	STA Objects_Frame,X
 	JSR Object_DeleteIfOffscreen
 	JSR sub_02_B0AE
-	JSR sub_00_D2DC
+	JSR Object_PlayerInteract
 loc_02_B0ED:
 	JMP Object_Draw
 loc_02_B0F0:
@@ -2085,7 +2085,7 @@ loc_02_B127:
 	TYA
 	STA Objects_Frame,X
 	JSR sub_02_A76B
-	JSR sub_00_DA2A
+	JSR Object_HitTestPlayer
 	LDA Objects_Var2,X
 	BNE loc_02_B13B
 	LDA Temp_0D
@@ -2506,7 +2506,7 @@ loc_02_B59B:
 Obj_3D_Main:
 	JSR sub_02_AA74
 	JSR sub_02_A76B
-	JSR sub_00_DA2A
+	JSR Object_HitTestPlayer
 	JSR Object_OffsetFromPlayerX
 	STA Objects_SpriteAttr,X
 	LDA Frame_Counter
@@ -2579,7 +2579,7 @@ Obj_3F_Main:
 	JSR sub_02_AA74
 	JSR Object_DeleteIfOffscreen
 	JSR Obj_3F_Sub1
-	JSR sub_00_DA2A
+	JSR Object_HitTestPlayer
 	JSR Obj_3F_Sub2
 	LDA Objects_Var1,X
 	BNE loc_02_B686
@@ -2713,7 +2713,7 @@ loc_02_B72B:
 loc_02_B751:
 	RTS
 loc_02_B752:
-	JMP sub_00_DBCB
+	JMP Player_Hurt
 Obj_3F_Sub2:
 	TXA
 	CLC
@@ -2875,7 +2875,7 @@ loc_02_B86B:
 loc_02_B874:
 	JSR Object_MoveX
 	JSR Object_MoveYCapped
-	JSR sub_00_DA2A
+	JSR Object_HitTestPlayer
 	LDA Objects_Frame,X
 	BPL loc_02_B8D4
 	LDA Objects_ScreenY,X
@@ -3088,7 +3088,7 @@ loc_02_B9F9:
 	STA Objects_Frame,X
 	JSR Object_MoveX
 	JSR Object_MoveYCapped
-	JSR sub_00_D2DC
+	JSR Object_PlayerInteract
 	LDA Objects_Var2,X
 	BNE loc_02_BA6F
 	LDA Objects_ScreenY,X
@@ -3155,7 +3155,7 @@ loc_02_BA6F:
 loc_02_BA7F:
 	RTS
 sub_02_BA80:
-	JSR sub_00_DA26
+	JSR Object_HitTestPlayer1
 	BCC loc_02_BAC7
 	LDA Player_ScreenY
 	CLC
@@ -3338,7 +3338,7 @@ loc_02_BBC8:
 	STA $0544
 	JSR Obj_41_Sub4
 loc_02_BBD2:
-	JSR sub_00_DA2A
+	JSR Object_HitTestPlayer
 	JSR Object_DeleteIfOffscreen
 	JMP sub_02_BD6D
 loc_02_BBDB:
@@ -3352,7 +3352,7 @@ loc_02_BBDB:
 	LDA Objects_XHi,X
 	ADC #$00
 	STA Objects_XHi,X
-	JSR sub_00_C55A
+	JSR Object_DetectCollisions
 	LDA Objects_X,X
 	SEC
 	SBC #$08
@@ -3586,7 +3586,7 @@ loc_02_BDB5:
 	EOR #$80
 	STA Objects_SpriteAttr,X
 loc_02_BDBD:
-	JSR sub_00_D329
+	JSR Object_PlayerContact
 	RTS
 loc_02_BDC1:
 	INC $053C
@@ -3599,7 +3599,7 @@ loc_02_BDC1:
 loc_02_BDD2:
 	RTS
 Obj_32_Sub1:
-	JSR sub_00_DA26
+	JSR Object_HitTestPlayer1
 	BCC loc_02_BDEA
 	LDA Player_ScreenY
 	CLC

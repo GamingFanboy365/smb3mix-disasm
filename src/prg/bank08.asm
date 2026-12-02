@@ -306,7 +306,7 @@ loc_08_A289:
 loc_08_A2A9:
 	LDA #$00
 	STA Player_Power
-	JSR sub_00_DC58
+	JSR Player_Die
 	LDX Player_Current
 	LDA $0734,X
 	BNE loc_08_A2BE
@@ -341,7 +341,7 @@ loc_08_A2DC:
 	ORA $05CF
 	ORA $05D0
 	BNE loc_08_A30F
-	JSR sub_00_DC58
+	JSR Player_Die
 	LDA #$03
 	STA $F1
 	LDA #$FF
@@ -360,7 +360,7 @@ loc_08_A30F:
 	LDA Level_IsVertical
 	ORA $0547
 	BNE loc_08_A327
-	JSR sub_00_DC58
+	JSR Player_Die
 	LDA #$01
 	STA $F1
 	JMP loc_08_A302
@@ -2166,7 +2166,7 @@ dat_08_B0FD:
 	.byte $01, $01, $01, $01, $01
 sub_08_B112:
 	LDA #$00
-	STA $7C1B
+	STA Object_LastCollision
 	LDA Level_IsVertical
 	BEQ loc_08_B11F
 	JMP loc_08_B1C7
@@ -2185,7 +2185,7 @@ loc_08_B11F:
 	STA Temp_0D
 	LDA #$00
 	STA Temp_0C
-	STA $7C1B
+	STA Object_LastCollision
 	BEQ loc_08_B170
 loc_08_B140:
 	LDA $0537
@@ -2202,7 +2202,7 @@ loc_08_B140:
 	STA Temp_0D
 	LDA #$01
 	STA Temp_0C
-	STA $7C1B
+	STA Object_LastCollision
 	BNE loc_08_B170
 loc_08_B161:
 	LDA Player_YHi
@@ -2247,7 +2247,7 @@ loc_08_B198:
 	BNE loc_08_B1A9
 	JSR sub_00_C9AB
 loc_08_B1A9:
-	LDY $7C1B
+	LDY Object_LastCollision
 	BEQ loc_08_B1C4
 	LDY $799C
 	CPY #$04
@@ -2468,7 +2468,7 @@ loc_08_B309:
 	STA Player_InAir
 	JMP loc_08_B375
 loc_08_B32C:
-	LDA $7C1B
+	LDA Object_LastCollision
 	BEQ loc_08_B34A
 	LDA Player_Y
 	SEC
@@ -3866,7 +3866,7 @@ loc_08_BD5B:
 	LDA $0563
 	BEQ loc_08_BD68
 loc_08_BD65:
-	JMP sub_00_DBCB
+	JMP Player_Hurt
 loc_08_BD68:
 	LDX #$03
 loc_08_BD6A:
@@ -3890,7 +3890,7 @@ loc_08_BD84:
 	LDA $0563
 	BEQ loc_08_BD94
 loc_08_BD8E:
-	JMP sub_00_DBCB
+	JMP Player_Hurt
 loc_08_BD91:
 	DEX
 	BPL loc_08_BD6A

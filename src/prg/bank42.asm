@@ -11,9 +11,9 @@ sub_42_A000:
 	LDA #$29
 	JMP FarCall_MapA000
 sub_42_A00D:
-	LDA #<sub_00_D329
+	LDA #<Object_PlayerContact
 	STA FarCall_Target
-	LDA #>sub_00_D329
+	LDA #>Object_PlayerContact
 	STA FarCall_Target+1
 	LDA #$29
 	JMP FarCall_MapA000
@@ -383,7 +383,7 @@ loc_42_A2BC:
 	STA Objects_X,X
 loc_42_A2D8:
 	LDA #$01
-	JSR sub_00_D969
+	JSR Object_PickSpriteOffset
 	TYA
 	CLC
 	ADC #$10
@@ -508,7 +508,7 @@ Obj_E1_Sub8:
 	LDA Obj_E1_Data11,Y
 	STA Temp_01
 	LDA #$01
-	JSR sub_00_D969
+	JSR Object_PickSpriteOffset
 	TYA
 	CLC
 	ADC #$14
@@ -623,7 +623,7 @@ loc_42_A488:
 	LDA Objects_Collision,X
 	AND #$04
 	BEQ loc_42_A4B1
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 	LDA #$80
 	STA Objects_Var1,X
 loc_42_A4B1:
@@ -1361,7 +1361,7 @@ loc_42_AA6A:
 	STA Sound_RequestSFX6
 	LDA Player_Power
 	BEQ loc_42_AA7A
-	JSR sub_00_DBCB
+	JSR Player_Hurt
 loc_42_AA7A:
 	JMP loc_42_AA87
 loc_42_AA7D:
@@ -1460,7 +1460,7 @@ Obj_F0_Sub6:
 	LDA Objects_Var5,X
 	JSR Obj_F0_Sub7
 	TXA
-	JSR sub_00_D970
+	JSR Object_PickSpriteOffset2
 	STY Temp_0A
 	TYA
 	CLC
@@ -1485,7 +1485,7 @@ Obj_F0_Sub6:
 	ADC #$08
 	STA Temp_0A
 	LDA #$00
-	JSR sub_00_D969
+	JSR Object_PickSpriteOffset
 	TYA
 	CLC
 	ADC #$10
@@ -1512,13 +1512,13 @@ Obj_F0_Sub6:
 	LDA Objects_Var3,X
 	JSR Obj_F0_Sub7
 	LDA #$01
-	JSR sub_00_D969
+	JSR Object_PickSpriteOffset
 	TYA
 	CLC
 	ADC #$10
 	STA Temp_0A
 	LDA #$02
-	JSR sub_00_D969
+	JSR Object_PickSpriteOffset
 	TYA
 	CLC
 	ADC #$10
@@ -1794,7 +1794,7 @@ loc_42_ADA0:
 	LDA a:Objects_Collision,X
 	AND #$04
 	BEQ loc_42_ADAA
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 loc_42_ADAA:
 	LDA a:Objects_Collision,X
 	AND #$03
@@ -1806,9 +1806,9 @@ loc_42_ADB4:
 	BCS loc_42_AE22
 	LDA $0762,X
 	BNE loc_42_AE22
-	LDA #<sub_00_D2DC
+	LDA #<Object_PlayerInteract
 	STA FarCall_Target
-	LDA #>sub_00_D2DC
+	LDA #>Object_PlayerInteract
 	STA FarCall_Target+1
 	LDA #$29
 	JSR FarCall_MapA000
@@ -1900,7 +1900,7 @@ loc_42_AE58:
 	STA Temp_0B
 	JSR Obj_F2_Sub6
 	LDA #$00
-	JSR sub_00_D969
+	JSR Object_PickSpriteOffset
 	LDA #$80
 	STA Temp_02
 	LDA Objects_ScreenX,X
@@ -1916,7 +1916,7 @@ loc_42_AE58:
 	LDA Obj_F2_Data3,Y
 	STA Temp_00
 	LDA #$01
-	JSR sub_00_D969
+	JSR Object_PickSpriteOffset
 	LDA Objects_ScreenX,X
 	CLC
 	ADC #$08
@@ -2139,7 +2139,7 @@ loc_42_B03A:
 	EOR #$01
 	STA Objects_Var2,X
 loc_42_B051:
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 	LDA Objects_Frame,X
 	AND #$01
 	STA Objects_Frame,X
@@ -2359,7 +2359,7 @@ loc_42_B1E2:
 	STA Objects_XVel,X
 	STA Objects_YVel,X
 	STA Objects_Var7,X
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 loc_42_B1F9:
 	RTS
 Obj_E2_Sub6:
@@ -2660,7 +2660,7 @@ loc_42_B443:
 	DEC $7C23,X
 	LDA #$02
 	STA Objects_State,X
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 	JMP loc_42_B278
 loc_42_B456:
 	LDA #$01
@@ -2704,9 +2704,9 @@ loc_42_B49C:
 	JSR Obj_E1_Sub20
 	JSR Obj_E1_Sub19
 	JSR Obj_E1_Sub18
-	LDA #<sub_00_D2DC
+	LDA #<Object_PlayerInteract
 	STA FarCall_Target
-	LDA #>sub_00_D2DC
+	LDA #>Object_PlayerInteract
 	STA FarCall_Target+1
 	LDA #$29
 	JSR FarCall_MapA000
@@ -2856,7 +2856,7 @@ Obj_E1_Sub20:
 	ASL A
 	ASL A
 	STA Temp_0E
-	JSR sub_00_D904
+	JSR Object_FindFreeSlotRandom
 	STY Temp_0F
 	JSR Object_CalcOffscreenV
 	JSR Object_DrawPrepare
@@ -3289,9 +3289,9 @@ Obj_F5_Sub5:
 	BNE loc_42_B9A8
 	LDA $0762,X
 	BNE loc_42_B9A8
-	LDA #<sub_00_D2DC
+	LDA #<Object_PlayerInteract
 	STA FarCall_Target
-	LDA #>sub_00_D2DC
+	LDA #>Object_PlayerInteract
 	STA FarCall_Target+1
 	LDA #$29
 	JSR FarCall_MapA000
@@ -3515,9 +3515,9 @@ loc_42_BB08:
 	STA Objects_Timer,X
 	RTS
 loc_42_BB0E:
-	LDA #<sub_00_D2DC
+	LDA #<Object_PlayerInteract
 	STA FarCall_Target
-	LDA #>sub_00_D2DC
+	LDA #>Object_PlayerInteract
 	STA FarCall_Target+1
 	LDA #$29
 	JSR FarCall_MapA000
@@ -3742,7 +3742,7 @@ loc_42_BCA4:
 	BNE loc_42_BCE0
 	JSR sub_62_9EBF
 	JSR Obj_F5_Sub11
-	LDA $7C1B
+	LDA Object_LastCollision
 	CMP #$01
 	BNE loc_42_BCCE
 	LDA $045F
@@ -3785,9 +3785,9 @@ Obj_F5_Sub11:
 	CLC
 	ADC Obj_F5_Data7,Y
 	STA $045F
-	LDA $7C1B
+	LDA Object_LastCollision
 	ADC #$00
-	STA $7C1B
+	STA Object_LastCollision
 	RTS
 Obj_F5_Data7:
 	.byte $00, $01, $01, $02, $01, $02, $02, $03
@@ -4120,7 +4120,7 @@ loc_42_BF85:
 	RTS
 loc_42_BF8B:
 	LDA #$04
-	STA $0540
+	STA Player_HurtTimer
 loc_42_BF90:
 	LDY #$04
 loc_42_BF92:
@@ -4147,7 +4147,7 @@ loc_42_BFB6:
 	DEY
 	BPL loc_42_BFAB
 	LDA #$00
-	STA $0540
+	STA Player_HurtTimer
 	JMP Obj_F7_Sub6
 loc_42_BFC1:
 	JSR Obj_F7_Sub5

@@ -280,7 +280,7 @@ loc_07_A205:
 loc_07_A206:
 	LDA #$01
 	STA $056E
-	JMP sub_00_DC58
+	JMP Player_Die
 dat_07_A20E:
 	.byte $26, $2A, $22, $36
 sub_07_A212:
@@ -547,7 +547,7 @@ loc_07_A420:
 	BCC loc_07_A433
 	INC Player_YVel
 loc_07_A433:
-	JSR sub_00_D904
+	JSR Object_FindFreeSlotRandom
 	BEQ loc_07_A481
 	LDA $0579
 	BNE loc_07_A481
@@ -839,7 +839,7 @@ sub_07_A63B:
 loc_07_A640:
 	RTS
 sub_07_A641:
-	JSR sub_00_D904
+	JSR Object_FindFreeSlotRandom
 	BEQ loc_07_A640
 	STY Temp_00
 	LDA $0414,X
@@ -1031,7 +1031,7 @@ loc_07_A7BB:
 	CMP #$F8
 	BEQ loc_07_A814
 loc_07_A7F1:
-	JSR sub_00_D904
+	JSR Object_FindFreeSlotRandom
 	STY Temp_04
 	BNE loc_07_A80E
 	LDA #$FF
@@ -1390,7 +1390,7 @@ loc_07_AA93:
 	CMP #$C5
 	BCS loc_07_AAED
 loc_07_AAA5:
-	JSR sub_00_D904
+	JSR Object_FindFreeSlotRandom
 	LDA $0433,X
 	STA Sprite_RAM,Y
 	LDA $0437,X

@@ -266,7 +266,8 @@ Obj_3F_Main_Sub1:
 loc_00_C517:
 	STY $07A6
 	RTS
-sub_00_C51B:
+; Snaps the object to the top of its 16-pixel row (plus Object_FloorOffset, for slopes) and stops its fall.
+Object_LandOnFloor:
 	LDA Objects_Collision,X
 	BPL loc_00_C539
 	LDA Objects_Y,X
@@ -288,7 +289,7 @@ loc_00_C539:
 	LDA Objects_Y,X
 	AND #$F0
 	CLC
-	ADC $0690
+	ADC Object_FloorOffset
 	STA Objects_Y,X
 loc_00_C548:
 	LDA #$00
@@ -298,14 +299,15 @@ loc_00_C54D:
 	LDA Objects_Y,X
 	AND #$F0
 	CLC
-	ADC $0690
+	ADC Object_FloorOffset
 	STA Objects_Y,X
 	JMP loc_00_C548
-sub_00_C55A:
+; Fills Objects_Collision from the level's tiles (the previous result kept in Object_LastCollision).
+Object_DetectCollisions:
 	LDA #$FF
 	BNE loc_00_C564
 ; No caller found.
-sub_00_C55E:
+Object_DetectCollisions_Sub1:
 	LDA #$08
 	BNE loc_00_C564
 sub_00_C562:
@@ -319,15 +321,15 @@ loc_00_C564:
 	DEC $79EA,X
 loc_00_C571:
 	LDA Objects_Collision,X
-	STA $7C1B
+	STA Object_LastCollision
 	LDA #$00
 	STA Objects_Collision,X
-	STA $0690
+	STA Object_FloorOffset
 	STA $07A6
 	LDA Objects_Inverted,X
 	BEQ loc_00_C58A
 	LDA #$0F
-	STA $0690
+	STA Object_FloorOffset
 loc_00_C58A:
 	JSR sub_00_C72A
 	PLA
@@ -447,7 +449,7 @@ loc_00_C648:
 	BCC loc_00_C6B4
 loc_00_C658:
 	LDA Temp_01
-	STA $0690
+	STA Object_FloorOffset
 	LDA Objects_Collision,X
 	ORA #$04
 	STA Objects_Collision,X
@@ -523,7 +525,7 @@ loc_00_C6D1:
 	STA Objects_YHi,X
 	LDA #$00
 	STA $07A7,X
-	JMP sub_00_C55A
+	JMP Object_DetectCollisions
 loc_00_C6E3:
 	RTS
 loc_00_C6E4:
@@ -552,7 +554,7 @@ loc_00_C6F5:
 	LDA Objects_YHi,X
 	SBC #$00
 	STA Objects_YHi,X
-	JMP sub_00_C55A
+	JMP Object_DetectCollisions
 loc_00_C717:
 	RTS
 loc_00_C718:
@@ -564,7 +566,7 @@ loc_00_C718:
 	LDA Objects_YHi,X
 	ADC #$00
 	STA Objects_YHi,X
-	JMP sub_00_C55A
+	JMP Object_DetectCollisions
 sub_00_C72A:
 	LDY #$A2
 	JSR sub_00_C848
@@ -701,7 +703,7 @@ loc_00_C80B:
 	LDY $0559
 	BEQ loc_00_C82B
 	PHA
-	LDA $7C1B
+	LDA Object_LastCollision
 	AND #$04
 	TAY
 	PLA
@@ -1248,7 +1250,7 @@ loc_00_CC27:
 	LDA Objects_YVel,X
 	BMI loc_00_CC5C
 	PHA
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 	LDA Objects_XVel,X
 	PHP
 	BPL loc_00_CC47
@@ -1279,7 +1281,7 @@ loc_00_CC66:
 	BEQ loc_00_CC6F
 	JSR Object_TurnAround
 loc_00_CC6F:
-	JSR sub_00_D2DC
+	JSR Object_PlayerInteract
 loc_00_CC72:
 	JSR Object_Run_Sub2
 loc_00_CC75:
@@ -1441,7 +1443,7 @@ loc_00_CD8C:
 	LDA Object_Run_Data3,Y
 	STA Objects_XVel,X
 loc_00_CDA4:
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 	LDA #$0C
 	STA Objects_YVel,X
 loc_00_CDAB:
@@ -1495,7 +1497,7 @@ loc_00_CE0D:
 loc_00_CE10:
 	JSR Object_TurnAround
 loc_00_CE13:
-	JSR sub_00_D2DC
+	JSR Object_PlayerInteract
 	TXA
 	CLC
 	ADC Frame_Counter
@@ -1697,7 +1699,7 @@ loc_00_CFA2:
 	LDY #$FF
 loc_00_CFBD:
 	STY Objects_XVel,X
-	JSR sub_00_C55A
+	JSR Object_DetectCollisions
 	LDA Objects_Collision,X
 	AND #$03
 	BEQ loc_00_CFDD
@@ -1821,7 +1823,7 @@ loc_00_D07B:
 	EOR #$80
 	STA Objects_SpriteAttr,X
 loc_00_D09B:
-	JSR sub_00_C55A
+	JSR Object_DetectCollisions
 	JSR Object_CalcScreenPos
 	JSR sub_00_DDB9
 	BCC loc_00_D0DD
@@ -1949,7 +1951,7 @@ loc_00_D18A:
 	STA Objects_SpriteAttr,X
 	CPX #$05
 	BCC loc_00_D1A0
-	JMP sub_00_DA2A
+	JMP Object_HitTestPlayer
 loc_00_D1A0:
 	RTS
 loc_00_D1A1:
@@ -1983,7 +1985,7 @@ loc_00_D1C7:
 	LDA Objects_Collision,X
 	AND #$04
 	BEQ loc_00_D1DA
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 	STA Objects_XVel,X
 loc_00_D1DA:
 	LDA #$03
@@ -2096,7 +2098,7 @@ loc_00_D291:
 	LDA Objects_State,X
 	CMP #$04
 	BNE loc_00_D2B8
-	JSR sub_00_C55A
+	JSR Object_DetectCollisions
 	LDA Objects_Collision,X
 	BEQ loc_00_D2B8
 	LDA #$05
@@ -2130,12 +2132,13 @@ Object_FlipH:
 	EOR #$40
 	STA Objects_SpriteAttr,X
 	RTS
-sub_00_D2DC:
+; Knocked off (with points) by the player's attack ($04A0 = $F3), otherwise Object_PlayerContact.
+Object_PlayerInteract:
 	JSR Object_IsOffscreen
 	BNE loc_00_D333
 	LDA $04A0
 	CMP #$F3
-	BNE sub_00_D329
+	BNE Object_PlayerContact
 	LDA #$D0
 	STA Objects_YVel,X
 	JSR Object_PlayerDistX
@@ -2165,8 +2168,9 @@ loc_00_D30D:
 	JSR Object_AwardPoints
 loc_00_D326:
 	JMP loc_00_D4E6
-sub_00_D329:
-	JSR sub_00_DA26
+; On contact with the player: the usual results (stomped, kicked, or hurting the player).
+Object_PlayerContact:
+	JSR Object_HitTestPlayer1
 	LDA #$00
 	STA $0788,X
 	BCS loc_00_D334
@@ -2180,10 +2184,10 @@ loc_00_D334:
 	LDY Object_GroupIndex
 	LDA ObjGroup_Attr2,Y
 	AND #$02
-	BEQ sub_00_D387
+	BEQ Object_PlayerContact_Sub1
 	BNE loc_00_D374
 loc_00_D34A:
-	JSR sub_00_D387
+	JSR Object_PlayerContact_Sub1
 	LDA Objects_State,X
 	CMP #$02
 	BEQ loc_00_D373
@@ -2206,7 +2210,7 @@ loc_00_D373:
 	RTS
 loc_00_D374:
 	LDA Player_InAir
-	BNE sub_00_D387
+	BNE Object_PlayerContact_Sub1
 	LDA Objects_YVel,X
 	CMP #$0A
 	BMI loc_00_D381
@@ -2216,7 +2220,7 @@ loc_00_D381:
 	LDA Objects_Collision,X
 	AND #$04
 	BNE loc_00_D37E
-sub_00_D387:
+Object_PlayerContact_Sub1:
 	LDA Objects_Inverted,X
 	EOR Gravity_Inverted
 	BNE loc_00_D37E
@@ -2310,7 +2314,7 @@ loc_00_D41E:
 	BEQ loc_00_D43F
 	JMP loc_00_D522
 loc_00_D43F:
-	JSR sub_00_D474
+	JSR Object_PlayerContact_Sub2
 	LDY Object_GroupIndex
 	LDA ObjGroup_Attr3,Y
 	AND #$10
@@ -2325,7 +2329,7 @@ loc_00_D452:
 loc_00_D456:
 	LDA Objects_State,X
 	CMP #$03
-	BNE sub_00_D474
+	BNE Object_PlayerContact_Sub2
 loc_00_D45D:
 	LDA $05D4
 	INC $05D4
@@ -2337,7 +2341,7 @@ loc_00_D46E:
 	LDA #$00
 	STA $06E2,X
 	RTS
-sub_00_D474:
+Object_PlayerContact_Sub2:
 	LDA #$08
 	STA Objects_Timer2,X
 	LDA #$C0
@@ -2424,7 +2428,7 @@ loc_00_D51C:
 	STA Objects_State,X
 	RTS
 loc_00_D522:
-	LDA $0540
+	LDA Player_HurtTimer
 	ORA $0570
 	ORA Objects_Timer2,X
 	ORA $0541
@@ -2459,7 +2463,7 @@ loc_00_D54F:
 loc_00_D566:
 	STA Objects_SpriteAttr,X
 loc_00_D569:
-	JMP sub_00_DBCB
+	JMP Player_Hurt
 loc_00_D56C:
 	RTS
 Object_DoNothing:
@@ -2945,9 +2949,9 @@ loc_00_D8B2:
 	STA Sprite_RAM+9,Y
 loc_00_D8F4:
 	RTS
-dat_00_D8F5:
+Object_FindFreeSlotRandom_Data1:
 	.byte $00, $01, $02, $03, $04, $05, $03, $07, $00, $01, $02, $03, $04, $05, $02
-sub_00_D904:
+Object_FindFreeSlotRandom:
 	TXA
 	PHA
 	LDY #$07
@@ -2959,7 +2963,7 @@ loc_00_D908:
 	CLC
 	ADC Temp_06
 	TAY
-	LDA dat_00_D8F5,Y
+	LDA Object_FindFreeSlotRandom_Data1,Y
 	TAY
 	STY Temp_08
 	LDA Objects_State,Y
@@ -3005,14 +3009,14 @@ loc_00_D957:
 	TAX
 	LDA Temp_07
 	RTS
-dat_00_D960:
+Object_PickSpriteOffset_Data1:
 	.byte $01, $02, $03, $04, $00, $01, $02, $03, $04
-sub_00_D969:
+Object_PickSpriteOffset:
 	CLC
 	ADC Object_Slot
 	TAY
-	LDA dat_00_D960,Y
-sub_00_D970:
+	LDA Object_PickSpriteOffset_Data1,Y
+Object_PickSpriteOffset2:
 	CLC
 	ADC Objects_FlickerCycle
 	TAY
@@ -3118,10 +3122,11 @@ dat_00_DA17:
 	.byte $0D, $03, $0A, $05, $19, $04, $08, $00, $0D, $03, $0A, $00, $19
 dat_00_DA24:
 	.byte $F8, $08
-sub_00_DA26:
+Object_HitTestPlayer1:
 	LDA #$01
 	BNE loc_00_DA2C
-sub_00_DA2A:
+; C = 1 if the object touches the player (whose box depends on Player_Power and Gravity_Inverted).
+Object_HitTestPlayer:
 	LDA #$00
 loc_00_DA2C:
 	STA Temp_0F
@@ -3342,8 +3347,9 @@ Object_RunAttrRoutine:
 	LDA ObjGroup_AttrWords+1,Y
 	STA Temp_01
 	JMP (Temp_00)
-sub_00_DBCB:
-	LDA $0540
+; Unless the player is protected (any of several timers and flags): a powered-up player drops to a lower power with Player_HurtTimer frames of safety; a small one dies (Player_Die).
+Player_Hurt:
+	LDA Player_HurtTimer
 	ORA $0570
 	ORA $0541
 	ORA $0542
@@ -3403,23 +3409,23 @@ loc_00_DC30:
 	DEC $056E
 loc_00_DC49:
 	LDA #$71
-	STA $0540
+	STA Player_HurtTimer
 	LDA #$00
 	STA $053D
 	BEQ loc_00_DCA8
 ; No caller found.
-sub_00_DC55:
+Player_Hurt_Sub1:
 	RTS
 loc_00_DC56:
 	LDX Object_Slot
-sub_00_DC58:
+Player_Die:
 	LDA Music_RequestB
 	ORA #$01
 	STA Music_RequestB
 	LDA #$00
 	STA Player_XVel
 	STA $053D
-	STA $0540
+	STA Player_HurtTimer
 	STA $056D
 	STA $0541
 	STA $0570

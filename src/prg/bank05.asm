@@ -180,7 +180,7 @@ loc_05_A275:
 	BEQ loc_05_A27C
 	JMP loc_05_A301
 loc_05_A27C:
-	JSR sub_00_D329
+	JSR Object_PlayerContact
 	LDA #$00
 	LDY Objects_YVel,X
 	BMI loc_05_A287
@@ -199,7 +199,7 @@ loc_05_A287:
 loc_05_A29F:
 	LDA Objects_YVel,X
 	BMI loc_05_A2E9
-	JSR sub_00_C55A
+	JSR Object_DetectCollisions
 	LDA $04A0
 	CMP #$DA
 	BEQ loc_05_A2B1
@@ -313,7 +313,7 @@ loc_05_A35B:
 loc_05_A368:
 	STA Objects_YVel,X
 	JSR sub_00_D5B2
-	JSR sub_00_D2DC
+	JSR Object_PlayerInteract
 	JSR Object_MoveX
 	JSR Object_MoveYCapped
 	JSR Object_DrawMirrored
@@ -339,7 +339,7 @@ loc_05_A386:
 Obj_94_Data7:
 	.byte $04, $02, $08, $01, $04, $01, $08, $02
 loc_05_A3A3:
-	JSR sub_00_C55A
+	JSR Object_DetectCollisions
 	LDA Objects_Var5,X
 	ASL A
 	STA Temp_00
@@ -442,12 +442,12 @@ Obj_B3_Main:
 	AND #$01
 	STA Objects_Frame,X
 	JSR Object_DeleteIfOffscreen
-	JSR sub_00_D329
+	JSR Object_PlayerContact
 	JSR Object_MoveXY
 	LDA Objects_Collision,X
 	AND #$04
 	BEQ loc_05_A487
-	JSR sub_00_C51B
+	JSR Object_LandOnFloor
 	LDA Objects_Timer,X
 	BNE loc_05_A482
 	LDA $07A6
@@ -478,13 +478,13 @@ Obj_B0_Main:
 	LDA Objects_Frozen
 	BNE Obj_B0_Init
 	JSR Object_MoveX
-	JMP sub_00_D329
+	JMP Object_PlayerContact
 Obj_B0_Sub1:
 	LDA #$00
 	STA Objects_Frame,X
 	STA Objects_SpriteAttr,X
 	LDA Objects_OffscreenH,X
-	STA $7C1B
+	STA Object_LastCollision
 	LDA Objects_X,X
 	PHA
 	CLC
@@ -506,14 +506,14 @@ Obj_B0_Sub1:
 	LDA Objects_ScreenY,X
 	STA Temp_00
 	LDY Objects_SpriteOffset,X
-	LDA $7C1B
+	LDA Object_LastCollision
 	BMI loc_05_A4F8
 	LDA Temp_00
 	CLC
 	ADC #$08
 	STA Sprite_RAM+16,Y
 loc_05_A4F8:
-	LDA $7C1B
+	LDA Object_LastCollision
 	AND #$10
 	BNE loc_05_A507
 	LDA Temp_00
@@ -807,7 +807,7 @@ Obj_9D_Sub1:
 	LDA Objects_Var2,X
 	CMP #$03
 	BNE loc_05_A722
-	JSR sub_00_D329
+	JSR Object_PlayerContact
 loc_05_A722:
 	RTS
 Obj_A3_Init:
@@ -997,7 +997,7 @@ loc_05_A894:
 	BEQ loc_05_A899
 	RTS
 loc_05_A899:
-	JSR sub_00_D329
+	JSR Object_PlayerContact
 	INC Objects_Var3,X
 	LDA Objects_Var2,X
 	AND #$03
@@ -1353,7 +1353,7 @@ Obj_AD_Sub3:
 	CMP #$06
 	BEQ loc_05_AB64
 	INC $05D4
-	JSR sub_00_D2DC
+	JSR Object_PlayerInteract
 	DEC $05D4
 	LDA $0788,X
 	BEQ loc_05_AB64
@@ -1518,7 +1518,7 @@ loc_05_AC5C:
 	DEC Objects_XVel,X
 loc_05_AC5E:
 	JSR Obj_AE_Sub1
-	JSR sub_00_C55A
+	JSR Object_DetectCollisions
 	LDA $04A1
 	CMP #$9D
 	BNE loc_05_AC71
@@ -1534,7 +1534,7 @@ loc_05_AC71:
 	BNE loc_05_ACD2
 loc_05_AC80:
 	JSR Object_CalcScreenPos
-	JSR sub_00_DA26
+	JSR Object_HitTestPlayer1
 	BCC loc_05_ACD2
 	LDA Player_ScreenY
 	ADC #$17
@@ -1607,7 +1607,7 @@ loc_05_ACE7:
 	TYA
 	ADC Objects_XHi,X
 	STA Objects_XHi,X
-	JSR sub_00_C55A
+	JSR Object_DetectCollisions
 	PLA
 	STA Objects_XHi,X
 	PLA
@@ -1696,7 +1696,7 @@ loc_05_AD9A:
 	JSR Object_DeleteIfOffscreen
 	LDA Objects_Var4,X
 	BEQ loc_05_ADA5
-	JSR sub_00_D329
+	JSR Object_PlayerContact
 loc_05_ADA5:
 	LDA Objects_Frozen
 	BNE loc_05_ADBD
@@ -1871,7 +1871,7 @@ Obj_AF_Sub3:
 loc_05_AEDD:
 	STA Objects_SpriteAttr,X
 	LDA Objects_OffscreenH,X
-	STA $7C1B
+	STA Object_LastCollision
 	LDA Objects_X,X
 	PHA
 	CLC
@@ -1895,14 +1895,14 @@ loc_05_AEDD:
 	STA Temp_00
 	LDA Objects_Frame,X
 	TAX
-	LDA $7C1B
+	LDA Object_LastCollision
 	BMI loc_05_AF22
 	LDA Temp_00
 	CLC
 	ADC Obj_AF_Data5,X
 	STA Sprite_RAM+16,Y
 loc_05_AF22:
-	LDA $7C1B
+	LDA Object_LastCollision
 	AND #$10
 	BNE loc_05_AF32
 	LDA Temp_00
@@ -1930,7 +1930,7 @@ loc_05_AF32:
 	STA Sprite_RAM+23,Y
 	LDA Objects_Frame,X
 	BEQ loc_05_AF9E
-	JSR sub_00_D904
+	JSR Object_FindFreeSlotRandom
 	LDA Temp_00
 	CLC
 	ADC #$10
@@ -1942,7 +1942,7 @@ loc_05_AF32:
 	STA Sprite_RAM+2,Y
 	LDA #$91
 	STA Sprite_RAM+1,Y
-	JSR sub_00_D904
+	JSR Object_FindFreeSlotRandom
 	LDA Temp_00
 	CLC
 	ADC #$10
@@ -1989,7 +1989,7 @@ loc_05_AFC5:
 	STA Objects_YVel,X
 	JSR Object_MoveY
 	JSR Object_MoveX
-	JSR sub_00_DA26
+	JSR Object_HitTestPlayer1
 	BCC loc_05_B054
 	LDA Player_ScreenY
 	CLC
@@ -2049,7 +2049,7 @@ loc_05_B02A:
 	SBC Temp_00
 	CMP #$02
 	BCS loc_05_B054
-	JSR sub_00_DBCB
+	JSR Player_Hurt
 loc_05_B054:
 	RTS
 loc_05_B055:
@@ -2251,13 +2251,13 @@ loc_05_B18E:
 	JSR Object_MoveY
 	JSR Object_MoveX
 	LDA $0788,X
-	STA $7C1B
+	STA Object_LastCollision
 	INC $05D4
-	JSR sub_00_D329
+	JSR Object_PlayerContact
 	DEC $05D4
 	LDA $0788,X
 	BEQ loc_05_B231
-	CMP $7C1B
+	CMP Object_LastCollision
 	BEQ loc_05_B1D5
 	LDA #$0C
 	LDY Player_Power
@@ -2773,7 +2773,7 @@ sub_05_B540:
 	LDX #$00
 	BEQ loc_05_B528
 sub_05_B544:
-	JSR sub_00_D904
+	JSR Object_FindFreeSlotRandom
 	JSR sub_05_B61F
 	LDY Objects_SpriteOffset,X
 	LDA Temp_0D
@@ -4191,7 +4191,7 @@ Obj_98_Main:
 	BNE loc_05_BF92
 	JSR Object_MoveX
 	JSR Object_MoveYCapped
-	JSR sub_00_D2DC
+	JSR Object_PlayerInteract
 	JSR sub_00_D5B2
 	LDA Frame_Counter
 	AND #$08

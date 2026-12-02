@@ -87,11 +87,11 @@ loc_30_C080:
 	LDA a:Objects_Collision,X
 	AND #$04
 	BEQ loc_30_C0AE
-	LDA #<sub_00_C51B
+	LDA #<Object_LandOnFloor
 	STA FarCall_Target
-	LDA #>sub_00_C51B
+	LDA #>Object_LandOnFloor
 	STA FarCall_Target+1
-	LDA #.bank(sub_00_C51B)
+	LDA #.bank(Object_LandOnFloor)
 	JSR FarCall_MapC000
 loc_30_C0AE:
 	LDA a:Objects_Collision,X
@@ -124,11 +124,11 @@ sub_30_C0C7:
 loc_30_C0F1:
 	RTS
 Object_Run_Sub9:
-	LDA #<sub_00_DA26
+	LDA #<Object_HitTestPlayer1
 	STA FarCall_Target
-	LDA #>sub_00_DA26
+	LDA #>Object_HitTestPlayer1
 	STA FarCall_Target+1
-	LDA #.bank(sub_00_DA26)
+	LDA #.bank(Object_HitTestPlayer1)
 	JSR FarCall_MapC000
 	BCC loc_30_C0F1
 	LDA Player_ScreenY
@@ -291,7 +291,7 @@ sub_30_C1E5:
 	PLA
 	CMP $7CE3,Y
 	BCC loc_30_C223
-	DEC $7C1B
+	DEC Object_LastCollision
 loc_30_C223:
 	RTS
 loc_30_C224:

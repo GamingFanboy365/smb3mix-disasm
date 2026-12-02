@@ -876,13 +876,13 @@ sub_43_A6C5:
 sub_43_A6D8:
 	JSR sub_43_A6C5
 	LDA $04B5,X
-	STA $7C1B
-	ASL $7C1B
+	STA Object_LastCollision
+	ASL Object_LastCollision
 	BCC loc_43_A6EB
 	LDA #$F8
 	STA Sprite_RAM,Y
 loc_43_A6EB:
-	ASL $7C1B
+	ASL Object_LastCollision
 	BCC loc_43_A6F5
 	LDA #$F8
 	STA Sprite_RAM+4,Y
@@ -1264,7 +1264,7 @@ loc_43_A9AC:
 	CMP #$10
 	BCS loc_43_AA23
 loc_43_A9CD:
-	LDA $0540
+	LDA Player_HurtTimer
 	ORA $0570
 	ORA Objects_Frozen
 	ORA a:$00F1
@@ -1282,7 +1282,7 @@ loc_43_A9EE:
 loc_43_A9EF:
 	LDA $0541
 	BNE loc_43_AA14
-	JSR sub_00_DBCB
+	JSR Player_Hurt
 	SEC
 	RTS
 ExtraObj_Delete:
@@ -1682,7 +1682,7 @@ loc_43_ACE9:
 	TAY
 	CPX #$00
 	BNE loc_43_AD16
-	JSR sub_00_D904
+	JSR Object_FindFreeSlotRandom
 	BNE loc_43_AD16
 	LDA ExtraObj_ID,X
 	CMP #$04
