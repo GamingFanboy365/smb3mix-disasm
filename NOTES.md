@@ -31,7 +31,7 @@ rebuild isn't enough. Complete means:
    formats (levels, objects, music, maps) are documented.
 
 README's progress section measures 1 and 3; 2 is checked by the shift test
-(planned): build with an extra byte in each bank and compare behaviour.
+(below): build with an extra byte in each bank and compare behaviour.
 
 ## How the source is made (for now)
 
@@ -179,20 +179,34 @@ are new; banks 46-61 are empty ($FF).
 
 ## Where it stands, and what is next
 
-README's progress section has the numbers. Typed and written with labels so
-far: all code the emulator has seen run; levels (map levels, linked areas,
-and the layouts found between them by the loader), object lists, world maps,
-16x16 block tables, palettes, PPU update strings (bank 25), music headers and
-banks, DMC samples, and the dispatch tables of the title screen, NMI, IRQ and
-level generators. Lookup tables read as table,X/Y are counted from their
-label to the next. Next, roughly in order of size:
+README's progress section has the numbers. Every PRG byte is now classified
+(goal 1 above): traced code, data of a known kind, lookup tables, or free
+space. Typed and written with labels: all code the emulator has seen run and
+everything the tracer reaches from it; levels (map levels, linked areas, and
+unreferenced layouts found by the loader), object lists (including the
+unreferenced ones between them), world maps, block tables, slopes, tile
+thresholds, palettes, PPU update strings, text (ending, story, bonus games),
+player animation frames, object attribute and sprite tables, music headers,
+envelopes and banks, DMC samples, and the dispatch tables. Every cross-window
+reference resolves, and with every bank that can be shifted moved at once,
+the World 1, World End 4, ending and ending2 scripts play the same.
 
-1. Banks 10, 13, 14 and 22 (map and level support code and data) and the
-   rest of bank 12: find each remaining table's reader (have nesemu.py note
-   which instruction reads the bytes) and type it.
-2. The music streams inside each segment (split by the channel offsets),
-   and the song tables of banks 31 and 38.
-3. Names: routines and RAM variables, from the systems above outward.
+Two kinds of entry are classified but still need a closer look:
+
+- Code commented "No caller found": routines (or tails of routines) in bytes
+  nothing traced reaches. Most look like leftovers; some may be reached in
+  ways not found yet (bank 22's, for one, which never ran in the emulator).
+- Data typed as plain bytes with the comment "readers are not identified
+  yet", and bank 22's bonus game messages: their format or reader is still
+  to be named.
+
+Next, roughly in order:
+
+1. Names (goal 3): routines and RAM variables, from the systems above
+   outward. About 15% of labels have real names.
+2. The music streams inside each segment (split by the channel offsets).
+3. Run more of the game in nesemu.py (bonus games, battle mode, later
+   worlds) to find callers for the "No caller found" code.
 4. The one linked area in info/levels.txt whose load did not finish.
 
 ## Later: the Genesis port

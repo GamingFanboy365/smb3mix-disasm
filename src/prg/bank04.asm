@@ -217,7 +217,9 @@ loc_04_A33B:
 	ROR $065F,X
 loc_04_A350:
 	JMP sub_00_D7B5
-	.byte $60
+; No caller found.
+sub_04_A353:
+	RTS
 sub_04_A354:
 	JSR sub_00_C430
 	LDA Objects_Y,X
@@ -2076,7 +2078,9 @@ loc_04_B14B:
 	JSR sub_00_D2D3
 loc_04_B154:
 	JMP sub_04_ABC3
-	.byte $60
+; No caller found.
+sub_04_B157:
+	RTS
 sub_04_B158:
 	TXA
 	CLC
@@ -2738,7 +2742,13 @@ loc_04_B631:
 	STA Sprite_RAM+20,Y
 loc_04_B647:
 	RTS
-	.byte $85, $01, $8A, $48, $98, $48
+; No caller found.
+sub_04_B648:
+	STA Temp_01
+	TXA
+	PHA
+	TYA
+	PHA
 	JSR sub_00_DF2A
 	STY Temp_02
 	LDA Temp_0F

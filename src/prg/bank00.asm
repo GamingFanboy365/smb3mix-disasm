@@ -300,7 +300,10 @@ loc_00_C54D:
 sub_00_C55A:
 	LDA #$FF
 	BNE loc_00_C564
-	.byte $A9, $08, $D0, $02
+; No caller found.
+sub_00_C55E:
+	LDA #$08
+	BNE loc_00_C564
 sub_00_C562:
 	LDA #$04
 loc_00_C564:
@@ -3390,7 +3393,9 @@ loc_00_DC49:
 	LDA #$00
 	STA $053D
 	BEQ loc_00_DCA8
-	.byte $60
+; No caller found.
+sub_00_DC55:
+	RTS
 loc_00_DC56:
 	LDX $CD
 sub_00_DC58:

@@ -2984,7 +2984,9 @@ loc_03_B811:
 	PLA
 	PLA
 	JMP loc_03_B44D
-	.byte $60
+; No caller found.
+sub_03_B816:
+	RTS
 loc_03_B817:
 	LDA $0510,X
 	BNE loc_03_B82C

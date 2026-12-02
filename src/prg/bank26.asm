@@ -564,7 +564,10 @@ loc_26_A5EA:
 	STA Sound_RequestSFX
 	JSR sub_26_A5C6
 	JMP loc_26_A45E
-	.byte $AD, $75, $79, $F0, $09
+; No caller found.
+sub_26_A5FB:
+	LDA $7975
+	BEQ sub_26_A609
 loc_26_A600:
 	LDA $04F6
 	ORA #$80
@@ -791,10 +794,42 @@ loc_26_A7D0:
 	ADC #$08
 	STA Sprite_RAM+7
 	RTS
-	.byte $20, $30, $40, $50, $60, $70, $80, $A0, $06, $A5, $00, $D9, $DD, $A7, $F0, $05
-	.byte $88, $10, $F8, $A0, $07, $84, $04, $A5, $01, $0A, $0A, $0A, $0A, $85, $03, $A5
-	.byte $02, $4A, $4A, $4A, $4A, $05, $03, $A8, $AE, $26, $07, $F0, $05, $98, $18, $69
-	.byte $40, $A8, $A6, $04, $60
+dat_26_A7DD:
+	.byte $20, $30, $40, $50, $60, $70, $80
+; No caller found.
+sub_26_A7E4:
+	LDY #$06
+	LDA Temp_00
+loc_26_A7E8:
+	CMP dat_26_A7DD,Y
+	BEQ loc_26_A7F2
+	DEY
+	BPL loc_26_A7E8
+	LDY #$07
+loc_26_A7F2:
+	STY Temp_04
+	LDA Temp_01
+	ASL A
+	ASL A
+	ASL A
+	ASL A
+	STA Temp_03
+	LDA Temp_02
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	ORA Temp_03
+	TAY
+	LDX Player_Current
+	BEQ loc_26_A80F
+	TYA
+	CLC
+	ADC #$40
+	TAY
+loc_26_A80F:
+	LDX Temp_04
+	RTS
 dat_26_A812:
 	.byte $8F
 dat_26_A813:

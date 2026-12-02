@@ -756,7 +756,12 @@ loc_24_A72D:
 	LDA #$0E
 	STA Music_Request
 	RTS
-	.byte $A9, $08, $85, $AD, $E6, $A4, $60
+; No caller found.
+sub_24_A786:
+	LDA #$08
+	STA $AD
+	INC Title_State
+	RTS
 loc_24_A78D:
 	DEC Objects_Y+4
 	BPL loc_24_A7B9

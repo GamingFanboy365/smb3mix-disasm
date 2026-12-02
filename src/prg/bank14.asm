@@ -2769,7 +2769,9 @@ sub_14_D89A:
 	STA Music_Request
 loc_14_D89F:
 	JMP loc_14_D89F
-	.byte $60
+; No caller found.
+sub_14_D8A2:
+	RTS
 dat_14_D8A3:
 	.byte $80, $02, $86, $C0, $00
 loc_14_D8A8:

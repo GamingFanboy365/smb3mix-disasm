@@ -406,7 +406,9 @@ loc_22_C6A1:
 loc_22_C6C9:
 	STY TileMem_Offset
 	RTS
-	.byte $AD, $34, $04
+; No caller found.
+sub_22_C6CD:
+	LDA $0434
 	JSR JumpTable_Dispatch
 dat_22_C6D3:
 	.word loc_22_C6DB
@@ -582,10 +584,30 @@ dat_22_C842:
 dat_22_C84A:
 	.byte $D2, $DC, $E8, $09, $09, $09, $09, $76
 dat_22_C852:
-	.byte $CB, $CB, $CB, $CC, $CC, $CC, $CC, $CC, $20, $CD, $C6, $AD, $40, $04, $C9, $04
-	.byte $30, $03, $20, $14, $CD, $AD, $40, $04, $C9, $07, $90, $19, $A5, $18, $29, $C0
-	.byte $F0, $13, $AD, $E5, $04, $D0, $05, $A9, $0E, $8D, $F5, $04, $A9, $09, $8D, $40
-	.byte $04, $A9, $01, $85, $14, $AD, $40, $04
+	.byte $CB, $CB, $CB, $CC, $CC, $CC, $CC, $CC
+	JSR sub_22_C6CD
+	LDA $0440
+	CMP #$04
+	BMI loc_22_C867
+	JSR sub_22_CD14
+loc_22_C867:
+	LDA $0440
+	CMP #$07
+	BCC loc_22_C887
+	LDA Pad_PressedNow
+	AND #$C0
+	BEQ loc_22_C887
+	LDA Music_Current
+	BNE loc_22_C87E
+	LDA #$0E
+	STA Music_Request
+loc_22_C87E:
+	LDA #$09
+	STA $0440
+	LDA #$01
+	STA $14
+loc_22_C887:
+	LDA $0440
 	JSR JumpTable_Dispatch
 dat_22_C88D:
 	.word sub_22_C8A3
@@ -874,7 +896,7 @@ loc_22_CCB9:
 loc_22_CCD2:
 	LDA Pad_PressedNow
 	AND #$80
-	BEQ loc_22_CD14
+	BEQ sub_22_CD14
 	LDA #$00
 	STA $0680
 	STA $070F
@@ -895,7 +917,7 @@ loc_22_CCEE:
 loc_22_CCFE:
 	LDA #$04
 	STA $0440
-	JMP loc_22_CD14
+	JMP sub_22_CD14
 loc_22_CD06:
 	LDX $7997
 	CPX #$02
@@ -904,7 +926,7 @@ loc_22_CD06:
 	STX $0681
 loc_22_CD11:
 	INC $0440
-loc_22_CD14:
+sub_22_CD14:
 	LDA $C7
 	STA Sprite_RAM+248
 	STA Sprite_RAM+252

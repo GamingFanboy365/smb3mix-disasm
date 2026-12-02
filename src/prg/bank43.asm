@@ -195,7 +195,9 @@ sub_43_A183:
 	AND #$03
 	STA Sprite_RAM+2,Y
 	JMP sub_43_A996
-	.byte $60
+; No caller found.
+sub_43_A19A:
+	RTS
 dat_43_A19B:
 	.byte $01, $FF
 dat_43_A19D:
@@ -844,7 +846,9 @@ loc_43_A686:
 	EOR Temp_00
 	STA Sprite_RAM+2,Y
 	JMP sub_43_A996
-	.byte $60
+; No caller found.
+sub_43_A6A7:
+	RTS
 loc_43_A6A8:
 	JSR sub_43_A509
 	JSR sub_43_ACDD

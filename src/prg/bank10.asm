@@ -374,7 +374,9 @@ loc_10_C5C1:
 	ADC #$02
 	STA Sprite_RAM+137
 	RTS
-	.byte $60
+; No caller found.
+sub_10_C5DD:
+	RTS
 loc_10_C5DE:
 	JSR sub_10_C5FA
 	JMP sub_11_B23B
@@ -928,7 +930,9 @@ loc_10_CA2E:
 	STA Map_State
 loc_10_CA36:
 	JMP sub_10_CE86
-	.byte $AD, $2A, $07
+; No caller found.
+sub_10_CA39:
+	LDA Map_State
 	JSR JumpTable_Dispatch
 dat_10_CA3F:
 	.word loc_10_CCF0
@@ -2164,9 +2168,22 @@ loc_10_D497:
 	ROL $0455
 loc_10_D49B:
 	RTS
+dat_10_D49C:
 	.byte $16, $36, $0F, $2A, $36, $0F, $2A, $26, $0F, $17, $36, $0F, $30, $36, $0F, $27
-	.byte $36, $16, $02, $05, $08, $0B, $0E, $11, $BC, $2A, $D5, $A2, $02, $B9, $9C, $D4
-	.byte $9D, $C4, $07, $88, $CA, $10, $F6, $A9, $06, $85, $5E, $60
+	.byte $36, $16, $02, $05, $08, $0B, $0E, $11
+; No caller found.
+sub_10_D4B4:
+	LDY dat_10_D52A,X
+	LDX #$02
+loc_10_D4B9:
+	LDA dat_10_D49C,Y
+	STA $07C4,X
+	DEY
+	DEX
+	BPL loc_10_D4B9
+	LDA #$06
+	STA $5E
+	RTS
 dat_10_D4C8:
 	.byte $00
 dat_10_D4C9:
@@ -2220,6 +2237,7 @@ sub_10_D504:
 	LDA Map_RowTileset+1,X
 	STA Temp_03
 	LDA Map_Columns,X
+dat_10_D52A:
 	STA Temp_04
 	LDA Map_Columns+1,X
 	STA Temp_05

@@ -2519,7 +2519,9 @@ loc_41_B407:
 	STA Temp_01
 	LDA #$33
 	BNE loc_41_B418
-	.byte $A9, $14
+; No caller found.
+sub_41_B416:
+	LDA #$14
 loc_41_B418:
 	JSR sub_41_B372
 	LDA Objects_X,X

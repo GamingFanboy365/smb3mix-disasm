@@ -91,7 +91,9 @@ sub_63_E2BB:
 	RTS
 Sound_UpdateMusic:
 	JMP loc_63_E3DF
-	.byte $4C, $14, $E5
+; No caller found.
+sub_63_E2C9:
+	JMP loc_63_E514
 sub_63_E2CC:
 	LDA Music_RequestB
 	BNE Sound_UpdateMusic

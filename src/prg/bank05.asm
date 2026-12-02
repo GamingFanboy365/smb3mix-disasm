@@ -3548,7 +3548,9 @@ loc_05_BA80:
 	STA Objects_ID,X
 loc_05_BAB0:
 	RTS
-	.byte $60
+; No caller found.
+sub_05_BAB1:
+	RTS
 loc_05_BAB2:
 	LDY $7C1D
 	BEQ loc_05_BAC5

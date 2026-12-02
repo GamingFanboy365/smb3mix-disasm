@@ -2005,7 +2005,9 @@ loc_02_B09F:
 	PLA
 	STA Objects_XVel,X
 	JMP loc_02_B0ED
-	.byte $4C, $A8, $B0
+; No caller found.
+sub_02_B0A5:
+	JMP loc_02_B0A8
 loc_02_B0A8:
 	JSR sub_00_D7E6
 	LDX $CD

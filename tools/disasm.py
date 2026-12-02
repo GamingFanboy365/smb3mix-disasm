@@ -1323,12 +1323,14 @@ def progress(t, cfg, prg, writer):
 
 
 def update_readme(path, p):
-    mapped_pct = p['mapped'] * 100.0 / p['total']
+    # percentages round down, so nothing reads 100% before it is
+    floor1 = lambda x: int(x * 10) / 10
+    mapped_pct = floor1(p['mapped'] * 100.0 / p['total'])
     named_pct = p['named'] * 100.0 / p['labels'] if p['labels'] else 0.0
     overall = 0.7 * mapped_pct + 0.3 * named_pct
     rows = []
     for b0 in range(0, NBANKS, 8):
-        rows.append('| ' + ' | '.join(f'{b:02d}: {p["per_bank"][b]:.0f}%'
+        rows.append('| ' + ' | '.join(f'{b:02d}: {int(p["per_bank"][b])}%'
                                       for b in range(b0, b0 + 8)) + ' |')
     section = [
         '<!-- progress:start (written by tools/disasm.py; do not edit by hand) -->',
@@ -1736,7 +1738,7 @@ def main():
             f.write('\nunresolved cross-window references (from bank, target): count\n')
             for (b, a), n in sorted(t.unresolved.items(), key=lambda kv: (kv[0][0], str(kv[0][1]))):
                 f.write(f'  {b:2d} {a if isinstance(a, str) else h4(a)}: {n}\n')
-            f.write('\nunmapped runs of 8 bytes or more, largest first (bank, start-end: bytes):\n')
+            f.write('\nunmapped runs, largest first (bank, start-end: bytes):\n')
             runs = []
             for b, known in enumerate(prog['known']):
                 i = 0
@@ -1747,7 +1749,7 @@ def main():
                     j = i
                     while j < BANK_SIZE and not known[j]:
                         j += 1
-                    if j - i >= 8:
+                    if j - i >= 1:
                         runs.append((j - i, b, t.base[b] + i, t.base[b] + j - 1))
                     i = j
             for n, b, s0, e0 in sorted(runs, key=lambda r: (-r[0], r[1], r[2])):

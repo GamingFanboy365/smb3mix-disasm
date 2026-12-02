@@ -214,7 +214,9 @@ loc_01_A28A:
 	STA Objects_Frame,X
 loc_01_A29E:
 	JMP sub_00_D7B5
-	.byte $60
+; No caller found.
+sub_01_A2A1:
+	RTS
 Obj_06_Init:
 	LDA $06CC
 	BEQ loc_01_A2AF

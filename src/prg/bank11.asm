@@ -2242,7 +2242,9 @@ loc_11_B2CF:
 	JMP sub_10_CE86
 loc_11_B2EB:
 	RTS
-	.byte $4C, $63, $B3
+; No caller found.
+sub_11_B2EC:
+	JMP loc_11_B363
 loc_11_B2EF:
 	LDA $B9
 	BNE loc_11_B303
@@ -2312,6 +2314,7 @@ loc_11_B360:
 	RTS
 loc_11_B361:
 	STA $AB
+loc_11_B363:
 	LDA $B6
 	CLC
 	ADC #$20
