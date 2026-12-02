@@ -126,7 +126,7 @@ loc_21_A45F:
 dat_21_A46E:
 	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69
 LevelGen_B21_Variable:
-	LDA $0E
+	LDA Temp_0E
 	AND #$E0
 	LSR A
 	LSR A
@@ -156,7 +156,7 @@ dat_21_A491:
 	.byte $7F, $CB, $5F, $A6, $15, $CF, $FD, $A7, $89, $DF, $E2, $A6, $19, $A8, $19, $A8
 	.byte $8E, $C9, $21, $CE
 LevelGen_B21_Fixed:
-	LDA $0E
+	LDA Temp_0E
 	AND #$E0
 	LSR A
 	CLC

@@ -135,15 +135,15 @@ loc_63_E31A:
 	TAY
 	BCC loc_63_E32C
 	LDA dat_28_AA5A,Y
-	STA $00
+	STA Temp_00
 	LDA dat_28_AA5B,Y
-	STA $01
+	STA Temp_01
 	JMP loc_63_E3AB
 loc_63_E32C:
 	LDA MusicSegmentPtrs,Y
-	STA $00
+	STA Temp_00
 	LDA MusicSegmentPtrs+1,Y
-	STA $01
+	STA Temp_01
 	JMP loc_63_E3AB
 loc_63_E339:
 	LDA $04F4
@@ -200,32 +200,32 @@ loc_63_E39E:
 	ASL A
 	TAY
 	LDA dat_28_A5F9,Y
-	STA $00
+	STA Temp_00
 	LDA dat_28_A5FA,Y
-	STA $01
+	STA Temp_01
 loc_63_E3AB:
 	LDA #$00
 	TAY
-	LDA ($00),Y
+	LDA (Temp_00),Y
 	INY
 	STA $04FD
-	LDA ($00),Y
+	LDA (Temp_00),Y
 	INY
 	STA $6B
-	LDA ($00),Y
+	LDA (Temp_00),Y
 	INY
 	STA $6C
-	LDA ($00),Y
+	LDA (Temp_00),Y
 	INY
 	STA $04D0
-	LDA ($00),Y
+	LDA (Temp_00),Y
 	INY
 	STA $04FF
-	LDA ($00),Y
+	LDA (Temp_00),Y
 	INY
 	STA $04D1
 	STA $07D7
-	LDA ($00),Y
+	LDA (Temp_00),Y
 	INY
 	STA $04D2
 	STA $04DE
@@ -290,31 +290,31 @@ loc_63_E457:
 	ASL A
 	TAY
 	LDA MusicSegBmentPtrs,Y
-	STA $00
+	STA Temp_00
 	LDA MusicSegBmentPtrs+1,Y
-	STA $01
+	STA Temp_01
 	LDA #$00
 	TAY
-	LDA ($00),Y
+	LDA (Temp_00),Y
 	INY
 	STA $04FD
-	LDA ($00),Y
+	LDA (Temp_00),Y
 	INY
 	STA $6B
-	LDA ($00),Y
+	LDA (Temp_00),Y
 	INY
 	STA $6C
-	LDA ($00),Y
+	LDA (Temp_00),Y
 	INY
 	STA $04D0
-	LDA ($00),Y
+	LDA (Temp_00),Y
 	INY
 	STA $04FF
-	LDA ($00),Y
+	LDA (Temp_00),Y
 	INY
 	STA $04D1
 	STA $07D7
-	LDA ($00),Y
+	LDA (Temp_00),Y
 	INY
 	STA $04D2
 	STA $04DE
@@ -1019,11 +1019,11 @@ NMI:
 	PHA
 	TYA
 	PHA
-	LDA $00
+	LDA Temp_00
 	PHA
-	LDA $01
+	LDA Temp_01
 	PHA
-	LDA $02
+	LDA Temp_02
 	PHA
 	JMP loc_62_9DC4
 loc_63_F49B:
@@ -1130,15 +1130,15 @@ loc_63_F565:
 	STA MMC3_BANK_DATA
 	JSR sub_28_A000
 	JSR sub_63_FC68
-	INC $15
+	INC Frame_Counter
 	LDA MMC3_SelectShadow
 	STA MMC3_BANK_SELECT
 	PLA
-	STA $02
+	STA Temp_02
 	PLA
-	STA $01
+	STA Temp_01
 	PLA
-	STA $00
+	STA Temp_00
 	PLA
 	TAY
 	PLA
@@ -1374,10 +1374,10 @@ IRQ:
 	CMP #$5A
 	BEQ loc_63_F79C
 	LDA dat_63_FFFC
-	STA $00
+	STA Temp_00
 	LDA dat_63_FFFD
-	STA $01
-	JMP ($0000)
+	STA Temp_01
+	JMP (Temp_00)
 loc_63_F79C:
 	LDA $7A2B
 	PHA
@@ -1961,14 +1961,14 @@ dat_63_FCAE:
 	.byte $56, $59, $5C
 sub_63_FCB1:
 	LDA #$00
-	STA $00
+	STA Temp_00
 	LDA #$02
-	STA $01
+	STA Temp_01
 loc_63_FCB9:
-	LDY $00
+	LDY Temp_00
 	JSR sub_63_FCCB
-	INC $00
-	DEC $01
+	INC Temp_00
+	DEC Temp_01
 	BPL loc_63_FCB9
 	RTS
 sub_63_FCC5:
@@ -1976,7 +1976,7 @@ sub_63_FCC5:
 	LDA #$01
 	STA $7C36,Y
 sub_63_FCCB:
-	STY $02
+	STY Temp_02
 	LDX $7C36,Y
 	LDA $1E
 	CMP #$03
@@ -1996,10 +1996,10 @@ loc_63_FCDC:
 	LDA dat_63_FCA8,X
 	STA $030A,Y
 	LDX #$00
-	LDA $02
-	STX $02
+	LDA Temp_02
+	STX Temp_02
 	SEC
-	SBC $02
+	SBC Temp_02
 	TAX
 	LDA dat_63_FCAB,X
 	STA $0302,Y
@@ -2043,9 +2043,9 @@ sub_63_FD4A:
 	LDY #$00
 loc_63_FD4C:
 	LDA #$F8
-	STA $0200,Y
+	STA Sprite_RAM,Y
 	LDA #$01
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	INY
 	INY
 	INY
@@ -2078,11 +2078,11 @@ sub_63_FD85:
 	STA PPUMASK
 	RTS
 sub_63_FD8D:
-	STA $00
+	STA Temp_00
 	LDA PPUSTATUS
 	LDA #$00
 	STA PPUCTRL
-	LDA $00
+	LDA Temp_00
 	STA PPUADDR
 	LDA #$00
 	STA PPUADDR
@@ -2095,7 +2095,7 @@ loc_63_FDA7:
 	BNE loc_63_FDA7
 	DEX
 	BNE loc_63_FDA7
-	LDA $00
+	LDA Temp_00
 	CLC
 	ADC #$03
 	STA PPUADDR
@@ -2112,7 +2112,7 @@ sub_63_FDC8:
 	LDA PPUSTATUS
 	LDA #$00
 	STA PPUCTRL
-	LDA $00
+	LDA Temp_00
 	STA PPUADDR
 	LDA #$00
 	STA PPUADDR
@@ -2131,9 +2131,9 @@ loc_63_FDE1:
 	.byte $B9, $F5, $FD, $85, $01, $A0, $00, $A2, $03, $A5, $FC, $C9, $EF, $F0, $04, $A0
 	.byte $20, $A2, $04, $AD, $02, $20, $A9, $00, $8D, $00, $20
 loc_63_FE26:
-	LDA $00
+	LDA Temp_00
 	STA PPUADDR
-	LDA $01
+	LDA Temp_01
 	STA PPUADDR
 loc_63_FE30:
 	LDA $0737
@@ -2143,23 +2143,23 @@ loc_63_FE30:
 	DEX
 	BEQ loc_63_FE5E
 loc_63_FE3C:
-	LDA $01
+	LDA Temp_01
 	CLC
 	ADC #$01
-	STA $01
-	LDA $00
+	STA Temp_01
+	LDA Temp_00
 	ADC #$00
 sub_63_FE47:
-	STA $00
+	STA Temp_00
 	CMP #$23
 	BNE loc_63_FE30
-	LDA $01
+	LDA Temp_01
 	CMP #$C0
 	BNE loc_63_FE30
 	LDA #$28
-	STA $00
+	STA Temp_00
 	LDA #$00
-	STA $01
+	STA Temp_01
 	JMP loc_63_FE26
 loc_63_FE5E:
 	RTS
@@ -2168,16 +2168,16 @@ JumpTable_Dispatch:
 	ASL A
 	TAY
 	PLA
-	STA $00
+	STA Temp_00
 	PLA
-	STA $01
+	STA Temp_01
 	INY
-	LDA ($00),Y
-	STA $02
+	LDA (Temp_00),Y
+	STA Temp_02
 	INY
-	LDA ($00),Y
-	STA $03
-	JMP ($0002)
+	LDA (Temp_00),Y
+	STA Temp_03
+	JMP (Temp_02)
 ; A = bank: maps it at $A000, calls the routine at (FarCall_Target), then maps back the bank that was there. Flags from the routine are kept.
 FarCall_MapA000:
 	STA $1B
@@ -2226,14 +2226,14 @@ ReadControllers:
 loc_63_FECB:
 	JSR ReadPadBits
 loc_63_FECE:
-	LDA $00
+	LDA Temp_00
 loc_63_FED0:
 	PHA
 	JSR ReadPadBits
 	PLA
-	CMP $00
+	CMP Temp_00
 	BNE loc_63_FECE
-	ORA $01
+	ORA Temp_01
 	PHA
 	AND #$0F
 	TAX
@@ -2241,9 +2241,9 @@ loc_63_FED0:
 	AND #$F0
 	ORA Pad_NoOpposites,X
 	PHA
-	STA $02
+	STA Temp_02
 	EOR a:Pad_Held,Y
-	AND $02
+	AND Temp_02
 	STA a:Pad_Pressed,Y
 	STA Pad_PressedNow
 	PLA
@@ -2255,17 +2255,17 @@ loc_63_FED0:
 	BEQ loc_63_FF1C
 	LDA Pad_Held
 	AND #$30
-	STA $00
+	STA Temp_00
 	LDA Pad_Held+1
 	AND #$CF
-	ORA $00
+	ORA Temp_00
 	STA Pad_HeldNow
 	LDA Pad_Pressed
 	AND #$30
-	STA $00
+	STA Temp_00
 	LDA Pad_Pressed+1
 	AND #$CF
-	ORA $00
+	ORA Temp_00
 	STA Pad_PressedNow
 loc_63_FF1C:
 	LDA $06CC
@@ -2288,9 +2288,9 @@ ReadPadBits:
 loc_63_FF3B:
 	LDA JOY1,Y
 	LSR A
-	ROL $00
+	ROL Temp_00
 	LSR A
-	ROL $01
+	ROL Temp_01
 	DEX
 	BNE loc_63_FF3B
 	RTS

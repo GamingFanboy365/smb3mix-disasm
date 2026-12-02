@@ -72,7 +72,7 @@ dat_29_C36A:
 sub_29_C36D:
 	LDX $EE
 	LDA dat_29_C2E8,X
-	STA $00
+	STA Temp_00
 	LDY Player_Current
 	LDA Player_Character,Y
 	TAY
@@ -82,7 +82,7 @@ sub_29_C36D:
 	TAY
 	LDA dat_29_C355,Y
 	CLC
-	ADC $00
+	ADC Temp_00
 	STA CHRBank_Regs+2
 	LDA Player_X
 	SEC
@@ -106,7 +106,7 @@ loc_29_C3B1:
 	BNE loc_29_C3CB
 	LDA $0541
 	BEQ loc_29_C3EC
-	LDA $15
+	LDA Frame_Counter
 	AND #$01
 	BEQ loc_29_C3CB
 	DEC $0541
@@ -114,7 +114,7 @@ loc_29_C3B1:
 	LDA #$00
 	STA $05D4
 loc_29_C3CB:
-	LDA $15
+	LDA Frame_Counter
 	AND #$0F
 	LDY $0543
 	BNE loc_29_C3E8
@@ -133,14 +133,14 @@ loc_29_C3E8:
 loc_29_C3EA:
 	AND #$03
 loc_29_C3EC:
-	STA $00
+	STA Temp_00
 	LDA $0567
 	LDA $057E
 	ORA $0580
 	BEQ loc_29_C3FF
 	LDA #$20
-	ORA $00
-	STA $00
+	ORA Temp_00
+	STA Temp_00
 loc_29_C3FF:
 	TXA
 	ASL A
@@ -152,121 +152,121 @@ loc_29_C3FF:
 	LDX $0584
 	LDY #$00
 	LDA ($E1),Y
-	STA $020D,X
+	STA Sprite_RAM+13,X
 	INY
 	LDA ($E1),Y
-	STA $0211,X
+	STA Sprite_RAM+17,X
 	INY
 	LDA ($E1),Y
-	STA $0215,X
+	STA Sprite_RAM+21,X
 	INY
 	LDA ($E1),Y
-	STA $0201,X
+	STA Sprite_RAM+1,X
 	INY
 	LDA ($E1),Y
-	STA $0205,X
+	STA Sprite_RAM+5,X
 	INY
 	LDA ($E1),Y
-	STA $0209,X
+	STA Sprite_RAM+9,X
 	LDA $EF
 	AND #$C0
-	ORA $00
-	STA $0202,X
-	STA $0206,X
-	STA $020A,X
-	STA $020E,X
-	STA $0212,X
-	STA $0216,X
-	LDA $0201,X
-	CMP $0205,X
+	ORA Temp_00
+	STA Sprite_RAM+2,X
+	STA Sprite_RAM+6,X
+	STA Sprite_RAM+10,X
+	STA Sprite_RAM+14,X
+	STA Sprite_RAM+18,X
+	STA Sprite_RAM+22,X
+	LDA Sprite_RAM+1,X
+	CMP Sprite_RAM+5,X
 	BNE loc_29_C467
-	LDA $020E,X
+	LDA Sprite_RAM+14,X
 	AND #$BF
-	STA $0202,X
-	STA $020E,X
+	STA Sprite_RAM+2,X
+	STA Sprite_RAM+14,X
 	ORA #$40
-	STA $0206,X
-	STA $0212,X
+	STA Sprite_RAM+6,X
+	STA Sprite_RAM+18,X
 loc_29_C467:
 	LDA DebugMenu_World
-	STA $020C,X
-	STA $0210,X
-	STA $0214,X
+	STA Sprite_RAM+12,X
+	STA Sprite_RAM+16,X
+	STA Sprite_RAM+20,X
 	CLC
 	ADC #$10
-	STA $0200,X
-	STA $0204,X
-	STA $0208,X
+	STA Sprite_RAM,X
+	STA Sprite_RAM+4,X
+	STA Sprite_RAM+8,X
 	LDA $AB
-	STA $0203,X
-	STA $020F,X
+	STA Sprite_RAM+3,X
+	STA Sprite_RAM+15,X
 	CLC
 	ADC #$08
-	STA $0207,X
-	STA $0213,X
+	STA Sprite_RAM+7,X
+	STA Sprite_RAM+19,X
 	CLC
 	ADC #$08
-	STA $020B,X
-	STA $0217,X
+	STA Sprite_RAM+11,X
+	STA Sprite_RAM+23,X
 	LDA $EF
 	AND #$40
 	BEQ loc_29_C4EF
-	LDA $0201,X
+	LDA Sprite_RAM+1,X
 	PHA
-	LDA $0205,X
-	STA $0201,X
+	LDA Sprite_RAM+5,X
+	STA Sprite_RAM+1,X
 	PLA
-	STA $0205,X
-	LDA $020B,X
+	STA Sprite_RAM+5,X
+	LDA Sprite_RAM+11,X
 	CLC
 	ADC #$E8
-	STA $020B,X
-	STA $0217,X
-	LDA $020D,X
+	STA Sprite_RAM+11,X
+	STA Sprite_RAM+23,X
+	LDA Sprite_RAM+13,X
 	PHA
-	LDA $0211,X
-	STA $020D,X
+	LDA Sprite_RAM+17,X
+	STA Sprite_RAM+13,X
 	PLA
-	STA $0211,X
+	STA Sprite_RAM+17,X
 	LDA $053D
 	BEQ loc_29_C4EF
-	LDA $0203,X
+	LDA Sprite_RAM+3,X
 	CLC
 	ADC #$08
-	STA $0203,X
-	STA $020F,X
-	LDA $0207,X
+	STA Sprite_RAM+3,X
+	STA Sprite_RAM+15,X
+	LDA Sprite_RAM+7,X
 	CLC
 	ADC #$08
-	STA $0207,X
-	STA $0213,X
-	LDA $020B,X
+	STA Sprite_RAM+7,X
+	STA Sprite_RAM+19,X
+	LDA Sprite_RAM+11,X
 	CLC
 	ADC #$08
-	STA $020B,X
-	STA $0217,X
+	STA Sprite_RAM+11,X
+	STA Sprite_RAM+23,X
 loc_29_C4EF:
 	LDA $06CC
 	BEQ loc_29_C527
 	LDA DebugMenu_World
-	STA $0200,X
-	STA $0204,X
-	STA $0208,X
+	STA Sprite_RAM,X
+	STA Sprite_RAM+4,X
+	STA Sprite_RAM+8,X
 	CLC
 	ADC #$10
-	STA $020C,X
-	STA $0210,X
-	STA $0214,X
-	LDA $0202,X
+	STA Sprite_RAM+12,X
+	STA Sprite_RAM+16,X
+	STA Sprite_RAM+20,X
+	LDA Sprite_RAM+2,X
 	ORA #$80
-	STA $0202,X
-	STA $020E,X
-	STA $020A,X
-	LDA $0206,X
+	STA Sprite_RAM+2,X
+	STA Sprite_RAM+14,X
+	STA Sprite_RAM+10,X
+	LDA Sprite_RAM+6,X
 	ORA #$80
-	STA $0206,X
-	STA $0212,X
-	STA $0216,X
+	STA Sprite_RAM+6,X
+	STA Sprite_RAM+18,X
+	STA Sprite_RAM+22,X
 loc_29_C527:
 	LDA $056D
 	BEQ loc_29_C578
@@ -275,15 +275,15 @@ loc_29_C527:
 	BNE loc_29_C534
 	LDY #$F4
 loc_29_C534:
-	STY $00
+	STY Temp_00
 	LDY $056D
 	DEY
 	LDA a:$009A,Y
 	BEQ loc_29_C546
-	LDA $00
+	LDA Temp_00
 	CLC
 	ADC #$08
-	STA $00
+	STA Temp_00
 loc_29_C546:
 	LDA $D8
 	BEQ loc_29_C55D
@@ -302,48 +302,48 @@ loc_29_C550:
 	LDA #$00
 loc_29_C55D:
 	CLC
-	ADC $00
+	ADC Temp_00
 	CLC
 	ADC DebugMenu_World
-	STA $020C,X
-	STA $0210,X
-	STA $0214,X
+	STA Sprite_RAM+12,X
+	STA Sprite_RAM+16,X
+	STA Sprite_RAM+20,X
 	CLC
 	ADC #$10
-	STA $0200,X
-	STA $0204,X
-	STA $0208,X
+	STA Sprite_RAM,X
+	STA Sprite_RAM+4,X
+	STA Sprite_RAM+8,X
 loc_29_C578:
 	LDA $EE
 	CMP #$2D
 	BNE loc_29_C59E
-	LDA $0200,X
-	STA $0214,X
+	LDA Sprite_RAM,X
+	STA Sprite_RAM+20,X
 	LDA #$F8
 	LDY $EF
 	BEQ loc_29_C58C
 	LDA #$10
 loc_29_C58C:
 	CLC
-	ADC $020F,X
-	STA $0217,X
+	ADC Sprite_RAM+15,X
+	STA Sprite_RAM+23,X
 	LDA #$1B
-	STA $0215,X
-	LDA $020E,X
-	STA $0216,X
+	STA Sprite_RAM+21,X
+	LDA Sprite_RAM+14,X
+	STA Sprite_RAM+22,X
 loc_29_C59E:
 	LDA $EF
 	AND #$80
 	BEQ loc_29_C5BC
-	LDA $0200,X
-	STA $020C,X
-	STA $0210,X
-	STA $0214,X
+	LDA Sprite_RAM,X
+	STA Sprite_RAM+12,X
+	STA Sprite_RAM+16,X
+	STA Sprite_RAM+20,X
 	CLC
 	ADC #$F0
-	STA $0200,X
-	STA $0204,X
-	STA $0208,X
+	STA Sprite_RAM,X
+	STA Sprite_RAM+4,X
+	STA Sprite_RAM+8,X
 loc_29_C5BC:
 	LDA #$00
 	STA $0579
@@ -368,22 +368,22 @@ loc_29_C5D6:
 loc_29_C5E4:
 	INC $0579
 	TYA
-	STA $020C,X
-	STA $0210,X
-	STA $0214,X
+	STA Sprite_RAM+12,X
+	STA Sprite_RAM+16,X
+	STA Sprite_RAM+20,X
 loc_29_C5F1:
 	TYA
-	STA $0200,X
-	STA $0204,X
-	STA $0208,X
+	STA Sprite_RAM,X
+	STA Sprite_RAM+4,X
+	STA Sprite_RAM+8,X
 loc_29_C5FB:
 	LDY #$05
 loc_29_C5FD:
-	LDA $0201,X
+	LDA Sprite_RAM+1,X
 	CMP #$F1
 	BNE loc_29_C609
 	LDA #$F8
-	STA $0200,X
+	STA Sprite_RAM,X
 loc_29_C609:
 	INX
 	INX
@@ -396,12 +396,12 @@ loc_29_C609:
 	LDA $84
 	SEC
 	SBC Scroll_X
-	STA $0203
-	STA $0207
+	STA Sprite_RAM+3
+	STA Sprite_RAM+7
 	CLC
 	ADC #$08
-	STA $020B
-	STA $020F
+	STA Sprite_RAM+11
+	STA Sprite_RAM+15
 	LDA $85
 	SEC
 	SBC $0536
@@ -410,23 +410,23 @@ loc_29_C609:
 	BCC loc_29_C636
 	LDA #$00
 loc_29_C636:
-	STA $0200
-	STA $0208
+	STA Sprite_RAM
+	STA Sprite_RAM+8
 	PLA
 	CLC
 	ADC #$10
-	STA $0204
-	STA $020C
+	STA Sprite_RAM+4
+	STA Sprite_RAM+12
 	LDA #$77
-	STA $0201
-	STA $0205
-	STA $0209
-	STA $020D
+	STA Sprite_RAM+1
+	STA Sprite_RAM+5
+	STA Sprite_RAM+9
+	STA Sprite_RAM+13
 	LDA #$20
-	STA $0202
-	STA $0206
-	STA $020A
-	STA $020E
+	STA Sprite_RAM+2
+	STA Sprite_RAM+6
+	STA Sprite_RAM+10
+	STA Sprite_RAM+14
 loc_29_C662:
 	RTS
 sub_29_C663:
@@ -510,10 +510,10 @@ loc_29_C6EE:
 	TAX
 	LDY $ED
 	BNE loc_29_C706
-	STX $00
+	STX Temp_00
 	LDA #$0B
 	SEC
-	SBC $00
+	SBC Temp_00
 	TAX
 loc_29_C706:
 	AND #$01
@@ -610,12 +610,12 @@ loc_29_C7A8:
 	ADC $0553
 	BCC loc_29_C7C1
 	INC Scroll_Y
-	LDA $A7
+	LDA Objects_Y+4
 	SEC
 	SBC #$01
-	STA $A7
+	STA Objects_Y+4
 	BCS loc_29_C7C1
-	DEC $8C
+	DEC Objects_YHi+4
 loc_29_C7C1:
 	PLA
 	JSR JumpTable_Dispatch
@@ -757,10 +757,10 @@ loc_29_C8AD:
 	BPL loc_29_C8D7
 	LDX $0584
 	LDA #$F8
-	STA $0200,X
-	STA $0204,X
-	STA $020C,X
-	STA $0210,X
+	STA Sprite_RAM,X
+	STA Sprite_RAM+4,X
+	STA Sprite_RAM+12,X
+	STA Sprite_RAM+16,X
 loc_29_C8D7:
 	RTS
 loc_29_C8D8:
@@ -776,9 +776,9 @@ loc_29_C8D8:
 loc_29_C8EC:
 	TAX
 	LDA #$F8
-	STA $0200,X
-	STA $0204,X
-	STA $0208,X
+	STA Sprite_RAM,X
+	STA Sprite_RAM+4,X
+	STA Sprite_RAM+8,X
 loc_29_C8F8:
 	RTS
 loc_29_C8F9:
@@ -801,35 +801,35 @@ loc_29_C911:
 loc_29_C922:
 	CLC
 	ADC $AB
-	STA $0203,Y
+	STA Sprite_RAM+3,Y
 	CLC
 	ADC #$08
-	STA $0207,Y
+	STA Sprite_RAM+7,Y
 	LDA Player_YHi
-	STA $00
+	STA Temp_00
 	LDA dat_29_C90A,X
 	BPL loc_29_C939
-	DEC $00
+	DEC Temp_00
 loc_29_C939:
 	CLC
 	ADC DebugMenu_World
 	BCC loc_29_C940
-	INC $00
+	INC Temp_00
 loc_29_C940:
-	LDX $00
+	LDX Temp_00
 	CPX #$01
 	BPL loc_29_C961
-	STA $0200,Y
-	STA $0204,Y
+	STA Sprite_RAM,Y
+	STA Sprite_RAM+4,Y
 	LDA #$99
-	STA $0201,Y
-	STA $0205,Y
-	LDA $15
+	STA Sprite_RAM+1,Y
+	STA Sprite_RAM+5,Y
+	LDA Frame_Counter
 	AND #$06
 	LSR A
-	STA $0202,Y
+	STA Sprite_RAM+2,Y
 	ORA #$40
-	STA $0206,Y
+	STA Sprite_RAM+6,Y
 loc_29_C961:
 	RTS
 dat_29_C962:
@@ -850,15 +850,15 @@ loc_29_C975:
 	ORA $EF
 	STA $EF
 	JSR sub_08_BEAE
-	LDA $15
+	LDA Frame_Counter
 	AND #$06
 	LSR A
-	STA $00
+	STA Temp_00
 sub_29_C98B:
 	LDA $ED
 	ASL A
 	ASL A
-	ORA $00
+	ORA Temp_00
 	TAY
 	LDA dat_08_A007,Y
 loc_29_C995:
@@ -890,10 +890,10 @@ loc_29_C9B1:
 	ASL A
 	TAY
 	LDA dat_29_C99B,Y
-	STA $00
+	STA Temp_00
 	LDA dat_29_C99C,Y
-	STA $01
-	JMP ($0000)
+	STA Temp_01
+	JMP (Temp_00)
 loc_29_C9C8:
 	RTS
 loc_29_C9C9:
@@ -941,7 +941,7 @@ loc_29_CA16:
 	STA $EF
 	LDY #$00
 loc_29_CA21:
-	LDA $15
+	LDA Frame_Counter
 	LSR A
 	BCC loc_29_CA42
 	LDA dat_29_C9AB,Y
@@ -962,7 +962,7 @@ loc_29_CA42:
 	JSR sub_29_CDCF
 	LDX $0584
 	LDA #$F8
-	STA $0208,X
+	STA Sprite_RAM+8,X
 	LDA $0500
 	BNE loc_29_CA55
 	JSR sub_29_CE0E
@@ -1016,9 +1016,9 @@ loc_29_CA9C:
 	JMP sub_08_A1F3
 loc_29_CAA8:
 	LDA dat_29_CA64,X
-	STA $09
+	STA Temp_09
 	LDA #$08
-	STA $0A
+	STA Temp_0A
 	JSR sub_08_B112
 	SEC
 	SBC #$B3
@@ -1118,32 +1118,32 @@ loc_29_CB5E:
 	TAY
 loc_29_CB68:
 	LDA dat_29_CAD1,Y
-	STA $09
+	STA Temp_09
 	LDA dat_29_CAD2,Y
-	STA $0A
+	STA Temp_0A
 	JSR sub_08_B112
-	STA $00
+	STA Temp_00
 	SEC
 	SBC #$92
 	CMP #$02
 	BCS loc_29_CB81
 	JMP loc_29_CBA9
 loc_29_CB81:
-	LDA $00
+	LDA Temp_00
 	CMP #$9E
 	BNE loc_29_CB8A
 	JMP loc_29_CBA9
 loc_29_CB8A:
-	LDA $00
+	LDA Temp_00
 	SEC
 	SBC #$50
 	CMP #$04
 	BCS loc_29_CBA3
-	STX $00
+	STX Temp_00
 	LDA $0567
 	AND #$82
 	EOR #$02
-	ORA $00
+	ORA Temp_00
 	STA $0567
 	LDX #$00
 loc_29_CBA3:
@@ -1181,10 +1181,10 @@ loc_29_CBD1:
 	ASL A
 	TAY
 	LDA dat_29_CBC7,Y
-	STA $00
+	STA Temp_00
 	LDA dat_29_CBC8,Y
-	STA $01
-	JMP ($0000)
+	STA Temp_01
+	JMP (Temp_00)
 loc_29_CBE2:
 	LDA $0537
 	BNE loc_29_CC06
@@ -1234,13 +1234,13 @@ loc_29_CC38:
 	LDA $84
 	CLC
 	ADC #$10
-	STA $0200,X
+	STA Sprite_RAM,X
 	LDA dat_29_CD12,Y
-	STA $0201,X
+	STA Sprite_RAM+1,X
 	LDA #$01
-	STA $0202,X
+	STA Sprite_RAM+2,X
 	LDA dat_29_CD27,Y
-	STA $0203,X
+	STA Sprite_RAM+3,X
 	INX
 	INX
 	INX
@@ -1250,13 +1250,13 @@ loc_29_CC38:
 	LDY #$04
 loc_29_CC5A:
 	LDA dat_29_CD0D,Y
-	STA $0200,X
+	STA Sprite_RAM,X
 	LDA dat_29_CD03,Y
-	STA $0201,X
+	STA Sprite_RAM+1,X
 	LDA #$01
-	STA $0202,X
+	STA Sprite_RAM+2,X
 	LDA dat_29_CD08,Y
-	STA $0203,X
+	STA Sprite_RAM+3,X
 	INX
 	INX
 	INX
@@ -1273,13 +1273,13 @@ loc_29_CC78:
 	ASL A
 	CLC
 	ADC #$75
-	STA $02FC
+	STA Sprite_RAM+252
 	LDA #$0F
-	STA $02FD
+	STA Sprite_RAM+253
 	LDA #$01
-	STA $02FE
+	STA Sprite_RAM+254
 	LDA #$60
-	STA $02FF
+	STA Sprite_RAM+255
 	LDA Pad_PressedNow
 	AND #$0C
 	BEQ loc_29_CCA8
@@ -1399,13 +1399,13 @@ sub_29_CD95:
 	LDY #$0E
 loc_29_CD97:
 	LDA $84
-	STA $0200,X
+	STA Sprite_RAM,X
 	LDA dat_29_CD18,Y
-	STA $0201,X
+	STA Sprite_RAM+1,X
 	LDA #$01
-	STA $0202,X
+	STA Sprite_RAM+2,X
 	LDA dat_29_CD27,Y
-	STA $0203,X
+	STA Sprite_RAM+3,X
 	INX
 	INX
 	INX
@@ -1438,11 +1438,11 @@ sub_29_CDCF:
 	JSR sub_08_BEAE
 	DEC Player_Y
 	DEC Player_Y
-	LDA $15
+	LDA Frame_Counter
 	AND #$0C
 	LSR A
 	LSR A
-	STA $00
+	STA Temp_00
 	JSR sub_29_C98B
 	INC Player_Y
 	INC Player_Y
@@ -1477,39 +1477,39 @@ sub_29_CE1E:
 	LSR A
 	TAY
 	LDA dat_29_CE1A,Y
-	STA $01
+	STA Temp_01
 	LDY $0584
 	LDA #$C1
-	STA $00
+	STA Temp_00
 loc_29_CE32:
 	LDA DebugMenu_World
 	CLC
 	ADC #$08
-	STA $0200,Y
-	LDA $01
-	STA $0201,Y
-	LDA $00
-	STA $0202,Y
+	STA Sprite_RAM,Y
+	LDA Temp_01
+	STA Sprite_RAM+1,Y
+	LDA Temp_00
+	STA Sprite_RAM+2,Y
 	LDA Player_X
 	SEC
 	SBC Scroll_X
-	STA $0203,Y
-	LDA $00
+	STA Sprite_RAM+3,Y
+	LDA Temp_00
 	AND #$F0
 	BEQ loc_29_CE5B
-	LDA $0203,Y
+	LDA Sprite_RAM+3,Y
 	CLC
 	ADC #$08
-	STA $0203,Y
+	STA Sprite_RAM+3,Y
 loc_29_CE5B:
 	INY
 	INY
 	INY
 	INY
-	LDA $00
+	LDA Temp_00
 	SEC
 	SBC #$C0
-	STA $00
+	STA Temp_00
 	BCS loc_29_CE32
 	RTS
 sub_29_CE69:
@@ -1521,46 +1521,46 @@ sub_29_CE69:
 	STA $0523
 	STY $0522
 	LDA dat_62_801E,Y
-	STA $63
+	STA TileMem_Ptr
 	LDA dat_62_802E,Y
-	STA $64
+	STA TileMem_Ptr+1
 	LDA $0523
 	AND #$F0
-	STA $05
+	STA Temp_05
 	LDA $0521
 	LSR A
 	LSR A
 	LSR A
 	LSR A
-	ORA $05
-	STA $04
+	ORA Temp_05
+	STA Temp_04
 	LDA #$00
-	STA $06
+	STA Temp_06
 	BEQ loc_29_CEE5
 loc_29_CE9F:
 	LDA $0520
 	ASL A
 	TAX
 	LDA dat_62_8000,X
-	STA $63
+	STA TileMem_Ptr
 	LDA dat_62_8001,X
-	STA $64
+	STA TileMem_Ptr+1
 	LDA #$00
-	STA $06
+	STA Temp_06
 	LDA $0522
 	BEQ loc_29_CEB9
-	INC $64
+	INC TileMem_Ptr+1
 loc_29_CEB9:
 	LDA $0523
 	AND #$F0
-	STA $05
+	STA Temp_05
 	LDA $0521
 	LSR A
 	LSR A
 	LSR A
 	LSR A
-	ORA $05
-	STA $04
+	ORA Temp_05
+	STA Temp_04
 	LDA $0522
 	BNE loc_29_CED9
 	LDA $0523
@@ -1571,9 +1571,9 @@ loc_29_CED9:
 	LDA $0523
 	CLC
 	ADC #$10
-	STA $05
+	STA Temp_05
 	LDA #$01
-	STA $06
+	STA Temp_06
 loc_29_CEE5:
 	LDA $055A
 	BNE loc_29_CEEB
@@ -1651,9 +1651,9 @@ dat_29_CF8F:
 loc_29_CFEF:
 	LDX $055A
 	DEX
-	LDY $04
+	LDY Temp_04
 	LDA dat_29_CF77,X
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	LDA $0521
 	CMP Scroll_X
 	LDA $0520
@@ -1671,7 +1671,7 @@ loc_29_D00C:
 	INY
 	CPY #$04
 	BNE loc_29_D00C
-	LDA $05
+	LDA Temp_05
 	ASL A
 	ADC #$00
 	ASL A
@@ -1679,19 +1679,19 @@ loc_29_D00C:
 	PHA
 	AND #$0F
 	ORA #$20
-	LDY $06
+	LDY Temp_06
 	BEQ loc_29_D02B
 	ORA #$08
 loc_29_D02B:
 	STA $036C
 	PLA
 	AND #$F0
-	STA $01
+	STA Temp_01
 	LDA $0521
 	LSR A
 	LSR A
 	LSR A
-	ORA $01
+	ORA Temp_01
 	STA $036D
 loc_29_D03E:
 	LDA #$00
@@ -1732,8 +1732,8 @@ loc_29_D1A4:
 	LDA $055A
 	CMP #$20
 	BNE loc_29_D1B7
-	LDY $04
-	LDA ($63),Y
+	LDY Temp_04
+	LDA (TileMem_Ptr),Y
 	CMP #$96
 	BEQ loc_29_D1BD
 	BNE loc_29_D1BC
@@ -1746,37 +1746,37 @@ loc_29_D1BC:
 	INX
 loc_29_D1BD:
 	LDY dat_29_D0B2,X
-	STX $0A
+	STX Temp_0A
 	LDX $0300
 	LDA #$1D
-	STA $00
+	STA Temp_00
 loc_29_D1C9:
 	LDA dat_29_D0BB,Y
 	STA $0301,X
 	INX
 	INY
-	DEC $00
+	DEC Temp_00
 	BNE loc_29_D1C9
-	LDA $0A
+	LDA Temp_0A
 	ASL A
 	ASL A
-	STA $0A
+	STA Temp_0A
 	LDA #$00
-	STA $02
+	STA Temp_02
 loc_29_D1DF:
-	LDA $04
+	LDA Temp_04
 	AND #$F0
-	LDY $06
+	LDY Temp_06
 	BEQ loc_29_D1EA
 	CLC
 	ADC #$10
 loc_29_D1EA:
-	STA $05
-	LDA $04
+	STA Temp_05
+	LDA Temp_04
 	AND #$0F
 	ASL A
-	STA $07
-	LDA $05
+	STA Temp_07
+	LDA Temp_05
 	ASL A
 	ADC #$00
 	ASL A
@@ -1784,13 +1784,13 @@ loc_29_D1EA:
 	PHA
 	AND #$03
 	ORA #$20
-	LDY $06
+	LDY Temp_06
 	BEQ loc_29_D206
 	ORA #$08
 loc_29_D206:
-	STA $08
+	STA Temp_08
 	LDX #$00
-	LDA $02
+	LDA Temp_02
 	BEQ loc_29_D210
 	LDX #$0E
 loc_29_D210:
@@ -1798,35 +1798,35 @@ loc_29_D210:
 	CLC
 	ADC $0300
 	TAX
-	LDA $08
+	LDA Temp_08
 	STA $0301,X
 	STA $0308,X
 	PLA
 	AND #$F0
-	ORA $07
-	STA $03
+	ORA Temp_07
+	STA Temp_03
 	STA $0302,X
 	CLC
 	ADC #$20
 	STA $0309,X
-	LDY $04
-	LDX $0A
+	LDY Temp_04
+	LDX Temp_0A
 	LDA dat_29_D180,X
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	INY
 	LDA dat_29_D181,X
-	STA ($63),Y
-	LDA $04
+	STA (TileMem_Ptr),Y
+	LDA Temp_04
 	CLC
 	ADC #$10
-	STA $04
-	LDA $64
+	STA Temp_04
+	LDA TileMem_Ptr+1
 	ADC #$00
-	STA $64
-	INC $0A
-	INC $0A
-	INC $02
-	LDA $02
+	STA TileMem_Ptr+1
+	INC Temp_0A
+	INC Temp_0A
+	INC Temp_02
+	LDA Temp_02
 	CMP #$02
 	BNE loc_29_D1DF
 	LDA $0300
@@ -1839,7 +1839,7 @@ loc_29_D210:
 	RTS
 loc_29_D268:
 	LDA #$00
-	STA $05
+	STA Temp_05
 	LDA $0522
 	BNE loc_29_D278
 	LDA $0523
@@ -1847,8 +1847,8 @@ loc_29_D268:
 	BCC loc_29_D293
 loc_29_D278:
 	LDA #$10
-	STA $05
-	LDA $04
+	STA Temp_05
+	LDA Temp_04
 	CLC
 	ADC #$10
 	AND #$EE
@@ -1857,65 +1857,65 @@ loc_29_D278:
 	BCS loc_29_D290
 	LDY $0522
 	BEQ loc_29_D290
-	DEC a:$0064
+	DEC a:TileMem_Ptr+1
 loc_29_D290:
 	JMP loc_29_D297
 loc_29_D293:
-	LDA $04
+	LDA Temp_04
 	AND #$EE
 loc_29_D297:
 	TAY
 	LDA $0523
 	CLC
-	ADC $05
+	ADC Temp_05
 	LSR A
 	LSR A
 	AND #$38
-	STA $04
+	STA Temp_04
 	LDA $0521
 	ROL A
 	ROL A
 	ROL A
 	ROL A
 	AND #$07
-	ORA $04
-	STA $04
-	LDA ($63),Y
-	STA $00
+	ORA Temp_04
+	STA Temp_04
+	LDA (TileMem_Ptr),Y
+	STA Temp_00
 	INY
-	LDA ($63),Y
-	STA $01
+	LDA (TileMem_Ptr),Y
+	STA Temp_01
 	TYA
 	CLC
 	ADC #$0F
 	TAY
 	BCC loc_29_D2C3
-	INC $64
+	INC TileMem_Ptr+1
 loc_29_D2C3:
-	LDA ($63),Y
-	STA $02
+	LDA (TileMem_Ptr),Y
+	STA Temp_02
 	INY
-	LDA ($63),Y
-	STA $03
-	LDA $01
+	LDA (TileMem_Ptr),Y
+	STA Temp_03
+	LDA Temp_01
 	JSR sub_29_D307
-	LDA $02
+	LDA Temp_02
 	JSR sub_29_D307
-	LDA $03
+	LDA Temp_03
 	JSR sub_29_D307
 	LDX $0300
-	LSR $05
+	LSR Temp_05
 	LDA #$23
 	CLC
-	ADC $05
+	ADC Temp_05
 	STA $0301,X
-	LDA $04
+	LDA Temp_04
 	CLC
 	ADC #$C0
 	STA $0302,X
 	LDA #$01
 	STA $0303,X
-	LDA $00
+	LDA Temp_00
 	STA $0304,X
 	LDA #$00
 	STA $0305,X
@@ -1925,11 +1925,11 @@ loc_29_D2C3:
 	STA $0300
 	RTS
 sub_29_D307:
-	LSR $00
-	LSR $00
+	LSR Temp_00
+	LSR Temp_00
 	AND #$C0
-	ORA $00
-	STA $00
+	ORA Temp_00
+	STA Temp_00
 	RTS
 	.byte $00, $37, $6E, $00, $00, $06, $0A, $30, $30, $30, $30, $0B, $00, $00, $06, $31
 	.byte $34, $34, $34, $34, $33, $00, $00, $06, $31, $34, $34, $34, $34, $33, $00, $00
@@ -1999,7 +1999,7 @@ loc_29_D4EA:
 	BEQ loc_29_D50C
 	CPY #$FF
 	BEQ sub_29_D503
-	LDA $15
+	LDA Frame_Counter
 	AND #$01
 	BEQ loc_29_D4FD
 	DEY
@@ -2090,7 +2090,7 @@ loc_29_D5B0:
 loc_29_D5B5:
 	LDA $053D
 	BEQ loc_29_D5D4
-	LDA $15
+	LDA Frame_Counter
 	LSR A
 	PHA
 	AND #$07
@@ -2182,8 +2182,8 @@ loc_29_D643:
 	BNE loc_29_D65D
 	LDY #$08
 loc_29_D65D:
-	STY $00
-	LDA $15
+	STY Temp_00
+	LDA Frame_Counter
 	AND #$0C
 	LSR A
 	LSR A
@@ -2194,7 +2194,7 @@ loc_29_D65D:
 	STA $EF
 	PLA
 	CLC
-	ADC $00
+	ADC Temp_00
 	TAY
 	LDA dat_29_D56D,Y
 	STA $EE

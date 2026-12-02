@@ -307,10 +307,10 @@ loc_39_C299:
 	ASL A
 	ASL A
 loc_39_C2AB:
-	STA $00
+	STA Temp_00
 	LDA #$A0
 	SEC
-	SBC $00
+	SBC Temp_00
 	STA SQ1_LO
 	LDA #$9F
 	BNE loc_39_C2BB

@@ -57,7 +57,7 @@ loc_28_A067:
 	JSR sub_63_E2CC
 	LDA $7A23
 	BEQ loc_28_A083
-	LDA $15
+	LDA Frame_Counter
 	AND #$04
 	BNE loc_28_A083
 	JSR sub_63_E2CC

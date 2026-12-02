@@ -76,12 +76,12 @@ loc_40_A40A:
 	CPY #$F0
 	BNE loc_40_A40A
 	LDA #$0F
-	STA $09
+	STA Temp_09
 loc_40_A41A:
-	LDA $09
+	LDA Temp_09
 	TAY
 	JSR sub_40_A4DB
-	DEC $09
+	DEC Temp_09
 	BPL loc_40_A41A
 	JMP loc_62_9644
 dat_40_A427:
@@ -103,24 +103,24 @@ sub_40_A4DB:
 	ASL A
 	TAY
 	LDA dat_62_8000,Y
-	STA $63
-	STA $00
+	STA TileMem_Ptr
+	STA Temp_00
 	LDA dat_62_8001,Y
-	STA $64
-	STA $01
+	STA TileMem_Ptr+1
+	STA Temp_01
 	LDY #$B0
 	LDX #$00
 loc_40_A4F0:
 	LDA #$0F
-	STA $02
+	STA Temp_02
 loc_40_A4F4:
 	LDA dat_40_A427,X
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	INX
 	INY
 	CPX #$B0
 	BEQ loc_40_A50E
-	DEC $02
+	DEC Temp_02
 	BPL loc_40_A4F4
 	DEY
 	TYA
@@ -129,17 +129,17 @@ loc_40_A4F4:
 	JSR $D2FA
 	JMP loc_40_A4F0
 loc_40_A50E:
-	LDA $00
-	STA $63
-	LDA $01
+	LDA Temp_00
+	STA TileMem_Ptr
+	LDA Temp_01
 	CLC
 	ADC #$01
-	STA $64
+	STA TileMem_Ptr+1
 	LDY #$70
 	LDX #$03
 loc_40_A51D:
 	LDA dat_40_A4D7,X
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	INY
 	TYA
 	AND #$0F
@@ -150,7 +150,7 @@ loc_40_A51D:
 dat_40_A52C:
 	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69
 LevelGen_B40_Variable:
-	LDA $0E
+	LDA Temp_0E
 	AND #$E0
 	LSR A
 	LSR A
@@ -184,7 +184,7 @@ dat_40_A54F:
 	.byte $25, $CE, $25, $CE, $25, $CE, $25, $CE, $00, $00, $EE, $C6, $00, $00, $00, $00
 	.byte $00, $00, $00, $00, $55, $C7, $2B, $C8, $E7, $CB, $8E, $C9, $21, $CE
 LevelGen_B40_Fixed:
-	LDA $0E
+	LDA Temp_0E
 	AND #$E0
 	LSR A
 	CLC
@@ -200,185 +200,185 @@ dat_40_A5C8:
 	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
 	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $7C, $C8
 sub_40_A61C:
-	LDA $00
-	STA $63
-	LDA $01
-	STA $64
-	LDA $0700
+	LDA Temp_00
+	STA TileMem_Ptr
+	LDA Temp_01
+	STA TileMem_Ptr+1
+	LDA TileMem_Offset
 	CLC
 	ADC #$10
-	STA $0700
+	STA TileMem_Offset
 	TAY
-	LDA $64
+	LDA TileMem_Ptr+1
 	ADC #$00
-	STA $64
-	STA $01
+	STA TileMem_Ptr+1
+	STA Temp_01
 	RTS
 loc_40_A637:
 	LDA $0706
 	AND #$0F
-	STA $02
+	STA Temp_02
 	PHA
-	LDA $63
-	STA $00
-	LDA $64
-	STA $01
-	LDY $0700
+	LDA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	STA Temp_01
+	LDY TileMem_Offset
 	LDA #$48
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	JSR $DDE5
 loc_40_A651:
 	LDA #$49
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	JSR $DDE5
 	LDA #$49
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	JSR $DDE5
-	DEC $02
+	DEC Temp_02
 	BPL loc_40_A651
 	LDA #$4A
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	JSR $DDE5
 	PLA
 	CLC
 	ADC #$01
-	STA $02
+	STA Temp_02
 	JSR sub_40_A61C
 loc_40_A673:
 	JSR $DDE5
 	LDA #$47
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	JSR $DDE5
-	DEC $02
+	DEC Temp_02
 	BPL loc_40_A673
 	RTS
 loc_40_A682:
 	LDA $0706
 	AND #$0F
-	STA $02
-	LDY $0700
+	STA Temp_02
+	LDY TileMem_Offset
 	LDA #$4B
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	JSR $D2FA
 loc_40_A693:
 	LDA #$4C
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	JSR $D2FA
-	DEC $02
+	DEC Temp_02
 	BPL loc_40_A693
 	RTS
 loc_40_A69F:
-	LDA $63
-	STA $00
-	LDA $64
-	STA $01
+	LDA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	STA Temp_01
 	LDA #$00
-	STA $02
+	STA Temp_02
 	LDA $0706
 	AND #$0F
-	STA $03
+	STA Temp_03
 loc_40_A6B2:
-	LDY $0700
-	LDA $02
-	STA $04
+	LDY TileMem_Offset
+	LDA Temp_02
+	STA Temp_04
 	LDA #$4D
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	JMP loc_40_A6C4
 loc_40_A6C0:
 	LDA #$4E
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 loc_40_A6C4:
 	JSR $DDE5
-	DEC $04
+	DEC Temp_04
 	BPL loc_40_A6C0
 	LDA #$01
-	STA $02
-	LDA $00
-	STA $63
-	LDA $01
-	STA $64
-	LDA $0700
+	STA Temp_02
+	LDA Temp_00
+	STA TileMem_Ptr
+	LDA Temp_01
+	STA TileMem_Ptr+1
+	LDA TileMem_Offset
 	CLC
 	ADC #$0F
 	TAY
-	LDA $64
+	LDA TileMem_Ptr+1
 	ADC #$00
-	STA $64
-	STA $01
+	STA TileMem_Ptr+1
+	STA Temp_01
 	TYA
 	AND #$0F
 	CMP #$0F
 	BNE loc_40_A70B
-	LDA $63
+	LDA TileMem_Ptr
 	SEC
 	SBC #$B0
-	STA $63
-	STA $00
-	LDA $64
+	STA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
 	SBC #$01
-	STA $64
-	STA $01
+	STA TileMem_Ptr+1
+	STA Temp_01
 	TYA
 	CLC
 	ADC #$10
 	TAY
-	LDA $64
+	LDA TileMem_Ptr+1
 	ADC #$00
-	STA $64
-	STA $01
+	STA TileMem_Ptr+1
+	STA Temp_01
 loc_40_A70B:
-	STY $0700
-	DEC $03
+	STY TileMem_Offset
+	DEC Temp_03
 	BPL loc_40_A6B2
 	RTS
 loc_40_A713:
-	LDA $63
-	STA $00
-	LDA $64
-	STA $01
+	LDA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	STA Temp_01
 	LDA #$00
-	STA $02
+	STA Temp_02
 	LDA $0706
 	AND #$0F
-	STA $03
+	STA Temp_03
 loc_40_A726:
-	LDY $0700
-	LDA $02
-	STA $04
+	LDY TileMem_Offset
+	LDA Temp_02
+	STA Temp_04
 	BEQ loc_40_A740
 loc_40_A72F:
-	LDA $04
+	LDA Temp_04
 	CMP #$02
 	BCS loc_40_A739
 	LDA #$50
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 loc_40_A739:
 	JSR $DDE5
-	DEC $04
+	DEC Temp_04
 	BNE loc_40_A72F
 loc_40_A740:
 	LDA #$4F
-	STA ($63),Y
-	LDA $00
-	STA $63
-	LDA $01
-	STA $64
-	LDA $0700
+	STA (TileMem_Ptr),Y
+	LDA Temp_00
+	STA TileMem_Ptr
+	LDA Temp_01
+	STA TileMem_Ptr+1
+	LDA TileMem_Offset
 	CLC
 	ADC #$10
-	STA $0700
-	LDA $64
+	STA TileMem_Offset
+	LDA TileMem_Ptr+1
 	ADC #$00
-	STA $64
-	STA $01
-	INC $02
-	DEC $03
+	STA TileMem_Ptr+1
+	STA Temp_01
+	INC Temp_02
+	DEC Temp_03
 	BPL loc_40_A726
 	RTS
 loc_40_A764:
 	LDY #$00
 	LDA (Level_LayoutPtr),Y
-	STA $02
+	STA Temp_02
 	LDA Level_LayoutPtr
 	CLC
 	ADC #$01
@@ -386,12 +386,12 @@ loc_40_A764:
 	LDA Level_LayoutPtr+1
 	ADC #$00
 	STA Level_LayoutPtr+1
-	LDY $0700
+	LDY TileMem_Offset
 loc_40_A77A:
 	LDA #$54
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	JSR $DDE5
-	DEC $02
+	DEC Temp_02
 	BNE loc_40_A77A
 	RTS
 loc_40_A786:
@@ -404,7 +404,7 @@ loc_40_A78C:
 loc_40_A78E:
 	LDY #$00
 	LDA (Level_LayoutPtr),Y
-	STA $02
+	STA Temp_02
 	LDA Level_LayoutPtr
 	CLC
 	ADC #$01
@@ -412,25 +412,25 @@ loc_40_A78E:
 	LDA Level_LayoutPtr+1
 	ADC #$00
 	STA Level_LayoutPtr+1
-	LDA $63
-	STA $00
-	LDA $64
-	STA $01
+	LDA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	STA Temp_01
 	LDA $0706
 	AND #$0F
-	STA $03
-	LDY $0700
+	STA Temp_03
+	LDY TileMem_Offset
 loc_40_A7B3:
-	LDA $02
-	STA $04
+	LDA Temp_02
+	STA Temp_04
 loc_40_A7B7:
 	LDA dat_40_A78A,X
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	JSR $DDE5
-	DEC $04
+	DEC Temp_04
 	BNE loc_40_A7B7
 	JSR sub_40_A61C
-	DEC $03
+	DEC Temp_03
 	BPL loc_40_A7B3
 	RTS
 	.byte $AC, $00, $07, $A9, $42, $91, $63, $98, $18, $69, $10, $A8, $A5, $64, $69, $00
@@ -443,18 +443,18 @@ dat_40_A7E2:
 	.byte $81, $82
 loc_40_A824:
 	LDA dat_62_8000
-	STA $63
-	STA $00
+	STA TileMem_Ptr
+	STA Temp_00
 	LDA dat_62_8001
-	STA $64
-	STA $01
+	STA TileMem_Ptr+1
+	STA Temp_01
 	LDY #$F0
 	LDX #$00
 loc_40_A836:
 	LDA #$0F
-	STA $02
+	STA Temp_02
 loc_40_A83A:
-	LDA $02
+	LDA Temp_02
 	CMP #$0A
 	BCS loc_40_A844
 	LDA #$84
@@ -463,9 +463,9 @@ loc_40_A844:
 	LDA dat_40_A7E2,X
 	INX
 loc_40_A848:
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	INY
-	DEC $02
+	DEC Temp_02
 	BPL loc_40_A83A
 	CPX #$42
 	BEQ loc_40_A85E
@@ -477,26 +477,26 @@ loc_40_A848:
 	JMP loc_40_A836
 loc_40_A85E:
 	LDA dat_62_8002
-	STA $63
+	STA TileMem_Ptr
 	LDA dat_62_8003
-	STA $64
+	STA TileMem_Ptr+1
 	LDY #$F0
 	LDX #$B0
 loc_40_A86C:
 	LDA #$84
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	INY
 	BNE loc_40_A875
-	INC $64
+	INC TileMem_Ptr+1
 loc_40_A875:
 	DEX
 	BNE loc_40_A86C
 	RTS
 loc_40_A879:
 	LDA dat_62_8000
-	STA $63
+	STA TileMem_Ptr
 	LDA dat_62_8001
-	STA $64
+	STA TileMem_Ptr+1
 	LDY #$00
 	LDX #$1B
 loc_40_A887:
@@ -511,7 +511,7 @@ loc_40_A887:
 	BCC loc_40_A8AC
 	SEC
 	SBC #$0C
-	STA $00
+	STA Temp_00
 	TXA
 	SEC
 	SBC #$0F
@@ -519,21 +519,21 @@ loc_40_A887:
 	ASL A
 	ASL A
 	CLC
-	ADC $00
+	ADC Temp_00
 	CLC
 	ADC #$10
 	BNE loc_40_A8AE
 loc_40_A8AC:
 	LDA #$20
 loc_40_A8AE:
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	INY
 	TYA
 	AND #$0F
 	BNE loc_40_A887
 	TYA
 	BNE loc_40_A8BB
-	INC $64
+	INC TileMem_Ptr+1
 loc_40_A8BB:
 	DEX
 	BNE loc_40_A887

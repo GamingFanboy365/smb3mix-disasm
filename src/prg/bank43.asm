@@ -64,12 +64,12 @@ loc_43_A081:
 	PHA
 	LDA $0450,X
 	ADC #$00
-	STA $00
+	STA Temp_00
 	PLA
 	CMP $0536
-	LDA $00
+	LDA Temp_00
 	SBC $0535
-	STA $0D
+	STA Temp_0D
 	BEQ loc_43_A0D8
 	LDY $0443,X
 	LDA dat_62_9FFF,Y
@@ -78,7 +78,7 @@ loc_43_A081:
 	LDA $04B5,X
 	ORA #$01
 	STA $04B5,X
-	LDA $0D
+	LDA Temp_0D
 	BMI loc_43_A0D8
 loc_43_A0B2:
 	JMP sub_43_A9F9
@@ -87,11 +87,11 @@ loc_43_A0B5:
 	BNE loc_43_A0D8
 	TXA
 	CLC
-	ADC $15
+	ADC Frame_Counter
 	LSR A
 	BCS loc_43_A0D8
 	AND #$01
-	STA $01
+	STA Temp_01
 	JSR sub_43_AFBF
 	BPL loc_43_A0D8
 	LDY $069C,X
@@ -167,12 +167,12 @@ loc_43_A160:
 	JSR sub_43_ACDD
 	JSR sub_43_A653
 	LDA #$B7
-	STA $0201,Y
-	LDA $15
+	STA Sprite_RAM+1,Y
+	LDA Frame_Counter
 	LSR A
 	LSR A
 	AND #$03
-	STA $0202,Y
+	STA Sprite_RAM+2,Y
 	JMP sub_43_A996
 	.byte $60, $01, $FF, $10, $F0
 dat_43_A19F:
@@ -203,10 +203,10 @@ loc_43_A209:
 	LSR A
 	AND #$0F
 	TAX
-	LDA $0200,Y
+	LDA Sprite_RAM,Y
 	CLC
 	ADC dat_43_A19F,X
-	STA $0200,Y
+	STA Sprite_RAM,Y
 	TXA
 	LDX $CD
 	CMP #$08
@@ -214,9 +214,9 @@ loc_43_A209:
 	BCC loc_43_A22B
 	LDA #$B7
 loc_43_A22B:
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	LDA #$01
-	STA $0202,Y
+	STA Sprite_RAM+2,Y
 	JMP sub_43_A996
 loc_43_A236:
 	RTS
@@ -233,11 +233,11 @@ loc_43_A244:
 	BIT Pad_PressedNow
 	BVC loc_43_A28A
 	JSR sub_43_AE2C
-	LDA $0E
+	LDA Temp_0E
 	CMP #$F8
 	BCC loc_43_A28A
 	JSR sub_43_AE45
-	LDA $0E
+	LDA Temp_0E
 	CLC
 	ADC #$04
 	CMP #$08
@@ -307,7 +307,7 @@ loc_43_A29A:
 	STA $EF
 loc_43_A2E5:
 	LDA Player_X
-	STA $00
+	STA Temp_00
 	LDA #$AE
 	STA FarCall_Target
 	LDA #$BE
@@ -317,21 +317,21 @@ loc_43_A2E5:
 	LDA $03D6
 	BNE loc_43_A321
 	LDA #$00
-	STA $01
+	STA Temp_01
 	LDA Player_X
 	SEC
-	SBC $00
+	SBC Temp_00
 	BEQ loc_43_A321
-	STA $00
+	STA Temp_00
 	BPL loc_43_A30C
-	DEC $01
+	DEC Temp_01
 loc_43_A30C:
 	LDA Scroll_X
 	CLC
-	ADC $00
+	ADC Temp_00
 	STA Scroll_X
 	LDA Scroll_XHi
-	ADC $01
+	ADC Temp_01
 	STA Scroll_XHi
 	BPL loc_43_A321
 	LDA #$00
@@ -363,14 +363,14 @@ loc_43_A347:
 	BEQ loc_43_A37B
 	JSR sub_43_A653
 	LDA #$4B
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	LDA #$03
-	STA $00
+	STA Temp_00
 	LDA $06AC,X
 	BEQ loc_43_A36C
 	LSR A
 	AND #$03
-	STA $00
+	STA Temp_00
 loc_43_A36C:
 	LDA $055B
 	ASL A
@@ -378,18 +378,18 @@ loc_43_A36C:
 	ASL A
 	ASL A
 	AND #$C0
-	ORA $00
-	STA $0202,Y
+	ORA Temp_00
+	STA Sprite_RAM+2,Y
 	RTS
 loc_43_A37B:
 	JSR sub_43_A6C5
 	LDA #$75
-	STA $0201,Y
-	STA $0205,Y
+	STA Sprite_RAM+1,Y
+	STA Sprite_RAM+5,Y
 	LDA #$03
-	STA $0202,Y
+	STA Sprite_RAM+2,Y
 	LDA #$43
-	STA $0206,Y
+	STA Sprite_RAM+6,Y
 	RTS
 loc_43_A391:
 	LDA $05BD,X
@@ -402,19 +402,19 @@ loc_43_A391:
 	JMP loc_43_A5C6
 loc_43_A3A6:
 	JSR sub_43_A653
-	LDA $0203,Y
+	LDA Sprite_RAM+3,Y
 	CLC
 	ADC #$04
-	STA $0203,Y
+	STA Sprite_RAM+3,Y
 	LDA $069C,X
 	LSR A
 	LSR A
 	AND #$03
 	TAX
 	LDA dat_43_A112,X
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	LDA dat_43_A116,X
-	STA $0202,Y
+	STA Sprite_RAM+2,Y
 	LDX $CD
 	RTS
 dat_43_A3C9:
@@ -430,7 +430,7 @@ loc_43_A3CD:
 	LSR A
 	AND #$03
 	TAY
-	LDA $15
+	LDA Frame_Counter
 	AND dat_43_A3C9,Y
 	BNE loc_43_A3EB
 	JSR sub_43_AD19
@@ -439,7 +439,7 @@ loc_43_A3EB:
 	JSR sub_43_ACDD
 	JSR sub_43_A653
 	LDA #$73
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	LDA $055B
 	LSR A
 	LSR A
@@ -447,7 +447,7 @@ loc_43_A3EB:
 	CLC
 	ADC $CD
 	AND #$03
-	STA $0202,Y
+	STA Sprite_RAM+2,Y
 	RTS
 loc_43_A405:
 	RTS
@@ -460,7 +460,7 @@ loc_43_A409:
 	BNE loc_43_A465
 	LDA $058D,X
 	BEQ loc_43_A41F
-	LDA $15
+	LDA Frame_Counter
 	LSR A
 	BCC loc_43_A41F
 	DEC $058D,X
@@ -491,7 +491,7 @@ loc_43_A44F:
 	LDA #$C0
 	STA $058D,X
 loc_43_A459:
-	LDA $15
+	LDA Frame_Counter
 	AND #$03
 	BNE loc_43_A465
 	JSR sub_43_AD19
@@ -519,9 +519,9 @@ loc_43_A47A:
 	BCC loc_43_A48C
 	LDA #$DB
 loc_43_A48C:
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	LDA #$01
-	STA $0202,Y
+	STA Sprite_RAM+2,Y
 	JMP sub_43_A996
 loc_43_A497:
 	RTS
@@ -568,19 +568,19 @@ loc_43_A4DF:
 	LSR A
 	TAY
 	LDA dat_43_A498,Y
-	STA $00
+	STA Temp_00
 	JSR sub_43_ACDD
 	JSR sub_43_A653
 	LDA $05B5,X
 	CLC
-	ADC $00
+	ADC Temp_00
 	SEC
 	SBC Scroll_X
-	STA $0203,Y
+	STA Sprite_RAM+3,Y
 	LDA #$17
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	LDA #$01
-	STA $0202,Y
+	STA Sprite_RAM+2,Y
 	RTS
 sub_43_A509:
 	JSR sub_43_AD19
@@ -614,12 +614,12 @@ loc_43_A53D:
 	BNE loc_43_A51E
 	JSR sub_43_A6C5
 	LDA #$03
-	STA $0202,Y
-	STA $0206,Y
+	STA Sprite_RAM+2,Y
+	STA Sprite_RAM+6,Y
 	LDA #$AF
-	STA $0205,Y
+	STA Sprite_RAM+5,Y
 	LDA #$AD
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	LDA $06A4,X
 	ORA a:$00F1
 	ORA $0579
@@ -732,7 +732,7 @@ loc_43_A62A:
 	BNE loc_43_A666
 	LDA $05C5,X
 	AND #$80
-	STA $00
+	STA Temp_00
 	LDA $055B
 	LSR A
 	CLC
@@ -740,20 +740,20 @@ loc_43_A62A:
 	AND #$03
 	TAX
 	LDA dat_43_A60D,X
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	LDA dat_43_A611,X
-	EOR $00
-	STA $0202,Y
+	EOR Temp_00
+	STA Sprite_RAM+2,Y
 	LDX $CD
 sub_43_A653:
 	LDA $05AD,X
 	SEC
 	SBC $0536
-	STA $0200,Y
+	STA Sprite_RAM,Y
 	LDA $05B5,X
 	SEC
 	SBC Scroll_X
-	STA $0203,Y
+	STA Sprite_RAM+3,Y
 loc_43_A666:
 	RTS
 loc_43_A667:
@@ -773,47 +773,47 @@ loc_43_A671:
 	BCS loc_43_A686
 	LDA #$FB
 loc_43_A686:
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	LDX $CD
 	JSR sub_43_A653
 	TXA
 	LSR A
 	ROR A
 	AND #$80
-	STA $00
-	LDA $15
+	STA Temp_00
+	LDA Frame_Counter
 	LSR A
 	LSR A
 	LSR A
 	ROR A
 	AND #$80
 	ORA #$01
-	EOR $00
-	STA $0202,Y
+	EOR Temp_00
+	STA Sprite_RAM+2,Y
 	JMP sub_43_A996
 	.byte $60
 loc_43_A6A8:
 	JSR sub_43_A509
 	JSR sub_43_ACDD
 	LDA #$02
-	STA $0202,Y
-	STA $0206,Y
+	STA Sprite_RAM+2,Y
+	STA Sprite_RAM+6,Y
 	TXA
 	ASL A
 	TAX
 	LDA #$A9
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	LDA #$AB
-	STA $0205,Y
+	STA Sprite_RAM+5,Y
 	LDX $CD
 sub_43_A6C5:
 	JSR sub_43_A653
-	LDA $0200,Y
-	STA $0204,Y
-	LDA $0203,Y
+	LDA Sprite_RAM,Y
+	STA Sprite_RAM+4,Y
+	LDA Sprite_RAM+3,Y
 	CLC
 	ADC #$08
-	STA $0207,Y
+	STA Sprite_RAM+7,Y
 	RTS
 sub_43_A6D8:
 	JSR sub_43_A6C5
@@ -822,12 +822,12 @@ sub_43_A6D8:
 	ASL $7C1B
 	BCC loc_43_A6EB
 	LDA #$F8
-	STA $0200,Y
+	STA Sprite_RAM,Y
 loc_43_A6EB:
 	ASL $7C1B
 	BCC loc_43_A6F5
 	LDA #$F8
-	STA $0204,Y
+	STA Sprite_RAM+4,Y
 loc_43_A6F5:
 	RTS
 loc_43_A6F6:
@@ -855,8 +855,8 @@ loc_43_A721:
 	RTS
 sub_43_A722:
 	LDA #$95
-	STA $0201,Y
-	STA $0205,Y
+	STA Sprite_RAM+1,Y
+	STA Sprite_RAM+5,Y
 	JSR sub_43_A6C5
 	LDA $055B
 	LSR A
@@ -865,19 +865,19 @@ sub_43_A722:
 	ROR A
 	AND #$80
 	ORA #$02
-	STA $0202,Y
+	STA Sprite_RAM+2,Y
 	EOR #$C0
-	STA $0206,Y
+	STA Sprite_RAM+6,Y
 	RTS
 loc_43_A741:
 	LDA #$91
-	STA $0201,Y
-	STA $0205,Y
+	STA Sprite_RAM+1,Y
+	STA Sprite_RAM+5,Y
 	JSR sub_43_A6C5
 	LDA #$03
-	STA $0202,Y
+	STA Sprite_RAM+2,Y
 	EOR #$40
-	STA $0206,Y
+	STA Sprite_RAM+6,Y
 	BNE loc_43_A71E
 dat_43_A758:
 	.byte $01, $FF
@@ -907,7 +907,7 @@ loc_43_A782:
 	INC $0693
 	CMP #$05
 	BCS loc_43_A79C
-	LDA $15
+	LDA Frame_Counter
 	AND #$0F
 	BNE loc_43_A79C
 	INC $06A4,X
@@ -977,7 +977,7 @@ loc_43_A806:
 	BPL loc_43_A816
 	INC $05BD,X
 loc_43_A816:
-	LDA $15
+	LDA Frame_Counter
 	AND #$00
 	BNE loc_43_A834
 	LDA $069C,X
@@ -1008,7 +1008,7 @@ loc_43_A834:
 loc_43_A84F:
 	JSR sub_43_A653
 	LDA #$FF
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	LDX #$03
 	LDA $055B
 	AND #$08
@@ -1016,13 +1016,13 @@ loc_43_A84F:
 	LDX #$43
 loc_43_A862:
 	TXA
-	STA $0202,Y
+	STA Sprite_RAM+2,Y
 	LDX $CD
 	LDA $06A4,X
 	BEQ loc_43_A875
 	BPL loc_43_A874
 	LDA #$83
-	STA $0202,Y
+	STA Sprite_RAM+2,Y
 loc_43_A874:
 	RTS
 loc_43_A875:
@@ -1052,7 +1052,7 @@ loc_43_A8A3:
 	LSR A
 	LSR A
 	TAY
-	STY $01
+	STY Temp_01
 	LDA $0647,Y
 	CMP #$02
 	BNE loc_43_A8BE
@@ -1064,43 +1064,43 @@ loc_43_A8BE:
 loc_43_A8C1:
 	LDA $065F,Y
 	AND #$40
-	STA $02
+	STA Temp_02
 	ASL A
 	ASL A
 	ROL A
 	AND #$01
-	STA $00
+	STA Temp_00
 	LDA $0443,X
 	CMP #$01
 	BEQ loc_43_A8DA
-	INC $00
-	INC $00
+	INC Temp_00
+	INC Temp_00
 loc_43_A8DA:
 	LDA $0657,Y
 	CMP #$86
 	BNE loc_43_A8E8
-	LDA $00
+	LDA Temp_00
 	CLC
 	ADC #$04
-	STA $00
+	STA Temp_00
 loc_43_A8E8:
 	LDA $0657,Y
 	CMP #$05
 	BNE loc_43_A8F6
-	LDA $00
+	LDA Temp_00
 	CLC
 	ADC #$06
-	STA $00
+	STA Temp_00
 loc_43_A8F6:
-	LDA a:$0091,Y
-	LDY $00
+	LDA a:Objects_X,Y
+	LDY Temp_00
 	CLC
 	ADC dat_43_A878,Y
 	STA $05B5,X
-	LDY $01
-	LDA a:$00A3,Y
+	LDY Temp_01
+	LDA a:Objects_Y,Y
 	CLC
-	LDY $00
+	LDY Temp_00
 	ADC dat_43_A880,Y
 	STA $05AD,X
 	LDA #$00
@@ -1108,7 +1108,7 @@ loc_43_A8F6:
 	BMI loc_43_A919
 	LDA #$40
 loc_43_A919:
-	CMP $02
+	CMP Temp_02
 	BEQ loc_43_A929
 	LDA $05C5,X
 	JSR $DF3B
@@ -1124,7 +1124,7 @@ sub_43_A932:
 	BEQ loc_43_A938
 	RTS
 loc_43_A938:
-	STY $01
+	STY Temp_01
 	LDA $05C5,X
 	LDY $0443,X
 	CPY #$01
@@ -1133,25 +1133,25 @@ loc_43_A938:
 loc_43_A946:
 	LSR A
 	AND #$40
-	STA $00
+	STA Temp_00
 	CPY #$01
 	BNE loc_43_A957
-	LDY $01
+	LDY Temp_01
 	JSR sub_43_AA90
 	JMP loc_43_A984
 loc_43_A957:
-	LDY $01
+	LDY Temp_01
 	LDA $069C,X
 	AND #$0C
 	LSR A
 	LSR A
 	TAX
-	LDA $00
+	LDA Temp_00
 	EOR dat_43_AB01,X
 	ORA #$01
-	STA $0202,Y
-	STA $0206,Y
-	LDA $00
+	STA Sprite_RAM+2,Y
+	STA Sprite_RAM+6,Y
+	LDA Temp_00
 	BEQ loc_43_A974
 	INX
 	INX
@@ -1160,9 +1160,9 @@ loc_43_A974:
 	AND #$03
 	TAX
 	LDA dat_43_AB05,X
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	LDA dat_43_AB07,X
-	STA $0205,Y
+	STA Sprite_RAM+5,Y
 loc_43_A984:
 	LDX $CD
 	JSR sub_43_A6C5
@@ -1176,7 +1176,7 @@ sub_43_A990:
 sub_43_A996:
 	TXA
 	CLC
-	ADC $15
+	ADC Frame_Counter
 	LSR A
 	BCC loc_43_A9EE
 	LDA $06CC
@@ -1212,7 +1212,7 @@ loc_43_A9CD:
 	ORA a:$00F1
 	ORA $0579
 	ORA $057D
-	ORA $0D
+	ORA Temp_0D
 	BNE loc_43_AA23
 	LDA $0443,X
 	CMP #$06
@@ -1256,16 +1256,16 @@ sub_43_AA25:
 	CLC
 	ADC #$08
 	SEC
-	SBC $00
+	SBC Temp_00
 	CMP #$10
 	BCS loc_43_AA43
 	LDA $05B5,X
 	CLC
 	ADC #$06
 	SEC
-	SBC $01
+	SBC Temp_01
 	SBC #$00
-	CMP $02
+	CMP Temp_02
 	BCS loc_43_AA43
 	SEC
 	RTS
@@ -1274,7 +1274,7 @@ loc_43_AA43:
 	RTS
 sub_43_AA45:
 	PHA
-	STY $0E
+	STY Temp_0E
 	JSR $C494
 	PLA
 	STA $0790,Y
@@ -1294,7 +1294,7 @@ loc_43_AA5F:
 	STA $079F,Y
 	LDA #$30
 	STA $0795,Y
-	LDY $0E
+	LDY Temp_0E
 	RTS
 dat_43_AA73:
 	.byte $00, $40, $40, $C0, $C0, $80, $80, $00
@@ -1317,25 +1317,25 @@ sub_43_AA90:
 	AND #$03
 	TAX
 	LDA dat_43_AA8C,X
-	BIT $02
+	BIT Temp_02
 	BVC loc_43_AAA6
 	EOR #$06
 loc_43_AAA6:
 	CLC
-	ADC $01
-	STA $0203,Y
+	ADC Temp_01
+	STA Sprite_RAM+3,Y
 	LDA dat_43_AA8B,X
 	CLC
-	ADC $0200,Y
-	STA $0200,Y
+	ADC Sprite_RAM,Y
+	STA Sprite_RAM,Y
 	LDA #$D7
-	STA $0201,Y
-	LDA $02
+	STA Sprite_RAM+1,Y
+	LDA Temp_02
 	EOR dat_43_AA87,X
 	ORA #$02
-	STA $0202,Y
+	STA Sprite_RAM+2,Y
 	LDA #$71
-	STA $0205,Y
+	STA Sprite_RAM+5,Y
 	RTS
 loc_43_AACB:
 	LDA $069C,X
@@ -1343,12 +1343,12 @@ loc_43_AACB:
 	LSR A
 	LSR A
 	TAX
-	LDA $00
+	LDA Temp_00
 	EOR dat_43_AA73,X
 	ORA #$01
-	STA $0202,Y
-	STA $0206,Y
-	LDA $00
+	STA Sprite_RAM+2,Y
+	STA Sprite_RAM+6,Y
+	LDA Temp_00
 	BEQ loc_43_AAE8
 	INX
 	INX
@@ -1359,9 +1359,9 @@ loc_43_AAE8:
 	AND #$07
 	TAX
 	LDA dat_43_AA7B,X
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	LDA dat_43_AA7F,X
-	STA $0205,Y
+	STA Sprite_RAM+5,Y
 	RTS
 dat_43_AAF9:
 	.byte $01, $FF
@@ -1418,7 +1418,7 @@ loc_43_AB33:
 	LDA #$FF
 	STA $058D,X
 loc_43_AB64:
-	LDA $15
+	LDA Frame_Counter
 	LSR A
 	BCS loc_43_AB8A
 	LDA $05A5,X
@@ -1444,7 +1444,7 @@ loc_43_AB8A:
 	BPL loc_43_ABD9
 	TXA
 	CLC
-	ADC $15
+	ADC Frame_Counter
 	LSR A
 	BCS loc_43_ABD9
 	LDA $06A4,X
@@ -1463,7 +1463,7 @@ loc_43_AB8A:
 	CLC
 	ADC #$08
 	SEC
-	SBC a:$00A3,Y
+	SBC a:Objects_Y,Y
 	SEC
 	SBC #$08
 	CMP #$10
@@ -1472,7 +1472,7 @@ loc_43_AB8A:
 	CLC
 	ADC #$08
 	SEC
-	SBC a:$0091,Y
+	SBC a:Objects_X,Y
 	SBC #$00
 	CMP #$10
 	BCS loc_43_ABD9
@@ -1535,7 +1535,7 @@ loc_43_AC42:
 	BCC loc_43_AC49
 	LDA #$8B
 loc_43_AC49:
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	LDA #$01
 	JMP loc_43_AC6A
 loc_43_AC51:
@@ -1549,11 +1549,11 @@ loc_43_AC51:
 	AND #$03
 	TAX
 	LDA dat_43_ABDA,X
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	PLA
 	EOR dat_43_ABDE,X
 loc_43_AC6A:
-	STA $0202,Y
+	STA Sprite_RAM+2,Y
 	LDX $CD
 	LDA $ED
 	CMP #$06
@@ -1585,20 +1585,20 @@ dat_43_AC8F:
 	LSR A
 	ROR A
 	AND #$80
-	STA $00
+	STA Temp_00
 	LDA #$01
-	ORA $00
-	STA $0202,Y
+	ORA Temp_00
+	STA Sprite_RAM+2,Y
 	EOR #$C0
-	STA $0206,Y
+	STA Sprite_RAM+6,Y
 	LDA $06A4,X
 	LSR A
 	LSR A
 	LSR A
 	TAX
 	LDA dat_43_AC8F,X
-	STA $0201,Y
-	STA $0205,Y
+	STA Sprite_RAM+1,Y
+	STA Sprite_RAM+5,Y
 	LDX $CD
 loc_43_ACD3:
 	RTS
@@ -1635,7 +1635,7 @@ loc_43_ACE9:
 	ASL A
 	TAY
 loc_43_AD16:
-	LDA $0D
+	LDA Temp_0D
 	RTS
 sub_43_AD19:
 	LDA $05C5,X
@@ -1694,9 +1694,9 @@ sub_43_AD6B:
 	LDA $05AD,X
 	CLC
 	ADC #$0C
-	STA $05
+	STA Temp_05
 	AND #$F0
-	STA $02
+	STA Temp_02
 	LDA $0450,X
 	ADC #$00
 	PHA
@@ -1707,35 +1707,35 @@ sub_43_AD6B:
 	SBC Scroll_X
 	CLC
 	ADC Scroll_X
-	STA $04
+	STA Temp_04
 	LDA Scroll_XHi
 	ADC #$00
 	ASL A
 	TAY
 	LDA dat_62_8000,Y
-	STA $00
+	STA Temp_00
 	PLA
 	AND #$01
 	CLC
 	ADC dat_62_8001,Y
-	STA $01
-	LDA $04
+	STA Temp_01
+	LDA Temp_04
 	LSR A
 	LSR A
 	LSR A
 	LSR A
-	ORA $02
+	ORA Temp_02
 	TAY
-	LDA ($00),Y
+	LDA (Temp_00),Y
 	PHA
 	ASL A
 	ROL A
 	ROL A
 	AND #$03
 	TAY
-	STY $01
+	STY Temp_01
 	PLA
-	STA $00
+	STA Temp_00
 	CMP $7CE3,Y
 	BCC loc_43_ADFF
 	CMP $7CE7,Y
@@ -1767,7 +1767,7 @@ loc_43_ADEA:
 	CMP #$0C
 	CLC
 	BNE loc_43_ADE9
-	LDA $05
+	LDA Temp_05
 	AND #$0F
 	CMP #$05
 	BCC loc_43_ADE4
@@ -1781,10 +1781,10 @@ loc_43_ADFF:
 	ASL A
 	ASL A
 	CLC
-	ADC $01
+	ADC Temp_01
 	TAY
 	LDA $C20A,Y
-	CMP $00
+	CMP Temp_00
 	BCC loc_43_AE1A
 	DEC $7A03,X
 loc_43_AE1A:
@@ -1802,29 +1802,29 @@ sub_43_AE2C:
 	LDA $05B5,X
 	SEC
 	SBC Player_X
-	STA $0E
+	STA Temp_0E
 	LDA $05A5,X
 	SBC Player_XHi
 	LSR A
-	ROR $0E
+	ROR Temp_0E
 	LSR A
-	ROR $0E
+	ROR Temp_0E
 	ASL A
 	AND #$40
-	STA $0F
+	STA Temp_0F
 	RTS
 sub_43_AE45:
 	LDA $05AD,X
 	SEC
 	SBC Player_Y
-	STA $0E
+	STA Temp_0E
 	LDA $0450,X
 	SBC Player_YHi
-	STA $0F
+	STA Temp_0F
 	LSR A
-	ROR $0E
+	ROR Temp_0E
 	LSR A
-	ROR $0E
+	ROR Temp_0E
 	RTS
 dat_43_AE5B:
 	.byte $00, $08
@@ -1836,13 +1836,13 @@ loc_43_AE61:
 	LDA $05B5,X
 	CLC
 	ADC dat_43_AE5B,Y
-	STA $0E
+	STA Temp_0E
 	LDA $05A5,X
 	ADC #$00
-	STA $0F
-	LDA $0E
+	STA Temp_0F
+	LDA Temp_0E
 	CMP Scroll_X
-	LDA $0F
+	LDA Temp_0F
 	SBC Scroll_XHi
 	BEQ loc_43_AE84
 	LDA $04B5,X
@@ -1872,19 +1872,19 @@ sub_43_AEFB:
 	LDA $05B5,X
 	SEC
 	SBC Player_X
-	STA $0E
+	STA Temp_0E
 	LDA $05A5,X
 	SBC Player_XHi
 	LSR A
-	ROR $0E
+	ROR Temp_0E
 	LSR A
-	ROR $0E
+	ROR Temp_0E
 	RTS
 loc_43_AF0F:
 	LDA $03C7
 	BNE loc_43_AF74
 	JSR sub_43_AEFB
-	LDA $0E
+	LDA Temp_0E
 	CMP #$04
 	BPL loc_43_AF94
 	CMP #$F9
@@ -1955,27 +1955,27 @@ dat_43_AFBB:
 dat_43_AFBD:
 	.byte $01, $FF
 sub_43_AFBF:
-	LDA $01
-	STA $00
+	LDA Temp_01
+	STA Temp_00
 	TAY
 	LDA Scroll_X
 	CLC
 	ADC dat_43_AFBB,Y
-	ROL $00
+	ROL Temp_00
 	CMP $05B5,X
 	PHP
 	LDA Scroll_XHi
-	LSR $00
+	LSR Temp_00
 	ADC dat_43_AFBD,Y
 	PLP
 	SBC $05A5,X
-	STA $00
-	LDY $01
+	STA Temp_00
+	LDY Temp_01
 	BEQ loc_43_AFE5
 	EOR #$80
-	STA $00
+	STA Temp_00
 loc_43_AFE5:
-	LDA $00
+	LDA Temp_00
 	RTS
 	.byte $AD, $D2, $03, $F0, $04, $CE, $D2, $03, $60, $A5, $CE, $D0, $F2, $A5, $1E, $C9
 	.byte $04, $F0, $EC, $BD, $8D, $05, $D0, $66, $BD, $AD, $05
@@ -2010,7 +2010,7 @@ loc_43_B026:
 	BEQ loc_43_B059
 loc_43_B038:
 	JSR sub_43_AEFB
-	LDA $0E
+	LDA Temp_0E
 	CMP #$04
 	BPL loc_43_B066
 	CMP #$FD
@@ -2041,20 +2041,20 @@ sub_43_B06D:
 	JSR sub_43_ACDD
 	JSR sub_43_A6D8
 	LDA #$85
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	LDA #$87
-	STA $0205,Y
+	STA Sprite_RAM+5,Y
 	LDA #$02
-	STA $00
+	STA Temp_00
 	LDA $06A4,X
 	CMP #$EE
 	BNE loc_43_B08C
 	LDA #$82
-	STA $00
+	STA Temp_00
 loc_43_B08C:
-	LDA $00
-	STA $0202,Y
-	STA $0206,Y
+	LDA Temp_00
+	STA Sprite_RAM+2,Y
+	STA Sprite_RAM+6,Y
 	RTS
 dat_43_B095:
 	.byte $00, $01, $00, $FF
@@ -2074,15 +2074,15 @@ loc_43_B09D:
 loc_43_B0B6:
 	JSR sub_43_B06D
 	LDA #$00
-	STA $0202,Y
-	STA $0206,Y
+	STA Sprite_RAM+2,Y
+	STA Sprite_RAM+6,Y
 	RTS
 loc_43_B0C2:
 	CMP #$06
 	BNE loc_43_B0E0
-	LDA a:$00BE,Y
+	LDA a:Objects_XVel,Y
 	STA $05C5,X
-	LDA a:$00D0,Y
+	LDA a:Objects_YVel,Y
 	CMP #$80
 	ROR A
 	STA $05BD,X
@@ -2095,49 +2095,49 @@ loc_43_B0E0:
 	LDA $0518,Y
 	BNE loc_43_B0B6
 	JSR sub_43_B06D
-	LDA $15
+	LDA Frame_Counter
 	AND #$08
 	BEQ loc_43_B107
-	LDA $0202,Y
+	LDA Sprite_RAM+2,Y
 	ORA #$40
-	STA $0202,Y
-	STA $0206,Y
-	LDA $0201,Y
+	STA Sprite_RAM+2,Y
+	STA Sprite_RAM+6,Y
+	LDA Sprite_RAM+1,Y
 	PHA
-	LDA $0205,Y
-	STA $0201,Y
+	LDA Sprite_RAM+5,Y
+	STA Sprite_RAM+1,Y
 	PLA
-	STA $0205,Y
+	STA Sprite_RAM+5,Y
 loc_43_B107:
 	JSR sub_43_A990
 	LDY $069C,X
-	LDA a:$00A3,Y
+	LDA a:Objects_Y,Y
 	SEC
 	SBC $058D,X
 	STA $05AD,X
-	LDA a:$0088,Y
+	LDA a:Objects_YHi,Y
 	SBC #$00
 	STA $0450,X
-	LDA a:$0091,Y
-	STA $00
-	LDA a:$0076,Y
-	STA $01
-	LDA $15
+	LDA a:Objects_X,Y
+	STA Temp_00
+	LDA a:Objects_XHi,Y
+	STA Temp_01
+	LDA Frame_Counter
 	LSR A
 	LSR A
 	CLC
 	ADC $CD
 	AND #$03
 	TAY
-	LDA $00
+	LDA Temp_00
 	CLC
 	ADC dat_43_B095,Y
 	STA $05B5,X
-	LDA $01
+	LDA Temp_01
 	ADC dat_43_B099,Y
 	STA $05A5,X
 	LDA #$08
-	STA $02
+	STA Temp_02
 	LDY #$01
 loc_43_B14A:
 	LDA $7C0D,Y
@@ -2146,9 +2146,9 @@ loc_43_B14A:
 	CMP #$02
 	BCS loc_43_B18F
 	LDA $7C0F,Y
-	STA $00
+	STA Temp_00
 	LDA $7C11,Y
-	STA $01
+	STA Temp_01
 	JSR sub_43_AA25
 	BCC loc_43_B18F
 	LDA $7C0D,Y
@@ -2178,7 +2178,7 @@ loc_43_B18F:
 	DEY
 	BPL loc_43_B14A
 	LDA #$10
-	STA $02
+	STA Temp_02
 	LDY #$04
 loc_43_B198:
 	LDA $0647,Y
@@ -2189,10 +2189,10 @@ loc_43_B198:
 	LDA $0510,Y
 	BNE loc_43_B1E1
 loc_43_B1A8:
-	LDA a:$00A3,Y
-	STA $00
-	LDA a:$0091,Y
-	STA $01
+	LDA a:Objects_Y,Y
+	STA Temp_00
+	LDA a:Objects_X,Y
+	STA Temp_01
 	JSR sub_43_AA25
 	BCC loc_43_B1E1
 	JSR sub_43_B1E5
@@ -2237,7 +2237,7 @@ sub_43_B1E5:
 	BMI loc_43_B21A
 	PHA
 	AND #$0F
-	STA $07
+	STA Temp_07
 	PLA
 	LSR A
 	LSR A
@@ -2246,7 +2246,7 @@ sub_43_B1E5:
 	TAY
 	LDA $06A4,Y
 	AND #$F0
-	ORA $07
+	ORA Temp_07
 	STA $06A4,Y
 loc_43_B21A:
 	LDA $06A4,X
@@ -2256,10 +2256,10 @@ loc_43_B21A:
 	TAY
 	LDA $06A4,X
 	AND #$F0
-	STA $07
+	STA Temp_07
 	LDA $06A4,Y
 	AND #$0F
-	ORA $07
+	ORA Temp_07
 	STA $06A4,Y
 loc_43_B235:
 	LDA $06A4,X
@@ -2298,7 +2298,7 @@ loc_43_B273:
 	JSR sub_43_AE45
 	BPL loc_43_B29E
 	JSR sub_43_AE2C
-	LDA $0E
+	LDA Temp_0E
 	CLC
 	ADC #$02
 	CMP #$04
@@ -2350,12 +2350,12 @@ sub_43_B2D8:
 	ASL A
 	CLC
 	ADC #$B9
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	CLC
 	ADC #$02
-	STA $0205,Y
+	STA Sprite_RAM+5,Y
 	LDA #$01
-	STA $0202,Y
-	STA $0206,Y
+	STA Sprite_RAM+2,Y
+	STA Sprite_RAM+6,Y
 	RTS
 	.res 3335, $FF

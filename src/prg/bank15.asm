@@ -81,7 +81,7 @@ loc_15_A40A:
 dat_15_A419:
 	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69
 LevelGen_B15_Variable:
-	LDA $0E
+	LDA Temp_0E
 	AND #$E0
 	LSR A
 	LSR A
@@ -109,7 +109,7 @@ dat_15_A43C:
 	.byte $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $2A, $A5, $EE, $C6, $C2, $CE
 	.byte $05, $A5, $26, $A5, $8E, $C9, $21, $CE
 LevelGen_B15_Fixed:
-	LDA $0E
+	LDA Temp_0E
 	AND #$E0
 	LSR A
 	CLC
@@ -126,33 +126,33 @@ dat_15_A4B1:
 loc_15_A505:
 	LDA $0706
 	AND #$0F
-	STA $02
-	LDY $0700
+	STA Temp_02
+	LDY TileMem_Offset
 	LDA #$D2
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	JSR sub_14_D2FA
 loc_15_A516:
 	LDA #$D3
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	JSR sub_14_D2FA
-	DEC $02
+	DEC Temp_02
 	BNE loc_15_A516
 	LDA #$D4
-	STA ($63),Y
+	STA (TileMem_Ptr),Y
 	RTS
 loc_15_A526:
 	LDA #$66
 	BNE loc_15_A52C
 	.byte $A9, $5F
 loc_15_A52C:
-	STA $04
+	STA Temp_04
 	LDA $0706
 	AND #$0F
 	TAX
-	LDY $0700
+	LDY TileMem_Offset
 loc_15_A537:
-	LDA $04
-	STA ($63),Y
+	LDA Temp_04
+	STA (TileMem_Ptr),Y
 	JSR sub_14_DDE5
 	DEX
 	BPL loc_15_A537

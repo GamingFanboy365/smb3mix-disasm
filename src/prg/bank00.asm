@@ -158,7 +158,7 @@ sub_00_C464:
 	RTS
 sub_00_C46D:
 	PHA
-	STY $0E
+	STY Temp_0E
 	JSR sub_00_C494
 	PLA
 	STA $0790,Y
@@ -174,7 +174,7 @@ loc_00_C483:
 	STA $079F,Y
 	LDA #$30
 	STA $0795,Y
-	LDY $0E
+	LDY Temp_0E
 	RTS
 sub_00_C494:
 	LDY #$04
@@ -200,12 +200,12 @@ loc_00_C4AD:
 	STA $04F2
 	LDA #$01
 	STA $042F,Y
-	LDA $00
+	LDA Temp_00
 	SEC
 	SBC $0536
 	SBC #$18
 	STA $0433,Y
-	LDA $01
+	LDA Temp_01
 	SEC
 	SBC Scroll_X
 	STA $0437,Y
@@ -228,12 +228,12 @@ sub_00_C4DC:
 	CMP #$02
 	BCS loc_00_C4FB
 	TAY
-	LDA $91,X
+	LDA Objects_X,X
 	ADC dat_00_C4D8,Y
-	STA $91,X
-	LDA $76,X
+	STA Objects_X,X
+	LDA Objects_XHi,X
 	ADC dat_00_C4DA,Y
-	STA $76,X
+	STA Objects_XHi,X
 loc_00_C4FB:
 	RTS
 sub_00_C4FC:
@@ -247,7 +247,7 @@ sub_00_C4FC:
 	TAY
 	LDA dat_00_C4D8,Y
 	LDY #$FF
-	EOR $BE,X
+	EOR Objects_XVel,X
 	BMI loc_00_C517
 	LDY #$01
 loc_00_C517:
@@ -256,7 +256,7 @@ loc_00_C517:
 sub_00_C51B:
 	LDA $D9,X
 	BPL loc_00_C539
-	LDA $A3,X
+	LDA Objects_Y,X
 	SEC
 	SBC $0536
 	AND #$F0
@@ -264,29 +264,29 @@ sub_00_C51B:
 	ADC #$01
 	CLC
 	ADC $0536
-	STA $A3,X
+	STA Objects_Y,X
 	LDA #$00
 	ADC #$00
-	STA $88,X
+	STA Objects_YHi,X
 	JMP loc_00_C548
 loc_00_C539:
 	LDA $06CD,X
 	BNE loc_00_C54D
-	LDA $A3,X
+	LDA Objects_Y,X
 	AND #$F0
 	CLC
 	ADC $0690
-	STA $A3,X
+	STA Objects_Y,X
 loc_00_C548:
 	LDA #$00
-	STA $D0,X
+	STA Objects_YVel,X
 	RTS
 loc_00_C54D:
-	LDA $A3,X
+	LDA Objects_Y,X
 	AND #$F0
 	CLC
 	ADC $0690
-	STA $A3,X
+	STA Objects_Y,X
 	JMP loc_00_C548
 sub_00_C55A:
 	LDA #$FF
@@ -315,13 +315,13 @@ loc_00_C571:
 loc_00_C58A:
 	JSR sub_00_C72A
 	PLA
-	STA $00
+	STA Temp_00
 	LDY $0636
 	LDA $0634
 	CMP $7CE7,Y
 	BCC loc_00_C5A6
 	LDA #$01
-	LDY $BE,X
+	LDY Objects_XVel,X
 	BPL loc_00_C5A2
 	ASL A
 loc_00_C5A2:
@@ -329,7 +329,7 @@ loc_00_C5A2:
 	STA $D9,X
 loc_00_C5A6:
 	LDY $0635
-	LDA $D0,X
+	LDA Objects_YVel,X
 	BPL loc_00_C5CB
 	LDA $0559
 	BEQ loc_00_C5BC
@@ -370,17 +370,17 @@ loc_00_C5DE:
 loc_00_C5F2:
 	JMP loc_00_C6F5
 loc_00_C5F5:
-	LDA $A3,X
+	LDA Objects_Y,X
 	LDY $D9,X
 	BPL loc_00_C5FF
 	SEC
 	SBC $0536
 loc_00_C5FF:
 	AND #$0F
-	STA $00
-	LDA $0F
+	STA Temp_00
+	LDA Temp_0F
 	AND #$0F
-	STA $0F
+	STA Temp_0F
 	LDY $060A
 	LDA dat_00_C1F5,Y
 	CMP #$80
@@ -403,7 +403,7 @@ loc_00_C616:
 	ASL A
 	ASL A
 	CLC
-	ADC $0F
+	ADC Temp_0F
 	TAY
 	LDA $06CD,X
 	BEQ loc_00_C648
@@ -412,31 +412,31 @@ loc_00_C616:
 	LSR A
 	LSR A
 	LSR A
-	STA $01
-	LDA $00
+	STA Temp_01
+	LDA Temp_00
 	CMP #$04
 	BCC loc_00_C658
-	CMP $01
+	CMP Temp_01
 	BEQ loc_00_C658
 	BCC loc_00_C658
 	BCS loc_00_C6B4
 loc_00_C648:
 	LDA ($84),Y
 	AND #$0F
-	STA $01
-	LDA $00
+	STA Temp_01
+	LDA Temp_00
 	CMP #$0C
 	BCS loc_00_C658
-	CMP $01
+	CMP Temp_01
 	BCC loc_00_C6B4
 loc_00_C658:
-	LDA $01
+	LDA Temp_01
 	STA $0690
 	LDA $D9,X
 	ORA #$04
 	STA $D9,X
 	LDY $060A
-	LDA $BE,X
+	LDA Objects_XVel,X
 	LSR A
 	LSR A
 	LSR A
@@ -458,11 +458,11 @@ loc_00_C680:
 	BPL loc_00_C687
 	JSR sub_00_DF3B
 loc_00_C687:
-	STX $00
+	STX Temp_00
 	LDX $CD
 	STA $07A7,X
-	LDA $00
-	LDY $BE,X
+	LDA Temp_00
+	LDY Objects_XVel,X
 	BPL loc_00_C697
 	JSR sub_00_DF3B
 loc_00_C697:
@@ -473,9 +473,9 @@ loc_00_C69B:
 	BNE loc_00_C6AD
 	LDA $06CD,X
 	BNE loc_00_C6E4
-	LDA $A3,X
+	LDA Objects_Y,X
 	AND #$0F
-	CMP $00
+	CMP Temp_00
 	BCS loc_00_C6B3
 loc_00_C6AD:
 	LDA $D9,X
@@ -500,24 +500,24 @@ loc_00_C6CC:
 	DEY
 loc_00_C6D1:
 	CLC
-	ADC $A3,X
-	STA $A3,X
+	ADC Objects_Y,X
+	STA Objects_Y,X
 	TYA
-	ADC $88,X
-	STA $88,X
+	ADC Objects_YHi,X
+	STA Objects_YHi,X
 	LDA #$00
 	STA $07A7,X
 	JMP sub_00_C55A
 loc_00_C6E3:
 	RTS
 loc_00_C6E4:
-	LDA $A3,X
+	LDA Objects_Y,X
 	AND #$0F
-	STA $01
+	STA Temp_01
 	LDA #$10
 	SEC
-	SBC $00
-	CMP $01
+	SBC Temp_00
+	CMP Temp_01
 	BCS loc_00_C6B3
 	BCC loc_00_C6AD
 loc_00_C6F5:
@@ -528,26 +528,26 @@ loc_00_C6F5:
 	BEQ loc_00_C717
 	LDY $06CD,X
 	BNE loc_00_C718
-	LDA $A3,X
+	LDA Objects_Y,X
 	AND #$F0
 	SEC
 	SBC #$01
-	STA $A3,X
-	LDA $88,X
+	STA Objects_Y,X
+	LDA Objects_YHi,X
 	SBC #$00
-	STA $88,X
+	STA Objects_YHi,X
 	JMP sub_00_C55A
 loc_00_C717:
 	RTS
 loc_00_C718:
-	LDA $A3,X
+	LDA Objects_Y,X
 	AND #$F0
 	CLC
 	ADC #$10
-	STA $A3,X
-	LDA $88,X
+	STA Objects_Y,X
+	LDA Objects_YHi,X
 	ADC #$00
-	STA $88,X
+	STA Objects_YHi,X
 	JMP sub_00_C55A
 sub_00_C72A:
 	LDY #$A2
@@ -556,7 +556,7 @@ sub_00_C72A:
 	ROL A
 	ROL A
 	AND #$03
-	STA $00
+	STA Temp_00
 	TAY
 	LDA $E5
 	CMP $7CE3,Y
@@ -579,7 +579,7 @@ loc_00_C759:
 	ASL A
 	ASL A
 	CLC
-	ADC $00
+	ADC Temp_00
 	TAY
 	LDA dat_00_C20A,Y
 	CMP $E5
@@ -592,7 +592,7 @@ loc_00_C76A:
 	BEQ loc_00_C794
 	PHA
 	LDA $E5
-	LDY $00
+	LDY Temp_00
 	CMP $7CE3,Y
 	PLA
 	BCS loc_00_C794
@@ -620,13 +620,13 @@ loc_00_C797:
 	LDA $A0FC,Y
 	AND #$F0
 	LSR A
-	STA $00
+	STA Temp_00
 	LSR A
 	CLC
-	ADC $00
+	ADC Temp_00
 	PHA
 	TAY
-	LDA $D0,X
+	LDA Objects_YVel,X
 	BPL loc_00_C7B4
 	INY
 	INY
@@ -655,7 +655,7 @@ loc_00_C7D5:
 	STA $0635
 	TAY
 	LDA $04A5
-	STA $0F
+	STA Temp_0F
 	LDA $0559
 	BEQ loc_00_C80B
 	LDA $E5
@@ -666,14 +666,14 @@ loc_00_C7D5:
 	ASL A
 	TAX
 	LDA dat_00_C000,X
-	STA $02
+	STA Temp_02
 	LDA dat_00_C001,X
-	STA $03
+	STA Temp_03
 	PLA
 	SEC
 	SBC $7CE3,Y
 	TAY
-	LDA ($02),Y
+	LDA (Temp_02),Y
 	STA $060A
 	LDX $CD
 loc_00_C80B:
@@ -698,7 +698,7 @@ loc_00_C82B:
 	ADC #$06
 	TAY
 loc_00_C82F:
-	LDA $BE,X
+	LDA Objects_XVel,X
 	BMI loc_00_C836
 	INY
 	INY
@@ -721,7 +721,7 @@ loc_00_C850:
 	LDA $0581
 	BEQ loc_00_C890
 	BPL loc_00_C86D
-	LDA $A3,X
+	LDA Objects_Y,X
 	CLC
 	ADC dat_00_C247,Y
 	SEC
@@ -732,7 +732,7 @@ loc_00_C850:
 	STA $04A2
 	JMP loc_00_C8B6
 loc_00_C86D:
-	LDA $A3,X
+	LDA Objects_Y,X
 	CLC
 	ADC dat_00_C247,Y
 	SEC
@@ -751,18 +751,18 @@ loc_00_C86D:
 loc_00_C890:
 	LDA $06CD,X
 	BEQ loc_00_C89E
-	LDA $A3,X
+	LDA Objects_Y,X
 	CLC
 	ADC dat_00_C246,Y
 	JMP loc_00_C8A4
 loc_00_C89E:
-	LDA $A3,X
+	LDA Objects_Y,X
 	CLC
 	ADC dat_00_C247,Y
 loc_00_C8A4:
 	AND #$F0
 	STA $04A3
-	LDA $88,X
+	LDA Objects_YHi,X
 	ADC #$00
 	STA $04A2
 	BEQ loc_00_C8BF
@@ -776,11 +776,11 @@ loc_00_C8B6:
 	BCS loc_00_C910
 loc_00_C8BF:
 	AND #$01
-	STA $02
-	LDA $91,X
+	STA Temp_02
+	LDA Objects_X,X
 	ADC dat_00_C248,Y
 	STA $04A5
-	LDA $76,X
+	LDA Objects_XHi,X
 	ADC #$00
 	STA $04A4
 	CMP #$10
@@ -788,7 +788,7 @@ loc_00_C8BF:
 	PHA
 	LDA $D9,X
 	BPL loc_00_C8EE
-	LDA $02
+	LDA Temp_02
 	PHA
 	LDA #$85
 	STA FarCall_Target
@@ -797,17 +797,17 @@ loc_00_C8BF:
 	LDA #$1E
 	JSR FarCall_MapC000
 	PLA
-	STA $02
+	STA Temp_02
 loc_00_C8EE:
 	PLA
 loc_00_C8EF:
 	ASL A
 	TAY
 	LDA dat_62_8000,Y
-	STA $00
+	STA Temp_00
 	LDA dat_62_8001,Y
-	ADC $02
-	STA $01
+	ADC Temp_02
+	STA Temp_01
 	LDA $04A5
 	LSR A
 	LSR A
@@ -816,7 +816,7 @@ loc_00_C8EF:
 	ORA $04A3
 	TAY
 loc_00_C908:
-	LDA ($00),Y
+	LDA (Temp_00),Y
 	JSR sub_00_C9AB
 	JMP loc_00_C912
 loc_00_C910:
@@ -831,7 +831,7 @@ sub_00_C915:
 	CMP #$02
 	BCS loc_00_C910
 	AND #$01
-	STA $02
+	STA Temp_02
 	BEQ loc_00_C92E
 	LDA $04A3
 	CMP #$B0
@@ -848,39 +848,39 @@ loc_00_C93F:
 	LDA $04A3
 	AND #$F0
 	STA $04A3
-	STA $02
+	STA Temp_02
 	LDA $04A2
 	CMP #$10
 	BCS loc_00_C910
 	ADC #$60
-	STA $01
+	STA Temp_01
 	LDA $04A5
 	JMP loc_00_C992
 loc_00_C95A:
 	LDA $06CD,X
 	BEQ loc_00_C968
-	LDA $A3,X
+	LDA Objects_Y,X
 	CLC
 	ADC dat_00_C246,Y
 	JMP loc_00_C96E
 loc_00_C968:
-	LDA $A3,X
+	LDA Objects_Y,X
 	CLC
 	ADC dat_00_C247,Y
 loc_00_C96E:
 	AND #$F0
 	STA $04A3
-	STA $02
-	LDA $88,X
+	STA Temp_02
+	LDA Objects_YHi,X
 	ADC #$00
 	STA $04A2
 	CMP #$10
 	BCS loc_00_C910
 	ADC #$60
-	STA $01
-	LDA $76,X
+	STA Temp_01
+	LDA Objects_XHi,X
 	STA $04A4
-	LDA $91,X
+	LDA Objects_X,X
 	CLC
 	ADC dat_00_C248,Y
 	STA $04A5
@@ -889,8 +889,8 @@ loc_00_C992:
 	LSR A
 	LSR A
 	LSR A
-	ORA $02
-	STA $00
+	ORA Temp_02
+	STA Temp_00
 	LDY #$00
 	JMP loc_00_C908
 dat_00_C99F:
@@ -918,13 +918,13 @@ loc_00_C9C3:
 sub_00_C9C4:
 	LDA #$02
 sub_00_C9C6:
-	STA $00
+	STA Temp_00
 	LDA $79EA,X
 	BNE loc_00_CA17
 	LDA $0657,X
 	CMP #$1F
 	BEQ loc_00_CA17
-	LDA $D0,X
+	LDA Objects_YVel,X
 	BMI loc_00_C9EB
 	LDA $0657,X
 	CMP #$62
@@ -934,7 +934,7 @@ sub_00_C9C6:
 	CMP #$61
 	BEQ loc_00_CA17
 	LDA #$00
-	STA $D0,X
+	STA Objects_YVel,X
 loc_00_C9EB:
 	JSR sub_00_DF41
 	BNE loc_00_CA17
@@ -948,14 +948,14 @@ loc_00_C9EB:
 	STA $040E,Y
 	LSR A
 	STA $0417,Y
-	LDA $A3,X
+	LDA Objects_Y,X
 	SEC
 	SBC #$04
 	AND #$F0
 	CLC
-	ADC $00
+	ADC Temp_00
 	STA $0411,Y
-	LDA $91,X
+	LDA Objects_X,X
 	STA $0414,Y
 loc_00_CA17:
 	RTS
@@ -1030,7 +1030,7 @@ loc_00_CA91:
 	BNE loc_00_CAA9
 	LDA #$03
 loc_00_CAA9:
-	AND $15
+	AND Frame_Counter
 	BNE loc_00_CAB0
 loc_00_CAAD:
 	DEC $0686,X
@@ -1170,30 +1170,30 @@ dat_00_CBB9:
 	JSR sub_00_D722
 	LDY $0585,X
 	LDA $B5,X
-	STA $0200,Y
-	STA $0204,Y
+	STA Sprite_RAM,Y
+	STA Sprite_RAM+4,Y
 	LDA $AC,X
-	STA $0203,Y
+	STA Sprite_RAM+3,Y
 	CLC
 	ADC #$08
-	STA $0207,Y
+	STA Sprite_RAM+7,Y
 	LDA $0508,X
 	LSR A
 	LSR A
 	LSR A
 	TAX
 	LDA dat_00_CBB9,X
-	STA $0201,Y
-	STA $0205,Y
+	STA Sprite_RAM+1,Y
+	STA Sprite_RAM+5,Y
 	LDA $055B
 	LSR A
 	LSR A
 	ROR A
 	AND #$80
 	ORA #$01
-	STA $0202,Y
+	STA Sprite_RAM+2,Y
 	EOR #$C0
-	STA $0206,Y
+	STA Sprite_RAM+6,Y
 	LDX $CD
 loc_00_CC07:
 	RTS
@@ -1219,11 +1219,11 @@ loc_00_CC27:
 	LDA $D9,X
 	AND #$04
 	BEQ loc_00_CC5C
-	LDA $D0,X
+	LDA Objects_YVel,X
 	BMI loc_00_CC5C
 	PHA
 	JSR sub_00_C51B
-	LDA $BE,X
+	LDA Objects_XVel,X
 	PHP
 	BPL loc_00_CC47
 	JSR sub_00_DF3B
@@ -1233,20 +1233,20 @@ loc_00_CC47:
 	BPL loc_00_CC4E
 	JSR sub_00_DF3B
 loc_00_CC4E:
-	STA $BE,X
+	STA Objects_XVel,X
 	PLA
 	LSR A
 	LSR A
 	JSR sub_00_DF3B
 	CMP #$FE
 	BCS loc_00_CC5C
-	STA $D0,X
+	STA Objects_YVel,X
 loc_00_CC5C:
 	LDA $D9,X
 	AND #$08
 	BEQ loc_00_CC66
 	LDA #$10
-	STA $D0,X
+	STA Objects_YVel,X
 loc_00_CC66:
 	LDA $D9,X
 	AND #$03
@@ -1293,11 +1293,11 @@ loc_00_CCA5:
 	LDY $065F,X
 	BMI loc_00_CCCA
 	LDY $0585,X
-	LDA $0200,Y
+	LDA Sprite_RAM,Y
 	CLC
 	ADC #$01
-	STA $0200,Y
-	STA $0204,Y
+	STA Sprite_RAM,Y
+	STA Sprite_RAM+4,Y
 loc_00_CCCA:
 	RTS
 loc_00_CCCB:
@@ -1321,46 +1321,46 @@ loc_00_CCCB:
 loc_00_CCEB:
 	LDY $0585,X
 	TAX
-	LDA $0200,Y
+	LDA Sprite_RAM,Y
 	CMP #$F8
 	BEQ loc_00_CD01
 	CLC
 	ADC dat_00_CC0E,X
 	CMP #$C5
 	BCS loc_00_CD0F
-	STA $0208,Y
+	STA Sprite_RAM+8,Y
 loc_00_CD01:
-	LDA $0204,Y
+	LDA Sprite_RAM+4,Y
 	CMP #$F8
 	BEQ loc_00_CD0F
 	CLC
 	ADC dat_00_CC0E,X
-	STA $020C,Y
+	STA Sprite_RAM+12,Y
 loc_00_CD0F:
-	LDA $0203,Y
+	LDA Sprite_RAM+3,Y
 	SEC
 	SBC #$03
-	STA $020B,Y
-	LDA $0207,Y
+	STA Sprite_RAM+11,Y
+	LDA Sprite_RAM+7,Y
 	CLC
 	ADC #$03
-	STA $020F,Y
-	LDA $0202,Y
+	STA Sprite_RAM+15,Y
+	LDA Sprite_RAM+2,Y
 	AND #$80
 	ORA #$03
-	STA $020A,Y
+	STA Sprite_RAM+10,Y
 	ORA #$40
-	STA $020E,Y
+	STA Sprite_RAM+14,Y
 	LDA #$F9
-	STA $0209,Y
-	STA $020D,Y
+	STA Sprite_RAM+9,Y
+	STA Sprite_RAM+13,Y
 	LDX $CD
 loc_00_CD3A:
 	RTS
 sub_00_CD3B:
 	TXA
 	CLC
-	ADC $15
+	ADC Frame_Counter
 	LSR A
 	BCS loc_00_CD82
 	JSR sub_00_DF41
@@ -1409,15 +1409,15 @@ loc_00_CD8C:
 	LDA $D9,X
 	AND #$04
 	BEQ loc_00_CDAB
-	LDA $BE,X
+	LDA Objects_XVel,X
 	BNE loc_00_CDA4
 	JSR sub_00_DF19
 	LDA dat_00_CD83,Y
-	STA $BE,X
+	STA Objects_XVel,X
 loc_00_CDA4:
 	JSR sub_00_C51B
 	LDA #$0C
-	STA $D0,X
+	STA Objects_YVel,X
 loc_00_CDAB:
 	LDA $D9,X
 	AND #$03
@@ -1425,7 +1425,7 @@ loc_00_CDAB:
 	JMP loc_00_CE13
 loc_00_CDB4:
 	LDA a:$00AC,X
-	LDY $BE,X
+	LDY Objects_XVel,X
 	BPL loc_00_CDC1
 	CMP #$06
 	BCC loc_00_CDF9
@@ -1442,13 +1442,13 @@ loc_00_CDC5:
 	STA Page_A000
 	JSR MapPage_A000
 	LDA $04A2
-	STA $0C
+	STA Temp_0C
 	LDA $04A3
-	STA $0D
+	STA Temp_0D
 	LDA $04A4
-	STA $0E
+	STA Temp_0E
 	LDA $04A5
-	STA $0F
+	STA Temp_0F
 	LDA $04A1
 	JSR sub_08_B826
 	LDX $CD
@@ -1472,7 +1472,7 @@ loc_00_CE13:
 	JSR sub_00_D2DC
 	TXA
 	CLC
-	ADC $15
+	ADC Frame_Counter
 	LSR A
 	BCC loc_00_CE67
 	LDA $0762,Y
@@ -1483,26 +1483,26 @@ sub_00_CE22:
 	LDA $04F1
 	ORA #$08
 	STA $04F1
-	LDA $BE,X
+	LDA Objects_XVel,X
 	ASL A
 	LDA #$10
 	BCC loc_00_CE38
 	LDA #$F0
 loc_00_CE38:
-	STA a:$00BE,Y
+	STA a:Objects_XVel,Y
 	LDA $0647,Y
 	CMP #$05
 	BNE loc_00_CE57
 	LDA $05D5,Y
 	JSR sub_00_C464
 	JSR sub_00_CEAF
-	LDA a:$00BE,Y
+	LDA a:Objects_XVel,Y
 	ASL A
 	LDA #$10
 	BCS loc_00_CE55
 	LDA #$F0
 loc_00_CE55:
-	STA $BE,X
+	STA Objects_XVel,X
 loc_00_CE57:
 	TYA
 	TAX
@@ -1539,7 +1539,7 @@ loc_00_CE67:
 loc_00_CEA0:
 	JMP sub_00_D7B5
 loc_00_CEA3:
-	LDA $15
+	LDA Frame_Counter
 	LSR A
 	STA $0762,X
 	JMP sub_00_D7BE
@@ -1549,10 +1549,10 @@ sub_00_CEAF:
 	LDA #$06
 	STA $0647,X
 	LDA #$D0
-	STA $D0,X
-	LDA $A3,X
+	STA Objects_YVel,X
+	LDA Objects_Y,X
 	STA $79E2
-	LDA $91,X
+	LDA Objects_X,X
 	STA $79E3
 	LDA #$0A
 	STA $79E1
@@ -1579,21 +1579,21 @@ sub_00_CED0:
 	STA $042D
 	RTS
 sub_00_CEFB:
-	STA $07
+	STA Temp_07
 	LDA Page_A000
 	PHA
 	LDA #$08
 	STA Page_A000
 	JSR MapPage_A000
 	LDA $04A2
-	STA $0C
+	STA Temp_0C
 	LDA $04A3
-	STA $0D
+	STA Temp_0D
 	LDA $04A4
-	STA $0E
+	STA Temp_0E
 	LDA $04A5
-	STA $0F
-	LDA $07
+	STA Temp_0F
+	LDA Temp_07
 	JSR $B826
 	LDX $CD
 	PLA
@@ -1641,19 +1641,19 @@ loc_00_CF7D:
 	LDA #$02
 	STA $0647,X
 	LDA #$E0
-	STA $D0,X
+	STA Objects_YVel,X
 	JSR sub_00_DF19
 	LDA dat_00_CF30,Y
-	STA $BE,X
+	STA Objects_XVel,X
 	EOR Player_XVel
 	BMI loc_00_CF9F
 	LDA Player_XVel
-	STA $00
-	ASL $00
+	STA Temp_00
+	ASL Temp_00
 	ROR A
 	CLC
 	ADC dat_00_CF2C,Y
-	STA $BE,X
+	STA Objects_XVel,X
 loc_00_CF9F:
 	JMP sub_00_D7B5
 loc_00_CFA2:
@@ -1670,7 +1670,7 @@ loc_00_CFA2:
 	BNE loc_00_CFBD
 	LDY #$FF
 loc_00_CFBD:
-	STY $BE,X
+	STY Objects_XVel,X
 	JSR sub_00_C55A
 	LDA $D9,X
 	AND #$03
@@ -1680,9 +1680,9 @@ loc_00_CFBD:
 	LDA #$06
 	STA $0647,X
 	LDA #$C0
-	STA $D0,X
+	STA Objects_YVel,X
 	LDA #$00
-	STA $BE,X
+	STA Objects_XVel,X
 	JMP loc_00_D0DD
 loc_00_CFDD:
 	LDY #$00
@@ -1697,16 +1697,16 @@ loc_00_CFE7:
 	STA $EF
 loc_00_CFEF:
 	LDA dat_00_CF2C,Y
-	STA $BE,X
+	STA Objects_XVel,X
 	EOR Player_XVel
 	BMI loc_00_D005
 	LDA Player_XVel
-	STA $00
-	ASL $00
+	STA Temp_00
+	ASL Temp_00
 	ROR A
 	CLC
 	ADC dat_00_CF2C,Y
-	STA $BE,X
+	STA Objects_XVel,X
 loc_00_D005:
 	LDA $0647,X
 	CMP #$06
@@ -1715,7 +1715,7 @@ loc_00_D005:
 	STA $0647,X
 loc_00_D011:
 	LDA #$00
-	STA $D0,X
+	STA Objects_YVel,X
 	JMP loc_00_D0DD
 loc_00_D018:
 	LDA #$01
@@ -1752,10 +1752,10 @@ loc_00_D048:
 	LDA Player_X
 	CLC
 	ADC dat_00_CF32,Y
-	STA $91,X
+	STA Objects_X,X
 	LDA Player_XHi
 	ADC dat_00_CF3D,Y
-	STA $76,X
+	STA Objects_XHi,X
 	LDY #$00
 	LDA $0470,X
 	BNE loc_00_D064
@@ -1774,7 +1774,7 @@ loc_00_D06C:
 	PHA
 	CLC
 	ADC Player_Y
-	STA $A3,X
+	STA Objects_Y,X
 	LDY #$00
 	PLA
 	BPL loc_00_D07B
@@ -1782,11 +1782,11 @@ loc_00_D06C:
 loc_00_D07B:
 	TYA
 	ADC Player_YHi
-	STA $88,X
+	STA Objects_YHi,X
 	LDA Player_XVel
-	STA $BE,X
+	STA Objects_XVel,X
 	LDA Player_YVel
-	STA $D0,X
+	STA Objects_YVel,X
 	LDA $06CC
 	CMP $06CD,X
 	BEQ loc_00_D09B
@@ -1808,11 +1808,11 @@ loc_00_D09B:
 	LDA #$06
 	STA $0647,X
 	LDA #$D0
-	STA $D0,X
+	STA Objects_YVel,X
 	LDA #$06
 	STA $0647,Y
 	LDA #$D0
-	STA a:$00D0,Y
+	STA a:Objects_YVel,Y
 	LDA #$00
 	JSR sub_00_C464
 	LDA #$10
@@ -1821,12 +1821,12 @@ loc_00_D09B:
 	TAX
 	JSR sub_00_DF19
 	LDA dat_00_CF48,Y
-	STA $BE,X
+	STA Objects_XVel,X
 loc_00_D0DD:
 	LDX $CD
 	LDA $F1
 	BNE loc_00_D0EA
-	LDA $0228
+	LDA Sprite_RAM+40
 	CMP #$F8
 	BEQ loc_00_D0F5
 loc_00_D0EA:
@@ -1904,7 +1904,7 @@ loc_00_D177:
 	JMP sub_00_D5FB
 loc_00_D18A:
 	LDA #$04
-	STA $D0,X
+	STA Objects_YVel,X
 	JSR sub_00_DEA2
 	LDA $065F,X
 	ORA #$20
@@ -1935,7 +1935,7 @@ loc_00_D1C7:
 	AND #$04
 	BEQ loc_00_D1DA
 	JSR sub_00_C51B
-	STA $BE,X
+	STA Objects_XVel,X
 loc_00_D1DA:
 	LDA #$03
 	STA $064F,X
@@ -1951,7 +1951,7 @@ dat_00_D1ED:
 dat_00_D1EF:
 	.byte $03, $01
 sub_00_D1F1:
-	LDA $BE,X
+	LDA Objects_XVel,X
 	PHA
 	LDY $0694,X
 	BEQ loc_00_D203
@@ -1959,11 +1959,11 @@ sub_00_D1F1:
 	CPY #$02
 	BEQ loc_00_D203
 	ASL A
-	ROR $BE,X
+	ROR Objects_XVel,X
 loc_00_D203:
 	JSR sub_00_DEBD
 	PLA
-	STA $BE,X
+	STA Objects_XVel,X
 	JSR sub_00_DEA2
 	LDA $0647,X
 	CMP #$05
@@ -1975,25 +1975,25 @@ loc_00_D21B:
 	JSR sub_00_C562
 loc_00_D21E:
 	LDY $0694,X
-	LDA $D0,X
+	LDA Objects_YVel,X
 	BPL loc_00_D233
 	CPY #$00
 	BEQ loc_00_D233
 	CMP #$E8
 	BCS loc_00_D233
 	LDA #$E8
-	STA $D0,X
+	STA Objects_YVel,X
 	BNE loc_00_D233
 loc_00_D233:
-	LDA $D0,X
+	LDA Objects_YVel,X
 	CLC
 	ADC dat_00_D1EF,Y
-	STA $D0,X
+	STA Objects_YVel,X
 	BMI loc_00_D247
 	CMP dat_00_D1ED,Y
 	BCC loc_00_D247
 	LDA dat_00_D1ED,Y
-	STA $D0,X
+	STA Objects_YVel,X
 loc_00_D247:
 	RTS
 dat_00_D248:
@@ -2055,9 +2055,9 @@ loc_00_D291:
 	LDA #$06
 	STA $0647,X
 	LDA #$C0
-	STA $D0,X
+	STA Objects_YVel,X
 	LDA #$00
-	STA $BE,X
+	STA Objects_XVel,X
 	BEQ loc_00_D2C6
 loc_00_D2B8:
 	LDA #$02
@@ -2072,9 +2072,9 @@ loc_00_D2C6:
 loc_00_D2CB:
 	RTS
 sub_00_D2CC:
-	LDA $BE,X
+	LDA Objects_XVel,X
 	JSR sub_00_DF3B
-	STA $BE,X
+	STA Objects_XVel,X
 sub_00_D2D3:
 	LDA $065F,X
 	EOR #$40
@@ -2087,10 +2087,10 @@ sub_00_D2DC:
 	CMP #$F3
 	BNE sub_00_D329
 	LDA #$D0
-	STA $D0,X
+	STA Objects_YVel,X
 	JSR sub_00_DF19
 	LDA dat_00_DA24,Y
-	STA $BE,X
+	STA Objects_XVel,X
 	LDA #$80
 	STA $065F,X
 	LDY $03CA
@@ -2137,27 +2137,27 @@ loc_00_D34A:
 	LDA $0647,X
 	CMP #$02
 	BEQ loc_00_D373
-	STA $03
+	STA Temp_03
 	JSR sub_00_DD51
 	LDA $077C,X
 	AND #$1F
 	ADC #$B4
-	STA $D0,X
+	STA Objects_YVel,X
 	LDA #$06
 	STA $0647,X
 	LDA Player_XVel
-	STA $00
-	ASL $00
+	STA Temp_00
+	ASL Temp_00
 	ROR A
 	CLC
-	ADC $BE,X
-	STA $BE,X
+	ADC Objects_XVel,X
+	STA Objects_XVel,X
 loc_00_D373:
 	RTS
 loc_00_D374:
 	LDA $D8
 	BNE sub_00_D387
-	LDA $D0,X
+	LDA Objects_YVel,X
 	CMP #$0A
 	BMI loc_00_D381
 loc_00_D37E:
@@ -2181,17 +2181,17 @@ sub_00_D387:
 	BEQ loc_00_D3A5
 	LDY #$08
 loc_00_D3A5:
-	STY $01
+	STY Temp_01
 	LDA $06CD,X
 	BNE loc_00_D3EE
-	LDA $A3,X
+	LDA Objects_Y,X
 	SEC
-	SBC $01
-	ROL $00
+	SBC Temp_01
+	ROL Temp_00
 	CMP Player_Y
 	PHP
-	LSR $00
-	LDA $88,X
+	LSR Temp_00
+	LDA Objects_YHi,X
 	SBC #$00
 	PLP
 	SBC Player_YHi
@@ -2218,30 +2218,30 @@ loc_00_D3E3:
 	BNE loc_00_D41E
 	JMP loc_00_D522
 loc_00_D3EE:
-	LDA $A3,X
+	LDA Objects_Y,X
 	CLC
 	ADC #$10
 	CLC
-	ADC $01
-	STA $01
-	LDA $88,X
+	ADC Temp_01
+	STA Temp_01
+	LDA Objects_YHi,X
 	ADC #$00
-	STA $00
+	STA Temp_00
 	LDA Player_Y
 	SEC
 	SBC #$16
-	STA $03
+	STA Temp_03
 	LDA Player_YHi
 	SBC #$00
-	STA $02
-	LDA $00
-	CMP $02
+	STA Temp_02
+	LDA Temp_00
+	CMP Temp_02
 	BEQ loc_00_D415
 	BCS loc_00_D3C1
 	BCC loc_00_D41B
 loc_00_D415:
-	LDA $01
-	CMP $03
+	LDA Temp_01
+	CMP Temp_03
 	BCS loc_00_D3C1
 loc_00_D41B:
 	JMP loc_00_D37E
@@ -2336,10 +2336,10 @@ loc_00_D4C1:
 	LDA #$06
 	STA $0647,X
 	LDA #$00
-	STA $BE,X
+	STA Objects_XVel,X
 loc_00_D4DE:
 	LDA #$00
-	STA $D0,X
+	STA Objects_YVel,X
 	RTS
 loc_00_D4E3:
 	INC $7C23,X
@@ -2388,11 +2388,11 @@ loc_00_D522:
 	BPL loc_00_D540
 	INY
 loc_00_D540:
-	STY $00
-	EOR $BE,X
+	STY Temp_00
+	EOR Objects_XVel,X
 	BMI loc_00_D54F
 	JSR sub_00_DF19
-	CPY $00
+	CPY Temp_00
 	BNE loc_00_D56C
 	BEQ loc_00_D569
 loc_00_D54F:
@@ -2427,10 +2427,10 @@ loc_00_D57D:
 	ASL A
 	TAY
 	LDA $A000,Y
-	STA $00
+	STA Temp_00
 	LDA $A001,Y
-	STA $01
-	JMP ($0000)
+	STA Temp_01
+	JMP (Temp_00)
 sub_00_D592:
 	LDY $03CA
 	LDA $A0D8,Y
@@ -2454,41 +2454,41 @@ sub_00_D5B2:
 sub_00_D5B6:
 	LDA #$00
 loc_00_D5B8:
-	STA $00
+	STA Temp_00
 	JSR sub_00_DF41
 	BEQ loc_00_D628
 	LDA $03D6
 	BNE loc_00_D629
-	LDA $88,X
+	LDA Objects_YHi,X
 	CMP #$02
 	BPL sub_00_D5FB
 	TXA
 	CLC
-	ADC $15
+	ADC Frame_Counter
 	LSR A
 	BCS loc_00_D628
 	AND #$01
-	STA $01
-	ADC $00
+	STA Temp_01
+	ADC Temp_00
 	TAY
 	LDA Scroll_X
 	CLC
 	ADC dat_00_D5A2,Y
-	ROL $00
-	CMP $91,X
+	ROL Temp_00
+	CMP Objects_X,X
 	PHP
 	LDA Scroll_XHi
-	LSR $00
+	LSR Temp_00
 	ADC dat_00_D5A8,Y
 	PLP
-	SBC $76,X
-	STA $00
-	LDY $01
+	SBC Objects_XHi,X
+	STA Temp_00
+	LDY Temp_01
 	BEQ loc_00_D5F7
 	EOR #$80
-	STA $00
+	STA Temp_00
 loc_00_D5F7:
-	LDA $00
+	LDA Temp_00
 	BPL loc_00_D628
 sub_00_D5FB:
 	LDA $0657,X
@@ -2516,30 +2516,30 @@ sub_00_D623:
 loc_00_D628:
 	RTS
 loc_00_D629:
-	LDA $15
+	LDA Frame_Counter
 	LSR A
 	BCS loc_00_D628
 	AND #$01
-	STA $01
+	STA Temp_01
 	TAY
 	LDA $0536
 	CLC
 	ADC dat_00_D59E,Y
-	ROL $00
-	CMP $A3,X
+	ROL Temp_00
+	CMP Objects_Y,X
 	PHP
 	LDA $0535
-	LSR $00
+	LSR Temp_00
 	ADC dat_00_D5A0,Y
 	PLP
-	SBC $88,X
-	STA $00
-	LDY $01
+	SBC Objects_YHi,X
+	STA Temp_00
+	LDY Temp_01
 	BEQ loc_00_D654
 	EOR #$80
-	STA $00
+	STA Temp_00
 loc_00_D654:
-	LDA $00
+	LDA Temp_00
 	BPL loc_00_D628
 	BMI sub_00_D5FB
 	.byte $10, $00, $F0, $E0
@@ -2550,8 +2550,8 @@ sub_00_D65E:
 	STA $AC,X
 	STA $0508,X
 	STA $0510,X
-	STA $BE,X
-	STA $D0,X
+	STA Objects_XVel,X
+	STA Objects_YVel,X
 	STA $065F,X
 	STA $064F,X
 	STA $0762,X
@@ -2599,10 +2599,10 @@ sub_00_D6DC:
 	ASL A
 	TAY
 	LDA $A048,Y
-	STA $00
+	STA Temp_00
 	LDA $A049,Y
-	STA $01
-	JMP ($0000)
+	STA Temp_01
+	JMP (Temp_00)
 sub_00_D6EE:
 	LDY $03CA
 	LDA $A120,Y
@@ -2619,11 +2619,11 @@ loc_00_D717:
 loc_00_D721:
 	RTS
 sub_00_D722:
-	LDA $A3,X
+	LDA Objects_Y,X
 	SEC
 	SBC $0536
 	STA $B5,X
-	LDA $91,X
+	LDA Objects_X,X
 	SEC
 	SBC Scroll_X
 	STA $AC,X
@@ -2644,19 +2644,19 @@ sub_00_D738:
 	DEY
 loc_00_D74C:
 	CLC
-	ADC $A3,X
-	STA $A3,X
+	ADC Objects_Y,X
+	STA Objects_Y,X
 	TYA
-	ADC $88,X
-	STA $88,X
+	ADC Objects_YHi,X
+	STA Objects_YHi,X
 loc_00_D756:
 	RTS
 sub_00_D757:
-	LDA $A3,X
+	LDA Objects_Y,X
 	SEC
 	SBC $0536
 	STA $B5,X
-	STA $00
+	STA Temp_00
 	SEC
 	LDA $068B,X
 	BEQ loc_00_D76E
@@ -2667,12 +2667,12 @@ sub_00_D757:
 loc_00_D76D:
 	LSR A
 loc_00_D76E:
-	LDA $91,X
+	LDA Objects_X,X
 	SBC Scroll_X
 	STA $AC,X
-	STA $01
+	STA Temp_01
 	LDA $065F,X
-	STA $02
+	STA Temp_02
 	LDY $03CA
 	LDA $0762,X
 	BEQ loc_00_D78A
@@ -2682,22 +2682,22 @@ loc_00_D76E:
 loc_00_D78A:
 	LDA $0460,X
 loc_00_D78D:
-	STA $03
+	STA Temp_03
 	LDA $0667,X
-	STA $04
+	STA Temp_04
 	LDA $0637,X
-	STA $07
+	STA Temp_07
 	LDA $064F,X
 	ASL A
-	STA $05
+	STA Temp_05
 	LDA $A18C,Y
 	CLC
-	ADC $05
-	STA $05
+	ADC Temp_05
+	STA Temp_05
 	TAX
 	LDY $CD
 	LDA $0585,Y
-	STA $06
+	STA Temp_06
 	TAY
 	RTS
 dat_00_D7B1:
@@ -2709,21 +2709,21 @@ sub_00_D7B5:
 	RTS
 sub_00_D7BE:
 	JSR sub_00_D7B5
-	LDA $0202,Y
+	LDA Sprite_RAM+2,Y
 	AND #$BF
-	STA $0202,Y
+	STA Sprite_RAM+2,Y
 	ORA #$40
-	STA $0206,Y
+	STA Sprite_RAM+6,Y
 	RTS
 sub_00_D7CF:
 	JSR sub_00_D7E6
 	LDA $01FA,Y
 	AND #$BF
 	STA $01FA,Y
-	STA $0202,Y
+	STA Sprite_RAM+2,Y
 	ORA #$40
 	STA $01FE,Y
-	STA $0206,Y
+	STA Sprite_RAM+6,Y
 	RTS
 sub_00_D7E6:
 	JSR sub_00_D757
@@ -2732,30 +2732,30 @@ sub_00_D7E9:
 	LDA $064F,X
 	ASL A
 	CLC
-	ADC $05
-	STA $05
+	ADC Temp_05
+	STA Temp_05
 	TAX
-	LDA $02
+	LDA Temp_02
 	BPL loc_00_D7FB
 	INX
 	INX
 loc_00_D7FB:
 	JSR sub_00_D84E
-	LSR $04
+	LSR Temp_04
 	TYA
 	CLC
 	ADC #$08
 	TAY
-	LDX $05
-	LDA $02
+	LDX Temp_05
+	LDA Temp_02
 	BMI loc_00_D80D
 	INX
 	INX
 loc_00_D80D:
 	LDA #$10
 	CLC
-	ADC $00
-	STA $00
+	ADC Temp_00
+	STA Temp_00
 	JSR sub_00_D84E
 	LDX $CD
 	RTS
@@ -2763,14 +2763,14 @@ loc_00_D80D:
 	LDX $CD
 	LDA $064F,X
 	CLC
-	ADC $05
-	STA $05
+	ADC Temp_05
+	STA Temp_05
 	TAX
 	JSR sub_00_D895
 	LDX $CD
 	RTS
 sub_00_D82E:
-	LDA $BE,X
+	LDA Objects_XVel,X
 	BNE loc_00_D833
 	RTS
 loc_00_D833:
@@ -2785,7 +2785,7 @@ loc_00_D838:
 	TAY
 	LDA dat_00_D7B1,Y
 	LDY #$00
-	AND $15
+	AND Frame_Counter
 	BEQ loc_00_D849
 	INY
 loc_00_D849:
@@ -2793,85 +2793,85 @@ loc_00_D849:
 	STA $064F,X
 	RTS
 sub_00_D84E:
-	LDA $04
+	LDA Temp_04
 	LSR A
 	BCS loc_00_D894
-	LDA $00
-	BIT $07
+	LDA Temp_00
+	BIT Temp_07
 	BMI loc_00_D85C
-	STA $0200,Y
+	STA Sprite_RAM,Y
 loc_00_D85C:
 	BVS loc_00_D861
-	STA $0204,Y
+	STA Sprite_RAM+4,Y
 loc_00_D861:
-	LDA $01
-	STA $0203,Y
+	LDA Temp_01
+	STA Sprite_RAM+3,Y
 	CLC
 	ADC #$08
-	STA $0207,Y
+	STA Sprite_RAM+7,Y
 	LDA $A1B0,X
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	LDA $A1B1,X
-	STA $0205,Y
-	LDA $02
-	ORA $03
-	STA $0202,Y
-	STA $0206,Y
-	BIT $02
+	STA Sprite_RAM+5,Y
+	LDA Temp_02
+	ORA Temp_03
+	STA Sprite_RAM+2,Y
+	STA Sprite_RAM+6,Y
+	BIT Temp_02
 	BVC loc_00_D894
-	LDA $0201,Y
+	LDA Sprite_RAM+1,Y
 	PHA
-	LDA $0205,Y
-	STA $0201,Y
+	LDA Sprite_RAM+5,Y
+	STA Sprite_RAM+1,Y
 	PLA
-	STA $0205,Y
+	STA Sprite_RAM+5,Y
 loc_00_D894:
 	RTS
 sub_00_D895:
-	LDA $04
+	LDA Temp_04
 	LSR A
 	BCS loc_00_D8F4
-	LDA $07
+	LDA Temp_07
 	ASL A
-	STA $09
-	LDA $00
+	STA Temp_09
+	LDA Temp_00
 	BCS loc_00_D8A6
-	STA $0200,Y
+	STA Sprite_RAM,Y
 loc_00_D8A6:
-	BIT $09
+	BIT Temp_09
 	BMI loc_00_D8AD
-	STA $0204,Y
+	STA Sprite_RAM+4,Y
 loc_00_D8AD:
 	BVS loc_00_D8B2
-	STA $0208,Y
+	STA Sprite_RAM+8,Y
 loc_00_D8B2:
-	LDA $01
-	STA $0203,Y
+	LDA Temp_01
+	STA Sprite_RAM+3,Y
 	CLC
 	ADC #$08
-	STA $0207,Y
+	STA Sprite_RAM+7,Y
 	CLC
 	ADC #$08
-	STA $020B,Y
+	STA Sprite_RAM+11,Y
 	LDA dat_02_A1B0,X
-	STA $0201,Y
+	STA Sprite_RAM+1,Y
 	LDA dat_02_A1B1,X
-	STA $0205,Y
+	STA Sprite_RAM+5,Y
 	LDA dat_02_A1B2,X
-	STA $0209,Y
-	LDA $02
-	ORA $03
-	STA $0202,Y
-	STA $0206,Y
-	STA $020A,Y
-	BIT $02
+	STA Sprite_RAM+9,Y
+	LDA Temp_02
+	ORA Temp_03
+	STA Sprite_RAM+2,Y
+	STA Sprite_RAM+6,Y
+	STA Sprite_RAM+10,Y
+	BIT Temp_02
 	BVC loc_00_D894
-	LDA $0201,Y
+	LDA Sprite_RAM+1,Y
 	PHA
-	LDA $0209,Y
-	STA $0201,Y
+	LDA Sprite_RAM+9,Y
+	STA Sprite_RAM+1,Y
 	PLA
-	STA $0209,Y
+	STA Sprite_RAM+9,Y
 loc_00_D8F4:
 	RTS
 dat_00_D8F5:
@@ -2881,20 +2881,20 @@ sub_00_D904:
 	PHA
 	LDY #$07
 loc_00_D908:
-	STY $06
+	STY Temp_06
 	LDX $CD
 	LDA $077C,X
 	AND #$07
 	CLC
-	ADC $06
+	ADC Temp_06
 	TAY
 	LDA dat_00_D8F5,Y
 	TAY
-	STY $08
+	STY Temp_08
 	LDA $0647,Y
 	BEQ loc_00_D931
 loc_00_D920:
-	LDY $06
+	LDY Temp_06
 	DEY
 	BPL loc_00_D908
 	LDX #$20
@@ -2910,13 +2910,13 @@ loc_00_D931:
 	TAY
 	LDX dat_00_C3FF,Y
 	LDY #$05
-	LDA $08
+	LDA Temp_08
 	CMP #$05
 	BCC loc_00_D944
 	LDY #$01
 loc_00_D944:
-	STY $07
-	LDA $0200,X
+	STY Temp_07
+	LDA Sprite_RAM,X
 	CMP #$F8
 	BEQ loc_00_D957
 	INX
@@ -2927,12 +2927,12 @@ loc_00_D944:
 	BPL loc_00_D944
 	JMP loc_00_D920
 loc_00_D957:
-	STX $06
+	STX Temp_06
 	TXA
 	TAY
 	PLA
 	TAX
-	LDA $07
+	LDA Temp_07
 	RTS
 dat_00_D960:
 	.byte $01, $02, $03, $04, $00, $01, $02, $03, $04
@@ -2972,16 +2972,16 @@ loc_00_D9A0:
 	LDA #$00
 	STA $0637,X
 loc_00_D9A5:
-	LDA $91,X
+	LDA Objects_X,X
 	CLC
 	ADC dat_00_D97A,Y
-	STA $0E
-	LDA $76,X
+	STA Temp_0E
+	LDA Objects_XHi,X
 	ADC #$00
-	STA $0F
-	LDA $0E
+	STA Temp_0F
+	LDA Temp_0E
 	CMP Scroll_X
-	LDA $0F
+	LDA Temp_0F
 	SBC Scroll_XHi
 	BEQ loc_00_D9C6
 	LDA $0637,X
@@ -3000,37 +3000,37 @@ sub_00_D9CA:
 	TAY
 sub_00_D9D5:
 	LDA #$01
-	STA $02
+	STA Temp_02
 	LDA #$00
 	STA $0667,X
-	LDA $88,X
-	STA $00
-	LDA $A3,X
-	STA $01
+	LDA Objects_YHi,X
+	STA Temp_00
+	LDA Objects_Y,X
+	STA Temp_01
 loc_00_D9E6:
-	LDA $01
+	LDA Temp_01
 	CLC
 	ADC #$10
-	STA $01
+	STA Temp_01
 	BCC loc_00_D9F1
-	INC $00
+	INC Temp_00
 loc_00_D9F1:
-	LDA $01
+	LDA Temp_01
 	SEC
 	SBC $0536
-	STA $03
-	LDA $00
+	STA Temp_03
+	LDA Temp_00
 	SBC $0535
 	BNE loc_00_DA06
-	LDA $03
+	LDA Temp_03
 	CMP #$F0
 	BCC loc_00_DA0E
 loc_00_DA06:
-	LDA $02
+	LDA Temp_02
 	ORA $0667,X
 	STA $0667,X
 loc_00_DA0E:
-	ASL $02
+	ASL Temp_02
 	DEY
 	BPL loc_00_D9E6
 loc_00_DA13:
@@ -3051,7 +3051,7 @@ sub_00_DA26:
 sub_00_DA2A:
 	LDA #$00
 loc_00_DA2C:
-	STA $0F
+	STA Temp_0F
 	LDA $0788,X
 	AND #$FC
 	STA $0788,X
@@ -3081,74 +3081,74 @@ loc_00_DA5E:
 	LDA $AB
 	CLC
 	ADC dat_00_DA14,Y
-	STA $02
+	STA Temp_02
 	LDA DebugMenu_World
 	CLC
 	ADC dat_00_DA16,Y
-	STA $06
+	STA Temp_06
 	LDA dat_00_DA15,Y
-	STA $03
+	STA Temp_03
 	LDA dat_00_DA17,Y
-	STA $07
+	STA Temp_07
 	JSR sub_00_DB7A
 	BCC loc_00_DA13
-	STA $00
+	STA Temp_00
 	LDA $03D6
 	BNE loc_00_DAAD
 	LDA Player_X
 	SEC
-	SBC $91,X
-	STA $0E
+	SBC Objects_X,X
+	STA Temp_0E
 	LDA Player_XHi
-	SBC $76,X
-	STA $0D
+	SBC Objects_XHi,X
+	STA Temp_0D
 	BPL loc_00_DAA5
-	LDA $0E
+	LDA Temp_0E
 	JSR sub_00_DF3B
-	STA $0E
-	LDA $0D
+	STA Temp_0E
+	LDA Temp_0D
 	EOR #$FF
 	ADC #$00
-	STA $0D
+	STA Temp_0D
 loc_00_DAA5:
-	LDA $0D
+	LDA Temp_0D
 	BNE loc_00_DB23
-	LDA $0E
+	LDA Temp_0E
 	BMI loc_00_DB23
 loc_00_DAAD:
 	LDA Player_Y
 	SEC
-	SBC $A3,X
-	STA $0E
+	SBC Objects_Y,X
+	STA Temp_0E
 	LDA Player_YHi
-	SBC $88,X
-	STA $0D
+	SBC Objects_YHi,X
+	STA Temp_0D
 	BPL loc_00_DACB
-	LDA $0E
+	LDA Temp_0E
 	JSR sub_00_DF3B
-	STA $0E
-	LDA $0D
+	STA Temp_0E
+	LDA Temp_0D
 	EOR #$FF
 	ADC #$00
-	STA $0D
+	STA Temp_0D
 loc_00_DACB:
-	LDA $0D
+	LDA Temp_0D
 	BNE loc_00_DB23
-	LDA $0E
+	LDA Temp_0E
 	BMI loc_00_DB23
-	LDA $0B
+	LDA Temp_0B
 	LSR A
 	BCC loc_00_DAE7
-	LDA $00
+	LDA Temp_00
 	SEC
-	SBC $0A
+	SBC Temp_0A
 	CMP #$08
 	BMI loc_00_DAE7
-	LDA $0B
+	LDA Temp_0B
 	EOR #$01
-	STA $0B
+	STA Temp_0B
 loc_00_DAE7:
-	LDA $0B
+	LDA Temp_0B
 	ORA $0788,X
 	STA $0788,X
 	LDA $0541
@@ -3160,7 +3160,7 @@ loc_00_DAE7:
 	LDA #$06
 	STA $0647,X
 	LDA #$C8
-	STA $D0,X
+	STA Objects_YVel,X
 	LDA $04F1
 	ORA #$08
 	STA $04F1
@@ -3171,12 +3171,12 @@ loc_00_DAE7:
 	JSR sub_00_C46D
 	JSR sub_00_DF19
 	LDA dat_00_DA24,Y
-	STA $BE,X
+	STA Objects_XVel,X
 loc_00_DB23:
 	CLC
 	RTS
 loc_00_DB25:
-	LDA $0F
+	LDA Temp_0F
 	BNE loc_00_DB2C
 	JSR sub_00_DBB7
 loc_00_DB2C:
@@ -3192,15 +3192,15 @@ sub_00_DB2E:
 	LDA $AC,X
 	CLC
 	ADC dat_00_C2EB,Y
-	STA $00
+	STA Temp_00
 	LDA $B5,X
 	CLC
 	ADC dat_00_C2ED,Y
-	STA $04
+	STA Temp_04
 	LDA dat_00_C2EC,Y
-	STA $01
+	STA Temp_01
 	LDA dat_00_C2EE,Y
-	STA $05
+	STA Temp_05
 	RTS
 sub_00_DB54:
 	JSR sub_00_C40E
@@ -3212,51 +3212,51 @@ sub_00_DB54:
 	LDA $AC,X
 	CLC
 	ADC dat_00_C2EB,Y
-	STA $02
+	STA Temp_02
 	LDA $B5,X
 	CLC
 	ADC dat_00_C2ED,Y
-	STA $06
+	STA Temp_06
 	LDA dat_00_C2EC,Y
-	STA $03
+	STA Temp_03
 	LDA dat_00_C2EE,Y
-	STA $07
+	STA Temp_07
 	RTS
 sub_00_DB7A:
 	LDY #$00
-	STY $0B
-	LDA $02
+	STY Temp_0B
+	LDA Temp_02
 	SEC
-	SBC $00
-	STA $0A
+	SBC Temp_00
+	STA Temp_0A
 	ASL A
-	LDA $01
+	LDA Temp_01
 	BCC loc_00_DB96
-	LDA $0A
+	LDA Temp_0A
 	EOR #$FF
-	STA $0A
-	INC $0A
-	INC $0B
-	LDA $03
+	STA Temp_0A
+	INC Temp_0A
+	INC Temp_0B
+	LDA Temp_03
 loc_00_DB96:
-	CMP $0A
+	CMP Temp_0A
 	BCC loc_00_DBB6
-	ASL $0B
-	LDA $06
+	ASL Temp_0B
+	LDA Temp_06
 	SEC
-	SBC $04
-	STA $0A
+	SBC Temp_04
+	STA Temp_0A
 	ASL A
-	LDA $05
+	LDA Temp_05
 	BCC loc_00_DBB4
-	LDA $0A
+	LDA Temp_0A
 	EOR #$FF
-	STA $0A
-	INC $0A
-	INC $0B
-	LDA $07
+	STA Temp_0A
+	INC Temp_0A
+	INC Temp_0B
+	LDA Temp_07
 loc_00_DBB4:
-	CMP $0A
+	CMP Temp_0A
 loc_00_DBB6:
 	RTS
 sub_00_DBB7:
@@ -3265,10 +3265,10 @@ sub_00_DBB7:
 	ASL A
 	TAY
 	LDA $A090,Y
-	STA $00
+	STA Temp_00
 	LDA $A091,Y
-	STA $01
-	JMP ($0000)
+	STA Temp_01
+	JMP (Temp_00)
 sub_00_DBCB:
 	LDA $0540
 	ORA $0570
@@ -3392,13 +3392,13 @@ sub_00_DCB3:
 	LDA $07A4
 	CMP #$FF
 	BEQ loc_00_DCD7
-	STA $06
+	STA Temp_06
 	LDA #$0F
-	STA $07
+	STA Temp_07
 	LDA $07A5
-	STA $02
+	STA Temp_02
 	LDA #$0F
-	STA $03
+	STA Temp_03
 	JSR sub_00_DD07
 loc_00_DCD7:
 	RTS
@@ -3421,15 +3421,15 @@ loc_00_DCF0:
 	LDA dat_00_DCB1,Y
 	CLC
 	ADC $AB
-	STA $02
+	STA Temp_02
 	LDA #$0A
-	STA $03
+	STA Temp_03
 	LDA DebugMenu_World
 	CLC
 	ADC #$10
-	STA $06
+	STA Temp_06
 	LDA #$0F
-	STA $07
+	STA Temp_07
 sub_00_DD07:
 	LDY $0647,X
 	LDA dat_00_DDB0,Y
@@ -3446,7 +3446,7 @@ sub_00_DD07:
 	LDA dat_01_A120,Y
 	AND #$80
 	BNE loc_00_DCD7
-	LDA $03
+	LDA Temp_03
 	CMP #$0F
 	BEQ sub_00_DD51
 	LDY #$00
@@ -3498,15 +3498,15 @@ loc_00_DD89:
 loc_00_DD90:
 	STA $0647,X
 	LDA #$D0
-	LDY $03
+	LDY Temp_03
 	CPY #$0F
 	BEQ loc_00_DD9D
 	LDA #$B0
 loc_00_DD9D:
-	STA $D0,X
+	STA Objects_YVel,X
 	JSR sub_00_DF19
 	LDA dat_00_DCAF,Y
-	STA $BE,X
+	STA Objects_XVel,X
 	LDA $065F,X
 	ORA #$80
 	STA $065F,X
@@ -3539,16 +3539,16 @@ sub_00_DDCC:
 	JSR sub_00_DB7A
 	BCC loc_00_DE1A
 	LDY $CD
-	LDA $91,X
+	LDA Objects_X,X
 	SEC
-	SBC a:$0091,Y
+	SBC a:Objects_X,Y
 	PHA
-	LDA $76,X
-	SBC a:$0076,Y
-	STA $00
+	LDA Objects_XHi,X
+	SBC a:Objects_XHi,Y
+	STA Temp_00
 	PLA
 	ADC #$80
-	LDA $00
+	LDA Temp_00
 	ADC #$00
 	BNE loc_00_DE1A
 	JSR sub_00_C40E
@@ -3577,77 +3577,77 @@ sub_00_DE28:
 	PHA
 	LDA $03D6
 	BEQ loc_00_DE44
-	LDY $0C
-	LDA $0D
+	LDY Temp_0C
+	LDA Temp_0D
 	JSR sub_62_9D30
 	PHA
 	LDA dat_62_801E,Y
-	STA $00
+	STA Temp_00
 	LDA dat_62_802E,Y
-	STA $01
+	STA Temp_01
 	PLA
 	JMP loc_00_DE5A
 loc_00_DE44:
-	LDA $0E
+	LDA Temp_0E
 	ASL A
 	TAY
 	LDA dat_62_8000,Y
-	STA $00
+	STA Temp_00
 	LDA dat_62_8001,Y
-	STA $01
-	LDA $0C
+	STA Temp_01
+	LDA Temp_0C
 	BEQ loc_00_DE58
-	INC $01
+	INC Temp_01
 loc_00_DE58:
-	LDA $0D
+	LDA Temp_0D
 loc_00_DE5A:
 	AND #$F0
-	STA $02
-	LDA $0F
+	STA Temp_02
+	LDA Temp_0F
 	LSR A
 	LSR A
 	LSR A
 	LSR A
-	ORA $02
+	ORA Temp_02
 	TAY
 	PLA
-	STA ($00),Y
+	STA (Temp_00),Y
 	RTS
 sub_00_DE6B:
-	LDA $91,X
+	LDA Objects_X,X
 	SEC
 	SBC Player_X
-	STA $0E
-	LDA $76,X
+	STA Temp_0E
+	LDA Objects_XHi,X
 	SBC Player_XHi
 	LSR A
-	ROR $0E
+	ROR Temp_0E
 	LSR A
-	ROR $0E
+	ROR Temp_0E
 	ASL A
 	AND #$40
-	STA $0F
+	STA Temp_0F
 	RTS
 sub_00_DE82:
-	LDA $A3,X
+	LDA Objects_Y,X
 	SEC
 	SBC Player_Y
-	STA $0E
-	LDA $88,X
+	STA Temp_0E
+	LDA Objects_YHi,X
 	SBC Player_YHi
-	STA $0F
+	STA Temp_0F
 	LSR A
-	ROR $0E
+	ROR Temp_0E
 	LSR A
-	ROR $0E
+	ROR Temp_0E
 	RTS
 sub_00_DE96:
-	LDA $D0,X
+	LDA Objects_YVel,X
 	BMI sub_00_DEA2
 	CMP #$40
 	BMI sub_00_DEA2
 	LDA #$40
-	STA $D0,X
+	STA Objects_YVel,X
 sub_00_DEA2:
 	TXA
 	CLC
@@ -3675,23 +3675,23 @@ sub_00_DEBD:
 	LDA $A0FC,Y
 	AND #$08
 	BNE loc_00_DED7
-	STA $76,X
+	STA Objects_XHi,X
 loc_00_DED7:
 	PLA
 loc_00_DED8:
 	RTS
 sub_00_DED9:
-	LDA $BE,X
+	LDA Objects_XVel,X
 	PHA
 	JSR sub_00_DF3B
-	STA $BE,X
+	STA Objects_XVel,X
 	JSR sub_00_DEEB
 	STA $0758
 	PLA
-	STA $BE,X
+	STA Objects_XVel,X
 	RTS
 sub_00_DEEB:
-	LDA $BE,X
+	LDA Objects_XVel,X
 	ASL A
 	ASL A
 	ASL A
@@ -3702,7 +3702,7 @@ sub_00_DEEB:
 	PHP
 	PHP
 	LDY #$00
-	LDA $BE,X
+	LDA Objects_XVel,X
 	LSR A
 	LSR A
 	LSR A
@@ -3714,11 +3714,11 @@ sub_00_DEEB:
 loc_00_DF09:
 	PLP
 	PHA
-	ADC $91,X
-	STA $91,X
+	ADC Objects_X,X
+	STA Objects_X,X
 	TYA
-	ADC $76,X
-	STA $76,X
+	ADC Objects_XHi,X
+	STA Objects_XHi,X
 	PLA
 	PLP
 	ADC #$00
@@ -3726,11 +3726,11 @@ loc_00_DF09:
 sub_00_DF19:
 	LDA Player_X
 	SEC
-	SBC $91,X
-	STA $0F
+	SBC Objects_X,X
+	STA Temp_0F
 	LDY #$00
 	LDA Player_XHi
-	SBC $76,X
+	SBC Objects_XHi,X
 	BPL loc_00_DF29
 	INY
 loc_00_DF29:
@@ -3738,11 +3738,11 @@ loc_00_DF29:
 sub_00_DF2A:
 	LDA Player_Y
 	SEC
-	SBC $A3,X
-	STA $0F
+	SBC Objects_Y,X
+	STA Temp_0F
 	LDY #$00
 	LDA Player_YHi
-	SBC $88,X
+	SBC Objects_YHi,X
 	BPL loc_00_DF3A
 	INY
 loc_00_DF3A:
@@ -3764,15 +3764,15 @@ sub_00_DF48:
 	LDA $0526,Y
 	BNE loc_00_DF6E
 loc_00_DF55:
-	LDA $0B
+	LDA Temp_0B
 	STA $0526,Y
-	LDA $0E
+	LDA Temp_0E
 	STA $0529,Y
-	LDA $0F
+	LDA Temp_0F
 	STA $052C,Y
-	LDA $0C
+	LDA Temp_0C
 	STA $052F,Y
-	LDA $0D
+	LDA Temp_0D
 	STA $0532,Y
 loc_00_DF6E:
 	RTS
@@ -3824,19 +3824,19 @@ loc_00_DFBA:
 	RTS
 sub_00_DFC5:
 	JSR sub_00_DFE1
-	LDA $91,X
+	LDA Objects_X,X
 	CLC
 	ADC $7952
-	STA $91,X
+	STA Objects_X,X
 	BCC loc_00_DFD4
-	INC $76,X
+	INC Objects_XHi,X
 loc_00_DFD4:
-	LDA $A3,X
+	LDA Objects_Y,X
 	CLC
 	ADC $7953
-	STA $A3,X
+	STA Objects_Y,X
 	BCC loc_00_DFE0
-	INC $88,X
+	INC Objects_YHi,X
 loc_00_DFE0:
 	RTS
 sub_00_DFE1:
