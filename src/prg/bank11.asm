@@ -1135,13 +1135,13 @@ loc_11_AEF4:
 	CMP #$01
 	BEQ loc_11_AEE6
 	DEC $01
-	BPL loc_11_AF0D
+	BPL LevelGen_B11_Variable
 	LDA #$00
 	STA $053C,Y
 	PLA
 	PLA
 	RTS
-loc_11_AF0D:
+LevelGen_B11_Variable:
 	BNE loc_11_AF16
 	LDA $052D,Y
 	EOR #$01

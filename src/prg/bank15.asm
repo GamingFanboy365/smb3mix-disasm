@@ -79,7 +79,7 @@ loc_15_A40A:
 	JMP loc_62_9644
 dat_15_A419:
 	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69
-loc_15_A421:
+LevelGen_B15_Variable:
 	LDA $0E
 	AND #$E0
 	LSR A
@@ -107,7 +107,7 @@ dat_15_A43C:
 	.byte $68, $CD, $AC, $CD, $AC, $CD, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE
 	.byte $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $2A, $A5, $EE, $C6, $C2, $CE
 	.byte $05, $A5, $26, $A5, $8E, $C9, $21, $CE
-loc_15_A4A4:
+LevelGen_B15_Fixed:
 	LDA $0E
 	AND #$E0
 	LSR A

@@ -2305,10 +2305,10 @@ loc_62_97C9:
 	LDA $0706
 	AND #$F0
 	BEQ loc_62_97D9
-	JSR sub_62_98F8
+	JSR Level_VariableGenerator
 	JMP loc_62_97DC
 loc_62_97D9:
-	JSR sub_62_9926
+	JSR Level_FixedGenerator
 loc_62_97DC:
 	JMP loc_62_9799
 loc_62_97DF:
@@ -2444,20 +2444,54 @@ dat_62_98D0:
 	.byte $00, $00, $08, $A4, $08, $A4, $08, $A4, $08, $A4, $08, $A4, $08, $A4, $08, $A4
 	.byte $4B, $A4, $0A, $A4, $08, $A4, $08, $A4, $08, $A4, $19, $A4, $08, $A4, $08, $A4
 	.byte $00, $C4, $00, $C4, $08, $C4, $00, $C4
-sub_62_98F8:
+Level_VariableGenerator:
 	LDA Level_Tileset
 	JSR JumpTable_Dispatch
-dat_62_98FE:
-	.byte $0D, $AF, $21, $A4, $76, $A4, $2D, $A4, $49, $A4, $34, $A5, $64, $A4, $21, $A4
-	.byte $64, $A4, $3D, $A4, $21, $A4, $32, $A4, $49, $A4, $32, $A4, $2D, $A4, $E3, $A4
-	.byte $85, $C4, $85, $C4, $2C, $C4, $85, $C4
-sub_62_9926:
+Level_VariableGenByTileset:
+	.word LevelGen_B11_Variable
+	.word LevelGen_B15_Variable
+	.word LevelGen_B21_Variable
+	.word LevelGen_B16_Variable
+	.word LevelGen_B17_Variable
+	.word $A534
+	.word LevelGen_B18_Variable
+	.word LevelGen_B44_Variable
+	.word LevelGen_B18_Variable
+	.word LevelGen_B20_Variable
+	.word LevelGen_B23_Variable
+	.word LevelGen_B19_Variable
+	.word LevelGen_B17_Variable
+	.word LevelGen_B19_Variable
+	.word LevelGen_B13_Variable
+	.word LevelGen_B45_Variable
+	.word LevelGen_B22_Variable
+	.word LevelGen_B22_Variable
+	.word LevelGen_B14_Variable
+	.word LevelGen_B22_Variable
+Level_FixedGenerator:
 	LDA Level_Tileset
 	JSR JumpTable_Dispatch
-dat_62_992C:
-	.byte $0D, $AF, $A4, $A4, $15, $A5, $EE, $A4, $DE, $A4, $BB, $A5, $FB, $A4, $BA, $A4
-	.byte $FB, $A4, $D2, $A4, $B4, $A4, $B9, $A4, $DE, $A4, $B9, $A4, $EE, $A4, $6A, $A5
-	.byte $94, $C4, $94, $C4, $79, $C4, $94, $C4
+Level_FixedGenByTileset:
+	.word LevelGen_B11_Variable
+	.word LevelGen_B15_Fixed
+	.word LevelGen_B21_Fixed
+	.word LevelGen_B16_Fixed
+	.word LevelGen_B17_Fixed
+	.word $A5BB
+	.word LevelGen_B18_Fixed
+	.word LevelGen_B44_Fixed
+	.word LevelGen_B18_Fixed
+	.word LevelGen_B20_Fixed
+	.word LevelGen_B23_Fixed
+	.word LevelGen_B19_Fixed
+	.word LevelGen_B17_Fixed
+	.word LevelGen_B19_Fixed
+	.word LevelGen_B13_Fixed
+	.word LevelGen_B45_Fixed
+	.word LevelGen_B22_Fixed
+	.word LevelGen_B22_Fixed
+	.word LevelGen_B14_Fixed
+	.word LevelGen_B22_Fixed
 dat_62_9954:
 	.byte $01, $FF
 dat_62_9956:

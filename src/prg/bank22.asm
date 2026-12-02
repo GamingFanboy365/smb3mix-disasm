@@ -68,11 +68,21 @@ loc_22_C40E:
 	.byte $00, $02, $14, $02, $00, $18, $01, $1D, $FF, $00, $00, $00, $00, $00, $00, $09
 	.byte $0F, $00, $11, $01, $05, $10, $00, $02, $14, $01, $00, $16, $07, $06, $18, $01
 	.byte $1D, $FF, $00, $00, $00, $00, $00, $00, $09, $0F, $00, $FF, $00, $00, $00, $00
-	.byte $00, $00, $09, $0F, $00, $FF, $AD, $06, $07, $4A, $4A, $4A, $4A, $AA, $CA, $8A
+	.byte $00, $00, $09, $0F, $00, $FF
+LevelGen_B22_Variable:
+	LDA $0706
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	TAX
+	DEX
+	TXA
 	JSR JumpTable_Dispatch
 dat_22_C492:
 	.word loc_22_C65B
-	.byte $AD, $06, $07
+LevelGen_B22_Fixed:
+	LDA $0706
 	JSR JumpTable_Dispatch
 dat_22_C49A:
 	.word loc_22_C572

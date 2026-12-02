@@ -89,7 +89,7 @@ loc_13_A416:
 	JMP loc_62_9644
 dat_13_A425:
 	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69
-loc_13_A42D:
+LevelGen_B13_Variable:
 	LDA $0E
 	AND #$E0
 	LSR A
@@ -121,7 +121,7 @@ dat_13_A448:
 	.byte $16, $D7, $16, $D7, $16, $D7, $16, $D7, $16, $D7, $95, $D7, $95, $D7, $95, $D7
 	.byte $DE, $D8, $55, $C7, $1C, $C6, $01, $D9, $B5, $DE, $1C, $C6, $E7, $CB, $1A, $D8
 	.byte $B1, $DE, $8E, $C9, $21, $CE
-loc_13_A4EE:
+LevelGen_B13_Fixed:
 	LDA $0E
 	AND #$E0
 	LSR A

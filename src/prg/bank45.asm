@@ -181,7 +181,7 @@ loc_45_A4C2:
 	RTS
 dat_45_A4DB:
 	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69
-loc_45_A4E3:
+LevelGen_B45_Variable:
 	LDA $0E
 	AND #$E0
 	LSR A
@@ -213,7 +213,7 @@ dat_45_A4FE:
 	.byte $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $B8, $A7
 	.byte $EE, $C6, $BE, $A7, $25, $CE, $D7, $A7, $02, $A8, $55, $C7, $2B, $C8, $18, $A8
 	.byte $8E, $C9, $21, $CE
-loc_45_A56A:
+LevelGen_B45_Fixed:
 	LDA $0E
 	AND #$E0
 	LSR A

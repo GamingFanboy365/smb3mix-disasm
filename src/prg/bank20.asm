@@ -96,7 +96,7 @@ loc_20_A428:
 	JMP loc_62_9644
 dat_20_A435:
 	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69
-loc_20_A43D:
+LevelGen_B20_Variable:
 	LDA $0E
 	AND #$E0
 	LSR A
@@ -138,7 +138,7 @@ dat_20_A458:
 	.byte $25, $CE, $25, $CE, $25, $CE, $82, $AF, $46, $AF, $EE, $C6, $A1, $A9, $C8, $A9
 	.byte $C8, $A9, $C8, $A9, $C8, $A9, $C8, $CE, $E9, $A9, $EF, $A9, $10, $AA, $24, $AA
 	.byte $CD, $AA, $E9, $AA, $FD, $AA, $2B, $C8, $8E, $C9, $21, $CE
-loc_20_A4D2:
+LevelGen_B20_Fixed:
 	LDA $0E
 	AND #$E0
 	LSR A

@@ -57,8 +57,27 @@ loc_14_C418:
 	CPY #$F0
 	BNE loc_14_C418
 	JMP loc_62_9644
-	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69, $A5, $0E, $29, $E0, $4A, $4A, $4A, $4A
-	.byte $4A, $AA, $AD, $06, $07, $4A, $4A, $4A, $4A, $18, $7D, $24, $C4, $AA, $CA, $8A
+dat_14_C424:
+	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69
+LevelGen_B14_Variable:
+	LDA $0E
+	AND #$E0
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	TAX
+	LDA $0706
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	CLC
+	ADC dat_14_C424,X
+	TAX
+	DEX
+	TXA
 	JSR JumpTable_Dispatch
 dat_14_C447:
 	.word loc_14_C56D
@@ -67,7 +86,14 @@ dat_14_C447:
 	.word loc_14_C830
 	.word loc_14_C591
 	.res 38, $00
-	.byte $3E, $C6, $A5, $0E, $29, $E0, $4A, $18, $6D, $06, $07, $AA
+	.byte $3E, $C6
+LevelGen_B14_Fixed:
+	LDA $0E
+	AND #$E0
+	LSR A
+	CLC
+	ADC $0706
+	TAX
 	JSR JumpTable_Dispatch
 dat_14_C486:
 	.word loc_14_C5A7

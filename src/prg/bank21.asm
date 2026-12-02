@@ -122,8 +122,27 @@ loc_21_A45F:
 	CPY #$F0
 	BNE loc_21_A45F
 	JMP loc_62_9644
-	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69, $A5, $0E, $29, $E0, $4A, $4A, $4A, $4A
-	.byte $4A, $AA, $AD, $06, $07, $4A, $4A, $4A, $4A, $18, $7D, $6E, $A4, $AA, $CA, $8A
+dat_21_A46E:
+	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69
+LevelGen_B21_Variable:
+	LDA $0E
+	AND #$E0
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	TAX
+	LDA $0706
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	CLC
+	ADC dat_21_A46E,X
+	TAX
+	DEX
+	TXA
 	JSR JumpTable_Dispatch
 dat_21_A491:
 	.byte $44, $CC, $54, $CC, $1D, $CD, $78, $A5, $78, $A5, $99, $A5, $9F, $A5, $07, $A6
@@ -135,7 +154,7 @@ dat_21_A491:
 	.byte $E7, $CB, $EC, $CE, $EC, $CE, $DF, $CA, $F1, $CA, $0B, $CB, $2B, $CB, $4D, $CB
 	.byte $7F, $CB, $5F, $A6, $15, $CF, $FD, $A7, $89, $DF, $E2, $A6, $19, $A8, $19, $A8
 	.byte $8E, $C9, $21, $CE
-loc_21_A515:
+LevelGen_B21_Fixed:
 	LDA $0E
 	AND #$E0
 	LSR A

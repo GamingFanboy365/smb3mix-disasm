@@ -79,7 +79,7 @@ loc_44_A40A:
 	JMP loc_62_9644
 dat_44_A419:
 	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69
-loc_44_A421:
+LevelGen_B44_Variable:
 	LDA $0E
 	AND #$E0
 	LSR A
@@ -110,7 +110,7 @@ dat_44_A43C:
 	.byte $25, $CE, $74, $A6, $EE, $C6, $9C, $A6, $BE, $A6, $39, $A7, $CE, $A7, $55, $C7
 	.byte $2B, $C8, $E7, $CB, $03, $A8, $00, $00, $00, $00, $00, $00, $00, $00, $22, $A9
 	.byte $22, $A9, $4D, $A9, $4D, $A9, $8E, $C9, $21, $CE
-loc_44_A4BA:
+LevelGen_B44_Fixed:
 	LDA $0E
 	AND #$E0
 	LSR A
