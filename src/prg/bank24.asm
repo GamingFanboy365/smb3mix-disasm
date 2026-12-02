@@ -600,7 +600,7 @@ loc_24_A64C:
 	LDX #$80
 	LDA #$00
 loc_24_A65C:
-	STA $75,X
+	STA Player_XHi,X
 	DEX
 	BPL loc_24_A65C
 	INC $7974
@@ -635,7 +635,7 @@ loc_24_A696:
 	RTS
 loc_24_A697:
 	LDA #$00
-	STA $FC
+	STA Scroll_Y
 	LDA #$00
 	STA PPUCTRL
 	STA PPUMASK
@@ -702,7 +702,7 @@ loc_24_A70D:
 	RTS
 loc_24_A70E:
 	LDA #$00
-	STA $FC
+	STA Scroll_Y
 	LDA #$00
 	STA PPUCTRL
 	STA PPUMASK
@@ -791,9 +791,9 @@ loc_24_A7BC:
 	LDA #$01
 	STA a:$0099,X
 	TXA
-	STA $A2
+	STA Player_Y
 	LDA #$60
-	STA $90,X
+	STA Player_X,X
 	TXA
 	ASL A
 	CLC
@@ -825,9 +825,9 @@ loc_24_A7FE:
 	LDA #$01
 	STA a:$0099,X
 	TXA
-	STA $A2
+	STA Player_Y
 	LDA #$60
-	STA $90,X
+	STA Player_X,X
 	LDA $84,X
 	BEQ loc_24_A835
 	JSR sub_24_AD41
@@ -1477,16 +1477,16 @@ sub_24_AD12:
 loc_24_AD29:
 	STA $0A
 	STY $0C
-	LDA $87,X
+	LDA Player_YHi,X
 	CLC
 	ADC $0B
-	STA $87,X
+	STA Player_YHi,X
 	LDA $7B,X
 	ADC $0A
 	STA $7B,X
-	LDA $75,X
+	LDA Player_XHi,X
 	ADC $0C
-	STA $75,X
+	STA Player_XHi,X
 	RTS
 sub_24_AD41:
 	LDA $84,X
@@ -1540,7 +1540,7 @@ loc_24_AD96:
 	STA $0E
 	LDA $7B,X
 	STA $0F
-	LDA $90,X
+	LDA Player_X,X
 	STA $0D
 	LDA $9F,X
 	STA $0C
@@ -1562,7 +1562,7 @@ loc_24_ADB3:
 	PLA
 	TAY
 	LDA $0D
-	ORA $A2
+	ORA Player_Y
 	ORA $0B
 	STA $0202,X
 	STA $020E,X
@@ -1620,7 +1620,7 @@ loc_24_AE25:
 	STA $0206,X
 	STA $0212,X
 loc_24_AE40:
-	LDY $A2
+	LDY Player_Y
 	LDA a:$0096,Y
 	CMP #$FF
 	BNE loc_24_AE69
@@ -1648,7 +1648,7 @@ loc_24_AE6B:
 	STA $0200,X
 	BNE loc_24_AE88
 loc_24_AE79:
-	LDA $A2
+	LDA Player_Y
 	ASL A
 	ASL A
 	ASL A
@@ -1665,7 +1665,7 @@ loc_24_AE88:
 	INX
 	DEY
 	BPL loc_24_AE6B
-	LDX $A2
+	LDX Player_Y
 	RTS
 	.byte $00, $00, $00, $00, $00, $FF, $00, $08, $10, $00, $08, $F8, $80, $40, $20, $80
 	.byte $40, $20, $A9, $00, $95, $9F, $A0, $02, $B5, $90, $29, $40, $F0, $02, $A0, $05
@@ -1831,13 +1831,13 @@ loc_24_B2CD:
 	JSR sub_62_8D68
 	JSR sub_24_B320
 	JSR sub_24_B244
-	LDA $FD
+	LDA Scroll_X
 	SEC
 	SBC #$01
-	STA $FD
-	LDA $12
+	STA Scroll_X
+	LDA Scroll_XHi
 	SBC #$00
-	STA $12
+	STA Scroll_XHi
 	PHA
 	LDA dat_24_AEED,Y
 	AND #$0F
@@ -1978,9 +1978,9 @@ loc_24_B3F0:
 	LDA #$02
 	STA a:$0099,X
 	TXA
-	STA $A2
+	STA Player_Y
 	LDA #$00
-	STA $90,X
+	STA Player_X,X
 	TXA
 	ASL A
 	CLC
@@ -2561,10 +2561,10 @@ loc_24_B88F:
 	JMP loc_24_B9B9
 loc_24_B892:
 	LDA #$FF
-	STA $90
-	STA $75
+	STA Player_X
+	STA Player_XHi
 	LDA #$20
-	STA $A2
+	STA Player_Y
 	LDA #$04
 	STA CHRBank_Regs+3
 	LDA dat_24_B228
@@ -2576,7 +2576,7 @@ loc_24_B892:
 loc_24_B8B2:
 	LDA #$01
 	STA $04BF
-	LDA $FC
+	LDA Scroll_Y
 	STA $0536
 	LDA $04E5
 	CMP #$C0
@@ -2590,12 +2590,12 @@ loc_24_B8C8:
 	JSR sub_63_FD4A
 	JSR sub_62_9FD5
 	JSR sub_24_B320
-	LDA $12
+	LDA Scroll_XHi
 	CMP #$0B
 	BCS loc_24_B88F
 	CMP #$0A
 	BNE loc_24_B907
-	LDA $FD
+	LDA Scroll_X
 	CMP #$40
 	BCC loc_24_B907
 	BNE loc_24_B8EF
@@ -2616,13 +2616,13 @@ loc_24_B907:
 	LDA $15
 	AND #$01
 	BNE loc_24_B951
-	LDA $FD
+	LDA Scroll_X
 	CLC
 	ADC #$01
-	STA $FD
-	LDA $12
+	STA Scroll_X
+	LDA Scroll_XHi
 	ADC #$00
-	STA $12
+	STA Scroll_XHi
 	CMP #$0B
 	BNE loc_24_B921
 	JSR sub_24_B976
@@ -2631,10 +2631,10 @@ loc_24_B921:
 	ASL A
 	TAY
 	LDA dat_24_B230,Y
-	CMP $FD
+	CMP Scroll_X
 	BNE loc_24_B951
 	LDA dat_24_B231,Y
-	CMP $12
+	CMP Scroll_XHi
 	BNE loc_24_B951
 	INC $05F4
 	LDA dat_24_B228
@@ -2656,11 +2656,11 @@ loc_24_B951:
 sub_24_B95B:
 	LDA #$E1
 	JSR sub_24_B9A1
-	LDA $FD
+	LDA Scroll_X
 	CLC
 	ADC #$FF
 	STA $91,X
-	LDA $12
+	LDA Scroll_XHi
 	ADC #$00
 	STA $76,X
 	LDA #$40
@@ -2671,11 +2671,11 @@ sub_24_B95B:
 sub_24_B976:
 	LDA #$09
 	JSR sub_24_B9A1
-	LDA $FD
+	LDA Scroll_X
 	CLC
 	ADC #$70
 	STA $91,X
-	LDA $12
+	LDA Scroll_XHi
 	ADC #$00
 	STA $76,X
 	LDA #$90

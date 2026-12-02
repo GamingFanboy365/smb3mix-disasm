@@ -937,11 +937,11 @@ loc_04_A9E2:
 	LDA $88,X
 	CMP #$02
 	BMI loc_04_AA11
-	LDA $FD
+	LDA Scroll_X
 	SEC
 	SBC #$00
 	STA $91,X
-	LDA $12
+	LDA Scroll_XHi
 	SBC #$02
 	STA $76,X
 	LDA #$02
@@ -3040,7 +3040,7 @@ loc_04_BA0C:
 	STA $00
 	LDA $7BCC,Y
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	CLC
 	ADC #$04
 	STA $01
@@ -3302,7 +3302,7 @@ sub_04_BC2D:
 	ADC #$18
 	CMP $B5,X
 	BCS loc_04_BC44
-	LDA $CF
+	LDA Player_YVel
 	BMI loc_04_BC42
 	JSR sub_04_BC46
 loc_04_BC42:
@@ -3315,10 +3315,10 @@ sub_04_BC46:
 	LDA $A3,X
 	SEC
 	SBC #$1C
-	STA $A2
+	STA Player_Y
 	LDA $88,X
 	SBC #$00
-	STA $87
+	STA Player_YHi
 	LDY #$00
 	STY $D8
 	LDA $AB
@@ -3329,11 +3329,11 @@ sub_04_BC46:
 	DEY
 loc_04_BC63:
 	CLC
-	ADC $90
-	STA $90
+	ADC Player_X
+	STA Player_X
 	TYA
-	ADC $75
-	STA $75
+	ADC Player_XHi
+	STA Player_XHi
 loc_04_BC6D:
 	RTS
 sub_04_BC6E:

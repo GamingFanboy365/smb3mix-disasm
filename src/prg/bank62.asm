@@ -235,7 +235,7 @@ loc_62_8513:
 	DEX
 loc_62_8523:
 	LDA $797B,X
-	STA $75,X
+	STA Player_XHi,X
 	LDA $797D,X
 	STA $77,X
 	LDA $797F,X
@@ -341,10 +341,10 @@ loc_62_860A:
 loc_62_8619:
 	LDY Player_Current
 	LDA $0722,Y
-	STA $FD
+	STA Scroll_X
 	STA $E9
 	LDA $0724,Y
-	STA $12
+	STA Scroll_XHi
 	JSR sub_62_94E2
 loc_62_862B:
 	JSR sub_10_CA43
@@ -379,7 +379,7 @@ loc_62_8664:
 	JSR MapPage_A000
 	JSR sub_10_C393
 	LDX #$0E
-	LDA $FD
+	LDA Scroll_X
 	BEQ loc_62_867C
 	LDX #$11
 loc_62_867C:
@@ -410,7 +410,7 @@ loc_62_86AE:
 	LDA #$00
 	STA $05D2
 	LDA #$EF
-	STA $FC
+	STA Scroll_Y
 	LDA #$C0
 	STA NMI_Mode
 	LDA #$0B
@@ -498,11 +498,11 @@ loc_62_877D:
 	JMP loc_62_8553
 loc_62_8780:
 	LDX Player_Current
-	LDA $FD
+	LDA Scroll_X
 	STA $0722,X
-	LDA $12
+	LDA Scroll_XHi
 	STA $0724,X
-	LDA $75,X
+	LDA Player_XHi,X
 	STA $797B,X
 	LDA $77,X
 	STA $797D,X
@@ -532,11 +532,11 @@ loc_62_87B5:
 loc_62_87CC:
 	JSR sub_62_9539
 	LDX Player_Current
-	LDA $FD
+	LDA Scroll_X
 	STA $0722,X
-	LDA $12
+	LDA Scroll_XHi
 	STA $0724,X
-	LDA $75,X
+	LDA Player_XHi,X
 	STA $797B,X
 	LDA $77,X
 	STA $797D,X
@@ -603,7 +603,7 @@ loc_62_885C:
 	ASL A
 	ASL A
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	STA $00
 	LDX #$00
 loc_62_8878:
@@ -661,10 +661,10 @@ loc_62_88BD:
 	STA $05CE
 loc_62_88D8:
 	LDA #$00
-	STA $12
-	STA $FD
+	STA Scroll_XHi
+	STA Scroll_X
 	STA $13
-	STA $FC
+	STA Scroll_Y
 	STA $23
 	STA $24
 	STA $5B
@@ -728,7 +728,7 @@ loc_62_895B:
 	LDA #$00
 	STA $06D5
 loc_62_8968:
-	STA a:$0075,Y
+	STA a:Player_XHi,Y
 	DEY
 	BNE loc_62_8968
 loc_62_896E:
@@ -790,7 +790,7 @@ loc_62_89CC:
 	LDA $795C,X
 	CMP $795B
 	BNE loc_62_89EF
-	JSR sub_62_9DDF
+	JSR Player_RestorePosition
 	JMP loc_62_89F4
 loc_62_89EF:
 	LDA #$FF
@@ -846,7 +846,7 @@ loc_62_8A21:
 	LDA #$C0
 	STA NMI_Mode
 	LDA #$00
-	STA $FC
+	STA Scroll_Y
 	STA $7955
 	LDA #$1B
 	STA Page_A000
@@ -905,7 +905,7 @@ loc_62_8AC9:
 	LDA #$C0
 	STA NMI_Mode
 	LDA #$00
-	STA $FC
+	STA Scroll_Y
 	STA $7955
 	LDA #$1B
 	STA Page_A000
@@ -987,11 +987,11 @@ loc_62_8B95:
 	JMP loc_62_8BD1
 loc_62_8BB5:
 	LDA $7994
-	STA $FD
+	STA Scroll_X
 	LDA $7993
-	STA $12
+	STA Scroll_XHi
 	LDA $7996
-	STA $FC
+	STA Scroll_Y
 	LDA $7995
 	STA $13
 	LDA #$00
@@ -1185,15 +1185,15 @@ sub_62_8D68:
 	LDY $5B
 	LDA $03D6
 	BEQ loc_62_8D7A
-	LDA $FC
+	LDA Scroll_Y
 	AND #$F0
 	ORA $13
 	STA $E9
 	JMP loc_62_8D80
 loc_62_8D7A:
-	LDA $FD
+	LDA Scroll_X
 	STA $E9
-	LDA $12
+	LDA Scroll_XHi
 loc_62_8D80:
 	JMP sub_62_94E2
 loc_62_8D83:
@@ -1405,7 +1405,7 @@ loc_62_8F2A:
 	JSR MapPage_A000
 	JSR sub_27_A980
 	LDA #$EF
-	STA $FC
+	STA Scroll_Y
 	LDA #$00
 	STA $7955
 	LDA #$1B
@@ -1528,7 +1528,7 @@ sub_62_9067:
 	DEX
 loc_62_906B:
 	LDA $797B,X
-	STA $75,X
+	STA Player_XHi,X
 	LDA $797D,X
 	STA $77,X
 	LDA $797F,X
@@ -1613,10 +1613,10 @@ loc_62_9103:
 loc_62_9146:
 	LDY Player_Current
 	LDA $0722,Y
-	STA $FD
+	STA Scroll_X
 	STA $E9
 	LDA $0724,Y
-	STA $12
+	STA Scroll_XHi
 	JSR sub_62_94E2
 loc_62_9158:
 	JSR $CA43
@@ -1631,7 +1631,7 @@ loc_62_9158:
 	JSR MapPage_A000
 	JSR $C393
 	LDX #$12
-	LDA $FD
+	LDA Scroll_X
 	BEQ loc_62_917D
 	LDX #$13
 loc_62_917D:
@@ -1642,7 +1642,7 @@ loc_62_917D:
 	JSR sub_62_9374
 loc_62_9189:
 	LDA #$EF
-	STA $FC
+	STA Scroll_Y
 	LDA #$C0
 	STA NMI_Mode
 	LDA #$1B
@@ -1688,11 +1688,11 @@ loc_62_91E5:
 	BNE loc_62_9223
 	LDA #$04
 	STA $0734,X
-	LDA $FD
+	LDA Scroll_X
 	STA $0722,X
-	LDA $12
+	LDA Scroll_XHi
 	STA $0724,X
-	LDA $75,X
+	LDA Player_XHi,X
 	STA $797B,X
 	LDA $77,X
 	STA $797D,X
@@ -2127,13 +2127,13 @@ loc_62_9644:
 	LSR A
 	TAX
 	LDA dat_62_95EE,X
-	STA $87
+	STA Player_YHi
 	LDA dat_62_95F6,X
-	STA $A2
+	STA Player_Y
 	LDA #$00
-	STA $75
+	STA Player_XHi
 	LDA dat_62_95FE,X
-	STA $FC
+	STA Scroll_Y
 loc_62_9697:
 	LDA (Level_LayoutPtr),Y
 	PHA
@@ -2185,12 +2185,12 @@ loc_62_9697:
 	CMP #$02
 	BNE loc_62_96FD
 	LDX #$00
-	LDA $FC
+	LDA Scroll_Y
 	CMP #$B0
 	BCC loc_62_96F8
 	LDX #$EF
 loc_62_96F8:
-	STX $FC
+	STX Scroll_Y
 	STX $7996
 loc_62_96FD:
 	LDA (Level_LayoutPtr),Y
@@ -2201,16 +2201,16 @@ loc_62_96FD:
 	BNE loc_62_9715
 	LDA $0372
 	STA $13
-	STA $87
+	STA Player_YHi
 	JMP loc_62_972C
 loc_62_9715:
 	LDA #$00
 	STA $0372
-	LDA $87
+	LDA Player_YHi
 	BEQ loc_62_9727
 	LDA $22
 	STA $13
-	STA $87
+	STA Player_YHi
 	STA $0372
 loc_62_9727:
 	LDA $13
@@ -2524,7 +2524,7 @@ sub_62_996E:
 	LDA $03D6
 	BNE loc_62_99C4
 	LDX $5B
-	LDA $FD
+	LDA Scroll_X
 	STA $5C,X
 loc_62_9979:
 	LDY Level_Tileset
@@ -2563,7 +2563,7 @@ loc_62_99C4:
 	LDA #$00
 	STA $5B
 	LDA #$E0
-	STA $FC
+	STA Scroll_Y
 	CLC
 	ADC #$08
 	STA $5C
@@ -2583,10 +2583,10 @@ loc_62_99DA:
 	JSR MapPage_A000
 	JSR sub_26_B38D
 	JSR sub_26_B38D
-	LDA $FC
+	LDA Scroll_Y
 	CLC
 	ADC #$08
-	STA $FC
+	STA Scroll_Y
 	CMP #$F0
 	BNE loc_62_9A0D
 	INC $23
@@ -2595,7 +2595,7 @@ loc_62_99DA:
 	STA $23
 	JMP loc_62_9A1A
 loc_62_9A0D:
-	LDA $FC
+	LDA Scroll_Y
 	AND #$08
 	BNE loc_62_9A1A
 	LDA $23
@@ -2603,25 +2603,25 @@ loc_62_9A0D:
 	ADC #$10
 	STA $23
 loc_62_9A1A:
-	LDA $FC
+	LDA Scroll_Y
 	CMP #$D0
 	BNE loc_62_99DA
 	LDA #$00
-	STA $FC
+	STA Scroll_Y
 	STA $5C
 	RTS
 sub_62_9A27:
 	LDA $03D6
 	BNE loc_62_9A66
 	LDX $5B
-	LDA $FD
+	LDA Scroll_X
 	AND #$F8
 	CMP $5C,X
 	BEQ loc_62_9A5D
 	TAY
 	LDA $060E
 	BNE loc_62_9A4F
-	LDA $FD
+	LDA Scroll_X
 	AND #$07
 	CPX #$00
 	BNE loc_62_9A4B
@@ -2646,11 +2646,11 @@ loc_62_9A5D:
 loc_62_9A65:
 	RTS
 loc_62_9A66:
-	LDA $FC
+	LDA Scroll_Y
 	AND #$F8
 	CMP $5C
 	BEQ loc_62_9A86
-	LDA $FC
+	LDA Scroll_Y
 	AND #$F8
 	STA $5C
 sub_62_9A74:
@@ -2676,7 +2676,7 @@ sub_62_9A89:
 	LSR A
 	STA $F4
 	LDX $5B
-	LDA $FD
+	LDA Scroll_X
 	AND #$0F
 	CPX #$00
 	BNE loc_62_9AB1
@@ -2869,7 +2869,7 @@ sub_62_9BC8:
 	ASL A
 	ASL A
 	STA $037A
-	LDA $FC
+	LDA Scroll_Y
 	AND #$08
 	BEQ loc_62_9BF2
 	LDA $037A
@@ -2899,7 +2899,7 @@ loc_62_9C0E:
 	INC $08
 	JSR sub_62_9CC6
 	LDX $09
-	LDA $FC
+	LDA Scroll_Y
 	AND #$08
 	BEQ loc_62_9C23
 	INC $0D
@@ -3156,46 +3156,47 @@ loc_62_9DD1:
 	STA MMC3_IRQ_DISABLE
 	STA MMC3_IRQ_ENABLE
 	RTS
-sub_62_9DDF:
+; Loads the player's position from the copy at $7962,X and puts the camera on it (horizontal scroll = X - $80; vertical clamped).
+Player_RestorePosition:
 	LDA #$80
 	STA $03D7
 	LDA $7962,X
-	STA $90
+	STA Player_X
 	LDA $7963,X
-	STA $75
+	STA Player_XHi
 	LDA $7964,X
-	STA $A2
+	STA Player_Y
 	LDA $7965,X
-	STA $87
+	STA Player_YHi
 	LDA a:$0022
 	BEQ loc_62_9E0A
-	LDA $90
+	LDA Player_X
 	SEC
 	SBC #$80
-	STA $FD
-	LDA $75
+	STA Scroll_X
+	LDA Player_XHi
 	SBC #$00
-	STA $12
+	STA Scroll_XHi
 loc_62_9E0A:
-	LDA $A2
+	LDA Player_Y
 	SEC
 	SBC #$22
-	STA $FC
-	LDA $87
+	STA Scroll_Y
+	LDA Player_YHi
 	SBC #$00
 	BEQ loc_62_9E23
 	BPL loc_62_9E1F
 	LDA #$00
-	STA $FC
+	STA Scroll_Y
 	BEQ loc_62_9E23
 loc_62_9E1F:
 	LDA #$EF
-	STA $FC
+	STA Scroll_Y
 loc_62_9E23:
 	LDA $03D5
 	CMP #$02
 	BNE loc_62_9E38
-	LDA $FC
+	LDA Scroll_Y
 	CMP #$B0
 	BCC loc_62_9E34
 	LDA #$EF
@@ -3203,7 +3204,7 @@ loc_62_9E23:
 loc_62_9E34:
 	LDA #$00
 loc_62_9E36:
-	STA $FC
+	STA Scroll_Y
 loc_62_9E38:
 	JSR sub_62_8D68
 	LDA $24

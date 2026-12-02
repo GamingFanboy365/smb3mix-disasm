@@ -62,7 +62,7 @@
 	.byte $BC, $EE, $29, $A3, $01, $FB, $2B, $D0, $42, $00, $2B, $D6, $44, $00, $2B, $DE
 	.byte $42, $00, $00
 sub_10_C393:
-	LDA $FD
+	LDA Scroll_X
 	LSR A
 	LSR A
 	LSR A
@@ -113,7 +113,7 @@ sub_10_C41C:
 dat_10_C41F = * + 1
 dat_10_C420 = * + 2
 	STA $0301
-	LDA $FD
+	LDA Scroll_X
 	LSR A
 	LSR A
 	LSR A
@@ -135,7 +135,7 @@ loc_10_C440:
 	STA $0304
 	LDA #$29
 	STA $0305
-	LDA $FD
+	LDA Scroll_X
 	LSR A
 	LSR A
 	LSR A
@@ -234,14 +234,14 @@ loc_10_C502:
 	JMP sub_10_CE86
 loc_10_C50D:
 	LDY $5B
-	LDA $FD
+	LDA Scroll_X
 	CLC
 	ADC dat_10_C48D,Y
-	STA $FD
+	STA Scroll_X
 	STA $E9
-	LDA $12
+	LDA Scroll_XHi
 	ADC dat_10_C48F,Y
-	STA $12
+	STA Scroll_XHi
 	JSR sub_62_94E2
 	JSR sub_62_9A27
 	JSR sub_10_D122
@@ -355,7 +355,7 @@ sub_10_C5FA:
 	CLC
 	ADC #$08
 	STA $CD
-	LDA $FD
+	LDA Scroll_X
 	LSR A
 	LSR A
 	LSR A
@@ -597,9 +597,9 @@ loc_10_C812:
 	LDA $072A
 	CMP #$04
 	BNE loc_10_C827
-	LDA $12
+	LDA Scroll_XHi
 	BNE loc_10_C824
-	LDA $FD
+	LDA Scroll_X
 	BEQ loc_10_C827
 loc_10_C824:
 	INC $072A
@@ -981,7 +981,7 @@ loc_10_CB44:
 	DEY
 	BPL loc_10_CB44
 	LDX $20
-	LDA $FD
+	LDA Scroll_X
 	LSR A
 	LSR A
 	LSR A
@@ -1029,7 +1029,7 @@ loc_10_CBA1:
 	DEX
 	DEY
 	BPL loc_10_CBA1
-	LDA $FD
+	LDA Scroll_X
 	LSR A
 	LSR A
 	LSR A
@@ -1157,7 +1157,7 @@ loc_10_CC8E:
 	STA MMC3_BANK_DATA
 	JMP sub_10_D122
 loc_10_CC9B:
-	LDA $FD
+	LDA Scroll_X
 	LSR A
 	LSR A
 	LSR A
@@ -1338,10 +1338,10 @@ loc_10_CE3E:
 	INC $7B,X
 loc_10_CE4E:
 	TAY
-	LDA $75,X
+	LDA Player_XHi,X
 	CLC
 	ADC dat_10_CD1C,Y
-	STA $75,X
+	STA Player_XHi,X
 	LDA $79,X
 	CLC
 	ADC dat_10_CD25,Y
@@ -1431,7 +1431,7 @@ dat_10_CF4B:
 	.byte $B0, $07, $01, $F0, $B0, $0B, $01, $F8
 loc_10_CF63:
 	LDX Player_Current
-	LDA $75,X
+	LDA Player_XHi,X
 	CMP #$F8
 	BEQ loc_10_CF7B
 	STA $028C
@@ -1443,7 +1443,7 @@ loc_10_CF63:
 loc_10_CF7B:
 	LDA $79,X
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	STA $0287
 	STA $028F
 	CLC
@@ -1583,16 +1583,16 @@ loc_10_D091:
 	BMI loc_10_D0DC
 	LDA $79,X
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	BEQ loc_10_D0DC
 	LDA $77,X
 	SBC #$00
-	CMP $12
+	CMP Scroll_XHi
 	BNE loc_10_D0DC
 	LDA $7981,X
 	CMP World_Current
 	BNE loc_10_D0DC
-	LDA $75,X
+	LDA Player_XHi,X
 	STA $0294
 	LDA dat_10_CF35,X
 	STA $0295
@@ -1600,7 +1600,7 @@ loc_10_D091:
 	STA $0296
 	LDA $79,X
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	CLC
 	ADC #$04
 	STA $0297
@@ -1686,7 +1686,7 @@ sub_10_D174:
 	LSR A
 	LSR A
 	STA $00
-	LDA $75,X
+	LDA Player_XHi,X
 	SEC
 	SBC #$10
 	AND #$F0
@@ -1787,7 +1787,7 @@ loc_10_D280:
 	BNE loc_10_D2A3
 	LDY $02
 	LDX Player_Current
-	LDA $75,X
+	LDA Player_XHi,X
 	CLC
 	ADC dat_10_D1FA,Y
 	STA $00
@@ -1832,7 +1832,7 @@ dat_10_D2E9:
 	.byte $10, $F0, $00, $00
 sub_10_D2ED:
 	LDX Player_Current
-	LDA $75,X
+	LDA Player_XHi,X
 	CLC
 	ADC dat_10_D2E1,Y
 	STA $0E
@@ -2128,7 +2128,7 @@ sub_10_D504:
 	LSR A
 	ORA $00
 	STA $00
-	LDA $75,X
+	LDA Player_XHi,X
 	AND #$F0
 	STA $01
 loc_10_D54C:
@@ -2275,7 +2275,7 @@ loc_10_D635:
 	AND #$03
 	TAX
 	LDY Player_Current
-	LDA a:$0075,Y
+	LDA a:Player_XHi,Y
 	CLC
 	ADC dat_10_D5B3,X
 	PHA

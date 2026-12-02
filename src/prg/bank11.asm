@@ -221,10 +221,10 @@ loc_11_A3A0:
 	RTS
 loc_11_A3A3:
 	LDX Player_Current
-	LDA $75,X
+	LDA Player_XHi,X
 	SEC
 	SBC #$04
-	STA $75,X
+	STA Player_XHi,X
 	CMP #$F0
 	BCC loc_11_A3B3
 	INC $8B
@@ -249,13 +249,13 @@ dat_11_A444:
 	.word loc_11_A477
 loc_11_A44A:
 	LDX Player_Current
-	LDA $75,X
+	LDA Player_XHi,X
 	STA $797A
 	CLC
 	ADC #$10
 	STA $86
 	LDA $77,X
-	STA $87
+	STA Player_YHi
 	LDA $79,X
 	STA $88
 	INC $072E
@@ -287,13 +287,13 @@ loc_11_A477:
 loc_11_A498:
 	JSR sub_10_CE86
 	LDX Player_Current
-	LDA $75,X
+	LDA Player_XHi,X
 	CLC
 	ADC #$10
 	STA $00
 	LDA $79,X
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	STA $01
 	LDA #$00
 	STA $02
@@ -482,7 +482,7 @@ loc_11_A5BC:
 	LDA #$0B
 	STA $072B
 	LDX Player_Current
-	LDA $75,X
+	LDA Player_XHi,X
 	STA $797B,X
 	LDA $77,X
 	STA $797D,X
@@ -601,7 +601,7 @@ loc_11_AA12:
 	LSR A
 	LSR A
 	LSR A
-	ORA $75,X
+	ORA Player_XHi,X
 	TAY
 	LDA ($63),Y
 	PHA
@@ -646,7 +646,7 @@ loc_11_AA5F:
 	STA $7C1B
 	LDY Player_Current
 	LDX $79,Y
-	LDA a:$0075,Y
+	LDA a:Player_XHi,Y
 	JSR sub_11_AB48
 	PLA
 	TAY
@@ -654,7 +654,7 @@ loc_11_AA5F:
 	JMP loc_11_AAC9
 loc_11_AA83:
 	LDX Player_Current
-	LDA $75,X
+	LDA Player_XHi,X
 	STA $00
 	LDA $79,X
 	STA $01
@@ -677,7 +677,7 @@ loc_11_AA83:
 	STA $0266
 	LDA $01
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	STA $0263
 	ORA #$08
 	STA $0267
@@ -696,7 +696,7 @@ loc_11_AAD3:
 	BEQ loc_11_AAF1
 	LDA $059B,Y
 	STA $00
-	CMP $75,X
+	CMP Player_XHi,X
 	BNE loc_11_AAF1
 	LDA $05AD,Y
 	CMP $77,X
@@ -798,7 +798,7 @@ sub_11_AB92:
 	LDY #$00
 	LDA $01
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	SEC
 	SBC #$08
 loc_11_ABBC:
@@ -1011,7 +1011,7 @@ loc_11_ADD5:
 	LDY $0C
 	LDX #$01
 loc_11_ADE2:
-	LDA $75,X
+	LDA Player_XHi,X
 	CMP $0500,Y
 	BNE loc_11_AE09
 	LDA $77,X
@@ -1299,7 +1299,7 @@ loc_11_B01E:
 	STA $029C,Y
 	LDA $050F,X
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	STA $029B,Y
 	CLC
 	ADC #$08
@@ -1517,7 +1517,7 @@ sub_11_B1FF:
 	BNE loc_11_B229
 	LDX Player_Current
 	LDA $059B,Y
-	CMP $75,X
+	CMP Player_XHi,X
 	BNE loc_11_B229
 	LDA $05AD,Y
 	CMP $77,X
@@ -1565,9 +1565,9 @@ loc_11_B27C:
 	LDX Player_Current
 	LDA $79,X
 	CLC
-	ADC $FD
+	ADC Scroll_X
 	STA DebugMenu_Cursor
-	LDA $75,X
+	LDA Player_XHi,X
 	STA $B2
 	LDA #$86
 	STA $03C4
@@ -1582,9 +1582,9 @@ loc_11_B29B:
 	LDX Player_Current
 	LDA $79,X
 	CLC
-	ADC $FD
+	ADC Scroll_X
 	STA $03C4
-	LDA $75,X
+	LDA Player_XHi,X
 	STA $03C5
 	INC $8B
 loc_11_B2B5:
@@ -2002,7 +2002,7 @@ loc_11_B620:
 	LDA $79,X
 	CLC
 	ADC dat_11_B60B,Y
-	LDY $75,X
+	LDY Player_XHi,X
 	LDX #$01
 	JSR sub_10_D32D
 	INC $0598
@@ -2023,7 +2023,7 @@ loc_11_B651:
 	STY $045E
 	LDA $79,X
 	PHA
-	LDY $75,X
+	LDY Player_XHi,X
 	LDA $7D,X
 	TAX
 	PLA
@@ -2031,7 +2031,7 @@ loc_11_B651:
 loc_11_B660:
 	LDY #$54
 	LDX Player_Current
-	LDA $75,X
+	LDA Player_XHi,X
 	STA $00
 	LDA $79,X
 	STA $01

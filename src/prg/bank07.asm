@@ -19,11 +19,11 @@ sub_07_A01D:
 	JMP loc_07_A124
 loc_07_A029:
 	LDY $06CC
-	LDA $A2
+	LDA Player_Y
 	CLC
 	ADC dat_07_A01B,Y
 	STA $04
-	LDA $87
+	LDA Player_YHi
 	BMI loc_07_A08C
 	ADC #$00
 	AND #$01
@@ -41,12 +41,12 @@ loc_07_A051:
 	LDA $04
 	AND #$F0
 	STA $04
-	LDA $90
+	LDA Player_X
 	CLC
 	ADC #$08
 	AND #$F0
 	STA $03
-	LDA $75
+	LDA Player_XHi
 	ADC #$00
 	STA $05
 	CMP #$10
@@ -70,7 +70,7 @@ loc_07_A051:
 	CMP #$F3
 	BNE loc_07_A08D
 	LDA #$D0
-	STA $CF
+	STA Player_YVel
 loc_07_A08C:
 	RTS
 loc_07_A08D:
@@ -154,19 +154,19 @@ loc_07_A115:
 loc_07_A123:
 	RTS
 loc_07_A124:
-	LDA $A2
+	LDA Player_Y
 	CLC
 	ADC #$21
 	AND #$F0
 	STA $00
 	STA $04
-	LDA $87
+	LDA Player_YHi
 	BMI loc_07_A123
 	ADC #$00
 	STA $02
 	ORA #$60
 	STA $01
-	LDA $90
+	LDA Player_X
 	CLC
 	ADC #$08
 	AND #$F0
@@ -228,17 +228,17 @@ loc_07_A193:
 	STA $9A,X
 	LDA $03D6
 	BNE loc_07_A1E4
-	LDA $A2
+	LDA Player_Y
 	AND #$F0
 	CLC
 	ADC #$1F
 	STA $A3,X
-	LDA $87
+	LDA Player_YHi
 	ADC #$00
 	STA $88,X
 	LDA dat_07_A012,Y
 	STA $00
-	LDA $90
+	LDA Player_X
 	CLC
 	ADC #$08
 	AND #$F0
@@ -251,7 +251,7 @@ loc_07_A193:
 	LDY #$FF
 loc_07_A1DB:
 	STY $00
-	LDA $75
+	LDA Player_XHi
 	ADC $00
 	STA $76,X
 	RTS
@@ -408,7 +408,7 @@ loc_07_A310:
 	STA $0204,Y
 	LDA $79E3
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	STA $0203,Y
 	CLC
 	ADC #$08
@@ -452,11 +452,11 @@ loc_07_A36D:
 	STA $04F1
 	LDA #$0B
 	STA $0503
-	LDA $90
+	LDA Player_X
 	CLC
 	ADC #$04
 	STA $7C11,X
-	LDA $75
+	LDA Player_XHi
 	ADC #$00
 	STA $05E5,X
 	LDA #$01
@@ -474,11 +474,11 @@ loc_07_A393:
 	CLC
 	ADC $06CC
 	TAY
-	LDA $A2
+	LDA Player_Y
 	CLC
 	ADC dat_07_A3F2,Y
 	STA $7C0F,X
-	LDA $87
+	LDA Player_YHi
 	ADC #$00
 	STA $05DA,X
 	PLA
@@ -501,7 +501,7 @@ loc_07_A3D3:
 	CPY #$01
 	BEQ loc_07_A3DF
 	CLC
-	ADC $BD
+	ADC Player_XVel
 	AND #$FE
 loc_07_A3DF:
 	STA $7C15,X
@@ -538,14 +538,14 @@ loc_07_A40F:
 loc_07_A420:
 	CMP #$01
 	BEQ loc_07_A482
-	LDA $CF
+	LDA Player_YVel
 	CMP #$3C
 	BPL loc_07_A433
-	INC $CF
+	INC Player_YVel
 	LDA $15
 	LSR A
 	BCC loc_07_A433
-	INC $CF
+	INC Player_YVel
 loc_07_A433:
 	JSR sub_00_D904
 	BEQ loc_07_A481
@@ -643,17 +643,17 @@ loc_07_A4CE:
 loc_07_A4D6:
 	LDX $CD
 	CLC
-	ADC $A2
+	ADC Player_Y
 	ADC dat_07_A3F6,Y
 	STA $04AC,X
-	LDA $87
+	LDA Player_YHi
 	ADC #$00
 	STA $04A9,X
-	LDA $90
+	LDA Player_X
 	CLC
 	ADC dat_07_A3FE,Y
 	STA $04B2,X
-	LDA $75
+	LDA Player_XHi
 	ADC #$00
 	STA $04AF,X
 	RTS
@@ -795,7 +795,7 @@ loc_07_A5C0:
 	CLC
 	ADC $00
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	STA $0203,Y
 	CMP #$F8
 	BCS loc_07_A5AF
@@ -844,7 +844,7 @@ sub_07_A641:
 	STY $00
 	LDA $0414,X
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	CMP #$F0
 	BCS sub_07_A63B
 	STA $0203,Y
@@ -1486,13 +1486,13 @@ loc_07_AB4F:
 	JMP FarCall_MapC000
 loc_07_AB5C:
 	LDA $79D0,X
-	CMP $FD
+	CMP Scroll_X
 	LDA $79C8,X
-	SBC $12
+	SBC Scroll_XHi
 	BNE loc_07_AB80
 	LDA $79D0,X
 	SEC
-	SBC $90
+	SBC Player_X
 	CMP #$38
 	BCC loc_07_AB80
 	CMP #$4C
@@ -1530,13 +1530,13 @@ loc_07_ABAE:
 	LDA $06BC,X
 	BNE loc_07_ABEB
 	LDA $79D0,X
-	CMP $FD
+	CMP Scroll_X
 	LDA $79C8,X
-	SBC $12
+	SBC Scroll_XHi
 	BNE loc_07_ABEB
 	LDA $79D0,X
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	CMP #$F0
 	BCS loc_07_ABEB
 	LDA #$87
@@ -1736,13 +1736,13 @@ loc_07_AD76:
 	SBC $0535
 	BNE loc_07_ADDA
 	LDA $79D0,X
-	CMP $FD
+	CMP Scroll_X
 	LDA $79C8,X
-	SBC $12
+	SBC Scroll_XHi
 	BNE loc_07_ADDA
 	LDA $79D0,X
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	CLC
 	ADC #$20
 	CMP #$28
@@ -1833,7 +1833,7 @@ sub_07_AE48:
 	LDX $00
 	ADC dat_07_AD4A,X
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	STA $0420
 	LDA dat_07_AD60,X
 	LDX $CD
@@ -1870,9 +1870,9 @@ loc_07_AE93:
 	SBC $0535
 	BNE loc_07_AE92
 	LDA $79D0,X
-	CMP $FD
+	CMP Scroll_X
 	LDA $79C8,X
-	SBC $12
+	SBC Scroll_XHi
 	BNE loc_07_AE92
 	LDA $077C,X
 	AND #$1F
@@ -1880,12 +1880,12 @@ loc_07_AE93:
 	STA $06BC,X
 	LDA $79D0,X
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	CLC
 	ADC #$10
 	CMP #$20
 	BCC loc_07_AE92
-	LDA $90
+	LDA Player_X
 	SBC $79D0,X
 	CLC
 	ADC #$11

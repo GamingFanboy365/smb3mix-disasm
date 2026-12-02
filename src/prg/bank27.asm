@@ -21,7 +21,7 @@ dat_27_A014:
 loc_27_A01C:
 	LDA #$80
 	STA $0711
-	STA $A2
+	STA Player_Y
 	LDY #$14
 loc_27_A025:
 	STA $799A,Y
@@ -86,7 +86,7 @@ loc_27_A0AE:
 	BPL loc_27_A0AE
 	JSR sub_27_B92C
 	LDA #$18
-	STA $FC
+	STA Scroll_Y
 	LDA #$01
 	STA $0535
 	LDA #$24
@@ -1156,13 +1156,13 @@ loc_27_BABF:
 	ADC #$00
 	STA $0F
 	LDA $0E
-	CMP $FD
+	CMP Scroll_X
 	LDA $0F
-	SBC $12
+	SBC Scroll_XHi
 	BNE loc_27_BB1E
 	LDA $7C11,X
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	STA $01
 	CLC
 	ADC #$03
@@ -1186,7 +1186,7 @@ loc_27_BAE8:
 loc_27_BB0A:
 	LDA $7C11,X
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	STA $01
 	CLC
 	ADC #$0B
@@ -1348,9 +1348,9 @@ loc_27_BC2A:
 loc_27_BC38:
 	LDA $0D
 	CLC
-	ADC $FD
+	ADC Scroll_X
 	STA $04
-	LDA $12
+	LDA Scroll_XHi
 	ADC #$00
 	STA $06
 	ASL A
@@ -1690,7 +1690,7 @@ loc_27_BEBB:
 	LDA $7C11,X
 	SBC #$04
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	STA $0203,Y
 	CLC
 	ADC #$08
@@ -1817,10 +1817,10 @@ loc_27_BFBA:
 sub_27_BFBB:
 	LDA $7C11,X
 	SEC
-	SBC $90
+	SBC Player_X
 	STA $0E
 	LDA $05E5,X
-	SBC $75
+	SBC Player_XHi
 	LSR A
 	ROR $0E
 	LSR A
@@ -1832,10 +1832,10 @@ sub_27_BFBB:
 sub_27_BFD4:
 	LDA $7C0F,X
 	SEC
-	SBC $A2
+	SBC Player_Y
 	STA $0E
 	LDA $05DA,X
-	SBC $87
+	SBC Player_YHi
 	STA $0F
 	LSR A
 	ROR $0E

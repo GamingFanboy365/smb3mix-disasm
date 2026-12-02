@@ -96,7 +96,7 @@ sub_30_C0F2:
 	ADC #$18
 	CMP $B5,X
 	BCS loc_30_C113
-	LDA $CF
+	LDA Player_YVel
 	BMI loc_30_C112
 	JSR sub_30_C1A9
 	SEC
@@ -117,10 +117,10 @@ loc_30_C120:
 	ADC #$08
 	CMP $B5,X
 	BCC loc_30_C134
-	LDA $CF
+	LDA Player_YVel
 	BPL loc_30_C132
 	LDA #$10
-	STA $CF
+	STA Player_YVel
 loc_30_C132:
 	CLC
 	RTS
@@ -139,11 +139,11 @@ loc_30_C134:
 	CLC
 	BNE loc_30_C153
 	LDA dat_30_C1A6,Y
-	STA $BD
+	STA Player_XVel
 	RTS
 loc_30_C153:
 	LDA #$00
-	STA $BD
+	STA Player_XVel
 	LDY $03CA
 	LDA $A168,Y
 	AND #$20
@@ -168,9 +168,9 @@ loc_30_C153:
 	STA $EF
 	LDA dat_30_C1A5,Y
 	STA $BE,X
-	EOR $BD
+	EOR Player_XVel
 	BMI loc_30_C1A2
-	LDA $BD
+	LDA Player_XVel
 	STA $00
 	ASL $00
 	ROR A
@@ -199,10 +199,10 @@ loc_30_C1BC:
 	LDA $A3,X
 	SEC
 	SBC $00
-	STA $A2
+	STA Player_Y
 	LDA $88,X
 	SBC #$00
-	STA $87
+	STA Player_YHi
 	LDY #$00
 	STY $D8
 	LDA $0518,X
@@ -213,11 +213,11 @@ loc_30_C1BC:
 	DEY
 loc_30_C1DA:
 	CLC
-	ADC $90
-	STA $90
+	ADC Player_X
+	STA Player_X
 	TYA
-	ADC $75
-	STA $75
+	ADC Player_XHi
+	STA Player_XHi
 loc_30_C1E4:
 	RTS
 sub_30_C1E5:
@@ -231,7 +231,7 @@ sub_30_C1E5:
 	CLC
 	ADC #$10
 	CLC
-	ADC $FC
+	ADC Scroll_Y
 	STA $04A3
 	LDA $0C
 	STA $04A2
@@ -264,7 +264,7 @@ loc_30_C224:
 	CLC
 	ADC #$10
 	CLC
-	ADC $FC
+	ADC Scroll_Y
 	STA $04A3
 	LDA $0C
 	STA $04A2
@@ -323,7 +323,7 @@ sub_30_C285:
 	PHA
 	LDA #$A0
 	CLC
-	ADC $FC
+	ADC Scroll_Y
 	STA $04A3
 	LDA $04A2
 	PHA
@@ -415,7 +415,7 @@ sub_30_C388:
 	STA $0548
 	STA $03D8
 	LSR A
-	STA $FC
+	STA Scroll_Y
 	RTS
 sub_30_C394:
 	LDA #$04
@@ -424,15 +424,15 @@ sub_30_C394:
 	STA $EF
 	STA $D8
 	LDA #$90
-	STA $CF
-	STA $90
-	LDA $FC
+	STA Player_YVel
+	STA Player_X
+	LDA Scroll_Y
 	CLC
 	ADC #$80
-	STA $A2
+	STA Player_Y
 	LDA #$00
 	ADC #$00
-	STA $87
+	STA Player_YHi
 	RTS
 sub_30_C3B3:
 	LDY #$01
@@ -528,7 +528,7 @@ loc_30_C463:
 	STA $0417
 	BNE loc_30_C488
 loc_30_C47E:
-	LDA $A2
+	LDA Player_Y
 	CLC
 	ADC $00
 	AND #$F0
@@ -536,16 +536,16 @@ loc_30_C47E:
 	ADC #$02
 loc_30_C488:
 	STA $0411
-	LDA $90
+	LDA Player_X
 	STA $0414
 loc_30_C490:
-	LDA $CF
+	LDA Player_YVel
 	BMI loc_30_C4A8
 	LDA #$00
-	STA $CF
+	STA Player_YVel
 	LDY $D8
 	BEQ loc_30_C49E
-	STA $BD
+	STA Player_XVel
 loc_30_C49E:
 	LDY #$02
 loc_30_C4A0:
@@ -564,16 +564,16 @@ loc_30_C4AF:
 	LDA $077C,Y
 	ORA #$10
 	STA $04A6,Y
-	LDA $A2
+	LDA Player_Y
 	ADC dat_30_C4A9,Y
 	STA $04AC,Y
-	LDA $87
+	LDA Player_YHi
 	ADC #$00
 	STA $04A9,Y
-	LDA $90
+	LDA Player_X
 	ADC dat_30_C4AC,Y
 	STA $04B2,Y
-	LDA $75
+	LDA Player_XHi
 	ADC #$00
 	STA $04AF,Y
 	JMP loc_30_C4A5
@@ -625,7 +625,7 @@ loc_30_C52A:
 	TXA
 	ASL A
 	TAX
-	LDA $90
+	LDA Player_X
 	CLC
 	ADC dat_30_C4D8,X
 	CPX #$04
@@ -635,7 +635,7 @@ loc_30_C53C:
 	STA $84
 	LDA $06CC
 	BEQ loc_30_C553
-	LDA $A2
+	LDA Player_Y
 	CPX #$04
 	BNE loc_30_C55D
 	LDY $ED
@@ -644,7 +644,7 @@ loc_30_C53C:
 	ADC #$10
 	JMP loc_30_C561
 loc_30_C553:
-	LDA $A2
+	LDA Player_Y
 	CPX #$06
 	BNE loc_30_C55D
 	LDY $ED
@@ -677,17 +677,17 @@ loc_30_C571:
 	LDY $03D7
 	BMI loc_30_C5A5
 	LDA dat_30_C56D,Y
-	STA $90
+	STA Player_X
 	LDA $0538
 	CMP #$04
 	BEQ loc_30_C5A5
 	CMP #$05
 	BNE loc_30_C5A5
-	LDA $90
+	LDA Player_X
 	AND #$F0
-	STA $90
+	STA Player_X
 loc_30_C5A5:
-	LDA $90
+	LDA Player_X
 	STA $EB
 	JSR sub_30_C348
 	LDA $03DA
@@ -702,19 +702,19 @@ loc_30_C5BD:
 sub_30_C5C0:
 	LDA $03D6
 	BEQ loc_30_C5DF
-	LDY $87
+	LDY Player_YHi
 	LDA dat_63_FC7F,Y
 	STA $0535
 	LDA dat_63_FC8F,Y
 	STA $0536
-	LDA $A2
-	LDY $87
+	LDA Player_Y
+	LDY Player_YHi
 	JSR sub_62_9D43
-	STY $87
-	STA $A2
+	STY Player_YHi
+	STA Player_Y
 	RTS
 loc_30_C5DF:
-	LDA $FC
+	LDA Scroll_Y
 	STA $0536
 	LDA $13
 	STA $0535
@@ -737,7 +737,7 @@ sub_30_C5F3:
 	LDA $0548
 	BEQ loc_30_C61F
 	LDA #$00
-	STA $BD
+	STA Player_XVel
 	STA $0538
 	JSR sub_30_C394
 loc_30_C61F:
@@ -811,14 +811,14 @@ dat_30_C69B:
 loc_30_C69D:
 	INY
 loc_30_C69E:
-	LDA $A2
+	LDA Player_Y
 	CLC
 	ADC dat_30_C699,Y
-	STA $A2
-	LDA $87
+	STA Player_Y
+	LDA Player_YHi
 	ADC dat_30_C69B,Y
-	STA $87
-	LDA $90
+	STA Player_YHi
+	LDA Player_X
 	STA $053A
 	ASL $00
 	LDA #$80
@@ -840,19 +840,19 @@ loc_30_C6C2:
 	CMP #$50
 	BNE loc_30_C6DD
 loc_30_C6D7:
-	LDA $A2
+	LDA Player_Y
 	AND #$F0
-	STA $A2
+	STA Player_Y
 loc_30_C6DD:
 	LDA $053B
 	AND #$02
 	TAY
 	BNE loc_30_C6EB
-	LDA $BD
+	LDA Player_XVel
 	BMI loc_30_C727
 	BPL loc_30_C6EF
 loc_30_C6EB:
-	LDA $BD
+	LDA Player_XVel
 	BPL loc_30_C727
 loc_30_C6EF:
 	LDA $0601
@@ -879,12 +879,12 @@ loc_30_C71F:
 	JMP loc_30_C696
 loc_30_C727:
 	LDA #$00
-	STA $CF
+	STA Player_YVel
 	LDA $053B
 	AND #$40
 	BNE loc_30_C770
 	LDY #$00
-	LDA $90
+	LDA Player_X
 	SEC
 	SBC $053A
 	STA $00
@@ -903,14 +903,14 @@ loc_30_C74C:
 loc_30_C751:
 	LDA dat_30_C773,Y
 	STA $01
-	LDA $A2
+	LDA Player_Y
 	SEC
 	SBC $00
-	STA $A2
-	LDA $87
+	STA Player_Y
+	LDA Player_YHi
 	SBC $01
-	STA $87
-	LDA $90
+	STA Player_YHi
+	LDA Player_X
 	STA $053A
 	LDA #$00
 	STA $D8
@@ -951,9 +951,9 @@ sub_30_C86E:
 	RTS
 loc_30_C882:
 	LDA $79D0,X
-	CMP $FD
+	CMP Scroll_X
 	LDA $79C8,X
-	SBC $12
+	SBC Scroll_XHi
 	CLC
 	ADC #$01
 	CMP #$04
@@ -966,9 +966,9 @@ loc_30_C882:
 	JSR sub_30_C8A1
 	LDY #$00
 sub_30_C8A1:
-	LDA a:$0090,Y
+	LDA a:Player_X,Y
 	STA $0C
-	LDA a:$0075,Y
+	LDA a:Player_XHi,Y
 	STA $0D
 	JSR sub_30_C86E
 	LDA $0E
@@ -977,9 +977,9 @@ sub_30_C8A1:
 	CMP #$F0
 	BMI loc_30_C8EF
 	LDA $79C0,X
-	CMP a:$00A2,Y
+	CMP a:Player_Y,Y
 	LDA $79B8,X
-	SBC a:$0087,Y
+	SBC a:Player_YHi,Y
 	BMI loc_30_C8D1
 	LDA $79B0,X
 	CMP #$16
@@ -995,11 +995,11 @@ loc_30_C8DA:
 	CMP $06CC,Y
 	BEQ loc_30_C8EF
 	PHA
-	LDA a:$00CF,Y
+	LDA a:Player_YVel,Y
 	EOR #$FF
 	CLC
 	ADC #$01
-	STA a:$00CF,Y
+	STA a:Player_YVel,Y
 	PLA
 	STA $06CC,Y
 loc_30_C8EF:
@@ -1228,7 +1228,7 @@ loc_30_CD4A:
 	CMP #$09
 	BNE loc_30_CD62
 	LDX Player_Current
-	LDA $75,X
+	LDA Player_XHi,X
 	CMP #$21
 	BCC loc_30_CD6C
 	CMP #$A0
@@ -1271,24 +1271,24 @@ sub_30_CD95:
 	BNE loc_30_CDAD
 	LDA $03D5
 	BNE loc_30_CDAD
-	LDA $FC
+	LDA Scroll_Y
 	CMP #$EF
 	BNE loc_30_CDAD
 	LDA #$EE
-	STA $FC
+	STA Scroll_Y
 loc_30_CDAD:
 	LDA Pad_HeldNow
 	AND #$03
 	TAY
 	LDA dat_30_CD92,Y
-	STA $BD
+	STA Player_XVel
 	LDA Pad_HeldNow
 	LSR A
 	LSR A
 	AND #$03
 	TAY
 	LDA dat_30_CD92,Y
-	STA $CF
+	STA Player_YVel
 	RTS
 	.byte $A0, $05, $B9, $43, $04, $F0, $06, $88, $10, $F8, $68, $68, $60, $A9, $00, $99
 	.byte $B5, $04, $60, $20, $C4, $CD, $A9, $04, $8D, $F3, $04, $A9, $10, $8D, $E7, $05
@@ -1333,13 +1333,13 @@ loc_30_CE34:
 	STA $0647,X
 	LDA #$52
 	STA $0657,X
-	LDA $90
+	LDA Player_X
 	STA $91,X
-	LDA $75
+	LDA Player_XHi
 	STA $76,X
-	LDA $A2
+	LDA Player_Y
 	STA $A3,X
-	LDA $87
+	LDA Player_YHi
 	STA $88,X
 	INC $7F,X
 	LDA #$D0

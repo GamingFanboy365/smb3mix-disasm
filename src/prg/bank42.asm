@@ -187,7 +187,7 @@ loc_42_A196:
 	JSR sub_42_A321
 	JSR sub_00_DEBD
 	LDA a:$0076,X
-	CMP $12
+	CMP Scroll_XHi
 	BEQ loc_42_A1AD
 	LDA $04F4
 	ORA #$04
@@ -1060,7 +1060,7 @@ loc_42_A860:
 	LDA $056D
 	BNE loc_42_A86F
 	LDA #$00
-	STA $BD
+	STA Player_XVel
 loc_42_A86F:
 	LDA $0508,X
 	BNE loc_42_A879
@@ -1577,7 +1577,7 @@ loc_42_ADB4:
 	JSR FarCall_MapA000
 	LDA $0788,X
 	BEQ loc_42_AE22
-	LDA $CF
+	LDA Player_YVel
 	BMI loc_42_AE22
 	LDA #$04
 	STA $04F1
@@ -1587,7 +1587,7 @@ loc_42_ADB4:
 	ADC #$08
 	JSR sub_00_C46D
 	LDA #$D0
-	STA $CF
+	STA Player_YVel
 	LDA $0677,X
 	CMP #$03
 	BCC loc_42_AE14
@@ -2411,7 +2411,7 @@ loc_42_B49C:
 	BEQ loc_42_B4C5
 	INC $9A,X
 	LDA #$D0
-	STA $CF
+	STA Player_YVel
 	INC $7C23,X
 loc_42_B4C0:
 	LDA #$7F
@@ -2959,7 +2959,7 @@ sub_42_B93A:
 	JSR FarCall_MapA000
 	LDA $0788,X
 	BEQ loc_42_B9A8
-	LDA $CF
+	LDA Player_YVel
 	BMI loc_42_B9A8
 	LDA #$04
 	STA $04F1
@@ -2969,7 +2969,7 @@ sub_42_B93A:
 	ADC #$08
 	JSR sub_00_C46D
 	LDA #$D0
-	STA $CF
+	STA Player_YVel
 	LDA $0677,X
 	CMP #$03
 	BCC loc_42_B99A
@@ -3128,24 +3128,24 @@ loc_42_BAA1:
 	JSR sub_00_DF19
 	CPY #$01
 	BEQ loc_42_BABE
-	LDA $BD
+	LDA Player_XVel
 	SEC
 	SBC #$01
-	STA $BD
+	STA Player_XVel
 	JMP loc_42_BAC5
 loc_42_BABE:
-	LDA $BD
+	LDA Player_XVel
 	CLC
 	ADC #$01
-	STA $BD
+	STA Player_XVel
 loc_42_BAC5:
 	JSR sub_00_DF2A
 	CPY #$01
 	BEQ loc_42_BAD6
-	LDA $CF
+	LDA Player_YVel
 	SEC
 	SBC #$06
-	STA $CF
+	STA Player_YVel
 	JMP loc_42_BAD6
 loc_42_BAD6:
 	RTS
@@ -3532,15 +3532,15 @@ loc_42_BDB6:
 	LDA #$02
 	STA $0647,X
 	LDA #$81
-	STA $CF
+	STA Player_YVel
 	STA $D8
-	LDA $A2
+	LDA Player_Y
 	SEC
 	SBC #$08
-	STA $A2
-	LDA $87
+	STA Player_Y
+	LDA Player_YHi
 	SBC #$00
-	STA $87
+	STA Player_YHi
 	LDA #$00
 	STA $056D
 	LDA #$10

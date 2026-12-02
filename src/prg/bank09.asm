@@ -87,7 +87,7 @@ loc_09_A171:
 	BPL loc_09_A171
 	JMP sub_62_8DD6
 loc_09_A17A:
-	LDA a:$0075
+	LDA a:Player_XHi
 	JSR JumpTable_Dispatch
 dat_09_A180:
 	.word loc_09_A190
@@ -107,7 +107,7 @@ loc_09_A194:
 	LDA $15
 	ORA #$91
 	STA $692D
-	INC a:$0075
+	INC a:Player_XHi
 	LDY $0478
 	LDA dat_09_A184,Y
 	STA $699C
@@ -367,7 +367,7 @@ loc_09_A3D0:
 	LDA #$01
 	STA a:$0014
 	LSR A
-	STA a:$0075
+	STA a:Player_XHi
 	PLA
 	PLA
 loc_09_A3DB:
@@ -2615,14 +2615,14 @@ sub_09_B588:
 	AND #$03
 	TAY
 	LDA dat_09_B57B,Y
-	STA $FC
+	STA Scroll_Y
 loc_09_B59B:
 	LDA $6940
 	CMP #$03
 	BEQ loc_09_B57A
 	LDA #$98
 	SEC
-	SBC $FC
+	SBC Scroll_Y
 	STA $0210
 	STA $0214
 	LDA #$78
@@ -3227,10 +3227,10 @@ sub_09_BC46:
 	LDA $799D
 	CMP #$13
 	BCC loc_09_BC62
-	LDA $87
+	LDA Player_YHi
 	CMP #$01
 	BNE loc_09_BC62
-	LDA $A2
+	LDA Player_Y
 	CMP #$70
 	BCS loc_09_BC63
 loc_09_BC62:
@@ -3246,30 +3246,30 @@ loc_09_BC66:
 loc_09_BC70:
 	LDA $79A9
 	CLC
-	SBC $BD
+	SBC Player_XVel
 	EOR $AB
 	BMI loc_09_BC97
 	LDA $79A9
-	STA $BD
+	STA Player_XVel
 	LDA #$00
 	STA $0747
 	BEQ loc_09_BC97
 loc_09_BC86:
 	LDA $79AF
 	BNE loc_09_BC97
-	LDA $90
+	LDA Player_X
 	CLC
 	ADC $79AD
-	STA $90
+	STA Player_X
 	BCC loc_09_BC97
-	INC $75
+	INC Player_XHi
 loc_09_BC97:
 	LDA $79A9
 	ASL A
 	ROL A
 	AND #$01
 	STA $79A2
-	LDA $BD
+	LDA Player_XVel
 	BEQ loc_09_BCC3
 	EOR $79A9
 	BMI loc_09_BCC3
@@ -3280,11 +3280,11 @@ loc_09_BC97:
 	DEY
 loc_09_BCB4:
 	CLC
-	ADC $90
-	STA $90
+	ADC Player_X
+	STA Player_X
 	TYA
-	ADC $75
-	STA $75
+	ADC Player_XHi
+	STA Player_XHi
 	LDA #$00
 	STA $0747
 loc_09_BCC3:
@@ -3316,7 +3316,7 @@ loc_09_BCCC:
 	ADC dat_09_BCC8,Y
 	STA $79AA
 loc_09_BCF6:
-	LDA $FC
+	LDA Scroll_Y
 	LDY $799E
 	BEQ loc_09_BD03
 	CMP #$E4
@@ -3396,18 +3396,18 @@ sub_09_BD8B:
 	BNE loc_09_BD96
 	LDA #$12
 loc_09_BD96:
-	ADC $A2
+	ADC Player_Y
 	AND #$F0
 	STA $08
-	LDA $87
+	LDA Player_YHi
 	ADC #$00
 	AND #$01
 	STA $02
-	LDA $90
+	LDA Player_X
 	CLC
 	ADC #$08
 	STA $09
-	LDA $75
+	LDA Player_XHi
 	ADC #$00
 	ASL A
 	TAY

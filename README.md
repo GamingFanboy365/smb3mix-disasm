@@ -31,8 +31,8 @@ bytes), since only their start is known for certain; they are listed apart.
 | ...of which traced code | 127,512 | | |
 | ...of which free space ($FF fill) | 196,746 | | |
 | ...of which lookup tables (read as table,X/Y; end taken at the next label) | 19,123 | | |
-| Labels with real names | 1,193 | 9,949 | 12.0% |
-| RAM addresses named | 25 | | |
+| Labels with real names | 1,194 | 9,949 | 12.0% |
+| RAM addresses named | 34 | | |
 
 Mapped bytes by bank:
 

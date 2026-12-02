@@ -497,7 +497,7 @@ loc_12_B062:
 loc_12_B0A8:
 	LDA ($00),Y
 	AND #$F0
-	CMP $75,X
+	CMP Player_XHi,X
 	BEQ loc_12_B0BA
 	INY
 	BNE loc_12_B0A8
@@ -775,7 +775,7 @@ loc_12_B31B:
 	RTS
 loc_12_B33D:
 	LDY Player_Current
-	LDA a:$0075,Y
+	LDA a:Player_XHi,Y
 	STA $797B,Y
 	LDA a:$0077,Y
 	STA $797D,Y

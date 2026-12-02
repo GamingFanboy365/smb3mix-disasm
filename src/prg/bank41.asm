@@ -947,7 +947,7 @@ loc_41_A9EA:
 dat_41_A9ED:
 	.byte $E8, $18
 loc_41_A9EF:
-	LDA $CF
+	LDA Player_YVel
 	BMI loc_41_A9F7
 	LDA #$F0
 	BNE loc_41_A9FA
@@ -955,7 +955,7 @@ loc_41_A9F7:
 	SEC
 	SBC #$F0
 loc_41_A9FA:
-	STA $CF
+	STA Player_YVel
 	LDA #$01
 	STA $7F,X
 	LDA #$1E
@@ -1021,7 +1021,7 @@ loc_41_AA6F:
 	ROL A
 loc_41_AA76:
 	STA $0677,X
-	LDA $CF
+	LDA Player_YVel
 	BMI loc_41_AA9E
 	BEQ loc_41_AA9E
 	LDA $0508,X
@@ -1073,14 +1073,14 @@ loc_41_AAC7:
 	BIT Pad_PressedNow
 	BPL loc_41_AAFB
 	LDA #$D0
-	STA $CF
-	LDA $A2
+	STA Player_YVel
+	LDA Player_Y
 	SEC
 	SBC #$10
-	STA $A2
-	LDA $87
+	STA Player_Y
+	LDA Player_YHi
 	SBC #$00
-	STA $87
+	STA Player_YHi
 	LDA #$00
 	STA $7F,X
 	STA $056D
@@ -1091,20 +1091,20 @@ loc_41_AAC7:
 	JMP sub_41_AA23
 loc_41_AAFB:
 	INC $053C
-	LDA $90
+	LDA Player_X
 	STA $91,X
-	LDA $75
+	LDA Player_XHi
 	STA $76,X
-	LDA $A2
+	LDA Player_Y
 	CLC
 	ADC #$10
 	STA $A3,X
-	LDA $87
+	LDA Player_YHi
 	ADC #$00
 	STA $88,X
-	LDA $BD
+	LDA Player_XVel
 	STA $BE,X
-	LDA $CF
+	LDA Player_YVel
 	STA $D0,X
 	LDA $EF
 	STA $065F,X
@@ -1673,7 +1673,7 @@ loc_41_AF4A:
 	LDA $0677,X
 	BEQ loc_41_AFAA
 	DEC $0677,X
-	LDA $CF
+	LDA Player_YVel
 	BMI loc_41_AFAA
 	JSR sub_00_DA26
 	BCC loc_41_AFAD
@@ -1769,10 +1769,10 @@ sub_41_B093:
 	LDA $A3,X
 	SEC
 	SBC #$1D
-	STA $A2
+	STA Player_Y
 	LDA $88,X
 	SBC #$00
-	STA $87
+	STA Player_YHi
 	LDY #$00
 	STY $D8
 	LDA $91,X
@@ -1782,11 +1782,11 @@ sub_41_B093:
 	DEY
 loc_41_B0AD:
 	CLC
-	ADC $90
-	STA $90
+	ADC Player_X
+	STA Player_X
 	TYA
-	ADC $75
-	STA $75
+	ADC Player_XHi
+	STA Player_XHi
 	INC $0677,X
 	RTS
 	.byte $B5, $91, $18, $69, $04, $95, $91, $FE, $94, $06, $BD, $57, $06, $38, $E9, $E9
@@ -2443,12 +2443,12 @@ loc_41_B615:
 	LDA #$20
 	STA $7C21
 	LDA #$F0
-	STA $CF
-	DEC $A2
-	LDY $A2
+	STA Player_YVel
+	DEC Player_Y
+	LDY Player_Y
 	INY
 	BNE loc_41_B639
-	DEC $87
+	DEC Player_YHi
 loc_41_B639:
 	LDA #$0C
 	STA $7C20
@@ -2470,7 +2470,7 @@ loc_41_B659:
 	JSR sub_00_D2DC
 	LDA $0788,X
 	BEQ loc_41_B6B0
-	LDA $CF
+	LDA Player_YVel
 	BMI loc_41_B6B0
 	LDA #$04
 	STA $04F1
@@ -2480,7 +2480,7 @@ loc_41_B659:
 	ADC #$08
 	JSR sub_00_C46D
 	LDA #$D0
-	STA $CF
+	STA Player_YVel
 	LDA $0677,X
 	CMP #$03
 	BCC loc_41_B6A2
@@ -2875,7 +2875,7 @@ sub_41_B98C:
 	BEQ loc_41_B9ED
 	LDA $9A,X
 	BNE loc_41_B9EE
-	LDA $CF
+	LDA Player_YVel
 	BMI loc_41_B9ED
 	LDA #$04
 	STA $04F1
@@ -2885,7 +2885,7 @@ sub_41_B98C:
 	ADC #$08
 	JSR sub_00_C46D
 	LDA #$D0
-	STA $CF
+	STA Player_YVel
 	LDA $0677,X
 	CMP #$03
 	BCC loc_41_B9DF
@@ -2989,7 +2989,7 @@ sub_41_BA42:
 	LDY $0B
 	JSR sub_00_D84E
 	LDX $CD
-	LDA $CF
+	LDA Player_YVel
 	BPL loc_41_BA9D
 	JSR sub_00_DA2A
 loc_41_BA9D:
@@ -3016,16 +3016,16 @@ loc_41_BAA0:
 	ROL A
 	TAY
 	LDA dat_41_BA9E,Y
-	STA $BD
+	STA Player_XVel
 	LDA #$BA
-	STA $CF
+	STA Player_YVel
 	STA a:$00D8
 	LDA #$08
 	STA $04F3
-	LDA $FC
+	LDA Scroll_Y
 	CMP #$EF
 	BNE loc_41_BAE0
-	DEC $FC
+	DEC Scroll_Y
 loc_41_BAE0:
 	LDA #$01
 	STA $05E0
@@ -3089,12 +3089,12 @@ loc_41_BBBE:
 	RTS
 loc_41_BBBF:
 	LDY $0677,X
-	LDA $90
+	LDA Player_X
 	CLC
 	ADC dat_41_BB8C,Y
 	AND #$F0
 	STA $04A5
-	LDA $75
+	LDA Player_XHi
 	ADC dat_41_BB8E,Y
 	STA $04A4
 	LDA $044B,X
@@ -3104,12 +3104,12 @@ loc_41_BBBF:
 	BCS loc_41_BC21
 	STA $044B,X
 	TAY
-	LDA $A2
+	LDA Player_Y
 	CLC
 	ADC dat_41_BB90,Y
 	AND #$F0
 	STA $04A3
-	LDA $87
+	LDA Player_YHi
 	ADC dat_41_BB9D,Y
 	STA $04A2
 	JSR sub_41_BC24
@@ -3230,9 +3230,9 @@ loc_41_BCD3:
 	STA $0C
 	LDY #$F8
 	LDA $09
-	CMP $FD
+	CMP Scroll_X
 	LDA $0A
-	SBC $12
+	SBC Scroll_XHi
 	BNE loc_41_BD18
 	LDA $0B
 	CLC
@@ -3249,7 +3249,7 @@ loc_41_BCD3:
 	BNE loc_41_BD18
 	LDA $0B
 	SEC
-	SBC $FC
+	SBC Scroll_Y
 	TAY
 loc_41_BD18:
 	STY $0B
@@ -3270,7 +3270,7 @@ loc_41_BD18:
 	STA $0202,Y
 	LDA $09
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	STA $0203,Y
 	LDX $CD
 	RTS
@@ -3400,7 +3400,7 @@ sub_41_BE61:
 	STA $06DC
 	TXA
 	PHA
-	LDX $12
+	LDX Scroll_XHi
 	LDA dat_41_BDFD,Y
 	STA $03DC,X
 	LDA dat_41_BDFE,Y

@@ -521,7 +521,7 @@ loc_26_A5B6:
 	LDA #$14
 	STA $03D4
 	LDX Player_Current
-	LDA $75,X
+	LDA Player_XHi,X
 	STA $D8
 	LDA $79,X
 	STA $D9
@@ -665,7 +665,7 @@ sub_26_A6EC:
 	LDY #$00
 	LDA $D9
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	SEC
 	SBC #$08
 loc_26_A716:
@@ -778,11 +778,11 @@ loc_26_A83D:
 	STA $057E
 	INC $7955
 	JSR sub_26_A8A2
-	LDA $FD
+	LDA Scroll_X
 	STA $7994
-	LDA $12
+	LDA Scroll_XHi
 	STA $7993
-	LDA $FC
+	LDA Scroll_Y
 	STA $7996
 	LDA $13
 	STA $7995
@@ -807,7 +807,7 @@ loc_26_A893:
 	CMP #$02
 	BEQ loc_26_A89F
 	LDA $7994
-	STA $FD
+	STA Scroll_X
 loc_26_A89F:
 	JMP loc_62_896E
 sub_26_A8A2:
@@ -854,12 +854,12 @@ loc_26_A991:
 	BEQ loc_26_A9A6
 loc_26_A996:
 	JSR sub_26_A8B4
-	LDX $75
+	LDX Player_XHi
 	LDA $03D6
 	BEQ loc_26_A9AB
-	LDY $87
+	LDY Player_YHi
 	BMI loc_26_A991
-	LDA $A2
+	LDA Player_Y
 loc_26_A9A6:
 	JSR sub_62_9D30
 	TYA
@@ -870,11 +870,11 @@ loc_26_A9AB:
 	LDA $03EC,X
 	PHA
 	AND #$0F
-	STA $75
+	STA Player_XHi
 	PLA
 	AND #$F0
 	ORA #$08
-	STA $90
+	STA Player_X
 	LDA $03DC,X
 	PHA
 	PHA
@@ -887,9 +887,9 @@ loc_26_A9AB:
 	STA $0373
 	CMP #$03
 	BCC loc_26_A9DB
-	LDA $90
+	LDA Player_X
 	AND #$F0
-	STA $90
+	STA Player_X
 loc_26_A9DB:
 	PLA
 	AND #$80
@@ -905,51 +905,51 @@ loc_26_A9DB:
 	LDA dat_26_A981,Y
 	PHA
 	AND #$0F
-	STA $87
+	STA Player_YHi
 	PLA
 	AND #$F0
-	STA $A2
+	STA Player_Y
 	LDA dat_26_A989,Y
-	STA $FC
+	STA Scroll_Y
 	LDA #$00
-	STA $FD
-	STA $12
+	STA Scroll_X
+	STA Scroll_XHi
 	STA $13
 	LDA $0374
 	BNE loc_26_AA2C
-	LDA $75
-	STA $12
+	LDA Player_XHi
+	STA Scroll_XHi
 	BNE loc_26_AA17
-	LDA $90
+	LDA Player_X
 	CMP #$80
 	BCC loc_26_AA24
 loc_26_AA17:
-	LDA $90
+	LDA Player_X
 	SEC
 	SBC #$80
-	STA $FD
-	LDA $12
+	STA Scroll_X
+	LDA Scroll_XHi
 	SBC #$00
-	STA $12
+	STA Scroll_XHi
 loc_26_AA24:
-	LDA $87
+	LDA Player_YHi
 	BEQ loc_26_AA2C
 	LDA #$EF
-	STA $FC
+	STA Scroll_Y
 loc_26_AA2C:
 	JSR sub_26_AA3E
 	JSR sub_62_9627
-	CMP $12
+	CMP Scroll_XHi
 	BNE loc_26_AA3D
 	LDA #$00
-	STA $FD
+	STA Scroll_X
 	JSR sub_26_AA3E
 loc_26_AA3D:
 	RTS
 sub_26_AA3E:
-	LDA $FD
+	LDA Scroll_X
 	STA $E9
-	LDA $12
+	LDA Scroll_XHi
 	JMP sub_62_94E2
 	.byte $42, $A5, $42, $A5, $42, $A5, $42, $A5, $42, $A5, $42, $A5, $42, $A5, $42, $A5
 	.byte $00, $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0

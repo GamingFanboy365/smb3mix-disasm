@@ -51,7 +51,7 @@ loc_43_A05C:
 	BNE loc_43_A07E
 	LDA $05B5,X
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	CMP #$F8
 	BCS loc_43_A0B2
 	BCC loc_43_A081
@@ -154,7 +154,7 @@ loc_43_A160:
 	SEC
 	SBC #$08
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	STA $0420,Y
 	LDA $05AD,X
 	CLC
@@ -251,10 +251,10 @@ loc_43_A244:
 	STA $0544
 	LDA $05B5,X
 	SEC
-	SBC $90
+	SBC Player_X
 	CLC
 	ADC #$10
-	STA $BD
+	STA Player_XVel
 	LDA $03D6
 	BNE loc_43_A28A
 	ROL A
@@ -306,7 +306,7 @@ loc_43_A29A:
 	EOR #$40
 	STA $EF
 loc_43_A2E5:
-	LDA $90
+	LDA Player_X
 	STA $00
 	LDA #$AE
 	STA FarCall_Target
@@ -318,7 +318,7 @@ loc_43_A2E5:
 	BNE loc_43_A321
 	LDA #$00
 	STA $01
-	LDA $90
+	LDA Player_X
 	SEC
 	SBC $00
 	BEQ loc_43_A321
@@ -326,17 +326,17 @@ loc_43_A2E5:
 	BPL loc_43_A30C
 	DEC $01
 loc_43_A30C:
-	LDA $FD
+	LDA Scroll_X
 	CLC
 	ADC $00
-	STA $FD
-	LDA $12
+	STA Scroll_X
+	LDA Scroll_XHi
 	ADC $01
-	STA $12
+	STA Scroll_XHi
 	BPL loc_43_A321
 	LDA #$00
-	STA $FD
-	STA $12
+	STA Scroll_X
+	STA Scroll_XHi
 loc_43_A321:
 	RTS
 	.byte $A5, $CE, $D0, $21, $FE, $9C, $06
@@ -575,7 +575,7 @@ loc_43_A4DF:
 	CLC
 	ADC $00
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	STA $0203,Y
 	LDA #$17
 	STA $0201,Y
@@ -633,7 +633,7 @@ loc_43_A53D:
 loc_43_A56E:
 	LDA $05AD,X
 	SEC
-	SBC $A2
+	SBC Player_Y
 	SEC
 	SBC dat_43_A51F,Y
 	CMP dat_43_A521,Y
@@ -642,12 +642,12 @@ loc_43_A56E:
 	CLC
 	ADC #$08
 	SEC
-	SBC $90
+	SBC Player_X
 	CMP #$14
 	BCS loc_43_A5C0
 	LDA $0541
 	BNE loc_43_A5A1
-	LDA $CF
+	LDA Player_YVel
 	BMI loc_43_A5BD
 	LDA $05AD,X
 	SEC
@@ -663,7 +663,7 @@ loc_43_A5A1:
 	STA $05C5,X
 	STA $05BD,X
 	LDA #$D0
-	STA $CF
+	STA Player_YVel
 	LDA $04F1
 	ORA #$08
 	STA $04F1
@@ -693,7 +693,7 @@ loc_43_A5E4:
 	STA $079A,Y
 	LDA $05B5,X
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	STA $079F,Y
 	RTS
 sub_43_A5F1:
@@ -752,7 +752,7 @@ sub_43_A653:
 	STA $0200,Y
 	LDA $05B5,X
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	STA $0203,Y
 loc_43_A666:
 	RTS
@@ -950,9 +950,9 @@ loc_43_A7DB:
 	CLC
 	ADC #$08
 loc_43_A7DF:
-	ADC $A2
+	ADC Player_Y
 	STA $05AD,X
-	LDA $87
+	LDA Player_YHi
 	ADC #$00
 	STA $0450,X
 	LDA $069C,X
@@ -966,7 +966,7 @@ loc_43_A7FA:
 	SEC
 	SBC #$03
 	CLC
-	ADC $90
+	ADC Player_X
 	STA $05B5,X
 	JMP loc_43_A834
 loc_43_A806:
@@ -1192,7 +1192,7 @@ loc_43_A9AC:
 	CLC
 	ADC #$08
 	SEC
-	SBC $A2
+	SBC Player_Y
 	SEC
 	SBC dat_43_A888,Y
 	CMP dat_43_A88C,Y
@@ -1201,7 +1201,7 @@ loc_43_A9AC:
 	CLC
 	ADC #$06
 	SEC
-	SBC $90
+	SBC Player_X
 	SBC #$00
 	CMP #$10
 	BCS loc_43_AA23
@@ -1290,7 +1290,7 @@ loc_43_AA5F:
 	STA $079A,Y
 	LDA $05B5,X
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	STA $079F,Y
 	LDA #$30
 	STA $0795,Y
@@ -1704,11 +1704,11 @@ sub_43_AD6B:
 	CLC
 	ADC #$04
 	SEC
-	SBC $FD
+	SBC Scroll_X
 	CLC
-	ADC $FD
+	ADC Scroll_X
 	STA $04
-	LDA $12
+	LDA Scroll_XHi
 	ADC #$00
 	ASL A
 	TAY
@@ -1801,10 +1801,10 @@ loc_43_AE21:
 sub_43_AE2C:
 	LDA $05B5,X
 	SEC
-	SBC $90
+	SBC Player_X
 	STA $0E
 	LDA $05A5,X
-	SBC $75
+	SBC Player_XHi
 	LSR A
 	ROR $0E
 	LSR A
@@ -1816,10 +1816,10 @@ sub_43_AE2C:
 sub_43_AE45:
 	LDA $05AD,X
 	SEC
-	SBC $A2
+	SBC Player_Y
 	STA $0E
 	LDA $0450,X
-	SBC $87
+	SBC Player_YHi
 	STA $0F
 	LSR A
 	ROR $0E
@@ -1841,9 +1841,9 @@ loc_43_AE61:
 	ADC #$00
 	STA $0F
 	LDA $0E
-	CMP $FD
+	CMP Scroll_X
 	LDA $0F
-	SBC $12
+	SBC Scroll_XHi
 	BEQ loc_43_AE84
 	LDA $04B5,X
 	ORA dat_43_AE5D,Y
@@ -1871,10 +1871,10 @@ dat_43_AE8C:
 sub_43_AEFB:
 	LDA $05B5,X
 	SEC
-	SBC $90
+	SBC Player_X
 	STA $0E
 	LDA $05A5,X
-	SBC $75
+	SBC Player_XHi
 	LSR A
 	ROR $0E
 	LSR A
@@ -1958,13 +1958,13 @@ sub_43_AFBF:
 	LDA $01
 	STA $00
 	TAY
-	LDA $FD
+	LDA Scroll_X
 	CLC
 	ADC dat_43_AFBB,Y
 	ROL $00
 	CMP $05B5,X
 	PHP
-	LDA $12
+	LDA Scroll_XHi
 	LSR $00
 	ADC dat_43_AFBD,Y
 	PLP
@@ -1988,25 +1988,25 @@ dat_43_B006:
 	.word loc_43_B012
 	.word loc_43_B026
 loc_43_B012:
-	LDA $75
+	LDA Player_XHi
 	CMP $22
 	BNE loc_43_B066
-	LDA $90
+	LDA Player_X
 	CMP #$E8
 	BCC loc_43_B066
 	LDA #$00
-	STA $BD
-	STA $CF
+	STA Player_XVel
+	STA Player_YVel
 	BEQ loc_43_B059
 loc_43_B026:
-	LDA $75
+	LDA Player_XHi
 	BNE loc_43_B066
-	LDA $90
+	LDA Player_X
 	CMP #$11
 	BCS loc_43_B066
 	LDA #$00
-	STA $BD
-	STA $CF
+	STA Player_XVel
+	STA Player_YVel
 	BEQ loc_43_B059
 loc_43_B038:
 	JSR sub_43_AEFB
@@ -2034,7 +2034,7 @@ loc_43_B059:
 loc_43_B066:
 	RTS
 loc_43_B067:
-	LDA $87
+	LDA Player_YHi
 	BPL loc_43_B066
 	BNE loc_43_B059
 sub_43_B06D:
