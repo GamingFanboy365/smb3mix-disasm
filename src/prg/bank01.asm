@@ -78,11 +78,42 @@ ObjGroup1_Main:
 	.word Object_DoNothing
 	.word Obj_23_Main
 ObjGroup1_AttrWords:
-	.byte $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $00, $04, $6D, $D5, $3F, $08
-	.byte $6D, $D5, $00, $04, $6D, $D5, $F5, $A4, $B0, $A5, $66, $A6, $6D, $D5, $6D, $D5
-	.byte $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5
-	.byte $00, $04, $02, $A8, $6D, $D5, $F5, $A8, $6D, $D5, $6D, $D5, $C2, $A9, $6D, $D5
-	.byte $6D, $D5, $64, $B9, $6D, $D5, $D2, $B6
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word $0400
+	.word Object_DoNothing
+	.word $083F
+	.word Object_DoNothing
+	.word $0400
+	.word Object_DoNothing
+	.word loc_01_A4F5
+	.word loc_01_A5B0
+	.word sub_01_A666
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word $0400
+	.word loc_01_A802
+	.word Object_DoNothing
+	.word loc_01_A8F5
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word loc_01_A9C2
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word loc_01_B964
+	.word Object_DoNothing
+	.word loc_01_B6D2
 ObjGroup1_Attr1:
 	.byte $00, $34, $34, $34, $34, $39, $10, $12, $16, $39, $12, $12, $10, $11, $33, $00
 	.byte $00, $00, $00, $00, $00, $00, $13, $27, $39, $12, $13, $10, $16, $13, $11, $12
@@ -469,7 +500,8 @@ loc_01_A4E9:
 	JSR sub_00_D7BE
 	JSR sub_00_D5B6
 	JMP sub_01_A65D
-	.byte $A9, $0D
+loc_01_A4F5:
+	LDA #$0D
 	JSR sub_00_C46D
 	LDA #$00
 	STA Objects_State,X
@@ -562,10 +594,34 @@ loc_01_A5A3:
 	JSR sub_00_D7BE
 	JSR sub_00_D5B6
 	JMP sub_01_A65D
-	.byte $00, $05, $04, $06, $BD, $4F, $06, $D0, $1F, $AD, $5D, $05, $D0, $0D, $AD, $F5
-	.byte $04, $09, $0A, $8D, $F5, $04, $A9, $20, $8D, $F2, $04, $A9, $FF, $8D, $41, $05
-	.byte $A9, $00, $8D, $D4, $05, $4C, $8A, $A6, $A8, $B9, $AC, $A5, $C5, $ED, $F0, $1D
-	.byte $A8, $C8, $8C, $6E, $05, $A5, $ED, $85, $F3
+dat_01_A5AC:
+	.byte $00, $05, $04, $06
+loc_01_A5B0:
+	LDA Objects_Frame,X
+	BNE loc_01_A5D4
+	LDA $055D
+	BNE loc_01_A5C7
+	LDA Music_Request
+	ORA #$0A
+	STA Music_Request
+	LDA #$20
+	STA Sound_RequestSFX
+loc_01_A5C7:
+	LDA #$FF
+	STA $0541
+	LDA #$00
+	STA $05D4
+	JMP loc_01_A68A
+loc_01_A5D4:
+	TAY
+	LDA dat_01_A5AC,Y
+	CMP $ED
+	BEQ loc_01_A5F9
+	TAY
+	INY
+	STY $056E
+	LDA $ED
+	STA $F3
 loc_01_A5E5:
 	LDA #$30
 	STA $053F
@@ -575,6 +631,7 @@ loc_01_A5E5:
 	LDA #$00
 	STA $0564
 	BNE loc_01_A5FC
+loc_01_A5F9:
 	JSR sub_01_A695
 loc_01_A5FC:
 	JMP loc_01_A68A
@@ -633,7 +690,7 @@ sub_01_A65D:
 	JSR sub_00_DA2A
 loc_01_A665:
 	RTS
-loc_01_A666:
+sub_01_A666:
 	LDA #$01
 	STA Temp_00
 	JSR sub_01_A695
@@ -857,8 +914,17 @@ loc_01_A7ED:
 	STA Objects_XVel,X
 loc_01_A7FF:
 	JMP sub_01_A65D
-	.byte $A5, $ED, $C9, $02, $F0, $0E, $A9, $30, $8D, $3F, $05, $A9, $03, $8D, $6E, $05
-	.byte $A5, $ED, $85, $F3
+loc_01_A802:
+	LDA $ED
+	CMP #$02
+	BEQ loc_01_A816
+	LDA #$30
+	STA $053F
+	LDA #$03
+	STA $056E
+	LDA $ED
+	STA $F3
+loc_01_A816:
 	JSR sub_01_A695
 	LDA #$00
 	STA Objects_State,X
@@ -1076,9 +1142,13 @@ loc_01_A9B9:
 	JSR sub_00_D7BE
 	JSR sub_00_D5B6
 	JMP sub_01_A65D
-	.byte $A5, $ED, $C9, $03, $D0, $05
+loc_01_A9C2:
+	LDA $ED
+	CMP #$03
+	BNE loc_01_A9CD
 	JSR sub_01_A695
 	BNE loc_01_A9E3
+loc_01_A9CD:
 	LDA Sound_RequestSFX
 	ORA #$20
 	STA Sound_RequestSFX
@@ -2727,7 +2797,15 @@ loc_01_B6B5:
 	BPL loc_01_B6B5
 loc_01_B6D1:
 	RTS
-	.byte $A5, $ED, $D0, $06, $20, $66, $A6, $4C, $E1, $B6, $A9, $80, $8D, $F2, $04
+loc_01_B6D2:
+	LDA $ED
+	BNE loc_01_B6DC
+	JSR sub_01_A666
+	JMP loc_01_B6E1
+loc_01_B6DC:
+	LDA #$80
+	STA Sound_RequestSFX
+loc_01_B6E1:
 	JSR sub_00_C430
 	LDA #$16
 	STA $0443,Y
@@ -3054,8 +3132,17 @@ loc_01_B93A:
 	JSR sub_00_D84E
 	LDX $CD
 	RTS
-	.byte $AD, $E2, $04, $29, $06, $D0, $05, $A9, $02, $8D, $F2, $04, $A9, $01, $8D, $22
-	.byte $7C, $8D, $D8, $00, $8D, $21, $7C
+loc_01_B964:
+	LDA $04E2
+	AND #$06
+	BNE loc_01_B970
+	LDA #$02
+	STA Sound_RequestSFX
+loc_01_B970:
+	LDA #$01
+	STA $7C22
+	STA a:$00D8
+	STA $7C21
 	JSR sub_00_DE82
 	LDA Temp_0E
 	SEC

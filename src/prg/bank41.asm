@@ -73,10 +73,38 @@ ObjGroup41_Main:
 	.word Object_DoNothing
 	.byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
 ObjGroup41_AttrWords:
-	.byte $00, $04, $00, $04, $00, $04, $00, $04, $00, $04, $00, $04, $6D, $D5, $00, $04
-	.byte $31, $B0, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5
-	.byte $35, $BA, $07, $BB, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5
-	.byte $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5
+	.word $0400
+	.word $0400
+	.word $0400
+	.word $0400
+	.word $0400
+	.word $0400
+	.word Object_DoNothing
+	.word $0400
+	.word loc_41_B031
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word sub_41_BA35
+	.word loc_41_BB07
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
 	.byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
 ObjGroup41_Attr1:
 	.byte $26, $26, $5B, $00, $00, $00, $12, $00, $17, $26, $26, $17, $12, $00, $57, $37
@@ -1956,22 +1984,67 @@ loc_41_B000:
 	JSR sub_00_D84E
 	LDX $CD
 	RTS
-	.byte $A5, $B4, $18, $69, $18, $D5, $B5, $B0, $09, $A5, $CF, $30, $04
+loc_41_B031:
+	LDA DebugMenu_World
+	CLC
+	ADC #$18
+	CMP $B5,X
+	BCS loc_41_B043
+	LDA Player_YVel
+	BMI loc_41_B042
 	JSR sub_41_B093
 	SEC
+loc_41_B042:
 	RTS
-	.byte $A9, $F8, $A4, $ED, $F0, $05, $AC, $65, $05, $F0, $02, $A9, $08, $18, $65, $B4
-	.byte $D5, $B5, $90, $3A, $A5, $CF, $10, $34, $A9, $10, $85, $CF, $A9, $15, $95, $9A
-	.byte $BD, $43, $06, $C9, $02, $F0, $07, $A9, $02, $8D, $F1, $04, $D0, $1E, $EE, $23
-	.byte $7C, $AD, $23, $7C, $C9, $02, $D0, $05, $A9, $28, $8D, $0C, $05, $8A, $48, $38
-	.byte $E9, $04, $AA, $85, $CD
+loc_41_B043:
+	LDA #$F8
+	LDY $ED
+	BEQ loc_41_B04E
+	LDY $0565
+	BEQ loc_41_B050
+loc_41_B04E:
+	LDA #$08
+loc_41_B050:
+	CLC
+	ADC DebugMenu_World
+	CMP $B5,X
+	BCC loc_41_B091
+	LDA Player_YVel
+	BPL loc_41_B08F
+	LDA #$10
+	STA Player_YVel
+	LDA #$15
+	STA $9A,X
+	LDA $0643,X
+	CMP #$02
+	BEQ loc_41_B071
+	LDA #$02
+	STA $04F1
+	BNE loc_41_B08F
+loc_41_B071:
+	INC $7C23
+	LDA $7C23
+	CMP #$02
+	BNE loc_41_B080
+	LDA #$28
+	STA $050C
+loc_41_B080:
+	TXA
+	PHA
+	SEC
+	SBC #$04
+	TAX
+	STA $CD
 	JSR sub_00_DD51
 	PLA
 	STA $CD
 	TAX
+loc_41_B08F:
 	CLC
 	RTS
-	.byte $38, $60
+loc_41_B091:
+	SEC
+	RTS
 sub_41_B093:
 	LDA Objects_Y,X
 	SEC
@@ -3366,10 +3439,34 @@ loc_41_BAFD:
 	STA $065F,X
 loc_41_BB06:
 	RTS
-	.byte $BD, $08, $05, $D0, $31, $B5, $7F, $D0, $2D, $F6, $7F, $FE, $4F, $06, $A9, $FF
-	.byte $8D, $44, $05, $A0, $33, $A5, $ED, $F0, $02, $A0, $31, $8C, $EE, $00, $BD, $5F
-	.byte $06, $8D, $EF, $00, $B5, $A3, $38, $E9, $08, $85, $A2, $B5, $88, $E9, $00, $85
-	.byte $87, $A9, $20, $9D, $08, $05, $60
+loc_41_BB07:
+	LDA $0508,X
+	BNE loc_41_BB3D
+	LDA $7F,X
+	BNE loc_41_BB3D
+	INC $7F,X
+	INC Objects_Frame,X
+	LDA #$FF
+	STA $0544
+	LDY #$33
+	LDA $ED
+	BEQ loc_41_BB22
+	LDY #$31
+loc_41_BB22:
+	STY a:$00EE
+	LDA $065F,X
+	STA a:$00EF
+	LDA Objects_Y,X
+	SEC
+	SBC #$08
+	STA Player_Y
+	LDA Objects_YHi,X
+	SBC #$00
+	STA Player_YHi
+	LDA #$20
+	STA $0508,X
+loc_41_BB3D:
+	RTS
 Obj_F2_Init:
 	LDA #$0A
 	STA $7C23,X

@@ -78,11 +78,42 @@ ObjGroup2_Main:
 	.word Obj_46_Main
 	.word Obj_47_Main
 ObjGroup2_AttrWords:
-	.byte $28, $AA, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $CB, $DB, $6D, $D5
-	.byte $28, $AA, $6D, $D5, $6D, $D5, $CB, $DB, $CB, $DB, $6D, $D5, $6D, $D5, $CB, $DB
-	.byte $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $CB, $DB, $6D, $D5, $CB, $DB
-	.byte $6D, $D5, $CB, $DB, $6D, $D5, $2B, $B7, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5
-	.byte $6D, $D5, $CB, $DB, $CB, $DB, $6D, $D5
+	.word loc_02_AA28
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word sub_00_DBCB
+	.word Object_DoNothing
+	.word loc_02_AA28
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word sub_00_DBCB
+	.word sub_00_DBCB
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word sub_00_DBCB
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word sub_00_DBCB
+	.word Object_DoNothing
+	.word sub_00_DBCB
+	.word Object_DoNothing
+	.word sub_00_DBCB
+	.word Object_DoNothing
+	.word loc_02_B72B
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word sub_00_DBCB
+	.word sub_00_DBCB
+	.word Object_DoNothing
 ObjGroup2_Attr1:
 	.byte $51, $00, $53, $53, $53, $12, $16, $16, $51, $25, $32, $11, $01, $25, $11, $12
 	.byte $16, $16, $53, $53, $53, $12, $52, $11, $53, $12, $53, $12, $51, $11, $16, $11
@@ -1147,7 +1178,12 @@ loc_02_AA1B:
 	JSR sub_00_DEBD
 	JSR sub_00_DE96
 	JMP sub_00_DA2A
-	.byte $A5, $0B, $4A, $90, $25, $A5, $CF, $30, $21
+loc_02_AA28:
+	LDA Temp_0B
+	LSR A
+	BCC loc_02_AA52
+	LDA Player_YVel
+	BMI loc_02_AA52
 sub_02_AA31:
 	LDA Objects_Y,X
 	SEC
@@ -1911,7 +1947,7 @@ loc_02_AFC8:
 	BCC loc_02_B03C
 	LDA $0541
 	BNE loc_02_B03C
-	JSR sub_00_DBB7
+	JSR Object_RunAttrRoutine
 loc_02_B03C:
 	PLA
 	STA Objects_ID,X
@@ -2654,12 +2690,27 @@ loc_02_B710:
 	STA Objects_XHi,X
 	JSR sub_00_D986
 	JMP sub_00_D722
-	.byte $B5, $9A, $D0, $22, $A5, $0B, $4A, $90, $1E, $A9, $09, $95, $9A, $A9, $00, $95
-	.byte $BE, $A9, $C0, $85, $CF, $AD, $F3, $04, $09, $01, $8D, $F3, $04, $AD, $D4, $05
+loc_02_B72B:
+	LDA $9A,X
+	BNE loc_02_B751
+	LDA Temp_0B
+	LSR A
+	BCC loc_02_B752
+	LDA #$09
+	STA $9A,X
+	LDA #$00
+	STA Objects_XVel,X
+	LDA #$C0
+	STA Player_YVel
+	LDA $04F3
+	ORA #$01
+	STA $04F3
+	LDA $05D4
 	JSR sub_00_C464
 	INC $05D4
 loc_02_B751:
 	RTS
+loc_02_B752:
 	JMP sub_00_DBCB
 sub_02_B755:
 	TXA

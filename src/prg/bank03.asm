@@ -78,11 +78,42 @@ ObjGroup3_Main:
 	.word Obj_61_Main
 	.word Obj_6B_Main
 ObjGroup3_AttrWords:
-	.byte $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5
-	.byte $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5
-	.byte $6D, $D5, $6D, $D5, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
-	.byte $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5, $6D, $D5
-	.byte $70, $08, $71, $08, $6D, $D5, $6D, $D5
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word Object_DoNothing
+	.word $0870
+	.word $0871
+	.word Object_DoNothing
+	.word Object_DoNothing
 ObjGroup3_Attr1:
 	.byte $11, $12, $11, $37, $37, $00, $17, $11, $13, $11, $13, $11, $13, $13, $21, $21
 	.byte $11, $11, $56, $56, $56, $56, $56, $56, $16, $13, $13, $25, $11, $30, $30, $26

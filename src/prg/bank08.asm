@@ -859,9 +859,9 @@ loc_08_A741:
 loc_08_A74E:
 	ASL A
 	TAY
-	LDA dat_08_A780,Y
+	LDA Player_MoveByMode,Y
 	STA Temp_00
-	LDA dat_08_A781,Y
+	LDA Player_MoveByMode+1,Y
 	STA Temp_01
 	LDA #$00
 	STA $04BF
@@ -880,22 +880,21 @@ loc_08_A74E:
 	JSR FarCall_MapC000
 loc_08_A77D:
 	JMP (Temp_00)
-dat_08_A780:
-dat_08_A781 = * + 1
+Player_MoveByMode:
 	.word loc_08_A79C
 	.word loc_08_A7EE
 	.word loc_08_A7FA
-	.word dat_08_A81D
-	.word dat_08_A82C
-	.word dat_08_A8FC
+	.word loc_08_A81D
+	.word loc_08_A82C
+	.word loc_08_A8FC
 	.word loc_08_A7FA
 	.word loc_08_A7E2
 	.word loc_08_A7E2
-	.word dat_08_A809
+	.word loc_08_A809
 	.word loc_08_A7E2
-	.word dat_08_A84A
-	.word dat_08_A908
-	.word dat_08_A809
+	.word loc_08_A84A
+	.word loc_08_A908
+	.word loc_08_A809
 loc_08_A79C:
 	JSR sub_08_A91F
 	JSR sub_08_AA1A
@@ -956,45 +955,154 @@ loc_08_A7FA:
 	JSR sub_08_AD74
 	JSR sub_08_ADE9
 	JMP sub_08_AC12
-dat_08_A809:
-	.byte $AD, $6D, $05, $D0, $D4
+loc_08_A809:
+	LDA $056D
+	BNE loc_08_A7E2
 	JSR sub_08_A9DD
 	JSR sub_08_AB50
 	JSR sub_08_ABB8
 	JSR sub_08_ADE9
 	JMP sub_08_AC12
-dat_08_A81D:
+loc_08_A81D:
 	JSR sub_08_A91F
 	JSR sub_08_AA1A
 	JSR sub_08_ACF3
 	JSR sub_08_AD9A
 	JMP sub_08_AC12
-dat_08_A82C:
+loc_08_A82C:
 	JSR sub_08_A91F
 	JSR sub_08_AA1A
 	JSR sub_08_AD74
 	JSR sub_08_ADE9
 	JMP sub_08_AC12
-	.byte $07, $07, $24, $12, $21, $02, $02, $02, $01, $00, $01, $02, $02, $10, $F0
-dat_08_A84A:
-	.byte $AD, $47, $05, $F0, $06, $A9, $84, $85, $17, $D0, $07, $AD, $6D, $05, $D0, $88
-	.byte $A2, $FF, $A5, $17, $29, $0C, $F0, $26, $85, $D8, $4A, $4A, $4A, $AA, $BD, $48
-	.byte $A8, $10, $07, $AC, $37, $05, $10, $02, $A9, $00, $A4, $17, $10, $01, $0A, $C9
-	.byte $E1, $90, $06, $A4, $D8, $D0, $02, $A9, $E0, $85, $CF, $4C, $95, $A8, $A4, $CF
-	.byte $F0, $09, $C8, $A5, $CF, $30, $02, $88, $88, $84, $CF, $A5, $17, $29, $03, $F0
-	.byte $10, $4A, $A8, $B9, $48, $A8, $A4, $17, $10, $01, $0A, $85, $BD, $A2, $02, $D0
-	.byte $18, $A4, $BD, $F0, $0C, $C8, $A5, $BD, $30, $02, $88, $88, $84, $BD, $4C, $C3
-	.byte $A8, $A5, $D8, $D0, $04, $A9, $15, $D0, $36, $8A, $30, $29, $A5, $15, $4A, $4A
-	.byte $A0, $00, $24, $17, $30, $02, $4A, $C8, $29, $07, $A8, $D0, $0F, $A5, $15, $39
-	.byte $3B, $A8, $D0, $08, $AD, $F1, $04, $09, $04, $8D, $F1, $04, $BD, $3D, $A8, $18
-	.byte $79, $40, $A8, $D0, $0A, $A0, $1F, $A5, $15, $29, $08, $F0, $01, $C8, $98, $85
-	.byte $EE, $60
-dat_08_A8FC:
+dat_08_A83B:
+	.byte $07, $07
+dat_08_A83D:
+	.byte $24, $12, $21
+dat_08_A840:
+	.byte $02, $02, $02, $01, $00, $01, $02, $02
+dat_08_A848:
+	.byte $10, $F0
+loc_08_A84A:
+	LDA $0547
+	BEQ loc_08_A855
+	LDA #$84
+	STA Pad_HeldNow
+	BNE loc_08_A85C
+loc_08_A855:
+	LDA $056D
+	BNE loc_08_A7E2
+	LDX #$FF
+loc_08_A85C:
+	LDA Pad_HeldNow
+	AND #$0C
+	BEQ loc_08_A888
+	STA $D8
+	LSR A
+	LSR A
+	LSR A
+	TAX
+	LDA dat_08_A848,X
+	BPL loc_08_A874
+	LDY $0537
+	BPL loc_08_A874
+	LDA #$00
+loc_08_A874:
+	LDY Pad_HeldNow
+	BPL loc_08_A879
+	ASL A
+loc_08_A879:
+	CMP #$E1
+	BCC loc_08_A883
+	LDY $D8
+	BNE loc_08_A883
+	LDA #$E0
+loc_08_A883:
+	STA Player_YVel
+	JMP loc_08_A895
+loc_08_A888:
+	LDY Player_YVel
+	BEQ loc_08_A895
+	INY
+	LDA Player_YVel
+	BMI loc_08_A893
+	DEY
+	DEY
+loc_08_A893:
+	STY Player_YVel
+loc_08_A895:
+	LDA Pad_HeldNow
+	AND #$03
+	BEQ loc_08_A8AB
+	LSR A
+	TAY
+	LDA dat_08_A848,Y
+	LDY Pad_HeldNow
+	BPL loc_08_A8A5
+	ASL A
+loc_08_A8A5:
+	STA Player_XVel
+	LDX #$02
+	BNE loc_08_A8C3
+loc_08_A8AB:
+	LDY Player_XVel
+	BEQ loc_08_A8BB
+	INY
+	LDA Player_XVel
+	BMI loc_08_A8B6
+	DEY
+	DEY
+loc_08_A8B6:
+	STY Player_XVel
+	JMP loc_08_A8C3
+loc_08_A8BB:
+	LDA $D8
+	BNE loc_08_A8C3
+	LDA #$15
+	BNE loc_08_A8F9
+loc_08_A8C3:
+	TXA
+	BMI loc_08_A8EF
+	LDA Frame_Counter
+	LSR A
+	LSR A
+	LDY #$00
+	BIT Pad_HeldNow
+	BMI loc_08_A8D2
+	LSR A
+	INY
+loc_08_A8D2:
+	AND #$07
+	TAY
+	BNE loc_08_A8E6
+	LDA Frame_Counter
+	AND dat_08_A83B,Y
+	BNE loc_08_A8E6
+	LDA $04F1
+	ORA #$04
+	STA $04F1
+loc_08_A8E6:
+	LDA dat_08_A83D,X
+	CLC
+	ADC dat_08_A840,Y
+	BNE loc_08_A8F9
+loc_08_A8EF:
+	LDY #$1F
+	LDA Frame_Counter
+	AND #$08
+	BEQ loc_08_A8F8
+	INY
+loc_08_A8F8:
+	TYA
+loc_08_A8F9:
+	STA $EE
+	RTS
+loc_08_A8FC:
 	JSR sub_08_A91F
 	JSR sub_08_AA1A
 	JSR sub_08_ACF3
 	JMP sub_08_AC12
-dat_08_A908:
+loc_08_A908:
 	JSR sub_08_A9DD
 	JSR sub_08_AB50
 	JSR sub_08_ABB8

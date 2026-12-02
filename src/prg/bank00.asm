@@ -3234,7 +3234,7 @@ loc_00_DB23:
 loc_00_DB25:
 	LDA Temp_0F
 	BNE loc_00_DB2C
-	JSR sub_00_DBB7
+	JSR Object_RunAttrRoutine
 loc_00_DB2C:
 	SEC
 	RTS
@@ -3315,7 +3315,7 @@ loc_00_DBB4:
 	CMP Temp_0A
 loc_00_DBB6:
 	RTS
-sub_00_DBB7:
+Object_RunAttrRoutine:
 	LDX $CD
 	LDA Object_GroupIndex
 	ASL A
