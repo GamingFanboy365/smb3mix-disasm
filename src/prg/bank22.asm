@@ -354,11 +354,48 @@ sub_22_C67F:
 	ADC #$00
 	STA TileMem_Ptr+1
 	RTS
-	.byte $A5, $05, $85, $64, $AC, $00, $07, $C8, $98, $29, $0F, $D0, $31, $A0, $00, $A5
-	.byte $0E, $29, $10, $F0, $01, $C8, $84, $09, $A5, $63, $18, $69, $B0, $85, $63, $A5
-	.byte $64, $65, $09, $85, $64, $85, $05, $A5, $0F, $29, $F0, $4A, $4A, $4A, $A8, $C8
-	.byte $C8, $B9, $01, $80, $85, $04, $E6, $04, $AD, $00, $07, $29, $F0, $A8, $8C, $00
-	.byte $07, $60, $AD, $34, $04
+; No caller found.
+sub_22_C68B:
+	LDA Temp_05
+	STA TileMem_Ptr+1
+	LDY TileMem_Offset
+	INY
+	TYA
+	AND #$0F
+	BNE loc_22_C6C9
+	LDY #$00
+	LDA Temp_0E
+	AND #$10
+	BEQ loc_22_C6A1
+	INY
+loc_22_C6A1:
+	STY Temp_09
+	LDA TileMem_Ptr
+	CLC
+	ADC #$B0
+	STA TileMem_Ptr
+	LDA TileMem_Ptr+1
+	ADC Temp_09
+	STA TileMem_Ptr+1
+	STA Temp_05
+	LDA Temp_0F
+	AND #$F0
+	LSR A
+	LSR A
+	LSR A
+	TAY
+	INY
+	INY
+	LDA dat_62_8001,Y
+	STA Temp_04
+	INC Temp_04
+	LDA TileMem_Offset
+	AND #$F0
+	TAY
+loc_22_C6C9:
+	STY TileMem_Offset
+	RTS
+	.byte $AD, $34, $04
 	JSR JumpTable_Dispatch
 dat_22_C6D3:
 	.word loc_22_C6DB

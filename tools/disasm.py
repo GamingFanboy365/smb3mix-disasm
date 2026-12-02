@@ -1280,7 +1280,7 @@ def progress(t, cfg, prg, writer):
             while j < BANK_SIZE and data[j] == 0xFF and not known[j] and \
                     (j == i or t.base[b] + j not in labels):
                 j += 1
-            if j - i >= 32 and t.base[b] + i not in labels:
+            if (j - i >= 32 or j == BANK_SIZE) and t.base[b] + i not in labels:
                 for k in range(i, j):
                     known[k] = 1
                 free += j - i
@@ -1524,6 +1524,24 @@ def apply_music(t, cfg, prg):
                 cfg.data.append((28, slot, slot + 1, 'word'))
                 cfg.names.setdefault((28, hdr), f'{prefix}_{seg:03d}')
                 t.add_data_label(28, hdr)
+                cfg.data.append((28, hdr, hdr + 6, 'music header'))
+        # further slots no song reaches, while they still point at what
+        # looks like a header (data pointer into $C000-$DFFF)
+        seg = max(seg_bank) + 1
+        while True:
+            slot = table + 2 * seg
+            if slot + 1 >= 0xC000 or slot in t.items[28] or (seg > 0 and slot in t.labels[28]):
+                break
+            hdr = rd(slot) | rd(slot + 1) << 8
+            if not (t.in_bank(28, hdr) and t.in_bank(28, hdr + 6) and 0xC0 <= rd(hdr + 2) < 0xE0
+                    and hdr not in t.items[28]):
+                break
+            t.items[28][slot] = ('word', 28, hdr, 0)
+            cfg.data.append((28, slot, slot + 1, 'word'))
+            cfg.names.setdefault((28, hdr), f'{prefix}_{seg:03d}')
+            t.add_data_label(28, hdr)
+            cfg.data.append((28, hdr, hdr + 6, 'music header'))
+            seg += 1
         for seg, mb in sorted(seg_bank.items()):
             slot = table + 2 * seg
             hdr = rd(slot) | rd(slot + 1) << 8

@@ -2029,8 +2029,21 @@ sub_62_9457:
 	ADC $0454
 	STA $0454
 	RTS
-	.byte $AD, $53, $04, $29, $01, $8D, $55, $04, $AD, $53, $04, $29, $20, $D0, $06, $0E
-	.byte $55, $04, $4C, $9C, $94, $38, $2E, $55, $04, $60
+; No caller found.
+sub_62_9483:
+	LDA $0453
+	AND #$01
+	STA $0455
+	LDA $0453
+	AND #$20
+	BNE loc_62_9498
+	ASL $0455
+	JMP loc_62_949C
+loc_62_9498:
+	SEC
+	ROL $0455
+loc_62_949C:
+	RTS
 sub_62_949D:
 	ASL A
 	ADC #$00
