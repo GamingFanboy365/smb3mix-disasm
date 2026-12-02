@@ -174,7 +174,7 @@ loc_12_A4D8:
 	LDA World_Current
 	TAY
 	LDA dat_12_A41D,Y
-	STA $0738
+	STA Level_PaletteIndex
 	LDA dat_12_A427,Y
 	STA $0739
 	LDA dat_62_8000

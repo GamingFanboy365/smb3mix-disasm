@@ -418,7 +418,7 @@ loc_62_86AE:
 	LDA #$1B
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_27_B810
+	JSR LoadLevelPalettes
 	LDA #$1A
 	STA Page_A000
 	JSR MapPage_A000
@@ -847,7 +847,7 @@ loc_62_8A21:
 	LDA #$1B
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_27_B810
+	JSR LoadLevelPalettes
 	LDA #$1A
 	STA Page_A000
 	JSR MapPage_A000
@@ -906,7 +906,7 @@ loc_62_8AC9:
 	LDA #$1B
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_27_B810
+	JSR LoadLevelPalettes
 	LDA #$1A
 	STA Page_A000
 	JSR MapPage_A000
@@ -1005,7 +1005,7 @@ loc_62_8BDC:
 	LDA #$1B
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_27_B810
+	JSR LoadLevelPalettes
 	LDA Level_Tileset
 	CMP #$13
 	BNE loc_62_8BFE
@@ -1131,7 +1131,7 @@ loc_62_8CE3:
 	CMP #$01
 	BNE loc_62_8D1E
 	LDA #$01
-	STA $0738
+	STA Level_PaletteIndex
 	LDA #$09
 	STA $0739
 	LDY #$10
@@ -1140,7 +1140,7 @@ loc_62_8D1E:
 	CMP #$02
 	BNE loc_62_8D2E
 	LDA #$02
-	STA $0738
+	STA Level_PaletteIndex
 	LDA #$0A
 	STA $0739
 	LDY #$11
@@ -1248,7 +1248,7 @@ loc_62_8DEF:
 	LDA #$1B
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_27_B810
+	JSR LoadLevelPalettes
 	LDA #$1A
 	STA Page_A000
 	JSR MapPage_A000
@@ -1407,7 +1407,7 @@ loc_62_8F2A:
 	LDA #$1B
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_27_B810
+	JSR LoadLevelPalettes
 	LDA #$1A
 	STA Page_A000
 	JSR MapPage_A000
@@ -1644,7 +1644,7 @@ loc_62_9189:
 	LDA #$1B
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_27_B810
+	JSR LoadLevelPalettes
 	LDA #$1A
 	STA Page_A000
 	JSR MapPage_A000
@@ -1768,7 +1768,7 @@ loc_62_9281:
 	LDA #$1B
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_27_B810
+	JSR LoadLevelPalettes
 	LDA #$00
 	STA $7955
 	LDA #$1A
@@ -2142,7 +2142,7 @@ loc_62_9697:
 	INY
 	LDA (Level_LayoutPtr),Y
 	AND #$07
-	STA $0738
+	STA Level_PaletteIndex
 	LDA (Level_LayoutPtr),Y
 	AND #$18
 	LSR A

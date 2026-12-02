@@ -21,15 +21,15 @@ real name, which is what a port needs. The numbers below are measured by the
 tracer each time the source is regenerated (`tools/build.py --regen`).
 
 <!-- progress:start (written by tools/disasm.py; do not edit by hand) -->
-**Overall: 64.1%** (70% weight on mapped bytes, 30% on named labels)
+**Overall: 64.6%** (70% weight on mapped bytes, 30% on named labels)
 
 | Measure | Done | Of | % |
 |---|---:|---:|---:|
-| PRG bytes mapped (code, typed data, free space) | 455,945 | 524,288 | 87.0% |
+| PRG bytes mapped (code, typed data, free space) | 459,265 | 524,288 | 87.6% |
 | ...of which traced code | 126,813 | | |
 | ...of which free space ($FF fill) | 196,751 | | |
-| Labels with real names | 1,055 | 9,769 | 10.8% |
-| RAM addresses named | 24 | | |
+| Labels with real names | 1,074 | 9,786 | 11.0% |
+| RAM addresses named | 25 | | |
 
 Mapped bytes by bank:
 
@@ -38,7 +38,7 @@ Mapped bytes by bank:
 | 00: 84% | 01: 77% | 02: 69% | 03: 79% | 04: 86% | 05: 81% | 06: 83% | 07: 97% |
 | 08: 88% | 09: 84% | 10: 60% | 11: 80% | 12: 82% | 13: 63% | 14: 69% | 15: 94% |
 | 16: 86% | 17: 76% | 18: 86% | 19: 90% | 20: 86% | 21: 82% | 22: 67% | 23: 81% |
-| 24: 76% | 25: 99% | 26: 82% | 27: 32% | 28: 78% | 29: 77% | 30: 83% | 31: 100% |
+| 24: 76% | 25: 99% | 26: 82% | 27: 73% | 28: 78% | 29: 77% | 30: 83% | 31: 100% |
 | 32: 100% | 33: 100% | 34: 100% | 35: 100% | 36: 100% | 37: 100% | 38: 100% | 39: 95% |
 | 40: 41% | 41: 79% | 42: 87% | 43: 94% | 44: 90% | 45: 49% | 46: 100% | 47: 100% |
 | 48: 100% | 49: 100% | 50: 100% | 51: 100% | 52: 100% | 53: 100% | 54: 100% | 55: 100% |
