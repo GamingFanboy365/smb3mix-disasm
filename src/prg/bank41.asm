@@ -1629,7 +1629,7 @@ loc_41_B407:
 	STA $01
 	LDA #$33
 	BNE loc_41_B418
-	LDA #$14
+	.byte $A9, $14
 loc_41_B418:
 	JSR sub_41_B372
 	LDA $91,X

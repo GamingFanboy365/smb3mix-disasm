@@ -518,7 +518,7 @@ loc_29_C6EE:
 loc_29_C706:
 	AND #$01
 	PHP
-	LDA $A023,X
+	LDA dat_08_A023,X
 	STA $EE
 	JSR sub_29_C36D
 	LDY $0726
@@ -920,7 +920,7 @@ loc_29_C9E4:
 	PHA
 	LDA #$00
 	STA $0567
-	JSR $BF0A
+	JSR sub_08_BF0A
 	PLA
 	STA $0567
 	JSR sub_29_CDF1
@@ -1458,8 +1458,8 @@ loc_29_CDFD:
 	TAY
 	LDA dat_29_C9A9,Y
 	STA $CF
-	JSR $BF0A
-	JSR $BE73
+	JSR sub_08_BF0A
+	JSR sub_08_BE73
 	JMP sub_29_C36D
 sub_29_CE0E:
 	LDA #$00

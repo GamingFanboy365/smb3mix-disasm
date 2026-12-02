@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """cdl2info.py - turn nesemu.py's code/data log into info/cdl.txt.
 
-    cdl2info.py PREFIX info/cdl.txt [--base info/disasm.cfg]
+    cdl2info.py PREFIX [PREFIX...] info/cdl.txt [--base info/disasm.cfg]
+
+Several logs (one per run) are merged.
 
 info/cdl.txt holds only addresses (no game data), so it can be committed:
   window BANK ADDR...          windows the bank's code ran from
   entry BANK ADDR              a jump/call/branch/interrupt target that ran
   xref BANK INSN TARGETBANK    the instruction at INSN reached into TARGETBANK
+  code BANK START END          a run of bytes that ran as code
   read BANK START END          a run of bytes read as data (not as code)
 It also reports banks whose code ran from a window other than the one
 info/disasm.cfg gives them.
@@ -23,19 +26,22 @@ F_OP, F_ARG, F_READ, F_ENTRY = 1, 2, 4, 8
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('prefix')
+    ap.add_argument('prefix', nargs='+')
     ap.add_argument('out')
     ap.add_argument('--base', default=None)
     args = ap.parse_args()
-    cdl = open(args.prefix + '.bin', 'rb').read()
+    cdl = None
     windows = collections.defaultdict(set)
     xrefs = []
-    for line in open(args.prefix + '.txt'):
-        w = line.split()
-        if w and w[0] == 'window':
-            windows[int(w[1])] |= {int(x, 16) for x in w[2:]}
-        elif w and w[0] == 'xref':
-            xrefs.append((int(w[1]), int(w[2], 16), int(w[3])))
+    for prefix in args.prefix:
+        data = open(prefix + '.bin', 'rb').read()
+        cdl = bytearray(data) if cdl is None else bytearray(a | b for a, b in zip(cdl, data))
+        for line in open(prefix + '.txt'):
+            w = line.split()
+            if w and w[0] == 'window':
+                windows[int(w[1])] |= {int(x, 16) for x in w[2:]}
+            elif w and w[0] == 'xref':
+                xrefs.append((int(w[1]), int(w[2], 16), int(w[3])))
     base = {}
     if args.base:
         import disasm
@@ -59,6 +65,20 @@ def main():
             c = cdl[b * 0x2000 + o]
             if c & F_ENTRY and c & F_OP:
                 out.append(f'entry {b} {win + o:04X}')
+    for b in range(nbanks):
+        if b not in windows:
+            continue
+        win = min(windows[b])
+        o = 0
+        while o < 0x2000:
+            if cdl[b * 0x2000 + o] & (F_OP | F_ARG):
+                e = o
+                while e + 1 < 0x2000 and cdl[b * 0x2000 + e + 1] & (F_OP | F_ARG):
+                    e += 1
+                out.append(f'code {b} {win + o:04X} {win + e:04X}')
+                o = e + 1
+            else:
+                o += 1
     for b, a, tb in sorted(set(xrefs)):
         out.append(f'xref {b} {a:04X} {tb}')
     for b in range(nbanks):

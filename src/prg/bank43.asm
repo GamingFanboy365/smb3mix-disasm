@@ -874,16 +874,15 @@ loc_43_A741:
 	STA $0201,Y
 	STA $0205,Y
 	JSR sub_43_A6C5
-loc_43_A74C:
 	LDA #$03
 	STA $0202,Y
 	EOR #$40
 	STA $0206,Y
 	BNE loc_43_A71E
 dat_43_A758:
-	ORA ($FF,X)
+	.byte $01, $FF
 dat_43_A75A:
-	BPL loc_43_A74C
+	.byte $10, $F0
 dat_43_A75C:
 	.byte $00, $04, $08, $0C, $10, $14, $18, $1C, $20, $24
 loc_43_A766:

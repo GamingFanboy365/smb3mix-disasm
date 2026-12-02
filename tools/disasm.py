@@ -87,6 +87,7 @@ class Config:
         self.xref = collections.defaultdict(set)   # (bank, insn) -> banks (code/data log)
         self.cdl_entries = []
         self.cdl_windows = {}
+        self.cdl_code = []
         self.load(path)
 
     def load_cdl(self, path):
@@ -100,6 +101,8 @@ class Config:
                 self.xref[(int(w[1]), int(w[2], 16))].add(int(w[3]))
             elif w[0] == 'window':
                 self.cdl_windows[int(w[1])] = [int(x, 16) for x in w[2:]]
+            elif w[0] == 'code':
+                self.cdl_code.append((int(w[1]), int(w[2], 16), int(w[3], 16)))
 
     @staticmethod
     def num(s):
@@ -237,7 +240,10 @@ class Tracer:
         if key in self.done_entries or key in self.pending:
             return
         self.pending.add(key)
-        self.queue.append((bank, addr, dict(state or {})))
+        # Only bank mapping carries into a jump target: other paths may reach
+        # it with different registers and flags.
+        st = {k: v for k, v in (state or {}).items() if not isinstance(k, str)}
+        self.queue.append((bank, addr, st))
 
     def add_data_label(self, bank, addr, via=None):
         if bank is None or not self.in_bank(bank, addr):
@@ -418,7 +424,19 @@ class Tracer:
                 target = (nxt + (val - 256 if val > 127 else val)) & 0xFFFF
                 tb = self.resolve_at(addr, target, bank, state)
                 self.operand_target[(bank, addr)] = (tb, target)
-                self.add_entry(tb, target, state, 'branch', via)
+                known = self.branch_known(state, mnem)
+                flag, taken_if = self.BRANCH_FLAGS[mnem]
+                taken_state = dict(state)
+                taken_state[flag] = taken_if
+                self.add_entry(tb, target, taken_state, 'branch', via)
+                if known is True:
+                    return                # always taken: nothing falls through
+                state[flag] = not taken_if    # falling through: the flag is known
+                if known is None:
+                    # The code after the branch may also be reached from
+                    # elsewhere: register values end with this basic block.
+                    for r in 'AXY':
+                        state[r] = None
             elif mnem in ('JSR', 'JMP') and mode == 'abs':
                 tb = self.resolve_at(addr, val, bank, state)
                 self.operand_target[(bank, addr)] = (tb, val)
@@ -470,11 +488,48 @@ class Tracer:
         self.overlaps.add((bank, addr))
 
     # -- simple constant tracking -------------------------------------------
+    NO_FLAGS = {'STA', 'STX', 'STY', 'JMP', 'PHA', 'PHP', 'TXS', 'NOP', 'BPL', 'BMI', 'BVC',
+                'BVS', 'BCC', 'BCS', 'BNE', 'BEQ'}
+
     def step_state(self, st, mnem, mode, val):
+        # Flags whose value is known, for branches that always go one way.
+        if mnem in ('CLC', 'SEC'):
+            st['flag_C'] = mnem == 'SEC'
+        elif mnem == 'CLV':
+            st['flag_V'] = False
+        elif mnem in ('CLI', 'SEI', 'CLD', 'SED'):
+            pass
+        elif mnem not in self.NO_FLAGS:
+            for f in ('flag_Z', 'flag_N', 'flag_C', 'flag_V'):
+                st.pop(f, None)
+        known_a = st.get('A')
+        self._step_regs(st, mnem, mode, val)
+        if mnem in ('EOR', 'AND', 'ORA') and mode == 'imm' and known_a is not None:
+            st['A'] = {'EOR': known_a ^ val, 'AND': known_a & val, 'ORA': known_a | val}[mnem]
+        # (not INX/DEX/INY/DEY: those count loops)
+        result = {'LDA': 'A', 'LDX': 'X', 'LDY': 'Y', 'TAX': 'X', 'TAY': 'Y', 'TXA': 'A',
+                  'TYA': 'A', 'EOR': 'A', 'AND': 'A', 'ORA': 'A'}.get(mnem)
+        if result and st.get(result) is not None and mnem not in self.NO_FLAGS:
+            st['flag_Z'] = st[result] == 0
+            st['flag_N'] = st[result] >= 0x80
+
+    BRANCH_FLAGS = {'BNE': ('flag_Z', False), 'BEQ': ('flag_Z', True),
+                    'BPL': ('flag_N', False), 'BMI': ('flag_N', True),
+                    'BCC': ('flag_C', False), 'BCS': ('flag_C', True),
+                    'BVC': ('flag_V', False), 'BVS': ('flag_V', True)}
+
+    def branch_known(self, st, mnem):
+        """True if the branch is always taken, False if never, None if unknown."""
+        flag, taken_if = self.BRANCH_FLAGS[mnem]
+        v = st.get(flag)
+        return None if v is None else (v == taken_if)
+
+    def _step_regs(self, st, mnem, mode, val):
         regs = {'LDA': 'A', 'LDX': 'X', 'LDY': 'Y'}
         if mnem in regs:
-            st[regs[mnem]] = val if mode == 'imm' else (
-                st.get(('mem', val)) if mode in ('zp', 'abs') else None)
+            # Only immediates count: memory can change behind the code's back
+            # (an interrupt handler, or a wait loop polling a variable).
+            st[regs[mnem]] = val if mode == 'imm' else None
         elif mnem in ('STA', 'STX', 'STY') and mode in ('zp', 'abs'):
             r = st.get(mnem[2])
             st[('mem', val)] = r
@@ -485,9 +540,7 @@ class Tracer:
         elif mnem in ('TXA', 'TYA'):
             st['A'] = st.get(mnem[1])
         elif mnem in ('INX', 'DEX', 'INY', 'DEY'):
-            r = mnem[2]
-            if st.get(r) is not None:
-                st[r] = (st[r] + (1 if mnem[0] == 'I' else -1)) & 0xFF
+            st[mnem[2]] = None            # loop counters: don't follow
         elif mnem in ('ADC', 'SBC', 'AND', 'ORA', 'EOR', 'ASL', 'LSR', 'ROL', 'ROR', 'PLA', 'TSX'):
             if mode in ('acc', 'imp', 'imm', 'zp', 'zpx', 'abs', 'abx', 'aby', 'izx', 'izy', 'zpy'):
                 if mnem == 'TSX':
@@ -1021,7 +1074,14 @@ def main():
                 ff = prg[b * BANK_SIZE:(b + 1) * BANK_SIZE].count(0xFF)
                 tot_code += code
                 f.write(f'bank {b:2d} @{t.base[b]:04X}: code {code:5d} bytes  labels {len(t.labels.get(b, {})):4d}\n')
-            f.write(f'total code bytes {tot_code}\n\nconflicts:\n')
+            f.write(f'total code bytes {tot_code}\n\n')
+            f.write('code that ran in the emulator but is not traced:\n')
+            for b, start, end in cfg.cdl_code:
+                miss = [a for a in range(start, end + 1)
+                        if t.in_bank(b, a) and t.cls[b][a - t.base[b]] not in (CODE, CODECONT)]
+                if miss:
+                    f.write(f'  bank {b} {start:04X}-{end:04X}: {len(miss)} bytes, first {miss[0]:04X}\n')
+            f.write('\nconflicts:\n')
             for c in t.conflicts:
                 f.write(f'  bank {c[0]} {c[1]:04X}: {c[2]}\n')
             f.write('\nunresolved cross-window references (from bank, target): count\n')

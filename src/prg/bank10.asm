@@ -206,7 +206,7 @@ loc_10_C4C9:
 loc_10_C4D2:
 	LDA $8B
 	BEQ loc_10_C4D9
-	JMP $A35E
+	JMP loc_11_A35E
 loc_10_C4D9:
 	LDA $0710
 	BNE loc_10_C502
@@ -2167,7 +2167,7 @@ loc_10_D7E3:
 	LDA $7D4E,Y
 	AND #$10
 	BEQ loc_10_D7F8
-	LDA dat_12_B65D,X
+	LDA $B65D,X
 	AND #$0F
 	CMP $09
 	BCC loc_10_D7F8

@@ -230,8 +230,23 @@ loc_14_C67A:
 	DEC $02
 	BPL loc_14_C66C
 	RTS
-	.byte $AD, $06, $07, $48, $38, $E9, $C0, $29, $F0, $4A, $4A, $4A, $AA, $68, $29, $0F
-	.byte $85, $02, $A5, $63, $85, $00, $A5, $64, $85, $01
+loc_14_C698:
+	LDA $0706
+	PHA
+	SEC
+	SBC #$C0
+	AND #$F0
+	LSR A
+	LSR A
+	LSR A
+	TAX
+	PLA
+	AND #$0F
+	STA $02
+	LDA $63
+	STA $00
+	LDA $64
+	STA $01
 loc_14_C6B2:
 	LDY $0700
 	LDA #$BA
@@ -520,9 +535,36 @@ loc_14_C948:
 	STA ($63),Y
 loc_14_C95D:
 	RTS
-	.byte $A2, $02, $D0, $06, $A2, $01, $D0, $02, $A2, $00, $AD, $1E, $00, $C9, $03, $F0
-	.byte $09, $C9, $04, $F0, $05, $BD, $36, $7C, $F0, $04, $A9, $41, $D0, $0C, $8A, $85
-	.byte $00, $AC, $0A, $07, $B9, $60, $83, $18, $65, $00, $AC, $00, $07, $91, $63, $60
+loc_14_C95E:
+	LDX #$02
+	BNE loc_14_C968
+loc_14_C962:
+	LDX #$01
+	BNE loc_14_C968
+loc_14_C966:
+	LDX #$00
+loc_14_C968:
+	LDA a:$001E
+	CMP #$03
+	BEQ loc_14_C978
+	CMP #$04
+	BEQ loc_14_C978
+	LDA $7C36,X
+	BEQ loc_14_C97C
+loc_14_C978:
+	LDA #$41
+	BNE loc_14_C988
+loc_14_C97C:
+	TXA
+	STA $00
+	LDY $070A
+	LDA dat_62_8360,Y
+	CLC
+	ADC $00
+loc_14_C988:
+	LDY $0700
+	STA ($63),Y
+	RTS
 loc_14_C98E:
 	LDA $7957
 	BEQ loc_14_C999
