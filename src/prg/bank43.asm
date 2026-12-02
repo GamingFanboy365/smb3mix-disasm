@@ -1783,7 +1783,7 @@ loc_43_ADFF:
 	CLC
 	ADC Temp_01
 	TAY
-	LDA $C20A,Y
+	LDA dat_00_C20A,Y
 	CMP Temp_00
 	BCC loc_43_AE1A
 	DEC $7A03,X
@@ -2207,7 +2207,7 @@ loc_43_B1A8:
 	BNE loc_43_B1D7
 	TYA
 	TAX
-	JSR $CEAF
+	JSR sub_00_CEAF
 	LDX $CD
 	RTS
 loc_43_B1D7:

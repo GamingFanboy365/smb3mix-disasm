@@ -993,7 +993,7 @@ loc_00_CA3F:
 	LDA #$05
 	STA Page_A000
 	JSR MapPage_A000
-	JSR $BA0A
+	JSR sub_05_BA0A
 	JSR sub_05_B6B2
 	DEC $0554
 	BPL loc_00_CA6A
@@ -2013,7 +2013,7 @@ loc_00_D25A:
 	BNE loc_00_D267
 	LDA #$02
 	STA Objects_State,X
-	JMP $A7C3
+	JMP loc_03_A7C3
 loc_00_D267:
 	CMP #$40
 	BCS loc_00_D26E

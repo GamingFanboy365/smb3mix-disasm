@@ -3426,7 +3426,7 @@ loc_05_B9DB:
 	INC Objects_State,X
 loc_05_BA09:
 	RTS
-loc_05_BA0A:
+sub_05_BA0A:
 	LDA $055C
 	BEQ loc_05_BA2E
 	JSR JumpTable_Dispatch
