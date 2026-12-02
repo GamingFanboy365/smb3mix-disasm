@@ -180,7 +180,8 @@ def main():
         end = 0x2000
         while end and d[end - 1] == 0xFF:
             end -= 1
-        spans = [(0xA3FF - 0, 0xA3FF)] + spans + [(0xA000 + end, 0xA000 + end)]
+        # (the last layout's closing $FF is the first byte of that fill)
+        spans = [(0xA3FF, 0xA3FF)] + spans + [(0xA000 + end + 1, 0xA000 + end + 1)]
         for (s0, e0), (s1, e1) in zip(spans, spans[1:]):
             if e0 + 1 >= s1:
                 continue
