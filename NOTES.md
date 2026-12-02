@@ -98,6 +98,18 @@ linked areas; adjacent layouts meet exactly, which checks the method. The
 tracer names and types them all (`Lvl_W1_00_Layout`, `Area_15_A700_Objects`,
 ...) and writes every pointer to them as a label.
 
+## Objects
+
+Objects (enemies, items, platforms...) live in 8 slots of parallel arrays
+after the player's (`Objects_X`, `Objects_ID`, `Objects_State`, ...). Their
+code is grouped by id, 36 ids per bank: $00-$23 bank 1, $24-$47 bank 2,
+$48-$6B bank 3, $6C-$8F bank 4, $90-$B3 bank 5, and $E0-$FF bank 41 (32
+ids). `Object_MapGroupBank` (bank 0) maps an object's bank at $A000 and sets
+`Object_GroupIndex`. Each such bank starts with the group's init routines
+($A000, run when Objects_State is 1) and main routines ($A048, run while it
+is 2), followed by tables of per-object attributes; the routines are named
+`Obj_<id>_Init` / `Obj_<id>_Main`, and `Object_DoNothing` fills unused ids.
+
 ## Music
 
 The sound engine (bank 63, with its tables in bank 28 mapped at $A000) plays

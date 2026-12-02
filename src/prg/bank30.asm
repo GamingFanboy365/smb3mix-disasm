@@ -144,7 +144,7 @@ loc_30_C134:
 loc_30_C153:
 	LDA #$00
 	STA Player_XVel
-	LDY $03CA
+	LDY Object_GroupIndex
 	LDA $A168,Y
 	AND #$20
 	BNE loc_30_C1A2
@@ -362,9 +362,24 @@ loc_30_C2E1:
 	.byte $A0, $01, $AD, $CE, $05, $0D, $CF, $05, $D0, $01, $C8, $0D, $D0, $05, $F0, $1F
 	.byte $98, $AA, $BD, $1A, $C4, $8D, $81, $06, $DE, $CE, $05, $10, $08, $A9, $09, $9D
 	.byte $CE, $05, $CA, $10, $F3, $A6, $CD, $AD, $F2, $04, $09, $10, $8D, $F2, $04, $60
-	.byte $AC, $26, $07, $B9, $1F, $8A, $A8, $A9, $FF, $99, $5C, $79, $60, $20, $12, $C3
-	.byte $A9, $00, $8D, $13, $07, $8D, $DD, $05, $A9, $01, $8D, $14, $00, $AD, $86, $07
-	.byte $D0, $03, $EE, $3A, $07, $60
+sub_30_C312:
+	LDY Player_Current
+	LDA dat_62_8A1F,Y
+	TAY
+	LDA #$FF
+	STA $795C,Y
+	RTS
+	JSR sub_30_C312
+	LDA #$00
+	STA $0713
+	STA $05DD
+	LDA #$01
+	STA a:$0014
+	LDA $0786
+	BNE loc_30_C337
+	INC $073A
+loc_30_C337:
+	RTS
 dat_30_C338:
 dat_30_C339 = * + 1
 	.word loc_30_C36B

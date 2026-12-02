@@ -49,6 +49,7 @@ NMI_Mode                = $0100
 IRQ_Mode                = $0101
 Debug_Unlocked          = $0160
 Sprite_RAM              = $0200
+Object_GroupIndex       = $03CA
 Objects_State           = $0647
 Objects_Frame           = $064F
 Objects_ID              = $0657

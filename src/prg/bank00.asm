@@ -617,7 +617,7 @@ loc_00_C794:
 loc_00_C797:
 	LDA $E5
 	STA $0458,X
-	LDY $03CA
+	LDY Object_GroupIndex
 	LDA $A0FC,Y
 	AND #$F0
 	LSR A
@@ -1042,7 +1042,7 @@ loc_00_CAB0:
 	TAY
 	LDA dat_00_C3FF,Y
 	STA $0585,X
-	JSR sub_00_CB40
+	JSR Object_MapGroupBank
 	JSR sub_00_DCB3
 	LDA Objects_State,X
 	BNE loc_00_CACC
@@ -1102,7 +1102,7 @@ loc_00_CB3A:
 	RTS
 dat_00_CB3B:
 	.byte $00, $24, $48, $6C, $90
-sub_00_CB40:
+Object_MapGroupBank:
 	LDA Objects_State,X
 	BEQ loc_00_CB3A
 	CMP #$08
@@ -1127,7 +1127,7 @@ loc_00_CB64:
 	SEC
 	SBC loc_00_CB3A,Y
 loc_00_CB69:
-	STA $03CA
+	STA Object_GroupIndex
 	STY Page_A000
 	TAY
 	JSR MapPage_A000
@@ -1157,7 +1157,7 @@ loc_00_CBA1:
 	LDA Objects_State,X
 	JSR JumpTable_Dispatch
 dat_00_CBA7:
-	.word loc_00_D56D
+	.word Object_DoNothing
 	.word loc_00_D577
 	.word loc_00_D6D5
 	.word loc_00_CC10
@@ -1203,7 +1203,7 @@ dat_00_CC08:
 dat_00_CC0E:
 	.byte $0A, $F6
 loc_00_CC10:
-	LDY $03CA
+	LDY Object_GroupIndex
 	LDA $A120,Y
 	AND #$10
 	BEQ loc_00_CC27
@@ -1595,7 +1595,7 @@ sub_00_CEFB:
 	LDA $04A5
 	STA Temp_0F
 	LDA Temp_07
-	JSR $B826
+	JSR sub_08_B826
 	LDX $CD
 	PLA
 	STA Page_A000
@@ -2094,7 +2094,7 @@ sub_00_D2DC:
 	STA Objects_XVel,X
 	LDA #$80
 	STA $065F,X
-	LDY $03CA
+	LDY Object_GroupIndex
 	LDA $A120,Y
 	AND #$40
 	BNE loc_00_D30D
@@ -2103,7 +2103,7 @@ sub_00_D2DC:
 	LDA #$00
 	JMP sub_00_C464
 loc_00_D30D:
-	LDA $03CA
+	LDA Object_GroupIndex
 	ASL A
 	TAY
 	LDA $A091,Y
@@ -2128,7 +2128,7 @@ loc_00_D334:
 	BNE loc_00_D333
 	LDA $0538
 	BNE loc_00_D34A
-	LDY $03CA
+	LDY Object_GroupIndex
 	LDA $A0FC,Y
 	AND #$02
 	BEQ sub_00_D387
@@ -2209,7 +2209,7 @@ loc_00_D3CF:
 	STA $0788,X
 	LDA $056B
 	BNE loc_00_D3E3
-	LDY $03CA
+	LDY Object_GroupIndex
 	LDA $A120,Y
 	AND #$20
 	BEQ loc_00_D41E
@@ -2247,7 +2247,7 @@ loc_00_D415:
 loc_00_D41B:
 	JMP loc_00_D37E
 loc_00_D41E:
-	LDY $03CA
+	LDY Object_GroupIndex
 	LDA $A0FC,Y
 	AND #$04
 	BNE loc_00_D46E
@@ -2262,7 +2262,7 @@ loc_00_D41E:
 	JMP loc_00_D522
 loc_00_D43F:
 	JSR sub_00_D474
-	LDY $03CA
+	LDY Object_GroupIndex
 	LDA $A120,Y
 	AND #$10
 	BEQ loc_00_D450
@@ -2298,7 +2298,7 @@ sub_00_D474:
 	STA $04F1
 	DEC $7C23,X
 	BPL loc_00_D46E
-	LDA $03CA
+	LDA Object_GroupIndex
 	ASL A
 	PHA
 	TAY
@@ -2326,7 +2326,7 @@ loc_00_D4A4:
 	INC $7C23,X
 	JMP loc_00_D4DE
 loc_00_D4C1:
-	LDY $03CA
+	LDY Object_GroupIndex
 	LDA $A0FC,Y
 	AND #$01
 	BEQ loc_00_D4E3
@@ -2413,7 +2413,7 @@ loc_00_D569:
 	JMP sub_00_DBCB
 loc_00_D56C:
 	RTS
-loc_00_D56D:
+Object_DoNothing:
 	RTS
 loc_00_D56E:
 	STA Page_A000
@@ -2424,7 +2424,7 @@ loc_00_D577:
 	INC Objects_State,X
 loc_00_D57D:
 	JSR sub_00_D592
-	LDA $03CA
+	LDA Object_GroupIndex
 	ASL A
 	TAY
 	LDA $A000,Y
@@ -2433,7 +2433,7 @@ loc_00_D57D:
 	STA Temp_01
 	JMP (Temp_00)
 sub_00_D592:
-	LDY $03CA
+	LDY Object_GroupIndex
 	LDA $A0D8,Y
 	AND #$03
 	STA $0460,X
@@ -2596,7 +2596,7 @@ loc_00_D6D5:
 	BEQ sub_00_D6DC
 	JMP sub_00_D6EE
 sub_00_D6DC:
-	LDA $03CA
+	LDA Object_GroupIndex
 	ASL A
 	TAY
 	LDA $A048,Y
@@ -2605,7 +2605,7 @@ sub_00_D6DC:
 	STA Temp_01
 	JMP (Temp_00)
 sub_00_D6EE:
-	LDY $03CA
+	LDY Object_GroupIndex
 	LDA $A120,Y
 	AND #$0F
 	JSR JumpTable_Dispatch
@@ -2674,7 +2674,7 @@ loc_00_D76E:
 	STA Temp_01
 	LDA $065F,X
 	STA Temp_02
-	LDY $03CA
+	LDY Object_GroupIndex
 	LDA $0762,X
 	BEQ loc_00_D78A
 	DEC $0762,X
@@ -2954,7 +2954,7 @@ dat_00_D97A:
 dat_00_D980:
 	.byte $80, $40, $20, $10, $08, $04
 sub_00_D986:
-	LDY $03CA
+	LDY Object_GroupIndex
 	LDA $A0D8,Y
 	AND #$70
 	LSR A
@@ -2993,7 +2993,7 @@ loc_00_D9C6:
 	BPL loc_00_D9A5
 	RTS
 sub_00_D9CA:
-	LDY $03CA
+	LDY Object_GroupIndex
 	LDA $A0D8,Y
 	AND #$0C
 	LSR A
@@ -3262,7 +3262,7 @@ loc_00_DBB6:
 	RTS
 sub_00_DBB7:
 	LDX $CD
-	LDA $03CA
+	LDA Object_GroupIndex
 	ASL A
 	TAY
 	LDA $A090,Y
@@ -3443,7 +3443,7 @@ sub_00_DD07:
 	LDA $0788,X
 	ORA #$08
 	STA $0788,X
-	LDY $03CA
+	LDY Object_GroupIndex
 	LDA dat_01_A120,Y
 	AND #$80
 	BNE loc_00_DCD7
@@ -3471,7 +3471,7 @@ sub_00_DD51:
 	LDA $04F1
 	ORA #$08
 	STA $04F1
-	LDY $03CA
+	LDY Object_GroupIndex
 	LDA $A120,Y
 	AND #$40
 	BNE loc_00_DD77
@@ -3672,7 +3672,7 @@ sub_00_DEBD:
 	LDY $03D6
 	BEQ loc_00_DED8
 	PHA
-	LDY $03CA
+	LDY Object_GroupIndex
 	LDA $A0FC,Y
 	AND #$08
 	BNE loc_00_DED7

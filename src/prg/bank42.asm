@@ -1980,7 +1980,7 @@ loc_42_B10D:
 	BNE loc_42_B10C
 	LDA World_Current
 	CMP #$09
-	BNE loc_42_B13E
+	BNE sub_42_B13E
 	LDY #$04
 loc_42_B11B:
 	LDA dat_42_B139,Y
@@ -2000,7 +2000,7 @@ loc_42_B126:
 	JMP sub_00_D5FB
 dat_42_B139:
 	.byte $E0, $E4, $00, $EE, $F2
-loc_42_B13E:
+sub_42_B13E:
 	LDA #$12
 	STA FarCall_Target
 	LDA #$C3
