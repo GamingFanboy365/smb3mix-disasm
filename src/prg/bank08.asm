@@ -881,10 +881,21 @@ loc_08_A74E:
 loc_08_A77D:
 	JMP (Temp_00)
 dat_08_A780:
-	.byte $9C
-dat_08_A781:
-	.byte $A7, $EE, $A7, $FA, $A7, $1D, $A8, $2C, $A8, $FC, $A8, $FA, $A7, $E2, $A7, $E2
-	.byte $A7, $09, $A8, $E2, $A7, $4A, $A8, $08, $A9, $09, $A8
+dat_08_A781 = * + 1
+	.word loc_08_A79C
+	.word loc_08_A7EE
+	.word loc_08_A7FA
+	.word dat_08_A81D
+	.word dat_08_A82C
+	.word dat_08_A8FC
+	.word loc_08_A7FA
+	.word loc_08_A7E2
+	.word loc_08_A7E2
+	.word dat_08_A809
+	.word loc_08_A7E2
+	.word dat_08_A84A
+	.word dat_08_A908
+	.word dat_08_A809
 loc_08_A79C:
 	JSR sub_08_A91F
 	JSR sub_08_AA1A
@@ -945,39 +956,45 @@ loc_08_A7FA:
 	JSR sub_08_AD74
 	JSR sub_08_ADE9
 	JMP sub_08_AC12
+dat_08_A809:
 	.byte $AD, $6D, $05, $D0, $D4
 	JSR sub_08_A9DD
 	JSR sub_08_AB50
 	JSR sub_08_ABB8
 	JSR sub_08_ADE9
 	JMP sub_08_AC12
+dat_08_A81D:
 	JSR sub_08_A91F
 	JSR sub_08_AA1A
 	JSR sub_08_ACF3
 	JSR sub_08_AD9A
 	JMP sub_08_AC12
+dat_08_A82C:
 	JSR sub_08_A91F
 	JSR sub_08_AA1A
 	JSR sub_08_AD74
 	JSR sub_08_ADE9
 	JMP sub_08_AC12
-	.byte $07, $07, $24, $12, $21, $02, $02, $02, $01, $00, $01, $02, $02, $10, $F0, $AD
-	.byte $47, $05, $F0, $06, $A9, $84, $85, $17, $D0, $07, $AD, $6D, $05, $D0, $88, $A2
-	.byte $FF, $A5, $17, $29, $0C, $F0, $26, $85, $D8, $4A, $4A, $4A, $AA, $BD, $48, $A8
-	.byte $10, $07, $AC, $37, $05, $10, $02, $A9, $00, $A4, $17, $10, $01, $0A, $C9, $E1
-	.byte $90, $06, $A4, $D8, $D0, $02, $A9, $E0, $85, $CF, $4C, $95, $A8, $A4, $CF, $F0
-	.byte $09, $C8, $A5, $CF, $30, $02, $88, $88, $84, $CF, $A5, $17, $29, $03, $F0, $10
-	.byte $4A, $A8, $B9, $48, $A8, $A4, $17, $10, $01, $0A, $85, $BD, $A2, $02, $D0, $18
-	.byte $A4, $BD, $F0, $0C, $C8, $A5, $BD, $30, $02, $88, $88, $84, $BD, $4C, $C3, $A8
-	.byte $A5, $D8, $D0, $04, $A9, $15, $D0, $36, $8A, $30, $29, $A5, $15, $4A, $4A, $A0
-	.byte $00, $24, $17, $30, $02, $4A, $C8, $29, $07, $A8, $D0, $0F, $A5, $15, $39, $3B
-	.byte $A8, $D0, $08, $AD, $F1, $04, $09, $04, $8D, $F1, $04, $BD, $3D, $A8, $18, $79
-	.byte $40, $A8, $D0, $0A, $A0, $1F, $A5, $15, $29, $08, $F0, $01, $C8, $98, $85, $EE
-	.byte $60
+	.byte $07, $07, $24, $12, $21, $02, $02, $02, $01, $00, $01, $02, $02, $10, $F0
+dat_08_A84A:
+	.byte $AD, $47, $05, $F0, $06, $A9, $84, $85, $17, $D0, $07, $AD, $6D, $05, $D0, $88
+	.byte $A2, $FF, $A5, $17, $29, $0C, $F0, $26, $85, $D8, $4A, $4A, $4A, $AA, $BD, $48
+	.byte $A8, $10, $07, $AC, $37, $05, $10, $02, $A9, $00, $A4, $17, $10, $01, $0A, $C9
+	.byte $E1, $90, $06, $A4, $D8, $D0, $02, $A9, $E0, $85, $CF, $4C, $95, $A8, $A4, $CF
+	.byte $F0, $09, $C8, $A5, $CF, $30, $02, $88, $88, $84, $CF, $A5, $17, $29, $03, $F0
+	.byte $10, $4A, $A8, $B9, $48, $A8, $A4, $17, $10, $01, $0A, $85, $BD, $A2, $02, $D0
+	.byte $18, $A4, $BD, $F0, $0C, $C8, $A5, $BD, $30, $02, $88, $88, $84, $BD, $4C, $C3
+	.byte $A8, $A5, $D8, $D0, $04, $A9, $15, $D0, $36, $8A, $30, $29, $A5, $15, $4A, $4A
+	.byte $A0, $00, $24, $17, $30, $02, $4A, $C8, $29, $07, $A8, $D0, $0F, $A5, $15, $39
+	.byte $3B, $A8, $D0, $08, $AD, $F1, $04, $09, $04, $8D, $F1, $04, $BD, $3D, $A8, $18
+	.byte $79, $40, $A8, $D0, $0A, $A0, $1F, $A5, $15, $29, $08, $F0, $01, $C8, $98, $85
+	.byte $EE, $60
+dat_08_A8FC:
 	JSR sub_08_A91F
 	JSR sub_08_AA1A
 	JSR sub_08_ACF3
 	JMP sub_08_AC12
+dat_08_A908:
 	JSR sub_08_A9DD
 	JSR sub_08_AB50
 	JSR sub_08_ABB8

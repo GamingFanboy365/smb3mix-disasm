@@ -2700,43 +2700,316 @@ loc_14_D929:
 	LDA dat_14_D926,X
 	STA (TileMem_Ptr),Y
 	RTS
-	.byte $35, $AA, $AA, $AA, $AB, $AB, $02, $86, $86, $86, $9B, $AB, $A0, $02, $86, $86
-	.byte $86, $86, $86, $A9, $AB, $AB, $AB, $AB, $AB, $33, $A8, $A8, $A0, $86, $86, $9A
-	.byte $A6, $86, $86, $A7, $AC, $86, $86, $A9, $BF, $86, $86, $9C, $A8, $F6, $F6, $AB
-	.byte $02, $86, $86, $86, $86, $9B, $26, $AB, $AB, $AB, $A0, $86, $9D, $AB, $AB, $AB
-	.byte $AB, $26, $AB, $AB, $AB, $AB, $A0, $26, $AB, $AB, $AB, $AB, $AB, $26, $AB, $AB
-	.byte $AB, $AB, $A1, $26, $AB, $AB, $AB, $A1, $86, $9E, $AB, $AB, $AB, $AB, $35, $AA
-	.byte $AA, $A1, $86, $86, $9F, $AB, $AB, $AB, $AB, $02, $86, $86, $86, $86, $99, $33
-	.byte $A8, $A8, $A8, $AB, $AB, $02, $86, $86, $86, $99, $AB, $A1, $86, $86, $86, $86
-	.byte $86, $86, $A7, $AB, $AB, $AB, $AB, $AB, $A8, $A8, $A8, $A8, $A8, $A8, $AA, $AA
-	.byte $AA, $AA, $AA, $AA, $86, $86, $86, $9C, $AB, $A4, $86, $86, $86, $9D, $AB, $A5
-	.byte $86, $86, $86, $9F, $AB, $A3, $86, $86, $86, $9E, $AB, $A2, $86, $86, $86, $9A
-	.byte $AB, $AB, $AB, $AB, $AB, $A7, $A2, $86, $86, $86, $86, $9C, $AC, $9A, $A3, $86
-	.byte $86, $86, $86, $9D, $A6, $9A, $AB, $A2, $86, $86, $86, $9C, $AB, $A6, $9A, $AB
-	.byte $A3, $86, $86, $86, $9D, $AB, $A6, $9A, $AB, $A4, $86, $86, $86, $9E, $AB, $A6
-	.byte $9A, $AB, $A5, $86, $86, $86, $9F, $AB, $A6, $9A, $A4, $86, $86, $86, $86, $9E
-	.byte $A6, $A9, $A5, $86, $86, $86, $86, $9F, $BF, $86, $86, $86, $F7, $F8, $AB, $AB
-	.byte $AB, $86, $86, $86, $C2, $C3, $E3, $AB, $AB, $86, $86, $86, $F5, $F6, $AB, $AB
-	.byte $AB, $A7, $F6, $F6, $AB, $AB, $AB, $A9, $F8, $F8, $AB, $AB, $AB
+dat_14_D935:
+	.byte $35, $AA, $AA, $AA, $AB, $AB
+dat_14_D93B:
+	.byte $02
+dat_14_D93C:
+	.byte $86
+dat_14_D93D:
+	.byte $86
+dat_14_D93E:
+	.byte $86
+dat_14_D93F:
+	.byte $9B
+dat_14_D940:
+	.byte $AB
+dat_14_D941:
+	.byte $A0
+dat_14_D942:
+	.byte $02
+dat_14_D943:
+	.byte $86
+dat_14_D944:
+	.byte $86
+dat_14_D945:
+	.byte $86
+dat_14_D946:
+	.byte $86
+dat_14_D947:
+	.byte $86
+dat_14_D948:
+	.byte $A9, $AB, $AB, $AB, $AB, $AB
+dat_14_D94E:
+	.byte $33, $A8, $A8, $A0
+dat_14_D952:
+	.byte $86, $86, $9A, $A6
+dat_14_D956:
+	.byte $86, $86, $A7, $AC
+dat_14_D95A:
+	.byte $86, $86, $A9, $BF, $86
+dat_14_D95F:
+	.byte $86, $9C, $A8, $F6, $F6, $AB
+dat_14_D965:
+	.byte $02, $86, $86, $86, $86, $9B
+dat_14_D96B:
+	.byte $26, $AB, $AB, $AB, $A0
+dat_14_D970:
+	.byte $86, $9D, $AB, $AB, $AB, $AB
+dat_14_D976:
+	.byte $26, $AB, $AB, $AB, $AB, $A0
+dat_14_D97C:
+	.byte $26, $AB, $AB, $AB, $AB, $AB
+dat_14_D982:
+	.byte $26, $AB, $AB, $AB, $AB, $A1
+dat_14_D988:
+	.byte $26, $AB, $AB, $AB, $A1
+dat_14_D98D:
+	.byte $86, $9E, $AB, $AB, $AB, $AB
+dat_14_D993:
+	.byte $35, $AA, $AA, $A1, $86
+dat_14_D998:
+	.byte $86, $9F, $AB, $AB, $AB, $AB
+dat_14_D99E:
+	.byte $02, $86, $86, $86, $86, $99
+dat_14_D9A4:
+	.byte $33, $A8, $A8, $A8, $AB, $AB
+dat_14_D9AA:
+	.byte $02
+dat_14_D9AB:
+	.byte $86
+dat_14_D9AC:
+	.byte $86
+dat_14_D9AD:
+	.byte $86
+dat_14_D9AE:
+	.byte $99
+dat_14_D9AF:
+	.byte $AB
+dat_14_D9B0:
+	.byte $A1
+dat_14_D9B1:
+	.byte $86
+dat_14_D9B2:
+	.byte $86
+dat_14_D9B3:
+	.byte $86
+dat_14_D9B4:
+	.byte $86
+dat_14_D9B5:
+	.byte $86
+dat_14_D9B6:
+	.byte $86
+dat_14_D9B7:
+	.byte $A7, $AB, $AB, $AB, $AB, $AB
+dat_14_D9BD:
+	.byte $A8, $A8, $A8, $A8, $A8, $A8
+dat_14_D9C3:
+	.byte $AA, $AA, $AA, $AA, $AA, $AA
+dat_14_D9C9:
+	.byte $86
+dat_14_D9CA:
+	.byte $86
+dat_14_D9CB:
+	.byte $86
+dat_14_D9CC:
+	.byte $9C, $AB, $A4
+dat_14_D9CF:
+	.byte $86
+dat_14_D9D0:
+	.byte $86
+dat_14_D9D1:
+	.byte $86
+dat_14_D9D2:
+	.byte $9D, $AB, $A5
+dat_14_D9D5:
+	.byte $86
+dat_14_D9D6:
+	.byte $86
+dat_14_D9D7:
+	.byte $86
+dat_14_D9D8:
+	.byte $9F, $AB, $A3
+dat_14_D9DB:
+	.byte $86
+dat_14_D9DC:
+	.byte $86
+dat_14_D9DD:
+	.byte $86
+dat_14_D9DE:
+	.byte $9E, $AB, $A2
+dat_14_D9E1:
+	.byte $86, $86, $86
+dat_14_D9E4:
+	.byte $9A, $AB, $AB, $AB, $AB, $AB
+dat_14_D9EA:
+	.byte $A7, $A2
+dat_14_D9EC:
+	.byte $86, $86, $86, $86, $9C, $AC
+dat_14_D9F2:
+	.byte $9A, $A3
+dat_14_D9F4:
+	.byte $86, $86, $86, $86, $9D, $A6
+dat_14_D9FA:
+	.byte $9A, $AB, $A2
+dat_14_D9FD:
+	.byte $86, $86, $86, $9C, $AB, $A6
+dat_14_DA03:
+	.byte $9A, $AB, $A3
+dat_14_DA06:
+	.byte $86, $86, $86, $9D, $AB, $A6
+dat_14_DA0C:
+	.byte $9A, $AB, $A4
+dat_14_DA0F:
+	.byte $86, $86, $86, $9E, $AB, $A6
+dat_14_DA15:
+	.byte $9A, $AB, $A5
+dat_14_DA18:
+	.byte $86, $86, $86, $9F, $AB, $A6
+dat_14_DA1E:
+	.byte $9A, $A4
+dat_14_DA20:
+	.byte $86, $86, $86, $86, $9E, $A6
+dat_14_DA26:
+	.byte $A9, $A5
+dat_14_DA28:
+	.byte $86, $86, $86, $86, $9F, $BF
+dat_14_DA2E:
+	.byte $86, $86
+dat_14_DA30:
+	.byte $86, $F7, $F8, $AB, $AB, $AB
+dat_14_DA36:
+	.byte $86, $86
+dat_14_DA38:
+	.byte $86, $C2, $C3, $E3, $AB, $AB
+dat_14_DA3E:
+	.byte $86, $86
+dat_14_DA40:
+	.byte $86, $F5, $F6, $AB, $AB, $AB
+dat_14_DA46:
+	.byte $A7, $F6, $F6, $AB, $AB, $AB
+dat_14_DA4C:
+	.byte $A9, $F8, $F8, $AB, $AB, $AB
 dat_14_DA52:
-	.byte $35
-dat_14_DA53:
-	.byte $D9, $3B, $D9, $65, $D9, $42, $D9, $4E, $D9, $6B, $D9, $76, $D9, $7C, $D9, $7C
-	.byte $D9, $82, $D9, $88, $D9, $93, $D9, $42, $D9, $9E, $D9, $AA, $D9, $A4, $D9, $AB
-	.byte $D9, $AC, $D9, $AD, $D9, $AE, $D9, $AF, $D9, $B0, $D9, $B1, $D9, $B1, $D9, $B1
-	.byte $D9, $B1, $D9, $41, $D9, $40, $D9, $3F, $D9, $3E, $D9, $3D, $D9, $3C, $D9, $52
-	.byte $D9, $52, $D9, $52, $D9, $52, $D9, $52, $D9, $52, $D9, $52, $D9, $52, $D9, $B1
-	.byte $D9, $B1, $D9, $B1, $D9, $BD, $D9, $C3, $D9, $B1, $D9, $B1, $D9, $B1, $D9, $C9
-	.byte $D9, $CF, $D9, $CA, $D9, $D0, $D9, $CB, $D9, $D1, $D9, $CC, $D9, $D2, $D9, $DE
-	.byte $D9, $D8, $D9, $DD, $D9, $D7, $D9, $DC, $D9, $D6, $D9, $DB, $D9, $D5, $D9, $EA
-	.byte $D9, $F2, $D9, $FA, $D9, $03, $DA, $0C, $DA, $15, $DA, $1E, $DA, $26, $DA, $EC
-	.byte $D9, $F4, $D9, $FD, $D9, $06, $DA, $0F, $DA, $18, $DA, $20, $DA, $28, $DA, $B1
-	.byte $D9, $B2, $D9, $B3, $D9, $B4, $D9, $B5, $D9, $B6, $D9, $B7, $D9, $E4, $D9, $E4
-	.byte $D9, $48, $D9, $47, $D9, $46, $D9, $45, $D9, $44, $D9, $43, $D9, $B1, $D9, $B1
-	.byte $D9, $B1, $D9, $B1, $D9, $56, $D9, $5A, $D9, $B1, $D9, $B1, $D9, $B1, $D9, $2E
-	.byte $DA, $36, $DA, $3E, $DA, $E1, $D9, $2E, $DA, $36, $DA, $3E, $DA, $E1, $D9, $2E
-	.byte $DA, $36, $DA, $5F, $D9, $70, $D9, $30, $DA, $38, $DA, $46, $DA, $E4, $D9, $4C
-	.byte $DA, $38, $DA, $40, $DA, $8D, $D9, $98, $D9, $36, $DA, $3E, $DA, $E1, $D9
+dat_14_DA53 = * + 1
+	.word dat_14_D935
+	.word dat_14_D93B
+	.word dat_14_D965
+	.word dat_14_D942
+	.word dat_14_D94E
+	.word dat_14_D96B
+	.word dat_14_D976
+	.word dat_14_D97C
+	.word dat_14_D97C
+	.word dat_14_D982
+	.word dat_14_D988
+	.word dat_14_D993
+	.word dat_14_D942
+	.word dat_14_D99E
+	.word dat_14_D9AA
+	.word dat_14_D9A4
+	.word dat_14_D9AB
+	.word dat_14_D9AC
+	.word dat_14_D9AD
+	.word dat_14_D9AE
+	.word dat_14_D9AF
+	.word dat_14_D9B0
+	.word dat_14_D9B1
+	.word dat_14_D9B1
+	.word dat_14_D9B1
+	.word dat_14_D9B1
+	.word dat_14_D941
+	.word dat_14_D940
+	.word dat_14_D93F
+	.word dat_14_D93E
+	.word dat_14_D93D
+	.word dat_14_D93C
+	.word dat_14_D952
+	.word dat_14_D952
+	.word dat_14_D952
+	.word dat_14_D952
+	.word dat_14_D952
+	.word dat_14_D952
+	.word dat_14_D952
+	.word dat_14_D952
+	.word dat_14_D9B1
+	.word dat_14_D9B1
+	.word dat_14_D9B1
+	.word dat_14_D9BD
+	.word dat_14_D9C3
+	.word dat_14_D9B1
+	.word dat_14_D9B1
+	.word dat_14_D9B1
+	.word dat_14_D9C9
+	.word dat_14_D9CF
+	.word dat_14_D9CA
+	.word dat_14_D9D0
+	.word dat_14_D9CB
+	.word dat_14_D9D1
+	.word dat_14_D9CC
+	.word dat_14_D9D2
+	.word dat_14_D9DE
+	.word dat_14_D9D8
+	.word dat_14_D9DD
+	.word dat_14_D9D7
+	.word dat_14_D9DC
+	.word dat_14_D9D6
+	.word dat_14_D9DB
+	.word dat_14_D9D5
+	.word dat_14_D9EA
+	.word dat_14_D9F2
+	.word dat_14_D9FA
+	.word dat_14_DA03
+	.word dat_14_DA0C
+	.word dat_14_DA15
+	.word dat_14_DA1E
+	.word dat_14_DA26
+	.word dat_14_D9EC
+	.word dat_14_D9F4
+	.word dat_14_D9FD
+	.word dat_14_DA06
+	.word dat_14_DA0F
+	.word dat_14_DA18
+	.word dat_14_DA20
+	.word dat_14_DA28
+	.word dat_14_D9B1
+	.word dat_14_D9B2
+	.word dat_14_D9B3
+	.word dat_14_D9B4
+	.word dat_14_D9B5
+	.word dat_14_D9B6
+	.word dat_14_D9B7
+	.word dat_14_D9E4
+	.word dat_14_D9E4
+	.word dat_14_D948
+	.word dat_14_D947
+	.word dat_14_D946
+	.word dat_14_D945
+	.word dat_14_D944
+	.word dat_14_D943
+	.word dat_14_D9B1
+	.word dat_14_D9B1
+	.word dat_14_D9B1
+	.word dat_14_D9B1
+	.word dat_14_D956
+	.word dat_14_D95A
+	.word dat_14_D9B1
+	.word dat_14_D9B1
+	.word dat_14_D9B1
+	.word dat_14_DA2E
+	.word dat_14_DA36
+	.word dat_14_DA3E
+	.word dat_14_D9E1
+	.word dat_14_DA2E
+	.word dat_14_DA36
+	.word dat_14_DA3E
+	.word dat_14_D9E1
+	.word dat_14_DA2E
+	.word dat_14_DA36
+	.word dat_14_D95F
+	.word dat_14_D970
+	.word dat_14_DA30
+	.word dat_14_DA38
+	.word dat_14_DA46
+	.word dat_14_D9E4
+	.word dat_14_DA4C
+	.word dat_14_DA38
+	.word dat_14_DA40
+	.word dat_14_D98D
+	.word dat_14_D998
+	.word dat_14_DA36
+	.word dat_14_DA3E
+	.word dat_14_D9E1
 loc_14_DB52:
 	LDA TileMem_Ptr
 	STA Temp_00

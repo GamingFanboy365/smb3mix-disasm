@@ -1713,13 +1713,20 @@ sub_10_D174:
 dat_10_D1AE:
 	.byte $01, $02, $04, $08, $02, $01, $08, $04
 dat_10_D1B6:
-	.byte $BE
-dat_10_D1B7:
-	.byte $D1, $CB, $D1, $D8, $D1, $E5, $D1, $45, $B2, $B3, $AC, $B7, $B8, $DA, $B9, $E6
-	.byte $39, $6B, $6D, $51, $45, $B2, $B3, $AC, $B7, $B8, $DA, $B9, $E6, $39, $6B, $6D
-	.byte $51, $46, $46, $46, $B1, $AA, $AB, $B0, $DB, $BA, $3A, $6C, $6E, $52, $46, $46
-	.byte $46, $B1, $AA, $AB, $B0, $DB, $BA, $3A, $6C, $6E, $52, $B2, $B2, $B1, $B1, $00
-	.byte $00, $01, $01
+dat_10_D1B7 = * + 1
+	.word dat_10_D1BE
+	.word dat_10_D1CB
+	.word dat_10_D1D8
+	.word dat_10_D1E5
+dat_10_D1BE:
+	.byte $45, $B2, $B3, $AC, $B7, $B8, $DA, $B9, $E6, $39, $6B, $6D, $51
+dat_10_D1CB:
+	.byte $45, $B2, $B3, $AC, $B7, $B8, $DA, $B9, $E6, $39, $6B, $6D, $51
+dat_10_D1D8:
+	.byte $46, $46, $46, $B1, $AA, $AB, $B0, $DB, $BA, $3A, $6C, $6E, $52
+dat_10_D1E5:
+	.byte $46, $46, $46, $B1, $AA, $AB, $B0, $DB, $BA, $3A, $6C, $6E, $52, $B2, $B2, $B1
+	.byte $B1, $00, $00, $01, $01
 dat_10_D1FA:
 	.byte $00, $00, $10, $F0
 dat_10_D1FE:

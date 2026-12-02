@@ -4,55 +4,286 @@
 .segment "PRG29"
 
 dat_29_C000:
-	.byte $BA
-dat_29_C001:
-	.byte $C0, $C0, $C0, $C6, $C0, $CC, $C0, $D2, $C0, $D8, $C0, $DE, $C0, $E4, $C0, $EA
-	.byte $C0, $F0, $C0, $F6, $C0, $FC, $C0, $02, $C1, $08, $C1, $0E, $C1, $14, $C1, $1A
-	.byte $C1, $20, $C1, $26, $C1, $2C, $C1, $32, $C1, $38, $C1, $3E, $C1, $44, $C1, $4A
-	.byte $C1, $50, $C1, $56, $C1, $5C, $C1, $62, $C1, $68, $C1, $6E, $C1, $74, $C1, $7A
-	.byte $C1, $80, $C1, $86, $C1, $8C, $C1, $92, $C1, $98, $C1, $9E, $C1, $A4, $C1, $AA
-	.byte $C1, $B0, $C1, $B6, $C1, $BC, $C1, $C2, $C1, $C8, $C1, $CE, $C1, $D4, $C1, $DA
-	.byte $C1, $E0, $C1, $E6, $C1, $EC, $C1, $F2, $C1, $F8, $C1, $FE, $C1, $04, $C2, $0A
-	.byte $C2, $10, $C2, $16, $C2, $1C, $C2, $22, $C2, $28, $C2, $2E, $C2, $34, $C2, $3A
-	.byte $C2, $40, $C2, $46, $C2, $4C, $C2, $52, $C2, $58, $C2, $5E, $C2, $64, $C2, $6A
-	.byte $C2, $70, $C2, $76, $C2, $7C, $C2, $82, $C2, $88, $C2, $8E, $C2, $94, $C2, $9A
-	.byte $C2, $A0, $C2, $A6, $C2, $AC, $C2, $B2, $C2, $B8, $C2, $BE, $C2, $C4, $C2, $CA
-	.byte $C2, $D0, $C2, $D6, $C2, $DC, $C2, $E2, $C2, $01, $03, $F1, $05, $07, $09, $0B
-	.byte $0D, $F1, $0F, $29, $2B, $2D, $2F, $F1, $19, $1B, $1D, $2D, $2F, $F1, $19, $1B
-	.byte $09, $21, $21, $F1, $23, $23, $F1, $25, $25, $F1, $27, $27, $F1, $01, $03, $F1
-	.byte $05, $07, $F1, $31, $33, $F1, $35, $37, $39, $01, $03, $F1, $05, $07, $39, $01
-	.byte $03, $F1, $05, $07, $09, $01, $03, $F1, $05, $07, $3B, $F1, $F1, $F1, $3D, $3F
-	.byte $F1, $01, $03, $F1, $05, $07, $F1, $0B, $0D, $F1, $0F, $29, $F1, $2D, $2F, $F1
-	.byte $19, $1B, $F1, $31, $33, $F1, $35, $37, $F1, $09, $2F, $F1, $1D, $1F, $F1, $2D
-	.byte $2F, $F1, $39, $3B, $F1, $31, $31, $F1, $33, $33, $F1, $35, $35, $F1, $37, $37
-	.byte $F1, $3D, $3D, $F1, $3F, $3F, $F1, $2D, $2F, $F1, $19, $1B, $F1, $0B, $0D, $F1
-	.byte $0F, $29, $2B, $2D, $2F, $F1, $19, $1B, $1D, $2D, $2F, $F1, $A9, $AB, $F1, $2D
-	.byte $2F, $F1, $A9, $AD, $F1, $01, $03, $05, $07, $09, $0B, $0D, $0F, $39, $3B, $3D
-	.byte $3F, $19, $1B, $1D, $1F, $21, $23, $25, $27, $29, $2B, $2D, $2F, $31, $33, $F1
-	.byte $35, $37, $F1, $25, $29, $2D, $33, $37, $0D, $25, $29, $2D, $33, $37, $0F, $19
-	.byte $1D, $21, $1B, $1F, $23, $25, $29, $2D, $27, $2B, $2F, $25, $29, $2D, $33, $37
-	.byte $3B, $01, $01, $F1, $03, $03, $F1, $05, $05, $F1, $07, $07, $F1, $09, $09, $F1
-	.byte $0B, $0B, $F1, $31, $33, $F1, $35, $37, $F1, $31, $35, $F1, $39, $3D, $F1, $01
-	.byte $03, $F1, $05, $07, $09, $01, $03, $F1, $0B, $0D, $0F, $01, $03, $F1, $21, $23
-	.byte $25, $31, $33, $F1, $35, $37, $F1, $27, $19, $F1, $1D, $1F, $F1, $F1, $F1, $F1
-	.byte $35, $37, $F1, $F1, $F1, $F1, $31, $33, $F1, $29, $2B, $F1, $2D, $2F, $F1, $39
-	.byte $3B, $F1, $3D, $3F, $F1, $F1, $F1, $F1, $2F, $2F, $F1, $F1, $F1, $F1, $2B, $2D
-	.byte $F1, $29, $2B, $F1, $0D, $0F, $27, $29, $2B, $F1, $09, $0B, $25, $29, $2B, $F1
-	.byte $01, $03, $3F, $29, $2B, $F1, $01, $03, $05, $29, $2B, $F1, $01, $03, $07, $29
-	.byte $2B, $F1, $31, $33, $3D, $29, $2B, $F1, $35, $37, $3D, $29, $2B, $F1, $39, $3B
-	.byte $3D, $29, $2B, $F1, $0D, $1F, $25, $29, $2B, $F1, $0D, $2D, $2F, $F1, $F1, $F1
-	.byte $05, $07, $F1, $F1, $F1, $F1, $01, $03, $F1, $F1, $F1, $F1, $19, $1B, $F1, $F1
-	.byte $F1, $F1, $21, $23, $F1, $F1, $F1, $F1, $1D, $1F, $F1, $05, $07, $F1, $A9, $AB
-	.byte $F1, $05, $07, $F1, $A9, $AD, $F1, $29, $2B, $F1, $01, $03, $05, $F1, $F1, $F1
-	.byte $25, $27, $F1, $F1, $F1, $F1, $29, $2B, $F1, $F1, $F1, $F1, $29, $2F, $F1, $F1
-	.byte $F1, $F1, $25, $2D, $F1, $F1, $F1, $F1, $09, $0B, $F1, $F1, $F1, $F1, $0D, $0D
-	.byte $F1, $F1, $F1, $F1, $31, $33, $F1, $F1, $F1, $F1, $35, $37, $F1, $F1, $F1, $F1
-	.byte $0F, $3F, $F1, $19, $1B, $F1, $1D, $21, $F1, $19, $1B, $F1, $1D, $21, $23, $1D
-	.byte $1F, $F1, $2B, $3B, $F1, $F1, $F1, $F1, $39, $3B, $F1, $01, $03, $F1, $05, $07
-	.byte $F1, $09, $0B, $F1, $0D, $0F, $F1, $09, $0B, $F1, $0D, $0F, $3F, $F1, $F1, $F1
-	.byte $21, $23, $F1, $11, $13, $F1, $21, $23, $F1, $15, $17, $F1, $25, $27, $F1, $F1
-	.byte $F1, $F1, $19, $1B, $F1, $F1, $F1, $F1, $1D, $1F, $F1, $11, $13, $F1, $21, $23
-	.byte $F1, $15, $17, $F1, $25, $27, $3D
+dat_29_C001 = * + 1
+	.word dat_29_C0BA
+	.word dat_29_C0C0
+	.word dat_29_C0C6
+	.word dat_29_C0CC
+	.word dat_29_C0D2
+	.word dat_29_C0D8
+	.word dat_29_C0DE
+	.word dat_29_C0E4
+	.word dat_29_C0EA
+	.word dat_29_C0F0
+	.word dat_29_C0F6
+	.word dat_29_C0FC
+	.word dat_29_C102
+	.word dat_29_C108
+	.word dat_29_C10E
+	.word dat_29_C114
+	.word dat_29_C11A
+	.word dat_29_C120
+	.word dat_29_C126
+	.word dat_29_C12C
+	.word dat_29_C132
+	.word dat_29_C138
+	.word dat_29_C13E
+	.word dat_29_C144
+	.word dat_29_C14A
+	.word dat_29_C150
+	.word dat_29_C156
+	.word dat_29_C15C
+	.word dat_29_C162
+	.word dat_29_C168
+	.word dat_29_C16E
+	.word dat_29_C174
+	.word dat_29_C17A
+	.word dat_29_C180
+	.word dat_29_C186
+	.word dat_29_C18C
+	.word dat_29_C192
+	.word dat_29_C198
+	.word dat_29_C19E
+	.word dat_29_C1A4
+	.word dat_29_C1AA
+	.word dat_29_C1B0
+	.word dat_29_C1B6
+	.word dat_29_C1BC
+	.word dat_29_C1C2
+	.word dat_29_C1C8
+	.word dat_29_C1CE
+	.word dat_29_C1D4
+	.word dat_29_C1DA
+	.word dat_29_C1E0
+	.word dat_29_C1E6
+	.word dat_29_C1EC
+	.word dat_29_C1F2
+	.word dat_29_C1F8
+	.word dat_29_C1FE
+	.word dat_29_C204
+	.word dat_29_C20A
+	.word dat_29_C210
+	.word dat_29_C216
+	.word dat_29_C21C
+	.word dat_29_C222
+	.word dat_29_C228
+	.word dat_29_C22E
+	.word dat_29_C234
+	.word dat_29_C23A
+	.word dat_29_C240
+	.word dat_29_C246
+	.word dat_29_C24C
+	.word dat_29_C252
+	.word dat_29_C258
+	.word dat_29_C25E
+	.word dat_29_C264
+	.word dat_29_C26A
+	.word dat_29_C270
+	.word dat_29_C276
+	.word dat_29_C27C
+	.word dat_29_C282
+	.word dat_29_C288
+	.word dat_29_C28E
+	.word dat_29_C294
+	.word dat_29_C29A
+	.word dat_29_C2A0
+	.word dat_29_C2A6
+	.word dat_29_C2AC
+	.word dat_29_C2B2
+	.word dat_29_C2B8
+	.word dat_29_C2BE
+	.word dat_29_C2C4
+	.word dat_29_C2CA
+	.word dat_29_C2D0
+	.word dat_29_C2D6
+	.word dat_29_C2DC
+	.word dat_29_C2E2
+dat_29_C0BA:
+	.byte $01, $03, $F1, $05, $07, $09
+dat_29_C0C0:
+	.byte $0B, $0D, $F1, $0F, $29, $2B
+dat_29_C0C6:
+	.byte $2D, $2F, $F1, $19, $1B, $1D
+dat_29_C0CC:
+	.byte $2D, $2F, $F1, $19, $1B, $09
+dat_29_C0D2:
+	.byte $21, $21, $F1, $23, $23, $F1
+dat_29_C0D8:
+	.byte $25, $25, $F1, $27, $27, $F1
+dat_29_C0DE:
+	.byte $01, $03, $F1, $05, $07, $F1
+dat_29_C0E4:
+	.byte $31, $33, $F1, $35, $37, $39
+dat_29_C0EA:
+	.byte $01, $03, $F1, $05, $07, $39
+dat_29_C0F0:
+	.byte $01, $03, $F1, $05, $07, $09
+dat_29_C0F6:
+	.byte $01, $03, $F1, $05, $07, $3B
+dat_29_C0FC:
+	.byte $F1, $F1, $F1, $3D, $3F, $F1
+dat_29_C102:
+	.byte $01, $03, $F1, $05, $07, $F1
+dat_29_C108:
+	.byte $0B, $0D, $F1, $0F, $29, $F1
+dat_29_C10E:
+	.byte $2D, $2F, $F1, $19, $1B, $F1
+dat_29_C114:
+	.byte $31, $33, $F1, $35, $37, $F1
+dat_29_C11A:
+	.byte $09, $2F, $F1, $1D, $1F, $F1
+dat_29_C120:
+	.byte $2D, $2F, $F1, $39, $3B, $F1
+dat_29_C126:
+	.byte $31, $31, $F1, $33, $33, $F1
+dat_29_C12C:
+	.byte $35, $35, $F1, $37, $37, $F1
+dat_29_C132:
+	.byte $3D, $3D, $F1, $3F, $3F, $F1
+dat_29_C138:
+	.byte $2D, $2F, $F1, $19, $1B, $F1
+dat_29_C13E:
+	.byte $0B, $0D, $F1, $0F, $29, $2B
+dat_29_C144:
+	.byte $2D, $2F, $F1, $19, $1B, $1D
+dat_29_C14A:
+	.byte $2D, $2F, $F1, $A9, $AB, $F1
+dat_29_C150:
+	.byte $2D, $2F, $F1, $A9, $AD, $F1
+dat_29_C156:
+	.byte $01, $03, $05, $07, $09, $0B
+dat_29_C15C:
+	.byte $0D, $0F, $39, $3B, $3D, $3F
+dat_29_C162:
+	.byte $19, $1B, $1D, $1F, $21, $23
+dat_29_C168:
+	.byte $25, $27, $29, $2B, $2D, $2F
+dat_29_C16E:
+	.byte $31, $33, $F1, $35, $37, $F1
+dat_29_C174:
+	.byte $25, $29, $2D, $33, $37, $0D
+dat_29_C17A:
+	.byte $25, $29, $2D, $33, $37, $0F
+dat_29_C180:
+	.byte $19, $1D, $21, $1B, $1F, $23
+dat_29_C186:
+	.byte $25, $29, $2D, $27, $2B, $2F
+dat_29_C18C:
+	.byte $25, $29, $2D, $33, $37, $3B
+dat_29_C192:
+	.byte $01, $01, $F1, $03, $03, $F1
+dat_29_C198:
+	.byte $05, $05, $F1, $07, $07, $F1
+dat_29_C19E:
+	.byte $09, $09, $F1, $0B, $0B, $F1
+dat_29_C1A4:
+	.byte $31, $33, $F1, $35, $37, $F1
+dat_29_C1AA:
+	.byte $31, $35, $F1, $39, $3D, $F1
+dat_29_C1B0:
+	.byte $01, $03, $F1, $05, $07, $09
+dat_29_C1B6:
+	.byte $01, $03, $F1, $0B, $0D, $0F
+dat_29_C1BC:
+	.byte $01, $03, $F1, $21, $23, $25
+dat_29_C1C2:
+	.byte $31, $33, $F1, $35, $37, $F1
+dat_29_C1C8:
+	.byte $27, $19, $F1, $1D, $1F, $F1
+dat_29_C1CE:
+	.byte $F1, $F1, $F1, $35, $37, $F1
+dat_29_C1D4:
+	.byte $F1, $F1, $F1, $31, $33, $F1
+dat_29_C1DA:
+	.byte $29, $2B, $F1, $2D, $2F, $F1
+dat_29_C1E0:
+	.byte $39, $3B, $F1, $3D, $3F, $F1
+dat_29_C1E6:
+	.byte $F1, $F1, $F1, $2F, $2F, $F1
+dat_29_C1EC:
+	.byte $F1, $F1, $F1, $2B, $2D, $F1
+dat_29_C1F2:
+	.byte $29, $2B, $F1, $0D, $0F, $27
+dat_29_C1F8:
+	.byte $29, $2B, $F1, $09, $0B, $25
+dat_29_C1FE:
+	.byte $29, $2B, $F1, $01, $03, $3F
+dat_29_C204:
+	.byte $29, $2B, $F1, $01, $03, $05
+dat_29_C20A:
+	.byte $29, $2B, $F1, $01, $03, $07
+dat_29_C210:
+	.byte $29, $2B, $F1, $31, $33, $3D
+dat_29_C216:
+	.byte $29, $2B, $F1, $35, $37, $3D
+dat_29_C21C:
+	.byte $29, $2B, $F1, $39, $3B, $3D
+dat_29_C222:
+	.byte $29, $2B, $F1, $0D, $1F, $25
+dat_29_C228:
+	.byte $29, $2B, $F1, $0D, $2D, $2F
+dat_29_C22E:
+	.byte $F1, $F1, $F1, $05, $07, $F1
+dat_29_C234:
+	.byte $F1, $F1, $F1, $01, $03, $F1
+dat_29_C23A:
+	.byte $F1, $F1, $F1, $19, $1B, $F1
+dat_29_C240:
+	.byte $F1, $F1, $F1, $21, $23, $F1
+dat_29_C246:
+	.byte $F1, $F1, $F1, $1D, $1F, $F1
+dat_29_C24C:
+	.byte $05, $07, $F1, $A9, $AB, $F1
+dat_29_C252:
+	.byte $05, $07, $F1, $A9, $AD, $F1
+dat_29_C258:
+	.byte $29, $2B, $F1, $01, $03, $05
+dat_29_C25E:
+	.byte $F1, $F1, $F1, $25, $27, $F1
+dat_29_C264:
+	.byte $F1, $F1, $F1, $29, $2B, $F1
+dat_29_C26A:
+	.byte $F1, $F1, $F1, $29, $2F, $F1
+dat_29_C270:
+	.byte $F1, $F1, $F1, $25, $2D, $F1
+dat_29_C276:
+	.byte $F1, $F1, $F1, $09, $0B, $F1
+dat_29_C27C:
+	.byte $F1, $F1, $F1, $0D, $0D, $F1
+dat_29_C282:
+	.byte $F1, $F1, $F1, $31, $33, $F1
+dat_29_C288:
+	.byte $F1, $F1, $F1, $35, $37, $F1
+dat_29_C28E:
+	.byte $F1, $F1, $F1, $0F, $3F, $F1
+dat_29_C294:
+	.byte $19, $1B, $F1, $1D, $21, $F1
+dat_29_C29A:
+	.byte $19, $1B, $F1, $1D, $21, $23
+dat_29_C2A0:
+	.byte $1D, $1F, $F1, $2B, $3B, $F1
+dat_29_C2A6:
+	.byte $F1, $F1, $F1, $39, $3B, $F1
+dat_29_C2AC:
+	.byte $01, $03, $F1, $05, $07, $F1
+dat_29_C2B2:
+	.byte $09, $0B, $F1, $0D, $0F, $F1
+dat_29_C2B8:
+	.byte $09, $0B, $F1, $0D, $0F, $3F
+dat_29_C2BE:
+	.byte $F1, $F1, $F1, $21, $23, $F1
+dat_29_C2C4:
+	.byte $11, $13, $F1, $21, $23, $F1
+dat_29_C2CA:
+	.byte $15, $17, $F1, $25, $27, $F1
+dat_29_C2D0:
+	.byte $F1, $F1, $F1, $19, $1B, $F1
+dat_29_C2D6:
+	.byte $F1, $F1, $F1, $1D, $1F, $F1
+dat_29_C2DC:
+	.byte $11, $13, $F1, $21, $23, $F1
+dat_29_C2E2:
+	.byte $15, $17, $F1, $25, $27, $3D
 dat_29_C2E8:
 	.res 18, $00
 	.byte $02, $02, $00, $00, $00, $00, $00, $00, $01, $01, $01, $01, $01, $01, $01, $01

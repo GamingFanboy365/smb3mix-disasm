@@ -92,8 +92,13 @@ differs because the game itself reads its code bytes as tile data: bank 62's
 $9B49 looks up a tile-memory row pointer at $8000,Y, and for a map position
 off the map's edge the index runs past that table and the pointer lands in
 bank 63 around $F000 - so those bytes must stay put (a port must keep them,
-or handle that edge). Bank 28 plays the same too since its third song set was found. Bank 26
-still differs (from frame 1625): a raw reference into it remains.
+or handle that edge). Banks 28 and 26 play the same too, since bank 28's third song set and bank
+26's tables of data pointers were found: all 32 banks that can be shifted,
+except 63 (above), play the same for 2400 frames of World 1. The tracer now
+finds tables of data pointers by itself: where code loads a zero page pointer
+from a table (table,X and table+1,X, or two split tables) and then reads
+through it, the table's entries are written as labels while they point into
+its bank or a fixed bank.
 
 ## Found bugs and quirks in Mix
 

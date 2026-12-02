@@ -202,6 +202,7 @@ class Tracer:
         self.imm_symbol = {}                          # (bank, insn) -> ('<'|'>', bank, addr)
         self.jsr_ptrs = []                            # pointer bytes set before a JSR
         self.discovered = []                          # entries found by discover()
+        self.ptr_tables = set()                       # (bank, lo, hi, user bank) data pointer tables
         self.cur_insn = None
         self.queue = collections.deque()
         self.pending = set()
@@ -242,6 +243,7 @@ class Tracer:
     def resolve_jsr_pointers(self):
         for bank, tb, routine, snap, st in self.jsr_ptrs:
             for zp in self.routine_pointers(tb, routine):
+                self.note_pointer_table(bank, zp, snap)
                 lo, hi = snap.get(('mem', zp)), snap.get(('mem', zp + 1))
                 lo_src, hi_src = snap.get(('memsrc', zp)), snap.get(('memsrc', zp + 1))
                 if None in (lo, hi, lo_src, hi_src):
@@ -254,10 +256,51 @@ class Tracer:
                 self.imm_symbol.setdefault(lo_src, ('<', rb, target))
                 self.imm_symbol.setdefault(hi_src, ('>', rb, target))
 
+    def note_pointer_table(self, bank, zp, st):
+        lo_t, hi_t = st.get(('memtab', zp)), st.get(('memtab', zp + 1))
+        if lo_t and hi_t and lo_t[0] == hi_t[0] == bank:
+            tb = self.resolve(lo_t[1], bank, st)
+            if tb is not None and tb == self.resolve(hi_t[1], bank, st):
+                self.ptr_tables.add((tb, lo_t[1], hi_t[1], bank))
+
+    def type_pointer_tables(self):
+        """Tables of data pointers found by note_pointer_table: entries are
+        taken while they point into the table's bank or a fixed bank,
+        stopping at the next label or at code."""
+        for tb, lo, hi, user in sorted(self.ptr_tables):
+            step = 2 if hi == lo + 1 else 1
+            base = self.base[tb]
+            items = self.items[tb]
+            i = 0
+            while i < 256:
+                la, ha = lo + i * step, hi + i * step
+                if not (self.in_bank(tb, la) and self.in_bank(tb, ha)):
+                    break
+                if i > 0 and (la in self.labels[tb] or ha in self.labels[tb]):
+                    break
+                if step == 1 and lo < hi and la >= hi:
+                    break
+                if any(self.cls[tb][x - base] != UNK for x in (la, ha)) or la in items or ha in items:
+                    break
+                target = self.byte(tb, la) | self.byte(tb, ha) << 8
+                rb = self.resolve(target, user, {})
+                if rb is None or (rb != tb and rb not in FIXED) or rb == tb and target in (la, ha):
+                    break
+                self.add_data_label(rb, target)
+                if step == 2:
+                    items[la] = ('word', rb, target, 0)
+                else:
+                    items[la] = ('lo', rb, target, 0)
+                    items[ha] = ('hi', rb, target, 0)
+                for x in ((la, la + 1) if step == 2 else (la, ha)):
+                    self.cls[tb][x - base] = DATA
+                i += 1
+
     def pointer_use(self, bank, zp, st, via):
         """An instruction reads through the pointer at zp: if both its bytes
         were stored from immediates, those make an address - written as
         #<label / #>label when it lies in this bank or a fixed bank."""
+        self.note_pointer_table(bank, zp, st)
         lo, hi = st.get(('mem', zp)), st.get(('mem', zp + 1))
         lo_src, hi_src = st.get(('memsrc', zp)), st.get(('memsrc', zp + 1))
         if lo is None or hi is None or lo_src is None or hi_src is None:
@@ -564,7 +607,7 @@ class Tracer:
                     if val in self.cfg.farcall and tb == 63:
                         self.far_call(bank, addr, val, state)
                     snap = {k: v for k, v in state.items()
-                            if isinstance(k, tuple) and k[0] in ('mem', 'memsrc') and
+                            if isinstance(k, tuple) and k[0] in ('mem', 'memsrc', 'memtab') and
                             isinstance(k[1], int) and k[1] < 0x100}
                     if snap and tb is not None:
                         self.jsr_ptrs.append((bank, tb, val, snap, dict(state)))
@@ -654,6 +697,8 @@ class Tracer:
             # (an interrupt handler, or a wait loop polling a variable).
             st[regs[mnem]] = val if mode == 'imm' else None
             st['src_' + regs[mnem]] = self.cur_insn if mode == 'imm' else None
+            st['tab_' + regs[mnem]] = (self.cur_insn[0], val) if mode in ('abx', 'aby') and \
+                val >= 0x8000 else None
         elif mnem in ('STA', 'STX', 'STY') and mode == 'abs' and val in (0x8000, 0x8001):
             # Direct MMC3 bank switching (PRG mode 1: register 6 is $C000,
             # register 7 is $A000).
@@ -667,6 +712,7 @@ class Tracer:
             r = st.get(mnem[2])
             st[('mem', val)] = r
             st[('memsrc', val)] = st.get('src_' + mnem[2])
+            st[('memtab', val)] = st.get('tab_' + mnem[2])
             if val in self.cfg.page_vars:
                 st[('pagevar', self.cfg.page_vars[val])] = r
                 st[('pagevarsrc', self.cfg.page_vars[val])] = st.get('src_' + mnem[2])
@@ -1481,6 +1527,7 @@ def main():
             t.run()
     t.discover()
     t.resolve_jsr_pointers()
+    t.type_pointer_tables()
     if args.levels and os.path.exists(args.levels):
         apply_levels(t, cfg, prg, args.levels)
     apply_music(t, cfg, prg)
