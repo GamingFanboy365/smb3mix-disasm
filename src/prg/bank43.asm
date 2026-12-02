@@ -733,7 +733,7 @@ loc_43_A5C1:
 loc_43_A5C6:
 	CLC
 	ADC $05D4
-	STA $0790,Y
+	STA ScorePopup_Value,Y
 	INC $05D4
 	LDA #$30
 	STA $0795,Y
@@ -745,11 +745,11 @@ loc_43_A5C6:
 	BCC loc_43_A5E4
 	LDA #$05
 loc_43_A5E4:
-	STA $079A,Y
+	STA ScorePopup_Y,Y
 	LDA $05B5,X
 	SEC
 	SBC Scroll_X
-	STA $079F,Y
+	STA ScorePopup_X,Y
 	RTS
 sub_43_A5F1:
 	LDA $05DC
@@ -1113,13 +1113,13 @@ loc_43_A8A3:
 	LDA Objects_State,Y
 	CMP #$02
 	BNE loc_43_A8BE
-	LDA $0637,Y
+	LDA Objects_OffscreenH,Y
 	AND #$C0
 	BEQ loc_43_A8C1
 loc_43_A8BE:
 	JMP sub_43_A9F9
 loc_43_A8C1:
-	LDA $065F,Y
+	LDA Objects_SpriteAttr,Y
 	AND #$40
 	STA Temp_02
 	ASL A
@@ -1334,7 +1334,7 @@ sub_43_AA45:
 	STY Temp_0E
 	JSR sub_00_C494
 	PLA
-	STA $0790,Y
+	STA ScorePopup_Value,Y
 	LDA $05AD,X
 	SEC
 	SBC Camera_Y
@@ -1344,11 +1344,11 @@ sub_43_AA45:
 	BCC loc_43_AA5F
 	LDA #$05
 loc_43_AA5F:
-	STA $079A,Y
+	STA ScorePopup_Y,Y
 	LDA $05B5,X
 	SEC
 	SBC Scroll_X
-	STA $079F,Y
+	STA ScorePopup_X,Y
 	LDA #$30
 	STA $0795,Y
 	LDY Temp_0E

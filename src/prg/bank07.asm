@@ -113,7 +113,7 @@ loc_07_A0B9:
 loc_07_A0D0:
 	LDA $055A
 	BNE loc_07_A08C
-	JSR sub_00_C448
+	JSR Object_FindFreeSlot
 	LDA #$54
 	STA Objects_ID,X
 	LDA Temp_04
@@ -934,15 +934,15 @@ loc_07_A72B:
 	LDX #$04
 loc_07_A72D:
 	STX Object_Slot
-	LDA $0790,X
+	LDA ScorePopup_Value,X
 	AND #$7F
 	BEQ loc_07_A74B
 	CMP #$0D
 	BCC loc_07_A746
-	LDA $0790,X
+	LDA ScorePopup_Value,X
 	AND #$80
 	ORA #$0D
-	STA $0790,X
+	STA ScorePopup_Value,X
 	AND #$7F
 loc_07_A746:
 	STA Temp_00
@@ -963,7 +963,7 @@ loc_07_A75E:
 	BNE loc_07_A76D
 loc_07_A763:
 	LDA #$00
-	STA $0790,X
+	STA ScorePopup_Value,X
 	RTS
 dat_07_A769:
 	.byte $03, $01, $00, $00
@@ -1000,24 +1000,24 @@ loc_07_A7A2:
 	LDA Frame_Counter
 	AND dat_07_A769,Y
 	BNE loc_07_A7BB
-	LDA $079A,X
+	LDA ScorePopup_Y,X
 	CMP #$04
 	BCC loc_07_A7BB
-	DEC $079A,X
+	DEC ScorePopup_Y,X
 loc_07_A7BB:
-	LDA $079F,X
+	LDA ScorePopup_X,X
 	SEC
 	SBC $077A
-	STA $079F,X
+	STA ScorePopup_X,X
 	CMP #$F8
 	BCS loc_07_A763
-	LDA $079A,X
+	LDA ScorePopup_Y,X
 	SEC
 	SBC $0779
-	STA $079A,X
+	STA ScorePopup_Y,X
 	CMP #$F8
 	BCS loc_07_A763
-	LDA $0790,X
+	LDA ScorePopup_Value,X
 	BMI loc_07_A7F1
 	LDA Objects_SpriteOffset,X
 	CLC
@@ -1062,18 +1062,18 @@ loc_07_A814:
 	CMP #$FF
 	BEQ loc_07_A837
 	STA Sprite_RAM+1,Y
-	LDA $079A,X
+	LDA ScorePopup_Y,X
 	STA Sprite_RAM,Y
-	LDA $079F,X
+	LDA ScorePopup_X,X
 	STA Sprite_RAM+3,Y
 	JSR sub_07_A855
 loc_07_A837:
 	LDY Temp_05
 	CPY #$FF
 	BEQ loc_07_A863
-	LDA $079A,X
+	LDA ScorePopup_Y,X
 	STA Sprite_RAM,Y
-	LDA $079F,X
+	LDA ScorePopup_X,X
 	LDX Temp_00
 	CLC
 	ADC dat_07_A6F7,X
@@ -1409,7 +1409,7 @@ loc_07_AAA5:
 loc_07_AACB:
 	JSR sub_00_C494
 	LDA #$85
-	STA $0790,Y
+	STA ScorePopup_Value,Y
 	LDA #$30
 	STA $0795,Y
 	LDA $0433,X
@@ -1417,11 +1417,11 @@ loc_07_AACB:
 	BCC loc_07_AAE1
 	LDA #$05
 loc_07_AAE1:
-	STA $079A,Y
+	STA ScorePopup_Y,Y
 	LDA $0437,X
 	SEC
 	SBC #$04
-	STA $079F,Y
+	STA ScorePopup_X,Y
 loc_07_AAED:
 	LDA #$00
 	STA $042F,X
@@ -1560,7 +1560,7 @@ loc_07_ABE5:
 loc_07_ABEB:
 	RTS
 loc_07_ABEC:
-	JSR sub_00_C448
+	JSR Object_FindFreeSlot
 	LDA #$B0
 	STA Objects_ID,X
 	INC $0470,X
@@ -1603,7 +1603,7 @@ loc_07_AC22:
 	STA $041E
 	RTS
 loc_07_AC44:
-	JSR sub_00_C448
+	JSR Object_FindFreeSlot
 	LDA #$50
 	STA Objects_ID,X
 	LDA #$80
@@ -1663,7 +1663,7 @@ loc_07_ACA5:
 	LDA $06B4,X
 	AND #$03
 	BEQ loc_07_AD0E
-	JSR sub_00_C448
+	JSR Object_FindFreeSlot
 	LDA $79D0,Y
 	STA Objects_X,X
 	LDA $79C8,Y
@@ -1680,7 +1680,7 @@ loc_07_ACD9:
 	CPY Temp_01
 	BNE loc_07_AD13
 	LDA dat_07_ACA3,Y
-	STA $065F,X
+	STA Objects_SpriteAttr,X
 	LDY Object_Slot
 	LDA $79C0,Y
 	SEC
@@ -1697,7 +1697,7 @@ loc_07_ACD9:
 	LDA #$28
 	STA $066F,X
 	LDA #$FF
-	STA $0637,X
+	STA Objects_OffscreenH,X
 loc_07_AD0C:
 	LDX Object_Slot
 loc_07_AD0E:
@@ -1892,7 +1892,7 @@ loc_07_AE93:
 	ADC #$11
 	CMP #$22
 	BCC loc_07_AE92
-	JSR sub_00_C448
+	JSR Object_FindFreeSlot
 	LDY Object_Slot
 	LDA $79B0,Y
 	LSR A
@@ -1923,7 +1923,7 @@ loc_07_AEE4:
 	LDA dat_07_AE8C,Y
 	STA Objects_XVel,X
 	LDA dat_07_AE8E,Y
-	STA $065F,X
+	STA Objects_SpriteAttr,X
 	LDA dat_07_AE90,Y
 	STA Objects_Var2,X
 	LDX Object_Slot

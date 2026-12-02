@@ -1557,8 +1557,8 @@ loc_27_BD75:
 loc_27_BD76:
 	LDY #$04
 loc_27_BD78:
-	LDA $0637,Y
-	ORA $0667,Y
+	LDA Objects_OffscreenH,Y
+	ORA Objects_OffscreenV,Y
 	BNE loc_27_BDA5
 	LDX Objects_State,Y
 	LDA dat_14_DDB0,X
@@ -1669,7 +1669,7 @@ loc_27_BE77:
 	TYA
 	TAX
 	LDA #$05
-	JSR sub_00_C46D
+	JSR ScorePopup_Spawn
 	LDX Object_Slot
 	LDA #$06
 	STA Objects_State,Y

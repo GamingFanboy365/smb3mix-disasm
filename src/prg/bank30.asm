@@ -839,11 +839,11 @@ loc_30_C634:
 	DEX
 	BNE loc_30_C634
 loc_30_C63C:
-	LDA #<sub_00_D65E
+	LDA #<Object_ClearVars
 	STA FarCall_Target
-	LDA #>sub_00_D65E
+	LDA #>Object_ClearVars
 	STA FarCall_Target+1
-	LDA #.bank(sub_00_D65E)
+	LDA #.bank(Object_ClearVars)
 	JSR FarCall_MapC000
 	LDA #$E6
 	STA Objects_ID,X
@@ -1213,7 +1213,7 @@ loc_30_C911:
 	STA $0460,X
 	JSR Object_PlayerDistX
 	LDA dat_07_AE7D,Y
-	STA $065F,X
+	STA Objects_SpriteAttr,X
 	LDX Object_Slot
 loc_30_C94A:
 	RTS
@@ -1789,11 +1789,11 @@ loc_30_CE34:
 	DEX
 	BNE loc_30_CE25
 	LDX #$00
-	LDA #<sub_00_D65E
+	LDA #<Object_ClearVars
 	STA FarCall_Target
-	LDA #>sub_00_D65E
+	LDA #>Object_ClearVars
 	STA FarCall_Target+1
-	LDA #.bank(sub_00_D65E)
+	LDA #.bank(Object_ClearVars)
 	JSR FarCall_MapC000
 	LDA #$02
 	STA Objects_State,X
@@ -1813,7 +1813,7 @@ loc_30_CE34:
 	LDA #$0A
 	STA $7956
 	LDA #$00
-	STA $065F,X
+	STA Objects_SpriteAttr,X
 	RTS
 	JSR sub_30_CDC4
 	LDA #$16

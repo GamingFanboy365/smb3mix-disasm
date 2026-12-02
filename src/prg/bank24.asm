@@ -8,7 +8,7 @@ Objects_UpdateAll_Sub4:
 	LSR A
 	BNE loc_24_A03A
 	LDX #$00
-	JSR sub_00_D65E
+	JSR Object_ClearVars
 	LDA #$81
 	STA $05D3
 	LDA #$20
@@ -2764,11 +2764,11 @@ sub_24_B976:
 sub_24_B9A1:
 	LDX #$00
 	STA Objects_ID,X
-	LDA #<sub_00_D65E
+	LDA #<Object_ClearVars
 	STA FarCall_Target
-	LDA #>sub_00_D65E
+	LDA #>Object_ClearVars
 	STA FarCall_Target+1
-	LDA #.bank(sub_00_D65E)
+	LDA #.bank(Object_ClearVars)
 	JSR FarCall_MapC000
 	LDA #$02
 	STA Objects_State,X

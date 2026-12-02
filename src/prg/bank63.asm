@@ -1069,19 +1069,20 @@ loc_63_F4B5:
 NMI_ModeTable:
 NMI_Data3 = * + 1
 	.word loc_63_F4D4 - 1
-	.word loc_63_F70F - 1
+	.word NMI_TitleScreen - 1
 	.word loc_22_CF89 - 1
 	.word loc_63_F676 - 1
 	.word loc_63_F58D - 1
 	.word loc_63_F676 - 1
-	.word loc_63_F4E1 - 1
+	.word NMI_Gameplay - 1
 loc_63_F4D4:
 	LDA #$47
 	STA MMC3_BANK_SELECT
 	LDA #$1A
 	STA MMC3_BANK_DATA
 	JMP loc_63_F604
-loc_63_F4E1:
+; NMI_Mode $C0: the map and levels.
+NMI_Gameplay:
 	LDA #$00
 	STA PPUMASK
 	STA OAMADDR
@@ -1327,7 +1328,7 @@ loc_63_F702:
 	STA MMC3_IRQ_ENABLE
 	CLI
 	JMP loc_63_F559
-loc_63_F70F:
+NMI_TitleScreen:
 	LDA #$00
 	STA PPUMASK
 	STA OAMADDR
@@ -1412,13 +1413,14 @@ loc_63_F79C:
 ; IRQ handlers by screen split mode ($0101 / 16, in steps of 2), through RTS.
 IRQ_ModeTable:
 IRQ_Data1 = * + 1
-	.word loc_63_F7C2 - 1
+	.word IRQ_Gameplay - 1
 	.word IRQ_TitleScreen - 1
 	.word loc_63_F982 - 1
 	.word loc_63_FADA - 1
 	.word loc_63_F8A6 - 1
 	.word loc_63_FB73 - 1
-loc_63_F7C2:
+; IRQ_Mode $00: the map and levels.
+IRQ_Gameplay:
 	LDA $03D6
 	BEQ loc_63_F7CA
 	JMP loc_63_F8BA

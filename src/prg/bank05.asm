@@ -166,11 +166,11 @@ Obj_9E_Main:
 loc_05_A260:
 	LDA Objects_Timer,X
 	BEQ loc_05_A275
-	STA $0637,X
+	STA Objects_OffscreenH,X
 	CMP #$01
 	BNE loc_05_A274
 Obj_9E_Sub1:
-	JSR sub_00_D986
+	JSR Object_CalcOffscreenH
 	LDA #$13
 	JSR sub_00_C9C6
 loc_05_A274:
@@ -186,7 +186,7 @@ loc_05_A27C:
 	BMI loc_05_A287
 	LDA #$80
 loc_05_A287:
-	STA $065F,X
+	STA Objects_SpriteAttr,X
 	LDA Frame_Counter
 	AND #$03
 	BNE loc_05_A29F
@@ -252,7 +252,7 @@ loc_05_A2F9:
 loc_05_A2FE:
 	JSR Object_DeleteIfOffscreen
 loc_05_A301:
-	JMP sub_00_D7BE
+	JMP Object_DrawMirrored
 Obj_B3_Data1:
 	.byte $0A, $F6
 Obj_94_Data1:
@@ -316,7 +316,7 @@ loc_05_A368:
 	JSR sub_00_D2DC
 	JSR Object_MoveX
 	JSR Object_MoveYCapped
-	JSR sub_00_D7BE
+	JSR Object_DrawMirrored
 	PLA
 	TAY
 	AND #$01
@@ -424,7 +424,7 @@ Obj_B3_Main:
 	TAY
 	LDA Obj_B3_Data2,Y
 	STA $0460,X
-	JSR sub_00_D7B5
+	JSR Object_Draw
 	LDA Sprite_RAM+2,Y
 	AND #$3F
 	STA Sprite_RAM+2,Y
@@ -464,7 +464,7 @@ loc_05_A487:
 Obj_B3_Sub1:
 	LDA #$20
 	STA Objects_Timer,X
-	JSR sub_00_D2CC
+	JSR Object_TurnAround
 	JSR Object_MoveX
 	JSR Object_MoveX
 Obj_B0_Init:
@@ -482,8 +482,8 @@ Obj_B0_Main:
 Obj_B0_Sub1:
 	LDA #$00
 	STA Objects_Frame,X
-	STA $065F,X
-	LDA $0637,X
+	STA Objects_SpriteAttr,X
+	LDA Objects_OffscreenH,X
 	STA $7C1B
 	LDA Objects_X,X
 	PHA
@@ -494,14 +494,14 @@ Obj_B0_Sub1:
 	PHA
 	ADC #$00
 	STA Objects_XHi,X
-	ASL $0637,X
-	JSR sub_00_D7E6
+	ASL Objects_OffscreenH,X
+	JSR Object_DrawByFrame
 	PLA
 	STA Objects_XHi,X
 	PLA
 	STA Objects_X,X
 	JSR Object_CalcScreenPos
-	LDA $0667,X
+	LDA Objects_OffscreenV,X
 	BNE loc_05_A52E
 	LDA Objects_ScreenY,X
 	STA Temp_00
@@ -608,11 +608,11 @@ loc_05_A5A4:
 	BCC loc_05_A5AB
 	LDA #$40
 loc_05_A5AB:
-	STA $065F,X
+	STA Objects_SpriteAttr,X
 	CPY #$03
 	BEQ loc_05_A5C0
 	LDA #$04
-	LDY $065F,X
+	LDY Objects_SpriteAttr,X
 	BEQ loc_05_A5BB
 	LDA #$FC
 loc_05_A5BB:
@@ -624,7 +624,7 @@ loc_05_A5C0:
 	LDA Obj_9D_Data2,Y
 	PHA
 	STA Objects_Frame,X
-	JSR sub_00_D7E6
+	JSR Object_DrawByFrame
 	PLA
 	CLC
 	ADC #$06
@@ -642,7 +642,7 @@ loc_05_A5C0:
 	CLC
 	ADC #$10
 	STA Objects_SpriteOffset,X
-	JSR sub_00_D7B5
+	JSR Object_Draw
 	PLA
 	STA Objects_YHi,X
 	PLA
@@ -654,7 +654,7 @@ loc_05_A5F7:
 	RTS
 loc_05_A5FB:
 	LDA #$80
-	STA $065F,X
+	STA Objects_SpriteAttr,X
 	LDA Objects_X,X
 	PHA
 	LDY Objects_Var2,X
@@ -672,10 +672,10 @@ loc_05_A612:
 	BCC loc_05_A619
 	LDA #$C0
 loc_05_A619:
-	STA $065F,X
+	STA Objects_SpriteAttr,X
 	CPY #$03
 	BEQ loc_05_A630
-	LDA $065F,X
+	LDA Objects_SpriteAttr,X
 	ASL A
 	ASL A
 	LDA #$04
@@ -690,7 +690,7 @@ loc_05_A630:
 	LDA Obj_9D_Data2,Y
 	PHA
 	STA Objects_Frame,X
-	JSR sub_00_D7E6
+	JSR Object_DrawByFrame
 	PLA
 	CLC
 	ADC #$06
@@ -708,7 +708,7 @@ loc_05_A630:
 	CLC
 	ADC #$10
 	STA Objects_SpriteOffset,X
-	JSR sub_00_D7B5
+	JSR Object_Draw
 	PLA
 	STA Objects_YHi,X
 	PLA
@@ -822,7 +822,7 @@ loc_05_A72D:
 	ADC Objects_Y,X
 	STA Objects_Y,X
 	LDA #$80
-	STA $065F,X
+	STA Objects_SpriteAttr,X
 	BNE loc_05_A73F
 Obj_A2_Init:
 	LDY #$21
@@ -853,7 +853,7 @@ Obj_A0_Data3:
 Obj_A0_Main:
 	JSR Object_DeleteIfOffscreen
 	LDA Objects_Var2,X
-	LDY $065F,X
+	LDY Objects_SpriteAttr,X
 	BPL loc_05_A773
 	CLC
 	ADC #$02
@@ -862,14 +862,14 @@ loc_05_A773:
 	BNE loc_05_A782
 	JSR Object_CalcScreenPos
 	LDA #$01
-	STA $0637,X
+	STA Objects_OffscreenH,X
 	JMP loc_05_A894
 loc_05_A782:
 	JSR Object_PlayerDistX
-	LDA $065F,X
+	LDA Objects_SpriteAttr,X
 	AND #$BF
 	ORA Obj_A0_Data2,Y
-	STA $065F,X
+	STA Objects_SpriteAttr,X
 	LDA Objects_SpriteOffset,X
 	CLC
 	ADC #$08
@@ -903,13 +903,13 @@ loc_05_A7C9:
 	INC Objects_Frame,X
 	INC Objects_Frame,X
 loc_05_A7CF:
-	JSR sub_00_D7E6
-	JSR sub_00_DF2A
+	JSR Object_DrawByFrame
+	JSR Object_PlayerDistY
 	STY Temp_00
 	LDY Objects_SpriteOffset,X
 	LDA $0677,X
 	BMI loc_05_A802
-	LDA $065F,X
+	LDA Objects_SpriteAttr,X
 	BMI loc_05_A7F3
 	LDA Sprite_RAM+2,Y
 	AND #$BF
@@ -925,7 +925,7 @@ loc_05_A7F3:
 	STA Sprite_RAM+14,Y
 	BNE loc_05_A833
 loc_05_A802:
-	LDA $065F,X
+	LDA Objects_SpriteAttr,X
 	BMI loc_05_A823
 	LDX Temp_00
 	LDA Sprite_RAM+2,Y
@@ -953,7 +953,7 @@ loc_05_A833:
 	STA Sprite_RAM+6,Y
 loc_05_A83D:
 	LDX Object_Slot
-	LDA $0667,X
+	LDA Objects_OffscreenV,X
 	BNE loc_05_A894
 	LDA #$01
 	STA Temp_00
@@ -963,7 +963,7 @@ loc_05_A83D:
 	LDA $066F,X
 	STA Temp_00
 loc_05_A854:
-	LDA $0637,X
+	LDA Objects_OffscreenH,X
 	BMI loc_05_A865
 	LDA Objects_Var1,X
 	SEC
@@ -972,7 +972,7 @@ loc_05_A854:
 	SBC Camera_Y
 	STA $01F8,Y
 loc_05_A865:
-	LDA $0637,X
+	LDA Objects_OffscreenH,X
 	AND #$40
 	BNE loc_05_A878
 	LDA Objects_Var1,X
@@ -1042,7 +1042,7 @@ loc_05_A8E1:
 loc_05_A8E6:
 	LDA $0677,X
 	BPL loc_05_A903
-	LDA $065F,X
+	LDA Objects_SpriteAttr,X
 	BMI loc_05_A903
 	LDA #$00
 	STA $044B,X
@@ -1056,7 +1056,7 @@ loc_05_A900:
 loc_05_A903:
 	LDA Objects_Timer,X
 	BNE loc_05_A968
-	LDA $065F,X
+	LDA Objects_SpriteAttr,X
 	BPL loc_05_A91F
 	LDA $0677,X
 	LSR A
@@ -1081,7 +1081,7 @@ loc_05_A92E:
 loc_05_A92F:
 	LDA $0677,X
 	BPL loc_05_A94C
-	LDA $065F,X
+	LDA Objects_SpriteAttr,X
 	BPL loc_05_A94C
 	LDA #$00
 	STA $044B,X
@@ -1095,7 +1095,7 @@ loc_05_A949:
 loc_05_A94C:
 	LDA Objects_Timer,X
 	BNE loc_05_A968
-	LDA $065F,X
+	LDA Objects_SpriteAttr,X
 	BMI loc_05_A91F
 	LDA $0677,X
 	LSR A
@@ -1114,7 +1114,7 @@ dat_05_A96B:
 	.byte $0B, $0E
 Obj_A0_Sub1:
 	LDY #$00
-	LDA $065F,X
+	LDA Objects_SpriteAttr,X
 	BPL loc_05_A976
 	LDY #$10
 loc_05_A976:
@@ -1137,7 +1137,7 @@ sub_05_A985:
 	LDA #$05
 	STA ExtraObj_ID,Y
 	STY Temp_00
-	JSR sub_00_DF2A
+	JSR Object_PlayerDistY
 	STY Temp_05
 	JSR Object_PlayerDistX
 	STY Temp_06
@@ -1172,7 +1172,7 @@ Obj_9D_Sub2:
 	STY Temp_02
 	STA Temp_01
 	LDX Object_Slot
-	LDA $0667,X
+	LDA Objects_OffscreenV,X
 	BNE loc_05_A9FA
 	LDY #$40
 	LDA Objects_ScreenX,X
@@ -1180,7 +1180,7 @@ Obj_9D_Sub2:
 	LDY #$C0
 loc_05_A9ED:
 	CPY Temp_01
-	EOR $0637,X
+	EOR Objects_OffscreenH,X
 	BMI loc_05_A9F8
 	BCC loc_05_A9FA
 	BCS loc_05_A9FD
@@ -1211,7 +1211,7 @@ Obj_AD_Init:
 Obj_AD_Sub1:
 	JSR Object_PlayerDistX
 	LDA Obj_AD_Data1,Y
-	STA $065F,X
+	STA Objects_SpriteAttr,X
 	RTS
 Obj_AD_Data2:
 	.byte $00, $20, $16, $20, $20, $10
@@ -1221,15 +1221,15 @@ Obj_AD_Main:
 	BEQ loc_05_AA2D
 	JMP loc_05_ABB5
 loc_05_AA2D:
-	LDA $065F,X
+	LDA Objects_SpriteAttr,X
 	ORA #$20
-	STA $065F,X
+	STA Objects_SpriteAttr,X
 	JSR Object_DeleteIfOffscreen
 	LDA Objects_SpriteOffset,X
 	CLC
 	ADC #$08
 	STA Objects_SpriteOffset,X
-	JSR sub_00_D7B5
+	JSR Object_Draw
 	LDA Objects_Frame,X
 	CMP #$01
 	BNE loc_05_AA73
@@ -1239,7 +1239,7 @@ loc_05_AA2D:
 	SEC
 	SBC #$08
 	STA $01F8,Y
-	LDA $065F,X
+	LDA Objects_SpriteAttr,X
 	ASL A
 	ASL A
 	LDA #$00
@@ -1383,7 +1383,7 @@ loc_05_AB46:
 	STA $04F1
 	LDA $05D4
 	INC $05D4
-	JSR sub_00_C464
+	JSR Object_AwardPoints
 loc_05_AB64:
 	RTS
 Obj_AD_Data3:
@@ -1406,7 +1406,7 @@ Obj_AD_Sub4:
 	LDA #$18
 loc_05_AB8F:
 	STA Temp_02
-	LDA $065F,X
+	LDA Objects_SpriteAttr,X
 	ASL A
 	ASL A
 	STY Temp_00
@@ -1434,7 +1434,7 @@ loc_05_ABBF:
 	TYA
 	STA Objects_Frame,X
 	LDA #$20
-	STA $065F,X
+	STA Objects_SpriteAttr,X
 	JMP sub_00_D7CF
 Obj_AE_Init:
 	LDA Objects_Y,X
@@ -1449,12 +1449,12 @@ loc_05_ABD8:
 	.byte $60, $70, $80, $90, $A0, $B0, $C0, $D0
 Obj_AE_Main:
 	JSR Object_DeleteIfOffscreen
-	JSR sub_00_D7B5
-	LDA $0637,X
+	JSR Object_Draw
+	LDA Objects_OffscreenH,X
 	PHA
 	ASL A
 	ASL A
-	STA $0637,X
+	STA Objects_OffscreenH,X
 	LDA Objects_X,X
 	PHA
 	CLC
@@ -1468,13 +1468,13 @@ Obj_AE_Main:
 	CLC
 	ADC #$08
 	STA Objects_SpriteOffset,X
-	JSR sub_00_D7B5
+	JSR Object_Draw
 	PLA
 	STA Objects_XHi,X
 	PLA
 	STA Objects_X,X
 	PLA
-	STA $0637,X
+	STA Objects_OffscreenH,X
 	JSR Object_CalcScreenPos
 	LDA Objects_Frozen
 	BNE loc_05_ABD8
@@ -1621,9 +1621,9 @@ loc_05_ACE7:
 loc_05_AD0F:
 	RTS
 Obj_AE_Sub2:
-	LDA $0667,X
+	LDA Objects_OffscreenV,X
 	BNE Obj_AF_Init
-	LDA $0637,X
+	LDA Objects_OffscreenH,X
 	AND #$C0
 	CMP #$C0
 	BEQ Obj_AF_Init
@@ -1638,9 +1638,9 @@ loc_05_AD25:
 	LDA Objects_ID,X
 	CMP #$AE
 	BNE loc_05_AD7D
-	LDA $0667,X
+	LDA Objects_OffscreenV,X
 	BNE loc_05_AD7D
-	LDA $0637,X
+	LDA Objects_OffscreenH,X
 	AND #$C0
 	CMP #$C0
 	BEQ loc_05_AD7D
@@ -1863,14 +1863,14 @@ Obj_AF_Data4:
 Obj_AF_Data5:
 	.byte $08, $00
 Obj_AF_Sub3:
-	LDA $065F,X
+	LDA Objects_SpriteAttr,X
 	AND #$DF
 	LDY $0406,X
 	BNE loc_05_AEDD
 	ORA #$20
 loc_05_AEDD:
-	STA $065F,X
-	LDA $0637,X
+	STA Objects_SpriteAttr,X
+	LDA Objects_OffscreenH,X
 	STA $7C1B
 	LDA Objects_X,X
 	PHA
@@ -1881,7 +1881,7 @@ loc_05_AEDD:
 	PHA
 	ADC #$00
 	STA Objects_XHi,X
-	ASL $0637,X
+	ASL Objects_OffscreenH,X
 	JSR sub_00_D7CF
 	PLA
 	STA Objects_XHi,X
@@ -1889,7 +1889,7 @@ loc_05_AEDD:
 	STA Objects_X,X
 	JSR Object_CalcScreenPos
 	LDY Objects_SpriteOffset,X
-	LDA $0667,X
+	LDA Objects_OffscreenV,X
 	BNE loc_05_AECC
 	LDA Objects_ScreenY,X
 	STA Temp_00
@@ -2097,10 +2097,10 @@ Obj_A8_Sub1:
 	LDA $03D6
 	BEQ loc_05_B0B3
 	LDA #$00
-	STA $0637,X
+	STA Objects_OffscreenH,X
 	BEQ loc_05_B0B6
 loc_05_B0B3:
-	JSR sub_00_D986
+	JSR Object_CalcOffscreenH
 loc_05_B0B6:
 	LDA Objects_Var1,X
 	CMP #$20
@@ -2125,7 +2125,7 @@ loc_05_B0D5:
 	LDA #$00
 	STA Temp_00
 loc_05_B0DE:
-	ASL $0637,X
+	ASL Objects_OffscreenH,X
 	BCS loc_05_B0E8
 	LDA Objects_ScreenY,X
 	STA Sprite_RAM,Y
@@ -2215,7 +2215,7 @@ Obj_9F_Sub1:
 	BMI loc_05_B170
 	LDA #$40
 loc_05_B170:
-	STA $065F,X
+	STA Objects_SpriteAttr,X
 	RTS
 Obj_9F_Data1:
 	.byte $08, $F8
@@ -2244,7 +2244,7 @@ loc_05_B18E:
 	LSR A
 	AND #$01
 	STA Objects_Frame,X
-	JSR sub_00_D7B5
+	JSR Object_Draw
 	LDA Objects_Frozen
 	BNE loc_05_B17E
 	INC $044B,X
@@ -2329,7 +2329,7 @@ loc_05_B23D:
 	RTS
 Obj_93_Init:
 	LDA #$02
-	STA $065F,X
+	STA Objects_SpriteAttr,X
 Obj_90_Init:
 	LDA #$00
 	STA $C6,X
@@ -2363,7 +2363,7 @@ Obj_92_Main:
 	BNE loc_05_B2A3
 	LDA Objects_Var2,X
 	AND #$01
-	ORA $065F,X
+	ORA Objects_SpriteAttr,X
 	TAY
 	LDA Objects_Timer,X
 	BNE loc_05_B292
@@ -3768,7 +3768,7 @@ loc_05_BC24:
 	LDA dat_05_BC1E,Y
 	STA Objects_XVel,X
 	LDA dat_05_BC20,Y
-	STA $065F,X
+	STA Objects_SpriteAttr,X
 	LDA dat_05_BC22,Y
 	STA Objects_Var2,X
 	LDA #$03
@@ -3801,7 +3801,7 @@ loc_05_BC76:
 	LDX Object_Slot
 	RTS
 loc_05_BC7C:
-	JSR sub_00_D65E
+	JSR Object_ClearVars
 	LDA #$02
 	STA Objects_State,X
 	RTS
@@ -3819,7 +3819,7 @@ loc_05_BC8D:
 loc_05_BC97:
 	CPY #$05
 	BCS loc_05_BCA1
-	STA $0790,Y
+	STA ScorePopup_Value,Y
 	STA $0795,Y
 loc_05_BCA1:
 	CPY #$03
@@ -4198,7 +4198,7 @@ Obj_98_Main:
 	ASL A
 	ASL A
 	ASL A
-	STA $065F,X
+	STA Objects_SpriteAttr,X
 	JSR sub_00_C72A
 	LDA a:$00E5
 	SEC
@@ -4230,21 +4230,21 @@ Obj_98_Sub1:
 	SBC #$98
 	LSR A
 	STA Objects_Frame,X
-	JSR sub_00_D986
-	JSR sub_00_D9CA
+	JSR Object_CalcOffscreenH
+	JSR Object_CalcOffscreenV
 	JSR Object_CalcScreenPos
-	JSR sub_00_D7E6
+	JSR Object_DrawByFrame
 	LDA Objects_Frame,X
 	BNE loc_05_BFE7
-	LDA $0667,X
+	LDA Objects_OffscreenV,X
 	STA Temp_04
-	LDA $0637,X
+	LDA Objects_OffscreenH,X
 	STA Temp_07
 	TYA
 	CLC
 	ADC #$08
 	TAY
-	LDA $065F,X
+	LDA Objects_SpriteAttr,X
 	BPL loc_05_BFCB
 	LDA Temp_00
 	SEC
@@ -4262,7 +4262,7 @@ loc_05_BFCB:
 	ORA Temp_03
 	STA Temp_03
 	LDX #$0E
-	JSR sub_00_D84E
+	JSR Object_DrawSpritePair
 	LDX Object_Slot
 loc_05_BFE7:
 	RTS
