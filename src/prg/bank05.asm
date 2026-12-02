@@ -1088,7 +1088,7 @@ loc_05_A976:
 	STY Temp_00
 	LDY #$03
 	JSR sub_00_C432
-loc_05_A97D:
+sub_05_A97D:
 	LDA Objects_X,X
 	CLC
 	ADC #$03

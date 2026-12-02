@@ -1991,10 +1991,25 @@ sub_29_D307:
 	STA $055A
 	JSR sub_29_CE69
 	RTS
-	.byte $00, $02, $03, $01, $00, $FE, $FD, $FF, $CE, $20, $7C, $29, $03, $A4, $FC, $10
-	.byte $02, $09, $04, $A8, $B9, $C6, $D4, $48, $18, $6D, $36, $05, $8D, $36, $05, $68
-	.byte $8D, $1F, $7C, $60
-loc_29_D4EA:
+dat_29_D4C6:
+	.byte $00, $02, $03, $01, $00, $FE, $FD, $FF
+sub_29_D4CE:
+	DEC $7C20
+	AND #$03
+	LDY Scroll_Y
+	BPL loc_29_D4D9
+	ORA #$04
+loc_29_D4D9:
+	TAY
+	LDA dat_29_D4C6,Y
+	PHA
+	CLC
+	ADC $0536
+	STA $0536
+	PLA
+	STA $7C1F
+	RTS
+sub_29_D4EA:
 	LDY $0564
 	BEQ loc_29_D50C
 	CPY #$FF

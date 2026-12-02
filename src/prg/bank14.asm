@@ -2768,6 +2768,7 @@ loc_14_DB79:
 	AND #$07
 	BNE loc_14_DB62
 	RTS
+dat_14_DBB7:
 	.res 50, $02
 	.byte $47, $5C, $5C, $5C, $5C, $5C, $5C, $5C, $5C, $5C, $5C, $5D, $02, $02, $02, $02
 	.byte $5E, $4B, $4B, $4B, $4B, $4B, $4B, $4B, $4B, $4B, $4B, $4C, $02, $02, $02, $02
@@ -2783,9 +2784,9 @@ loc_14_DB79:
 	.byte $FF
 loc_14_DD68:
 	LDY TileMem_Offset
-	LDA #$B7
+	LDA #<dat_14_DBB7
 	STA Temp_00
-	LDA #$DB
+	LDA #>dat_14_DBB7
 	STA Temp_01
 loc_14_DD73:
 	LDA (Temp_00),Y

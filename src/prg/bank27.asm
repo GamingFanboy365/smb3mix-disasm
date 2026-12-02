@@ -345,9 +345,10 @@ dat_27_A1E3:
 dat_27_A94D:
 	.byte $AA, $8A, $6A, $4A, $2A, $06, $E6, $C6, $A6, $86, $66, $46, $26, $06
 dat_27_A95B:
-	.byte $22, $22, $22, $22, $22, $22, $21, $21, $21, $21, $21, $21, $21, $21, $C6, $DE
-	.byte $CB, $DB, $D3, $FE, $F0, $FE, $B2, $DB, $D4, $D0, $CB, $EA, $FF, $C3, $B7, $B4
-	.byte $FE, $B4, $BD, $B3, $FF
+	.byte $22, $22, $22, $22, $22, $22, $21, $21, $21, $21, $21, $21, $21, $21
+dat_27_A969:
+	.byte $C6, $DE, $CB, $DB, $D3, $FE, $F0, $FE, $B2, $DB, $D4, $D0, $CB, $EA, $FF, $C3
+	.byte $B7, $B4, $FE, $B4, $BD, $B3, $FF
 sub_27_A980:
 	LDA World_Current
 	ASL A
@@ -422,9 +423,9 @@ loc_27_A9F7:
 	STA Temp_03
 	BNE loc_27_AA18
 loc_27_AA0C:
-	LDA #$69
+	LDA #<dat_27_A969
 	STA Temp_00
-	LDA #$A9
+	LDA #>dat_27_A969
 	STA Temp_01
 	LDA #$C9
 	STA Temp_03

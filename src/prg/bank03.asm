@@ -1000,9 +1000,9 @@ sub_03_A956:
 	STA Temp_07
 	RTS
 sub_03_A96B:
-	LDA #$9F
+	LDA #<sub_30_C79F
 	STA FarCall_Target
-	LDA #$C7
+	LDA #>sub_30_C79F
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000
@@ -2704,7 +2704,8 @@ loc_03_B637:
 	LDA Objects_YHi,X
 	STA $0450,Y
 	RTS
-	.byte $A9, $0F
+sub_03_B65E:
+	LDA #$0F
 sub_03_B660:
 	STA Temp_01
 	TXA
@@ -3706,9 +3707,9 @@ loc_03_BDF8:
 	LDA $1E
 	CMP #$03
 	BNE loc_03_BE0B
-	LDA #$05
+	LDA #<sub_30_CE05
 	STA FarCall_Target
-	LDA #$CE
+	LDA #>sub_30_CE05
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000

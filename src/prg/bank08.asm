@@ -32,9 +32,9 @@ dat_08_A071:
 dat_08_A07F:
 	.byte $40, $4F, $4F, $50, $4F, $4F, $4F
 sub_08_A086:
-	LDA #$49
+	LDA #<sub_30_C449
 	STA FarCall_Target
-	LDA #$C4
+	LDA #>sub_30_C449
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000
@@ -163,9 +163,9 @@ loc_08_A191:
 loc_08_A194:
 	RTS
 sub_08_A195:
-	LDA #$6D
+	LDA #<sub_29_C36D
 	STA FarCall_Target
-	LDA #$C3
+	LDA #>sub_29_C36D
 	STA FarCall_Target+1
 	LDA #$1D
 	JMP FarCall_MapC000
@@ -189,9 +189,9 @@ sub_08_A1BF:
 	BEQ loc_08_A1C4
 	RTS
 loc_08_A1C4:
-	LDA #$71
+	LDA #<sub_30_C571
 	STA FarCall_Target
-	LDA #$C5
+	LDA #>sub_30_C571
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000
@@ -386,9 +386,9 @@ loc_08_A327:
 sub_08_A355:
 	LDA $7C20
 	BEQ loc_08_A367
-	LDA #$CE
+	LDA #<sub_29_D4CE
 	STA FarCall_Target
-	LDA #$D4
+	LDA #>sub_29_D4CE
 	STA FarCall_Target+1
 	LDA #$1D
 	JMP FarCall_MapC000
@@ -396,16 +396,16 @@ loc_08_A367:
 	STA $7C1F
 	RTS
 sub_08_A36B:
-	LDA #$EA
+	LDA #<sub_29_D4EA
 	STA FarCall_Target
-	LDA #$D4
+	LDA #>sub_29_D4EA
 	STA FarCall_Target+1
 	LDA #$1D
 	JMP FarCall_MapC000
 sub_08_A378:
-	LDA #$F1
+	LDA #<sub_30_C3F1
 	STA FarCall_Target
-	LDA #$C3
+	LDA #>sub_30_C3F1
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000
@@ -2550,9 +2550,9 @@ loc_08_B4CC:
 	TAY
 	RTS
 sub_08_B4CF:
-	LDA #$D7
+	LDA #<sub_30_CDD7
 	STA FarCall_Target
-	LDA #$CD
+	LDA #>sub_30_CDD7
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000
@@ -3904,9 +3904,9 @@ loc_08_BE7F:
 	STA $EE
 	RTS
 sub_08_BE85:
-	LDA #$E0
+	LDA #<sub_30_C4E0
 	STA FarCall_Target
-	LDA #$C4
+	LDA #>sub_30_C4E0
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000

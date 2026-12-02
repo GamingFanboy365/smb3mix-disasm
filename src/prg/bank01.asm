@@ -2345,9 +2345,9 @@ loc_01_B43A:
 	LDA $1E
 	CMP #$03
 	BNE loc_01_B452
-	LDA #$05
+	LDA #<sub_30_CE05
 	STA FarCall_Target
-	LDA #$CE
+	LDA #>sub_30_CE05
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000
@@ -3324,9 +3324,9 @@ loc_01_BBEB:
 	LDA $1E
 	CMP #$03
 	BNE loc_01_BC0C
-	LDA #$05
+	LDA #<sub_30_CE05
 	STA FarCall_Target
-	LDA #$CE
+	LDA #>sub_30_CE05
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000
@@ -3341,9 +3341,9 @@ loc_01_BC1B:
 	LDA Sound_RequestSFX
 	ORA #$08
 	STA Sound_RequestSFX
-	LDA #$E2
+	LDA #<sub_03_AEE2
 	STA FarCall_Target
-	LDA #$AE
+	LDA #>sub_03_AEE2
 	STA FarCall_Target+1
 	LDA #$03
 	JMP FarCall_MapA000

@@ -79,6 +79,17 @@ items. `furb_cli` (an accurate emulator the owner supplied, run only as an
 outside reference) agrees with `nesemu.py` on the World 1 map, apart from
 scratch RAM, the stack and sound state.
 
+## Found bugs and quirks in Mix
+
+- Bank 30's object code at $C8FC (far-called from bank 7, so bank 30 is at
+  $C000) does a plain `JSR $DF19`, which lands in bank 30's own $FF fill;
+  elsewhere bank 30 reaches bank 0's routine at $DF19 with a far call, so
+  that was evidently meant. The path presumably never runs. The source writes
+  the operand as bank 0's routine (`callbank 30 DF19 0`); the bytes are the
+  same either way.
+- Starting a world from the debug menu leaves the game in states it never
+  reaches otherwise (see "Running the game" above).
+
 ## Levels
 
 The world map's tables in bank 12 list every level by world: map row and

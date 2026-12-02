@@ -200,6 +200,8 @@ class Tracer:
         self.corrected = []
         self.indexed_reads = set()                    # (bank, addr) read as table,X/Y
         self.imm_symbol = {}                          # (bank, insn) -> ('<'|'>', bank, addr)
+        self.jsr_ptrs = []                            # pointer bytes set before a JSR
+        self.discovered = []                          # entries found by discover()
         self.cur_insn = None
         self.queue = collections.deque()
         self.pending = set()
@@ -215,6 +217,58 @@ class Tracer:
 
     def byte(self, bank, addr):
         return self.prg[bank * BANK_SIZE + addr - self.base[bank]]
+
+    def routine_pointers(self, bank, addr, limit=40):
+        """Zero page pointers a routine reads through ((zp),Y, (zp,X), JMP
+        (zp)) in its first instructions, before storing to them."""
+        out, stored = set(), set()
+        a = addr
+        for _ in range(limit):
+            d = self.decode(bank, a)
+            if d is None:
+                break
+            mnem, mode, size, val = d
+            if mode in ('izy', 'izx') and val not in stored:
+                out.add(val)
+            if mnem in WRITES and mode == 'zp':
+                stored.add(val)
+            if mnem in ('RTS', 'RTI', 'JMP', 'BRK'):
+                if mnem == 'JMP' and mode == 'ind' and val < 0xFF and val not in stored:
+                    out.add(val)
+                break
+            a += size
+        return out
+
+    def resolve_jsr_pointers(self):
+        for bank, tb, routine, snap, st in self.jsr_ptrs:
+            for zp in self.routine_pointers(tb, routine):
+                lo, hi = snap.get(('mem', zp)), snap.get(('mem', zp + 1))
+                lo_src, hi_src = snap.get(('memsrc', zp)), snap.get(('memsrc', zp + 1))
+                if None in (lo, hi, lo_src, hi_src):
+                    continue
+                target = lo | hi << 8
+                rb = self.resolve(target, bank, st)
+                if rb is None or (rb != bank and rb not in FIXED):
+                    continue
+                self.add_data_label(rb, target, (bank, routine, 'ptr'))
+                self.imm_symbol.setdefault(lo_src, ('<', rb, target))
+                self.imm_symbol.setdefault(hi_src, ('>', rb, target))
+
+    def pointer_use(self, bank, zp, st, via):
+        """An instruction reads through the pointer at zp: if both its bytes
+        were stored from immediates, those make an address - written as
+        #<label / #>label when it lies in this bank or a fixed bank."""
+        lo, hi = st.get(('mem', zp)), st.get(('mem', zp + 1))
+        lo_src, hi_src = st.get(('memsrc', zp)), st.get(('memsrc', zp + 1))
+        if lo is None or hi is None or lo_src is None or hi_src is None:
+            return
+        target = lo | hi << 8
+        tb = self.resolve(target, bank, st)
+        if tb is None or (tb != bank and tb not in FIXED):
+            return
+        self.add_data_label(tb, target, via)
+        self.imm_symbol[lo_src] = ('<', tb, target)
+        self.imm_symbol[hi_src] = ('>', tb, target)
 
     def other_code_bank(self, wrong, addr):
         """The context said `wrong`, but `addr` isn't code there: the one
@@ -351,8 +405,10 @@ class Tracer:
                 return
             for bank, addr in found:
                 self.add_entry(bank, addr, {}, None)
+                self.discovered.append((bank, addr, None))
             for bank, addr in new_subs:
                 self.add_entry(bank, addr, {}, 'sub')
+                self.discovered.append((bank, addr, 'sub'))
             self.run()
 
     def validate(self, bank, addr, limit=4000):
@@ -463,6 +519,8 @@ class Tracer:
             self.step_state(state, mnem, mode, val)
             via = (bank, addr, mnem)
             recent.append((addr, mnem, mode, val))
+            if mode in ('izy', 'izx') or (mode == 'ind' and val < 0xFF):
+                self.pointer_use(bank, val, state, via)
 
             if mode == 'rel':
                 target = (nxt + (val - 256 if val > 127 else val)) & 0xFFFF
@@ -501,11 +559,18 @@ class Tracer:
                         return
                     if val in self.cfg.farcall and tb == 63:
                         self.far_call(bank, addr, val, state)
+                    snap = {k: v for k, v in state.items()
+                            if isinstance(k, tuple) and k[0] in ('mem', 'memsrc') and
+                            isinstance(k[1], int) and k[1] < 0x100}
+                    if snap and tb is not None:
+                        self.jsr_ptrs.append((bank, tb, val, snap, dict(state)))
                     self.add_entry(tb, val, state, 'sub', via)
                     if val in self.cfg.noreturn:
                         return
                     self.after_call(state, val)
                 else:
+                    if val in self.cfg.farcall and tb == 63:
+                        self.far_call(bank, addr, val, state)   # a tail call
                     self.add_entry(tb, val, state, 'code', via)
                     return
             elif mnem == 'JMP' and mode == 'ind':
@@ -1339,19 +1404,34 @@ def main():
     for b in range(NBANKS):
         if b not in cfg.base and b not in FIXED:
             sys.exit(f'bank {b} has no base address in {args.config}')
-    t = Tracer(prg, cfg)
+    def seeded_tracer():
+        tr = Tracer(prg, cfg)
+        for b, a, n, adj in cfg.jumptables:
+            tr.code_table(b, a, a + 1, adj, {}, count=n)
+        for name, o in (('NMI', 0x1FFA), ('RESET', 0x1FFC), ('IRQ', 0x1FFE)):
+            cfg.names.setdefault((63, vec(o)), name)
+            tr.add_entry(63, vec(o), {}, 'sub')
+        for b, a in cfg.entries:
+            tr.add_entry(b, a, {}, 'sub')
+        for b, a in cfg.cdl_entries:
+            tr.add_entry(b, a, {}, 'code')
+        tr.run()
+        return tr
+
     vec = lambda o: prg[63 * BANK_SIZE + o] | prg[63 * BANK_SIZE + o + 1] << 8
-    for name, o in (('NMI', 0x1FFA), ('RESET', 0x1FFC), ('IRQ', 0x1FFE)):
-        cfg.names.setdefault((63, vec(o)), name)
-        t.add_entry(63, vec(o), {}, 'sub')
-    for b, a, n, adj in cfg.jumptables:
-        t.code_table(b, a, a + 1, adj, {}, count=n)
-    for b, a in cfg.entries:
-        t.add_entry(b, a, {}, 'sub')
-    for b, a in cfg.cdl_entries:
-        t.add_entry(b, a, {}, 'code')
-    t.run()
+    # Phase 1 finds candidates by discovery; phase 2 traces everything the
+    # evidence gives first, then takes each candidate only if its code checks
+    # out against that complete trace (a candidate found early can sit inside
+    # an instruction traced later).
+    first = seeded_tracer()
+    first.discover()
+    t = seeded_tracer()
+    for b, a, kind in first.discovered:
+        if t.cls[b][a - t.base[b]] == UNK and t.validate(b, a):
+            t.add_entry(b, a, {}, kind)
+            t.run()
     t.discover()
+    t.resolve_jsr_pointers()
     if args.levels and os.path.exists(args.levels):
         apply_levels(t, cfg, prg, args.levels)
     apply_music(t, cfg, prg)

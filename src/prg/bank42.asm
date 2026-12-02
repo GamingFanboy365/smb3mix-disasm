@@ -4,20 +4,21 @@
 .segment "PRG42"
 
 sub_42_A000:
-	LDA #$F1
+	LDA #<sub_00_D1F1
 	STA FarCall_Target
-	LDA #$D1
+	LDA #>sub_00_D1F1
 	STA FarCall_Target+1
 	LDA #$29
 	JMP FarCall_MapA000
 sub_42_A00D:
-	LDA #$29
+	LDA #<sub_00_D329
 	STA FarCall_Target
-	LDA #$D3
+	LDA #>sub_00_D329
 	STA FarCall_Target+1
 	LDA #$29
 	JMP FarCall_MapA000
-	.byte $AD, $29, $07
+sub_42_A01A:
+	LDA World_Current
 	JSR JumpTable_Dispatch
 dat_42_A020:
 	.word loc_42_A065
@@ -101,14 +102,26 @@ loc_42_A066:
 	STA $0508,X
 loc_42_A0D3:
 	RTS
-	.byte $BD, $47, $06, $C9, $02, $F0, $08, $A9, $02, $9D, $47, $06, $20, $06, $A1, $A9
-	.byte $89, $8D, $1E, $07, $B5, $9A, $30, $58, $AD, $29, $07
+sub_42_A0D4:
+	LDA Objects_State,X
+	CMP #$02
+	BEQ loc_42_A0E3
+	LDA #$02
+	STA Objects_State,X
+	JSR sub_42_A106
+loc_42_A0E3:
+	LDA #$89
+	STA CHRBank_Regs+5
+	LDA $9A,X
+	BMI loc_42_A144
+	LDA World_Current
 	JSR JumpTable_Dispatch
 dat_42_A0F2:
 	.word loc_42_A065
 	.word loc_42_A4C2
 	.byte $4F, $A4, $68, $A5, $B4, $A8, $25, $A5, $78, $B4, $65, $A0, $65, $A0, $A4, $B8
-	.byte $AD, $29, $07
+sub_42_A106:
+	LDA World_Current
 	JSR JumpTable_Dispatch
 dat_42_A10C:
 	.word loc_42_A11A
@@ -143,7 +156,9 @@ loc_42_A138:
 	LDA #$1E
 	STA $7C23,X
 	JMP loc_42_B4C0
-	.byte $B5, $9A, $29, $7F
+loc_42_A144:
+	LDA $9A,X
+	AND #$7F
 	JSR JumpTable_Dispatch
 dat_42_A14B:
 	.word loc_42_A155
@@ -206,9 +221,9 @@ loc_42_A1BA:
 loc_42_A1BB:
 	DEC $066F,X
 	BNE loc_42_A1BA
-	LDA #$1F
+	LDA #<sub_30_C31F
 	STA FarCall_Target
-	LDA #$C3
+	LDA #>sub_30_C31F
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000
@@ -250,9 +265,9 @@ sub_42_A1ED:
 	LDA dat_42_A1EB,Y
 	STA Temp_0C
 	LDA $B5,X
-	LDA #$69
+	LDA #<sub_41_A369
 	STA FarCall_Target
-	LDA #$A3
+	LDA #>sub_41_A369
 	STA FarCall_Target+1
 	LDA #$29
 	JSR FarCall_MapA000
@@ -943,9 +958,9 @@ sub_42_A774:
 	LDA Sound_RequestSFX
 	ORA #$08
 	STA Sound_RequestSFX
-	LDA #$E2
+	LDA #<sub_03_AEE2
 	STA FarCall_Target
-	LDA #$AE
+	LDA #>sub_03_AEE2
 	STA FarCall_Target+1
 	LDA #$03
 	JSR FarCall_MapA000
@@ -960,7 +975,6 @@ loc_42_A798:
 	CMP #$70
 	BCC loc_42_A7B1
 	INC $9A,X
-loc_42_A7A9:
 	LDA #$00
 	STA a:Objects_YVel,X
 	STA $066F,X
@@ -1131,13 +1145,48 @@ loc_42_A8ED:
 	LDA #$80
 	STA $9A,X
 	RTS
-	.byte $AD, $2D, $A9, $0A, $0A, $85, $00, $AD, $2E, $A9, $05, $00, $9D, $6F, $06, $AD
-	.byte $3E, $A9, $0A, $0A, $85, $00, $AD, $3F, $A9, $05, $00, $9D, $77, $06, $AD, $4F
-	.byte $A9, $0A, $0A, $85, $00, $AD, $50, $A9, $05, $00, $9D, $4B, $04, $B5, $A3, $38
-	.byte $E9, $01, $95, $A3, $B5, $88, $E9, $00, $95, $88, $60, $00, $10, $20, $30, $00
-	.byte $10, $20, $30, $00, $10, $30, $30, $00, $30, $20, $30, $00, $30, $00, $10, $20
-	.byte $00, $10, $20, $30, $00, $10, $30, $30, $00, $00, $10, $30, $30, $00, $10, $20
-	.byte $30, $10, $20, $30, $00, $00, $10, $20, $30, $00, $10, $20, $30, $00
+sub_42_A8F2:
+	LDA dat_42_A92D
+	ASL A
+	ASL A
+	STA Temp_00
+	LDA dat_42_A92E
+	ORA Temp_00
+	STA $066F,X
+	LDA dat_42_A93E
+	ASL A
+	ASL A
+	STA Temp_00
+	LDA dat_42_A93F
+	ORA Temp_00
+	STA $0677,X
+	LDA dat_42_A94F
+	ASL A
+	ASL A
+	STA Temp_00
+	LDA dat_42_A950
+	ORA Temp_00
+	STA $044B,X
+	LDA Objects_Y,X
+	SEC
+	SBC #$01
+	STA Objects_Y,X
+	LDA Objects_YHi,X
+	SBC #$00
+	STA Objects_YHi,X
+	RTS
+dat_42_A92D:
+	.byte $00
+dat_42_A92E:
+	.byte $10, $20, $30, $00, $10, $20, $30, $00, $10, $30, $30, $00, $30, $20, $30, $00
+dat_42_A93E:
+	.byte $30
+dat_42_A93F:
+	.byte $00, $10, $20, $00, $10, $20, $30, $00, $10, $30, $30, $00, $00, $10, $30, $30
+dat_42_A94F:
+	.byte $00
+dat_42_A950:
+	.byte $10, $20, $30, $10, $20, $30, $00, $00, $10, $20, $30, $00, $10, $20, $30, $00
 dat_42_A960:
 	.byte $2D
 dat_42_A961:
@@ -1151,12 +1200,46 @@ dat_42_A96C:
 dat_42_A96D:
 	.byte $7B, $F9, $7B, $FE, $7B
 dat_42_A972:
-	.byte $23, $23, $21, $21, $A5, $CE, $D0, $65, $BD, $6A, $07, $1D, $06, $04, $F0, $30
-	.byte $BD, $6A, $07, $38, $E9, $01, $9D, $6A, $07, $BD, $06, $04, $E9, $00, $9D, $06
-	.byte $04, $EE, $D3, $03, $BD, $6A, $07, $29, $07, $D0, $05, $A9, $01, $8D, $F2, $04
-	.byte $BD, $6A, $07, $1D, $06, $04, $D0, $05, $A9, $40, $9D, $08, $05, $4C, $DF, $A9
-	.byte $BD, $08, $05, $C9, $01, $D0, $03, $4C, $9E, $AA, $B0, $21, $BD, $F4, $7B, $3D
-	.byte $F9, $7B, $3D, $FE, $7B, $C9, $C0, $F0, $47
+	.byte $23, $23, $21, $21
+sub_42_A976:
+	LDA $CE
+	BNE loc_42_A9DF
+	LDA $076A,X
+	ORA $0406,X
+	BEQ loc_42_A9B2
+	LDA $076A,X
+	SEC
+	SBC #$01
+	STA $076A,X
+	LDA $0406,X
+	SBC #$00
+	STA $0406,X
+	INC $03D3
+	LDA $076A,X
+	AND #$07
+	BNE loc_42_A9A2
+	LDA #$01
+	STA Sound_RequestSFX
+loc_42_A9A2:
+	LDA $076A,X
+	ORA $0406,X
+	BNE loc_42_A9AF
+	LDA #$40
+	STA $0508,X
+loc_42_A9AF:
+	JMP loc_42_A9DF
+loc_42_A9B2:
+	LDA $0508,X
+	CMP #$01
+	BNE loc_42_A9BC
+	JMP loc_42_AA9E
+loc_42_A9BC:
+	BCS loc_42_A9DF
+	LDA $7BF4,X
+	AND $7BF9,X
+	AND $7BFE,X
+	CMP #$C0
+	BEQ loc_42_AA12
 	JSR sub_00_D5B2
 	LDA $04E1
 	BEQ loc_42_A9D7
@@ -1175,25 +1258,99 @@ loc_42_A9DF:
 	JSR sub_42_AAB7
 	JSR sub_42_AB1E
 	RTS
-	.byte $01, $04, $10, $40, $0A, $64, $FF, $2C, $00, $00, $FF, $01, $01, $00, $02, $00
-	.byte $03, $00, $04, $01, $08, $01, $0C, $01, $10, $02, $20, $02, $30, $02, $00, $03
-	.byte $BD, $6F, $06, $A9, $00, $85, $00, $BD, $6F, $06, $20, $8F, $AA, $BD, $77, $06
-	.byte $20, $8F, $AA, $BD, $4B, $04, $20, $8F, $AA, $A5, $00, $29, $3F, $85, $01, $A2
-	.byte $00, $BD, $FE, $A9, $C5, $01, $F0, $15, $E8, $E8, $E0, $14, $D0, $F3, $A9, $80
-	.byte $8D, $F6, $04, $A6, $CD, $A9, $40, $9D, $08, $05, $4C, $DF, $A9, $BC, $FF, $A9
-	.byte $A6, $CD, $B9, $F6, $A9, $85, $02, $B9, $FA, $A9, $85, $03, $C0, $02, $B0, $08
-	.byte $A5, $00, $10, $04, $06, $02, $26, $03, $A5, $03, $10, $0F, $A9, $80, $8D, $F6
-	.byte $04, $A5, $ED, $F0, $03
+dat_42_A9F2:
+	.byte $01, $04, $10, $40
+dat_42_A9F6:
+	.byte $0A, $64, $FF, $2C
+dat_42_A9FA:
+	.byte $00, $00, $FF, $01
+dat_42_A9FE:
+	.byte $01
+dat_42_A9FF:
+	.byte $00, $02, $00, $03, $00, $04, $01, $08, $01, $0C, $01, $10, $02, $20, $02, $30
+	.byte $02, $00, $03
+loc_42_AA12:
+	LDA $066F,X
+	LDA #$00
+	STA Temp_00
+	LDA $066F,X
+	JSR sub_42_AA8F
+	LDA $0677,X
+	JSR sub_42_AA8F
+	LDA $044B,X
+	JSR sub_42_AA8F
+	LDA Temp_00
+	AND #$3F
+	STA Temp_01
+	LDX #$00
+loc_42_AA33:
+	LDA dat_42_A9FE,X
+	CMP Temp_01
+	BEQ loc_42_AA4F
+	INX
+	INX
+	CPX #$14
+	BNE loc_42_AA33
+	LDA #$80
+	STA $04F6
+	LDX $CD
+	LDA #$40
+	STA $0508,X
+	JMP loc_42_A9DF
+loc_42_AA4F:
+	LDY dat_42_A9FF,X
+	LDX $CD
+	LDA dat_42_A9F6,Y
+	STA Temp_02
+	LDA dat_42_A9FA,Y
+	STA Temp_03
+	CPY #$02
+	BCS loc_42_AA6A
+	LDA Temp_00
+	BPL loc_42_AA6A
+	ASL Temp_02
+	ROL Temp_03
+loc_42_AA6A:
+	LDA Temp_03
+	BPL loc_42_AA7D
+	LDA #$80
+	STA $04F6
+	LDA $ED
+	BEQ loc_42_AA7A
 	JSR sub_00_DBCB
+loc_42_AA7A:
 	JMP loc_42_AA87
-	.byte $A5, $02, $9D, $6A, $07, $A5, $03, $9D, $06, $04
+loc_42_AA7D:
+	LDA Temp_02
+	STA $076A,X
+	LDA Temp_03
+	STA $0406,X
 loc_42_AA87:
 	LDA #$40
 	STA $0508,X
 	JMP loc_42_A9DF
-	.byte $29, $C0, $0A, $2A, $2A, $A8, $B9, $F2, $A9, $18, $65, $00, $85, $00, $60, $BD
-	.byte $F4, $7B, $29, $3F, $9D, $F4, $7B, $BD, $F9, $7B, $29, $3F, $9D, $F9, $7B, $BD
-	.byte $FE, $7B, $29, $3F, $9D, $FE, $7B, $60
+sub_42_AA8F:
+	AND #$C0
+	ASL A
+	ROL A
+	ROL A
+	TAY
+	LDA dat_42_A9F2,Y
+	CLC
+	ADC Temp_00
+	STA Temp_00
+	RTS
+loc_42_AA9E:
+	LDA $7BF4,X
+	AND #$3F
+	STA $7BF4,X
+	LDA $7BF9,X
+	AND #$3F
+	STA $7BF9,X
+	LDA $7BFE,X
+	AND #$3F
+	STA $7BFE,X
+	RTS
 sub_42_AAB7:
 	ASL A
 	TAY
@@ -1270,9 +1427,9 @@ sub_42_AB1E:
 	LDA $7BF4,X
 	AND #$3F
 	STA Temp_00
-	LDA #$42
+	LDA #<sub_41_BA42
 	STA FarCall_Target
-	LDA #$BA
+	LDA #>sub_41_BA42
 	STA FarCall_Target+1
 	LDA #$29
 	JSR FarCall_MapA000
@@ -1365,9 +1522,28 @@ sub_42_ABCD:
 	RTS
 	.byte $B5, $7F, $0A, $A8, $B9, $6C, $A9, $18, $65, $CD, $85, $00, $B9, $6D, $A9, $69
 	.byte $00, $85, $01, $A0, $00, $B1, $00, $30, $0D, $09, $80, $91, $00, $A9, $04, $8D
-	.byte $F1, $04, $A9, $00, $85, $CF, $60, $A9, $8B, $8D, $1E, $07, $B5, $9A, $C9, $06
-	.byte $B0, $03, $20, $50, $AE, $A5, $CE, $D0, $ED, $BD, $47, $06, $C9, $02, $F0, $09
-	.byte $B5, $9A, $C9, $06, $B0, $03, $4C, $F1, $AD, $B5, $9A
+	.byte $F1, $04, $A9, $00, $85, $CF
+loc_42_AC10:
+	RTS
+sub_42_AC11:
+	LDA #$8B
+	STA CHRBank_Regs+5
+	LDA $9A,X
+	CMP #$06
+	BCS loc_42_AC1F
+	JSR sub_42_AE50
+loc_42_AC1F:
+	LDA $CE
+	BNE loc_42_AC10
+	LDA Objects_State,X
+	CMP #$02
+	BEQ loc_42_AC33
+	LDA $9A,X
+	CMP #$06
+	BCS loc_42_AC33
+	JMP loc_42_ADF1
+loc_42_AC33:
+	LDA $9A,X
 	JSR JumpTable_Dispatch
 dat_42_AC38:
 	.word loc_42_AC4A
@@ -1377,8 +1553,8 @@ dat_42_AC38:
 	.word loc_42_AD00
 	.word loc_42_AD40
 	.word loc_42_AE23
-	.word loc_42_B100
-	.word loc_42_B10D
+	.word sub_42_B100
+	.word sub_42_B10D
 loc_42_AC4A:
 	LDA #$F0
 	STA Objects_XVel,X
@@ -1591,6 +1767,7 @@ loc_42_ADB4:
 	LDA $0677,X
 	CMP #$03
 	BCC loc_42_AE14
+loc_42_ADF1:
 	LDA #$06
 	STA $9A,X
 	LDA #$01
@@ -1600,9 +1777,9 @@ loc_42_ADB4:
 	LDA Sound_RequestSFX
 	ORA #$08
 	STA Sound_RequestSFX
-	LDA #$E2
+	LDA #<sub_03_AEE2
 	STA FarCall_Target
-	LDA #$AE
+	LDA #>sub_03_AEE2
 	STA FarCall_Target+1
 	LDA #$03
 	JMP FarCall_MapA000
@@ -1619,9 +1796,9 @@ loc_42_AE23:
 	LDA $1E
 	CMP #$03
 	BNE loc_42_AE36
-	LDA #$05
+	LDA #<sub_30_CE05
 	STA FarCall_Target
-	LDA #$CE
+	LDA #>sub_30_CE05
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000
@@ -1639,7 +1816,12 @@ loc_42_AE4A:
 loc_42_AE4C:
 	RTS
 dat_42_AE4D:
-	.byte $D1, $D7, $DD, $BD, $62, $07, $F0, $03, $DE, $62, $07
+	.byte $D1, $D7, $DD
+sub_42_AE50:
+	LDA $0762,X
+	BEQ loc_42_AE58
+	DEC $0762,X
+loc_42_AE58:
 	JSR sub_00_D722
 	LDA Objects_Frame,X
 	AND #$80
@@ -1772,18 +1954,39 @@ loc_42_AF21:
 	DEC Temp_09
 	BNE loc_42_AF21
 	RTS
-	.byte $A9, $25, $8D, $CC, $07, $8D, $5C, $7C, $A9, $10, $8D, $CD, $07, $8D, $5D, $7C
-	.byte $A9, $0F, $8D, $CE, $07, $8D, $5E, $7C, $A9, $02, $9D, $23, $7C, $60, $A9, $87
-	.byte $8D, $1E, $07, $BD, $47, $06, $C9, $06, $F0, $0F, $B5, $9A
+sub_42_AF52:
+	LDA #$25
+	STA $07CC
+	STA $7C5C
+	LDA #$10
+	STA $07CD
+	STA $7C5D
+	LDA #$0F
+	STA $07CE
+	STA $7C5E
+	LDA #$02
+	STA $7C23,X
+	RTS
+sub_42_AF70:
+	LDA #$87
+	STA CHRBank_Regs+5
+	LDA Objects_State,X
+	CMP #$06
+	BEQ loc_42_AF8B
+	LDA $9A,X
 	JSR JumpTable_Dispatch
 dat_42_AF81:
 	.word loc_42_AFC7
 	.word loc_42_AFE3
-	.word loc_42_B100
-	.word loc_42_B10D
+	.word sub_42_B100
+	.word sub_42_B10D
 	.word loc_42_B1A2
-	.word loc_42_A7A9
-	.byte $85, $67, $A9, $A2, $85, $68, $A9, $29
+loc_42_AF8B:
+	LDA #<sub_41_A2A7
+	STA FarCall_Target
+	LDA #>sub_41_A2A7
+	STA FarCall_Target+1
+	LDA #$29
 	JSR FarCall_MapA000
 	LDA #$01
 	STA $05D3
@@ -1825,9 +2028,9 @@ dat_42_AFDF:
 dat_42_AFE1:
 	.byte $F0, $10
 loc_42_AFE3:
-	LDA #$A7
+	LDA #<sub_41_A2A7
 	STA FarCall_Target
-	LDA #$A2
+	LDA #>sub_41_A2A7
 	STA FarCall_Target+1
 	LDA #$29
 	JSR FarCall_MapA000
@@ -1967,7 +2170,7 @@ loc_42_B0ED:
 	LDA #$03
 	STA $0460,X
 	RTS
-loc_42_B100:
+sub_42_B100:
 	JSR sub_00_C41D
 	BNE loc_42_B10C
 	LDA #$40
@@ -1975,7 +2178,7 @@ loc_42_B100:
 	INC $9A,X
 loc_42_B10C:
 	RTS
-loc_42_B10D:
+sub_42_B10D:
 	DEC $066F,X
 	BNE loc_42_B10C
 	LDA World_Current
@@ -1991,9 +2194,9 @@ loc_42_B11B:
 loc_42_B126:
 	INY
 	STY Temp_00
-	LDA #$92
+	LDA #<sub_41_BE92
 	STA FarCall_Target
-	LDA #$BE
+	LDA #>sub_41_BE92
 	STA FarCall_Target+1
 	LDA #$29
 	JSR FarCall_MapA000
@@ -2053,9 +2256,9 @@ loc_42_B19C:
 	LDX $CD
 	RTS
 loc_42_B1A2:
-	LDA #$A7
+	LDA #<sub_41_A2A7
 	STA FarCall_Target
-	LDA #$A2
+	LDA #>sub_41_A2A7
 	STA FarCall_Target+1
 	LDA #$29
 	JSR FarCall_MapA000
@@ -2127,9 +2330,9 @@ loc_42_B22B:
 	LDA #$01
 	STA $066F,X
 	STA $0677,X
-	LDA #$21
+	LDA #<sub_41_A421
 	STA FarCall_Target
-	LDA #$A4
+	LDA #>sub_41_A421
 	STA FarCall_Target+1
 	LDA #$29
 	JSR FarCall_MapA000
@@ -2140,16 +2343,39 @@ loc_42_B22B:
 	INC $9A,X
 loc_42_B24C:
 	RTS
-	.byte $BD, $5F, $06, $29, $7F, $9D, $5F, $06, $BD, $47, $06, $C9, $02, $F0, $03, $4C
-	.byte $43, $B4, $B5, $9A, $C9, $07, $F0, $62, $BD, $F4, $7B, $F0, $03, $DE, $F4, $7B
-	.byte $B5, $9A, $C9, $05, $B0, $10, $BD, $10, $05, $F0, $0B
+sub_42_B24D:
+	LDA $065F,X
+	AND #$7F
+	STA $065F,X
+	LDA Objects_State,X
+	CMP #$02
+	BEQ loc_42_B25F
+	JMP loc_42_B443
+loc_42_B25F:
+	LDA $9A,X
+	CMP #$07
+	BEQ loc_42_B2C7
+	LDA $7BF4,X
+	BEQ loc_42_B26D
+	DEC $7BF4,X
+loc_42_B26D:
+	LDA $9A,X
+	CMP #$05
+	BCS loc_42_B283
+	LDA $0510,X
+	BEQ loc_42_B283
 loc_42_B278:
 	LDA #$05
 	STA $9A,X
 	LDA #$20
 	STA $076A,X
 	BNE loc_42_B22B
-	.byte $A9, $21, $85, $67, $A9, $A4, $85, $68, $A9, $29
+loc_42_B283:
+	LDA #<sub_41_A421
+	STA FarCall_Target
+	LDA #>sub_41_A421
+	STA FarCall_Target+1
+	LDA #$29
 	JSR FarCall_MapA000
 	LDA $CE
 	BNE loc_42_B2E2
@@ -2368,11 +2594,23 @@ loc_42_B427:
 	STA $0460,X
 loc_42_B442:
 	RTS
-	.byte $BD, $23, $7C, $F0, $0E, $DE, $23, $7C, $A9, $02, $9D, $47, $06
+loc_42_B443:
+	LDA $7C23,X
+	BEQ loc_42_B456
+	DEC $7C23,X
+	LDA #$02
+	STA Objects_State,X
 	JSR sub_00_C51B
 	JMP loc_42_B278
-	.byte $A9, $01, $9D, $6F, $06, $9D, $77, $06, $A9, $21, $85, $67, $A9, $A4, $85, $68
-	.byte $A9, $29
+loc_42_B456:
+	LDA #$01
+	STA $066F,X
+	STA $0677,X
+	LDA #<sub_41_A421
+	STA FarCall_Target
+	LDA #>sub_41_A421
+	STA FarCall_Target+1
+	LDA #$29
 	JSR FarCall_MapA000
 	LDA $B5,X
 	CMP #$C0
@@ -2401,9 +2639,9 @@ loc_42_B49C:
 	JSR sub_42_B5B6
 	JSR sub_42_B5AC
 	JSR sub_42_B580
-	LDA #$DC
+	LDA #<sub_00_D2DC
 	STA FarCall_Target
-	LDA #$D2
+	LDA #>sub_00_D2DC
 	STA FarCall_Target+1
 	LDA #$29
 	JSR FarCall_MapA000
@@ -2914,9 +3152,21 @@ sub_42_B884:
 	JSR sub_00_DE96
 	JSR sub_42_A1ED
 	JMP sub_42_A402
-	.byte $02, $15, $30, $0F, $01, $13, $03, $A9, $7F, $9D, $23, $7C, $FE, $70, $04, $A0
-	.byte $07, $B9, $DE, $B8, $99, $C8, $07, $99, $58, $7C, $88, $10, $F4, $A9, $0B, $8D
-	.byte $F5, $04
+dat_42_B8DE:
+	.byte $02, $15, $30, $0F, $01, $13, $03
+sub_42_B8E5:
+	LDA #$7F
+	STA $7C23,X
+	INC $0470,X
+	LDY #$07
+loc_42_B8EF:
+	LDA dat_42_B8DE,Y
+	STA $07C8,Y
+	STA $7C58,Y
+	DEY
+	BPL loc_42_B8EF
+	LDA #$0B
+	STA Music_Request
 	JSR sub_00_C448
 	LDA #$F5
 	STA Objects_ID,Y
@@ -2927,7 +3177,12 @@ sub_42_B884:
 	STA $9A,X
 loc_42_B912:
 	RTS
-	.byte $A9, $E4, $85, $67, $A9, $BE, $85, $68, $A9, $29
+sub_42_B913:
+	LDA #<sub_41_BEE4
+	STA FarCall_Target
+	LDA #>sub_41_BEE4
+	STA FarCall_Target+1
+	LDA #$29
 	JSR FarCall_MapA000
 	LDA $CE
 	BNE loc_42_B912
@@ -3149,6 +3404,7 @@ loc_42_BAC5:
 	JMP loc_42_BAD6
 loc_42_BAD6:
 	RTS
+sub_42_BAD7:
 	JSR sub_00_DEBD
 	JSR sub_00_DE96
 	JSR sub_00_D5B6
@@ -3176,9 +3432,9 @@ loc_42_BB08:
 	STA $0508,X
 	RTS
 loc_42_BB0E:
-	LDA #$DC
+	LDA #<sub_00_D2DC
 	STA FarCall_Target
-	LDA #$D2
+	LDA #>sub_00_D2DC
 	STA FarCall_Target+1
 	LDA #$29
 	JSR FarCall_MapA000
@@ -3186,9 +3442,9 @@ loc_42_BB0E:
 sub_42_BB1C:
 	LDA $077C
 	STA Temp_00
-	LDA #$62
+	LDA #<sub_03_B962
 	STA FarCall_Target
-	LDA #$B9
+	LDA #>sub_03_B962
 	STA FarCall_Target+1
 	LDA #$03
 	JSR FarCall_MapA000
@@ -3360,9 +3616,9 @@ loc_42_BC45:
 loc_42_BC4E:
 	RTS
 sub_42_BC4F:
-	LDA #$5E
+	LDA #<sub_03_B65E
 	STA FarCall_Target
-	LDA #$B6
+	LDA #>sub_03_B65E
 	STA FarCall_Target+1
 	LDA #$03
 	JSR FarCall_MapA000
@@ -3419,9 +3675,9 @@ loc_42_BCA4:
 loc_42_BCCE:
 	LDA #$00
 	STA $0786
-	LDA #$1F
+	LDA #<sub_30_C31F
 	STA FarCall_Target
-	LDA #$C3
+	LDA #>sub_30_C31F
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000
@@ -3451,7 +3707,9 @@ sub_42_BCE1:
 	STA $7C1B
 	RTS
 dat_42_BD15:
-	.byte $00, $01, $01, $02, $01, $02, $02, $03, $AD, $29, $07
+	.byte $00, $01, $01, $02, $01, $02, $02, $03
+sub_42_BD1D:
+	LDA World_Current
 	JSR JumpTable_Dispatch
 dat_42_BD23:
 	.word sub_42_BD4C
@@ -3500,7 +3758,8 @@ loc_42_BD6F:
 	LDA #$D0
 	STA Objects_X,X
 	RTS
-	.byte $AD, $29, $07
+sub_42_BD78:
+	LDA World_Current
 	JSR JumpTable_Dispatch
 dat_42_BD7E:
 	.word loc_42_BEB1

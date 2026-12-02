@@ -105,9 +105,9 @@ loc_00_C41A:
 sub_00_C41D:
 	LDA Music_CurrentB
 	BNE loc_00_C42F
-	LDA #$E2
+	LDA #<sub_30_C2E2
 	STA FarCall_Target
-	LDA #$C2
+	LDA #>sub_30_C2E2
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000
@@ -1150,11 +1150,11 @@ loc_00_CB89:
 	JSR sub_00_D986
 	LDA Objects_State,X
 	CMP #$01
-	BEQ loc_00_CBA1
+	BEQ sub_00_CBA1
 	LDA $0518,X
-	BEQ loc_00_CBA1
+	BEQ sub_00_CBA1
 	JMP loc_00_DFED
-loc_00_CBA1:
+sub_00_CBA1:
 	LDA Objects_State,X
 	JSR JumpTable_Dispatch
 dat_00_CBA7:
@@ -1883,7 +1883,7 @@ loc_00_D151:
 	RTS
 loc_00_D15C:
 	JSR sub_00_D7B5
-	JMP loc_00_D1A9
+	JMP sub_00_D1A9
 loc_00_D162:
 	JSR sub_00_D7CF
 	JMP loc_00_D177
@@ -1920,7 +1920,7 @@ loc_00_D1A1:
 	LDA $065F,X
 	ORA #$80
 	STA $065F,X
-loc_00_D1A9:
+sub_00_D1A9:
 	LDA $CE
 	BNE loc_00_D1B0
 	JSR sub_00_D1F1
@@ -3852,9 +3852,9 @@ loc_00_DFEA:
 loc_00_DFEC:
 	RTS
 loc_00_DFED:
-	LDA #$00
+	LDA #<sub_30_C000
 	STA FarCall_Target
-	LDA #$C0
+	LDA #>sub_30_C000
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000

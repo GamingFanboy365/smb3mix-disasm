@@ -1478,9 +1478,9 @@ dat_07_AB1F:
 	.word loc_07_AB4F
 	.word loc_07_AB4F
 loc_07_AB4F:
-	LDA #$82
+	LDA #<sub_30_C882
 	STA FarCall_Target
-	LDA #$C8
+	LDA #>sub_30_C882
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000
@@ -1845,11 +1845,12 @@ sub_07_AE48:
 	LDA #$1F
 	STA $042C
 	RTS
+dat_07_AE7D:
 	.byte $60, $20
 loc_07_AE7F:
-	LDA #$FC
+	LDA #<sub_30_C8FC
 	STA FarCall_Target
-	LDA #$C8
+	LDA #>sub_30_C8FC
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000
@@ -1935,9 +1936,9 @@ loc_07_AEE4:
 sub_07_AF31:
 	LDA $054E
 	BEQ loc_07_AF43
-	LDA #$4B
+	LDA #<sub_30_C94B
 	STA FarCall_Target
-	LDA #$C9
+	LDA #>sub_30_C94B
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000

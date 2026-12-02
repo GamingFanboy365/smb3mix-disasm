@@ -296,9 +296,9 @@ loc_43_A29A:
 	LDA $057E
 	EOR #$01
 	STA $057E
-	LDA #$D1
+	LDA #<sub_08_ACD1
 	STA FarCall_Target
-	LDA #$AC
+	LDA #>sub_08_ACD1
 	STA FarCall_Target+1
 	LDA #$08
 	JSR FarCall_MapA000

@@ -119,18 +119,18 @@ dat_41_A1C6:
 	.byte $71, $71, $D1, $D3, $D5, $D7, $71, $E1, $E3, $E5, $E7, $E9, $EB, $F1, $F3, $F5
 	.byte $F7, $F9, $FB, $C9, $CB, $CD, $CF, $D9, $DB, $DD, $DF
 Obj_E0_Init:
-	LDA #$52
+	LDA #<sub_42_AF52
 	STA FarCall_Target
-	LDA #$AF
+	LDA #>sub_42_AF52
 	STA FarCall_Target+1
 	LDA #$2A
 	JMP FarCall_MapA000
 dat_41_A28E:
 	.byte $40, $00
 Obj_E0_Main:
-	LDA #$70
+	LDA #<sub_42_AF70
 	STA FarCall_Target
-	LDA #$AF
+	LDA #>sub_42_AF70
 	STA FarCall_Target+1
 	LDA #$2A
 	JMP FarCall_MapA000
@@ -140,6 +140,7 @@ dat_41_A29E:
 	.byte $CB, $D5, $D7, $E5, $E7, $C9, $DB
 dat_41_A2A5:
 	.byte $10, $F8
+sub_41_A2A7:
 	JSR sub_00_D986
 	JSR sub_00_D9CA
 	LDA $065F,X
@@ -220,19 +221,20 @@ loc_41_A30C:
 loc_41_A34E:
 	RTS
 Obj_E1_Init:
-	LDA #$1A
+	LDA #<sub_42_A01A
 	STA FarCall_Target
-	LDA #$A0
+	LDA #>sub_42_A01A
 	STA FarCall_Target+1
 	LDA #$2A
 	JMP FarCall_MapA000
 Obj_E1_Main:
-	LDA #$D4
+	LDA #<sub_42_A0D4
 	STA FarCall_Target
-	LDA #$A0
+	LDA #>sub_42_A0D4
 	STA FarCall_Target+1
 	LDA #$2A
 	JMP FarCall_MapA000
+sub_41_A369:
 	JSR sub_00_D986
 	JSR sub_00_D9CA
 	JMP sub_00_D722
@@ -332,12 +334,13 @@ Obj_E2_Init:
 	STA $7C23,X
 	RTS
 Obj_E2_Main:
-	LDA #$4D
+	LDA #<sub_42_B24D
 	STA FarCall_Target
-	LDA #$B2
+	LDA #>sub_42_B24D
 	STA FarCall_Target+1
 	LDA #$2A
 	JMP FarCall_MapA000
+sub_41_A421:
 	JSR sub_00_D757
 	JSR sub_41_A3DC
 	JSR sub_00_D757
@@ -666,9 +669,9 @@ loc_41_A689:
 	BEQ loc_41_A693
 	JMP loc_41_B53C
 loc_41_A693:
-	LDA #$1F
+	LDA #<sub_30_C31F
 	STA FarCall_Target
-	LDA #$C3
+	LDA #>sub_30_C31F
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000
@@ -1645,9 +1648,9 @@ sub_41_ADE2:
 	LDA #$01
 	STA Objects_Frame,X
 loc_41_ADF3:
-	LDA #$7D
+	LDA #<sub_05_A97D
 	STA FarCall_Target
-	LDA #$A9
+	LDA #>sub_05_A97D
 	STA FarCall_Target+1
 	LDA #$05
 	JMP FarCall_MapA000
@@ -1771,9 +1774,9 @@ loc_41_AED0:
 	DEY
 	CPY #$05
 	BCS loc_41_AED0
-	LDA #$05
+	LDA #<sub_30_CE05
 	STA FarCall_Target
-	LDA #$CE
+	LDA #>sub_30_CE05
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000
@@ -2580,16 +2583,16 @@ dat_41_B51F:
 	.word loc_41_B52F
 	.word loc_41_B53C
 loc_41_B52F:
-	LDA #$00
+	LDA #<sub_42_B100
 	STA FarCall_Target
-	LDA #$B1
+	LDA #>sub_42_B100
 	STA FarCall_Target+1
 	LDA #$2A
 	JMP FarCall_MapA000
 loc_41_B53C:
-	LDA #$0D
+	LDA #<sub_42_B10D
 	STA FarCall_Target
-	LDA #$B1
+	LDA #>sub_42_B10D
 	STA FarCall_Target+1
 	LDA #$2A
 	JMP FarCall_MapA000
@@ -3235,16 +3238,16 @@ loc_41_BA10:
 	BNE loc_41_BA0F
 	JMP sub_00_D5FB
 Obj_F0_Init:
-	LDA #$F2
+	LDA #<sub_42_A8F2
 	STA FarCall_Target
-	LDA #$A8
+	LDA #>sub_42_A8F2
 	STA FarCall_Target+1
 	LDA #$2A
 	JMP FarCall_MapA000
 Obj_F0_Main:
-	LDA #$76
+	LDA #<sub_42_A976
 	STA FarCall_Target
-	LDA #$A9
+	LDA #>sub_42_A976
 	STA FarCall_Target+1
 	LDA #$2A
 	JMP FarCall_MapA000
@@ -3365,9 +3368,9 @@ Obj_F2_Init:
 	INC $0470,X
 	RTS
 Obj_F2_Main:
-	LDA #$11
+	LDA #<sub_42_AC11
 	STA FarCall_Target
-	LDA #$AC
+	LDA #>sub_42_AC11
 	STA FarCall_Target+1
 	LDA #$2A
 	JMP FarCall_MapA000
@@ -3785,9 +3788,9 @@ loc_41_BEB3:
 loc_41_BEB6:
 	RTS
 Obj_F5_Init:
-	LDA #$E5
+	LDA #<sub_42_B8E5
 	STA FarCall_Target
-	LDA #$B8
+	LDA #>sub_42_B8E5
 	STA FarCall_Target+1
 	LDA #$2A
 	JMP FarCall_MapA000
@@ -3797,9 +3800,9 @@ Obj_F5_Main:
 	LDA $9A,X
 	CMP #$FF
 	BEQ loc_41_BEB6
-	LDA #$13
+	LDA #<sub_42_B913
 	STA FarCall_Target
-	LDA #$B9
+	LDA #>sub_42_B913
 	STA FarCall_Target+1
 	LDA #$2A
 	JMP FarCall_MapA000
@@ -3808,8 +3811,20 @@ dat_41_BEDC:
 dat_41_BEE0:
 	.byte $00, $03
 dat_41_BEE2:
-	.byte $09, $0F, $BD, $62, $07, $29, $03, $85, $08, $B5, $91, $48, $38, $E9, $08, $95
-	.byte $91, $B5, $76, $48, $E9, $00, $95, $76
+	.byte $09, $0F
+sub_41_BEE4:
+	LDA $0762,X
+	AND #$03
+	STA Temp_08
+	LDA Objects_X,X
+	PHA
+	SEC
+	SBC #$08
+	STA Objects_X,X
+	LDA Objects_XHi,X
+	PHA
+	SBC #$00
+	STA Objects_XHi,X
 	JSR sub_00_D986
 	JSR sub_00_D9CA
 	JSR sub_00_D757
@@ -3927,23 +3942,23 @@ loc_41_BFCC:
 	STA Objects_X,X
 	RTS
 Obj_F6_Main:
-	LDA #$D7
+	LDA #<sub_42_BAD7
 	STA FarCall_Target
-	LDA #$BA
+	LDA #>sub_42_BAD7
 	STA FarCall_Target+1
 	LDA #$2A
 	JMP FarCall_MapA000
 Obj_F7_Init:
-	LDA #$1D
+	LDA #<sub_42_BD1D
 	STA FarCall_Target
-	LDA #$BD
+	LDA #>sub_42_BD1D
 	STA FarCall_Target+1
 	LDA #$2A
 	JMP FarCall_MapA000
 Obj_F7_Main:
-	LDA #$78
+	LDA #<sub_42_BD78
 	STA FarCall_Target
-	LDA #$BD
+	LDA #>sub_42_BD78
 	STA FarCall_Target+1
 	LDA #$2A
 	JMP FarCall_MapA000

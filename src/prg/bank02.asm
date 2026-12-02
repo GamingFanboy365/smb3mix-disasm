@@ -2411,9 +2411,9 @@ loc_02_B558:
 loc_02_B570:
 	RTS
 loc_02_B571:
-	LDA #$1F
+	LDA #<sub_30_C31F
 	STA FarCall_Target
-	LDA #$C3
+	LDA #>sub_30_C31F
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000

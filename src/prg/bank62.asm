@@ -1235,9 +1235,9 @@ loc_62_8DCC:
 	STA $5E
 	JMP loc_62_8D83
 sub_62_8DD6:
-	LDA #$37
+	LDA #<sub_30_CC37
 	STA FarCall_Target
-	LDA #$CC
+	LDA #>sub_30_CC37
 	STA FarCall_Target+1
 	LDA #$1E
 	JMP FarCall_MapC000
