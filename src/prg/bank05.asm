@@ -122,7 +122,11 @@ loc_05_A2FE:
 	JSR sub_00_D5B6
 	JMP sub_00_D7BE
 dat_05_A304:
-	.byte $0A, $F6, $00, $F0, $00, $10, $10, $00, $F0, $00
+	.byte $0A, $F6
+dat_05_A306:
+	.byte $00, $F0, $00, $10
+dat_05_A30A:
+	.byte $10, $00, $F0, $00
 dat_05_A30E:
 	.byte $FF, $00, $10, $0F
 dat_05_A312:
@@ -130,8 +134,18 @@ dat_05_A312:
 dat_05_A316:
 	.byte $00, $FF, $00, $10
 dat_05_A31A:
-	.byte $00, $FF, $00, $00, $BD, $57, $06, $48, $0A, $29, $02, $9D, $6F, $06, $68, $29
-	.byte $02, $9D, $77, $06, $A9, $03, $85, $0E
+	.byte $00, $FF, $00, $00
+loc_05_A31E:
+	LDA $0657,X
+	PHA
+	ASL A
+	AND #$02
+	STA $066F,X
+	PLA
+	AND #$02
+	STA $0677,X
+	LDA #$03
+	STA $0E
 loc_05_A332:
 	LDY $0E
 	JSR sub_05_A3CC
@@ -142,9 +156,30 @@ loc_05_A33D:
 	LDA $0E
 	STA $9A,X
 	RTS
-	.byte $A9, $86, $8D, $1D, $07, $B5, $9A, $48, $48, $18, $7D, $6F, $06, $29, $03, $A8
-	.byte $B9, $06, $A3, $BC, $77, $06, $F0, $01, $0A, $95, $BE, $68, $A8, $B9, $0A, $A3
-	.byte $BC, $77, $06, $F0, $01, $0A, $95, $D0
+loc_05_A342:
+	LDA #$86
+	STA CHRBank_Regs+4
+	LDA $9A,X
+	PHA
+	PHA
+	CLC
+	ADC $066F,X
+	AND #$03
+	TAY
+	LDA dat_05_A306,Y
+	LDY $0677,X
+	BEQ loc_05_A35B
+	ASL A
+loc_05_A35B:
+	STA $BE,X
+	PLA
+	TAY
+	LDA dat_05_A30A,Y
+	LDY $0677,X
+	BEQ loc_05_A368
+	ASL A
+loc_05_A368:
+	STA $D0,X
 	JSR sub_00_D5B2
 	JSR sub_00_D2DC
 	JSR sub_00_DEBD
@@ -896,10 +931,12 @@ loc_05_A976:
 	STY $00
 	LDY #$03
 	JSR sub_00_C432
+loc_05_A97D:
 	LDA $91,X
 	CLC
 	ADC #$03
 	STA $05B5,Y
+sub_05_A985:
 	LDA $A3,X
 	CLC
 	ADC $00

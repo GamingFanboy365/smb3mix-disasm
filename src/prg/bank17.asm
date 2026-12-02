@@ -67,8 +67,15 @@
 	.byte $36, $38, $08, $D3, $FF, $FF, $FF, $FF, $FF, $FF, $E7, $CF, $CF, $CF, $FE, $FE
 	.byte $FE, $FE, $FE, $AB, $AB, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
 	.byte $FF, $FF, $FF, $2D, $08, $E3, $08, $F3, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-	.byte $FF, $FB, $FF, $1F, $4C, $8D, $F0, $2E, $4C, $AD, $F0, $A0, $06, $B1, $61, $29
-	.byte $10, $08, $A0, $00, $28, $F0, $10
+	.byte $FF, $FB, $FF, $1F, $4C, $8D, $F0, $2E, $4C, $AD, $F0
+loc_17_A408:
+	LDY #$06
+	LDA (Level_LayoutPtr),Y
+	AND #$10
+	PHP
+	LDY #$00
+	PLP
+	BEQ loc_17_A424
 loc_17_A414:
 	LDA #$80
 	JSR sub_62_9588
@@ -91,8 +98,27 @@ loc_17_A432:
 	CPY #$F0
 	BNE loc_17_A432
 	JMP loc_62_9644
-	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69, $A5, $0E, $29, $E0, $4A, $4A, $4A, $4A
-	.byte $4A, $AA, $AD, $06, $07, $4A, $4A, $4A, $4A, $18, $7D, $41, $A4, $AA, $CA, $8A
+dat_17_A441:
+	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69
+loc_17_A449:
+	LDA $0E
+	AND #$E0
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	TAX
+	LDA $0706
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	CLC
+	ADC dat_17_A441,X
+	TAX
+	DEX
+	TXA
 	JSR JumpTable_Dispatch
 dat_17_A464:
 	.word loc_17_A555
@@ -108,8 +134,14 @@ dat_17_A464:
 	.byte $CC, $C7, $68, $CD, $AC, $CD, $AC, $CD, $25, $CE, $25, $CE, $25, $CE, $25, $CE
 	.byte $25, $CE, $25, $CE, $25, $CE, $25, $CE, $1C, $C6, $EE, $C6, $F4, $A6, $F4, $A6
 	.byte $F4, $A6, $15, $CF, $EC, $CE, $EC, $CE, $E1, $CE, $19, $A7, $C8, $CE, $F1, $A7
-	.byte $73, $A5, $32, $A8, $56, $A8, $74, $A8, $8E, $C9, $21, $CE, $A5, $0E, $29, $E0
-	.byte $4A, $18, $6D, $06, $07, $AA
+	.byte $73, $A5, $32, $A8, $56, $A8, $74, $A8, $8E, $C9, $21, $CE
+loc_17_A4DE:
+	LDA $0E
+	AND #$E0
+	LSR A
+	CLC
+	ADC $0706
+	TAX
 	JSR JumpTable_Dispatch
 dat_17_A4EB:
 	.word loc_17_A78E
@@ -121,8 +153,18 @@ dat_17_A4EB:
 	.byte $14, $DE, $18, $DE, $1C, $DE, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
 	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
 	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $7C, $C8, $08, $C9, $A8, $D8, $80, $D0
-	.byte $AD, $06, $07, $38, $E9, $06, $AA, $AC, $00, $07, $BD, $43, $A5, $91, $63, $60
+	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $7C, $C8, $08, $C9, $A8, $D8
+dat_17_A543:
+	.byte $80, $D0
+loc_17_A545:
+	LDA $0706
+	SEC
+	SBC #$06
+	TAX
+	LDY $0700
+	LDA dat_17_A543,X
+	STA ($63),Y
+	RTS
 loc_17_A555:
 	JSR sub_17_A804
 	LDY $0700
@@ -133,15 +175,22 @@ loc_17_A562:
 	LDA #$4E
 	STA ($63),Y
 loc_17_A566:
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEX
 	BNE loc_17_A562
 	LDA #$4F
 	STA ($63),Y
 	RTS
 dat_17_A571:
-	.byte $50, $BD, $AD, $06, $07, $29, $0F, $85, $02, $A5, $63, $85, $00, $A5, $64, $85
-	.byte $01
+	.byte $50, $BD
+loc_17_A573:
+	LDA $0706
+	AND #$0F
+	STA $02
+	LDA $63
+	STA $00
+	LDA $64
+	STA $01
 	JSR sub_17_A804
 	STX $03
 	LDX #$01
@@ -152,7 +201,7 @@ loc_17_A58C:
 loc_17_A590:
 	LDA dat_17_A571,X
 	STA ($63),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEC $04
 	BNE loc_17_A590
 	JSR sub_17_A817
@@ -224,7 +273,7 @@ loc_17_A607:
 loc_17_A61A:
 	LDA #$81
 	STA ($63),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEX
 	BPL loc_17_A61A
 	LDA Level_Tileset
@@ -290,7 +339,7 @@ loc_17_A695:
 	LDA dat_17_A660,X
 	STA ($63),Y
 loc_17_A69A:
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEC $02
 	BNE loc_17_A695
 	LDA dat_17_A664,X
@@ -390,7 +439,7 @@ loc_17_A796:
 	LDY $0700
 	LDA #$C0
 	STA ($63),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	LDA #$C2
 	STA ($63),Y
 	RTS
@@ -482,8 +531,16 @@ sub_17_A817:
 	RTS
 	.byte $AD, $06, $07, $29, $0F, $85, $02, $AC, $00, $07, $A9, $9A, $91, $63, $20, $E5
 	.byte $DD, $A9, $9B, $91, $63, $20, $E5, $DD, $C6, $02, $10, $F5, $A9, $9C, $91, $63
-	.byte $20, $E5, $DD, $60, $AD, $06, $07, $29, $0F, $85, $02, $AC, $00, $07, $A5, $63
-	.byte $85, $00, $A5, $64, $85, $01
+	.byte $20, $E5, $DD, $60
+loc_17_A856:
+	LDA $0706
+	AND #$0F
+	STA $02
+	LDY $0700
+	LDA $63
+	STA $00
+	LDA $64
+	STA $01
 loc_17_A868:
 	LDA #$80
 	STA ($63),Y

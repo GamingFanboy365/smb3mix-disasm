@@ -481,9 +481,27 @@ dat_26_A540:
 	.byte $0F, $FF, $27, $36, $16, $FF, $17, $36, $0F, $FF, $21, $31, $02, $FF, $30, $36
 	.byte $0F, $FF, $30, $36, $0F, $FF, $30, $36, $0F, $FF, $16, $36, $0F, $FF, $16, $36
 	.byte $0F, $FF, $1A, $36, $0F, $FF, $16, $36, $0F, $FF, $00, $36, $0F, $FF, $00, $36
-	.byte $0F, $FF, $00, $36, $0F, $FF, $AD, $D0, $03, $18, $6D, $CE, $03, $AA, $E8, $C9
-	.byte $01, $B0, $0D, $AC, $26, $07, $B9, $27, $07, $0A, $0A, $18, $69, $20, $D0, $02
-	.byte $0A, $0A, $A8
+	.byte $0F, $FF, $00, $36, $0F, $FF
+loc_26_A576:
+	LDA $03D0
+	CLC
+	ADC $03CE
+	TAX
+	INX
+	CMP #$01
+	BCS loc_26_A590
+	LDY Player_Current
+	LDA Player_Character,Y
+	ASL A
+	ASL A
+	CLC
+	ADC #$20
+	BNE loc_26_A592
+loc_26_A590:
+	ASL A
+	ASL A
+loc_26_A592:
+	TAY
 	JSR sub_26_A5D7
 	LDA #$06
 	STA $5E
@@ -532,7 +550,9 @@ loc_26_A600:
 	RTS
 	.byte $EE, $75, $79, $AD, $F2, $04, $09, $80, $8D, $F2, $04, $20, $C6, $A5, $4C, $5E
 	.byte $A4, $A9, $02, $8D, $9F, $04, $A9, $0C, $8D, $F5, $04, $20, $C6, $A5, $4C, $5E
-	.byte $A4, $45, $46
+	.byte $A4
+dat_26_A62A:
+	.byte $45, $46
 dat_26_A62C:
 	.byte $FE, $FE
 dat_26_A62E:
@@ -540,12 +560,53 @@ dat_26_A62E:
 dat_26_A630:
 	.byte $FE, $C0
 dat_26_A632:
-	.byte $E1, $C0, $A9, $03, $85, $00, $A4, $00, $20, $ED, $D2, $38, $E9, $51, $C9, $02
-	.byte $90, $07, $C6, $00, $10, $F0, $4C, $00, $A6, $86, $01, $46, $01, $48, $AA, $BD
-	.byte $2A, $A6, $91, $63, $98, $0A, $0A, $0A, $0A, $85, $D9, $85, $02, $98, $29, $F0
-	.byte $18, $69, $10, $85, $D8, $85, $00, $A0, $04, $AD, $D7, $7D, $39, $E4, $83, $F0
-	.byte $04, $C8, $4C, $6B, $A6, $AD, $D7, $7D, $19, $E4, $83, $8D, $D7, $7D, $A6, $D9
-	.byte $A5, $D8
+	.byte $E1, $C0
+loc_26_A634:
+	LDA #$03
+	STA $00
+loc_26_A638:
+	LDY $00
+	JSR sub_10_D2ED
+	SEC
+	SBC #$51
+	CMP #$02
+	BCC loc_26_A64B
+	DEC $00
+	BPL loc_26_A638
+	JMP loc_26_A600
+loc_26_A64B:
+	STX $01
+	LSR $01
+	PHA
+	TAX
+	LDA dat_26_A62A,X
+	STA ($63),Y
+	TYA
+	ASL A
+	ASL A
+	ASL A
+	ASL A
+	STA $D9
+	STA $02
+	TYA
+	AND #$F0
+	CLC
+	ADC #$10
+	STA $D8
+	STA $00
+	LDY #$04
+loc_26_A66B:
+	LDA $7DD7
+	AND dat_62_83E4,Y
+	BEQ loc_26_A677
+	INY
+	JMP loc_26_A66B
+loc_26_A677:
+	LDA $7DD7
+	ORA dat_62_83E4,Y
+	STA $7DD7
+	LDX $D9
+	LDA $D8
 	JSR sub_62_949D
 	PLA
 	TAX

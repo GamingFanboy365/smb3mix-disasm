@@ -71,7 +71,9 @@
 	.byte $C8, $E7, $CF, $CF, $CF, $FE, $FE, $FE, $FE, $FE, $AB, $AB, $77, $77, $21, $29
 	.byte $77, $77, $2B, $31, $FE, $FE, $25, $27, $FE, $77, $63, $FF, $E3, $FF, $2F, $77
 	.byte $77, $71, $71, $77, $2F, $7F, $FE, $FF, $FB, $FF, $1C, $5F, $99, $E2, $2E, $5F
-	.byte $A6, $F0, $A0, $00
+	.byte $A6, $F0
+loc_13_A408:
+	LDY #$00
 loc_13_A40A:
 	LDA #$02
 	JSR sub_62_9588
@@ -85,8 +87,27 @@ loc_13_A416:
 	CPY #$F0
 	BNE loc_13_A416
 	JMP loc_62_9644
-	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69, $A5, $0E, $29, $E0, $4A, $4A, $4A, $4A
-	.byte $4A, $AA, $AD, $06, $07, $4A, $4A, $4A, $4A, $18, $7D, $25, $A4, $AA, $CA, $8A
+dat_13_A425:
+	.byte $00, $0F, $1E, $2D, $3C, $4B, $5A, $69
+loc_13_A42D:
+	LDA $0E
+	AND #$E0
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	TAX
+	LDA $0706
+	LSR A
+	LSR A
+	LSR A
+	LSR A
+	CLC
+	ADC dat_13_A425,X
+	TAX
+	DEX
+	TXA
 	JSR JumpTable_Dispatch
 dat_13_A448:
 	.byte $2D, $D3, $86, $D3, $06, $D4, $77, $D4, $2D, $D3, $86, $D3, $06, $D4, $77, $D4
@@ -99,7 +120,14 @@ dat_13_A448:
 	.byte $5E, $D6, $F0, $D6, $F0, $D6, $F0, $D6, $22, $D8, $22, $D8, $22, $D8, $16, $D7
 	.byte $16, $D7, $16, $D7, $16, $D7, $16, $D7, $16, $D7, $95, $D7, $95, $D7, $95, $D7
 	.byte $DE, $D8, $55, $C7, $1C, $C6, $01, $D9, $B5, $DE, $1C, $C6, $E7, $CB, $1A, $D8
-	.byte $B1, $DE, $8E, $C9, $21, $CE, $A5, $0E, $29, $E0, $4A, $18, $6D, $06, $07, $AA
+	.byte $B1, $DE, $8E, $C9, $21, $CE
+loc_13_A4EE:
+	LDA $0E
+	AND #$E0
+	LSR A
+	CLC
+	ADC $0706
+	TAX
 	JSR JumpTable_Dispatch
 dat_13_A4FB:
 	.byte $12, $D3, $12, $D3, $12, $D3, $12, $D3, $12, $D3, $12, $D3, $12, $D3, $12, $D3

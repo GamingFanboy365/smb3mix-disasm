@@ -2414,7 +2414,8 @@ loc_00_D56C:
 	RTS
 loc_00_D56D:
 	RTS
-	.byte $8D, $20, $07
+loc_00_D56E:
+	STA Page_A000
 	JSR MapPage_A000
 	JMP loc_00_D57D
 loc_00_D577:
@@ -2604,15 +2605,19 @@ sub_00_D6DC:
 	JMP ($0000)
 sub_00_D6EE:
 	LDY $03CA
-	LDA dat_04_A120,Y
+	LDA $A120,Y
 	AND #$0F
 	JSR JumpTable_Dispatch
 dat_00_D6F9:
 	.byte $7B, $A6, $B5, $D7, $E6, $D7, $D0, $AD, $6D, $D5, $17, $D7, $1A, $D8, $6D, $D5
-	.byte $00, $00, $6D, $D5, $BE, $D7, $6D, $BD, $6D, $D5, $00, $00, $65, $AF, $BD, $47
-	.byte $06, $C9, $02, $D0, $03
+	.byte $00, $00, $6D, $D5, $BE, $D7, $6D, $BD, $6D, $D5, $00, $00, $65, $AF
+loc_00_D717:
+	LDA $0647,X
+	CMP #$02
+	BNE loc_00_D721
 	JMP sub_00_D6DC
-	.byte $60
+loc_00_D721:
+	RTS
 sub_00_D722:
 	LDA $A3,X
 	SEC
@@ -2848,11 +2853,11 @@ loc_00_D8B2:
 	CLC
 	ADC #$08
 	STA $020B,Y
-	LDA $A1B0,X
+	LDA dat_02_A1B0,X
 	STA $0201,Y
-	LDA $A1B1,X
+	LDA dat_02_A1B1,X
 	STA $0205,Y
-	LDA $A1B2,X
+	LDA dat_02_A1B2,X
 	STA $0209,Y
 	LDA $02
 	ORA $03
@@ -3438,7 +3443,7 @@ sub_00_DD07:
 	ORA #$08
 	STA $0788,X
 	LDY $03CA
-	LDA $A120,Y
+	LDA dat_01_A120,Y
 	AND #$80
 	BNE loc_00_DCD7
 	LDA $03

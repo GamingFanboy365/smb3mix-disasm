@@ -87,7 +87,9 @@ Tileset_BankA000:
 	.byte $0B, $0F, $15, $10, $11, $28, $12, $2C, $12, $14, $17, $13, $11, $13, $0D, $2D
 	.byte $1A, $1A, $09, $1A
 dat_62_83D8:
-	.byte $60, $62, $64, $66, $01, $02, $04, $08
+	.byte $60, $62, $64, $66
+dat_62_83DC:
+	.byte $01, $02, $04, $08
 dat_62_83E0:
 	.byte $10, $20, $40, $80
 dat_62_83E4:
@@ -1039,9 +1041,9 @@ loc_62_8C2E:
 	JSR sub_62_8F10
 	LDA $0787
 	BPL loc_62_8C48
-	JMP $B892
+	JMP loc_24_B892
 loc_62_8C48:
-	JMP $B2A8
+	JMP loc_24_B2A8
 loc_62_8C4B:
 	JMP loc_62_8D83
 dat_62_8C4E:
@@ -1364,7 +1366,7 @@ loc_62_8EE8:
 	STA $FF
 	LDA #$20
 	STA $0100
-	JMP $B24E
+	JMP loc_24_B24E
 sub_62_8F10:
 	LDA #$19
 	STA Page_C000
@@ -3349,7 +3351,7 @@ sub_62_9FD5:
 	LDA #$00
 	STA Page_C000
 	JSR MapPage_Both
-	JSR $CA18
+	JSR sub_00_CA18
 	LDA #$2B
 	STA Page_A000
 	JSR MapPage_A000

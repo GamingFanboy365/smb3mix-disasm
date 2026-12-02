@@ -1745,7 +1745,9 @@ dat_24_B141:
 dat_24_B219:
 	.byte $19, $32, $4B, $64, $7D, $96, $AF
 dat_24_B220:
-	.byte $21, $2B, $41, $2B, $61, $2B, $81, $2B
+	.byte $21
+dat_24_B221:
+	.byte $2B, $41, $2B, $61, $2B, $81, $2B
 dat_24_B228:
 	.byte $2C
 dat_24_B229:
@@ -1807,8 +1809,15 @@ loc_24_B256:
 	STA $795C,X
 	STA $795B
 	JMP loc_62_88BD
-	.byte $A9, $00, $8D, $F0, $05, $AD, $20, $B2, $8D, $F1, $05, $AD, $21, $B2, $8D, $F2
-	.byte $05, $A9, $00, $8D, $F3, $05
+loc_24_B2A8:
+	LDA #$00
+	STA $05F0
+	LDA dat_24_B220
+	STA $05F1
+	LDA dat_24_B221
+	STA $05F2
+	LDA #$00
+	STA $05F3
 loc_24_B2BE:
 	JSR sub_24_B3B4
 	LDA $04E5
@@ -2550,8 +2559,20 @@ loc_24_B84B:
 	JMP loc_62_88BD
 loc_24_B88F:
 	JMP loc_24_B9B9
-	.byte $A9, $FF, $85, $90, $85, $75, $A9, $20, $85, $A2, $A9, $04, $8D, $1C, $07, $AD
-	.byte $28, $B2, $8D, $F1, $05, $AD, $29, $B2, $8D, $F2, $05, $A9, $00, $8D, $F3, $05
+loc_24_B892:
+	LDA #$FF
+	STA $90
+	STA $75
+	LDA #$20
+	STA $A2
+	LDA #$04
+	STA CHRBank_Regs+3
+	LDA dat_24_B228
+	STA $05F1
+	LDA dat_24_B229
+	STA $05F2
+	LDA #$00
+	STA $05F3
 loc_24_B8B2:
 	LDA #$01
 	STA $04BF

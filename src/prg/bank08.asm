@@ -933,6 +933,7 @@ loc_08_A7EE:
 	JSR sub_08_AA1A
 	JSR sub_08_AD74
 	JMP sub_08_AC12
+loc_08_A7FA:
 	JSR sub_08_A91F
 	JSR sub_08_AA1A
 	JSR sub_08_AD74
@@ -3782,16 +3783,16 @@ sub_08_BEAE:
 loc_08_BEBD:
 	STA $0F
 	CMP #$40
-	BMI loc_08_BED1
+	BMI sub_08_BED1
 	STY $BD
-	JMP loc_08_BED1
+	JMP sub_08_BED1
 loc_08_BEC8:
 	LDA $BD,X
 	EOR #$FF
 	CLC
 	ADC #$01
 	BNE loc_08_BED3
-loc_08_BED1:
+sub_08_BED1:
 	LDA $BD,X
 loc_08_BED3:
 	CPX #$00
@@ -3839,8 +3840,8 @@ sub_08_BF0A:
 loc_08_BF16:
 	LDX #$12
 	LDA $0567
-	BNE loc_08_BED1
+	BNE sub_08_BED1
 	LDA $06CC
 	BNE loc_08_BEC8
-	BEQ loc_08_BED1
+	BEQ sub_08_BED1
 	.res 220, $FF
