@@ -138,7 +138,7 @@ loc_62_840B:
 	JSR sub_62_8F10
 	LDA #$20
 	STA $0100
-	STA $0101
+	STA IRQ_Mode
 	LDA #$A8
 	STA PPUCTRL
 	STA $FF
@@ -171,7 +171,7 @@ loc_62_848A:
 	LDA #$00
 	STA Level_Tileset
 	STA $053C
-	STA $0101
+	STA IRQ_Mode
 	STA $7955
 	STA $7C1F
 	STA $7C1E
@@ -1000,7 +1000,7 @@ loc_62_8BD1:
 	JMP loc_62_8F2A
 loc_62_8BDC:
 	LDA #$00
-	STA $0101
+	STA IRQ_Mode
 	STA $7955
 	LDA #$1B
 	STA Page_A000
@@ -1384,7 +1384,7 @@ loc_62_8F2A:
 	LDA #$C0
 	STA $0100
 	LDA #$00
-	STA $0101
+	STA IRQ_Mode
 	LDA #$00
 	STA $072A
 	STA $14
@@ -1461,7 +1461,7 @@ loc_62_8FD9:
 	LDA #$C0
 	STA $0100
 	LDA #$00
-	STA $0101
+	STA IRQ_Mode
 	LDX Player_Current
 	LDA #$0C
 	CPX #$00
@@ -1754,7 +1754,7 @@ loc_62_9281:
 	LDA #$C0
 	STA $0100
 	LDA #$80
-	STA $0101
+	STA IRQ_Mode
 	LDY #$04
 	STY CHRBank_Regs+2
 	INY
@@ -3093,7 +3093,16 @@ loc_62_9DC4:
 	STA $0378
 	LDA $03D8
 	JMP loc_63_F49B
-	.byte $A2, $17, $EA, $CA, $10, $FC, $8D, $01, $C0, $8D, $00, $E0, $8D, $01, $E0, $60
+sub_62_9DCF:
+	LDX #$17
+loc_62_9DD1:
+	NOP
+	DEX
+	BPL loc_62_9DD1
+	STA MMC3_IRQ_RELOAD
+	STA MMC3_IRQ_DISABLE
+	STA MMC3_IRQ_ENABLE
+	RTS
 sub_62_9DDF:
 	LDA #$80
 	STA $03D7
@@ -3147,9 +3156,31 @@ loc_62_9E38:
 	LDA $24
 	STA $23
 	RTS
-	.byte $EA, $CA, $10, $FC, $EA, $EA, $EA, $8D, $01, $C0, $8D, $01, $E0, $4C, $4B, $FA
-	.byte $AD, $D8, $03, $29, $80, $D0, $03, $4C, $FA, $F9, $EA, $EA, $EA, $A2, $03, $EA
-	.byte $CA, $10, $FC, $4C, $22, $FA
+loc_62_9E40:
+	NOP
+	DEX
+	BPL loc_62_9E40
+	NOP
+	NOP
+	NOP
+	STA MMC3_IRQ_RELOAD
+	STA MMC3_IRQ_ENABLE
+	JMP loc_63_FA4B
+loc_62_9E50:
+	LDA $03D8
+	AND #$80
+	BNE loc_62_9E5A
+	JMP loc_63_F9FA
+loc_62_9E5A:
+	NOP
+	NOP
+	NOP
+	LDX #$03
+loc_62_9E5F:
+	NOP
+	DEX
+	BPL loc_62_9E5F
+	JMP loc_63_FA22
 sub_62_9E66:
 	PHA
 	PHA

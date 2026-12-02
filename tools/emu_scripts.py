@@ -49,9 +49,11 @@ def play(rnd, f, end):
     """Wander the map and play levels with varied input until frame `end`."""
     out = []
     while f < end:
-        d = rnd.choice('UDLR')
-        out += [f'{f} {d}', f'{f + 8} -', f'{f + 40} A', f'{f + 46} -']
-        f += 200
+        # Map: one step (mostly right, the way paths usually lead from
+        # START), wait for the walk to finish, then try to enter.
+        d = rnd.choice('RRRRDDUL')
+        out += [f'{f} {d}', f'{f + 6} -', f'{f + 70} A', f'{f + 76} -']
+        f += 220
         stop = min(end, f + rnd.randint(600, 1500))
         d = rnd.choice('RRRL')
         while f < stop:

@@ -12,6 +12,7 @@ DebugMenu_Cursor        = $00B1
 DebugMenu_World         = $00B4
 Pad_Pressed             = $00F5
 Pad_Held                = $00F7
+IRQ_Mode                = $0101
 Debug_Unlocked          = $0160
 Level_Tileset           = $070A
 CHRBank_Regs            = $0719

@@ -465,7 +465,7 @@ loc_24_A54D:
 	STA $1C
 	CLI
 	RTS
-loc_24_A557:
+IRQ_TitleScreen:
 	STA MMC3_IRQ_ENABLE
 	LDX #$04
 loc_24_A55C:
@@ -711,7 +711,7 @@ loc_24_A70E:
 	LDA #$C0
 	STA $0100
 	LDA #$80
-	STA $0101
+	STA IRQ_Mode
 	LDA #$4A
 	STA $AD
 loc_24_A72D:
@@ -2020,7 +2020,7 @@ loc_24_B429:
 	LDA #$C0
 	STA $0100
 	LDA #$80
-	STA $0101
+	STA IRQ_Mode
 	JSR sub_63_FD6F
 	LDA #$A8
 	STA PPUCTRL
