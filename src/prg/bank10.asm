@@ -311,9 +311,9 @@ loc_10_C555:
 	LDA $059B,Y
 	STA $0500,Y
 	LDA $05AD,Y
-	STA $051E,Y
+	STA Objects_TimerHold+6,Y
 	LDA $05A4,Y
-	STA $050F,Y
+	STA Objects_Timer+7,Y
 	DEY
 	BPL loc_10_C555
 loc_10_C56A:
@@ -410,7 +410,7 @@ sub_10_C5FA:
 	ASL A
 	CLC
 	ADC #$08
-	STA $CD
+	STA Object_Slot
 	LDA Scroll_X
 	LSR A
 	LSR A
@@ -419,7 +419,7 @@ sub_10_C5FA:
 	LSR A
 	CLC
 	ADC #$D2
-	STA $CE
+	STA Objects_Frozen
 	LDA #$02
 	STA Objects_XVel+6
 loc_10_C63D:
@@ -431,7 +431,7 @@ loc_10_C644:
 	STA $0301,Y
 	DEY
 	BPL loc_10_C644
-	LDX $CD
+	LDX Object_Slot
 	STX $0302
 	INX
 	STX $030D
@@ -483,14 +483,14 @@ loc_10_C69D:
 	STA $0303
 	STA $030E
 loc_10_C6B6:
-	LDX $CD
+	LDX Object_Slot
 	STX $0302
 	INX
 	STX $030D
 	LDA #$2B
 	STA $0317
 	STA $031B
-	LDA $CE
+	LDA Objects_Frozen
 	STA $0318
 	CLC
 	ADC #$08
@@ -532,18 +532,18 @@ loc_10_C713:
 	TXA
 	AND #$01
 	BNE loc_10_C729
-	LDX $CE
+	LDX Objects_Frozen
 	INX
 	TXA
 	AND #$07
 	BNE loc_10_C727
-	LDA $CE
+	LDA Objects_Frozen
 	AND #$F0
 	TAX
 loc_10_C727:
-	STX $CE
+	STX Objects_Frozen
 loc_10_C729:
-	LDX $CD
+	LDX Object_Slot
 	INX
 	INX
 	TXA
@@ -551,7 +551,7 @@ loc_10_C729:
 	BNE loc_10_C734
 	LDX #$00
 loc_10_C734:
-	STX $CD
+	STX Object_Slot
 	INC $CC
 	LDA $CC
 	CMP #$08
@@ -856,12 +856,12 @@ loc_10_C991:
 	ADC #$08
 	AND #$F0
 	STA $059B,Y
-	LDA $050F,Y
+	LDA Objects_Timer+7,Y
 	CLC
 	ADC #$08
 	AND #$F0
 	STA $05A4,Y
-	LDA $051E,Y
+	LDA Objects_TimerHold+6,Y
 	ADC #$00
 	STA $05AD,Y
 	DEY
@@ -1915,10 +1915,10 @@ sub_10_D2B0:
 	LDY $0500,X
 	CPY Temp_00
 	BNE loc_10_D2A3
-	LDY $050F,X
+	LDY Objects_Timer+7,X
 	CPY Temp_01
 	BNE loc_10_D2A3
-	LDY $051E,X
+	LDY Objects_TimerHold+6,X
 	CPY Temp_02
 	BNE loc_10_D2A3
 loc_10_D2C5:
@@ -2572,7 +2572,7 @@ loc_10_D776:
 	STA $7DCE,X
 	DEX
 	BPL loc_10_D776
-	LDA $B3
+	LDA Objects_ScreenX+7
 	BEQ loc_10_D7CE
 	LDX #$07
 	CMP #$02
@@ -2597,7 +2597,7 @@ loc_10_D7A5:
 	JSR sub_10_D69A
 	DEX
 	BPL loc_10_D7A5
-	LDA $B3
+	LDA Objects_ScreenX+7
 	CMP #$02
 	BCC loc_10_D7CE
 	PHA
@@ -2660,7 +2660,7 @@ loc_10_D813:
 	RTS
 sub_10_D814:
 	LDA #$10
-	LDX DebugMenu_World
+	LDX Player_ScreenY
 	CPX #$08
 	BNE loc_10_D81E
 	LDA #$30
@@ -2671,7 +2671,7 @@ loc_10_D81E:
 loc_10_D825:
 	LDA Map_RowTileset_W9,X
 	AND #$0F
-	CMP DebugMenu_World
+	CMP Player_ScreenY
 	BEQ loc_10_D830
 	BCS loc_10_D838
 loc_10_D830:

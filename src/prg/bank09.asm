@@ -3120,7 +3120,7 @@ loc_09_B895:
 sub_09_B8A6:
 	LDA $0542
 	ORA $053F
-	ORA $CE
+	ORA Objects_Frozen
 	BEQ loc_09_B8BD
 	LDA $799D
 	CMP #$13
@@ -3348,7 +3348,7 @@ loc_09_BC62:
 loc_09_BC63:
 	STY $79AF
 loc_09_BC66:
-	LDA $AB
+	LDA Player_ScreenX
 	CMP #$10
 	BCC loc_09_BC70
 	CMP #$E0
@@ -3357,7 +3357,7 @@ loc_09_BC70:
 	LDA $79A9
 	CLC
 	SBC Player_XVel
-	EOR $AB
+	EOR Player_ScreenX
 	BMI loc_09_BC97
 	LDA $79A9
 	STA Player_XVel
@@ -3598,7 +3598,7 @@ sub_09_BE3B:
 	BEQ loc_09_BE50
 	INY
 loc_09_BE50:
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	CMP dat_09_BCC4,Y
 	TAY
 	ROR A

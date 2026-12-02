@@ -291,7 +291,7 @@ loc_62_8523:
 	LDA $797F,X
 	STA Objects_XHi+3,X
 	LDA #$20
-	STA $7F,X
+	STA Objects_Var2,X
 	DEX
 	BPL loc_62_8523
 	LDX Player_Current

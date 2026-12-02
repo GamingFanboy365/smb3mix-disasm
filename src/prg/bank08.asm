@@ -89,7 +89,7 @@ loc_08_A0CA:
 	ORA $0542
 	ORA $0543
 	ORA $053F
-	STA a:$00CE
+	STA a:Objects_Frozen
 	BNE loc_08_A10C
 	INC $055B
 loc_08_A10C:
@@ -221,15 +221,15 @@ sub_08_A1F3:
 	ORA #$10
 	STA $04F1
 	LDA Player_X
-	STA $84
+	STA Objects_Var2+5
 	LDA Player_Y
 	AND #$F0
-	STA $85
-	DEC $85
+	STA Objects_Var2+6
+	DEC Objects_Var2+6
 	LDA $03D6
 	BNE loc_08_A21B
 	LDA Scroll_Y
-	STA $0536
+	STA Camera_Y
 	LDA $13
 	STA $0535
 loc_08_A21B:
@@ -299,7 +299,7 @@ loc_08_A289:
 	BNE loc_08_A2CD
 	LDA $0537
 	BNE loc_08_A2CA
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	AND #$F0
 	CMP #$C0
 	BNE loc_08_A2CA
@@ -325,7 +325,7 @@ loc_08_A2CA:
 loc_08_A2CD:
 	LDA $0537
 	BEQ loc_08_A2DC
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	AND #$F0
 	CMP #$E0
 	BNE loc_08_A2DC
@@ -345,8 +345,8 @@ loc_08_A2DC:
 	LDA #$03
 	STA $F1
 	LDA #$FF
-	STA $84
-	STA $85
+	STA Objects_Var2+5
+	STA Objects_Var2+6
 loc_08_A302:
 	LDA #$01
 	STA $056E
@@ -354,7 +354,7 @@ loc_08_A302:
 	STA $0500
 	JMP loc_08_A327
 loc_08_A30F:
-	LDA $AB
+	LDA Player_ScreenX
 	CMP #$F8
 	BCC loc_08_A327
 	LDA $03D6
@@ -1475,7 +1475,7 @@ loc_08_AB95:
 	BPL loc_08_ABAE
 	LDY $0537
 	BPL loc_08_ABAC
-	LDY a:DebugMenu_World
+	LDY a:Player_ScreenY
 	CPY #$F8
 	BCS loc_08_ABAC
 	CLC
@@ -1829,8 +1829,8 @@ loc_08_ADF7:
 loc_08_ADFD:
 	RTS
 sub_08_ADFE:
-	LDA a:$00AB
-	ORA a:DebugMenu_World
+	LDA a:Player_ScreenX
+	ORA a:Player_ScreenY
 	BEQ loc_08_ADFD
 	LDA $03D6
 	BEQ loc_08_AE0E
@@ -1926,7 +1926,7 @@ loc_08_AEA4:
 	STA Scroll_X
 	STA $077A
 loc_08_AEB5:
-	LDA $AB
+	LDA Player_ScreenX
 	LDY Player_XVel
 	BMI loc_08_AEC4
 	CMP #$E8
@@ -1938,7 +1938,7 @@ loc_08_AEC4:
 	BCS loc_08_AEEF
 	LDA #$10
 loc_08_AECA:
-	STA $AB
+	STA Player_ScreenX
 	LDY #$00
 	SEC
 	SBC Player_X
@@ -1980,7 +1980,7 @@ sub_08_AF00:
 	STA $0779
 	PLA
 	STA Scroll_Y
-	STA $0536
+	STA Camera_Y
 	LDA $D8
 	BEQ loc_08_AF2C
 	LDA $0561
@@ -2010,7 +2010,7 @@ loc_08_AF2D:
 loc_08_AF3F:
 	LDA Player_Y
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	STA Temp_00
 	LDA Player_YHi
 	SBC $0535
@@ -2052,7 +2052,7 @@ loc_08_AF85:
 loc_08_AF87:
 	LDA Scroll_Y
 loc_08_AF89:
-	STA $0536
+	STA Camera_Y
 	LDA #$00
 	STA $0535
 	RTS
@@ -2066,7 +2066,7 @@ loc_08_AF92:
 	STA Temp_01
 	LDA Player_Y
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	TAY
 	LDA Player_YHi
 	SBC $0535
@@ -2082,14 +2082,14 @@ loc_08_AF92:
 loc_08_AFBF:
 	STA $0779
 	CLC
-	ADC $0536
-	STA $0536
+	ADC Camera_Y
+	STA Camera_Y
 	LDA #$00
 	STA $5B
 	ADC $0535
 	BPL loc_08_AFDA
 	LDA #$00
-	STA $0536
+	STA Camera_Y
 	STA $0779
 loc_08_AFDA:
 	STA $0535
@@ -2104,8 +2104,8 @@ loc_08_AFE0:
 loc_08_AFEB:
 	STA $0779
 	CLC
-	ADC $0536
-	STA $0536
+	ADC Camera_Y
+	STA Camera_Y
 	LDA #$00
 	ADC $0535
 	STA $0535
@@ -2116,18 +2116,18 @@ loc_08_AFEB:
 	PLP
 	BCC loc_08_B01F
 	BNE loc_08_B010
-	LDA $0536
+	LDA Camera_Y
 	CMP Temp_01
 	BCC loc_08_B01F
 loc_08_B010:
 	LDA Temp_00
 	STA $0535
 	LDA Temp_01
-	STA $0536
+	STA Camera_Y
 	LDA #$00
 	STA $0779
 loc_08_B01F:
-	LDA $0536
+	LDA Camera_Y
 	LDY $0535
 	JSR sub_62_9D30
 	STA Scroll_Y
@@ -2176,7 +2176,7 @@ loc_08_B11F:
 	CLC
 	ADC Temp_09
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	CMP #$20
 	BCS loc_08_B140
 	AND #$F0
@@ -2192,7 +2192,7 @@ loc_08_B140:
 	CLC
 	ADC Temp_09
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	CMP #$A0
 	BCC loc_08_B161
 	SBC #$10
@@ -2299,9 +2299,9 @@ sub_08_B1F8:
 	RTS
 loc_08_B206:
 	LDA #<Slope_Heights
-	STA $84
+	STA Objects_Var2+5
 	LDA #>Slope_Heights
-	STA $85
+	STA Objects_Var2+6
 	LDA $0559
 	BEQ loc_08_B229
 	LDA Level_Tileset
@@ -2310,9 +2310,9 @@ loc_08_B206:
 	CMP #$0E
 	BEQ loc_08_B226
 	LDA #$EE
-	STA $84
+	STA Objects_Var2+5
 	LDA #$7C
-	STA $85
+	STA Objects_Var2+6
 loc_08_B226:
 	JMP loc_08_B887
 loc_08_B229:
@@ -2470,12 +2470,12 @@ loc_08_B32C:
 	BEQ loc_08_B34A
 	LDA Player_Y
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	AND #$F0
 	CLC
 	ADC #$01
 	CLC
-	ADC $0536
+	ADC Camera_Y
 	STA Player_Y
 	LDA #$00
 	ADC #$00
@@ -2815,7 +2815,7 @@ loc_08_B603:
 	BNE loc_08_B62A
 loc_08_B61A:
 	LDY #$05
-	LDA $0508,Y
+	LDA Objects_Timer,Y
 	BEQ loc_08_B62D
 	LDA Temp_0F
 	AND #$F0
@@ -2940,7 +2940,7 @@ loc_08_B6E2:
 	LDA Temp_0D
 	AND #$F0
 	CLC
-	SBC $0536
+	SBC Camera_Y
 	STA $041D
 	CLC
 	ADC #$08
@@ -3117,7 +3117,7 @@ loc_08_B840:
 	CMP #$0A
 	BNE loc_08_B87F
 	LDX #$04
-	LDA $0508,X
+	LDA Objects_Timer,X
 	BNE loc_08_B87F
 	LDA Temp_0C
 	STA Objects_YHi,X
@@ -3379,8 +3379,8 @@ loc_08_B9F5:
 	LSR A
 	LSR A
 	CLC
-	ADC $85
-	STA $85
+	ADC Objects_Var2+6
+	STA Objects_Var2+6
 	TYA
 	ASL A
 	ASL A
@@ -3434,7 +3434,7 @@ loc_08_BA53:
 loc_08_BA5F:
 	LDA $06CC
 	BEQ loc_08_BA7B
-	LDA ($84),Y
+	LDA (Objects_Var2+5),Y
 	AND #$0F
 	STA Temp_01
 	LDA Player_Y
@@ -3452,7 +3452,7 @@ loc_08_BA7B:
 	ADC dat_08_B0F5,X
 	AND #$0F
 	STA Temp_00
-	LDA ($84),Y
+	LDA (Objects_Var2+5),Y
 	LSR A
 	LSR A
 	LSR A
@@ -3531,7 +3531,7 @@ loc_08_BAEF:
 	ASL A
 	ASL A
 	ASL A
-	CMP ($84),Y
+	CMP (Objects_Var2+5),Y
 	BEQ loc_08_BB14
 	BCC loc_08_BB14
 loc_08_BB0A:
@@ -3540,7 +3540,7 @@ loc_08_BB0B:
 	LDA Temp_0D
 	AND #$0F
 	SEC
-	SBC ($84),Y
+	SBC (Objects_Var2+5),Y
 	BMI loc_08_BB0A
 loc_08_BB14:
 	LDA #$00
@@ -3549,7 +3549,7 @@ loc_08_BB14:
 	STA $05D4
 	LDA $06CC
 	BEQ loc_08_BB2D
-	LDA ($84),Y
+	LDA (Objects_Var2+5),Y
 	LSR A
 	LSR A
 	LSR A
@@ -3557,7 +3557,7 @@ loc_08_BB14:
 	STA Temp_00
 	JMP loc_08_BB33
 loc_08_BB2D:
-	LDA ($84),Y
+	LDA (Objects_Var2+5),Y
 	AND #$0F
 	STA Temp_00
 loc_08_BB33:

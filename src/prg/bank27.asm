@@ -1069,9 +1069,9 @@ loc_27_B9FB:
 	RTS
 sub_27_B9FC:
 	LDX #$01
-	STX $CD
+	STX Object_Slot
 	JSR sub_27_BA06
-	DEC $CD
+	DEC Object_Slot
 	DEX
 sub_27_BA06:
 	LDA $7C0D,X
@@ -1082,7 +1082,7 @@ sub_27_BA06:
 loc_27_BA12:
 	LDA $05DE
 	BEQ loc_27_BA34
-	LDA $CE
+	LDA Objects_Frozen
 	BNE loc_27_BA34
 	LDA $7C11,X
 	CLC
@@ -1095,7 +1095,7 @@ loc_27_BA12:
 	BCC loc_27_BA34
 	INC $05DA,X
 loc_27_BA34:
-	LDY $CE
+	LDY Objects_Frozen
 	BEQ loc_27_BA3B
 	JMP loc_27_BB0A
 loc_27_BA3B:
@@ -1228,7 +1228,7 @@ loc_27_BB1F:
 	BMI loc_27_BB36
 loc_27_BB28:
 	LDA $7C0F,X
-	CMP $0536
+	CMP Camera_Y
 	LDA $05DA,X
 	SBC $0535
 	BMI loc_27_BB1E
@@ -1237,13 +1237,13 @@ loc_27_BB36:
 	ASL A
 	ASL A
 	CLC
-	ADC $058B
+	ADC Objects_SpriteOffset+6
 	TAY
 	LDA Temp_01
 	STA Sprite_RAM+3,Y
 	LDA $7C0F,X
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	CMP #$C0
 	BCS loc_27_BB19
 	STA Sprite_RAM,Y
@@ -1306,8 +1306,8 @@ loc_27_BBB9:
 	ORA #$20
 loc_27_BBC0:
 	STA Sprite_RAM+2,Y
-	LDX $CD
-	LDA $CE
+	LDX Object_Slot
+	LDA Objects_Frozen
 	BNE loc_27_BBD4
 	JSR sub_27_BBD5
 	JMP loc_27_BD76
@@ -1321,7 +1321,7 @@ sub_27_BBD5:
 	BEQ loc_27_BC01
 	LDA Temp_0C
 	CLC
-	ADC $0536
+	ADC Camera_Y
 	STA Temp_05
 	AND #$F0
 	STA Temp_02
@@ -1355,7 +1355,7 @@ loc_27_BC19:
 	LDA Temp_0C
 loc_27_BC1B:
 	CLC
-	ADC $0536
+	ADC Camera_Y
 	STA Temp_05
 	AND #$F0
 	STA Temp_02
@@ -1479,7 +1479,7 @@ loc_27_BCDF:
 	STA Temp_02
 	LDA Slope_ListPtrs+1,X
 	STA Temp_03
-	LDX $CD
+	LDX Object_Slot
 	LDA Temp_00
 	SEC
 	SBC $7CE3,Y
@@ -1494,7 +1494,7 @@ loc_27_BCDF:
 	CMP #$02
 	BEQ loc_27_BD67
 	LDA #<Slope_Heights
-	STA $84
+	STA Objects_Var2+5
 	TYA
 	LSR A
 	LSR A
@@ -1502,7 +1502,7 @@ loc_27_BCDF:
 	LSR A
 	CLC
 	ADC #>Slope_Heights
-	STA $85
+	STA Objects_Var2+6
 	TYA
 	ASL A
 	ASL A
@@ -1513,7 +1513,7 @@ loc_27_BCDF:
 	TAY
 	LDA $06CC
 	BNE loc_27_BD53
-	LDA ($84),Y
+	LDA (Objects_Var2+5),Y
 	AND #$0F
 	STA Temp_01
 	LDA Temp_05
@@ -1532,7 +1532,7 @@ loc_27_BD4F:
 	TYA
 	JMP loc_27_BCC8
 loc_27_BD53:
-	LDA ($84),Y
+	LDA (Objects_Var2+5),Y
 	LSR A
 	LSR A
 	LSR A
@@ -1574,13 +1574,13 @@ loc_27_BD94:
 	STA Temp_00
 	AND #$20
 	BNE loc_27_BDA5
-	LDA $0518,Y
+	LDA Objects_TimerHold,Y
 	BNE loc_27_BDA5
 	JSR sub_27_BDEF
 loc_27_BDA5:
 	DEY
 	BPL loc_27_BD78
-	LDX $CD
+	LDX Object_Slot
 loc_27_BDAA:
 	RTS
 dat_27_BDAB:
@@ -1601,16 +1601,16 @@ sub_27_BDEF:
 	STX Temp_01
 	LDA Temp_0C
 	SEC
-	SBC a:$00B5,Y
+	SBC a:Objects_ScreenY,Y
 	CMP dat_27_BDAB,X
-	LDX $CD
+	LDX Object_Slot
 	BCS loc_27_BDAA
 	LDA Temp_0D
 	SEC
-	SBC a:$00AC,Y
+	SBC a:Objects_ScreenX,Y
 	LDX Temp_01
 	CMP dat_27_BDBB,X
-	LDX $CD
+	LDX Object_Slot
 	BCS loc_27_BE88
 	LDA $7C0D,X
 	CMP #$02
@@ -1634,7 +1634,7 @@ loc_27_BE38:
 	BPL loc_27_BE38
 loc_27_BE40:
 	PHP
-	LDX $CD
+	LDX Object_Slot
 	PLP
 	BEQ loc_27_BE89
 	BNE loc_27_BE4E
@@ -1669,7 +1669,7 @@ loc_27_BE77:
 	TAX
 	LDA #$05
 	JSR sub_00_C46D
-	LDX $CD
+	LDX Object_Slot
 	LDA #$06
 	STA Objects_State,Y
 loc_27_BE88:
@@ -1678,7 +1678,7 @@ loc_27_BE89:
 	JMP loc_27_BD67
 loc_27_BE8C:
 	LDA #$FE
-	STA $0518,Y
+	STA Objects_TimerHold,Y
 	LDA Objects_State,Y
 	CMP #$05
 	BNE loc_27_BEA2
@@ -1691,7 +1691,7 @@ loc_27_BEA2:
 dat_27_BEA3:
 	.byte $45, $41, $43, $47
 loc_27_BEA7:
-	LDY $CE
+	LDY Objects_Frozen
 	BNE loc_27_BEBB
 	INC $7C0D,X
 	LDA $7C0D,X
@@ -1721,7 +1721,7 @@ loc_27_BEBB:
 	STA Sprite_RAM+7,Y
 	LDA $7C0F,X
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	CMP #$D0
 	BCS loc_27_BEB5
 	STA Sprite_RAM,Y
@@ -1741,7 +1741,7 @@ loc_27_BF01:
 	STA Sprite_RAM+2,Y
 	ORA #$C0
 	STA Sprite_RAM+6,Y
-	LDX $CD
+	LDX Object_Slot
 	RTS
 dat_27_BF0C:
 	.byte $FF, $01

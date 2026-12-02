@@ -32,7 +32,7 @@ loc_07_A029:
 	BEQ loc_07_A051
 	LDA Temp_04
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	SBC #$10
 	STA Temp_04
 	LDA #$01
@@ -128,7 +128,7 @@ loc_07_A0D0:
 	LDA Temp_05
 	STA Objects_XHi,X
 	LDA #$20
-	STA $9A,X
+	STA Objects_Var1,X
 	LDA #$03
 	STA $0460,X
 	LDA #$02
@@ -223,9 +223,9 @@ loc_07_A193:
 	LDA dat_07_A000,Y
 	STA Objects_ID,X
 	LDA dat_07_A009,Y
-	STA $7F,X
+	STA Objects_Var2,X
 	LDA #$FF
-	STA $9A,X
+	STA Objects_Var1,X
 	LDA $03D6
 	BNE loc_07_A1E4
 	LDA Player_Y
@@ -386,7 +386,7 @@ loc_07_A2EF:
 	ORA $0565
 	ORA $0545
 	ORA $0582
-	ORA $CE
+	ORA Objects_Frozen
 	BNE loc_07_A310
 	LDA $053C
 	BNE loc_07_A30B
@@ -403,7 +403,7 @@ loc_07_A310:
 	LDY #$00
 	LDA $79E2
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	STA Sprite_RAM,Y
 	STA Sprite_RAM+4,Y
 	LDA $79E3
@@ -528,7 +528,7 @@ sub_07_A406:
 	BNE loc_07_A40F
 	STY $05D4
 loc_07_A40F:
-	LDY $CE
+	LDY Objects_Frozen
 	BNE loc_07_A481
 	LDA $056B
 	BEQ loc_07_A481
@@ -568,15 +568,15 @@ loc_07_A457:
 	ADC #$0A
 loc_07_A45A:
 	STA Temp_00
-	LDX $CD
-	LDA DebugMenu_World
+	LDX Object_Slot
+	LDA Player_ScreenY
 	CLC
 	ADC Temp_00
 	SEC
 	SBC #$0A
 	STA Sprite_RAM,Y
 	STA Sprite_RAM+4,Y
-	LDA $AB
+	LDA Player_ScreenX
 	STA Sprite_RAM+3,Y
 	CLC
 	ADC #$08
@@ -600,7 +600,7 @@ loc_07_A48C:
 	BNE loc_07_A49D
 	LDX #$02
 loc_07_A493:
-	STX $CD
+	STX Object_Slot
 	LDA $04A6,X
 	BEQ loc_07_A49E
 	DEX
@@ -641,7 +641,7 @@ loc_07_A4CE:
 	BNE loc_07_A4D6
 	LDA #$08
 loc_07_A4D6:
-	LDX $CD
+	LDX Object_Slot
 	CLC
 	ADC Player_Y
 	ADC dat_07_A3F6,Y
@@ -660,7 +660,7 @@ loc_07_A4D6:
 sub_07_A4F9:
 	LDX #$03
 loc_07_A4FB:
-	STX $CD
+	STX Object_Slot
 	LDA $04A6,X
 	BEQ loc_07_A505
 	JSR sub_07_A509
@@ -669,7 +669,7 @@ loc_07_A505:
 	BPL loc_07_A4FB
 	RTS
 sub_07_A509:
-	LDA $CE
+	LDA Objects_Frozen
 	BEQ loc_07_A510
 	JMP loc_07_A52B
 loc_07_A510:
@@ -777,7 +777,7 @@ loc_07_A5C0:
 	STA Temp_00
 	LDA Frame_Counter
 	AND #$03
-	ADC $CD
+	ADC Object_Slot
 	TAY
 	LDA dat_07_A5B9,Y
 	BMI loc_07_A609
@@ -787,7 +787,7 @@ loc_07_A5C0:
 	BNE loc_07_A609
 	LDA $04AC,X
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	STA Sprite_RAM,Y
 	CMP #$C8
 	BCS loc_07_A5AF
@@ -808,10 +808,10 @@ loc_07_A609:
 sub_07_A60A:
 	LDX #$02
 loc_07_A60C:
-	STX $CD
+	STX Object_Slot
 	LDA $040E,X
 	BEQ loc_07_A631
-	LDA $CE
+	LDA Objects_Frozen
 	NOP
 	NOP
 	INC $040E,X
@@ -854,7 +854,7 @@ sub_07_A641:
 	LDY $0417,X
 	BNE loc_07_A666
 	SEC
-	SBC $0536
+	SBC Camera_Y
 loc_07_A666:
 	LDY Temp_00
 	CMP #$AE
@@ -874,13 +874,13 @@ loc_07_A666:
 	LDA dat_07_A635,X
 	STA Sprite_RAM+1,Y
 	STA Sprite_RAM+5,Y
-	LDX $CD
+	LDX Object_Slot
 	LDA Temp_00
 	CMP #$03
 	BCC loc_07_A6DD
 	LDA Frame_Counter
 	AND #$01
-	ORA $CE
+	ORA Objects_Frozen
 	BNE loc_07_A6A1
 	INC $0411,X
 loc_07_A6A1:
@@ -933,7 +933,7 @@ sub_07_A71F:
 loc_07_A72B:
 	LDX #$04
 loc_07_A72D:
-	STX $CD
+	STX Object_Slot
 	LDA $0790,X
 	AND #$7F
 	BEQ loc_07_A74B
@@ -956,7 +956,7 @@ sub_07_A74F:
 	ORA $0543
 	ORA $0542
 	BNE loc_07_A75E
-	LDA $CE
+	LDA Objects_Frozen
 	BNE loc_07_A7BB
 loc_07_A75E:
 	LDA $0795,X
@@ -989,7 +989,7 @@ loc_07_A76D:
 	BMI loc_07_A7A0
 	INC $0734,X
 loc_07_A7A0:
-	LDX $CD
+	LDX Object_Slot
 loc_07_A7A2:
 	LDA $0795,X
 	LSR A
@@ -1019,7 +1019,7 @@ loc_07_A7BB:
 	BCS loc_07_A763
 	LDA $0790,X
 	BMI loc_07_A7F1
-	LDA $0585,X
+	LDA Objects_SpriteOffset,X
 	CLC
 	ADC #$10
 	TAY
@@ -1058,7 +1058,7 @@ loc_07_A814:
 	BEQ loc_07_A837
 	LDX Temp_00
 	LDA loc_07_A6DD,X
-	LDX $CD
+	LDX Object_Slot
 	CMP #$FF
 	BEQ loc_07_A837
 	STA Sprite_RAM+1,Y
@@ -1088,13 +1088,13 @@ sub_07_A855:
 	NOP
 loc_07_A85E:
 	STA Sprite_RAM+2,Y
-	LDX $CD
+	LDX Object_Slot
 loc_07_A863:
 	RTS
 sub_07_A864:
 	LDX #$01
 loc_07_A866:
-	STX $CD
+	STX Object_Slot
 	JSR sub_07_A873
 	DEX
 	BPL loc_07_A866
@@ -1111,7 +1111,7 @@ sub_07_A873:
 	BEQ loc_07_A87F
 	JMP loc_07_A9C6
 loc_07_A87F:
-	LDA $CE
+	LDA Objects_Frozen
 	BNE loc_07_A88C
 	LDA Frame_Counter
 	AND #$03
@@ -1123,7 +1123,7 @@ loc_07_A88C:
 	CLC
 	SEC
 	SBC $0779
-	LDY $CE
+	LDY Objects_Frozen
 	BNE loc_07_A89D
 	CLC
 	ADC $0423,X
@@ -1133,7 +1133,7 @@ loc_07_A89D:
 	EOR $041D,X
 	BPL loc_07_A8BE
 	LDA $0779
-	LDY $CE
+	LDY Objects_Frozen
 	BNE loc_07_A8B1
 	SEC
 	SBC $0423,X
@@ -1149,7 +1149,7 @@ loc_07_A8BE:
 	CLC
 	SEC
 	SBC $0779
-	LDY $CE
+	LDY Objects_Frozen
 	BNE loc_07_A8D5
 	INC $0426,X
 	CLC
@@ -1162,7 +1162,7 @@ loc_07_A8D5:
 	EOR $0429,X
 	BPL loc_07_A8F9
 	LDA $0779
-	LDY $CE
+	LDY Objects_Frozen
 	BNE loc_07_A8EC
 	SEC
 	SBC $0423,X
@@ -1196,7 +1196,7 @@ loc_07_A919:
 	STA Temp_03
 	CMP #$0C
 	BCC loc_07_A930
-	LDA $CE
+	LDA Objects_Frozen
 	BNE loc_07_A92D
 	LDA $0423,X
 	CMP #$08
@@ -1279,7 +1279,7 @@ loc_07_A9C0:
 loc_07_A9C6:
 	LDA $042C,X
 	BEQ loc_07_A9C0
-	LDA $CE
+	LDA Objects_Frozen
 	BNE loc_07_A9D2
 	DEC $042C,X
 loc_07_A9D2:
@@ -1338,7 +1338,7 @@ loc_07_A9F3:
 	LDA dat_07_AA47,X
 	STA Sprite_RAM+1,Y
 	STA Sprite_RAM+5,Y
-	LDX $CD
+	LDX Object_Slot
 loc_07_AA46:
 	RTS
 dat_07_AA47:
@@ -1350,7 +1350,7 @@ dat_07_AA4F:
 sub_07_AA53:
 	LDX #$03
 loc_07_AA55:
-	STX $CD
+	STX Object_Slot
 	LDA $042F,X
 	BEQ loc_07_AA5F
 	JSR sub_07_AA63
@@ -1359,7 +1359,7 @@ loc_07_AA5F:
 	BPL loc_07_AA55
 	RTS
 sub_07_AA63:
-	LDA $CE
+	LDA Objects_Frozen
 	BNE loc_07_AA93
 	INC $043F,X
 	LDA $0433,X
@@ -1381,7 +1381,7 @@ loc_07_AA85:
 	BCS loc_07_AAED
 	STA $0437,X
 loc_07_AA93:
-	LDA $CE
+	LDA Objects_Frozen
 	BEQ loc_07_AAA5
 	LDA $0433,X
 	SEC
@@ -1404,7 +1404,7 @@ loc_07_AAA5:
 	STA Sprite_RAM+1,Y
 	LDA dat_07_AA4F,X
 	STA Sprite_RAM+2,Y
-	LDX $CD
+	LDX Object_Slot
 	RTS
 loc_07_AACB:
 	JSR sub_00_C494
@@ -1427,12 +1427,12 @@ loc_07_AAED:
 	STA $042F,X
 	RTS
 sub_07_AAF3:
-	LDA $CE
+	LDA Objects_Frozen
 	ORA $7979
 	BNE loc_07_AB04
 	LDX #$07
 loc_07_AAFC:
-	STX $CD
+	STX Object_Slot
 	JSR sub_07_AB05
 	DEX
 	BPL loc_07_AAFC
@@ -1564,7 +1564,7 @@ loc_07_ABEC:
 	LDA #$B0
 	STA Objects_ID,X
 	INC $0470,X
-	LDY $CD
+	LDY Object_Slot
 	LDA $79C0,Y
 	STA Objects_Y,X
 	LDA $79B8,Y
@@ -1580,7 +1580,7 @@ loc_07_AC11:
 	STY Temp_00
 	STA Objects_XVel,X
 	EOR #$80
-	LDY $CD
+	LDY Object_Slot
 	ASL A
 	LDA $79D0,Y
 	BCS loc_07_AC22
@@ -1595,7 +1595,7 @@ loc_07_AC22:
 	JSR sub_07_AE48
 	LDA $79C0,X
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	CLC
 	ADC #$04
 	STA $041D
@@ -1607,10 +1607,10 @@ loc_07_AC44:
 	LDA #$50
 	STA Objects_ID,X
 	LDA #$80
-	STA $0686,X
+	STA Objects_Timer4,X
 	INC $0406,X
 	INC $066F,X
-	LDY $CD
+	LDY Object_Slot
 	LDA $79C0,Y
 	SEC
 	SBC #$08
@@ -1633,7 +1633,7 @@ loc_07_AC79:
 	ASL A
 	LDA #$00
 	STA Temp_01
-	LDY $CD
+	LDY Object_Slot
 	LDA #$08
 	BCC loc_07_AC8C
 	LDA #$F8
@@ -1648,7 +1648,7 @@ loc_07_AC8C:
 sub_07_AC99:
 	LDA #$03
 	STA $0460,X
-	LDX $CD
+	LDX Object_Slot
 	JMP sub_07_AE48
 dat_07_ACA3:
 	.byte $40, $00
@@ -1670,7 +1670,7 @@ loc_07_ACA5:
 	STA Objects_XHi,X
 	JSR sub_00_DF19
 	STY Temp_01
-	LDY $CD
+	LDY Object_Slot
 	LDA $79B0,Y
 	LDY #$00
 	CMP #$05
@@ -1681,7 +1681,7 @@ loc_07_ACD9:
 	BNE loc_07_AD13
 	LDA dat_07_ACA3,Y
 	STA $065F,X
-	LDY $CD
+	LDY Object_Slot
 	LDA $79C0,Y
 	SEC
 	SBC #$03
@@ -1699,7 +1699,7 @@ loc_07_ACD9:
 	LDA #$FF
 	STA $0637,X
 loc_07_AD0C:
-	LDX $CD
+	LDX Object_Slot
 loc_07_AD0E:
 	RTS
 dat_07_AD0F:
@@ -1731,7 +1731,7 @@ loc_07_AD76:
 	LDA #$3D
 	STA $79F2,X
 	LDA $79C0,X
-	CMP $0536
+	CMP Camera_Y
 	LDA $79B8,X
 	SBC $0535
 	BNE loc_07_ADDA
@@ -1810,7 +1810,7 @@ loc_07_AE06:
 	DEC Temp_02
 loc_07_AE2E:
 	CLC
-	LDX $CD
+	LDX Object_Slot
 	ADC $79C0,X
 	STA $05AD,Y
 	LDA $79B8,X
@@ -1836,11 +1836,11 @@ sub_07_AE48:
 	SBC Scroll_X
 	STA $0420
 	LDA dat_07_AD60,X
-	LDX $CD
+	LDX Object_Slot
 	CLC
 	ADC $79C0,X
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	STA $041D
 	LDA #$1F
 	STA $042C
@@ -1866,7 +1866,7 @@ loc_07_AE93:
 	LDA $06BC,X
 	BNE loc_07_AE92
 	LDA $79C0,X
-	CMP $0536
+	CMP Camera_Y
 	LDA $79B8,X
 	SBC $0535
 	BNE loc_07_AE92
@@ -1893,7 +1893,7 @@ loc_07_AE93:
 	CMP #$22
 	BCC loc_07_AE92
 	JSR sub_00_C448
-	LDY $CD
+	LDY Object_Slot
 	LDA $79B0,Y
 	LSR A
 	LDA #$78
@@ -1916,7 +1916,7 @@ loc_07_AEE4:
 	STA Objects_X,X
 	STA $7C03,X
 	LDA #$0C
-	STA $0508,X
+	STA Objects_Timer,X
 	LDA #$20
 	STA $044B,X
 	JSR sub_00_DF19
@@ -1925,8 +1925,8 @@ loc_07_AEE4:
 	LDA dat_07_AE8E,Y
 	STA $065F,X
 	LDA dat_07_AE90,Y
-	STA $7F,X
-	LDX $CD
+	STA Objects_Var2,X
+	LDX Object_Slot
 	TYA
 	CLC
 	ADC #$14

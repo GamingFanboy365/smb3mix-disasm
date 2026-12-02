@@ -404,7 +404,7 @@ loc_11_A44A:
 	STA $797A
 	CLC
 	ADC #$10
-	STA $86
+	STA Objects_Var2+7
 	LDA Objects_XHi+1,X
 	STA Player_YHi
 	LDA Objects_XHi+3,X
@@ -463,15 +463,15 @@ sub_11_A4B5:
 	LSR A
 	TAY
 	LDX Player_Current
-	LDA $86
+	LDA Objects_Var2+7
 	CLC
 	ADC dat_11_A4B3,Y
-	STA $86
+	STA Objects_Var2+7
 	INC Objects_YHi+1
 	LDA Objects_YHi+1
 	AND #$10
 	BEQ loc_11_A4DC
-	LDA $86
+	LDA Objects_Var2+7
 	STA $797A
 loc_11_A4DC:
 	RTS
@@ -499,7 +499,7 @@ loc_11_A4E5:
 	DEX
 	BPL loc_11_A4E5
 	LDX Temp_02
-	LDA $86
+	LDA Objects_Var2+7
 	STA Sprite_RAM+96
 	STA Sprite_RAM+100
 	LDA Temp_02
@@ -559,7 +559,7 @@ loc_11_A56B:
 	STA Sprite_RAM+98
 	STA Sprite_RAM+102
 loc_11_A58A:
-	LDA $86
+	LDA Objects_Var2+7
 	STA Sprite_RAM
 	STA Sprite_RAM+4
 	LDA #$01
@@ -1610,10 +1610,10 @@ loc_11_ADB1:
 	LDA $05A4,X
 	CLC
 	ADC dat_11_AD4C,Y
-	STA $050F,X
-	LDA $051E,X
+	STA Objects_Timer+7,X
+	LDA Objects_TimerHold+6,X
 	ADC dat_11_AD6C,Y
-	STA $051E,X
+	STA Objects_TimerHold+6,X
 loc_11_ADD4:
 	RTS
 loc_11_ADD5:
@@ -1628,10 +1628,10 @@ loc_11_ADE2:
 	CMP $0500,Y
 	BNE loc_11_AE09
 	LDA Objects_XHi+1,X
-	CMP $051E,Y
+	CMP Objects_TimerHold+6,Y
 	BNE loc_11_AE09
 	LDA Objects_XHi+3,X
-	CMP $050F,Y
+	CMP Objects_Timer+7,Y
 	BNE loc_11_AE09
 	LDA $0713
 	BEQ loc_11_AE03
@@ -1666,13 +1666,13 @@ loc_11_AE2D:
 	CLC
 	ADC dat_11_AD40,X
 	STA $0500,Y
-	LDA $050F,Y
+	LDA Objects_Timer+7,Y
 	CLC
 	ADC dat_11_AD44,X
-	STA $050F,Y
-	LDA $051E,Y
+	STA Objects_Timer+7,Y
+	LDA Objects_TimerHold+6,Y
 	ADC dat_11_AD48,X
-	STA $051E,Y
+	STA Objects_TimerHold+6,Y
 loc_11_AE4D:
 	LDX Temp_0C
 	JSR sub_11_AEA1
@@ -1691,11 +1691,11 @@ loc_11_AE5E:
 	LDA $0500,Y
 	CMP $0500,X
 	BNE loc_11_AE84
-	LDA $051E,Y
-	CMP $051E,X
+	LDA Objects_TimerHold+6,Y
+	CMP Objects_TimerHold+6,X
 	BNE loc_11_AE84
-	LDA $050F,Y
-	CMP $050F,X
+	LDA Objects_Timer+7,Y
+	CMP Objects_Timer+7,X
 	BEQ loc_11_AE88
 loc_11_AE84:
 	DEY
@@ -1718,9 +1718,9 @@ sub_11_AE97:
 	BNE loc_11_AE96
 	JMP loc_11_AE4D
 sub_11_AEA1:
-	LDA $050F,X
+	LDA Objects_Timer+7,X
 	STA $05A4,X
-	LDA $051E,X
+	LDA Objects_TimerHold+6,X
 	STA $05AD,X
 	RTS
 dat_11_AEAE:
@@ -1832,11 +1832,11 @@ sub_11_AF7E:
 	CLC
 	ADC dat_11_AEAE,X
 	STA Temp_02
-	LDA $050F,Y
+	LDA Objects_Timer+7,Y
 	CLC
 	ADC dat_11_AEB6,X
 	STA Temp_03
-	LDA $051E,Y
+	LDA Objects_TimerHold+6,Y
 	ADC dat_11_AEBE,X
 	ASL A
 	TAX
@@ -1886,7 +1886,7 @@ loc_11_AFEB:
 	STA Temp_05
 loc_11_AFF1:
 	LDX Temp_0C
-	LDA $0587,X
+	LDA Objects_SpriteOffset+2,X
 	BEQ loc_11_AFFB
 	JSR sub_11_B010
 loc_11_AFFB:
@@ -1915,7 +1915,7 @@ loc_11_B01E:
 	LDA $0500,X
 	STA Sprite_RAM+152,Y
 	STA Sprite_RAM+156,Y
-	LDA $050F,X
+	LDA Objects_Timer+7,X
 	SEC
 	SBC Scroll_X
 	STA Sprite_RAM+155,Y
@@ -2178,14 +2178,14 @@ loc_11_B261:
 	LDX #$07
 loc_11_B268:
 	LDA dat_11_B247,X
-	STA $BC,X
+	STA Objects_ScreenY+7,X
 	DEX
 	BPL loc_11_B268
 	LDX Objects_XVel+6
 	BNE loc_11_B27C
 	LDA #$80
-	STA DebugMenu_Cursor
-	STA $B2
+	STA $B1
+	STA Objects_ScreenX+6
 	BNE loc_11_B2CF
 loc_11_B27C:
 	CPX #$01
@@ -2194,9 +2194,9 @@ loc_11_B27C:
 	LDA Objects_XHi+3,X
 	CLC
 	ADC Scroll_X
-	STA DebugMenu_Cursor
+	STA $B1
 	LDA Player_XHi,X
-	STA $B2
+	STA Objects_ScreenX+6
 	LDA #$86
 	STA $03C4
 	LDA #$D0
@@ -2204,9 +2204,9 @@ loc_11_B27C:
 	JMP loc_11_B2B5
 loc_11_B29B:
 	LDA #$88
-	STA DebugMenu_Cursor
+	STA $B1
 	LDA #$5C
-	STA $B2
+	STA Objects_ScreenX+6
 	LDX Player_Current
 	LDA Objects_XHi+3,X
 	CLC
@@ -2216,25 +2216,25 @@ loc_11_B29B:
 	STA $03C5
 	INC Objects_YHi+3
 loc_11_B2B5:
-	LDX DebugMenu_Cursor
+	LDX $B1
 	LDA $03C4
 	JSR sub_11_B4A6
-	STA $AF
+	STA Objects_ScreenX+3
 	STX $03C2
-	LDX $B2
+	LDX Objects_ScreenX+6
 	LDA $03C5
 	JSR sub_11_B4A6
-	STA $BA
+	STA Objects_ScreenY+5
 	STX $03C3
 loc_11_B2CF:
 	LDA #$00
-	STA $B7
-	STA $B9
-	STA $AB
+	STA Objects_ScreenY+2
+	STA Objects_ScreenY+4
+	STA Player_ScreenX
 	LDA #$11
-	STA $B8
+	STA Objects_ScreenY+3
 	LDA #$09
-	STA DebugMenu_World
+	STA Player_ScreenY
 	INC a:Objects_YHi+3
 	LDX Objects_XVel+6
 	CPX #$02
@@ -2246,9 +2246,9 @@ loc_11_B2EB:
 sub_11_B2EC:
 	JMP loc_11_B363
 loc_11_B2EF:
-	LDA $B9
+	LDA Objects_ScreenY+4
 	BNE loc_11_B303
-	LDA $AB
+	LDA Player_ScreenX
 	CLC
 	ADC #$04
 	CMP #$5F
@@ -2256,52 +2256,52 @@ loc_11_B2EF:
 	JMP loc_11_B361
 loc_11_B2FF:
 	LDA #$01
-	STA $B9
+	STA Objects_ScreenY+4
 loc_11_B303:
 	LDA Objects_XVel+6
 	BEQ loc_11_B343
-	LDA DebugMenu_Cursor
+	LDA $B1
 	CMP $03C4
 	BCS loc_11_B31A
 	ADC $03C2
 	TAX
-	DEC $AF
+	DEC Objects_ScreenX+3
 	BMI loc_11_B323
 	INX
 	JMP loc_11_B323
 loc_11_B31A:
 	SBC $03C2
 	TAX
-	DEC $AF
+	DEC Objects_ScreenX+3
 	BMI loc_11_B323
 	DEX
 loc_11_B323:
-	STX DebugMenu_Cursor
-	LDA $B2
+	STX $B1
+	LDA Objects_ScreenX+6
 	CMP $03C5
 	BCS loc_11_B338
 	ADC $03C3
 	TAX
-	DEC $BA
+	DEC Objects_ScreenY+5
 	BMI loc_11_B341
 	INX
 	JMP loc_11_B341
 loc_11_B338:
 	SBC $03C3
 	TAX
-	DEC $BA
+	DEC Objects_ScreenY+5
 	BMI loc_11_B341
 	DEX
 loc_11_B341:
-	STX $B2
+	STX Objects_ScreenX+6
 loc_11_B343:
-	LDA $AB
+	LDA Player_ScreenX
 	SEC
 	SBC #$04
 	BNE loc_11_B361
 	LDA #$00
 	STA a:Objects_YHi+3
-	STA $B9
+	STA Objects_ScreenY+4
 	LDA Objects_XVel+6
 	CMP #$02
 	BEQ loc_11_B357
@@ -2313,36 +2313,36 @@ loc_11_B357:
 loc_11_B360:
 	RTS
 loc_11_B361:
-	STA $AB
+	STA Player_ScreenX
 loc_11_B363:
-	LDA $B6
+	LDA Objects_ScreenY+1
 	CLC
 	ADC #$20
-	STA $B6
+	STA Objects_ScreenY+1
 	BCC loc_11_B378
-	LDA $B7
+	LDA Objects_ScreenY+2
 	EOR #$01
-	STA $B7
+	STA Objects_ScreenY+2
 	TAX
 	LDA dat_11_B25F,X
-	STA $B8
+	STA Objects_ScreenY+3
 loc_11_B378:
 	LDY #$00
 	LDX #$07
-	LDA $B0
+	LDA Objects_ScreenX+4
 	CLC
 	ADC #$70
-	STA $B0
+	STA Objects_ScreenX+4
 	BCC loc_11_B387
 	LDY #$01
 loc_11_B387:
-	STY $B3
+	STY Objects_ScreenX+7
 loc_11_B389:
-	LDA $BC,X
+	LDA Objects_ScreenY+7,X
 	CLC
-	ADC $B3
+	ADC Objects_ScreenX+7
 	AND #$1F
-	STA $BC,X
+	STA Objects_ScreenY+7,X
 	JSR sub_11_B3A5
 	JSR sub_11_B45C
 	DEX
@@ -2354,37 +2354,37 @@ loc_11_B389:
 loc_11_B3A4:
 	RTS
 sub_11_B3A5:
-	LDA $BC,X
+	LDA Objects_ScreenY+7,X
 	AND #$0F
 	TAY
 	LDA dat_11_B24F,Y
 	STA Temp_00
-	LDA $AB
-	LDY DebugMenu_World
+	LDA Player_ScreenX
+	LDY Player_ScreenY
 	JSR sub_11_B43D
-	LDA $BC,X
+	LDA Objects_ScreenY+7,X
 	AND #$18
 	CMP #$10
 	BCC loc_11_B3C9
 	LDA #$FF
 	STA Temp_00
-	LDA DebugMenu_Cursor
+	LDA $B1
 	SBC Temp_02
 	JMP loc_11_B3D1
 loc_11_B3C9:
 	LDA #$01
 	STA Temp_00
-	LDA DebugMenu_Cursor
+	LDA $B1
 	ADC Temp_02
 loc_11_B3D1:
-	STA $9B,X
+	STA Objects_Var1+1,X
 	STA Temp_06
-	LDA DebugMenu_Cursor
+	LDA $B1
 	STA Temp_07
 	JSR sub_11_B486
 	LDA Temp_05
 	BMI loc_11_B432
-	LDA $9B,X
+	LDA Objects_Var1+1,X
 	CLC
 	ADC #$08
 	STA Temp_09
@@ -2392,17 +2392,17 @@ loc_11_B3D1:
 	JSR sub_11_B486
 	LDA Temp_05
 	BMI loc_11_B432
-	LDA $BC,X
+	LDA Objects_ScreenY+7,X
 	CLC
 	ADC #$08
 	AND #$0F
 	TAY
 	LDA dat_11_B24F,Y
 	STA Temp_00
-	LDA $AB
-	LDY DebugMenu_World
+	LDA Player_ScreenX
+	LDY Player_ScreenY
 	JSR sub_11_B43D
-	LDA $BC,X
+	LDA Objects_ScreenY+7,X
 	SEC
 	SBC #$08
 	AND #$18
@@ -2410,18 +2410,18 @@ loc_11_B3D1:
 	BCC loc_11_B41A
 	LDA #$FF
 	STA Temp_00
-	LDA $B2
+	LDA Objects_ScreenX+6
 	SBC Temp_02
 	JMP loc_11_B422
 loc_11_B41A:
 	LDA #$01
 	STA Temp_00
-	LDA $B2
+	LDA Objects_ScreenX+6
 	ADC Temp_02
 loc_11_B422:
 	STA Objects_Y,X
 	STA Temp_06
-	LDA $B2
+	LDA Objects_ScreenX+6
 	STA Temp_07
 	JSR sub_11_B486
 	LDA Temp_05
@@ -2431,7 +2431,7 @@ loc_11_B432:
 	LDA #$F8
 	STA Objects_Y,X
 	LDA #$00
-	STA $9B,X
+	STA Objects_Var1+1,X
 	STA Temp_09
 	RTS
 sub_11_B43D:
@@ -2463,14 +2463,14 @@ sub_11_B45C:
 	LDA Objects_Y,X
 	STA Sprite_RAM+152,Y
 	STA Sprite_RAM+156,Y
-	LDA $B8
+	LDA Objects_ScreenY+3
 	STA Sprite_RAM+153,Y
 	STA Sprite_RAM+157,Y
 	LDA #$03
 	STA Sprite_RAM+154,Y
 	LDA #$C3
 	STA Sprite_RAM+158,Y
-	LDA $9B,X
+	LDA Objects_Var1+1,X
 	STA Sprite_RAM+155,Y
 	LDA Temp_09
 	STA Sprite_RAM+159,Y
@@ -2594,7 +2594,7 @@ sub_11_B52F:
 	LDY #$01
 loc_11_B556:
 	TYA
-	STA $0587,X
+	STA Objects_SpriteOffset+2,X
 	RTS
 ; No caller found.
 sub_11_B55B:
@@ -2606,10 +2606,10 @@ sub_11_B55B:
 	STA $0500,X
 	LDA a:Objects_XHi+3,Y
 	STA $05A4,X
-	STA $050F,X
+	STA Objects_Timer+7,X
 	LDA a:Objects_XHi+1,Y
 	STA $05AD,X
-	STA $051E,X
+	STA Objects_TimerHold+6,X
 loc_11_B57E:
 	LDA a:Objects_XHi+5,Y
 	ORA $073C,Y
@@ -2618,10 +2618,10 @@ loc_11_B57E:
 	CMP $0500,X
 	BNE loc_11_B5A3
 	LDA a:Objects_XHi+1,Y
-	CMP $051E,X
+	CMP Objects_TimerHold+6,X
 	BNE loc_11_B5A3
 	LDA a:Objects_XHi+3,Y
-	CMP $050F,X
+	CMP Objects_Timer+7,X
 	BNE loc_11_B5A3
 	LDA #$01
 	STA $0597

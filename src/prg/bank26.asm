@@ -1017,7 +1017,7 @@ loc_26_A9A6:
 	TAX
 loc_26_A9AB:
 	LDA #$80
-	STA $AB
+	STA Player_ScreenX
 	LDA $03EC,X
 	PHA
 	AND #$0F

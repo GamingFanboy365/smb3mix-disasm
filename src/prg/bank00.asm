@@ -147,7 +147,7 @@ loc_00_C44A:
 	BPL loc_00_C44A
 	PLA
 	PLA
-	LDX $CD
+	LDX Object_Slot
 	RTS
 loc_00_C457:
 	JSR sub_00_D65E
@@ -163,7 +163,7 @@ sub_00_C464:
 	CLC
 	ADC #$05
 	JSR sub_00_C46D
-	LDX $CD
+	LDX Object_Slot
 	RTS
 sub_00_C46D:
 	PHA
@@ -171,7 +171,7 @@ sub_00_C46D:
 	JSR sub_00_C494
 	PLA
 	STA $0790,Y
-	LDA a:$00B5,X
+	LDA a:Objects_ScreenY,X
 	SEC
 	SBC #$10
 	CMP #$C0
@@ -179,7 +179,7 @@ sub_00_C46D:
 	LDA #$05
 loc_00_C483:
 	STA $079A,Y
-	LDA a:$00AC,X
+	LDA a:Objects_ScreenX,X
 	STA $079F,Y
 	LDA #$30
 	STA $0795,Y
@@ -211,7 +211,7 @@ loc_00_C4AD:
 	STA $042F,Y
 	LDA Temp_00
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	SBC #$18
 	STA $0433,Y
 	LDA Temp_01
@@ -267,12 +267,12 @@ sub_00_C51B:
 	BPL loc_00_C539
 	LDA Objects_Y,X
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	AND #$F0
 	CLC
 	ADC #$01
 	CLC
-	ADC $0536
+	ADC Camera_Y
 	STA Objects_Y,X
 	LDA #$00
 	ADC #$00
@@ -386,7 +386,7 @@ loc_00_C5F5:
 	LDY $D9,X
 	BPL loc_00_C5FF
 	SEC
-	SBC $0536
+	SBC Camera_Y
 loc_00_C5FF:
 	AND #$0F
 	STA Temp_00
@@ -400,7 +400,7 @@ loc_00_C5FF:
 	JMP loc_00_C6B4
 loc_00_C616:
 	LDA #<Slope_Heights
-	STA $84
+	STA Objects_Var2+5
 	TYA
 	LSR A
 	LSR A
@@ -408,7 +408,7 @@ loc_00_C616:
 	LSR A
 	CLC
 	ADC #>Slope_Heights
-	STA $85
+	STA Objects_Var2+6
 	TYA
 	ASL A
 	ASL A
@@ -419,7 +419,7 @@ loc_00_C616:
 	TAY
 	LDA $06CD,X
 	BEQ loc_00_C648
-	LDA ($84),Y
+	LDA (Objects_Var2+5),Y
 	LSR A
 	LSR A
 	LSR A
@@ -433,7 +433,7 @@ loc_00_C616:
 	BCC loc_00_C658
 	BCS loc_00_C6B4
 loc_00_C648:
-	LDA ($84),Y
+	LDA (Objects_Var2+5),Y
 	AND #$0F
 	STA Temp_01
 	LDA Temp_00
@@ -471,7 +471,7 @@ loc_00_C680:
 	JSR sub_00_DF3B
 loc_00_C687:
 	STX Temp_00
-	LDX $CD
+	LDX Object_Slot
 	STA $07A7,X
 	LDA Temp_00
 	LDY Objects_XVel,X
@@ -599,7 +599,7 @@ loc_00_C759:
 	INX
 loc_00_C76A:
 	TXA
-	LDX $CD
+	LDX Object_Slot
 	CMP $0694,X
 	BEQ loc_00_C794
 	PHA
@@ -687,7 +687,7 @@ loc_00_C7D5:
 	TAY
 	LDA (Temp_02),Y
 	STA $060A
-	LDX $CD
+	LDX Object_Slot
 loc_00_C80B:
 	LDA #$00
 	STA $04A1
@@ -738,7 +738,7 @@ loc_00_C850:
 sub_00_C85A:
 	ADC dat_00_C247,Y
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	CMP #$20
 	BCS loc_00_C86D
 	LDA #$00
@@ -749,7 +749,7 @@ loc_00_C86D:
 	CLC
 	ADC dat_00_C247,Y
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	CMP #$A0
 	BCC loc_00_C890
 	SBC #$10
@@ -1006,32 +1006,33 @@ loc_00_CA3F:
 	JSR MapPage_A000
 	JSR sub_05_BA0A
 	JSR sub_05_B6B2
-	DEC $0554
-	BPL loc_00_CA6A
+	DEC Objects_FlickerCycle
+	BPL Objects_UpdateAll
 	LDA #$07
-	STA $0554
-loc_00_CA6A:
+	STA Objects_FlickerCycle
+; Each slot from 7 down: counts its timers down (unless Objects_Frozen or its Objects_TimerHold), picks its sprite RAM offset (rotated each frame), maps its group bank and runs it.
+Objects_UpdateAll:
 	LDX #$07
 loc_00_CA6C:
-	STX $CD
-	LDA $CE
-	ORA $0518,X
+	STX Object_Slot
+	LDA Objects_Frozen
+	ORA Objects_TimerHold,X
 	BNE loc_00_CAB0
-	LDA $0508,X
+	LDA Objects_Timer,X
 	BEQ loc_00_CA7D
-	DEC $0508,X
+	DEC Objects_Timer,X
 loc_00_CA7D:
-	LDA $0510,X
+	LDA Objects_Timer2,X
 	BEQ loc_00_CA85
-	DEC $0510,X
+	DEC Objects_Timer2,X
 loc_00_CA85:
 	CPX #$05
 	BCS loc_00_CAB0
-	LDA $068B,X
+	LDA Objects_Timer3,X
 	BEQ loc_00_CA91
-	DEC $068B,X
+	DEC Objects_Timer3,X
 loc_00_CA91:
-	LDA $0686,X
+	LDA Objects_Timer4,X
 	BEQ loc_00_CAB0
 	CMP #$60
 	BCC loc_00_CAAD
@@ -1046,20 +1047,20 @@ loc_00_CAA9:
 	AND Frame_Counter
 	BNE loc_00_CAB0
 loc_00_CAAD:
-	DEC $0686,X
+	DEC Objects_Timer4,X
 loc_00_CAB0:
 	TXA
 	CLC
-	ADC $0554
+	ADC Objects_FlickerCycle
 	TAY
 	LDA dat_00_C3FF,Y
-	STA $0585,X
+	STA Objects_SpriteOffset,X
 	JSR Object_MapGroupBank
 	JSR sub_00_DCB3
 	LDA Objects_State,X
 	BNE loc_00_CACC
 	LDA #$FF
-	STA $063F,X
+	STA Objects_SpawnIndex,X
 loc_00_CACC:
 	DEX
 	BPL loc_00_CA6C
@@ -1154,7 +1155,7 @@ loc_00_CB82:
 	AND #$7F
 	STA CHRBank_Regs+4,X
 loc_00_CB87:
-	LDX $CD
+	LDX Object_Slot
 loc_00_CB89:
 	JSR sub_00_DFC5
 	JSR sub_00_D9CA
@@ -1162,7 +1163,7 @@ loc_00_CB89:
 	LDA Objects_State,X
 	CMP #$01
 	BEQ sub_00_CBA1
-	LDA $0518,X
+	LDA Objects_TimerHold,X
 	BEQ sub_00_CBA1
 	JMP loc_00_DFED
 sub_00_CBA1:
@@ -1181,23 +1182,23 @@ dat_00_CBA7:
 dat_00_CBB9:
 	.byte $47, $45, $41, $43
 loc_00_CBBD:
-	LDA $0508,X
+	LDA Objects_Timer,X
 	BNE loc_00_CBC5
 	JMP loc_00_D1C4
 loc_00_CBC5:
 	JSR sub_00_DF41
 	BNE loc_00_CC07
 	JSR sub_00_D722
-	LDY $0585,X
-	LDA $B5,X
+	LDY Objects_SpriteOffset,X
+	LDA Objects_ScreenY,X
 	STA Sprite_RAM,Y
 	STA Sprite_RAM+4,Y
-	LDA $AC,X
+	LDA Objects_ScreenX,X
 	STA Sprite_RAM+3,Y
 	CLC
 	ADC #$08
 	STA Sprite_RAM+7,Y
-	LDA $0508,X
+	LDA Objects_Timer,X
 	LSR A
 	LSR A
 	LSR A
@@ -1214,7 +1215,7 @@ loc_00_CBC5:
 	STA Sprite_RAM+2,Y
 	EOR #$C0
 	STA Sprite_RAM+6,Y
-	LDX $CD
+	LDX Object_Slot
 loc_00_CC07:
 	RTS
 dat_00_CC08:
@@ -1227,12 +1228,12 @@ loc_00_CC10:
 	AND #$10
 	BEQ loc_00_CC27
 	LDA #$10
-	STA $0686,X
+	STA Objects_Timer4,X
 	LDA #$07
 	STA Objects_State,X
 	JMP sub_00_D7B5
 loc_00_CC27:
-	LDA $CE
+	LDA Objects_Frozen
 	BNE loc_00_CC72
 	JSR sub_00_D24A
 	JSR sub_00_D1F1
@@ -1285,11 +1286,11 @@ sub_00_CC78:
 	BEQ loc_00_CC92
 	JSR sub_04_A1B0
 sub_00_CC85:
-	LDA $0686,X
+	LDA Objects_Timer4,X
 	CMP #$60
 	BCS loc_00_CC91
 	AND #$07
-	STA $068B,X
+	STA Objects_Timer3,X
 loc_00_CC91:
 	RTS
 loc_00_CC92:
@@ -1312,7 +1313,7 @@ loc_00_CCA5:
 	BNE loc_00_CCCB
 	LDY $065F,X
 	BMI loc_00_CCCA
-	LDY $0585,X
+	LDY Objects_SpriteOffset,X
 	LDA Sprite_RAM,Y
 	CLC
 	ADC #$01
@@ -1323,7 +1324,7 @@ loc_00_CCCA:
 loc_00_CCCB:
 	CPY #$71
 	BEQ loc_00_CCCA
-	LDA $0686,X
+	LDA Objects_Timer4,X
 	CMP #$50
 	BCS loc_00_CD3A
 	LSR A
@@ -1331,7 +1332,7 @@ loc_00_CCCB:
 	LSR A
 	LSR A
 	TAY
-	LDA $0686,X
+	LDA Objects_Timer4,X
 	AND dat_00_CC08,Y
 	BEQ loc_00_CD3A
 	LDA #$01
@@ -1339,7 +1340,7 @@ loc_00_CCCB:
 	BMI loc_00_CCEB
 	LSR A
 loc_00_CCEB:
-	LDY $0585,X
+	LDY Objects_SpriteOffset,X
 	TAX
 	LDA Sprite_RAM,Y
 	CMP #$F8
@@ -1374,7 +1375,7 @@ loc_00_CD0F:
 	LDA #$F9
 	STA Sprite_RAM+9,Y
 	STA Sprite_RAM+13,Y
-	LDX $CD
+	LDX Object_Slot
 loc_00_CD3A:
 	RTS
 sub_00_CD3B:
@@ -1402,9 +1403,9 @@ loc_00_CD4E:
 	JSR sub_00_DB2E
 	JSR sub_00_DB7A
 	BCC loc_00_CD7D
-	LDY $CD
-	LDA $AC,X
-	CMP a:$00AC,Y
+	LDY Object_Slot
+	LDA Objects_ScreenX,X
+	CMP a:Objects_ScreenX,Y
 	LDY #$00
 	BCC loc_00_CD79
 	LDY #$40
@@ -1414,13 +1415,13 @@ loc_00_CD79:
 loc_00_CD7D:
 	DEX
 	BPL loc_00_CD4E
-	LDX $CD
+	LDX Object_Slot
 loc_00_CD82:
 	RTS
 dat_00_CD83:
 	.byte $18, $E8
 loc_00_CD85:
-	LDA $CE
+	LDA Objects_Frozen
 	BEQ loc_00_CD8C
 	JMP loc_00_CE67
 loc_00_CD8C:
@@ -1444,7 +1445,7 @@ loc_00_CDAB:
 	BNE loc_00_CDB4
 	JMP loc_00_CE13
 loc_00_CDB4:
-	LDA a:$00AC,X
+	LDA a:Objects_ScreenX,X
 	LDY Objects_XVel,X
 	BPL loc_00_CDC1
 	CMP #$06
@@ -1471,7 +1472,7 @@ loc_00_CDC5:
 	STA Temp_0F
 	LDA $04A1
 	JSR sub_08_B826
-	LDX $CD
+	LDX Object_Slot
 	PLA
 	STA Page_A000
 	JSR MapPage_A000
@@ -1479,7 +1480,7 @@ loc_00_CDF9:
 	LDA $04F1
 	ORA #$02
 	STA $04F1
-	LDA $0518,X
+	LDA Objects_TimerHold,X
 	BNE loc_00_CE0D
 	LDA Objects_ID,X
 	CMP #$60
@@ -1527,13 +1528,13 @@ loc_00_CE57:
 	TYA
 	TAX
 	JSR sub_00_CEAF
-	LDX $CD
+	LDX Object_Slot
 	LDA $05D5,X
 	INC $05D5,X
 	JSR sub_00_C460
 loc_00_CE67:
 	JSR sub_00_D5B6
-	LDA $0518,X
+	LDA Objects_TimerHold,X
 	BNE loc_00_CEC7
 	LDA Objects_ID,X
 	CMP #$60
@@ -1615,7 +1616,7 @@ sub_00_CEFB:
 	STA Temp_0F
 	LDA Temp_07
 	JSR sub_08_B826
-	LDX $CD
+	LDX Object_Slot
 	PLA
 	STA Page_A000
 	JSR MapPage_A000
@@ -1651,7 +1652,7 @@ sub_00_CF5B:
 	LDA #$0C
 	STA $0545
 	LDA #$10
-	STA $0510,X
+	STA Objects_Timer2,X
 	LDA Objects_ID,X
 	CMP #$50
 	BEQ loc_00_CF7D
@@ -1767,7 +1768,7 @@ loc_00_D037:
 	INY
 loc_00_D043:
 	LDA #$10
-	STA $0585,X
+	STA Objects_SpriteOffset,X
 loc_00_D048:
 	LDA Player_X
 	CLC
@@ -1819,7 +1820,7 @@ loc_00_D09B:
 	JSR sub_00_D722
 	JSR sub_00_DDB9
 	BCC loc_00_D0DD
-	LDA $0510,X
+	LDA Objects_Timer2,X
 	ORA $0567
 	BNE loc_00_D0DD
 	LDA $04F1
@@ -1836,14 +1837,14 @@ loc_00_D09B:
 	LDA #$00
 	JSR sub_00_C464
 	LDA #$10
-	STA $0510,X
+	STA Objects_Timer2,X
 	TYA
 	TAX
 	JSR sub_00_DF19
 	LDA dat_00_CF48,Y
 	STA Objects_XVel,X
 loc_00_D0DD:
-	LDX $CD
+	LDX Object_Slot
 	LDA $F1
 	BNE loc_00_D0EA
 	LDA Sprite_RAM+40
@@ -1909,7 +1910,7 @@ loc_00_D151:
 	LDA #$08
 	STA Objects_State,X
 	LDA #$1F
-	STA $0508,X
+	STA Objects_Timer,X
 	RTS
 loc_00_D15C:
 	JSR sub_00_D7B5
@@ -1926,7 +1927,7 @@ loc_00_D16E:
 loc_00_D174:
 	JSR sub_00_D7B5
 loc_00_D177:
-	LDA $CE
+	LDA Objects_Frozen
 	BNE loc_00_D1B0
 	LDA $06C4,X
 	BEQ loc_00_D1A1
@@ -1951,7 +1952,7 @@ loc_00_D1A1:
 	ORA #$80
 	STA $065F,X
 sub_00_D1A9:
-	LDA $CE
+	LDA Objects_Frozen
 	BNE loc_00_D1B0
 	JSR sub_00_D1F1
 loc_00_D1B0:
@@ -1959,7 +1960,7 @@ loc_00_D1B0:
 sub_00_D1B1:
 	LDA $03D6
 	BEQ loc_00_D1BC
-	LDA $B5,X
+	LDA Objects_ScreenY,X
 	CMP #$C8
 	BCC loc_00_D1B0
 loc_00_D1BC:
@@ -1971,7 +1972,7 @@ loc_00_D1BC:
 loc_00_D1C4:
 	JMP sub_00_D623
 loc_00_D1C7:
-	LDA $0686,X
+	LDA Objects_Timer4,X
 	BEQ loc_00_D1EA
 	JSR sub_00_D1F1
 	LDA $D9,X
@@ -2050,7 +2051,7 @@ sub_00_D24A:
 	CMP #$55
 	BNE loc_00_D272
 loc_00_D25A:
-	LDA $0508,X
+	LDA Objects_Timer,X
 	BNE loc_00_D267
 	LDA #$02
 	STA Objects_State,X
@@ -2066,7 +2067,7 @@ loc_00_D26F:
 loc_00_D272:
 	CMP #$60
 	BNE loc_00_D291
-	LDA $0686,X
+	LDA Objects_Timer4,X
 	BNE loc_00_D27E
 	JMP loc_00_D151
 loc_00_D27E:
@@ -2085,7 +2086,7 @@ loc_00_D28D:
 	STA $0762,X
 	RTS
 loc_00_D291:
-	LDA $0686,X
+	LDA Objects_Timer4,X
 	BNE loc_00_D2CB
 	LDA Objects_State,X
 	CMP #$04
@@ -2166,7 +2167,7 @@ sub_00_D329:
 loc_00_D333:
 	RTS
 loc_00_D334:
-	LDA $0510,X
+	LDA Objects_Timer2,X
 	BNE loc_00_D333
 	LDA $0538
 	BNE loc_00_D34A
@@ -2332,7 +2333,7 @@ loc_00_D46E:
 	RTS
 sub_00_D474:
 	LDA #$08
-	STA $0510,X
+	STA Objects_Timer2,X
 	LDA #$C0
 	STA Player_YVel
 	LDA $04F1
@@ -2390,7 +2391,7 @@ loc_00_D4E6:
 	LDA #$03
 	STA Objects_State,X
 	LDA #$FF
-	STA $0686,X
+	STA Objects_Timer4,X
 	LDA $06CD,X
 	BEQ loc_00_D4FD
 	LDA $065F,X
@@ -2419,7 +2420,7 @@ loc_00_D51C:
 loc_00_D522:
 	LDA $0540
 	ORA $0570
-	ORA $0510,X
+	ORA Objects_Timer2,X
 	ORA $0541
 	BNE loc_00_D56C
 	LDA Objects_State,X
@@ -2548,11 +2549,11 @@ loc_00_D60E:
 	LDA #$00
 	STA $0691,Y
 loc_00_D616:
-	LDY $063F,X
+	LDY Objects_SpawnIndex,X
 	BMI sub_00_D623
-	LDA $7A3C,Y
+	LDA Level_SpawnState,Y
 	AND #$7F
-	STA $7A3C,Y
+	STA Level_SpawnState,Y
 sub_00_D623:
 	LDA #$00
 	STA Objects_State,X
@@ -2565,7 +2566,7 @@ loc_00_D629:
 	AND #$01
 	STA Temp_01
 	TAY
-	LDA $0536
+	LDA Camera_Y
 	CLC
 	ADC dat_00_D59E,Y
 	ROL Temp_00
@@ -2590,22 +2591,22 @@ sub_00_D65E:
 	LDA #$00
 	STA $066F,X
 	STA $0677,X
-	STA $AC,X
-	STA $0508,X
-	STA $0510,X
+	STA Objects_ScreenX,X
+	STA Objects_Timer,X
+	STA Objects_Timer2,X
 	STA Objects_XVel,X
 	STA Objects_YVel,X
 	STA $065F,X
 	STA Objects_Frame,X
 	STA $0762,X
 	STA $06CD,X
-	STA $0518,X
+	STA Objects_TimerHold,X
 	STA $0468,X
 	STA $06E2,X
 	STA $D9,X
 	STA $0788,X
 	STA $0406,X
-	STA $9A,X
+	STA Objects_Var1,X
 	CPX #$06
 	BCS loc_00_D6A1
 	STA $79E4,X
@@ -2615,9 +2616,9 @@ sub_00_D65E:
 loc_00_D6A1:
 	CPX #$05
 	BCS loc_00_D6D4
-	STA $7F,X
-	STA $068B,X
-	STA $0686,X
+	STA Objects_Var2,X
+	STA Objects_Timer3,X
+	STA Objects_Timer4,X
 	STA $07A7,X
 	STA $044B,X
 	STA $076A,X
@@ -2634,7 +2635,7 @@ loc_00_D6A1:
 loc_00_D6D4:
 	RTS
 loc_00_D6D5:
-	LDA $CE
+	LDA Objects_Frozen
 	BEQ Object_RunMain
 	JMP Object_RunByType
 ; Runs the object's main routine from its group bank's ObjGroup_Main table.
@@ -2679,12 +2680,12 @@ loc_00_D721:
 sub_00_D722:
 	LDA Objects_Y,X
 	SEC
-	SBC $0536
-	STA $B5,X
+	SBC Camera_Y
+	STA Objects_ScreenY,X
 	LDA Objects_X,X
 	SEC
 	SBC Scroll_X
-	STA $AC,X
+	STA Objects_ScreenX,X
 	RTS
 loc_00_D732:
 	LDA $D9,X
@@ -2712,11 +2713,11 @@ loc_00_D756:
 sub_00_D757:
 	LDA Objects_Y,X
 	SEC
-	SBC $0536
-	STA $B5,X
+	SBC Camera_Y
+	STA Objects_ScreenY,X
 	STA Temp_00
 	SEC
-	LDA $068B,X
+	LDA Objects_Timer3,X
 	BEQ loc_00_D76E
 	CMP #$40
 	BCC loc_00_D76D
@@ -2727,7 +2728,7 @@ loc_00_D76D:
 loc_00_D76E:
 	LDA Objects_X,X
 	SBC Scroll_X
-	STA $AC,X
+	STA Objects_ScreenX,X
 	STA Temp_01
 	LDA $065F,X
 	STA Temp_02
@@ -2753,8 +2754,8 @@ loc_00_D78D:
 	ADC Temp_05
 	STA Temp_05
 	TAX
-	LDY $CD
-	LDA $0585,Y
+	LDY Object_Slot
+	LDA Objects_SpriteOffset,Y
 	STA Temp_06
 	TAY
 	RTS
@@ -2763,7 +2764,7 @@ dat_00_D7B1:
 sub_00_D7B5:
 	JSR sub_00_D757
 	JSR sub_00_D84E
-	LDX $CD
+	LDX Object_Slot
 	RTS
 sub_00_D7BE:
 	JSR sub_00_D7B5
@@ -2786,7 +2787,7 @@ sub_00_D7CF:
 sub_00_D7E6:
 	JSR sub_00_D757
 sub_00_D7E9:
-	LDX $CD
+	LDX Object_Slot
 	LDA Objects_Frame,X
 	ASL A
 	CLC
@@ -2815,18 +2816,18 @@ loc_00_D80D:
 	ADC Temp_00
 	STA Temp_00
 	JSR sub_00_D84E
-	LDX $CD
+	LDX Object_Slot
 	RTS
 loc_00_D81A:
 	JSR sub_00_D757
-	LDX $CD
+	LDX Object_Slot
 	LDA Objects_Frame,X
 	CLC
 	ADC Temp_05
 	STA Temp_05
 	TAX
 	JSR sub_00_D895
-	LDX $CD
+	LDX Object_Slot
 	RTS
 sub_00_D82E:
 	LDA Objects_XVel,X
@@ -2941,7 +2942,7 @@ sub_00_D904:
 	LDY #$07
 loc_00_D908:
 	STY Temp_06
-	LDX $CD
+	LDX Object_Slot
 	LDA $077C,X
 	AND #$07
 	CLC
@@ -2965,7 +2966,7 @@ loc_00_D92E:
 loc_00_D931:
 	TYA
 	CLC
-	ADC $0554
+	ADC Objects_FlickerCycle
 	TAY
 	LDX dat_00_C3FF,Y
 	LDY #$05
@@ -2997,12 +2998,12 @@ dat_00_D960:
 	.byte $01, $02, $03, $04, $00, $01, $02, $03, $04
 sub_00_D969:
 	CLC
-	ADC $CD
+	ADC Object_Slot
 	TAY
 	LDA dat_00_D960,Y
 sub_00_D970:
 	CLC
-	ADC $0554
+	ADC Objects_FlickerCycle
 	TAY
 	LDA dat_00_C3FF,Y
 	TAY
@@ -3076,7 +3077,7 @@ loc_00_D9E6:
 loc_00_D9F1:
 	LDA Temp_01
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	STA Temp_03
 	LDA Temp_00
 	SBC $0535
@@ -3137,11 +3138,11 @@ loc_00_DA5E:
 	ASL A
 	ASL A
 	TAY
-	LDA $AB
+	LDA Player_ScreenX
 	CLC
 	ADC dat_00_DA14,Y
 	STA Temp_02
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	CLC
 	ADC dat_00_DA16,Y
 	STA Temp_06
@@ -3248,11 +3249,11 @@ sub_00_DB2E:
 	ASL A
 	ASL A
 	TAY
-	LDA $AC,X
+	LDA Objects_ScreenX,X
 	CLC
 	ADC dat_00_C2EB,Y
 	STA Temp_00
-	LDA $B5,X
+	LDA Objects_ScreenY,X
 	CLC
 	ADC dat_00_C2ED,Y
 	STA Temp_04
@@ -3268,11 +3269,11 @@ sub_00_DB54:
 	ASL A
 	ASL A
 	TAY
-	LDA $AC,X
+	LDA Objects_ScreenX,X
 	CLC
 	ADC dat_00_C2EB,Y
 	STA Temp_02
-	LDA $B5,X
+	LDA Objects_ScreenY,X
 	CLC
 	ADC dat_00_C2ED,Y
 	STA Temp_06
@@ -3319,7 +3320,7 @@ loc_00_DBB4:
 loc_00_DBB6:
 	RTS
 Object_RunAttrRoutine:
-	LDX $CD
+	LDX Object_Slot
 	LDA Object_GroupIndex
 	ASL A
 	TAY
@@ -3333,7 +3334,7 @@ sub_00_DBCB:
 	ORA $0570
 	ORA $0541
 	ORA $0542
-	ORA $CE
+	ORA Objects_Frozen
 	ORA $0544
 	ORA $04BF
 	ORA $0547
@@ -3357,7 +3358,7 @@ loc_00_DC05:
 	DEY
 	LDA $076A,Y
 	BMI loc_00_DC11
-	CMP $CD
+	CMP Object_Slot
 	BNE loc_00_DC11
 	RTS
 loc_00_DC11:
@@ -3367,8 +3368,8 @@ loc_00_DC11:
 	LDX $056D
 	DEX
 	LDA #$03
-	STA $7F,X
-	LDX $CD
+	STA Objects_Var2,X
+	LDX Object_Slot
 	JMP loc_00_DC29
 loc_00_DC26:
 	STA $056E
@@ -3397,7 +3398,7 @@ loc_00_DC49:
 sub_00_DC55:
 	RTS
 loc_00_DC56:
-	LDX $CD
+	LDX Object_Slot
 sub_00_DC58:
 	LDA Music_RequestB
 	ORA #$01
@@ -3424,8 +3425,8 @@ sub_00_DC58:
 	LDA #$04
 	STA $F1
 	LDA #$FF
-	STA $84
-	STA $85
+	STA Objects_Var2+5
+	STA Objects_Var2+6
 	LDA #$02
 	STA Music_RequestB
 	PLA
@@ -3481,11 +3482,11 @@ loc_00_DCE7:
 loc_00_DCF0:
 	LDA dat_00_DCB1,Y
 	CLC
-	ADC $AB
+	ADC Player_ScreenX
 	STA Temp_02
 	LDA #$0A
 	STA Temp_03
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	CLC
 	ADC #$10
 	STA Temp_06
@@ -3527,7 +3528,7 @@ loc_00_DD3B:
 	STA $79E1
 sub_00_DD51:
 	LDA #$0C
-	STA $0510,X
+	STA Objects_Timer2,X
 	LDA $04F1
 	ORA #$08
 	STA $04F1
@@ -3554,7 +3555,7 @@ loc_00_DD77:
 	STA Objects_ID,X
 loc_00_DD89:
 	LDA #$FF
-	STA $0686,X
+	STA Objects_Timer4,X
 	LDA #$03
 loc_00_DD90:
 	STA Objects_State,X
@@ -3585,7 +3586,7 @@ sub_00_DDB9:
 sub_00_DDCA:
 	LDX #$04
 sub_00_DDCC:
-	CPX $CD
+	CPX Object_Slot
 	BEQ loc_00_DE1A
 	LDY Objects_State,X
 	LDA dat_00_DDB0,Y
@@ -3599,7 +3600,7 @@ sub_00_DDCC:
 	JSR sub_00_DB2E
 	JSR sub_00_DB7A
 	BCC loc_00_DE1A
-	LDY $CD
+	LDY Object_Slot
 	LDA Objects_X,X
 	SEC
 	SBC a:Objects_X,Y
@@ -3632,7 +3633,7 @@ loc_00_DE20:
 	TAY
 	LDA Objects_ID,Y
 loc_00_DE25:
-	LDX $CD
+	LDX Object_Slot
 	RTS
 sub_00_DE28:
 	PHA
@@ -3723,7 +3724,7 @@ loc_00_DEB4:
 	JSR sub_00_DEEB
 	STA $0758
 loc_00_DEBA:
-	LDX $CD
+	LDX Object_Slot
 	RTS
 sub_00_DEBD:
 	LDY #$00
@@ -3903,7 +3904,7 @@ loc_00_DFE0:
 sub_00_DFE1:
 	LDA $05DE
 	BEQ loc_00_DFEA
-	LDA $CE
+	LDA Objects_Frozen
 	BEQ loc_00_DFEC
 loc_00_DFEA:
 	PLA

@@ -317,11 +317,11 @@ sub_29_C36D:
 	LDA Player_X
 	SEC
 	SBC Scroll_X
-	STA $AB
+	STA Player_ScreenX
 	LDA Player_Y
 	SEC
-	SBC $0536
-	STA DebugMenu_World
+	SBC Camera_Y
+	STA Player_ScreenY
 	LDA Player_YHi
 	SBC $0535
 	STA $0537
@@ -379,7 +379,7 @@ loc_29_C3FF:
 	STA $E1
 	LDA Player_FramePtrs+1,X
 	STA $E2
-	LDX $0584
+	LDX Player_SpriteOffset
 	LDY #$00
 	LDA ($E1),Y
 	STA Sprite_RAM+13,X
@@ -418,7 +418,7 @@ loc_29_C3FF:
 	STA Sprite_RAM+6,X
 	STA Sprite_RAM+18,X
 loc_29_C467:
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	STA Sprite_RAM+12,X
 	STA Sprite_RAM+16,X
 	STA Sprite_RAM+20,X
@@ -427,7 +427,7 @@ loc_29_C467:
 	STA Sprite_RAM,X
 	STA Sprite_RAM+4,X
 	STA Sprite_RAM+8,X
-	LDA $AB
+	LDA Player_ScreenX
 	STA Sprite_RAM+3,X
 	STA Sprite_RAM+15,X
 	CLC
@@ -478,7 +478,7 @@ loc_29_C467:
 loc_29_C4EF:
 	LDA $06CC
 	BEQ loc_29_C527
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	STA Sprite_RAM,X
 	STA Sprite_RAM+4,X
 	STA Sprite_RAM+8,X
@@ -508,7 +508,7 @@ loc_29_C534:
 	STY Temp_00
 	LDY $056D
 	DEY
-	LDA a:$009A,Y
+	LDA a:Objects_Var1,Y
 	BEQ loc_29_C546
 	LDA Temp_00
 	CLC
@@ -534,7 +534,7 @@ loc_29_C55D:
 	CLC
 	ADC Temp_00
 	CLC
-	ADC DebugMenu_World
+	ADC Player_ScreenY
 	STA Sprite_RAM+12,X
 	STA Sprite_RAM+16,X
 	STA Sprite_RAM+20,X
@@ -580,7 +580,7 @@ loc_29_C5BC:
 	LDY #$FF
 	LDA $0537
 	BPL loc_29_C5D6
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	CLC
 	ADC #$10
 	LDA #$00
@@ -589,7 +589,7 @@ loc_29_C5BC:
 	BEQ loc_29_C5FB
 loc_29_C5D6:
 	BNE loc_29_C5E4
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	CMP #$C0
 	BCS loc_29_C5E4
 	CMP #$B0
@@ -623,7 +623,7 @@ loc_29_C609:
 	BPL loc_29_C5FD
 	LDA $0567
 	BEQ loc_29_C662
-	LDA $84
+	LDA Objects_Var2+5
 	SEC
 	SBC Scroll_X
 	STA Sprite_RAM+3
@@ -632,9 +632,9 @@ loc_29_C609:
 	ADC #$08
 	STA Sprite_RAM+11
 	STA Sprite_RAM+15
-	LDA $85
+	LDA Objects_Var2+6
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	PHA
 	CMP #$F0
 	BCC loc_29_C636
@@ -859,7 +859,7 @@ loc_29_C7CF:
 	RTS
 loc_29_C7D0:
 	LDA #$EF
-	STA $0536
+	STA Camera_Y
 	LDA Scroll_X
 	CMP #$80
 	BCC loc_29_C7E2
@@ -985,7 +985,7 @@ loc_29_C8AD:
 	PLA
 	CMP #$24
 	BPL loc_29_C8D7
-	LDX $0584
+	LDX Player_SpriteOffset
 	LDA #$F8
 	STA Sprite_RAM,X
 	STA Sprite_RAM+4,X
@@ -998,7 +998,7 @@ loc_29_C8D8:
 	LDA $0500
 	CMP #$10
 	BCS loc_29_C8F8
-	LDA $0584
+	LDA Player_SpriteOffset
 	LDX Player_YVel
 	BPL loc_29_C8EC
 	CLC
@@ -1020,7 +1020,7 @@ dat_29_C903:
 dat_29_C90A:
 	.byte $01, $F7, $F7, $F7, $03, $F7, $F7
 loc_29_C911:
-	LDY $058A
+	LDY Objects_SpriteOffset+5
 	LDX $ED
 	LDA $EF
 	PHP
@@ -1030,7 +1030,7 @@ loc_29_C911:
 	LDA dat_29_C8FC,X
 loc_29_C922:
 	CLC
-	ADC $AB
+	ADC Player_ScreenX
 	STA Sprite_RAM+3,Y
 	CLC
 	ADC #$08
@@ -1042,7 +1042,7 @@ loc_29_C922:
 	DEC Temp_00
 loc_29_C939:
 	CLC
-	ADC DebugMenu_World
+	ADC Player_ScreenY
 	BCC loc_29_C940
 	INC Temp_00
 loc_29_C940:
@@ -1135,7 +1135,7 @@ loc_29_C9C9:
 	JMP sub_29_CE0E
 loc_29_C9D9:
 	CMP #$20
-	LDA $0584
+	LDA Player_SpriteOffset
 	BCC loc_29_C9E3
 	JMP loc_29_C8EC
 loc_29_C9E3:
@@ -1190,7 +1190,7 @@ loc_29_CA35:
 	STA Scroll_XHi
 loc_29_CA42:
 	JSR sub_29_CDCF
-	LDX $0584
+	LDX Player_SpriteOffset
 	LDA #$F8
 	STA Sprite_RAM+8,X
 	LDA $0500
@@ -1221,7 +1221,7 @@ loc_29_CA76:
 	CLC
 	ADC Scroll_Y
 	STA Scroll_Y
-	STA $0536
+	STA Camera_Y
 	LDY Player_YVel
 	BPL loc_29_CA8B
 	BCS loc_29_CAA8
@@ -1287,14 +1287,14 @@ loc_29_CAE9:
 	LDX #$12
 	LDA dat_29_CAE1,Y
 	BPL loc_29_CB0A
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	CMP #$68
 	LDA #$00
 	BCC loc_29_CB15
 	DEC Player_XHi,X
 	JMP loc_29_CB12
 loc_29_CB0A:
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	CMP #$38
 	LDA #$00
 	BCS loc_29_CB15
@@ -1325,8 +1325,8 @@ loc_29_CB20:
 loc_29_CB3D:
 	STA $0779
 	CLC
-	ADC $0536
-	STA $0536
+	ADC Camera_Y
+	STA Camera_Y
 	BCC loc_29_CB4C
 	INC $0535
 loc_29_CB4C:
@@ -1336,8 +1336,8 @@ loc_29_CB4C:
 	STY $13
 	LDA Player_Y
 	SEC
-	SBC $0536
-	STA DebugMenu_World
+	SBC Camera_Y
+	STA Player_ScreenY
 loc_29_CB5E:
 	PLA
 	CPX #$00
@@ -1424,7 +1424,7 @@ loc_29_CBE9:
 	BNE loc_29_CBE2
 	LDA $0537
 	BNE loc_29_CBFB
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	AND #$F0
 	CMP #$B0
 	BEQ loc_29_CC06
@@ -1461,7 +1461,7 @@ loc_29_CC1C:
 	JSR sub_29_CD95
 	LDY #$05
 loc_29_CC38:
-	LDA $84
+	LDA Objects_Var2+5
 	CLC
 	ADC #$10
 	STA Sprite_RAM,X
@@ -1587,7 +1587,7 @@ loc_29_CD42:
 loc_29_CD4D:
 	LDA $0537
 	BNE loc_29_CD5A
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	AND #$F0
 	CMP #$B0
 	BEQ loc_29_CD5C
@@ -1606,13 +1606,13 @@ loc_29_CD5E:
 loc_29_CD6B:
 	JMP loc_29_CDC7
 loc_29_CD6E:
-	DEC $85
-	LDA $84
+	DEC Objects_Var2+6
+	LDA Objects_Var2+5
 	CMP #$60
 	BCC loc_29_CD80
 	CLC
-	ADC $85
-	STA $84
+	ADC Objects_Var2+6
+	STA Objects_Var2+5
 	LDA #$70
 	STA $0500
 loc_29_CD80:
@@ -1620,7 +1620,7 @@ loc_29_CD80:
 	BEQ loc_29_CDBB
 	LDA #$32
 	STA CHRBank_Regs+2
-	LDX $0584
+	LDX Player_SpriteOffset
 	LDY #$06
 	LDA $F1
 	CMP #$04
@@ -1628,7 +1628,7 @@ loc_29_CD80:
 sub_29_CD95:
 	LDY #$0E
 loc_29_CD97:
-	LDA $84
+	LDA Objects_Var2+5
 	STA Sprite_RAM,X
 	LDA dat_29_CD18,Y
 	STA Sprite_RAM+1,X
@@ -1708,11 +1708,11 @@ sub_29_CE1E:
 	TAY
 	LDA dat_29_CE1A,Y
 	STA Temp_01
-	LDY $0584
+	LDY Player_SpriteOffset
 	LDA #$C1
 	STA Temp_00
 loc_29_CE32:
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	CLC
 	ADC #$08
 	STA Sprite_RAM,Y
@@ -2381,8 +2381,8 @@ loc_29_D4D9:
 	LDA dat_29_D4C6,Y
 	PHA
 	CLC
-	ADC $0536
-	STA $0536
+	ADC Camera_Y
+	STA Camera_Y
 	PLA
 	STA $7C1F
 	RTS

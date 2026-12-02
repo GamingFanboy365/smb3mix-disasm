@@ -8,7 +8,7 @@ sub_30_C000:
 	CMP #$04
 	BEQ loc_30_C00C
 	LDA #$00
-	STA $0518,X
+	STA Objects_TimerHold,X
 	RTS
 loc_30_C00C:
 	LDY Object_GroupIndex
@@ -16,9 +16,9 @@ loc_30_C00C:
 	AND #$10
 	BEQ loc_30_C026
 	LDA #$00
-	STA $0518,X
+	STA Objects_TimerHold,X
 	LDA #$1F
-	STA $0508,X
+	STA Objects_Timer,X
 	LDA #$08
 	STA Objects_State,X
 loc_30_C025:
@@ -29,9 +29,9 @@ loc_30_C026:
 	BNE loc_30_C030
 	JMP loc_30_C0B5
 loc_30_C030:
-	LDA $CE
+	LDA Objects_Frozen
 	PHA
-	INC $CE
+	INC Objects_Frozen
 	LDA #<sub_00_CBA1
 	STA FarCall_Target
 	LDA #>sub_00_CBA1
@@ -39,18 +39,18 @@ loc_30_C030:
 	LDA #.bank(sub_00_CBA1)
 	JSR FarCall_MapC000
 	PLA
-	STA $CE
-	LDA $0518,X
+	STA Objects_Frozen
+	LDA Objects_TimerHold,X
 	BEQ loc_30_C025
 	CMP #$FF
 	BEQ loc_30_C080
-	DEC $0518,X
+	DEC Objects_TimerHold,X
 	CMP #$30
 	BCS loc_30_C059
 	AND #$02
 	BNE loc_30_C070
 loc_30_C059:
-	LDY $0585,X
+	LDY Objects_SpriteOffset,X
 	LDA #$06
 	STA Temp_00
 loc_30_C060:
@@ -103,7 +103,7 @@ loc_30_C0B5:
 	LDA #$60
 	STA Objects_ID,X
 	LDA #$00
-	STA $0518,X
+	STA Objects_TimerHold,X
 loc_30_C0C4:
 	JMP loc_30_C059
 sub_30_C0C7:
@@ -131,10 +131,10 @@ sub_30_C0F2:
 	LDA #.bank(sub_00_DA26)
 	JSR FarCall_MapC000
 	BCC loc_30_C0F1
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	CLC
 	ADC #$18
-	CMP $B5,X
+	CMP Objects_ScreenY,X
 	BCS loc_30_C113
 	LDA Player_YVel
 	BMI loc_30_C112
@@ -152,10 +152,10 @@ loc_30_C11E:
 	LDA #$08
 loc_30_C120:
 	CLC
-	ADC DebugMenu_World
+	ADC Player_ScreenY
 	CLC
 	ADC #$08
-	CMP $B5,X
+	CMP Objects_ScreenY,X
 	BCC loc_30_C134
 	LDA Player_YVel
 	BPL loc_30_C132
@@ -188,14 +188,14 @@ loc_30_C153:
 	LDA ObjGroup_Attr4,Y
 	AND #$20
 	BNE loc_30_C1A2
-	LDA $0518,X
+	LDA Objects_TimerHold,X
 	CMP #$FF
 	BEQ loc_30_C1A2
 	LDA $04F1
 	ORA #$08
 	STA $04F1
 	LDA #$FF
-	STA $0518,X
+	STA Objects_TimerHold,X
 	LDA #$0C
 	STA $0545
 	LDA #<sub_00_DF19
@@ -245,7 +245,7 @@ loc_30_C1BC:
 	STA Player_YHi
 	LDY #$00
 	STY $D8
-	LDA $0518,X
+	LDA Objects_TimerHold,X
 	CMP #$FF
 	BNE loc_30_C1E4
 	LDA $0746
@@ -420,7 +420,7 @@ loc_30_C2FA:
 	DEX
 	BPL loc_30_C2FA
 loc_30_C307:
-	LDX $CD
+	LDX Object_Slot
 	LDA Sound_RequestSFX
 	ORA #$10
 	STA Sound_RequestSFX
@@ -582,7 +582,7 @@ dat_30_C41A:
 	STA $07C6
 	RTS
 sub_30_C449:
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	CMP #$B8
 	BCS loc_30_C4A8
 	LDA $79E0
@@ -602,7 +602,7 @@ loc_30_C463:
 	STA $0417
 	LDA $05DC
 	BEQ loc_30_C47E
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	CMP #$88
 	BCC loc_30_C47E
 	LDA #$93
@@ -713,7 +713,7 @@ loc_30_C52A:
 	BPL loc_30_C53C
 	AND #$F0
 loc_30_C53C:
-	STA $84
+	STA Objects_Var2+5
 	LDA $06CC
 	BEQ loc_30_C553
 	LDA Player_Y
@@ -740,7 +740,7 @@ loc_30_C561:
 	SEC
 	SBC #$01
 loc_30_C56A:
-	STA $85
+	STA Objects_Var2+6
 	RTS
 dat_30_C56D:
 	.byte $18, $70, $D8, $80
@@ -748,7 +748,7 @@ sub_30_C571:
 	LDA #$00
 	STA $0557
 	LDA #$28
-	STA $0584
+	STA Player_SpriteOffset
 	LDX Player_Current
 	LDA $0742,X
 	STA $ED
@@ -787,7 +787,7 @@ sub_30_C5C0:
 	LDA dat_63_FC7F,Y
 	STA $0535
 	LDA dat_63_FC8F,Y
-	STA $0536
+	STA Camera_Y
 	LDA Player_Y
 	LDY Player_YHi
 	JSR sub_62_9D43
@@ -796,7 +796,7 @@ sub_30_C5C0:
 	RTS
 loc_30_C5DF:
 	LDA Scroll_Y
-	STA $0536
+	STA Camera_Y
 	LDA $13
 	STA $0535
 	RTS
@@ -850,7 +850,7 @@ loc_30_C63C:
 	LDA #$02
 	STA Objects_State,X
 	LDA #$02
-	STA $7F,X
+	STA Objects_Var2,X
 	LDA #$FF
 	STA $076A,X
 	INX
@@ -1002,33 +1002,33 @@ loc_30_C770:
 	RTS
 dat_30_C773:
 	.byte $00, $FF
-dat_30_C775:
+Obj_50_Data4:
 	.byte $E8, $E8, $E8, $F8, $F8, $F8, $F8, $F8, $08, $08, $08, $08, $08, $18, $18, $18
 	.byte $18, $18, $28, $28, $28
-dat_30_C78A:
+Obj_50_Data5:
 	.byte $F8, $08, $18, $E8, $F8, $08, $18, $28, $E8, $F8, $08, $18, $28, $E8, $F8, $08
 	.byte $18, $28, $F8, $08, $18
-sub_30_C79F:
+Obj_50_Sub3:
 	LDA $066F,X
 	CMP #$15
 	BCS loc_30_C825
 	TAY
 	LDX #$00
-	LDA dat_30_C78A,Y
+	LDA Obj_50_Data5,Y
 	BPL loc_30_C7AF
 	DEX
 loc_30_C7AF:
 	STX Temp_00
 	LDX #$00
-	LDA dat_30_C775,Y
+	LDA Obj_50_Data4,Y
 	BPL loc_30_C7B9
 	DEX
 loc_30_C7B9:
 	STX Temp_01
-	LDX $CD
+	LDX Object_Slot
 	LDA Objects_X,X
 	CLC
-	ADC dat_30_C78A,Y
+	ADC Obj_50_Data5,Y
 	AND #$F0
 	STA $04A5
 	LDA Objects_XHi,X
@@ -1037,13 +1037,13 @@ loc_30_C7B9:
 	STA $04A4
 	LDA Objects_Y,X
 	CLC
-	ADC dat_30_C775,Y
+	ADC Obj_50_Data4,Y
 	AND #$F0
 	STA $04A3
 	LDA Objects_YHi,X
 	ADC Temp_01
 	STA $04A2
-	JSR sub_30_C826
+	JSR Obj_50_Sub4
 	LDA $E5
 	CMP #$67
 	BEQ loc_30_C7F1
@@ -1062,7 +1062,7 @@ loc_30_C7F1:
 	STA $0522
 	LDA #$02
 	STA $055A
-	JSR sub_30_C833
+	JSR Obj_50_Sub5
 	LDA $04E3
 	AND #$01
 	BNE loc_30_C825
@@ -1072,14 +1072,14 @@ loc_30_C822:
 	INC $066F,X
 loc_30_C825:
 	RTS
-sub_30_C826:
+Obj_50_Sub4:
 	LDA #<sub_00_C915
 	STA FarCall_Target
 	LDA #>sub_00_C915
 	STA FarCall_Target+1
 	LDA #.bank(sub_00_C915)
 	JMP FarCall_MapC000
-sub_30_C833:
+Obj_50_Sub5:
 	LDA $0521
 	CMP Scroll_X
 	LDA $0520
@@ -1090,7 +1090,7 @@ sub_30_C833:
 	STA $041A
 	LDA $0523
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	STA $041D
 	CLC
 	ADC #$08
@@ -1176,7 +1176,7 @@ loc_30_C8F0:
 	LDY $79D8,X
 	LDA #$00
 	STA $79B0,X
-	STA $7A3C,Y
+	STA Level_SpawnState,Y
 	RTS
 sub_30_C8FC:
 	LDA $06BC,X
@@ -1191,7 +1191,7 @@ loc_30_C908:
 	BPL loc_30_C908
 	RTS
 loc_30_C911:
-	LDY $CD
+	LDY Object_Slot
 	LDA #$AD
 	STA Objects_ID,X
 	LDA $79C0,Y
@@ -1206,15 +1206,15 @@ loc_30_C911:
 	LDA $79D0,Y
 	STA Objects_X,X
 	LDA #$00
-	STA $9A,X
+	STA Objects_Var1,X
 	LDA #$28
-	STA $0508,X
+	STA Objects_Timer,X
 	LDA #$03
 	STA $0460,X
 	JSR sub_00_DF19
 	LDA dat_07_AE7D,Y
 	STA $065F,X
-	LDX $CD
+	LDX Object_Slot
 loc_30_C94A:
 	RTS
 sub_30_C94B:
@@ -1295,7 +1295,7 @@ loc_30_C9B1:
 	STA $041A
 	LDA $054B
 	SEC
-	SBC $0536
+	SBC Camera_Y
 	STA $041D
 	CLC
 	ADC #$08
@@ -1410,11 +1410,11 @@ loc_30_CACC:
 	AND #$F0
 	STA $076A,X
 	LDA #$01
-	STA $7F,X
+	STA Objects_Var2,X
 	LDA #$FF
-	STA $0508,X
+	STA Objects_Timer,X
 	LDA #$01
-	STA $9A,X
+	STA Objects_Var1,X
 	LDA #$00
 	STA $054E
 loc_30_CAFA:
@@ -1428,9 +1428,9 @@ loc_30_CAFB:
 sub_30_CB06:
 	LDA #$ED
 	JSR sub_30_CA7F
-	LDA $7F,X
+	LDA Objects_Var2,X
 	BNE loc_30_CB11
-	INC $7F,X
+	INC Objects_Var2,X
 loc_30_CB11:
 	DEX
 	JMP sub_30_CB06
@@ -1771,7 +1771,7 @@ loc_30_CE11:
 	LDA Objects_State,X
 	BEQ loc_30_CE20
 	LDA #$1F
-	STA $0508,X
+	STA Objects_Timer,X
 	LDA #$08
 	STA Objects_State,X
 loc_30_CE20:
@@ -1807,7 +1807,7 @@ loc_30_CE34:
 	STA Objects_Y,X
 	LDA Player_YHi
 	STA Objects_YHi,X
-	INC $7F,X
+	INC Objects_Var2,X
 	LDA #$D0
 	STA Objects_YVel,X
 	LDA #$0A

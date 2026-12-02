@@ -83,6 +83,7 @@ class Config:
         self.page_set = {}         # routine address -> window it maps from page var
         self.data = []             # (bank, start, end, fmt)
         self.ram = {}              # address -> name
+        self.ram_in = {}           # (bank, address) -> name used in that bank only (None: a number)
         self.ram_part = {}         # address inside a multi-byte variable -> NAME+n
         self.romconst = {}         # ROM address -> name, for operands whose bank varies
         self.romconst_banks = set()  # the banks laid out alike, which those names stand for
@@ -189,6 +190,8 @@ class Config:
                     self.romconst_banks |= {int(x) for x in w[1:]}
                 elif k == 'romconst':  # romconst ADDR NAME: a ROM address used in several banks
                     self.romconst[int(w[1], 16)] = w[2]
+                elif k == 'ramin':    # ramin BANK ADDR NAME|-: a RAM name for one bank only
+                    self.ram_in[(int(w[1]), int(w[2], 16))] = None if w[3] == '-' else w[3]
                 elif k == 'ram':      # ram ADDR NAME [SIZE]
                     a = int(w[1], 16)
                     self.ram[a] = w[2]
@@ -1081,7 +1084,9 @@ class Writer:
             return self.cfg.romconst[addr]       # a pointer whose bank varies
         return h4(addr)
 
-    def ram_expr(self, addr, mnem):
+    def ram_expr(self, addr, mnem, bank=None):
+        if (bank, addr) in self.cfg.ram_in:
+            return self.cfg.ram_in[(bank, addr)]    # None: written as a number
         if addr in HW_NAMES:
             return HW_NAMES[addr]
         if addr in MMC3_NAMES and (mnem in WRITES or mnem in RMW):
@@ -1111,7 +1116,7 @@ class Writer:
                 target = (addr + 2 + (val - 256 if val > 127 else val)) & 0xFFFF
             return self.addr_expr(tb if tb == bank else None, target, bank)
         if size == 2:
-            name = self.ram_expr(val, mnem)
+            name = self.ram_expr(val, mnem, bank)
             v = name or h2(val)
             return {'zp': v, 'zpx': f'{v},X', 'zpy': f'{v},Y', 'izx': f'({v},X)',
                     'izy': f'({v}),Y'}[mode]
@@ -1127,7 +1132,7 @@ class Writer:
         elif val >= 0x8000 and tgt is not None:
             v = self.addr_expr(tgt[0], val, bank)
         else:
-            v = self.ram_expr(val, mnem) or h4(val)
+            v = self.ram_expr(val, mnem, bank) or h4(val)
             if val < 0x100 and mode != 'ind' and mnem not in ('JMP', 'JSR'):
                 v = 'a:' + v          # absolute addressing of a zero page address
         return {'abs': v, 'abx': f'{v},X', 'aby': f'{v},Y', 'ind': f'({v})'}[mode]
@@ -1242,6 +1247,78 @@ class Writer:
             f.write('\n'.join(out))
 
 
+def name_by_owner(t, cfg):
+    """Routines and tables that only one object's code uses get that object's
+    name (Obj_29_Sub1, Obj_29_Data2): the code reachable from each object's
+    Init/Main routine (within its bank, through far calls and inline
+    dispatch tables) is its own; helpers shared by several objects, or
+    reached from the fixed banks, keep their generated names."""
+    objs = sorted((b, a, m.group(1)) for (b, a), n in cfg.names.items()
+                  for m in [re.match(r'Obj_([0-9A-F]{2})_(Init|Main)$', n)] if m)
+    code_owner = collections.defaultdict(set)
+    data_owner = collections.defaultdict(set)
+    far = {(c[0], c[1]): (c[4], c[3]) for c in t.farcalls if c[4] is not None}
+    for ob, oa, oid in objs:
+        todo, seen = [(ob, oa)], set()
+        while todo:
+            b, a = todo.pop()
+            if (b, a) in seen or b in FIXED or not t.in_bank(b, a) or \
+                    t.cls[b][a - t.base[b]] != CODE:
+                continue
+            seen.add((b, a))
+            code_owner[(b, a)].add(oid)
+            d = t.decode(b, a)
+            if d is None:
+                continue
+            mnem, mode, size, val = d
+            nxt = a + size
+            tgt = t.operand_target.get((b, a))
+            if mode == 'rel' and tgt:
+                todo.append((b, tgt[1]))
+            if mnem in ('JSR', 'JMP') and mode == 'abs':
+                if tgt and tgt[0] is not None and tgt[0] not in FIXED and tgt[0] != 0:
+                    todo.append((tgt[0], val))
+                if (b, a) in far:
+                    todo.append(far[(b, a)])
+                if mnem == 'JSR' and val in cfg.dispatch:
+                    x = nxt
+                    while x in t.items[b] and t.items[b][x][0] == 'word':
+                        it = t.items[b][x]
+                        if it[1] is not None:
+                            todo.append((it[1], it[2]))
+                        x += 2
+                    continue
+            elif tgt and tgt[0] is not None and mode not in ('rel',):
+                data_owner[(tgt[0], tgt[1])].add(oid)
+            if mnem in ('RTS', 'RTI', 'JMP', 'BRK'):
+                continue
+            todo.append((b, nxt))
+    def only(oid, b, a):
+        # every instruction that refers to the label is that object's
+        for via in t.refs.get((b, a), []):
+            if code_owner.get((via[0], via[1])) != {oid}:
+                return False
+        return True
+    counts = collections.Counter()
+    for b in sorted(t.labels):
+        for a in sorted(t.labels[b]):
+            if (b, a) in cfg.names:
+                continue
+            kind = t.labels[b][a]
+            if kind == 'data':
+                own = data_owner.get((b, a), set())
+                if len(own) == 1 and t.cls[b][a - t.base[b]] != CODE and only(next(iter(own)), b, a):
+                    oid = next(iter(own))
+                    counts[(oid, 'Data')] += 1
+                    cfg.names[(b, a)] = f'Obj_{oid}_Data{counts[(oid, "Data")]}'
+            elif kind == 'sub':
+                own = code_owner.get((b, a), set())
+                if len(own) == 1 and only(next(iter(own)), b, a):
+                    oid = next(iter(own))
+                    counts[(oid, 'Sub')] += 1
+                    cfg.names[(b, a)] = f'Obj_{oid}_Sub{counts[(oid, "Sub")]}'
+
+
 def progress(t, cfg, prg, writer):
     """Measure how complete the disassembly is.
 
@@ -1314,7 +1391,10 @@ def progress(t, cfg, prg, writer):
                 tables += 1
     mapped += tables
     per_bank = [sum(k) * 100.0 / BANK_SIZE for k in known_all]
-    total_labels = sum(len(v) for v in t.labels.values())
+    # Branch targets inside routines (still loc_ labels) are not counted:
+    # the goal is a name for every routine, table and variable.
+    total_labels = sum(1 for b, v in t.labels.items() for a in v
+                       if (b, a) in cfg.names or not writer.label_of(b, a).startswith('loc_'))
     named = sum(1 for (b, a) in writer.names if (b, a) in cfg.names and a in t.labels.get(b, {}))
     named_ram = len(cfg.ram)
     return dict(mapped=mapped, total=NBANKS * BANK_SIZE, code=code, free=free, tables=tables,
@@ -1326,7 +1406,7 @@ def update_readme(path, p):
     # percentages round down, so nothing reads 100% before it is
     floor1 = lambda x: int(x * 10) / 10
     mapped_pct = floor1(p['mapped'] * 100.0 / p['total'])
-    named_pct = p['named'] * 100.0 / p['labels'] if p['labels'] else 0.0
+    named_pct = floor1(p['named'] * 100.0 / p['labels']) if p['labels'] else 0.0
     overall = 0.7 * mapped_pct + 0.3 * named_pct
     rows = []
     for b0 in range(0, NBANKS, 8):
@@ -1342,7 +1422,7 @@ def update_readme(path, p):
         f'| ...of which traced code | {p["code"]:,} | | |',
         f'| ...of which free space ($FF fill) | {p["free"]:,} | | |',
         f'| ...of which lookup tables (read as table,X/Y; end taken at the next label) | {p["tables"]:,} | | |',
-        f'| Labels with real names | {p["named"]:,} | {p["labels"]:,} | {named_pct:.1f}% |',
+        f'| Routines and tables with real names (branch targets inside routines not counted) | {p["named"]:,} | {p["labels"]:,} | {named_pct:.1f}% |',
         f'| RAM addresses named | {p["ram_named"]:,} | | |',
         '',
         'Mapped bytes by bank:',
@@ -1699,6 +1779,7 @@ def main():
                 p += 3 + (1 if c & 0x40 else c & 0x3F)
             if t.in_bank(eb, p):
                 cfg.data.append((eb, start, p, 'ppustring'))
+    name_by_owner(t, cfg)
     w = Writer(t, cfg, prg)
     os.makedirs(os.path.join(args.outdir, 'prg'), exist_ok=True)
     for b in range(NBANKS):
@@ -1709,6 +1790,11 @@ def main():
                 '; info/disasm.cfg; names are added as they are worked out)\n\n')
         for a, n in sorted(cfg.ram.items()):
             f.write(f'{n:<24}= ${a:04X}\n')
+        inbank = sorted({(n, a) for (b, a), n in cfg.ram_in.items() if n}, key=lambda x: x[1])
+        if inbank:
+            f.write('\n; RAM names used in one bank only (the same addresses mean other things elsewhere)\n')
+            for n, a in inbank:
+                f.write(f'{n:<24}= ${a:04X}\n')
         if cfg.romconst:
             f.write('\n; ROM addresses whose bank varies (the same layout in several banks)\n')
             for a, n in sorted(cfg.romconst.items()):

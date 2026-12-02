@@ -154,16 +154,16 @@ ObjGroup2_SpriteTiles:
 	.byte $DD, $DF, $95, $95, $D9, $DB, $81, $83, $85, $87, $89, $8B, $8D, $8F, $97, $99
 	.byte $E5, $E5, $E1, $E1, $E1, $E1, $BD, $BF, $E3, $E3, $E7, $E9, $E7, $EF, $E7, $EF
 	.byte $71, $E1, $E3, $E1, $E3, $71, $D1, $D3, $D1, $D3, $7F, $57
-dat_02_A27E:
+Obj_47_Data1:
 	.byte $23, $22, $22, $21
-dat_02_A282:
+Obj_47_Data2:
 	.byte $7A, $4B, $5B
-dat_02_A285:
+Obj_47_Data3:
 	.byte $00, $08, $08, $00
-dat_02_A289:
+Obj_47_Data4:
 	.byte $00, $00, $50, $40, $30, $20, $00, $E0, $D0, $C0, $B0
 Obj_47_Main:
-	LDA $0508,X
+	LDA Objects_Timer,X
 	BNE loc_02_A2DB
 	LDA $0677,X
 	PHA
@@ -181,10 +181,10 @@ loc_02_A2AF:
 loc_02_A2B3:
 	LDA Temp_00
 	SEC
-	SBC dat_02_A282,Y
+	SBC Obj_47_Data2,Y
 	CMP #$04
 	BCS loc_02_A2D7
-	LDA dat_02_A285,Y
+	LDA Obj_47_Data3,Y
 	STA Objects_Frame,X
 	TYA
 	BNE loc_02_A2D0
@@ -207,16 +207,16 @@ loc_02_A2DB:
 	CMP #$01
 	BNE loc_02_A2E9
 	LDY $066F,X
-	LDA dat_02_A27E,Y
+	LDA Obj_47_Data1,Y
 	STA $0528
 	RTS
 loc_02_A2E9:
-	JSR sub_02_A45D
-	LDA $CE
+	JSR Obj_47_Sub1
+	LDA Objects_Frozen
 	BEQ loc_02_A2F1
 	RTS
 loc_02_A2F1:
-	LDA $0508,X
+	LDA Objects_Timer,X
 	CMP #$0A
 	BNE loc_02_A31A
 	PHA
@@ -239,16 +239,16 @@ loc_02_A2F1:
 	PLA
 loc_02_A31A:
 	TAY
-	LDA dat_02_A289,Y
+	LDA Obj_47_Data4,Y
 	STA Objects_YVel,X
 	JMP sub_00_DE96
-dat_02_A323:
+Obj_47_Data5:
 	.byte $00, $10, $00, $10
-dat_02_A327:
+Obj_47_Data6:
 	.byte $00, $00, $10, $10
-dat_02_A32B:
+Obj_47_Data7:
 	.byte $F0, $10, $F0, $10
-dat_02_A32F:
+Obj_47_Data8:
 	.byte $C0, $C0, $D8, $D8
 loc_02_A333:
 	LDA #$01
@@ -349,26 +349,26 @@ loc_02_A3E8:
 loc_02_A3F3:
 	LDA #$13
 	STA $0443,Y
-	LDA dat_02_A323,X
+	LDA Obj_47_Data5,X
 	CLC
 	ADC $052E
 	STA $05B5,Y
-	LDA dat_02_A327,X
+	LDA Obj_47_Data6,X
 	CLC
 	ADC $0534
 	STA $05AD,Y
 	LDA #$00
 	ADC $0531
 	STA $0450,Y
-	LDA dat_02_A32B,X
+	LDA Obj_47_Data7,X
 	STA $05C5,Y
-	LDA dat_02_A32F,X
+	LDA Obj_47_Data8,X
 	STA $05BD,Y
 	LDA #$00
 	STA $06A4,Y
 	DEX
 	BPL loc_02_A3E8
-	LDX $CD
+	LDX Object_Slot
 	JMP loc_02_A42D
 loc_02_A42D:
 	LDA Temp_0A
@@ -377,42 +377,42 @@ loc_02_A42D:
 	STA Player_YVel
 loc_02_A435:
 	LDA #$0B
-	STA $0508,X
-	JMP sub_02_A45D
-dat_02_A43D:
+	STA Objects_Timer,X
+	JMP Obj_47_Sub1
+Obj_47_Data9:
 	.byte $73, $7B, $7B, $73, $7D, $7F, $7F, $7D, $79, $7B, $7B, $79, $79, $7B, $7B, $79
-dat_02_A44D:
+Obj_47_Data10:
 	.byte $00, $00, $40, $40, $00, $00, $40, $40, $00, $00, $40, $40, $80, $80, $C0, $C0
-sub_02_A45D:
+Obj_47_Sub1:
 	LDA $066F,X
 	CMP #$03
 	BEQ loc_02_A494
 	JSR sub_00_D722
-	LDA $AC,X
+	LDA Objects_ScreenX,X
 	STA Temp_01
 	PHA
-	DEC $B5,X
-	LDA $B5,X
+	DEC Objects_ScreenY,X
+	LDA Objects_ScreenY,X
 	STA Temp_02
 	PHA
-	LDY $0585,X
+	LDY Objects_SpriteOffset,X
 	LDA Objects_Frame,X
 	TAX
-	JSR sub_02_A495
-	JSR sub_02_A495
+	JSR Obj_47_Sub2
+	JSR Obj_47_Sub2
 	PLA
 	CLC
 	ADC #$10
 	STA Temp_02
 	PLA
 	STA Temp_01
-	JSR sub_02_A495
+	JSR Obj_47_Sub2
 	JSR sub_00_D904
-	JSR sub_02_A495
-	LDX $CD
+	JSR Obj_47_Sub2
+	LDX Object_Slot
 loc_02_A494:
 	RTS
-sub_02_A495:
+Obj_47_Sub2:
 	LDA $0537
 	BNE loc_02_A4C4
 	LDA #$02
@@ -420,10 +420,10 @@ sub_02_A495:
 loc_02_A49E:
 	LDA Temp_02
 	STA Sprite_RAM,Y
-	LDA dat_02_A43D,X
+	LDA Obj_47_Data9,X
 	STA Sprite_RAM+1,Y
 	LDA #$03
-	ORA dat_02_A44D,X
+	ORA Obj_47_Data10,X
 	STA Sprite_RAM+2,Y
 	LDA Temp_01
 	STA Sprite_RAM+3,Y
@@ -444,7 +444,7 @@ sub_02_A4C5:
 	CMP #$06
 	BEQ loc_02_A4D2
 	CLC
-	LDA $CE
+	LDA Objects_Frozen
 	BEQ loc_02_A4D2
 	SEC
 loc_02_A4D2:
@@ -459,31 +459,31 @@ Obj_25_Init:
 	STA Objects_Y,X
 	INC $7978
 	LDA World_Current
-	STA $7F,X
+	STA Objects_Var2,X
 	RTS
 	.byte $10, $21, $42, $80, $19, $00, $10, $82, $4A, $10, $39, $00, $11, $41, $42, $18
 	.byte $59, $00, $01, $E1, $7A, $08, $79, $00, $00, $4C, $35, $08, $66, $00, $01, $E8
 	.byte $55, $81, $66, $00
-dat_02_A50A:
+Obj_25_Data1:
 	.byte $00, $03, $06, $09, $0C, $0F
-dat_02_A510:
+Obj_25_Data2:
 	.byte $00, $18
 Obj_25_Main:
-	JSR sub_02_A5E1
+	JSR Obj_25_Sub1
 	LDA #$00
 	ROR A
 	STA Temp_00
 	ROL A
 	ROL A
 	TAY
-	LDA dat_02_A510,Y
+	LDA Obj_25_Data2,Y
 	STA Temp_0E
 	LDA #$E6
 	STA Temp_02
 	LDA #$A4
 	STA Temp_03
 	LDY a:Objects_Y,X
-	LDA dat_02_A50A,Y
+	LDA Obj_25_Data1,Y
 	ASL A
 	CLC
 	ADC Temp_02
@@ -494,23 +494,23 @@ loc_02_A53A:
 	LDX Player_Current
 	LDY #$00
 	LDA (Temp_02),Y
-	JSR sub_02_A5F8
+	JSR Obj_25_Sub3
 	STA $797D,X
 	INY
 	LDA (Temp_02),Y
-	JSR sub_02_A5ED
+	JSR Obj_25_Sub2
 	STA $797F,X
 	INY
 	LDA (Temp_02),Y
-	JSR sub_02_A5ED
+	JSR Obj_25_Sub2
 	STA $797B,X
 	INY
 	LDA (Temp_02),Y
-	JSR sub_02_A5ED
+	JSR Obj_25_Sub2
 	STA Temp_04
 	INY
 	LDA (Temp_02),Y
-	JSR sub_02_A5F8
+	JSR Obj_25_Sub3
 	STA $7981,X
 	STA World_Current
 	LDA Temp_04
@@ -523,31 +523,31 @@ loc_02_A53A:
 	ROL A
 	ROL A
 	STA $0724,X
-	LDX $CD
+	LDX Object_Slot
 	LDA Frame_Counter
 	AND #$03
 	BNE loc_02_A5E0
 	LDA World_Current
 	PHA
-	CMP $7F,X
+	CMP Objects_Var2,X
 	BEQ loc_02_A5DC
 	LDA Temp_00
 	BMI loc_02_A5A1
-	LDA $7F,X
+	LDA Objects_Var2,X
 	CMP #$09
 	BNE loc_02_A59C
 	LDA #$FF
-	STA $7F,X
+	STA Objects_Var2,X
 loc_02_A59C:
-	INC $7F,X
+	INC Objects_Var2,X
 	JMP loc_02_A5A9
 loc_02_A5A1:
-	DEC $7F,X
+	DEC Objects_Var2,X
 	BPL loc_02_A5A9
 	LDA #$09
-	STA $7F,X
+	STA Objects_Var2,X
 loc_02_A5A9:
-	LDA $7F,X
+	LDA Objects_Var2,X
 	STA World_Current
 	LDA $7C28
 	BNE loc_02_A5C7
@@ -579,17 +579,17 @@ loc_02_A5DC:
 	STA World_Current
 loc_02_A5E0:
 	RTS
-sub_02_A5E1:
+Obj_25_Sub1:
 	LDY Objects_YHi,X
 	BNE loc_02_A5E9
-	LDA $AB
+	LDA Player_ScreenX
 	ASL A
 	RTS
 loc_02_A5E9:
 	LDA Player_YHi
 	LSR A
 	RTS
-sub_02_A5ED:
+Obj_25_Sub2:
 	BIT Temp_00
 	BPL loc_02_A5F5
 	ASL A
@@ -599,7 +599,7 @@ sub_02_A5ED:
 loc_02_A5F5:
 	AND #$F0
 	RTS
-sub_02_A5F8:
+Obj_25_Sub3:
 	BIT Temp_00
 	BMI loc_02_A600
 	LSR A
@@ -613,7 +613,7 @@ dat_02_A603:
 	.byte $13, $D7, $F9, $36, $7F
 Obj_45_Init:
 	LDA dat_02_A603,X
-	STA $9A,X
+	STA Objects_Var1,X
 Obj_30_Init:
 	LDA Objects_X,X
 	ORA #$04
@@ -625,7 +625,7 @@ Obj_30_Main:
 	LDA #$08
 	STA Objects_State,X
 	LDA #$1F
-	STA $0508,X
+	STA Objects_Timer,X
 	LDA #$08
 	STA $04F1
 loc_02_A628:
@@ -683,14 +683,14 @@ loc_02_A67B:
 	ADC Objects_Frame,X
 	TAY
 	LDA ObjGroup2_SpriteTiles,Y
-	LDY $0585,X
+	LDY Objects_SpriteOffset,X
 	STA Sprite_RAM+1,Y
-	LDA $B5,X
+	LDA Objects_ScreenY,X
 	STA Sprite_RAM,Y
 	LDA $0460,X
 	ORA $065F,X
 	STA Sprite_RAM+2,Y
-	LDA $AC,X
+	LDA Objects_ScreenX,X
 	STA Sprite_RAM+3,Y
 loc_02_A6AA:
 	RTS
@@ -702,12 +702,12 @@ Obj_45_Main:
 	LDA $D9,X
 	AND #$04
 	BEQ loc_02_A668
-	INC $9A,X
-	LDA $9A,X
+	INC Objects_Var1,X
+	LDA Objects_Var1,X
 	AND #$A0
 	BEQ loc_02_A666
 	ASL A
-	LDA $9A,X
+	LDA Objects_Var1,X
 	TAY
 	AND #$5F
 	BNE loc_02_A6D8
@@ -720,7 +720,7 @@ loc_02_A6D5:
 loc_02_A6D8:
 	JMP loc_02_A654
 sub_02_A6DB:
-	LDY $9A,X
+	LDY Objects_Var1,X
 	JSR sub_00_DE6B
 	EOR $EF
 	ASL A
@@ -730,12 +730,12 @@ loc_02_A6E7:
 	CPY #$14
 	BCS loc_02_A6EE
 	INY
-	STY $9A,X
+	STY Objects_Var1,X
 loc_02_A6EE:
 	RTS
-dat_02_A6EF:
+Obj_2F_Data1:
 	.byte $01, $FF
-dat_02_A6F1:
+Obj_2F_Data2:
 	.byte $05, $FB
 Obj_2F_Init:
 	LDA #$FF
@@ -757,7 +757,7 @@ loc_02_A70B:
 Obj_2F_Main:
 	LDY $066F,X
 	BMI loc_02_A71D
-	LDA a:$007F,Y
+	LDA a:Objects_Var2,Y
 	CMP #$01
 	BEQ loc_02_A71D
 	BNE loc_02_A72A
@@ -771,13 +771,13 @@ loc_02_A71D:
 loc_02_A72A:
 	JSR sub_00_DF19
 	LDA Objects_XVel,X
-	CMP dat_02_A6F1,Y
+	CMP Obj_2F_Data2,Y
 	BEQ loc_02_A73A
 	CLC
-	ADC dat_02_A6EF,Y
+	ADC Obj_2F_Data1,Y
 	STA Objects_XVel,X
 loc_02_A73A:
-	LDA dat_02_A774,Y
+	LDA Obj_2F_Data3,Y
 	STA $065F,X
 	JSR sub_00_DE82
 	LDY #$00
@@ -788,10 +788,10 @@ loc_02_A73A:
 	INY
 loc_02_A74D:
 	LDA Objects_YVel,X
-	CMP dat_02_A6F1,Y
+	CMP Obj_2F_Data2,Y
 	BEQ loc_02_A75A
 	CLC
-	ADC dat_02_A6EF,Y
+	ADC Obj_2F_Data1,Y
 	STA Objects_YVel,X
 loc_02_A75A:
 	JSR sub_00_DEBD
@@ -805,25 +805,25 @@ sub_02_A76B:
 	JSR sub_00_D5B6
 	JMP sub_00_D7B5
 	.byte $F0, $10, $00
-dat_02_A774:
+Obj_2F_Data3:
 	.byte $40, $00
-dat_02_A776:
+Obj_31_Data1:
 	.byte $B7, $AF
-dat_02_A778:
+Obj_31_Data2:
 	.byte $E8, $18
-dat_02_A77A:
+Obj_31_Data3:
 	.byte $10, $F8
 Obj_31_Init:
 	INC $0470,X
 	RTS
 Obj_31_Main:
-	LDA $CE
+	LDA Objects_Frozen
 	BNE loc_02_A7DD
 	LDA Objects_State,X
 	CMP #$02
 	BNE loc_02_A7DD
 	JSR sub_00_DA2A
-	JSR sub_02_A887
+	JSR Obj_31_Sub1
 	JSR sub_00_D82E
 	LDA a:$00D9,X
 	AND #$03
@@ -856,7 +856,7 @@ loc_02_A7A3:
 	ROL A
 	ROL A
 	TAY
-	LDA dat_02_A778,Y
+	LDA Obj_31_Data2,Y
 	STA a:Objects_XVel,X
 loc_02_A7DA:
 	JSR sub_00_D329
@@ -874,7 +874,7 @@ loc_02_A7DD:
 	PHP
 loc_02_A7F7:
 	JSR sub_00_D7E6
-	LDA $0585,X
+	LDA Objects_SpriteOffset,X
 	CLC
 	ADC #$10
 	TAY
@@ -899,12 +899,12 @@ loc_02_A825:
 	LDA $0667,X
 	AND #$02
 	BNE loc_02_A842
-	LDA a:$00B5,X
+	LDA a:Objects_ScreenY,X
 	STA Sprite_RAM,Y
 	LDA $0667,X
 	AND #$01
 	BNE loc_02_A842
-	LDA a:$00B5,X
+	LDA a:Objects_ScreenY,X
 	CLC
 	ADC #$10
 	STA Sprite_RAM+4,Y
@@ -914,7 +914,7 @@ loc_02_A842:
 	LDA Objects_Frame,X
 	AND #$01
 	TAX
-	LDA dat_02_A776,X
+	LDA Obj_31_Data1,X
 	STA Sprite_RAM+5,Y
 	LDA $01FA,Y
 	STA Sprite_RAM+2,Y
@@ -926,10 +926,10 @@ loc_02_A842:
 	TAX
 	LDA $01F3,Y
 	CLC
-	ADC dat_02_A77A,X
+	ADC Obj_31_Data3,X
 	STA Sprite_RAM+3,Y
 	STA Sprite_RAM+7,Y
-	LDX $CD
+	LDX Object_Slot
 	LDA $065F,X
 	BPL loc_02_A884
 	LDA Sprite_RAM+1,Y
@@ -940,7 +940,7 @@ loc_02_A842:
 	STA Sprite_RAM+5,Y
 loc_02_A884:
 	JMP sub_00_D5B6
-sub_02_A887:
+Obj_31_Sub1:
 	JSR sub_00_D1F1
 	LDA $D9,X
 	TAY
@@ -1005,17 +1005,17 @@ loc_02_A8E4:
 Obj_2E_Main:
 	JSR sub_00_D5B6
 	JSR sub_00_D722
-	JSR sub_02_A937
-	LDA $9A,X
+	JSR Obj_2E_Sub1
+	LDA Objects_Var1,X
 	CMP #$01
 	BEQ loc_02_A903
 	CMP #$02
 	BEQ loc_02_A926
-	LDA $CE
+	LDA Objects_Frozen
 	BNE loc_02_A8E4
 	BEQ loc_02_A917
 loc_02_A903:
-	LDA $CE
+	LDA Objects_Frozen
 	BNE loc_02_A8E4
 	LDA Objects_YVel,X
 	SEC
@@ -1031,7 +1031,7 @@ loc_02_A917:
 	LDA $D9,X
 	AND #$0C
 	BEQ loc_02_A926
-	INC $9A,X
+	INC Objects_Var1,X
 	LDA #$00
 	STA Objects_YVel,X
 loc_02_A926:
@@ -1039,12 +1039,12 @@ loc_02_A926:
 	STA $0746
 	JSR sub_02_BA80
 	BCC loc_02_A936
-	LDA $9A,X
+	LDA Objects_Var1,X
 	BNE loc_02_A936
-	INC $9A,X
+	INC Objects_Var1,X
 loc_02_A936:
 	RTS
-sub_02_A937:
+Obj_2E_Sub1:
 	JSR sub_00_D757
 	LDA Temp_02
 	AND #$3F
@@ -1073,7 +1073,7 @@ loc_02_A954:
 	ASL Temp_07
 	ASL Temp_07
 	JSR sub_00_D84E
-	LDX $CD
+	LDX Object_Slot
 	RTS
 Obj_24_Init:
 	LDA #$F6
@@ -1097,7 +1097,7 @@ Obj_36_Init:
 	LDA #$F8
 	BNE loc_02_A96A
 Obj_37_Init:
-	INC $7F,X
+	INC Objects_Var2,X
 	BNE Obj_26_Init
 sub_02_A987:
 	JSR sub_00_C430
@@ -1111,11 +1111,11 @@ sub_02_A987:
 	TXA
 	STA $06A4,Y
 	RTS
-dat_02_A9A0:
+Obj_24_Data1:
 	.byte $00, $03, $06, $03
-dat_02_A9A4:
+Obj_24_Data2:
 	.byte $F8, $F8, $FC, $F8
-dat_02_A9A8:
+Obj_24_Data3:
 	.byte $FF, $FF, $00, $FF
 Obj_24_Main:
 	LDA #$56
@@ -1150,17 +1150,17 @@ loc_02_A9E8:
 	LSR A
 	AND #$03
 	TAY
-	LDA dat_02_A9A0,Y
+	LDA Obj_24_Data1,Y
 	STA Objects_Frame,X
 	LDA Objects_Y,X
 	PHA
 	CLC
-	ADC dat_02_A9A4,Y
+	ADC Obj_24_Data2,Y
 	STA Objects_Y,X
 	LDA Objects_YHi,X
 	PHA
 	CLC
-	ADC dat_02_A9A8,Y
+	ADC Obj_24_Data3,Y
 	STA Objects_YHi,X
 	JSR sub_02_AACE
 	PLA
@@ -1168,12 +1168,12 @@ loc_02_A9E8:
 	PLA
 	STA Objects_Y,X
 	JSR sub_00_D757
-	LDX $CD
+	LDX Object_Slot
 	JMP loc_02_AA1B
 Obj_2C_Main:
 	JSR sub_02_AACE
 loc_02_AA1B:
-	LDA $CE
+	LDA Objects_Frozen
 	BNE loc_02_AA52
 	JSR sub_00_DEBD
 	JSR sub_00_DE96
@@ -1208,7 +1208,7 @@ loc_02_AA52:
 	RTS
 Obj_26_Main:
 	JSR sub_02_AACE
-	LDA $CE
+	LDA Objects_Frozen
 	BNE loc_02_AA73
 	JSR sub_00_DEBD
 	JSR sub_02_BA80
@@ -1249,7 +1249,7 @@ dat_02_AA95:
 dat_02_AA97:
 	.byte $FF, $01
 Obj_27_Main:
-	LDA $CE
+	LDA Objects_Frozen
 	BNE sub_02_AACE
 	JSR sub_02_AAA8
 	JSR sub_00_DEBD
@@ -1257,12 +1257,12 @@ Obj_27_Main:
 dat_02_AAA6:
 	.byte $41, $23
 sub_02_AAA8:
-	LDA $0508,X
+	LDA Objects_Timer,X
 	BNE sub_02_AACE
 	LDA $055B
 	LSR A
 	BCS sub_02_AACE
-	LDY $9A,X
+	LDY Objects_Var1,X
 	LDA Objects_XVel,X
 	ADC dat_02_AA97,Y
 	STA Objects_XVel,X
@@ -1270,15 +1270,15 @@ sub_02_AAA8:
 	BNE sub_02_AACE
 	TYA
 	EOR #$01
-	STA $9A,X
-	LDY $7F,X
+	STA Objects_Var1,X
+	LDY Objects_Var2,X
 	LDA dat_02_AAA6,Y
-	STA $0508,X
+	STA Objects_Timer,X
 sub_02_AACE:
 	JSR sub_00_D5B6
 	JMP loc_02_B57E
 Obj_28_Main:
-	LDA $CE
+	LDA Objects_Frozen
 	BNE sub_02_AACE
 	LDA Objects_YVel,X
 	STA Objects_XVel,X
@@ -1292,7 +1292,7 @@ Obj_28_Main:
 Obj_3E_Init:
 	LDA $05DC
 	BEQ loc_02_AB02
-	LDA $0536
+	LDA Camera_Y
 	CLC
 	ADC #$94
 	STA Objects_Y,X
@@ -1301,21 +1301,21 @@ Obj_3E_Init:
 	STA Objects_YHi,X
 loc_02_AB02:
 	RTS
-dat_02_AB03:
+Obj_3E_Data1:
 	.byte $02, $06, $0A
-dat_02_AB06:
+Obj_3E_Data2:
 	.byte $02, $FF, $FC
 Obj_3E_Main:
 	JSR sub_00_D738
 	JSR sub_02_AACE
-	LDA $CE
+	LDA Objects_Frozen
 	BNE loc_02_AB02
-	LDY $7F,X
-	STA $7F,X
-	LDA dat_02_AB03,Y
+	LDY Objects_Var2,X
+	STA Objects_Var2,X
+	LDA Obj_3E_Data1,Y
 	LDY #$00
 	SEC
-	SBC $9A,X
+	SBC Objects_Var1,X
 	BPL loc_02_AB2B
 	INY
 	CMP #$FE
@@ -1326,13 +1326,13 @@ Obj_3E_Main:
 loc_02_AB2B:
 	LDA Objects_YVel,X
 	CLC
-	ADC dat_02_AB06,Y
+	ADC Obj_3E_Data2,Y
 	STA Objects_YVel,X
 	JSR sub_00_DE96
-	LDA $9A,X
+	LDA Objects_Var1,X
 	CLC
 	ADC $0746
-	STA $9A,X
+	STA Objects_Var1,X
 	LDA #$00
 	STA $0746
 	JSR sub_02_BA80
@@ -1349,7 +1349,7 @@ loc_02_AB53:
 	LDY #$01
 loc_02_AB59:
 	INY
-	STY $7F,X
+	STY Objects_Var2,X
 loc_02_AB5C:
 	RTS
 Obj_40_Main:
@@ -1361,7 +1361,7 @@ Obj_40_Main:
 	ORA #$20
 	STA $065F,X
 	JSR sub_02_AACE
-	LDA $CE
+	LDA Objects_Frozen
 	BNE loc_02_ABD1
 	JSR sub_00_DE96
 	JSR sub_00_DEBD
@@ -1407,7 +1407,7 @@ loc_02_ABA6:
 	RTS
 Obj_36_Main:
 	JSR sub_02_AACE
-	LDA $CE
+	LDA Objects_Frozen
 	BNE loc_02_ABD1
 	JSR sub_00_DE96
 	JSR sub_00_DEBD
@@ -1421,7 +1421,7 @@ loc_02_ABCF:
 loc_02_ABD1:
 	RTS
 Obj_3C_Init:
-	INC $7F,X
+	INC Objects_Var2,X
 Obj_3A_Init:
 	LDA Objects_X,X
 	ORA #$08
@@ -1431,25 +1431,25 @@ Obj_3A_Init:
 	STA Objects_Y,X
 loc_02_ABE0:
 	RTS
-dat_02_ABE1:
+Obj_3A_Data1:
 	.byte $FA, $06, $FB, $05, $FC, $04, $FD, $03, $FE, $02, $FF, $01, $00
-dat_02_ABEE:
+Obj_3A_Data2:
 	.byte $03, $02, $02, $02, $02, $00, $00, $00, $01, $01, $01, $01, $03, $03, $03, $03
-dat_02_ABFE:
+Obj_3A_Data3:
 	.byte $C9, $CF, $CE, $CB, $C8, $CA, $CD, $CC, $C9, $CE, $CF, $CB, $C8, $CA, $CC, $CD
-dat_02_AC0E:
+Obj_3A_Data4:
 	.byte $0A, $10, $0F, $0C, $09, $0B, $0E, $0D, $0A, $0F, $10, $0C, $09, $0B, $0D, $0E
-dat_02_AC1E:
+Obj_3A_Data5:
 	.byte $F0, $F0, $F0, $F0, $00, $10, $10, $10, $10, $10, $10, $10, $00, $F0, $F0, $F0
 	.byte $00
-dat_02_AC2F:
+Obj_3A_Data6:
 	.byte $00, $08, $08, $10, $10, $10, $08, $08, $00, $F8, $F8, $F0, $F0, $F0, $F8, $F8
 	.byte $00
 Obj_3A_Main:
 	JSR sub_02_AACE
-	LDA $CE
+	LDA Objects_Frozen
 	BNE loc_02_ABE0
-	LDA $7F,X
+	LDA Objects_Var2,X
 	BEQ loc_02_AC50
 	LSR A
 	BEQ loc_02_AC53
@@ -1494,20 +1494,20 @@ loc_02_AC7D:
 	BPL loc_02_AC7D
 	LDA #$0C
 	STA Temp_0C
-	LDA $9A,X
+	LDA Objects_Var1,X
 	STA Temp_0D
 loc_02_AC98:
 	LDY Temp_0C
-	LDA dat_02_ABE1,Y
+	LDA Obj_3A_Data1,Y
 	CLC
 	ADC Temp_0D
 	AND #$0F
 	TAY
-	LDX dat_02_ABEE,Y
+	LDX Obj_3A_Data2,Y
 	LDA Temp_08,X
-	CMP dat_02_ABFE,Y
+	CMP Obj_3A_Data3,Y
 	BEQ loc_02_ACCA
-	CMP dat_02_AC0E,Y
+	CMP Obj_3A_Data4,Y
 	BEQ loc_02_ACCA
 	CPY Temp_0D
 	BNE loc_02_ACC0
@@ -1520,16 +1520,16 @@ loc_02_AC98:
 loc_02_ACC0:
 	DEC Temp_0C
 	BPL loc_02_AC98
-	LDX $CD
-	INC $7F,X
+	LDX Object_Slot
+	INC Objects_Var2,X
 	LDY #$10
 loc_02_ACCA:
-	LDX $CD
+	LDX Object_Slot
 	TYA
-	STA $9A,X
-	LDA dat_02_AC2F,Y
+	STA Objects_Var1,X
+	LDA Obj_3A_Data6,Y
 	STA Objects_XVel,X
-	LDA dat_02_AC1E,Y
+	LDA Obj_3A_Data5,Y
 	STA Objects_YVel,X
 loc_02_ACD9:
 	JSR sub_00_DE96
@@ -1538,9 +1538,9 @@ loc_02_ACD9:
 	BMI loc_02_ACEE
 	JSR sub_02_BA80
 	BCC loc_02_ACEE
-	LDA $7F,X
+	LDA Objects_Var2,X
 	ORA #$01
-	STA $7F,X
+	STA Objects_Var2,X
 loc_02_ACEE:
 	RTS
 dat_02_ACEF:
@@ -1554,32 +1554,32 @@ Obj_29_Init:
 	LDA dat_02_ACF1,Y
 	STA Objects_XVel,X
 	RTS
-dat_02_AD02:
+Obj_29_Data1:
 	.byte $04, $04, $04, $04, $04, $02, $02, $03, $03, $03, $03, $02, $02, $02, $02
-dat_02_AD11:
+Obj_29_Data2:
 	.byte $00, $02, $03, $02, $01
 	.res 25, $00
-dat_02_AD2F:
+Obj_29_Data3:
 	.byte $00, $F4, $F4, $F4, $F4, $F4, $F4, $F2, $F0, $EF, $EE, $EE, $EF, $F0, $F2, $F4
 	.byte $F6, $F9, $FC, $FF, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 Obj_29_Main:
-	LDA $0508,X
+	LDA Objects_Timer,X
 	LSR A
-	STA $7F,X
+	STA Objects_Var2,X
 	ROL A
 	BEQ loc_02_AD71
 	LSR A
 	BNE loc_02_AD63
-	JSR sub_02_AE20
-	LDA $9A,X
+	JSR Obj_29_Sub1
+	LDA Objects_Var1,X
 	BEQ loc_02_AD63
-	INC $0508,X
+	INC Objects_Timer,X
 loc_02_AD63:
-	LDA $0508,X
+	LDA Objects_Timer,X
 	LSR A
 	LSR A
 	TAY
-	LDA dat_02_AD02,Y
+	LDA Obj_29_Data1,Y
 	STA Objects_Frame,X
 	BPL loc_02_ADC7
 loc_02_AD71:
@@ -1619,13 +1619,13 @@ loc_02_ADB2:
 	LDA #$00
 	BEQ loc_02_ADBA
 loc_02_ADB6:
-	LDA $9A,X
+	LDA Objects_Var1,X
 	ADC #$10
 loc_02_ADBA:
-	STA $9A,X
+	STA Objects_Var1,X
 	BPL loc_02_ADC7
 	LDA #$3A
-	STA $0508,X
+	STA Objects_Timer,X
 	LDA #$00
 	STA Objects_XVel,X
 loc_02_ADC7:
@@ -1636,26 +1636,26 @@ loc_02_ADD0:
 	JSR sub_00_D757
 	LDA Temp_02
 	BPL loc_02_ADE6
-	LDX $CD
-	LDA $7F,X
+	LDX Object_Slot
+	LDA Objects_Var2,X
 	TAX
 	LDA Temp_00
 	CLC
-	ADC dat_02_AD2F,X
+	ADC Obj_29_Data3,X
 	STA Temp_00
 	LDX Temp_05
 loc_02_ADE6:
 	JSR sub_00_D84E
-	LDX $CD
-	LDY $7F,X
-	LDA $B5,X
+	LDX Object_Slot
+	LDY Objects_Var2,X
+	LDA Objects_ScreenY,X
 	BIT Temp_02
 	BMI loc_02_ADF7
 	CLC
-	ADC dat_02_AD2F,Y
+	ADC Obj_29_Data3,Y
 loc_02_ADF7:
 	STA Temp_00
-	LDA dat_02_AD11,Y
+	LDA Obj_29_Data2,Y
 	BIT Temp_02
 	BVC loc_02_AE03
 	JSR sub_00_DF3B
@@ -1673,11 +1673,11 @@ loc_02_AE03:
 	STA Sprite_RAM+2,Y
 	ORA #$C0
 	STA Sprite_RAM+6,Y
-	LDX $CD
+	LDX Object_Slot
 	RTS
-sub_02_AE20:
+Obj_29_Sub1:
 	JSR sub_00_C430
-	STA $9A,X
+	STA Objects_Var1,X
 	LDA #$07
 	STA $0443,Y
 	LDA Objects_X,X
@@ -1717,7 +1717,7 @@ Obj_2A_Init:
 	JSR Obj_29_Init
 	LDA #$0C
 loc_02_AE6C:
-	STA $9A,X
+	STA Objects_Var1,X
 	RTS
 Obj_46_Main:
 	LDA Objects_State,X
@@ -1728,7 +1728,7 @@ loc_02_AE79:
 	LDA #$08
 	STA Objects_State,X
 	LDA #$1F
-	STA $0508,X
+	STA Objects_Timer,X
 loc_02_AE83:
 	INC $7C23,X
 	JSR sub_00_C430
@@ -1738,7 +1738,7 @@ loc_02_AE83:
 	STA $05B5,Y
 	LDA Objects_Y,X
 	SEC
-	SBC $9A,X
+	SBC Objects_Var1,X
 	STA $05AD,Y
 	LDA Objects_YHi,X
 	SBC #$00
@@ -1759,7 +1759,7 @@ loc_02_AE83:
 	ASL A
 	ASL A
 	STA $05BD,Y
-	LDX $CD
+	LDX Object_Slot
 	JMP loc_02_AF62
 dat_02_AEC5:
 	.byte $00, $FF, $FE, $FD, $FD, $FD, $FE, $FF, $00, $01, $02, $03, $03, $03, $02, $01
@@ -1832,16 +1832,16 @@ loc_02_AF4F:
 	LSR A
 	LSR A
 	TAY
-	LDA $9A,X
+	LDA Objects_Var1,X
 	CLC
 	ADC dat_02_AEC5,Y
-	STA $9A,X
+	STA Objects_Var1,X
 	JSR sub_00_DA2A
 loc_02_AF62:
 	JSR sub_00_D5B6
 loc_02_AF65:
 	JSR sub_00_D757
-	LDX $CD
+	LDX Object_Slot
 	LDA Objects_ID,X
 	CMP #$46
 	BEQ loc_02_AF78
@@ -1881,7 +1881,7 @@ loc_02_AFA4:
 	STA Sprite_RAM+2,Y
 	ORA #$40
 	STA Sprite_RAM+6,Y
-	LDX $CD
+	LDX Object_Slot
 	LDA Objects_ID,X
 	CMP #$46
 	BNE loc_02_AFC8
@@ -1899,7 +1899,7 @@ loc_02_AFC8:
 	LDA Objects_Y,X
 	PHA
 	SEC
-	SBC $9A,X
+	SBC Objects_Var1,X
 	STA Objects_Y,X
 	LDA Objects_YHi,X
 	SBC #$00
@@ -1931,11 +1931,11 @@ loc_02_AFC8:
 	STA Sprite_RAM+2,Y
 	EOR #$C0
 	STA Sprite_RAM+6,Y
-	LDX $CD
+	LDX Object_Slot
 	LDA Objects_State,X
 	CMP #$06
 	BEQ loc_02_B040
-	LDA $CE
+	LDA Objects_Frozen
 	BNE loc_02_B040
 	JSR sub_00_DF41
 	BNE loc_02_B040
@@ -1961,7 +1961,7 @@ loc_02_B040:
 loc_02_B04C:
 	JMP loc_02_B0F0
 sub_02_B04F:
-	LDX $CD
+	LDX Object_Slot
 	LDA Objects_ID,X
 	LDX #$B8
 	CMP #$2A
@@ -2010,10 +2010,10 @@ sub_02_B0A5:
 	JMP loc_02_B0A8
 loc_02_B0A8:
 	JSR sub_00_D7E6
-	LDX $CD
+	LDX Object_Slot
 	RTS
 sub_02_B0AE:
-	LDA $0508,X
+	LDA Objects_Timer,X
 	BEQ loc_02_B0B8
 	LDA #$20
 	STA $0460,X
@@ -2054,7 +2054,7 @@ loc_02_B0F0:
 	STA CHRBank_Regs+5
 	RTS
 Obj_39_Init:
-	INC $7F,X
+	INC Objects_Var2,X
 	RTS
 Obj_33_Main:
 	JSR sub_02_AA74
@@ -2086,13 +2086,13 @@ loc_02_B127:
 	STA Objects_Frame,X
 	JSR sub_02_A76B
 	JSR sub_00_DA2A
-	LDA $7F,X
+	LDA Objects_Var2,X
 	BNE loc_02_B13B
 	LDA Temp_0D
 	STA $065F,X
 	RTS
 loc_02_B13B:
-	LDA $0508,X
+	LDA Objects_Timer,X
 	BEQ loc_02_B146
 	LSR A
 	BNE loc_02_B169
@@ -2103,12 +2103,12 @@ loc_02_B146:
 	BEQ loc_02_B169
 	LDA Objects_YVel,X
 	BMI loc_02_B169
-	DEC $9A,X
+	DEC Objects_Var1,X
 	BPL loc_02_B162
 	LDA #$08
-	STA $9A,X
+	STA Objects_Var1,X
 	LDA #$20
-	STA $0508,X
+	STA Objects_Timer,X
 	LDA #$00
 	STA Objects_XVel,X
 	RTS
@@ -2118,13 +2118,13 @@ loc_02_B162:
 	STA Objects_YVel,X
 loc_02_B169:
 	RTS
-dat_02_B16A:
+Obj_35_Data1:
 	.byte $0F, $36, $28, $07, $0F, $36, $25, $07, $0F, $36, $39, $07, $0F, $36, $21, $07
-dat_02_B17A:
+Obj_35_Data2:
 	.byte $01, $00, $00, $00, $00, $00, $12, $00
 Obj_35_Init:
 	LDY World_Current
-	LDA dat_02_B17A,Y
+	LDA Obj_35_Data2,Y
 	PHA
 	LSR A
 	LSR A
@@ -2152,7 +2152,7 @@ Obj_35_Init:
 	DEY
 	LDX #$1B
 loc_02_B1AC:
-	LDA dat_02_B16A,Y
+	LDA Obj_35_Data1,Y
 	STA $07B3,X
 	STA $7C43,X
 	DEX
@@ -2163,7 +2163,7 @@ loc_02_B1AC:
 	BNE loc_02_B1AC
 	PLA
 	TAY
-	LDX $CD
+	LDX Object_Slot
 	JMP loc_02_B1D7
 Obj_34_Init:
 	LDA Objects_XHi,X
@@ -2177,7 +2177,7 @@ loc_02_B1CD:
 	BEQ loc_02_B1D7
 	INY
 loc_02_B1D7:
-	STY $9A,X
+	STY Objects_Var1,X
 	LDA #<sub_30_C312
 	STA FarCall_Target
 	LDA #>sub_30_C312
@@ -2197,9 +2197,9 @@ loc_02_B1D7:
 	STA $070C
 	RTS
 	.byte $08, $04, $02, $01
-dat_02_B206:
+Obj_34_Data1:
 	.byte $04, $FC
-dat_02_B208:
+Obj_34_Data2:
 	.byte $01, $FF
 Obj_34_Main:
 	LDA Objects_ID,X
@@ -2207,7 +2207,7 @@ Obj_34_Main:
 	BNE loc_02_B24C
 	LDA #$88
 	STA CHRBank_Regs+4
-	LDA $9A,X
+	LDA Objects_Var1,X
 	CMP #$02
 	BNE loc_02_B24C
 	LDA Frame_Counter
@@ -2215,14 +2215,14 @@ Obj_34_Main:
 	BNE loc_02_B238
 	LDY $044B,X
 	LDA Objects_YVel,X
-	CMP dat_02_B206,Y
+	CMP Obj_34_Data1,Y
 	BNE loc_02_B232
 	TYA
 	EOR #$01
 	STA $044B,X
 loc_02_B232:
 	CLC
-	ADC dat_02_B208,Y
+	ADC Obj_34_Data2,Y
 	STA Objects_YVel,X
 loc_02_B238:
 	JSR sub_00_DEBD
@@ -2244,7 +2244,7 @@ loc_02_B24C:
 	STA $06D5
 	JSR sub_00_DE6B
 	STA $065F,X
-	JSR sub_02_B2AB
+	JSR Obj_34_Sub1
 	LDA $0544
 	ORA $03CD
 	BNE loc_02_B27D
@@ -2266,12 +2266,12 @@ loc_02_B27D:
 	STA Pad_PressedNow
 loc_02_B28E:
 	JSR sub_00_D7E6
-	LDA $9A,X
+	LDA Objects_Var1,X
 	SEC
 	SBC #$01
 	CMP #$02
 	BCS loc_02_B2AA
-	LDY $0585,X
+	LDY Objects_SpriteOffset,X
 	LDA Sprite_RAM+2,Y
 	AND #$FC
 	ORA #$01
@@ -2279,20 +2279,20 @@ loc_02_B28E:
 	STA Sprite_RAM+6,Y
 loc_02_B2AA:
 	RTS
-sub_02_B2AB:
-	LDA $7F,X
+Obj_34_Sub1:
+	LDA Objects_Var2,X
 	JSR JumpTable_Dispatch
 dat_02_B2B0:
 	.word loc_02_B2F3
 	.word loc_02_B305
 	.word loc_02_B4E0
 	.word loc_02_B558
-dat_02_B2B8:
+Obj_34_Data3:
 	.byte $94, $90, $90, $90, $90, $90, $90, $90, $90, $90, $90, $90, $90, $90, $90, $90
 	.byte $96, $92, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE
 	.byte $FE, $93, $95, $91, $91, $91, $91, $91, $91, $91, $91, $91, $91, $91, $91, $91
 	.byte $91, $91, $97
-dat_02_B2EB:
+Obj_34_Data4:
 	.byte $00, $11, $11, $11, $11, $11, $11, $22
 loc_02_B2F3:
 	LDA #$FF
@@ -2301,7 +2301,7 @@ loc_02_B2F3:
 	STA $05D3
 	LDA #$5E
 	STA CHRBank_Regs+1
-	INC $7F,X
+	INC Objects_Var2,X
 	RTS
 loc_02_B305:
 	LDX $0300
@@ -2319,10 +2319,10 @@ loc_02_B31F:
 	STA $0303,X
 	STA Temp_00
 	LDY $070D
-	LDA dat_02_B2EB,Y
+	LDA Obj_34_Data4,Y
 	TAY
 loc_02_B32D:
-	LDA dat_02_B2B8,Y
+	LDA Obj_34_Data3,Y
 	STA $0304,X
 	INY
 	INX
@@ -2334,12 +2334,12 @@ loc_02_B32D:
 	INX
 	INX
 	STX $0300
-	LDX $CD
+	LDX Object_Slot
 	INC $070D
 	LDA $070D
 	CMP #$08
 	BCC loc_02_B36F
-	LDY $9A,X
+	LDY Objects_Var1,X
 	LDA Message_PtrLo_B2,Y
 	STA $066F,X
 	LDA Message_PtrHi_B2,Y
@@ -2349,8 +2349,8 @@ loc_02_B32D:
 	LDA #$E9
 	STA $070C
 	LDA #$10
-	STA $0508,X
-	INC $7F,X
+	STA Objects_Timer,X
+	INC Objects_Var2,X
 loc_02_B36F:
 	RTS
 dat_02_B370:
@@ -2392,7 +2392,7 @@ Message_PtrHi_B2:
 	.hibytes dat_02_B424
 	.hibytes dat_02_B47E
 loc_02_B4E0:
-	LDA $0508,X
+	LDA Objects_Timer,X
 	BNE loc_02_B557
 	LDA $066F,X
 	STA Temp_00
@@ -2441,16 +2441,16 @@ loc_02_B50E:
 loc_02_B547:
 	CMP #$A9
 	BNE loc_02_B552
-	INC $7F,X
+	INC Objects_Var2,X
 	LDA #$00
 	STA $070D
 loc_02_B552:
 	LDA #$04
-	STA $0508,X
+	STA Objects_Timer,X
 loc_02_B557:
 	RTS
 loc_02_B558:
-	LDA $9A,X
+	LDA Objects_Var1,X
 	CMP #$01
 	BEQ loc_02_B571
 	CMP #$02
@@ -2501,7 +2501,7 @@ loc_02_B59B:
 	ASL Temp_07
 	ASL Temp_07
 	JSR sub_00_D895
-	LDX $CD
+	LDX Object_Slot
 	RTS
 Obj_3D_Main:
 	JSR sub_02_AA74
@@ -2562,26 +2562,26 @@ loc_02_B5F3:
 	SEC
 	SBC Temp_0E
 	STA $05BD,Y
-	LDX $CD
+	LDX Object_Slot
 loc_02_B62E:
 	RTS
-dat_02_B62F:
+Obj_3F_Data1:
 	.byte $08, $08, $0A
-dat_02_B632:
+Obj_3F_Data2:
 	.byte $04, $08
-dat_02_B634:
+Obj_3F_Data3:
 	.byte $08, $01, $02, $03, $03, $03, $03, $03
-dat_02_B63C:
+Obj_3F_Data4:
 	.byte $02, $10, $0A, $06, $06, $06, $06, $FF, $0A
 Obj_3F_Main:
 	JSR sub_02_A4C5
-	BCS sub_02_B6B0
+	BCS Obj_3F_Sub1
 	JSR sub_02_AA74
 	JSR sub_00_D5B6
-	JSR sub_02_B6B0
+	JSR Obj_3F_Sub1
 	JSR sub_00_DA2A
-	JSR sub_02_B755
-	LDA $9A,X
+	JSR Obj_3F_Sub2
+	LDA Objects_Var1,X
 	BNE loc_02_B686
 	JSR sub_00_C4FC
 	LDY $07A6
@@ -2589,7 +2589,7 @@ Obj_3F_Main:
 	LDA $065F,X
 	ASL A
 	ASL A
-	LDA dat_02_B62F,Y
+	LDA Obj_3F_Data1,Y
 	BCS loc_02_B671
 	JSR sub_00_DF3B
 loc_02_B671:
@@ -2598,7 +2598,7 @@ loc_02_B671:
 	AND #$04
 	BEQ loc_02_B685
 	LDA Frame_Counter
-	AND dat_02_B632,Y
+	AND Obj_3F_Data2,Y
 	BEQ loc_02_B682
 	LDA #$01
 loc_02_B682:
@@ -2606,26 +2606,26 @@ loc_02_B682:
 loc_02_B685:
 	RTS
 loc_02_B686:
-	LDA $0508,X
+	LDA Objects_Timer,X
 	BNE loc_02_B6A4
-	DEC $9A,X
+	DEC Objects_Var1,X
 	BNE loc_02_B696
 	JSR sub_00_DE6B
 	STA $065F,X
 	RTS
 loc_02_B696:
-	LDY $9A,X
-	LDA dat_02_B634,Y
+	LDY Objects_Var1,X
+	LDA Obj_3F_Data3,Y
 	STA Objects_Frame,X
-	LDA dat_02_B63C,Y
-dat_02_B6A3 = * + 2
-	STA $0508,X
+	LDA Obj_3F_Data4,Y
+Obj_3F_Data5 = * + 2
+	STA Objects_Timer,X
 loc_02_B6A4:
 	RTS
 	.byte $9E, $A1
-dat_02_B6A7:
+Obj_3F_Data6:
 	.byte $00, $00, $00, $FF, $FE, $FF, $00, $00, $00
-sub_02_B6B0:
+Obj_3F_Sub1:
 	LDA Objects_Frame,X
 	CMP #$02
 	BCS loc_02_B6DA
@@ -2666,12 +2666,12 @@ loc_02_B6F0:
 	LDY #$02
 	JSR sub_00_D993
 	JSR sub_00_D757
-	LDX $CD
+	LDX Object_Slot
 	LDY Objects_Frame,X
-	LDX dat_02_B6A3,Y
+	LDX Obj_3F_Data5,Y
 	LDY Temp_06
 	JSR sub_00_D895
-	LDX $CD
+	LDX Object_Slot
 	BIT Temp_02
 	BVC loc_02_B710
 	TYA
@@ -2679,13 +2679,13 @@ loc_02_B6F0:
 	ADC #$08
 	TAY
 loc_02_B710:
-	LDA $9A,X
+	LDA Objects_Var1,X
 	TAX
 	LDA Sprite_RAM,Y
 	CLC
-	ADC dat_02_B6A7,X
+	ADC Obj_3F_Data6,X
 	STA Sprite_RAM,Y
-	LDX $CD
+	LDX Object_Slot
 	PLA
 	STA Objects_X,X
 	PLA
@@ -2693,13 +2693,13 @@ loc_02_B710:
 	JSR sub_00_D986
 	JMP sub_00_D722
 loc_02_B72B:
-	LDA $9A,X
+	LDA Objects_Var1,X
 	BNE loc_02_B751
 	LDA Temp_0B
 	LSR A
 	BCC loc_02_B752
 	LDA #$09
-	STA $9A,X
+	STA Objects_Var1,X
 	LDA #$00
 	STA Objects_XVel,X
 	LDA #$C0
@@ -2714,7 +2714,7 @@ loc_02_B751:
 	RTS
 loc_02_B752:
 	JMP sub_00_DBCB
-sub_02_B755:
+Obj_3F_Sub2:
 	TXA
 	CLC
 	ADC Frame_Counter
@@ -2753,7 +2753,7 @@ loc_02_B77D:
 	JSR sub_00_DB2E
 	JSR sub_00_DB7A
 	BCC loc_02_B7E9
-	LDY $CD
+	LDY Object_Slot
 	LDA Objects_X,X
 	SEC
 	SBC a:Objects_X,Y
@@ -2774,8 +2774,8 @@ loc_02_B77D:
 loc_02_B7C0:
 	TYA
 	STA Temp_00
-	LDY $CD
-	LDA a:$009A,Y
+	LDY Object_Slot
+	LDA a:Objects_Var1,Y
 	BNE loc_02_B7CF
 	LDA Temp_00
 	STA $065F,Y
@@ -2786,7 +2786,7 @@ loc_02_B7CF:
 	LDA Objects_ID,X
 	CMP #$3F
 	BNE loc_02_B7E2
-	LDA a:$009A,X
+	LDA a:Objects_Var1,X
 	BNE loc_02_B7E9
 loc_02_B7E2:
 	LDA Temp_00
@@ -2795,7 +2795,7 @@ loc_02_B7E2:
 loc_02_B7E9:
 	DEX
 	BPL loc_02_B772
-	LDX $CD
+	LDX Object_Slot
 	RTS
 dat_02_B7EF:
 	.byte $40, $C0
@@ -2811,9 +2811,9 @@ loc_02_B7F3:
 	ADC dat_02_B7F1,Y
 	STA Objects_XHi,X
 	TYA
-	STA $9A,X
+	STA Objects_Var1,X
 Obj_2D_Init:
-	LDA $0536
+	LDA Camera_Y
 	CLC
 	ADC #$A0
 	STA Objects_Y,X
@@ -2825,26 +2825,26 @@ Obj_2D_Init:
 	LDA #$FF
 	STA Objects_Frame,X
 	RTS
-dat_02_B820:
+Obj_2D_Data1:
 	.byte $08, $F7
-dat_02_B822:
+Obj_2D_Data2:
 	.byte $30, $50
-dat_02_B824:
+Obj_2D_Data3:
 	.byte $FC, $04
-dat_02_B826:
+Obj_2D_Data4:
 	.byte $10, $70
-dat_02_B828:
+Obj_2D_Data5:
 	.byte $01, $03
 Obj_2D_Main:
 	JSR sub_00_D738
-	JSR sub_02_B993
-	LDA $CE
+	JSR Obj_2D_Sub2
+	LDA Objects_Frozen
 	BNE loc_02_B86A
 	LDA Objects_State,X
 	CMP #$06
 	BNE loc_02_B86B
 loc_02_B83B:
-	LDA $0508,X
+	LDA Objects_Timer,X
 	BEQ loc_02_B84E
 	LSR A
 	BNE loc_02_B86A
@@ -2864,7 +2864,7 @@ loc_02_B85D:
 	LDA $0667,X
 	BEQ loc_02_B86A
 	LDA #$FF
-	STA $0508,X
+	STA Objects_Timer,X
 loc_02_B86A:
 	RTS
 loc_02_B86B:
@@ -2878,20 +2878,20 @@ loc_02_B874:
 	JSR sub_00_DA2A
 	LDA Objects_Frame,X
 	BPL loc_02_B8D4
-	LDA $B5,X
+	LDA Objects_ScreenY,X
 	CMP #$9A
 	BCS loc_02_B88C
 	LDA #$00
 	STA Objects_YVel,X
 loc_02_B88C:
-	LDY $9A,X
+	LDY Objects_Var1,X
 	LDA Objects_XVel,X
 	CLC
-	ADC dat_02_B822,Y
+	ADC Obj_2D_Data2,Y
 	BMI loc_02_B89E
 	LDA Objects_XVel,X
 	CLC
-	ADC dat_02_B824,Y
+	ADC Obj_2D_Data3,Y
 	STA Objects_XVel,X
 loc_02_B89E:
 	LDA Objects_XVel,X
@@ -2902,14 +2902,14 @@ loc_02_B89E:
 	JSR sub_00_DE6B
 	LDA Temp_0E
 	CLC
-	ADC dat_02_B826,Y
+	ADC Obj_2D_Data4,Y
 	BPL loc_02_B8B8
 	TYA
 	EOR #$01
-	STA $9A,X
+	STA Objects_Var1,X
 loc_02_B8B8:
 	LDA Temp_0E
-	CMP dat_02_B820,Y
+	CMP Obj_2D_Data1,Y
 	BNE loc_02_B86A
 	JSR sub_00_DE82
 	LDA Temp_0E
@@ -2924,7 +2924,7 @@ loc_02_B8B8:
 loc_02_B8D4:
 	INC Objects_YVel,X
 	INC Objects_YVel,X
-	LDA $B5,X
+	LDA Objects_ScreenY,X
 	LDY Objects_Frame,X
 	CPY #$05
 	BCS loc_02_B951
@@ -2945,10 +2945,10 @@ loc_02_B8F9:
 	CPY #$02
 	BCS loc_02_B935
 	JSR sub_00_DE6B
-	LDY $9A,X
+	LDY Objects_Var1,X
 	LDA Temp_0E
 	CLC
-	ADC dat_02_B828,Y
+	ADC Obj_2D_Data5,Y
 	CMP #$02
 	BCS loc_02_B935
 	JSR sub_00_DE82
@@ -2972,10 +2972,10 @@ loc_02_B8F9:
 loc_02_B935:
 	LDA Objects_YVel,X
 	BMI loc_02_B96F
-	LDA $B5,X
+	LDA Objects_ScreenY,X
 	CMP #$A0
 	BCC loc_02_B96F
-	JSR sub_02_B978
+	JSR Obj_2D_Sub1
 	LDA Objects_Y,X
 	SEC
 	SBC #$18
@@ -2995,7 +2995,7 @@ loc_02_B95A:
 	STA $0544
 	STA $0537
 	LDA #$C4
-	STA DebugMenu_World
+	STA Player_ScreenY
 loc_02_B966:
 	LDA #$F8
 	STA Objects_YVel,X
@@ -3005,7 +3005,7 @@ loc_02_B96C:
 loc_02_B96F:
 	RTS
 	.byte $FE, $02, $05, $FB, $01, $02, $03, $00
-sub_02_B978:
+Obj_2D_Sub1:
 	LDY #$02
 	LDA $040E,Y
 	BEQ loc_02_B980
@@ -3019,7 +3019,7 @@ loc_02_B980:
 	LDA Objects_X,X
 	STA $0414,Y
 	RTS
-sub_02_B993:
+Obj_2D_Sub2:
 	LDA $0406,X
 	BNE loc_02_B9A4
 	LDY Objects_State,X
@@ -3030,7 +3030,7 @@ sub_02_B993:
 loc_02_B9A4:
 	INC Objects_Frame,X
 	JSR sub_00_D757
-	LDX $CD
+	LDX Object_Slot
 	LDA Objects_Frame,X
 	DEC Objects_Frame,X
 	ASL A
@@ -3063,15 +3063,15 @@ loc_02_B9D4:
 	ADC Temp_00
 	STA Temp_00
 	JSR sub_00_D895
-	LDX $CD
+	LDX Object_Slot
 	RTS
-dat_02_B9E1:
+Obj_3B_Data1:
 	.byte $06, $FA
-dat_02_B9E3:
+Obj_3B_Data2:
 	.byte $20, $60
-dat_02_B9E5:
+Obj_3B_Data3:
 	.byte $FF, $01
-dat_02_B9E7:
+Obj_3B_Data4:
 	.byte $10, $70
 Obj_3B_Main:
 	JSR sub_00_D738
@@ -3089,22 +3089,22 @@ loc_02_B9F9:
 	JSR sub_00_DEBD
 	JSR sub_00_DE96
 	JSR sub_00_D2DC
-	LDA $7F,X
+	LDA Objects_Var2,X
 	BNE loc_02_BA6F
-	LDA $B5,X
+	LDA Objects_ScreenY,X
 	CMP #$9C
 	BCS loc_02_BA19
 	LDA #$00
 	STA Objects_YVel,X
 loc_02_BA19:
-	LDY $9A,X
+	LDY Objects_Var1,X
 	LDA Objects_XVel,X
 	CLC
-	ADC dat_02_B9E3,Y
+	ADC Obj_3B_Data2,Y
 	BMI loc_02_BA2B
 	LDA Objects_XVel,X
 	CLC
-	ADC dat_02_B9E5,Y
+	ADC Obj_3B_Data3,Y
 	STA Objects_XVel,X
 loc_02_BA2B:
 	LDA Objects_XVel,X
@@ -3122,14 +3122,14 @@ loc_02_BA2B:
 loc_02_BA44:
 	LDA Temp_0E
 	CLC
-	ADC dat_02_B9E7,Y
+	ADC Obj_3B_Data4,Y
 	BPL loc_02_BA51
 	TYA
 	EOR #$01
-	STA $9A,X
+	STA Objects_Var1,X
 loc_02_BA51:
 	LDA Temp_0E
-	CMP dat_02_B9E1,Y
+	CMP Obj_3B_Data1,Y
 	BNE loc_02_BA7F
 	JSR sub_00_DE82
 	LDA Temp_0E
@@ -3142,25 +3142,25 @@ loc_02_BA51:
 	LDA Objects_XVel,X
 	ASL A
 	ROR Objects_XVel,X
-	INC $7F,X
+	INC Objects_Var2,X
 loc_02_BA6F:
 	INC Objects_YVel,X
 	INC Objects_YVel,X
-	LDA $B5,X
+	LDA Objects_ScreenY,X
 	CMP #$A8
 	BCC loc_02_BA7F
 	LDA #$F8
 	STA Objects_YVel,X
-	DEC $7F,X
+	DEC Objects_Var2,X
 loc_02_BA7F:
 	RTS
 sub_02_BA80:
 	JSR sub_00_DA26
 	BCC loc_02_BAC7
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	CLC
 	ADC #$18
-	CMP $B5,X
+	CMP Objects_ScreenY,X
 	BCS loc_02_BA97
 	LDA Player_YVel
 	BMI loc_02_BA96
@@ -3178,8 +3178,8 @@ loc_02_BAA2:
 	LDA #$08
 loc_02_BAA4:
 	CLC
-	ADC DebugMenu_World
-	CMP $B5,X
+	ADC Player_ScreenY
+	CMP Objects_ScreenY,X
 	BCC loc_02_BAB5
 	LDA Player_YVel
 	BPL loc_02_BAB3
@@ -3246,10 +3246,10 @@ loc_02_BAFF:
 loc_02_BB0D:
 	LDA Objects_State,X
 	BEQ loc_02_BB20
-	CPX $CD
+	CPX Object_Slot
 	BEQ loc_02_BB20
 	LDA #$1F
-	STA $0508,X
+	STA Objects_Timer,X
 	LDA #$08
 	STA Objects_State,X
 loc_02_BB20:
@@ -3266,15 +3266,15 @@ loc_02_BB25:
 loc_02_BB34:
 	DEX
 	BNE loc_02_BB25
-	LDX $CD
-	LDA dat_02_BB6A,X
+	LDX Object_Slot
+	LDA Obj_41_Data1,X
 	TAX
 	JSR sub_00_D65E
 	LDA #$01
 	STA Objects_State,X
 	LDA #$52
 	STA Objects_ID,X
-	LDY $CD
+	LDY Object_Slot
 	LDA a:Objects_X,Y
 	STA Objects_X,X
 	LDA a:Objects_XHi,Y
@@ -3285,9 +3285,9 @@ loc_02_BB34:
 	STA Objects_YHi,X
 	LDA #$0A
 	STA $7956
-	LDX $CD
+	LDX Object_Slot
 	JMP sub_00_D5FB
-dat_02_BB6A:
+Obj_41_Data1:
 	.byte $01, $02, $03, $04, $00, $01, $02, $03
 Obj_41_Main:
 	LDA $D9,X
@@ -3336,7 +3336,7 @@ loc_02_BBC8:
 	STA $EE
 	LDA #$FF
 	STA $0544
-	JSR sub_02_BCC6
+	JSR Obj_41_Sub4
 loc_02_BBD2:
 	JSR sub_00_DA2A
 	JSR sub_00_D5B6
@@ -3374,7 +3374,7 @@ loc_02_BC08:
 	STA Music_RequestB
 	INC $D9,X
 	LDA #$60
-	STA $0508,X
+	STA Objects_Timer,X
 	LDA #$5E
 	STA CHRBank_Regs+1
 	LDA #$00
@@ -3387,52 +3387,52 @@ loc_02_BC08:
 	STA Player_YVel
 loc_02_BC31:
 	JSR sub_02_BD6D
-sub_02_BC34:
-	JSR sub_02_BCA7
+Obj_41_Sub1:
+	JSR Obj_41_Sub3
 	LDA #$41
 	STA $EF
 	LDY #$FF
 	STY $0547
-	LDA $AB
+	LDA Player_ScreenX
 	LSR A
 	CMP #$10
 	BNE loc_02_BC4A
 	STY $0544
 loc_02_BC4A:
 	RTS
-dat_02_BC4B:
+Obj_41_Data2:
 	.byte $2C, $2D
 loc_02_BC4D:
 	JSR sub_02_BD6D
-	JSR sub_02_BC34
-	LDA $0508,X
+	JSR Obj_41_Sub1
+	LDA Objects_Timer,X
 	CMP #$1E
 	BNE loc_02_BC63
 	LDX Player_YHi
-	LDY dat_02_BC4B,X
-	LDX $CD
+	LDY Obj_41_Data2,X
+	LDX Object_Slot
 	STY $5E
 loc_02_BC63:
 	JSR sub_00_C41D
 	BNE loc_02_BC72
-	LDA $AB
+	LDA Player_ScreenX
 	LSR A
 	CMP #$10
 	BNE loc_02_BC72
-	JSR sub_02_BC73
+	JSR Obj_41_Sub2
 loc_02_BC72:
 	RTS
-sub_02_BC73:
+Obj_41_Sub2:
 	LDA #$07
 	STA $D9,X
 	LDA #$80
-	STA $0508,X
+	STA Objects_Timer,X
 	RTS
 loc_02_BC7D:
 	JSR sub_02_BD6D
-	JSR sub_02_BCA7
+	JSR Obj_41_Sub3
 	LDY #$00
-	LDA $0508,X
+	LDA Objects_Timer,X
 	BNE loc_02_BCA0
 	LDA #<sub_30_C312
 	STA FarCall_Target
@@ -3447,10 +3447,10 @@ loc_02_BC7D:
 loc_02_BCA0:
 	RTS
 	JSR sub_63_FCCB
-	LDX $CD
+	LDX Object_Slot
 	RTS
-sub_02_BCA7:
-	LDY $0584
+Obj_41_Sub3:
+	LDY Player_SpriteOffset
 	LDA #$05
 	STA Temp_00
 loc_02_BCAE:
@@ -3467,9 +3467,9 @@ loc_02_BCBA:
 	DEC Temp_00
 	BPL loc_02_BCAE
 	RTS
-dat_02_BCC3:
+Obj_41_Data3:
 	.byte $24, $25, $26
-sub_02_BCC6:
+Obj_41_Sub4:
 	LDA #$00
 	STA $0541
 	STA $05D4
@@ -3485,7 +3485,7 @@ loc_02_BCDE:
 	BPL loc_02_BCDE
 	LDX #$04
 loc_02_BCE6:
-	CPX $CD
+	CPX Object_Slot
 	BEQ loc_02_BD42
 	LDA Objects_State,X
 	BEQ loc_02_BD42
@@ -3493,7 +3493,7 @@ loc_02_BCE6:
 	CMP #$E6
 	BNE loc_02_BCFF
 	LDA #$00
-	STA $7F,X
+	STA Objects_Var2,X
 	STA $056D
 	BEQ loc_02_BD42
 loc_02_BCFF:
@@ -3519,7 +3519,7 @@ loc_02_BCFF:
 	LDA #$00
 	STA $05C5,X
 	LDA #$1F
-	STA $0508,X
+	STA Objects_Timer,X
 	LDA #$08
 	BNE loc_02_BD3F
 loc_02_BD3D:
@@ -3529,16 +3529,16 @@ loc_02_BD3F:
 loc_02_BD42:
 	DEX
 	BPL loc_02_BCE6
-	LDX $CD
+	LDX Object_Slot
 	LDA #$81
 	STA $05D3
 	STA $7979
 	LDA #$28
 	STA Objects_YVel,X
 	LDY Objects_Frame,X
-	LDA dat_02_BCC3,Y
+	LDA Obj_41_Data3,Y
 	STA $066F,X
-	LDX $CD
+	LDX Object_Slot
 	LDA #$04
 	STA $D9,X
 	LDA #$80
@@ -3548,7 +3548,7 @@ loc_02_BD42:
 	RTS
 sub_02_BD6D:
 	JSR sub_00_D7B5
-	LDX $CD
+	LDX Object_Slot
 	LDA Objects_Frame,X
 	CMP #$0F
 	BCS loc_02_BD89
@@ -3558,7 +3558,7 @@ sub_02_BD6D:
 	ORA #$02
 	STA Sprite_RAM+2,Y
 	STA Sprite_RAM+6,Y
-	LDX $CD
+	LDX Object_Slot
 loc_02_BD89:
 	RTS
 Obj_32_Main:
@@ -3573,12 +3573,12 @@ loc_02_BD94:
 	JSR sub_00_D7B5
 	LDA Objects_Frame,X
 	BNE loc_02_BDB5
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	CLC
 	ADC #$10
-	CMP $B5,X
+	CMP Objects_ScreenY,X
 	BCS loc_02_BDBD
-	JSR sub_02_BDD3
+	JSR Obj_32_Sub1
 	BCS loc_02_BDC1
 	BCC loc_02_BDBD
 loc_02_BDB5:
@@ -3598,24 +3598,24 @@ loc_02_BDC1:
 	STA Objects_State,X
 loc_02_BDD2:
 	RTS
-sub_02_BDD3:
+Obj_32_Sub1:
 	JSR sub_00_DA26
 	BCC loc_02_BDEA
-	LDA DebugMenu_World
+	LDA Player_ScreenY
 	CLC
 	ADC #$18
-	CMP $B5,X
+	CMP Objects_ScreenY,X
 	BCS loc_02_BDEA
 	LDA Player_YVel
 	BMI loc_02_BDE8
-	JSR sub_02_BDEC
+	JSR Obj_32_Sub2
 loc_02_BDE8:
 	SEC
 	RTS
 loc_02_BDEA:
 	CLC
 	RTS
-sub_02_BDEC:
+Obj_32_Sub2:
 	LDA Objects_Y,X
 	SEC
 	SBC #$1C
@@ -3625,7 +3625,7 @@ sub_02_BDEC:
 	STA Player_YHi
 	LDY #$00
 	STY $D8
-	LDA $AB
+	LDA Player_ScreenX
 	CMP #$10
 	BCC loc_02_BE13
 	LDA $0746
