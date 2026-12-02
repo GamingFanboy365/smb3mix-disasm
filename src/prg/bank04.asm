@@ -4,15 +4,15 @@
 .segment "PRG04"
 
 ObjGroup4_Init:
-	.word Obj_6C_Init
-	.word Obj_6C_Init
-	.word Obj_6C_Init
-	.word Obj_6C_Init
-	.word Obj_6C_Init
-	.word Obj_6C_Init
-	.word Obj_6C_Init
-	.word Obj_6C_Init
-	.word Obj_6C_Init
+	.word Goomba_Init
+	.word Goomba_Init
+	.word Goomba_Init
+	.word Goomba_Init
+	.word Goomba_Init
+	.word Goomba_Init
+	.word Goomba_Init
+	.word Goomba_Init
+	.word Goomba_Init
 	.word Obj_75_Init
 	.word Obj_76_Init
 	.word Obj_77_Init
@@ -37,17 +37,17 @@ ObjGroup4_Init:
 	.word Obj_8A_Init
 	.word Obj_8A_Init
 	.word Obj_8C_Init
-	.word Obj_6C_Init
+	.word Goomba_Init
 	.word Obj_76_Init
 	.word Obj_77_Init
 ObjGroup4_Main:
-	.word Obj_6C_Main
+	.word Goomba_Main
 	.word Obj_6D_Main
-	.word Obj_6C_Main
+	.word Goomba_Main
 	.word Obj_6F_Main
-	.word Obj_6C_Main
-	.word Obj_6C_Main
-	.word Obj_6C_Main
+	.word Goomba_Main
+	.word Goomba_Main
+	.word Goomba_Main
 	.word Obj_73_Main
 	.word Obj_74_Main
 	.word Obj_75_Main
@@ -55,11 +55,11 @@ ObjGroup4_Main:
 	.word Obj_77_Main
 	.word Obj_78_Main
 	.word Obj_78_Main
-	.word Obj_6C_Main
+	.word Goomba_Main
 	.word Obj_6D_Main
-	.word Obj_6C_Main
+	.word Goomba_Main
 	.word Obj_7D_Main
-	.word Obj_6C_Main
+	.word Goomba_Main
 	.word Obj_7D_Main
 	.word Obj_80_Main
 	.word Obj_81_Main
@@ -1806,7 +1806,8 @@ dat_04_AF40:
 	.byte $08, $F8, $A9, $10, $95, $D0, $D0, $03
 Obj_7A_Init:
 	INC $0470,X
-Obj_6C_Init:
+; Objects $6C and $72 (the Goomba, seen in World 1-1).
+Goomba_Init:
 	JSR sub_00_DF19
 	LDA dat_04_AF3E,Y
 	STA $065F,X
@@ -1963,7 +1964,8 @@ dat_04_B077:
 	.byte $FF, $C0, $80, $60, $40
 dat_04_B07C:
 	.byte $F8, $08, $FA, $06, $FB, $05, $F0, $10, $F4, $0C, $F7, $09
-Obj_6C_Main:
+; Objects $6C and $72 (the Goomba).
+Goomba_Main:
 	JSR sub_04_BCEE
 	JSR sub_00_D5B6
 	LDA $CE
@@ -3497,7 +3499,7 @@ loc_04_BBFA:
 	RTS
 Obj_8A_Init:
 	JSR Obj_8C_Init
-	JMP Obj_6C_Init
+	JMP Goomba_Init
 Obj_8A_Main:
 	LDA Objects_State,X
 	CMP #$02
@@ -3507,7 +3509,7 @@ Obj_8A_Main:
 	SBC #$8A
 	JSR JumpTable_Dispatch
 dat_04_BC12:
-	.word Obj_6C_Main
+	.word Goomba_Main
 	.word Obj_6D_Main
 loc_04_BC16:
 	LDA a:$00EF
@@ -3755,12 +3757,12 @@ Obj_8D_Main:
 	AND #$04
 	BEQ loc_04_BDF0
 	JSR sub_00_C51B
-	JSR Obj_6C_Init
+	JSR Goomba_Init
 	INC $076A,X
 	LDA #$02
 	STA Objects_State,X
 loc_04_BDE2:
-	JMP Obj_6C_Main
+	JMP Goomba_Main
 loc_04_BDE5:
 	LDA $065F,X
 	ORA #$80
