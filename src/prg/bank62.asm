@@ -24,24 +24,46 @@ PPUStringPtrs:
 	.word dat_26_A06F
 	.word dat_62_819A
 	.word $07B0
-	.word $D07D
-	.word $CA15
-	.word $CA22
-	.word $CA2F
-	.word $CA3C
-	.word $CA49
-	.word $DE57
-	.word $C000
-	.word $C1F3
-	.word $C2C4
-	.word $C055
-	.word $C248
-	.word $C318
+	.word dat_22_D07D
+	.word dat_22_CA15
+	.word dat_22_CA22
+	.word dat_22_CA2F
+	.word dat_22_CA3C
+	.word dat_22_CA49
+	.word dat_22_DE57
+	.word dat_10_C000
+	.word dat_10_C1F3
+	.word dat_10_C2C4
+	.word dat_10_C055
+	.word dat_10_C248
+	.word dat_10_C318
 	.word dat_62_8308
-	.word $C0D1
-	.word $C130
-	.res 40, $00
-	.byte $BB, $C1, $30, $83, $1E, $83, $00, $00
+	.word dat_10_C0D1
+	.word dat_10_C130
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word $0000
+	.word dat_10_C1BB
+	.word dat_62_8330
+	.word dat_62_831E
+	.word $0000
 dat_62_809C:
 	.byte $27, $00, $02, $FC, $A0, $27, $02, $52, $A1, $27, $14, $0C, $A2, $A0, $A1, $A1
 	.byte $A3, $A1, $A1, $A3, $A1, $A1, $A2, $FC, $27, $20, $20, $FC, $A6, $70, $71, $72
@@ -86,9 +108,13 @@ dat_62_819A:
 	.byte $55, $23, $D2, $44, $55, $23, $DA, $44, $55, $23, $E2, $44, $55, $00
 dat_62_8308:
 	.byte $3F, $0D, $43, $0F, $00, $3F, $05, $03, $0F, $30, $3C, $3F, $09, $03, $0F, $10
-	.byte $2C, $3F, $0D, $43, $0F, $00, $29, $89, $0E, $85, $8E, $8A, $82, $83, $84, $FC
-	.byte $85, $8B, $84, $80, $82, $FC, $9B, $00, $21, $C9, $0E, $85, $8E, $8A, $82, $83
-	.byte $84, $FC, $85, $8B, $84, $80, $82, $FC, $9B, $00
+	.byte $2C, $3F, $0D, $43, $0F, $00
+dat_62_831E:
+	.byte $29, $89, $0E, $85, $8E, $8A, $82, $83, $84, $FC, $85, $8B, $84, $80, $82, $FC
+	.byte $9B, $00
+dat_62_8330:
+	.byte $21, $C9, $0E, $85, $8E, $8A, $82, $83, $84, $FC, $85, $8B, $84, $80, $82, $FC
+	.byte $9B, $00
 dat_62_8342:
 	.byte $40, $60, $A0, $40, $60, $A0, $30, $50, $00, $40
 dat_62_834C:

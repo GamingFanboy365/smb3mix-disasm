@@ -90,6 +90,7 @@ class Config:
         self.table_bank = {}       # (bank, table entry addr) -> bank the entry points into
         self.wordtables = []       # (bank, addr, count, target bank) tables of data pointers
         self.offtables = []        # (bank, addr, count, base) words of offsets from base
+        self.ppustrings = []       # (bank, addr, count) tables of PPU update string pointers
         self.ptrs = []             # (bank, addr, target bank) single data pointers
         self.immptrs = []          # (bank, lo insn, hi insn, target bank) pointers loaded as immediates
         self.chr_incbin = True
@@ -166,6 +167,8 @@ class Config:
                     self.wordtables.append((int(w[1]), int(w[2], 16), int(w[3]), int(w[4])))
                 elif k == 'offtable':  # offtable BANK ADDR COUNT BASE: words of offsets from BASE (same bank)
                     self.offtables.append((int(w[1]), int(w[2], 16), int(w[3]), int(w[4], 16)))
+                elif k == 'ppustrings':  # ppustrings BANK ADDR COUNT: its entries are PPU update strings
+                    self.ppustrings.append((int(w[1]), int(w[2], 16), int(w[3])))
                 elif k == 'ptr':  # ptr BANK ADDR TARGETBANK: a word at ADDR pointing into TARGETBANK
                     self.ptrs.append((int(w[1]), int(w[2], 16), int(w[3])))
                 elif k == 'immptr':  # immptr BANK LOINSN HIINSN TARGETBANK: LDA #lo / LDA #hi make a pointer
@@ -1634,6 +1637,20 @@ def main():
             else:
                 t.items[b][slot] = ('word', None, target, 0)   # e.g. a RAM address
         cfg.data.append((b, a, a + 2 * n - 1, 'word'))
+    # PPU update strings: address (2 bytes), then a count byte (bit 6: one
+    # tile repeated, so one data byte; low 6 bits: count), data; $00 ends.
+    for b, a, n in cfg.ppustrings:
+        for i in range(n):
+            it = t.items[b].get(a + 2 * i)
+            if not it or it[1] is None:
+                continue
+            eb, p = it[1], it[2]
+            start = p
+            while t.in_bank(eb, p) and t.byte(eb, p) != 0 and t.in_bank(eb, p + 2):
+                c = t.byte(eb, p + 2)
+                p += 3 + (1 if c & 0x40 else c & 0x3F)
+            if t.in_bank(eb, p):
+                cfg.data.append((eb, start, p, 'ppustring'))
     w = Writer(t, cfg, prg)
     os.makedirs(os.path.join(args.outdir, 'prg'), exist_ok=True)
     for b in range(NBANKS):
