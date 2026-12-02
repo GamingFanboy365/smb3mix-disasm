@@ -929,7 +929,7 @@ Map_Columns_W3:
 Map_ObjectPtrs_W3:
 	.word Lvl_W3_00_Objects
 	.byte $02, $00
-	.word Lvl_W3_02_Objects
+	.word Objects_CD03
 	.word Lvl_W3_03_Objects
 	.word Lvl_W3_04_Objects
 	.word Lvl_W3_05_Objects

@@ -922,7 +922,7 @@ Area_23_AC14_Layout:
 	.byte $05, $2A, $0D, $05, $2A, $0E, $05, $20, $01, $D1, $FF
 Lvl_W5_10_Layout:
 	.word Area_23_ADA2_Layout
-	.word Area_23_ADA2_Objects
+	.word Objects_CA3D
 	.byte $A7, $62, $8A, $0A, $05, $0D, $04, $1A, $0E, $05, $1D, $0F, $06, $1D, $10, $07
 	.byte $20, $11, $11, $09, $20, $10, $0D, $04, $03, $0E, $05, $03, $0F, $06, $03, $50
 	.byte $07, $0A, $51, $09, $0A, $0E, $09, $04, $0E, $1A, $63, $12, $15, $16, $13, $17
@@ -943,7 +943,7 @@ Lvl_W5_10_Layout:
 	.byte $70, $01, $0D, $70, $41, $73, $1C, $03, $63, $3A, $04, $66, $63, $05, $FF
 Area_23_ADA2_Layout:
 	.word Area_20_BCAC_Layout
-	.word Area_20_BCAC_Objects
+	.word Objects_CB2D
 	.byte $A5, $66, $89, $0A, $0C, $0C, $04, $18, $0D, $04, $18, $0E, $04, $20, $1C, $0F
 	.byte $04, $20, $1C, $10, $04, $20, $1C, $11, $04, $20, $41, $12, $0C, $20, $07, $13
 	.byte $0E, $30, $05, $0C, $1E, $41, $12, $1D, $1F, $13, $1E, $1F, $14, $1F, $30, $23
@@ -959,7 +959,7 @@ Area_23_ADA2_Layout:
 	.byte $12, $2B, $0D, $A2, $30, $47, $83, $2F, $47, $83, $2E, $47, $83, $FF
 Lvl_W2_09_Layout:
 	.word Area_23_B8FB_Layout
-	.word Area_23_B8FB_Objects
+	.word Objects_CB53
 	.byte $67, $61, $AA, $0A, $05, $14, $73, $A4, $14, $6C, $A4, $16, $01, $19, $17, $02
 	.byte $1F, $18, $03, $20, $0E, $19, $05, $20, $6F, $1A, $07, $30, $6D, $16, $01, $03
 	.byte $17, $02, $03, $18, $03, $03, $59, $04, $0A, $5A, $06, $0B, $17, $05, $04, $17
@@ -979,7 +979,7 @@ Lvl_W2_09_Layout:
 	.byte $13, $6C, $05, $76, $76, $05, $15, $6A, $12, $27, $76, $00, $E0, $02, $70, $FF
 Lvl_W3_09_Layout:
 	.word Area_23_B9F8_Layout
-	.word Area_23_B9F8_Objects
+	.word Objects_CD93
 	.byte $43, $67, $AA, $15, $4E, $4F, $00, $8B, $64, $41, $00, $8E, $64, $1A, $10, $31
 	.byte $64, $79, $0F, $71, $64, $78, $0E, $71, $64, $5A, $10, $0B, $77, $0D, $71, $64
 	.byte $57, $0C, $0A, $76, $0B, $71, $64, $56, $0A, $0A, $75, $08, $71, $64, $55, $08
@@ -992,7 +992,7 @@ Lvl_W3_09_Layout:
 	.byte $11, $E3, $12, $10, $6F, $1E, $03, $FF
 Lvl_W4_12_Layout:
 	.word Area_23_AC14_Layout
-	.word Area_23_AC14_Objects
+	.word Objects_C9F7
 	.byte $8E, $63, $8A, $0A, $05, $12, $4D, $72, $0F, $1A, $A1, $0D, $24, $A3, $0A, $25
 	.byte $7C, $0C, $36, $A5, $0C, $48, $A2, $0F, $5A, $A5, $0A, $32, $70, $0B, $02, $1D
 	.byte $0C, $03, $20, $14, $0D, $04, $20, $12, $0E, $05, $1F, $0F, $06, $1F, $10, $07
@@ -1033,7 +1033,7 @@ Lvl_W4_12_Layout:
 	.byte $FF
 Lvl_W6_12_Layout:
 	.word Area_23_BAB3_Layout
-	.word Area_23_BAB3_Objects
+	.word Objects_D735
 	.byte $E7, $66, $9A, $0A, $05, $0A, $70, $1F, $09, $60, $4F, $09, $6F, $4F, $08, $50
 	.byte $4F, $08, $5F, $4F, $07, $40, $4F, $07, $4F, $4F, $06, $30, $4F, $06, $3F, $4F
 	.byte $04, $78, $16, $44, $77, $0A, $00, $71, $16, $0A, $6A, $14, $0B, $6A, $44, $09
@@ -1055,7 +1055,7 @@ Lvl_W6_12_Layout:
 	.byte $1D, $0C, $11, $1D, $26, $29, $91, $E2, $51, $B0, $FF
 Lvl_W7_17_Layout:
 	.word Area_16_BF02_Layout
-	.word Area_16_BF02_Objects
+	.word Objects_DB47
 	.byte $0D, $62, $83, $0A, $05, $12, $04, $20, $1F, $4B, $00, $B0, $96, $13, $05, $20
 	.byte $1E, $10, $02, $19, $11, $03, $18, $14, $07, $30, $0B, $10, $02, $03, $11, $03
 	.byte $03, $12, $04, $03, $13, $05, $03, $54, $07, $0B, $11, $09, $04, $16, $24, $30
@@ -1088,7 +1088,7 @@ Lvl_W7_17_Layout:
 	.byte $08, $72, $73, $04, $EC, $78, $20, $0C, $CA, $66, $0C, $CC, $65, $FF
 Area_23_B58A_Layout:
 	.word Area_23_B7D2_Layout
-	.word dat_06_CB3C
+	.word Objects_CB3C
 	.byte $6B, $34, $8A, $15, $18, $79, $00, $3F, $79, $10, $3F, $79, $20, $3F, $79, $30
 	.byte $3F, $79, $40, $3F, $79, $50, $3F, $79, $60, $3F, $79, $70, $3F, $79, $80, $3F
 	.byte $79, $90, $3F, $79, $A0, $3F, $54, $0F, $0C, $54, $2D, $0D, $54, $1F, $0C, $78
@@ -1140,7 +1140,7 @@ Area_23_B7D2_Layout:
 	.byte $FF
 Area_23_B803_Layout:
 	.word Area_23_B8A6_Layout
-	.word dat_06_CB46
+	.word Objects_CB46
 	.byte $43, $00, $8A, $EA, $88, $08, $02, $19, $09, $03, $18, $48, $02, $0A, $49, $03
 	.byte $0A, $6A, $05, $70, $37, $0B, $3B, $72, $0B, $06, $30, $35, $4B, $06, $0B, $04
 	.byte $0E, $1D, $07, $0D, $1F, $04, $20, $15, $07, $20, $16, $04, $29, $14, $07, $29
@@ -1179,7 +1179,7 @@ Area_23_B8FB_Layout:
 	.byte $4A, $80, $28, $4A, $80, $29, $4A, $80, $FF
 Area_23_B9F8_Layout:
 	.word Area_21_B68C_Layout
-	.word Area_21_B68C_Objects
+	.word Objects_CF04
 	.byte $07, $07, $C2, $15, $0E, $4F, $01, $88, $6C, $40, $00, $8F, $65, $00, $03, $20
 	.byte $64, $01, $03, $20, $64, $02, $03, $20, $64, $20, $01, $D5, $00, $00, $4F, $0B
 	.byte $01, $20, $64, $47, $18, $B3, $05, $43, $2E, $B2, $05, $49, $2E, $B1, $05, $43
@@ -1194,7 +1194,7 @@ Area_23_B9F8_Layout:
 	.byte $00, $74, $6F, $E6, $52, $C6, $FF
 Area_23_BAB3_Layout:
 	.word Area_23_BB11_Layout
-	.word Area_23_BB11_Objects
+	.word Objects_D73A
 	.byte $01, $00, $CA, $0A, $05, $00, $10, $0F, $10, $10, $0F, $05, $10, $4F, $15, $10
 	.byte $45, $05, $1F, $4F, $0F, $11, $1D, $0E, $11, $1D, $0D, $11, $1D, $16, $00, $1D
 	.byte $17, $00, $1C, $18, $00, $1B, $19, $00, $19, $1A, $00, $16, $18, $13, $1B, $19
@@ -1203,7 +1203,7 @@ Area_23_BAB3_Layout:
 	.byte $34, $05, $85, $78, $01, $63, $E0, $61, $30, $FF
 Area_23_BB11_Layout:
 	.word Area_23_BBBE_Layout
-	.word Area_23_BBBE_Objects
+	.word Objects_D745
 	.byte $04, $06, $9A, $0A, $0C, $00, $00, $4F, $00, $0F, $4F, $01, $10, $4F, $01, $1F
 	.byte $4F, $02, $20, $4F, $02, $2F, $4F, $03, $30, $4F, $03, $3F, $4F, $09, $40, $1F
 	.byte $0A, $40, $1F, $0B, $40, $1F, $27, $43, $A1, $04, $40, $44, $04, $4F, $44, $63
@@ -1217,13 +1217,13 @@ Area_23_BB11_Layout:
 	.byte $1A, $C3, $03, $29, $CA, $62, $21, $05, $FF
 Area_23_BBBE_Layout:
 	.word Area_23_B713_Layout
-	.word Area_23_B713_Objects
+	.word Objects_CB32
 	.byte $00, $06, $CA, $0A, $0C, $10, $00, $4A, $10, $0F, $4A, $1A, $01, $1D, $10, $01
 	.byte $1D, $38, $02, $A1, $19, $07, $17, $18, $08, $15, $36, $0A, $91, $34, $0E, $00
 	.byte $E0, $02, $10, $FF
 Area_23_BBE6_Layout:
 	.word Area_23_BCEC_Layout
-	.word Area_23_BCEC_Objects
+	.word Objects_DA4D
 	.byte $69, $27, $8A, $15, $08, $59, $00, $81, $9F, $35, $0B, $A1, $35, $1F, $A1, $34
 	.byte $2A, $A1, $36, $45, $A1, $34, $4A, $A1, $34, $5B, $A1, $35, $76, $A1, $35, $83
 	.byte $A1, $35, $8A, $A1, $16, $03, $20, $2E, $77, $04, $70, $2D, $78, $05, $70, $2B
@@ -1243,7 +1243,7 @@ Area_23_BBE6_Layout:
 	.byte $A1, $FF
 Area_23_BCEC_Layout:
 	.word Area_16_BEDA_Layout
-	.word Area_16_BEDA_Objects
+	.word Objects_DA64
 	.byte $06, $07, $A3, $0A, $02, $4F, $00, $7B, $64, $40, $00, $7F, $64, $62, $00, $53
 	.byte $64, $04, $D1, $06, $72, $12, $D4, $02, $6F, $19, $D7, $05, $68, $2E, $D4, $01
 	.byte $6B, $17, $D1, $0C, $65, $15, $D6, $02, $6F, $24, $D8, $07, $64, $22, $D2, $04
@@ -1263,7 +1263,7 @@ Area_23_BCEC_Layout:
 	.byte $13, $E6, $51, $10, $FF
 Lvl_W7_13_Layout:
 	.word Area_23_BBE6_Layout
-	.word Area_23_BBE6_Objects
+	.word Objects_DA27
 	.byte $00, $06, $CA, $0A, $01, $19, $00, $1F, $1A, $00, $1F, $12, $00, $46, $12, $0F
 	.byte $46, $11, $00, $1F, $10, $00, $1F, $37, $0C, $91, $E0, $51, $50
 	.res 490, $FF

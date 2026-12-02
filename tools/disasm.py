@@ -1134,6 +1134,14 @@ def apply_levels(t, cfg, prg, path):
             if t.in_bank(6, alt_o):
                 t.add_data_label(6, alt_o)
                 t.items[bank][lay + 2] = ('word', 6, alt_o, 0)
+                # the object list: a header byte, 3-byte records, $FF
+                ob = prg[6 * BANK_SIZE:7 * BANK_SIZE]
+                q = alt_o + 1
+                while q < 0xE000 and ob[q - 0xC000] != 0xFF:
+                    q += 3
+                if q < 0xE000:
+                    cfg.data.append((6, alt_o, q, 'objects'))
+                    cfg.names.setdefault((6, alt_o), f'Objects_{alt_o:04X}')
         if obj is not None and (6, obj) not in cfg.names:
             cfg.names[(6, obj)] = f'{name}_Objects'
             t.add_data_label(6, obj)
