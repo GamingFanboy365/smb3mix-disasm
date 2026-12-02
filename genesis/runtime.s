@@ -59,6 +59,9 @@ nes_pal:	.space 32
 nes_oam:	.space 256
 	.globl	rt_crash_pc, rt_lag_frames
 rt_crash_pc:	.space 4
+	.globl	rt_crash_regs, rt_stack_check
+rt_stack_check:	.space 2		| test builds: which interrupt left a stack changed
+rt_crash_regs:	.space 64		| d0-d7, a0-a7
 rt_lag_frames:	.space 2		| NMIs that found the main loop still busy ($1C = 0)
 	.globl	rt_game_frames
 rt_game_frames:	.space 2		| NMIs that found it waiting: the game's own frames
@@ -99,11 +102,11 @@ rt_build_pagetable:
 	move.l	d1, (a0)+
 	addq.w	#1, d0
 	cmpi.w	#0x20, d0
-	bne.s	1b
+	jbne	1b
 2:	move.l	#rt_open_bus, (a0)+	| $20-$5F: registers (read through the page table only by mistake)
 	addq.w	#1, d0
 	cmpi.w	#0x60, d0
-	bne.s	2b
+	jbne	2b
 3:	move.l	d0, d1			| $60-$7F: PRG RAM
 	subi.l	#0x60, d1
 	lsl.l	#8, d1
@@ -111,7 +114,7 @@ rt_build_pagetable:
 	move.l	d1, (a0)+
 	addq.w	#1, d0
 	cmpi.w	#0x80, d0
-	bne.s	3b
+	jbne	3b
 	movem.l	(sp)+, d0-d1/a0-a1
 	moveq	#3, d3			| $80-$FF: the four bank windows
 4:	bsr.s	rt_window_pages
@@ -149,19 +152,29 @@ rt_vint:
 	addq.w	#4, d0
 	andi.w	#0x3FF, d0
 	move.w	d0, 0xFF1FFE
+	cmpi.l	#rt_text_end, 66(sp)
+	jbcs	7f				| (the runtime's own code uses them as it likes)
+	move.l	4(sp), d0			| translated code's X and Y must be bytes
+	or.l	8(sp), d0
+	andi.l	#0xFFFFFF00, d0
+	jbeq	7f
+	move.w	#5, rt_stack_check
+	bra	rt_crash
+7:
 	.endif
 	bsr	rt_read_pad
 	ori.w	#0x80, ppu_status	| the NES's VBlank flag
 	tst.w	rt_in_nmi
-	bne.s	1f			| still in the last frame's NMI
+	jbne	1f			| still in the last frame's NMI
 	btst	#7, ppu_ctrl+1
-	beq.s	1f			| NMI off
+	jbeq	1f			| NMI off
 	move.w	#1, rt_in_nmi
+	jbsr	rt_clean_regs
 	move.w	rt_irq_disabled, -(sp)	| restored after: RTI gives the interrupted code its I flag back
 	tst.b	NES_RAM+0x1C
-	bne.s	4f
+	jbne	4f
 	addq.w	#1, rt_lag_frames
-	bra.s	2f
+	jbra	2f
 4:	addq.w	#1, rt_game_frames
 2:
 	.ifdef	LOCKSTEP			| test builds: NES RAM as the NMI begins, for tools/lockstep.py
@@ -171,16 +184,43 @@ rt_vint:
 3:	move.l	(a0)+, (a1)+
 	dbra	d0, 3b
 	.endif
+	.ifdef	LOCKSTEP			| test builds: the NMI must leave the 68000 stack as it found it
+	move.l	#0x4E4D4931, -(sp)
+	move.l	a4, -(sp)
 	jsr	NES_NMI
+	move.l	(sp)+, d0
+	cmpi.l	#0x4E4D4931, (sp)+
+	jbeq	5f
+	move.w	#1, rt_stack_check
+	bra	rt_crash
+5:	cmpa.l	d0, a4
+	jbeq	6f
+	move.w	#2, rt_stack_check		| (or the 6502 stack)
+	bra	rt_crash
+6:
+	.else
+	jsr	NES_NMI
+	.endif
 	move.w	(sp)+, rt_irq_disabled
 	clr.w	rt_in_nmi
 1:	movem.l	(sp)+, d0-d7/a0-a6
+	rts
+
+| An interrupt can find the runtime's own code using d0-d2 for other
+| things (a bank's address, say); the NES handler is given them as bytes,
+| as A, X and Y always are in translated code. (The interrupted code gets
+| its own back from the stack afterwards.)
+rt_clean_regs:
+	andi.l	#0xFF, d0
+	andi.l	#0xFF, d1
+	andi.l	#0xFF, d2
 	rts
 
 | ---------------------------------------------------------------- crash
 	.globl	rt_crash
 rt_crash:
 	move.w	#0x2700, sr
+	movem.l	d0-d7/a0-a7, rt_crash_regs	| for a debugger: the registers as it stopped
 	move.l	(sp), rt_crash_pc
 	move.l	#0xC0000000, VDP_CTRL
 	move.w	#0x000E, VDP_DATA	| red
@@ -195,10 +235,10 @@ rt_izx_pointer:
 	.globl	rt_jump_indirect, rt_jump_window, rt_call_window
 rt_jump_indirect:
 rt_jump_window:
-	bsr.s	rt_find_code
+	jbsr	rt_find_code
 	jmp	(a0)
 rt_call_window:
-	bsr.s	rt_find_code
+	jbsr	rt_find_code
 	jmp	(a0)			| (the JSR into rt_call_window left the return address)
 
 | a0 = the translated code at d4.w in the bank its window holds now.
@@ -209,14 +249,15 @@ rt_find_code:
 	andi.w	#7, d0			| window: 4-7 for $8000-$FFFF
 	moveq	#62, d1
 	cmpi.w	#4, d0
-	beq.s	2f
+	jbeq	2f
 	moveq	#63, d1
 	cmpi.w	#7, d0
-	beq.s	2f
-	move.w	mmc3_regs+6, d1		| $A000: R7
+	jbeq	2f
+	moveq	#0, d1
+	move.b	mmc3_regs+7, d1		| $A000: R7
 	cmpi.w	#5, d0
-	beq.s	1f
-	move.w	mmc3_regs+4, d1		| $C000: R6
+	jbeq	1f
+	move.b	mmc3_regs+6, d1		| $C000: R6
 1:	andi.w	#63, d1
 2:	lsl.w	#2, d1
 	lea	rt_entry_tables, a1
@@ -224,20 +265,20 @@ rt_find_code:
 	move.w	(a1)+, d1		| count
 	moveq	#0, d2			| binary search over [d2, d1)
 3:	cmp.w	d1, d2
-	bge.s	6f
+	jbge	6f
 	move.w	d2, d3
 	add.w	d1, d3
 	lsr.w	#1, d3
 	move.w	d3, d0
 	mulu.w	#6, d0
 	cmp.w	(a1,d0.w), d4
-	beq.s	5f
-	bcs.s	4f			| d4 < entry
+	jbeq	5f
+	jbcs	4f			| d4 < entry
 	move.w	d3, d2
 	addq.w	#1, d2
-	bra.s	3b
+	jbra	3b
 4:	move.w	d3, d1
-	bra.s	3b
+	jbra	3b
 5:	movea.l	2(a1,d0.w), a0
 	movem.l	(sp)+, d0-d3/a1
 	rts
@@ -249,13 +290,13 @@ rt_find_code:
 rt_php:
 	moveq	#0x20, d4
 	tst.b	d6
-	beq.s	1f
+	jbeq	1f
 	ori.b	#0x01, d4
 1:	tst.b	d5
-	beq.s	2f
+	jbeq	2f
 	ori.b	#0x40, d4
 2:	tst.b	d7
-	bne.s	3f
+	jbne	3f
 	ori.b	#0x02, d4
 3:	bpl.s	4f
 	ori.b	#0x80, d4
@@ -269,10 +310,10 @@ rt_plp:
 	sne	d5
 	moveq	#1, d7			| N/Z: zero if Z, negative if N
 	btst	#1, d4
-	beq.s	1f
+	jbeq	1f
 	moveq	#0, d7
 1:	btst	#7, d4
-	beq.s	2f
+	jbeq	2f
 	move.b	#0x80, d7
 2:	rts
 rt_txs:
@@ -320,7 +361,7 @@ rt_write_2003:
 	rts
 rt_write_2005:
 	tst.w	ppu_toggle
-	bne.s	1f
+	jbne	1f
 	move.b	d3, ppu_scroll_x+1
 	move.w	#1, ppu_toggle
 	rts
@@ -329,7 +370,7 @@ rt_write_2005:
 	rts
 rt_write_2006:
 	tst.w	ppu_toggle
-	bne.s	1f
+	jbne	1f
 	move.b	d3, ppu_tmp		| high byte
 	move.w	#1, ppu_toggle
 	rts
@@ -342,8 +383,11 @@ rt_write_2006:
 | Runs of nametable writes (the game clears and fills whole screens this
 | way) take the fast path: the cache says where the byte goes.
 rt_write_2007:
+	.ifdef	LOCKSTEP
+	addq.w	#1, 0xFF1FF2
+	.endif
 	subq.w	#1, ppu_wleft
-	bmi	9f
+	jbmi	9f
 	move.l	a0, -(sp)
 	movea.l	ppu_wptr, a0
 	move.b	d3, (a0)
@@ -351,13 +395,16 @@ rt_write_2007:
 	move.l	a0, ppu_wptr
 	movea.l	(sp)+, a0
 	rts
-9:	bsr	ppu_sync		| v up to date, the cache empty
+9:	.ifdef	LOCKSTEP
+	addq.w	#1, 0xFF1FF0
+	.endif
+	bsr	ppu_sync		| v up to date, the cache empty
 	movem.l	d4-d5/a0, -(sp)
 	move.w	ppu_addr, d4
 	cmpi.w	#0x2000, d4
-	bcs.s	8f
+	jbcs	8f
 	cmpi.w	#0x3F00, d4
-	bcc.s	8f
+	jbcc	8f
 	bsr	ppu_vram_ptr		| a nametable: fill the cache
 	move.l	a0, ppu_wptr
 	move.l	a0, ppu_wbase
@@ -365,12 +412,12 @@ rt_write_2007:
 	ori.w	#0x03FF, d5
 	addq.w	#1, d5
 	cmpi.w	#0x3F00, d5
-	bls.s	1f
+	jbls	1f
 	move.w	#0x3F00, d5
 1:	sub.w	d4, d5			| bytes left in it
 	moveq	#1, d4
 	btst	#2, ppu_ctrl+1
-	beq.s	2f
+	jbeq	2f
 	moveq	#32, d4
 	addi.w	#31, d5
 	lsr.w	#5, d5
@@ -400,7 +447,7 @@ ppu_increment:
 	move.w	d4, -(sp)
 	moveq	#1, d4
 	btst	#2, ppu_ctrl+1
-	beq.s	1f
+	jbeq	1f
 	moveq	#32, d4
 1:	add.w	d4, ppu_addr
 	andi.w	#0x3FFF, ppu_addr
@@ -413,14 +460,14 @@ ppu_vram_ptr:
 	movem.l	d4-d5, -(sp)
 	move.w	ppu_addr, d4
 	cmpi.w	#0x2000, d4
-	bcs.s	3f
+	jbcs	3f
 	cmpi.w	#0x3F00, d4
-	bcc.s	4f
+	jbcc	4f
 	andi.w	#0x0FFF, d4		| $2000-$2FFF (and $3000-$3EFF)
 	tst.w	mmc3_mirror
-	bne.s	1f
+	jbne	1f
 	andi.w	#0x07FF, d4		| vertical: $2000=$2800, $2400=$2C00
-	bra.s	2f
+	jbra	2f
 1:	move.w	d4, d5			| horizontal: $2000=$2400, $2800=$2C00
 	andi.w	#0x03FF, d4
 	andi.w	#0x0800, d5
@@ -437,7 +484,7 @@ ppu_vram_ptr:
 	move.w	d4, d5
 	andi.w	#0x13, d5
 	cmpi.w	#0x10, d5
-	bne.s	5f
+	jbne	5f
 	andi.w	#0x0F, d4
 5:	lea	nes_pal, a0
 	adda.w	d4, a0
@@ -474,7 +521,7 @@ rt_write_mmc3_8001:
 	lea	mmc3_regs, a0
 	move.b	d3, (a0,d4.w)
 	cmpi.w	#6, d4
-	bcs.s	2f			| CHR banks: kept for drawing
+	jbcs	2f			| CHR banks: kept for drawing
 	moveq	#0, d3			| PRG: R6 at $C000, R7 at $A000 (mode 1)
 	move.b	(a0,d4.w), d3
 	andi.w	#63, d3
@@ -482,12 +529,12 @@ rt_write_mmc3_8001:
 	addi.l	#prg00, d3
 	lea	rt_win_C000, a0
 	cmpi.w	#6, d4
-	beq.s	1f
+	jbeq	1f
 	lea	rt_win_A000, a0
 1:	move.l	d3, (a0)
 	move.w	#2, d3			| window 2 ($C000) or 1 ($A000)
 	cmpi.w	#6, d4
-	beq.s	3f
+	jbeq	3f
 	moveq	#1, d3
 3:	bsr	rt_window_pages
 2:	movem.l	(sp)+, d4/a0
@@ -526,14 +573,42 @@ rt_write_mmc3_E001:
 rt_hint:
 	addq.w	#1, rt_hint_count
 	tst.w	mmc3_irq_on
-	beq.s	1f
+	jbeq	1f
 	tst.b	rt_irq_disabled
-	bne.s	1f
+	jbne	1f
 	movem.l	d0-d7/a0-a6, -(sp)
+	.ifdef	LOCKSTEP
+	cmpi.l	#rt_text_end, 66(sp)
+	jbcs	7f
+	move.l	4(sp), d0
+	or.l	8(sp), d0
+	andi.l	#0xFFFFFF00, d0
+	jbeq	7f
+	move.w	#6, rt_stack_check
+	bra	rt_crash
+7:
+	.endif
 	move.w	rt_irq_disabled, -(sp)	| RTI gives the interrupted code its I flag back
 	move.b	#1, rt_irq_disabled	| (the 6502 sets I as it takes the IRQ)
+	jbsr	rt_clean_regs
 	addq.w	#1, rt_irq_count
+	.ifdef	LOCKSTEP
+	move.l	#0x49525131, -(sp)
+	move.l	a4, -(sp)
 	jsr	NES_IRQ
+	move.l	(sp)+, d0
+	cmpi.l	#0x49525131, (sp)+
+	jbeq	5f
+	move.w	#3, rt_stack_check
+	bra	rt_crash
+5:	cmpa.l	d0, a4
+	jbeq	6f
+	move.w	#4, rt_stack_check
+	bra	rt_crash
+6:
+	.else
+	jsr	NES_IRQ
+	.endif
 	move.w	(sp)+, rt_irq_disabled
 	movem.l	(sp)+, d0-d7/a0-a6
 1:	rts
@@ -555,28 +630,28 @@ rt_read_pad:
 	not.b	d1
 	moveq	#0, d2
 	btst	#4, d0			| B -> NES A
-	beq.s	1f
+	jbeq	1f
 	bset	#7, d2
 1:	btst	#4, d1			| A -> NES B
-	beq.s	2f
+	jbeq	2f
 	bset	#6, d2
 2:	btst	#5, d0			| C -> Select
-	beq.s	3f
+	jbeq	3f
 	bset	#5, d2
 3:	btst	#5, d1			| Start
-	beq.s	4f
+	jbeq	4f
 	bset	#4, d2
 4:	btst	#0, d0			| Up
-	beq.s	5f
+	jbeq	5f
 	bset	#3, d2
 5:	btst	#1, d0			| Down
-	beq.s	6f
+	jbeq	6f
 	bset	#2, d2
 6:	btst	#2, d0			| Left
-	beq.s	7f
+	jbeq	7f
 	bset	#1, d2
 7:	btst	#3, d0			| Right
-	beq.s	8f
+	jbeq	8f
 	bset	#0, d2
 8:	move.w	d2, pad_now
 	rts
@@ -584,11 +659,11 @@ rt_read_pad:
 	.globl	rt_write_4016, rt_read_indexed, rt_write_indexed
 rt_write_4016:
 	btst	#0, d3
-	beq.s	1f
+	jbeq	1f
 	move.w	#1, pad_strobe
 	rts
 1:	tst.w	pad_strobe
-	beq.s	2f
+	jbeq	2f
 	move.w	pad_now, pad_shift	| strobe falls: latch the buttons
 	clr.w	pad_strobe
 2:	rts
@@ -596,11 +671,11 @@ rt_write_4016:
 | d4.w = address ($4016 or $4017): the next button bit in d3.
 rt_read_indexed:
 	cmpi.w	#0x4016, d4
-	bne.s	2f
+	jbne	2f
 	moveq	#0, d3
 	move.w	pad_shift, d4
 	btst	#7, d4			| buttons go out A first
-	beq.s	1f
+	jbeq	1f
 	moveq	#1, d3
 1:	add.b	d4, d4
 	move.w	d4, pad_shift
@@ -611,9 +686,9 @@ rt_read_indexed:
 | d3 = value, d4.w = address.
 rt_write_indexed:
 	cmpi.w	#0x2007, d4
-	beq	rt_write_2007
+	jbeq	rt_write_2007
 	cmpi.w	#0x2006, d4
-	beq	rt_write_2006
+	jbeq	rt_write_2006
 	rts
 
 | ---------------------------------------------------------------- APU (silent for now)
@@ -642,3 +717,8 @@ rt_write_4013:
 rt_write_4015:
 rt_write_4017:
 	rts
+
+| The end of the runtime's code (translated code follows it).
+	.text
+	.globl	rt_text_end
+rt_text_end:

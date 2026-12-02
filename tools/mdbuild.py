@@ -40,6 +40,8 @@ def main():
     rom_path = args[0] if args else os.path.join(ROOT, 'baserom.nes')
     out = args[1] if len(args) > 1 else os.path.join(ROOT, 'build',
                                                      'smb3mix-md-lockstep.bin' if lockstep else 'smb3mix-md.bin')
+    if os.path.exists(out):                   # never leave an old ROM to be mistaken for this one
+        os.remove(out)
     rom = open(rom_path, 'rb').read()
     if hashlib.sha1(rom).hexdigest() != SHA1:
         sys.exit(f'{rom_path} is not the expected Super Mario Bros. 3 Mix ROM (SHA-1 {SHA1})')
