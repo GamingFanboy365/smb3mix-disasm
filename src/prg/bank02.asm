@@ -2460,7 +2460,7 @@ loc_02_B558:
 	LDA #$00
 	STA $0713
 	STA $0740
-	INC $14
+	INC Level_ExitRequest
 loc_02_B570:
 	RTS
 loc_02_B571:
@@ -3442,7 +3442,7 @@ loc_02_BC7D:
 	JSR FarCall_MapC000
 	LDA #$00
 	STA $0713
-	INC a:$0014
+	INC a:Level_ExitRequest
 	RTS
 loc_02_BCA0:
 	RTS

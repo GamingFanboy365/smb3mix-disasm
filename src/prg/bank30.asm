@@ -260,7 +260,7 @@ loc_30_C1DA:
 	STA Player_XHi
 loc_30_C1E4:
 	RTS
-sub_30_C1E5:
+Player_Update_Sub37:
 	LDA $0559
 	BNE loc_30_C224
 	LDA Temp_0F
@@ -326,9 +326,9 @@ loc_30_C224:
 	STA $E6
 	LDA a:$00E5
 	STA Temp_01
-	LDA #<sub_62_9D97
+	LDA #<Player_Update_Sub51
 	STA FarCall_Target
-	LDA #>sub_62_9D97
+	LDA #>Player_Update_Sub51
 	STA FarCall_Target+1
 	LDA #$00
 	JSR FarCall_MapC000
@@ -439,14 +439,14 @@ sub_30_C31F:
 	STA $0713
 	STA $05DD
 	LDA #$01
-	STA a:$0014
+	STA a:Level_ExitRequest
 	LDA $0786
 	BNE loc_30_C337
 	INC $073A
 loc_30_C337:
 	RTS
-dat_30_C338:
-dat_30_C339 = * + 1
+Player_Update_Data56:
+Player_Update_Data57 = * + 1
 	.word loc_30_C36B
 	.word loc_30_C35F
 	.word loc_30_C36C
@@ -455,13 +455,13 @@ dat_30_C339 = * + 1
 	.word loc_30_C381
 	.word sub_30_C388
 	.word sub_30_C394
-sub_30_C348:
+Player_Update_Sub38:
 	LDA $0538
 	ASL A
 	TAY
-	LDA dat_30_C338,Y
+	LDA Player_Update_Data56,Y
 	STA Temp_00
-	LDA dat_30_C339,Y
+	LDA Player_Update_Data57,Y
 	STA Temp_01
 	LDA #$00
 	STA $0538
@@ -514,7 +514,7 @@ sub_30_C394:
 	ADC #$00
 	STA Player_YHi
 	RTS
-sub_30_C3B3:
+Player_Update_Sub39:
 	LDY #$01
 	LDA Level_Tileset
 	CMP #$03
@@ -532,14 +532,14 @@ loc_30_C3CD:
 	STY $0559
 	RTS
 	.byte $00
-dat_30_C3D2:
+Player_Update_Data58:
 	.byte $16
-dat_30_C3D3:
+Player_Update_Data59:
 	.byte $36
-dat_30_C3D4:
+Player_Update_Data60:
 	.byte $0F, $00, $2A, $36, $0F, $00, $27, $36, $16, $00, $17, $36, $0F, $00, $21, $31
 	.byte $02, $00, $20, $36, $0F, $00, $30, $27, $0F, $00, $16, $36, $0F
-sub_30_C3F1:
+Player_Update_Sub40:
 	LDY #$07
 	LDA $0570
 	BNE loc_30_C40B
@@ -571,17 +571,17 @@ dat_30_C41A:
 	ASL A
 	ASL A
 	TAY
-	LDA dat_30_C3D2,Y
+	LDA Player_Update_Data58,Y
 	STA PPU_Buffer+3,X
 	STA $07C4
-	LDA dat_30_C3D3,Y
+	LDA Player_Update_Data59,Y
 	STA PPU_Buffer+4,X
 	STA $07C5
-	LDA dat_30_C3D4,Y
+	LDA Player_Update_Data60,Y
 	STA PPU_Buffer+5,X
 	STA $07C6
 	RTS
-sub_30_C449:
+Player_Update_Sub41:
 	LDA Player_ScreenY
 	CMP #$B8
 	BCS loc_30_C4A8
@@ -637,32 +637,32 @@ loc_30_C4A5:
 	BPL loc_30_C4A0
 loc_30_C4A8:
 	RTS
-dat_30_C4A9:
+Player_Update_Data61:
 	.byte $10, $16, $13
-dat_30_C4AC:
+Player_Update_Data62:
 	.byte $00, $04, $0B
 loc_30_C4AF:
 	LDA Random_Bytes+1,Y
 	ORA #$10
 	STA $04A6,Y
 	LDA Player_Y
-	ADC dat_30_C4A9,Y
+	ADC Player_Update_Data61,Y
 	STA $04AC,Y
 	LDA Player_YHi
 	ADC #$00
 	STA $04A9,Y
 	LDA Player_X
-	ADC dat_30_C4AC,Y
+	ADC Player_Update_Data62,Y
 	STA $04B2,Y
 	LDA Player_XHi
 	ADC #$00
 	STA $04AF,Y
 	JMP loc_30_C4A5
-dat_30_C4D8:
+Player_Update_Data63:
 	.byte $10
-dat_30_C4D9:
+Player_Update_Data64:
 	.byte $00, $00, $00, $00, $20, $00, $F0
-sub_30_C4E0:
+Player_Update_Sub42:
 	LDA Gravity_Inverted
 	BEQ loc_30_C4EE
 	TXA
@@ -708,7 +708,7 @@ loc_30_C52A:
 	TAX
 	LDA Player_X
 	CLC
-	ADC dat_30_C4D8,X
+	ADC Player_Update_Data63,X
 	CPX #$04
 	BPL loc_30_C53C
 	AND #$F0
@@ -732,7 +732,7 @@ loc_30_C553:
 	BEQ loc_30_C561
 loc_30_C55D:
 	CLC
-	ADC dat_30_C4D9,X
+	ADC Player_Update_Data64,X
 loc_30_C561:
 	AND #$F0
 	CPX #$04
@@ -742,9 +742,9 @@ loc_30_C561:
 loc_30_C56A:
 	STA Slope_Ptr+1
 	RTS
-dat_30_C56D:
+Player_Update_Data65:
 	.byte $18, $70, $D8, $80
-sub_30_C571:
+Player_Update_Sub43:
 	LDA #$00
 	STA $0557
 	LDA #$28
@@ -752,12 +752,12 @@ sub_30_C571:
 	LDX Player_Current
 	LDA Player_SavedPower,X
 	STA Player_Power
-	JSR sub_30_C3F1
+	JSR Player_Update_Sub40
 	LDA #$40
 	STA $EF
 	LDY $03D7
 	BMI loc_30_C5A5
-	LDA dat_30_C56D,Y
+	LDA Player_Update_Data65,Y
 	STA Player_X
 	LDA $0538
 	CMP #$04
@@ -770,7 +770,7 @@ sub_30_C571:
 loc_30_C5A5:
 	LDA Player_X
 	STA $EB
-	JSR sub_30_C348
+	JSR Player_Update_Sub38
 	LDA $03DA
 	CMP #$08
 	BNE loc_30_C5BD
@@ -779,18 +779,18 @@ loc_30_C5A5:
 	LDA #$FF
 	STA $0564
 loc_30_C5BD:
-	JSR sub_30_C3B3
-sub_30_C5C0:
+	JSR Player_Update_Sub39
+Player_Update_Sub44:
 	LDA Level_IsVertical
 	BEQ loc_30_C5DF
 	LDY Player_YHi
-	LDA dat_63_FC7F,Y
+	LDA Player_Update_Data74,Y
 	STA $0535
-	LDA dat_63_FC8F,Y
+	LDA Player_Update_Data75,Y
 	STA Camera_Y
 	LDA Player_Y
 	LDY Player_YHi
-	JSR sub_62_9D43
+	JSR Player_Update_Sub50
 	STY Player_YHi
 	STA Player_Y
 	RTS
@@ -804,17 +804,17 @@ loc_30_C5EA:
 	STA $0567
 	STY $0373
 	JMP sub_08_A1F3
-sub_30_C5F3:
-	JSR sub_30_C348
+Player_Update_Sub45:
+	JSR Player_Update_Sub38
 	LDA #$00
 	STA $0555
 	STA $0576
 	STA $05DC
 	STA $055F
 	STA $0557
-	JSR sub_30_C3F1
-	JSR sub_30_C5C0
-	JSR sub_30_C3B3
+	JSR Player_Update_Sub40
+	JSR Player_Update_Sub44
+	JSR Player_Update_Sub39
 	LDA $0548
 	BEQ loc_30_C61F
 	LDA #$00
@@ -829,7 +829,7 @@ loc_30_C61F:
 loc_30_C629:
 	JSR sub_08_A1F3
 	RTS
-sub_30_C62D:
+Objects_Update_Sub15:
 	LDA $056D
 	BEQ loc_30_C660
 	LDX #$04
@@ -857,7 +857,7 @@ loc_30_C63C:
 	STX $056D
 loc_30_C660:
 	RTS
-sub_30_C661:
+Player_Update_Sub46:
 	LDY #$00
 	STY Temp_00
 	LDA $053B
@@ -885,19 +885,19 @@ sub_30_C661:
 loc_30_C696:
 	LDA #$01
 	RTS
-dat_30_C699:
+Player_Update_Data66:
 	.byte $04, $FF
-dat_30_C69B:
+Player_Update_Data67:
 	.byte $00, $FF
 loc_30_C69D:
 	INY
 loc_30_C69E:
 	LDA Player_Y
 	CLC
-	ADC dat_30_C699,Y
+	ADC Player_Update_Data66,Y
 	STA Player_Y
 	LDA Player_YHi
-	ADC dat_30_C69B,Y
+	ADC Player_Update_Data67,Y
 	STA Player_YHi
 	LDA Player_X
 	STA $053A
@@ -906,13 +906,13 @@ loc_30_C69E:
 	ORA Temp_00
 	STA $053B
 	JMP loc_30_C727
-dat_30_C6BE:
+Player_Update_Data68:
 	.byte $4D
-dat_30_C6BF:
+Player_Update_Data69:
 	.byte $4E, $4F, $50
 loc_30_C6C2:
 	LDY #$00
-	JSR sub_08_B391
+	JSR Player_Update_Sub19
 	BCS loc_30_C71F
 	LDA $0602
 	CMP #$4E
@@ -937,22 +937,22 @@ loc_30_C6EB:
 	BPL loc_30_C727
 loc_30_C6EF:
 	LDA $0601
-	CMP dat_30_C6BE,Y
+	CMP Player_Update_Data68,Y
 	BEQ loc_30_C727
 	LDA $0602
-	CMP dat_30_C6BE,Y
+	CMP Player_Update_Data68,Y
 	BEQ loc_30_C727
 	LDA $0603
-	CMP dat_30_C6BE,Y
+	CMP Player_Update_Data68,Y
 	BEQ loc_30_C727
 	LDA $0601
-	CMP dat_30_C6BF,Y
+	CMP Player_Update_Data69,Y
 	BEQ loc_30_C727
 	LDA $0602
-	CMP dat_30_C6BF,Y
+	CMP Player_Update_Data69,Y
 	BEQ loc_30_C727
 	LDA $0603
-	CMP dat_30_C6BF,Y
+	CMP Player_Update_Data69,Y
 	BEQ loc_30_C727
 loc_30_C71F:
 	LDA #$00
@@ -982,7 +982,7 @@ loc_30_C74C:
 	BPL loc_30_C751
 	INY
 loc_30_C751:
-	LDA dat_30_C773,Y
+	LDA Player_Update_Data70,Y
 	STA Temp_01
 	LDA Player_Y
 	SEC
@@ -1000,7 +1000,7 @@ loc_30_C751:
 loc_30_C770:
 	LDA #$00
 	RTS
-dat_30_C773:
+Player_Update_Data70:
 	.byte $00, $FF
 Obj_50_Data4:
 	.byte $E8, $E8, $E8, $F8, $F8, $F8, $F8, $F8, $08, $08, $08, $08, $08, $18, $18, $18
@@ -1105,7 +1105,7 @@ Obj_50_Sub5:
 	LDA #$00
 	STA $0423
 	RTS
-sub_30_C86E:
+Level_UpdateExtras_Sub29:
 	LDA $79D0,X
 	SEC
 	SBC Temp_0C
@@ -1117,7 +1117,7 @@ sub_30_C86E:
 	LSR A
 	ROR Temp_0E
 	RTS
-sub_30_C882:
+Level_UpdateExtras_Sub30:
 	LDA $79D0,X
 	CMP Scroll_X
 	LDA $79C8,X
@@ -1130,15 +1130,15 @@ sub_30_C882:
 	AND #$07
 	TAY
 	CMP #$07
-	BEQ sub_30_C8A1
-	JSR sub_30_C8A1
+	BEQ Level_UpdateExtras_Sub31
+	JSR Level_UpdateExtras_Sub31
 	LDY #$00
-sub_30_C8A1:
+Level_UpdateExtras_Sub31:
 	LDA a:Player_X,Y
 	STA Temp_0C
 	LDA a:Player_XHi,Y
 	STA Temp_0D
-	JSR sub_30_C86E
+	JSR Level_UpdateExtras_Sub29
 	LDA Temp_0E
 	CMP #$10
 	BPL loc_30_C8EF
@@ -1178,7 +1178,7 @@ loc_30_C8F0:
 	STA $79B0,X
 	STA Level_SpawnState,Y
 	RTS
-sub_30_C8FC:
+Level_UpdateExtras_Sub32:
 	LDA $06BC,X
 	BNE loc_30_C94A
 	LDA #$C0
@@ -1212,12 +1212,12 @@ loc_30_C911:
 	LDA #$03
 	STA Objects_SpriteAttr2,X
 	JSR Object_PlayerDistX
-	LDA dat_07_AE7D,Y
+	LDA Level_UpdateExtras_Data27,Y
 	STA Objects_SpriteAttr,X
 	LDX Object_Slot
 loc_30_C94A:
 	RTS
-sub_30_C94B:
+Level_UpdateExtras_Sub33:
 	LDA $054F
 	BNE loc_30_C958
 	LDA #$00
@@ -1346,7 +1346,7 @@ loc_30_CA3A:
 	LDA #$00
 	STA $054E
 	RTS
-dat_30_CA65:
+Level_UpdateExtras_Data46:
 	.byte $01, $02, $04, $08
 loc_30_CA69:
 	LDA $054E
@@ -1354,12 +1354,12 @@ loc_30_CA69:
 	SBC #$03
 	TAY
 	LDA $03FC
-	ORA dat_30_CA65,Y
+	ORA Level_UpdateExtras_Data46,Y
 	STA $03FC
 	LDA #$00
 	STA $054E
 	RTS
-sub_30_CA7F:
+Level_UpdateExtras_Sub34:
 	CPX #$00
 	BMI loc_30_CA99
 	STA Temp_00
@@ -1382,7 +1382,7 @@ loc_30_CA9B:
 loc_30_CA9C:
 	LDX #$04
 	LDA #$48
-	JSR sub_30_CA7F
+	JSR Level_UpdateExtras_Sub34
 	LDA Objects_Var5,X
 	CMP #$FF
 	BEQ loc_30_CACC
@@ -1421,19 +1421,19 @@ loc_30_CAFA:
 	RTS
 loc_30_CAFB:
 	LDX #$04
-	JSR sub_30_CB06
+	JSR Level_UpdateExtras_Sub35
 	LDA #$00
 	STA $054E
 	RTS
-sub_30_CB06:
+Level_UpdateExtras_Sub35:
 	LDA #$ED
-	JSR sub_30_CA7F
+	JSR Level_UpdateExtras_Sub34
 	LDA Objects_Var2,X
 	BNE loc_30_CB11
 	INC Objects_Var2,X
 loc_30_CB11:
 	DEX
-	JMP sub_30_CB06
+	JMP Level_UpdateExtras_Sub35
 loc_30_CB15:
 	INC $054F
 	LDA $054F
@@ -1493,22 +1493,22 @@ loc_30_CB90:
 	STA $054E
 loc_30_CB98:
 	RTS
-dat_30_CB99:
+Level_Pause_Data1:
 	.byte $28
-dat_30_CB9A:
+Level_Pause_Data2:
 	.byte $F1
-dat_30_CB9B:
+Level_Pause_Data3:
 	.byte $03
-dat_30_CB9C:
+Level_Pause_Data4:
 	.byte $60, $28, $F3, $03, $70, $28, $F5, $03, $80, $28, $F7, $03, $90, $28, $F9, $03
 	.byte $A0
-dat_30_CBAD:
+Level_Pause_Data5:
 	.byte $58
-dat_30_CBAE:
+Level_Pause_Data6:
 	.byte $C1
-dat_30_CBAF:
+Level_Pause_Data7:
 	.byte $03
-dat_30_CBB0:
+Level_Pause_Data8:
 	.byte $60, $58, $C3, $03, $68, $58, $C5, $03, $70, $58, $C7, $03, $78, $58, $C9, $03
 	.byte $80, $58, $CB, $03, $88, $68, $CD, $03, $60, $68, $CF, $03, $68, $68, $D1, $03
 	.byte $70, $68, $DD, $03, $78, $68, $D9, $03, $88, $78, $C1, $03, $70, $78, $C3, $03
@@ -1518,15 +1518,15 @@ dat_30_CBB0:
 	.byte $90, $98, $DB, $03, $98, $A8, $E1, $03, $60, $A8, $E3, $03, $68, $A8, $E5, $03
 	.byte $70, $A8, $E7, $03, $78, $A8, $E9, $03, $80, $A8, $EB, $03, $88, $A8, $ED, $03
 	.byte $90
-dat_30_CC31:
+Level_Pause_Data9:
 	.byte $01, $FF
-dat_30_CC33:
+Level_Pause_Data10:
 	.byte $50, $68, $88, $A8
-sub_30_CC37:
+Level_Pause:
 	LDA Debug_Unlocked
 	CMP #$80
 	BNE loc_30_CC41
-	JSR sub_30_CD72
+	JSR Level_Pause_Sub1
 loc_30_CC41:
 	LDA #$FB
 	LDY Level_Tileset
@@ -1548,15 +1548,15 @@ loc_30_CC4A:
 	STA Temp_0E
 	LDY #$80
 loc_30_CC69:
-	LDA dat_30_CBAD,Y
+	LDA Level_Pause_Data5,Y
 	CLC
 	ADC Temp_0E
 	STA Sprite_RAM,Y
-	LDA dat_30_CBAE,Y
+	LDA Level_Pause_Data6,Y
 	STA Sprite_RAM+1,Y
-	LDA dat_30_CBAF,Y
+	LDA Level_Pause_Data7,Y
 	STA Sprite_RAM+2,Y
-	LDA dat_30_CBB0,Y
+	LDA Level_Pause_Data8,Y
 	STA Sprite_RAM+3,Y
 	DEY
 	DEY
@@ -1568,7 +1568,7 @@ loc_30_CC69:
 	BEQ loc_30_CCBA
 	LDY #$10
 loc_30_CC93:
-	LDX dat_30_CB99,Y
+	LDX Level_Pause_Data1,Y
 	LDA Frame_Counter
 	AND #$20
 	BNE loc_30_CC9E
@@ -1576,11 +1576,11 @@ loc_30_CC93:
 loc_30_CC9E:
 	TXA
 	STA Sprite_RAM+104,Y
-	LDA dat_30_CB9A,Y
+	LDA Level_Pause_Data2,Y
 	STA Sprite_RAM+105,Y
-	LDA dat_30_CB9B,Y
+	LDA Level_Pause_Data3,Y
 	STA Sprite_RAM+106,Y
-	LDA dat_30_CB9C,Y
+	LDA Level_Pause_Data4,Y
 	STA Sprite_RAM+107,Y
 	DEY
 	DEY
@@ -1590,7 +1590,7 @@ loc_30_CC9E:
 loc_30_CCBA:
 	LDY #$F8
 	LDX $03FD
-	LDA dat_30_CC33,X
+	LDA Level_Pause_Data10,X
 	CLC
 	ADC Temp_0E
 	STA Sprite_RAM,Y
@@ -1609,7 +1609,7 @@ loc_30_CCBA:
 	TAY
 	LDA $03FD
 	CLC
-	ADC dat_30_CC31,Y
+	ADC Level_Pause_Data9,Y
 	BPL loc_30_CCEF
 	LDA Temp_0D
 	SEC
@@ -1634,7 +1634,7 @@ loc_30_CCF8:
 	STA CHRBank_Regs+5
 loc_30_CD12:
 	LDA #$02
-	STA $04F7
+	STA Sound_Pause
 	LDA #$00
 	STA $0376
 	LDA $03FD
@@ -1654,7 +1654,7 @@ loc_30_CD34:
 	LDA Pad_PressedNow
 	AND #$20
 	BEQ loc_30_CD49
-	INC $14
+	INC Level_ExitRequest
 	INC $0713
 	INC $0785
 loc_30_CD49:
@@ -1681,7 +1681,7 @@ loc_30_CD6C:
 	LDA #$80
 	STA Sound_RequestSFX6
 	RTS
-sub_30_CD72:
+Level_Pause_Sub1:
 	LDA Pad_HeldNow
 	AND #$88
 	CMP #$88
@@ -1697,12 +1697,12 @@ loc_30_CD87:
 	LDA #$00
 	STA $0713
 	STA $0376
-	INC $14
+	INC Level_ExitRequest
 loc_30_CD91:
 	RTS
-dat_30_CD92:
+Player_Update_Data71:
 	.byte $00, $30, $D0
-sub_30_CD95:
+Player_Update_Sub47:
 	INC $04BF
 	LDA Pad_HeldNow
 	AND #$08
@@ -1718,14 +1718,14 @@ loc_30_CDAD:
 	LDA Pad_HeldNow
 	AND #$03
 	TAY
-	LDA dat_30_CD92,Y
+	LDA Player_Update_Data71,Y
 	STA Player_XVel
 	LDA Pad_HeldNow
 	LSR A
 	LSR A
 	AND #$03
 	TAY
-	LDA dat_30_CD92,Y
+	LDA Player_Update_Data71,Y
 	STA Player_YVel
 	RTS
 sub_30_CDC4:
@@ -1742,7 +1742,7 @@ loc_30_CDD1:
 	LDA #$00
 	STA $04B5,Y
 	RTS
-sub_30_CDD7:
+Player_Update_Sub48:
 	JSR sub_30_CDC4
 	LDA #$04
 	STA Sound_RequestSFX3

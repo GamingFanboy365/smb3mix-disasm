@@ -297,11 +297,11 @@ dat_11_A36A:
 	.word loc_11_AC75
 	.word loc_11_ACAC
 loc_11_A380:
-	LDA #<sub_30_CC37
+	LDA #<Level_Pause
 	STA FarCall_Target
-	LDA #>sub_30_CC37
+	LDA #>Level_Pause
 	STA FarCall_Target+1
-	LDA #.bank(sub_30_CC37)
+	LDA #.bank(Level_Pause)
 	JSR FarCall_MapC000
 	RTS
 sub_11_A38E:

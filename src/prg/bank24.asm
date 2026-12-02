@@ -176,7 +176,7 @@ loc_24_A261:
 loc_24_A26B:
 	LDA #$00
 	STA $0713
-	INC a:$0014
+	INC a:Level_ExitRequest
 loc_24_A273:
 	RTS
 Objects_UpdateAll_Data6:

@@ -3864,7 +3864,7 @@ sub_03_BECB:
 	JSR FarCall_MapC000
 	LDA #$00
 	STA $0713
-	INC a:$0014
+	INC a:Level_ExitRequest
 	RTS
 Obj_48_Init:
 	LDY #$04

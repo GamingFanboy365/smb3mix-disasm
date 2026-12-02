@@ -913,7 +913,7 @@ sub_26_A8B4:
 	LDA Level_NextObjects+1
 	STA Level_ObjectsPtr+1
 	STA $7CF0
-	LDA $06D7
+	LDA Level_NextTileset
 	STA Level_Tileset
 	LDA $03C8
 	EOR #$01

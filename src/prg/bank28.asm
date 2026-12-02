@@ -7,7 +7,7 @@
 Sound_Update:
 	LDA #$FF
 	STA JOY2
-	LDA $04F7
+	LDA Sound_Pause
 	BNE loc_28_A012
 	LDA $04ED
 	BNE loc_28_A04D
@@ -73,7 +73,7 @@ loc_28_A083:
 	STA Sound_RequestSFX3
 	STA Sound_RequestSFX6
 MusicB_SegmentPtrs = * + 2
-	STA $04F7
+	STA Sound_Pause
 	RTS
 	.word MusicSegB_001
 	.word MusicSegB_002

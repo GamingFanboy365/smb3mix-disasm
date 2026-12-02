@@ -2272,7 +2272,7 @@ sub_42_B13E:
 	JSR FarCall_MapC000
 	LDA #$00
 	STA $0713
-	INC a:$0014
+	INC a:Level_ExitRequest
 	RTS
 sub_42_B154:
 	LDX #$04
@@ -3753,7 +3753,7 @@ loc_42_BCA4:
 	LDA #$00
 	STA $0713
 	LDA #$01
-	STA a:$0014
+	STA a:Level_ExitRequest
 	RTS
 loc_42_BCCE:
 	LDA #$00

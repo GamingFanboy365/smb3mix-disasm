@@ -5,7 +5,7 @@
 
 	.byte $01, $00, $07, $00, $00, $01, $01, $00, $00, $00, $00, $00, $00, $01, $00, $07
 	.byte $00, $00, $01, $00, $00, $00, $07, $03, $00
-sub_43_A019:
+ExtraObj_UpdateAll:
 	LDA #$00
 	STA $0693
 	LDX #$07
@@ -1957,7 +1957,7 @@ loc_43_AF0F:
 	LDA $058D,X
 	BNE loc_43_AF74
 	INC $058D,X
-	LDA $06D7
+	LDA Level_NextTileset
 	STA $06E1
 	LDA Level_NextLayout
 	STA $06DD
@@ -1977,7 +1977,7 @@ loc_43_AF0F:
 	SBC #$05
 	TAY
 	LDA ExtraObj_Update_Data38,Y
-	STA $06D7
+	STA Level_NextTileset
 	LDA ExtraObj_Update_Data39,Y
 	STA Level_NextLayout
 	LDA ExtraObj_Update_Data40,Y
@@ -1990,7 +1990,7 @@ loc_43_AF74:
 	RTS
 loc_43_AF75:
 	LDA Level_Tileset
-	STA $06D7
+	STA Level_NextTileset
 	LDA $7CED
 	STA Level_NextLayout
 	LDA $7CEE
@@ -2005,7 +2005,7 @@ loc_43_AF94:
 	BEQ loc_43_AF74
 	DEC $058D,X
 	LDA $06E1
-	STA $06D7
+	STA Level_NextTileset
 	LDA $06DD
 	STA Level_NextLayout
 	LDA $06DE

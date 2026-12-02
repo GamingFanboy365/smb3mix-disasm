@@ -126,7 +126,7 @@ dat_62_8360:
 	.byte $FF, $FF, $FC, $FF
 dat_62_8374:
 	.byte $FF, $E3, $FF, $FF, $FF, $0D, $FF, $0D, $7E, $FF, $FF, $FF, $FF, $FF, $AB
-dat_62_8383:
+Player_Update_Data72:
 	.byte $00, $35, $00, $35, $35, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 dat_62_8392:
 	.byte $66, $66, $66, $66, $66, $F4, $66, $F4, $66, $66, $66, $F4, $66, $66, $66
@@ -602,8 +602,8 @@ loc_62_87CC:
 	JSR sub_62_93FC
 	LDA #$28
 	STA ExtraObj_ID+4
-	STA $0449
-	STA $044A
+	STA ExtraObj_ID+6
+	STA ExtraObj_ID+7
 	LDA #$2A
 	STA ExtraObj_ID+5
 	LDA #$00
@@ -969,7 +969,7 @@ loc_62_8B10:
 	JSR DrawPPUStringNow
 	JSR sub_00_D894
 	JSR sub_26_B448
-	LDA $14
+	LDA Level_ExitRequest
 	BEQ loc_62_8B10
 	LDA #$80
 	STA Music_RequestB
@@ -1135,7 +1135,7 @@ loc_62_8C80:
 loc_62_8C97:
 	JSR sub_00_C85A
 	JSR sub_26_B0F0
-	LDA $14
+	LDA Level_ExitRequest
 	BEQ loc_62_8C80
 	LDA #$28
 	STA PPUCTRL
@@ -1163,7 +1163,7 @@ loc_62_8CB2:
 	INC $7955
 	JSR sub_62_8D53
 	LDA #$00
-	STA a:$0014
+	STA a:Level_ExitRequest
 	JMP loc_62_8904
 loc_62_8CE3:
 	LDA #$00
@@ -1270,7 +1270,7 @@ loc_62_8D9F:
 	AND #$10
 	BEQ loc_62_8DE3
 	LDX #$01
-	STX $04F7
+	STX Sound_Pause
 	LDA #$01
 	STA $0376
 	LDA #$00
@@ -1285,11 +1285,11 @@ loc_62_8DCC:
 	STA $5E
 	JMP loc_62_8D83
 sub_62_8DD6:
-	LDA #<sub_30_CC37
+	LDA #<Level_Pause
 	STA FarCall_Target
-	LDA #>sub_30_CC37
+	LDA #>Level_Pause
 	STA FarCall_Target+1
-	LDA #.bank(sub_30_CC37)
+	LDA #.bank(Level_Pause)
 	JMP FarCall_MapC000
 loc_62_8DE3:
 	LDA $F1
@@ -1308,28 +1308,28 @@ loc_62_8DEF:
 	JSR MapPage_A000
 	JMP loc_26_A83A
 loc_62_8E05:
-	JSR sub_62_9A27
+	JSR Level_ScrollDraw
 	LDA #$00
 	STA Page_C000
 	LDA #$00
 	STA $077A
 	STA $0779
-	LDA #.bank(sub_08_A093)
+	LDA #.bank(Player_Update)
 	STA Page_A000
 	JSR MapPage_Both
-	JSR sub_08_A093
+	JSR Player_Update
 	LDA $F1
 	CMP #$03
 	BEQ loc_62_8E4F
-	LDA #.bank(sub_00_CA18)
+	LDA #.bank(Objects_Update)
 	STA Page_C000
 	JSR MapPage_Both
-	JSR sub_00_CA18
-	LDY #.bank(sub_07_A71F)
+	JSR Objects_Update
+	LDY #.bank(ScorePopup_Update)
 	STY Page_A000
 	JSR MapPage_A000
-	JSR sub_07_A71F
-	JSR sub_07_A2AC
+	JSR ScorePopup_Update
+	JSR Level_UpdateExtras
 	LDA $0576
 	BEQ loc_62_8E4F
 	LDA #.bank(sub_09_B8A6)
@@ -1337,7 +1337,7 @@ loc_62_8E05:
 	JSR MapPage_A000
 	JSR sub_09_B8A6
 loc_62_8E4F:
-	LDA $14
+	LDA Level_ExitRequest
 	BEQ loc_62_8E60
 	LDX Player_Current
 	LDA Player_Power
@@ -1376,7 +1376,7 @@ loc_62_8E9E:
 loc_62_8EA3:
 	LDA #$00
 	STA $0377
-	LDA $14
+	LDA Level_ExitRequest
 	BEQ loc_62_8F27
 	LDX Player_Current
 	LDA #$01
@@ -1441,7 +1441,7 @@ loc_62_8F2A:
 	STA IRQ_Mode
 	LDA #$00
 	STA Map_State
-	STA $14
+	STA Level_ExitRequest
 	LDA #$0A
 	STA Page_C000
 	JSR MapPage_C000
@@ -1474,7 +1474,7 @@ loc_62_8F2A:
 loc_62_8F88:
 	JSR DrawPPUStringNow
 	JSR sub_27_A000
-	LDA $14
+	LDA Level_ExitRequest
 	BEQ loc_62_8F88
 	LDY #$06
 	JSR ClearRAMPages
@@ -1775,7 +1775,7 @@ sub_62_922B:
 	LDX Player_Current
 	JMP loc_62_87A7
 sub_62_9239:
-	JSR sub_62_9A27
+	JSR Level_ScrollDraw
 	JMP MapTitleScreenBanks
 sub_62_923F:
 	LDA $05D3
@@ -1860,7 +1860,7 @@ loc_62_92CF:
 loc_62_92E6:
 	JSR Sprites_HideAll
 	JSR sub_09_A12C
-	LDA a:$0014
+	LDA a:Level_ExitRequest
 	BEQ loc_62_92CF
 	LDA #.bank(sub_26_ABF2)
 	STA Page_A000
@@ -1885,7 +1885,7 @@ loc_62_92E6:
 	STA PPUCTRL_Shadow
 	JSR sub_62_9067
 	LDA #$00
-	STA a:$0014
+	STA a:Level_ExitRequest
 	LDA #$0A
 	STA $0440
 	LDA #$00
@@ -2384,7 +2384,7 @@ loc_62_9727:
 loc_62_972C:
 	LDA (Level_LayoutPtr),Y
 	AND #$0F
-	STA $06D7
+	STA Level_NextTileset
 	INY
 	LDA (Level_LayoutPtr),Y
 	AND #$E0
@@ -2549,7 +2549,7 @@ loc_62_9845:
 	DEY
 	BNE loc_62_9845
 	RTS
-dat_62_984D:
+Player_Update_Data73:
 	.byte $80, $40, $20, $10, $08, $04, $02, $01
 sub_62_9855:
 	TYA
@@ -2591,7 +2591,7 @@ loc_62_9887:
 	TAX
 	LDY Temp_0C
 	LDA $7C63,Y
-	ORA dat_62_984D,X
+	ORA Player_Update_Data73,X
 	STA $7C63,Y
 	PLA
 	STA Temp_0C
@@ -2794,7 +2794,8 @@ loc_62_9A1A:
 	STA Scroll_Y
 	STA $5C
 	RTS
-sub_62_9A27:
+; When the scroll has moved on 8 pixels: queues the next column (or row, in a vertical level) of tiles.
+Level_ScrollDraw:
 	LDA Level_IsVertical
 	BNE loc_62_9A66
 	LDX $5B
@@ -3202,7 +3203,7 @@ sub_62_9CD8:
 	ASL A
 	ROL $03B3,X
 	RTS
-sub_62_9CF0:
+Player_Update_Sub49:
 	LDA Temp_0C
 	PHA
 	TAY
@@ -3247,7 +3248,7 @@ loc_62_9D3E:
 	INY
 loc_62_9D42:
 	RTS
-sub_62_9D43:
+Player_Update_Sub50:
 	CPY #$00
 	BMI loc_62_9D4E
 	SEC
@@ -3297,7 +3298,7 @@ loc_62_9D8D:
 	LDY Temp_0B
 	LDA (TileMem_Ptr),Y
 	STA Temp_01
-sub_62_9D97:
+Player_Update_Sub51:
 	LDA Temp_01
 loc_62_9D99:
 	AND #$C0
@@ -3619,14 +3620,14 @@ sub_62_9FD5:
 	PHA
 	LDA Page_A000
 	PHA
-	LDA #.bank(sub_00_CA18)
+	LDA #.bank(Objects_Update)
 	STA Page_C000
 	JSR MapPage_Both
-	JSR sub_00_CA18
-	LDA #.bank(sub_43_A019)
+	JSR Objects_Update
+	LDA #.bank(ExtraObj_UpdateAll)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_43_A019
+	JSR ExtraObj_UpdateAll
 	PLA
 	STA Page_A000
 	PLA

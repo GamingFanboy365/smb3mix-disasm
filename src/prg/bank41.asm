@@ -3819,19 +3819,19 @@ Obj_F4_Init:
 	JMP Object_Delete
 loc_41_BDF7:
 	RTS
-dat_41_BDF8:
+Warp_Destinations:
 	.byte $04
-dat_41_BDF9:
+Warp_SetDestination_Data1:
 	.byte $0F
-dat_41_BDFA:
+Warp_SetDestination_Data2:
 	.byte $B5
-dat_41_BDFB:
+Warp_SetDestination_Data3:
 	.byte $B9
-dat_41_BDFC:
+Warp_SetDestination_Data4:
 	.byte $C7
-dat_41_BDFD:
+Warp_SetDestination_Data5:
 	.byte $20
-dat_41_BDFE:
+Warp_SetDestination_Data6:
 	.byte $84, $00, $02, $F3, $AE, $D6, $C7, $60, $88, $00, $05, $57, $AD, $81, $CD, $60
 	.byte $20, $00, $02, $81, $B8, $3F, $CF, $60, $80, $00, $09, $69, $B2, $F2, $D1, $50
 	.byte $80, $00, $03, $22, $B6, $30, $D7, $50, $10, $00, $02, $FE, $BD, $60, $D9, $50
@@ -3852,25 +3852,26 @@ Obj_F4_Main:
 	LSR A
 	ORA Temp_00
 	TAY
-	JSR sub_41_BE61
+	JSR Warp_SetDestination
 	RTS
-sub_41_BE61:
-	LDA dat_41_BDF8,Y
-	STA $06D7
-	LDA dat_41_BDF9,Y
+; Y = record: the next area (tileset, layout, objects) and two per-screen values from the table at $BDF8.
+Warp_SetDestination:
+	LDA Warp_Destinations,Y
+	STA Level_NextTileset
+	LDA Warp_SetDestination_Data1,Y
 	STA Level_NextLayout
-	LDA dat_41_BDFA,Y
+	LDA Warp_SetDestination_Data2,Y
 	STA Level_NextLayout+1
-	LDA dat_41_BDFB,Y
+	LDA Warp_SetDestination_Data3,Y
 	STA Level_NextObjects
-	LDA dat_41_BDFC,Y
+	LDA Warp_SetDestination_Data4,Y
 	STA Level_NextObjects+1
 	TXA
 	PHA
 	LDX Scroll_XHi
-	LDA dat_41_BDFD,Y
+	LDA Warp_SetDestination_Data5,Y
 	STA $03DC,X
-	LDA dat_41_BDFE,Y
+	LDA Warp_SetDestination_Data6,Y
 	STA $03EC,X
 	PLA
 	TAX
@@ -3891,7 +3892,7 @@ sub_41_BE92:
 	BNE loc_41_BEB3
 	LDY #$48
 loc_41_BEB3:
-	JSR sub_41_BE61
+	JSR Warp_SetDestination
 loc_41_BEB6:
 	RTS
 Obj_F5_Init:

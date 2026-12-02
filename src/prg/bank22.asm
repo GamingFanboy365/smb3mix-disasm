@@ -605,7 +605,7 @@ loc_22_C87E:
 	LDA #$09
 	STA $0440
 	LDA #$01
-	STA $14
+	STA Level_ExitRequest
 loc_22_C887:
 	LDA $0440
 	JSR JumpTable_Dispatch
@@ -674,7 +674,7 @@ loc_22_C904:
 	BNE loc_22_C910
 	INC $0440
 	LDA #$01
-	STA $14
+	STA Level_ExitRequest
 loc_22_C910:
 	RTS
 loc_22_C911:
@@ -1200,7 +1200,7 @@ loc_22_CF0B:
 	CMP #$09
 	BNE loc_22_CF1E
 	LDA #$01
-	STA $14
+	STA Level_ExitRequest
 loc_22_CF1E:
 	RTS
 dat_22_CF1F:
@@ -1650,7 +1650,7 @@ loc_22_D316:
 	LDA #$01
 	STA $0403
 	LDA #$01
-	STA $14
+	STA Level_ExitRequest
 	LDA #$80
 	STA NMI_Mode
 	LDA #$00
@@ -2182,7 +2182,7 @@ loc_22_D9A7:
 	INC $042B
 	BEQ loc_22_D9C2
 loc_22_D9C0:
-	INC $14
+	INC Level_ExitRequest
 loc_22_D9C2:
 	RTS
 sub_22_D9C3:

@@ -3,15 +3,15 @@
 
 .segment "PRG07"
 
-dat_07_A000:
+Level_UpdateExtras_Data1:
 	.byte $A8, $A8, $A8, $A8, $A8, $A8, $A9, $00, $A9
-dat_07_A009:
+Level_UpdateExtras_Data2:
 	.byte $00, $00, $03, $03, $01, $01, $00, $00, $00
-dat_07_A012:
+Level_UpdateExtras_Data3:
 	.byte $00, $F0, $00, $F0, $00, $F0, $00, $00, $F0
-dat_07_A01B:
+Level_UpdateExtras_Data4:
 	.byte $20, $00
-sub_07_A01D:
+Level_UpdateExtras_Sub1:
 	LDA $F1
 	BNE loc_07_A08C
 	LDA Level_IsVertical
@@ -21,7 +21,7 @@ loc_07_A029:
 	LDY Gravity_Inverted
 	LDA Player_Y
 	CLC
-	ADC dat_07_A01B,Y
+	ADC Level_UpdateExtras_Data4,Y
 	STA Temp_04
 	LDA Player_YHi
 	BMI loc_07_A08C
@@ -220,9 +220,9 @@ loc_07_A193:
 	BMI loc_07_A205
 	LDA #$02
 	STA Objects_State,X
-	LDA dat_07_A000,Y
+	LDA Level_UpdateExtras_Data1,Y
 	STA Objects_ID,X
-	LDA dat_07_A009,Y
+	LDA Level_UpdateExtras_Data2,Y
 	STA Objects_Var2,X
 	LDA #$FF
 	STA Objects_Var1,X
@@ -236,7 +236,7 @@ loc_07_A193:
 	LDA Player_YHi
 	ADC #$00
 	STA Objects_YHi,X
-	LDA dat_07_A012,Y
+	LDA Level_UpdateExtras_Data3,Y
 	STA Temp_00
 	LDA Player_X
 	CLC
@@ -271,7 +271,7 @@ loc_07_A1E4:
 	ASL A
 	ASL A
 	CLC
-	ADC dat_07_A012,Y
+	ADC Level_UpdateExtras_Data3,Y
 	STA Objects_X,X
 	LDA #$00
 	STA Objects_XHi,X
@@ -281,9 +281,9 @@ loc_07_A206:
 	LDA #$01
 	STA $056E
 	JMP Player_Die
-dat_07_A20E:
+Level_UpdateExtras_Data5:
 	.byte $26, $2A, $22, $36
-sub_07_A212:
+Level_UpdateExtras_Sub2:
 	LDX PPU_BufferLen
 	LDA $7C28
 	BEQ loc_07_A26D
@@ -303,7 +303,7 @@ loc_07_A22B:
 	STA PPU_Buffer+1,X
 	LDA #$08
 	STA PPU_Buffer+2,X
-	LDA dat_07_A20E,Y
+	LDA Level_UpdateExtras_Data5,Y
 	STA PPU_Buffer+4,X
 	STA PPU_Buffer+5,X
 	STA PPU_Buffer+6,X
@@ -327,7 +327,7 @@ loc_07_A26D:
 loc_07_A26E:
 	LDA $7C28
 	BEQ loc_07_A278
-	LDA dat_07_A20E,Y
+	LDA Level_UpdateExtras_Data5,Y
 	BNE loc_07_A27B
 loc_07_A278:
 	LDA $07C3
@@ -352,27 +352,28 @@ loc_07_A27B:
 	ADC #$07
 	STA PPU_BufferLen
 	RTS
-sub_07_A2AC:
-	JSR sub_07_A212
-	JSR sub_07_AF31
-	JSR sub_07_A01D
-	JSR sub_07_A864
-	JSR sub_07_A406
-	JSR sub_07_A4F9
-	JSR sub_07_A60A
-	JSR sub_07_AA53
-	LDA #<sub_43_A019
+; Runs bank 7's per-frame updates and the extra objects (bank 43).
+Level_UpdateExtras:
+	JSR Level_UpdateExtras_Sub2
+	JSR Level_UpdateExtras_Sub20
+	JSR Level_UpdateExtras_Sub1
+	JSR Level_UpdateExtras_Sub11
+	JSR Level_UpdateExtras_Sub4
+	JSR Level_UpdateExtras_Sub5
+	JSR Level_UpdateExtras_Sub7
+	JSR Level_UpdateExtras_Sub13
+	LDA #<ExtraObj_UpdateAll
 	STA FarCall_Target
-	LDA #>sub_43_A019
+	LDA #>ExtraObj_UpdateAll
 	STA FarCall_Target+1
-	LDA #.bank(sub_43_A019)
+	LDA #.bank(ExtraObj_UpdateAll)
 	JSR FarCall_MapA000
-	JSR sub_07_AAF3
-	LDA #<sub_27_B9FC
+	JSR Level_UpdateExtras_Sub15
+	LDA #<Level_UpdateExtras_Sub21
 	STA FarCall_Target
-	LDA #>sub_27_B9FC
+	LDA #>Level_UpdateExtras_Sub21
 	STA FarCall_Target+1
-	LDA #.bank(sub_27_B9FC)
+	LDA #.bank(Level_UpdateExtras_Sub21)
 	JSR FarCall_MapA000
 	LDA Player_Power
 	CMP #$06
@@ -392,7 +393,7 @@ loc_07_A2EF:
 	BNE loc_07_A30B
 	BIT Pad_PressedNow
 	BVC loc_07_A310
-	JSR sub_07_A362
+	JSR Level_UpdateExtras_Sub3
 loc_07_A30B:
 	LDA #$00
 	STA $053C
@@ -438,7 +439,7 @@ loc_07_A343:
 	STA Sprite_RAM+6,Y
 loc_07_A361:
 	RTS
-sub_07_A362:
+Level_UpdateExtras_Sub3:
 	LDX #$01
 loc_07_A364:
 	LDA $7C0D,X
@@ -476,22 +477,22 @@ loc_07_A393:
 	TAY
 	LDA Player_Y
 	CLC
-	ADC dat_07_A3F2,Y
+	ADC Level_UpdateExtras_Data9,Y
 	STA $7C0F,X
 	LDA Player_YHi
 	ADC #$00
 	STA $05DA,X
 	PLA
 	TAY
-	LDA dat_07_A3EC,Y
+	LDA Level_UpdateExtras_Data6,Y
 	STA $7C13,X
-	LDA dat_07_A3F0,Y
+	LDA Level_UpdateExtras_Data8,Y
 	STA $7C19,X
 	LDA #$00
 	STA $05E1,X
 	LDA #$00
 	STA Temp_00
-	LDA dat_07_A3EE,Y
+	LDA Level_UpdateExtras_Data7,Y
 	LDY $EF
 	BNE loc_07_A3D3
 	JSR Math_Negate
@@ -510,19 +511,19 @@ loc_07_A3DF:
 	ORA Temp_00
 	STA $05E3,X
 	RTS
-dat_07_A3EC:
+Level_UpdateExtras_Data6:
 	.byte $30, $00
-dat_07_A3EE:
+Level_UpdateExtras_Data7:
 	.byte $03, $30
-dat_07_A3F0:
+Level_UpdateExtras_Data8:
 	.byte $00, $08
-dat_07_A3F2:
+Level_UpdateExtras_Data9:
 	.byte $00, $11, $08, $08
-dat_07_A3F6:
+Level_UpdateExtras_Data10:
 	.byte $04, $04, $08, $08, $0D, $0D, $00, $00
-dat_07_A3FE:
+Level_UpdateExtras_Data11:
 	.byte $00, $0B, $00, $0B, $05, $05, $05, $05
-sub_07_A406:
+Level_UpdateExtras_Sub4:
 	LDY $0564
 	INY
 	BNE loc_07_A40F
@@ -585,7 +586,7 @@ loc_07_A45A:
 	AND #$03
 	SEC
 	SBC #$02
-	JSR sub_07_A6AC
+	JSR Level_UpdateExtras_Sub10
 loc_07_A481:
 	RTS
 loc_07_A482:
@@ -644,31 +645,31 @@ loc_07_A4D6:
 	LDX Object_Slot
 	CLC
 	ADC Player_Y
-	ADC dat_07_A3F6,Y
+	ADC Level_UpdateExtras_Data10,Y
 	STA $04AC,X
 	LDA Player_YHi
 	ADC #$00
 	STA $04A9,X
 	LDA Player_X
 	CLC
-	ADC dat_07_A3FE,Y
+	ADC Level_UpdateExtras_Data11,Y
 	STA $04B2,X
 	LDA Player_XHi
 	ADC #$00
 	STA $04AF,X
 	RTS
-sub_07_A4F9:
+Level_UpdateExtras_Sub5:
 	LDX #$03
 loc_07_A4FB:
 	STX Object_Slot
 	LDA $04A6,X
 	BEQ loc_07_A505
-	JSR sub_07_A509
+	JSR Level_UpdateExtras_Sub6
 loc_07_A505:
 	DEX
 	BPL loc_07_A4FB
 	RTS
-sub_07_A509:
+Level_UpdateExtras_Sub6:
 	LDA Objects_Frozen
 	BEQ loc_07_A510
 	JMP loc_07_A52B
@@ -763,9 +764,9 @@ loc_07_A5AF:
 	LDA #$00
 	STA $04A6,X
 	RTS
-dat_07_A5B5:
+Level_UpdateExtras_Data12:
 	.byte $00, $01, $00, $FF
-dat_07_A5B9:
+Level_UpdateExtras_Data13:
 	.byte $10, $14, $0C, $FF, $10, $14, $0C
 loc_07_A5C0:
 	LDA $055B
@@ -773,13 +774,13 @@ loc_07_A5C0:
 	LSR A
 	LSR A
 	TAY
-	LDA dat_07_A5B5,Y
+	LDA Level_UpdateExtras_Data12,Y
 	STA Temp_00
 	LDA Frame_Counter
 	AND #$03
 	ADC Object_Slot
 	TAY
-	LDA dat_07_A5B9,Y
+	LDA Level_UpdateExtras_Data13,Y
 	BMI loc_07_A609
 	TAY
 	LDA Sprite_RAM,Y
@@ -805,7 +806,7 @@ loc_07_A5C0:
 	STA Sprite_RAM+2,Y
 loc_07_A609:
 	RTS
-sub_07_A60A:
+Level_UpdateExtras_Sub7:
 	LDX #$02
 loc_07_A60C:
 	STX Object_Slot
@@ -823,22 +824,22 @@ loc_07_A622:
 	LDA $040E,X
 	CMP #$30
 	BCC loc_07_A62E
-	JSR sub_07_A63B
+	JSR Level_UpdateExtras_Sub8
 	BEQ loc_07_A631
 loc_07_A62E:
-	JSR sub_07_A641
+	JSR Level_UpdateExtras_Sub9
 loc_07_A631:
 	DEX
 	BPL loc_07_A60C
 	RTS
-dat_07_A635:
+Level_UpdateExtras_Data14:
 	.byte $11, $13, $15, $47, $47, $47
-sub_07_A63B:
+Level_UpdateExtras_Sub8:
 	LDA #$00
 	STA $040E,X
 loc_07_A640:
 	RTS
-sub_07_A641:
+Level_UpdateExtras_Sub9:
 	JSR Object_FindFreeSlotRandom
 	BEQ loc_07_A640
 	STY Temp_00
@@ -846,7 +847,7 @@ sub_07_A641:
 	SEC
 	SBC Scroll_X
 	CMP #$F0
-	BCS sub_07_A63B
+	BCS Level_UpdateExtras_Sub8
 	STA Sprite_RAM+3,Y
 	ADC #$08
 	STA Sprite_RAM+7,Y
@@ -858,7 +859,7 @@ sub_07_A641:
 loc_07_A666:
 	LDY Temp_00
 	CMP #$AE
-	BCS sub_07_A63B
+	BCS Level_UpdateExtras_Sub8
 	STA Sprite_RAM,Y
 	STA Sprite_RAM+4,Y
 	LDA #$01
@@ -871,7 +872,7 @@ loc_07_A666:
 	LSR A
 	TAX
 	STX Temp_00
-	LDA dat_07_A635,X
+	LDA Level_UpdateExtras_Data14,X
 	STA Sprite_RAM+1,Y
 	STA Sprite_RAM+5,Y
 	LDX Object_Slot
@@ -891,7 +892,7 @@ loc_07_A6A1:
 	LSR A
 	LSR A
 	AND #$03
-sub_07_A6AC:
+Level_UpdateExtras_Sub10:
 	STA Temp_00
 	LDA Sprite_RAM+3,Y
 	SEC
@@ -916,15 +917,15 @@ sub_07_A6AC:
 loc_07_A6DD:
 	RTS
 	.byte $FF, $FF, $FF, $FF, $5B, $63, $6B, $6D, $5B, $63, $6B, $6D
-dat_07_A6EA:
+ScorePopup_Update_Data1:
 	.byte $61, $5B, $63, $6B, $6D, $59, $59, $59, $59, $59, $59, $59, $59
-dat_07_A6F7:
+ScorePopup_Update_Data2:
 	.byte $6F, $08, $08, $08, $08, $04, $04, $04, $04, $08, $08, $08, $08
-dat_07_A704:
+ScorePopup_Update_Data3:
 	.byte $08, $01, $02, $04, $08, $0A, $14, $28, $50, $64, $C8, $90, $20
-dat_07_A711:
+ScorePopup_Update_Data4:
 	.byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $01, $03, $00
-sub_07_A71F:
+ScorePopup_Update:
 	LDA $05D4
 	CMP #$08
 	BCC loc_07_A72B
@@ -946,12 +947,12 @@ loc_07_A72D:
 	AND #$7F
 loc_07_A746:
 	STA Temp_00
-	JSR sub_07_A74F
+	JSR ScorePopup_Update_Sub1
 loc_07_A74B:
 	DEX
 	BPL loc_07_A72D
 	RTS
-sub_07_A74F:
+ScorePopup_Update_Sub1:
 	LDA $053F
 	ORA $0543
 	ORA $0542
@@ -965,7 +966,7 @@ loc_07_A763:
 	LDA #$00
 	STA ScorePopup_Value,X
 	RTS
-dat_07_A769:
+ScorePopup_Update_Data5:
 	.byte $03, $01, $00, $00
 loc_07_A76D:
 	DEC $0795,X
@@ -974,10 +975,10 @@ loc_07_A76D:
 	LDY Temp_00
 	LDA $0681
 	CLC
-	ADC dat_07_A704,Y
+	ADC ScorePopup_Update_Data3,Y
 	STA $0681
 	LDA $0682
-	ADC dat_07_A711,Y
+	ADC ScorePopup_Update_Data4,Y
 	STA $0682
 	CPY #$0D
 	BNE loc_07_A7A0
@@ -998,7 +999,7 @@ loc_07_A7A2:
 	LSR A
 	TAY
 	LDA Frame_Counter
-	AND dat_07_A769,Y
+	AND ScorePopup_Update_Data5,Y
 	BNE loc_07_A7BB
 	LDA ScorePopup_Y,X
 	CMP #$04
@@ -1066,7 +1067,7 @@ loc_07_A814:
 	STA Sprite_RAM,Y
 	LDA ScorePopup_X,X
 	STA Sprite_RAM+3,Y
-	JSR sub_07_A855
+	JSR ScorePopup_Update_Sub2
 loc_07_A837:
 	LDY Temp_05
 	CPY #$FF
@@ -1076,11 +1077,11 @@ loc_07_A837:
 	LDA ScorePopup_X,X
 	LDX Temp_00
 	CLC
-	ADC dat_07_A6F7,X
+	ADC ScorePopup_Update_Data2,X
 	STA Sprite_RAM+3,Y
-	LDA dat_07_A6EA,X
+	LDA ScorePopup_Update_Data1,X
 	STA Sprite_RAM+1,Y
-sub_07_A855:
+ScorePopup_Update_Sub2:
 	LDA Temp_00
 	CMP #$0D
 	LDA #$01
@@ -1091,20 +1092,20 @@ loc_07_A85E:
 	LDX Object_Slot
 loc_07_A863:
 	RTS
-sub_07_A864:
+Level_UpdateExtras_Sub11:
 	LDX #$01
 loc_07_A866:
 	STX Object_Slot
-	JSR sub_07_A873
+	JSR Level_UpdateExtras_Sub12
 	DEX
 	BPL loc_07_A866
 loc_07_A86E:
 	RTS
-dat_07_A86F:
+Level_UpdateExtras_Data15:
 	.byte $08, $18
-dat_07_A871:
+Level_UpdateExtras_Data16:
 	.byte $08, $10
-sub_07_A873:
+Level_UpdateExtras_Sub12:
 	LDA $041A,X
 	BEQ loc_07_A86E
 	CMP #$02
@@ -1183,7 +1184,7 @@ loc_07_A8F9:
 	EOR Frame_Counter
 	AND #$01
 	TAY
-	LDA dat_07_A86F,Y
+	LDA Level_UpdateExtras_Data15,Y
 	TAY
 	CPY #$08
 	BNE loc_07_A919
@@ -1305,7 +1306,7 @@ loc_07_A9F3:
 	EOR Frame_Counter
 	AND #$01
 	TAY
-	LDA dat_07_A871,Y
+	LDA Level_UpdateExtras_Data16,Y
 	TAY
 	LDA Sprite_RAM,Y
 	CMP #$F8
@@ -1335,30 +1336,30 @@ loc_07_A9F3:
 	LSR A
 	LSR A
 	TAX
-	LDA dat_07_AA47,X
+	LDA Level_UpdateExtras_Data17,X
 	STA Sprite_RAM+1,Y
 	STA Sprite_RAM+5,Y
 	LDX Object_Slot
 loc_07_AA46:
 	RTS
-dat_07_AA47:
+Level_UpdateExtras_Data17:
 	.byte $47, $45, $43, $41
-dat_07_AA4B:
+Level_UpdateExtras_Data18:
 	.byte $49, $4F, $49, $4F
-dat_07_AA4F:
+Level_UpdateExtras_Data19:
 	.byte $03, $43, $03, $03
-sub_07_AA53:
+Level_UpdateExtras_Sub13:
 	LDX #$03
 loc_07_AA55:
 	STX Object_Slot
 	LDA $042F,X
 	BEQ loc_07_AA5F
-	JSR sub_07_AA63
+	JSR Level_UpdateExtras_Sub14
 loc_07_AA5F:
 	DEX
 	BPL loc_07_AA55
 	RTS
-sub_07_AA63:
+Level_UpdateExtras_Sub14:
 	LDA Objects_Frozen
 	BNE loc_07_AA93
 	INC $043F,X
@@ -1400,9 +1401,9 @@ loc_07_AAA5:
 	LSR A
 	AND #$03
 	TAX
-	LDA dat_07_AA4B,X
+	LDA Level_UpdateExtras_Data18,X
 	STA Sprite_RAM+1,Y
-	LDA dat_07_AA4F,X
+	LDA Level_UpdateExtras_Data19,X
 	STA Sprite_RAM+2,Y
 	LDX Object_Slot
 	RTS
@@ -1426,19 +1427,19 @@ loc_07_AAED:
 	LDA #$00
 	STA $042F,X
 	RTS
-sub_07_AAF3:
+Level_UpdateExtras_Sub15:
 	LDA Objects_Frozen
 	ORA $7979
 	BNE loc_07_AB04
 	LDX #$07
 loc_07_AAFC:
 	STX Object_Slot
-	JSR sub_07_AB05
+	JSR Level_UpdateExtras_Sub16
 	DEX
 	BPL loc_07_AAFC
 loc_07_AB04:
 	RTS
-sub_07_AB05:
+Level_UpdateExtras_Sub16:
 	LDA $79B0,X
 	BEQ loc_07_AB04
 	PHA
@@ -1478,11 +1479,11 @@ dat_07_AB1F:
 	.word loc_07_AB4F
 	.word loc_07_AB4F
 loc_07_AB4F:
-	LDA #<sub_30_C882
+	LDA #<Level_UpdateExtras_Sub30
 	STA FarCall_Target
-	LDA #>sub_30_C882
+	LDA #>Level_UpdateExtras_Sub30
 	STA FarCall_Target+1
-	LDA #.bank(sub_30_C882)
+	LDA #.bank(Level_UpdateExtras_Sub30)
 	JMP FarCall_MapC000
 loc_07_AB5C:
 	LDA $79D0,X
@@ -1591,8 +1592,8 @@ loc_07_AC22:
 	LDA $79C8,Y
 	SBC #$00
 	STA Objects_XHi,X
-	JSR sub_07_AC99
-	JSR sub_07_AE48
+	JSR Level_UpdateExtras_Sub17
+	JSR Level_UpdateExtras_Sub19
 	LDA $79C0,X
 	SEC
 	SBC Camera_Y
@@ -1645,12 +1646,12 @@ loc_07_AC8C:
 	LDA $79C8,Y
 	ADC Temp_01
 	STA Objects_XHi,X
-sub_07_AC99:
+Level_UpdateExtras_Sub17:
 	LDA #$03
 	STA Objects_SpriteAttr2,X
 	LDX Object_Slot
-	JMP sub_07_AE48
-dat_07_ACA3:
+	JMP Level_UpdateExtras_Sub19
+Level_UpdateExtras_Data20:
 	.byte $40, $00
 loc_07_ACA5:
 	LDA $06BC,X
@@ -1679,7 +1680,7 @@ loc_07_ACA5:
 loc_07_ACD9:
 	CPY Temp_01
 	BNE loc_07_AD13
-	LDA dat_07_ACA3,Y
+	LDA Level_UpdateExtras_Data20,Y
 	STA Objects_SpriteAttr,X
 	LDY Object_Slot
 	LDA $79C0,Y
@@ -1690,9 +1691,9 @@ loc_07_ACD9:
 	SBC #$00
 	STA Objects_YHi,X
 	LDY #$02
-	LDA dat_07_AD0F,Y
+	LDA Level_UpdateExtras_Data21,Y
 	STA Objects_ID,X
-	LDA dat_07_AD10,Y
+	LDA Level_UpdateExtras_Data22,Y
 	STA Objects_SpriteAttr2,X
 	LDA #$28
 	STA Objects_Var5,X
@@ -1702,25 +1703,25 @@ loc_07_AD0C:
 	LDX Object_Slot
 loc_07_AD0E:
 	RTS
-dat_07_AD0F:
+Level_UpdateExtras_Data21:
 	.byte $6C
-dat_07_AD10:
+Level_UpdateExtras_Data22:
 	.byte $02, $8D, $01
 loc_07_AD13:
 	LDA #$00
 	STA Objects_State,X
 	BEQ loc_07_AD0C
 	.byte $00, $08, $10, $18, $20, $28, $30, $38
-dat_07_AD22:
+Level_UpdateExtras_Data23:
 	.byte $00, $0B, $10, $0B, $00, $F5, $F0, $F5, $F0, $F0, $F5, $0B, $F5, $0B, $F5, $0B
 	.byte $F5, $0B, $10, $10
-dat_07_AD36:
+Level_UpdateExtras_Data24:
 	.byte $F0, $F5, $00, $0B, $10, $0B, $00, $F5, $00, $00, $F5, $F5, $0B, $0B, $F5, $F5
 	.byte $0B, $0B, $00, $00
-dat_07_AD4A:
+Level_UpdateExtras_Data25:
 	.byte $08, $18, $1C, $18, $08, $F8, $F4, $F8, $F4, $F4, $F8, $08, $F8, $08, $00, $00
 	.byte $00, $00, $0C, $0C, $0C, $F4
-dat_07_AD60:
+Level_UpdateExtras_Data26:
 	.byte $F3, $F7, $07, $17, $1B, $17, $07, $F7, $00, $08, $F8, $F8, $08, $08, $00, $00
 	.byte $00, $00, $00, $00, $00, $00
 loc_07_AD76:
@@ -1773,7 +1774,7 @@ loc_07_ADDB:
 	LDA $06B4,X
 	AND #$07
 	STA Temp_00
-	JSR sub_07_ADFB
+	JSR Level_UpdateExtras_Sub18
 	LDA $06B4,X
 	CLC
 	ADC #$04
@@ -1782,8 +1783,8 @@ loc_07_ADF1:
 	STA Temp_00
 	LDA #$36
 	STA CHRBank_Regs+4
-	JMP sub_07_ADFB
-sub_07_ADFB:
+	JMP Level_UpdateExtras_Sub18
+Level_UpdateExtras_Sub18:
 	LDY #$05
 loc_07_ADFD:
 	LDA ExtraObj_ID,Y
@@ -1797,15 +1798,15 @@ loc_07_AE06:
 	LDA $79D0,X
 	CLC
 	LDX Temp_00
-	ADC dat_07_AD4A,X
+	ADC Level_UpdateExtras_Data25,X
 	STA ExtraObj_X,Y
-	LDA dat_07_AD36,X
+	LDA Level_UpdateExtras_Data24,X
 	STA ExtraObj_XVel,Y
-	LDA dat_07_AD22,X
+	LDA Level_UpdateExtras_Data23,X
 	STA ExtraObj_YVel,Y
 	LDA #$00
 	STA Temp_02
-	LDA dat_07_AD60,X
+	LDA Level_UpdateExtras_Data26,X
 	BPL loc_07_AE2E
 	DEC Temp_02
 loc_07_AE2E:
@@ -1818,10 +1819,10 @@ loc_07_AE2E:
 	STA Objects_Var3+5,Y
 	LDA #$00
 	STA ExtraObj_Var1,Y
-	JMP sub_07_AE48
+	JMP Level_UpdateExtras_Sub19
 loc_07_AE47:
 	RTS
-sub_07_AE48:
+Level_UpdateExtras_Sub19:
 	LDA Sound_RequestSFX
 	ORA #$08
 	STA Sound_RequestSFX
@@ -1831,11 +1832,11 @@ sub_07_AE48:
 	LDA $79D0,X
 	CLC
 	LDX Temp_00
-	ADC dat_07_AD4A,X
+	ADC Level_UpdateExtras_Data25,X
 	SEC
 	SBC Scroll_X
 	STA $0420
-	LDA dat_07_AD60,X
+	LDA Level_UpdateExtras_Data26,X
 	LDX Object_Slot
 	CLC
 	ADC $79C0,X
@@ -1845,20 +1846,20 @@ sub_07_AE48:
 	LDA #$1F
 	STA $042C
 	RTS
-dat_07_AE7D:
+Level_UpdateExtras_Data27:
 	.byte $60, $20
 loc_07_AE7F:
-	LDA #<sub_30_C8FC
+	LDA #<Level_UpdateExtras_Sub32
 	STA FarCall_Target
-	LDA #>sub_30_C8FC
+	LDA #>Level_UpdateExtras_Sub32
 	STA FarCall_Target+1
-	LDA #.bank(sub_30_C8FC)
+	LDA #.bank(Level_UpdateExtras_Sub32)
 	JMP FarCall_MapC000
-dat_07_AE8C:
+Level_UpdateExtras_Data28:
 	.byte $18, $E8
-dat_07_AE8E:
+Level_UpdateExtras_Data29:
 	.byte $40, $00
-dat_07_AE90:
+Level_UpdateExtras_Data30:
 	.byte $01, $00
 loc_07_AE92:
 	RTS
@@ -1920,27 +1921,27 @@ loc_07_AEE4:
 	LDA #$20
 	STA Objects_Var3,X
 	JSR Object_PlayerDistX
-	LDA dat_07_AE8C,Y
+	LDA Level_UpdateExtras_Data28,Y
 	STA Objects_XVel,X
-	LDA dat_07_AE8E,Y
+	LDA Level_UpdateExtras_Data29,Y
 	STA Objects_SpriteAttr,X
-	LDA dat_07_AE90,Y
+	LDA Level_UpdateExtras_Data30,Y
 	STA Objects_Var2,X
 	LDX Object_Slot
 	TYA
 	CLC
 	ADC #$14
 	STA Temp_00
-	JSR sub_07_AE48
+	JSR Level_UpdateExtras_Sub19
 	RTS
-sub_07_AF31:
+Level_UpdateExtras_Sub20:
 	LDA $054E
 	BEQ loc_07_AF43
-	LDA #<sub_30_C94B
+	LDA #<Level_UpdateExtras_Sub33
 	STA FarCall_Target
-	LDA #>sub_30_C94B
+	LDA #>Level_UpdateExtras_Sub33
 	STA FarCall_Target+1
-	LDA #.bank(sub_30_C94B)
+	LDA #.bank(Level_UpdateExtras_Sub33)
 	JMP FarCall_MapC000
 loc_07_AF43:
 	RTS

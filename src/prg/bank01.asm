@@ -1562,7 +1562,7 @@ loc_01_ACB3:
 	STA $0713
 	LDA #$01
 	STA $0787
-	STA a:$0014
+	STA a:Level_ExitRequest
 loc_01_ACD2:
 	RTS
 loc_01_ACD3:
@@ -3576,7 +3576,7 @@ loc_01_BC96:
 	JSR FarCall_MapC000
 	LDA #$00
 	STA $0713
-	INC a:$0014
+	INC a:Level_ExitRequest
 	RTS
 Obj_16_Init:
 	LDA #$01

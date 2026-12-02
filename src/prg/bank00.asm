@@ -43,7 +43,7 @@ Slope_Heights:
 	.byte $80, $80, $90, $90, $A0, $A0, $B0, $B0, $C0, $C0, $D0, $D0, $D0, $E0, $E0, $F0
 	.byte $F0, $E0, $E0, $D0, $D0, $D0, $C0, $C0, $B0, $B0, $A0, $A0, $90, $90, $80, $80
 	.byte $70, $60, $60, $50, $50, $50, $40, $40, $30, $30, $20, $20, $10, $10, $00, $00
-dat_00_C1E0:
+Player_Update_Data1:
 	.byte $00, $FD, $03, $00, $00, $FD, $03, $00, $00, $00, $00, $00, $FE, $FE, $02, $02
 	.byte $00, $FE, $FE, $02, $02
 Slope_RowOffset:
@@ -121,7 +121,7 @@ sub_00_C41D:
 	JMP FarCall_MapC000
 loc_00_C42F:
 	RTS
-; Y = a free slot of the six extra objects ($0443...); if none, returns from the caller.
+; Y = a free slot among extra objects 0-5; if none, returns from the caller.
 ExtraObj_FindSlot:
 	LDY #$05
 sub_00_C432:
@@ -978,7 +978,7 @@ loc_00_C9EB:
 	STA $0414,Y
 loc_00_CA17:
 	RTS
-sub_00_CA18:
+Objects_Update:
 	JMP loc_00_CA1E
 	.byte $35, $F0, $0C
 loc_00_CA1E:
@@ -1007,11 +1007,11 @@ loc_00_CA3F:
 	STA $07AE
 	LDA #$FF
 	STA $07A4
-	LDA #.bank(sub_05_BA0A)
+	LDA #.bank(Objects_Update_Sub6)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_05_BA0A
-	JSR sub_05_B6B2
+	JSR Objects_Update_Sub6
+	JSR Objects_Update_Sub1
 	DEC Objects_FlickerCycle
 	BPL Objects_UpdateAll
 	LDA #$07
@@ -3864,7 +3864,7 @@ loc_00_DF55:
 	STA $0532,Y
 loc_00_DF6E:
 	RTS
-sub_00_DF6F:
+Player_Update_Sub1:
 	LDA $05DF
 	STA $05DE
 	JSR sub_00_DFE1

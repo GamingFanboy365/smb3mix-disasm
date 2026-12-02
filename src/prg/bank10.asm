@@ -284,7 +284,7 @@ loc_10_C50D:
 	ADC dat_10_C48F,Y
 	STA Scroll_XHi
 	JSR sub_62_94E2
-	JSR sub_62_9A27
+	JSR Level_ScrollDraw
 	JSR sub_10_D122
 	DEC $0710
 	DEC $0710
@@ -1361,7 +1361,7 @@ loc_10_CDC9:
 	LDA #$00
 	STA $03FD
 	LDA #$01
-	STA $04F7
+	STA Sound_Pause
 loc_10_CDDF:
 	LDA Pad_PressedNow
 	AND #$80

@@ -156,7 +156,7 @@ sub_09_A12C:
 	LDA #$07
 	STA CHRBank_Regs+5
 	LDA #$02
-	STA $04F7
+	STA Sound_Pause
 	LDX #$0E
 loc_09_A14E:
 	LDA $698D,X
@@ -166,7 +166,7 @@ loc_09_A14E:
 	BMI loc_09_A169
 loc_09_A159:
 	LDA #$01
-	STA $04F7
+	STA Sound_Pause
 	LDX #$0E
 loc_09_A160:
 	LDA $68CD,X
@@ -475,7 +475,7 @@ loc_09_A3C3:
 	BNE loc_09_A3DC
 loc_09_A3D0:
 	LDA #$01
-	STA a:$0014
+	STA a:Level_ExitRequest
 	LSR A
 	STA a:Player_XHi
 	PLA
@@ -3243,7 +3243,7 @@ loc_09_BB8A:
 loc_09_BB8F:
 	LDY $799D
 	LDA $799E
-	CMP dat_09_BF1E,Y
+	CMP Objects_Update_Data20+1,Y
 	BNE loc_09_BBBC
 	CPY #$13
 	BCC loc_09_BBA1
@@ -3706,13 +3706,12 @@ loc_09_BEFF:
 	ADC #$00
 	STA $79AD
 	RTS
-sub_09_BF16:
-	LDA dat_09_BF1D,Y
+Objects_Update_Sub14:
+	LDA Objects_Update_Data20,Y
 	STA $799E
 	RTS
-dat_09_BF1D:
+Objects_Update_Data20:
 	.byte $FF
-dat_09_BF1E:
 	.byte $02, $13, $14, $26, $32, $4D, $60, $62, $71, $85, $90, $A5, $C6, $C9, $CF, $E4
 	.byte $E5, $E6, $E8, $EB, $ED
 	.res 205, $FF

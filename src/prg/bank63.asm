@@ -1959,13 +1959,13 @@ sub_63_FC68:
 	LDA Page_A000
 	STA MMC3_BANK_DATA
 	RTS
-dat_63_FC7F:
+Player_Update_Data74:
 	.byte $00
-dat_63_FC80:
+Objects_Update_Data21:
 	.byte $00, $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E
-dat_63_FC8F:
+Player_Update_Data75:
 	.byte $00
-dat_63_FC90:
+Objects_Update_Data22:
 	.byte $F0, $E0, $D0, $C0, $B0, $A0, $90, $80, $70, $60, $50, $40, $30, $20, $10
 StatusBar_DrawCard_Data1:
 	.byte $FE, $2E, $E2
@@ -1990,7 +1990,7 @@ loc_63_FCB9:
 	DEC Temp_01
 	BPL loc_63_FCB9
 	RTS
-sub_63_FCC5:
+Player_Update_Sub52:
 	TAY
 	LDA #$01
 	STA Player_Cards,Y

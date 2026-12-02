@@ -2978,8 +2978,8 @@ loc_05_B69C:
 loc_05_B6AF:
 	STA Player_XVel
 	RTS
-sub_05_B6B2:
-	JSR sub_05_BC85
+Objects_Update_Sub1:
+	JSR Objects_Update_Sub11
 	LDA $0572
 	BEQ loc_05_B6E8
 	LDX #$06
@@ -3007,26 +3007,26 @@ loc_05_B6DC:
 loc_05_B6E8:
 	LDA Level_IsVertical
 	BEQ loc_05_B6F0
-	JMP sub_05_B958
+	JMP Objects_Update_Sub5
 loc_05_B6F0:
-	JMP sub_05_B6F8
+	JMP Objects_Update_Sub2
 loc_05_B6F3:
 	RTS
-dat_05_B6F4:
+Objects_Update_Data1:
 	.byte $10
-dat_05_B6F5:
+Objects_Update_Data2:
 	.byte $E0
-dat_05_B6F6:
+Objects_Update_Data3:
 	.byte $01, $FF
-sub_05_B6F8:
+Objects_Update_Sub2:
 	LDY $5B
 	LDA Scroll_X
 	CLC
-	ADC dat_05_B6F4,Y
+	ADC Objects_Update_Data1,Y
 	AND #$F0
 	STA Temp_05
 	LDA Scroll_XHi
-	ADC dat_05_B6F6,Y
+	ADC Objects_Update_Data3,Y
 	STA Temp_06
 	CMP $22
 	BEQ loc_05_B714
@@ -3096,7 +3096,7 @@ loc_05_B773:
 	BNE loc_05_B78B
 	TYA
 	PHA
-	JSR sub_05_B868
+	JSR Objects_Update_Sub3
 	PLA
 	TAY
 loc_05_B77E:
@@ -3115,7 +3115,7 @@ loc_05_B78B:
 loc_05_B79B:
 	LDX #$02
 loc_05_B79D:
-	CMP dat_05_BE79,X
+	CMP Objects_Update_Data18,X
 	BEQ loc_05_B7AA
 	DEX
 	BPL loc_05_B79D
@@ -3124,7 +3124,7 @@ loc_05_B79D:
 loc_05_B7AA:
 	TYA
 	PHA
-	JSR sub_05_BE7F
+	JSR Objects_Update_Sub13
 	PLA
 	TAY
 	JMP loc_05_B77E
@@ -3143,7 +3143,7 @@ loc_05_B7C3:
 	SBC #$BC
 	CLC
 	ADC #$01
-	JSR sub_05_B8B4
+	JSR Objects_Update_Sub4
 	JMP loc_05_B725
 loc_05_B7D6:
 	SEC
@@ -3229,7 +3229,7 @@ loc_05_B82D:
 	STA Objects_State,X
 loc_05_B867:
 	RTS
-sub_05_B868:
+Objects_Update_Sub3:
 	LDA $7A6D,Y
 	CMP #$60
 	BNE loc_05_B875
@@ -3262,11 +3262,11 @@ loc_05_B87A:
 	ORA #$10
 	TAY
 loc_05_B899:
-	LDA #<sub_09_BF16
+	LDA #<Objects_Update_Sub14
 	STA FarCall_Target
-	LDA #>sub_09_BF16
+	LDA #>Objects_Update_Sub14
 	STA FarCall_Target+1
-	LDA #.bank(sub_09_BF16)
+	LDA #.bank(Objects_Update_Sub14)
 	JSR FarCall_MapA000
 loc_05_B8A6:
 	STY $799D
@@ -3275,7 +3275,7 @@ loc_05_B8A6:
 	INC $0576
 	RTS
 	.byte $40, $00
-sub_05_B8B4:
+Objects_Update_Sub4:
 	STA Temp_0F
 	TXA
 	PHA
@@ -3351,30 +3351,30 @@ loc_05_B93C:
 	PLA
 	TAX
 	RTS
-dat_05_B954:
+Objects_Update_Data4:
 	.byte $E0
-dat_05_B955:
+Objects_Update_Data5:
 	.byte $20
-dat_05_B956:
+Objects_Update_Data6:
 	.byte $FF
-dat_05_B957:
+Objects_Update_Data7:
 	.byte $01
-sub_05_B958:
+Objects_Update_Sub5:
 	LDY $5B
 	LDA Camera_Y
 	CLC
-	ADC dat_05_B954,Y
+	ADC Objects_Update_Data4,Y
 	AND #$F0
 	STA Temp_05
 	LDA $0535
-	ADC dat_05_B956,Y
+	ADC Objects_Update_Data6,Y
 	STA Temp_06
 	LDY $22
-	CMP dat_63_FC80,Y
+	CMP Objects_Update_Data21,Y
 	BCC loc_05_B980
 	BNE loc_05_B97D
 	LDA Temp_05
-	CMP dat_63_FC90,Y
+	CMP Objects_Update_Data22,Y
 	BCC loc_05_B980
 loc_05_B97D:
 	JMP loc_05_BA09
@@ -3461,7 +3461,7 @@ loc_05_B9DB:
 	INC Objects_State,X
 loc_05_BA09:
 	RTS
-sub_05_BA0A:
+Objects_Update_Sub6:
 	LDA $055C
 	BEQ loc_05_BA2E
 	JSR JumpTable_Dispatch
@@ -3483,17 +3483,17 @@ loc_05_BA29:
 	STA $055C
 loc_05_BA2E:
 	RTS
-dat_05_BA2F:
+Objects_Update_Data8:
 	.byte $FC, $F8, $FA, $F8
 loc_05_BA33:
 	LDA $055B
 	AND #$3F
 	BNE loc_05_BA2E
 	LDA #$24
-	JSR sub_05_BC63
+	JSR Objects_Update_Sub10
 	CPY #$04
 	BCS loc_05_BAB0
-	JSR sub_05_BC56
+	JSR Objects_Update_Sub8
 	LDA #$00
 	STA Objects_ID,X
 	LDA Random_Bytes+1,X
@@ -3542,7 +3542,7 @@ loc_05_BA80:
 	LDA Random_Bytes+1,X
 	AND #$03
 	TAY
-	LDA dat_05_BA2F,Y
+	LDA Objects_Update_Data8,Y
 	STA Objects_XVel,X
 	LDA #$01
 	STA Objects_SpriteAttr2,X
@@ -3558,7 +3558,7 @@ loc_05_BAB2:
 	BEQ loc_05_BAC5
 	DEC $7C1D
 	BNE loc_05_BAC4
-	INC a:$0014
+	INC a:Level_ExitRequest
 	LDA #$00
 	STA $0713
 loc_05_BAC4:
@@ -3598,19 +3598,19 @@ loc_05_BAF9:
 	STA Objects_XHi
 loc_05_BB03:
 	RTS
-dat_05_BB04:
+Objects_Update_Data9:
 	.byte $10, $18, $20, $28
-dat_05_BB08:
+Objects_Update_Data10:
 	.byte $18, $1A, $1C, $1E
 loc_05_BB0C:
 	LDA $055B
 	AND #$3F
 	BNE loc_05_BB62
 	LDA #$76
-	JSR sub_05_BC63
+	JSR Objects_Update_Sub10
 	CPY #$03
 	BCS loc_05_BB62
-	JSR sub_05_BC56
+	JSR Objects_Update_Sub8
 	LDA #$76
 	STA Objects_ID,X
 	LDA Camera_Y
@@ -3625,7 +3625,7 @@ loc_05_BB0C:
 	PHP
 	AND #$03
 	TAY
-	LDA dat_05_BB04,Y
+	LDA Objects_Update_Data9,Y
 	PLP
 	BPL loc_05_BB42
 	EOR #$FF
@@ -3639,7 +3639,7 @@ loc_05_BB42:
 	LDA Random_Bytes+3,X
 	AND #$03
 	TAY
-	LDA dat_05_BB08,Y
+	LDA Objects_Update_Data10,Y
 	PLP
 	BPL loc_05_BB5C
 	JSR Math_Negate
@@ -3649,9 +3649,9 @@ loc_05_BB5C:
 	STA Objects_YVel,X
 loc_05_BB62:
 	RTS
-dat_05_BB63:
+Objects_Update_Data11:
 	.byte $00, $FF
-dat_05_BB65:
+Objects_Update_Data12:
 	.byte $08, $F0
 loc_05_BB67:
 	INC $7C1D
@@ -3661,7 +3661,7 @@ loc_05_BB67:
 	LDA #$00
 	STA $7C1D
 	LDX #$02
-	JSR sub_05_BC58
+	JSR Objects_Update_Sub9
 	LDA Level_Tileset
 	CMP #$0A
 	BNE loc_05_BB86
@@ -3676,12 +3676,12 @@ loc_05_BB88:
 	TAY
 	LDA Scroll_X
 	CLC
-	ADC dat_05_BB63,Y
+	ADC Objects_Update_Data11,Y
 	STA Objects_X,X
 	LDA Scroll_XHi
 	ADC #$00
 	STA Objects_XHi,X
-	LDA dat_05_BB65,Y
+	LDA Objects_Update_Data12,Y
 	LDY $05DC
 	BEQ loc_05_BBAB
 	CLC
@@ -3702,23 +3702,23 @@ loc_05_BBAB:
 	STA $0694,X
 loc_05_BBCA:
 	RTS
-dat_05_BBCB:
+Objects_Update_Data13:
 	.byte $00, $FF
-dat_05_BBCD:
+Objects_Update_Data14:
 	.byte $08, $F8
 loc_05_BBCF:
 	LDA $055B
 	AND #$3F
 	BNE loc_05_BBF5
 	LDA #$9F
-	JSR sub_05_BC63
+	JSR Objects_Update_Sub10
 	CPY #$04
 	BCS loc_05_BBF5
-	JSR sub_05_BC56
+	JSR Objects_Update_Sub8
 	LDA #$9F
 	STA Objects_ID,X
-	JSR sub_05_BBF6
-	LDA dat_05_BBCD,Y
+	JSR Objects_Update_Sub7
+	LDA Objects_Update_Data14,Y
 	LDY Random_Bytes+2,X
 	BPL loc_05_BBF3
 	ASL A
@@ -3726,13 +3726,13 @@ loc_05_BBF3:
 	STA Objects_XVel,X
 loc_05_BBF5:
 	RTS
-sub_05_BBF6:
+Objects_Update_Sub7:
 	LDA Random_Bytes+1,X
 	AND #$01
 	TAY
 	LDA Scroll_X
 	CLC
-	ADC dat_05_BBCB,Y
+	ADC Objects_Update_Data13,Y
 	STA Objects_X,X
 	LDA Scroll_XHi
 	ADC #$00
@@ -3747,44 +3747,44 @@ sub_05_BBF6:
 	ADC #$00
 	STA Objects_YHi,X
 	RTS
-dat_05_BC1E:
+Objects_Update_Data15:
 	.byte $18, $E8
-dat_05_BC20:
+Objects_Update_Data16:
 	.byte $40, $00
-dat_05_BC22:
+Objects_Update_Data17:
 	.byte $01, $00
 loc_05_BC24:
 	LDA $055B
 	AND #$7F
 	BNE loc_05_BBF5
-	JSR sub_05_BC56
+	JSR Objects_Update_Sub8
 	LDA #$78
 	STA Objects_ID,X
-	JSR sub_05_BBF6
+	JSR Objects_Update_Sub7
 	LDA #$08
 	STA Sound_RequestSFX
 	LDA #$78
 	STA Objects_ID,X
-	LDA dat_05_BC1E,Y
+	LDA Objects_Update_Data15,Y
 	STA Objects_XVel,X
-	LDA dat_05_BC20,Y
+	LDA Objects_Update_Data16,Y
 	STA Objects_SpriteAttr,X
-	LDA dat_05_BC22,Y
+	LDA Objects_Update_Data17,Y
 	STA Objects_Var2,X
 	LDA #$03
 	STA Objects_SpriteAttr2,X
 	RTS
-sub_05_BC56:
+Objects_Update_Sub8:
 	LDX #$04
-sub_05_BC58:
+Objects_Update_Sub9:
 	LDA Objects_State,X
 	BEQ loc_05_BC7C
 	DEX
-	BPL sub_05_BC58
+	BPL Objects_Update_Sub9
 	PLA
 	PLA
 	RTS
-sub_05_BC63:
+Objects_Update_Sub10:
 	STA Temp_00
 	LDY #$00
 	LDX #$04
@@ -3805,7 +3805,7 @@ loc_05_BC7C:
 	LDA #$02
 	STA Objects_State,X
 	RTS
-sub_05_BC85:
+Objects_Update_Sub11:
 	LDA $0557
 	BEQ loc_05_BC8B
 	RTS
@@ -3915,11 +3915,11 @@ loc_05_BD57:
 	STA Objects_State,X
 	DEX
 	BPL loc_05_BD57
-	LDA #<sub_30_C62D
+	LDA #<Objects_Update_Sub15
 	STA FarCall_Target
-	LDA #>sub_30_C62D
+	LDA #>Objects_Update_Sub15
 	STA FarCall_Target+1
-	LDA #.bank(sub_30_C62D)
+	LDA #.bank(Objects_Update_Sub15)
 	JSR FarCall_MapC000
 	LDA #$4F
 	STA CHRBank_Regs+5
@@ -3935,16 +3935,16 @@ loc_05_BD82:
 	BNE loc_05_BDD6
 	LDA Scroll_X
 	PHA
-	LDA dat_05_B6F4
+	LDA Objects_Update_Data1
 	SEC
-	SBC dat_05_B6F5
+	SBC Objects_Update_Data2
 	CLC
 	ADC Scroll_X
 	AND #$F0
 	STA Temp_0D
 	LDA Scroll_XHi
 	PHA
-	ADC dat_05_B6F6
+	ADC Objects_Update_Data3
 	STA Temp_0E
 	LDA #$01
 	STA $5B
@@ -3962,8 +3962,8 @@ loc_05_BDAF:
 	BCC loc_05_BDBB
 	INC Scroll_XHi
 loc_05_BDBB:
-	JSR sub_05_B6F8
-	JSR sub_05_B6F8
+	JSR Objects_Update_Sub2
+	JSR Objects_Update_Sub2
 	LDA Temp_0E
 	CMP Scroll_XHi
 	BNE loc_05_BDAF
@@ -3978,17 +3978,17 @@ loc_05_BDBB:
 	PLA
 	RTS
 loc_05_BDD6:
-	JSR sub_05_BE2F
+	JSR Objects_Update_Sub12
 	LDA Camera_Y
 	PHA
 	CLC
-	ADC dat_05_B955
+	ADC Objects_Update_Data5
 	AND #$F0
 	STA Temp_0D
 	LDA $0535
 	PHA
 	CLC
-	ADC dat_05_B957
+	ADC Objects_Update_Data7
 	STA Temp_0E
 	LDA #$00
 	STA $5B
@@ -4006,8 +4006,8 @@ loc_05_BE01:
 	BCC loc_05_BE10
 	INC $0535
 loc_05_BE10:
-	JSR sub_05_B958
-	JSR sub_05_B958
+	JSR Objects_Update_Sub5
+	JSR Objects_Update_Sub5
 	LDA Temp_0E
 	CMP $0535
 	BNE loc_05_BE01
@@ -4021,7 +4021,7 @@ loc_05_BE10:
 	PLA
 	PLA
 	RTS
-sub_05_BE2F:
+Objects_Update_Sub12:
 	LDX #$00
 	LDY #$01
 loc_05_BE33:
@@ -4049,7 +4049,7 @@ loc_05_BE47:
 	STA Temp_00
 	LDA #$00
 	STA Temp_06
-	JSR sub_05_BE7F
+	JSR Objects_Update_Sub13
 	PLA
 	TAY
 	PLA
@@ -4069,22 +4069,22 @@ loc_05_BE70:
 	LDA $7A6D,Y
 	STA $0549
 	JMP loc_05_BE61
-dat_05_BE79:
+Objects_Update_Data18:
 	.byte $D7, $D8, $D5
-dat_05_BE7C:
+Objects_Update_Data19:
 	.byte $03, $17, $10
-sub_05_BE7F:
+Objects_Update_Sub13:
 	LDA $7A6D,Y
 	STA Temp_02
 	LDA $7A6B,Y
 	LDY #$02
 loc_05_BE89:
-	CMP dat_05_BE79,Y
+	CMP Objects_Update_Data18,Y
 	BEQ loc_05_BE91
 	DEY
 	BPL loc_05_BE89
 loc_05_BE91:
-	LDA dat_05_BE7C,Y
+	LDA Objects_Update_Data19,Y
 	STA Temp_03
 	LDY #$07
 loc_05_BE98:
@@ -4099,7 +4099,7 @@ loc_05_BEA0:
 	LDA ExtraObj_ID,Y
 	LDX #$02
 loc_05_BEAB:
-	CMP dat_05_BE7C,X
+	CMP Objects_Update_Data19,X
 	BNE loc_05_BEB9
 	DEX
 	BPL loc_05_BEAB
