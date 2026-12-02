@@ -13,8 +13,14 @@ sound.
 The input script lists, one per line, `FRAME BUTTONS` (from that frame on,
 hold BUTTONS: any of A B s(elect) S(tart) U D L R, or - for none) and
 `FRAME poke ADDR VALUE` (write RAM at the start of that frame) and
-`FRAME shot FILE.png` (save a rough picture of the nametables and sprites). Lines starting
+`FRAME shot FILE.png` (save a rough picture of the nametables and sprites) and
+`FRAME autoplay [SEED]` (as --autoplay FRAME, below). Lines starting
 with # are comments.
+
+With --autoplay FRAME the script's input stops mattering from FRAME on: the
+emulator then picks buttons from the game's state each frame (on the world
+map it steps along the paths and presses A to enter a level; in a level it
+runs and jumps), which reaches far more of the game than fixed input.
 
 Output (files beside the given prefix):
   PREFIX.bin   one byte per PRG byte: 1 opcode, 2 operand, 4 read as data,
@@ -147,6 +153,11 @@ class NES:
         self.nmi_pending = False
         self.pc = self.read16(0xFFFC)
         self.mark_entry(self.pc)
+        self.autoplay_from = None
+        self.rnd = None
+        self.map_dir = 'R'
+        self.level_dir = 'R'
+        self.level_frames = 0
 
     # -- mapper ---------------------------------------------------------------
     def update_map(self):
@@ -618,12 +629,45 @@ class NES:
                     line = 0
                     self.frame += 1
                     self.apply_events(events, self.frame)
+                    if self.autoplay_from is not None and self.frame >= self.autoplay_from:
+                        self.autoplay_step()
             if self.nmi_pending:
                 self.nmi_pending = False
                 self.interrupt(0xFFFA)
             elif self.irq_pending and not (self.p & 0x04):
                 self.irq_pending = False
                 self.interrupt(0xFFFE)
+
+    def autoplay_step(self):
+        """Choose this frame's buttons from the game's state: on the world
+        map (Level_Tileset $070A = 0) step along the paths and press A to
+        enter; in a level, run and jump."""
+        rnd = self.rnd
+        f = self.frame - self.autoplay_from
+        if self.ram[0x070A] == 0:                 # world map
+            phase = f % 100
+            if phase == 0:
+                self.map_dir = rnd.choice('RRDDUULR')
+            if phase < 6:
+                self.buttons = BUTTON_BITS[self.map_dir]
+            elif 70 <= phase < 76:
+                self.buttons = BUTTON_BITS['A']
+            else:
+                self.buttons = 0
+            self.level_frames = 0
+        else:
+            self.level_frames += 1
+            if self.level_frames % 600 == 1:
+                self.level_dir = rnd.choice('RRRRL')
+            b = BUTTON_BITS[self.level_dir] | BUTTON_BITS['B']
+            phase = self.level_frames % 50
+            if phase < 22:
+                b |= BUTTON_BITS['A']             # jump (held for height)
+            if rnd.random() < 0.02:
+                b |= BUTTON_BITS[rnd.choice('UD')]
+            if self.level_frames > 2400 and self.level_frames % 1200 < 200:
+                b = BUTTON_BITS[rnd.choice('LRUD')] | BUTTON_BITS['A']   # unstick
+            self.buttons = b
 
     def apply_events(self, events, frame):
         for kind, a, b in events.get(frame, ()):
@@ -633,6 +677,10 @@ class NES:
                 self.write(a, b)
             elif kind == 'shot':
                 self.screenshot(a)
+            elif kind == 'autoplay':
+                import random
+                self.autoplay_from = frame
+                self.rnd = random.Random(a)
 
 
 def parse_script(path):
@@ -645,6 +693,8 @@ def parse_script(path):
         f = int(w[0])
         if len(w) > 1 and w[1].lower() == 'shot':
             out.append((f, 'shot', w[2], None))
+        elif len(w) > 1 and w[1].lower() == 'autoplay':
+            out.append((f, 'autoplay', int(w[2]) if len(w) > 2 else 1, None))
         elif len(w) > 1 and w[1].lower() == 'poke':
             out.append((f, 'poke', int(w[2], 16), int(w[3], 16)))
         else:
@@ -692,9 +742,17 @@ def main():
     ap.add_argument('prefix')
     ap.add_argument('--frames', type=int, default=600)
     ap.add_argument('--ramdump', help='write the 2 KB of RAM here at the end')
+    ap.add_argument('--autoplay', type=int, metavar='FRAME',
+                    help='from FRAME on, choose input from the game state (map: walk the '
+                         'paths and enter levels; level: run and jump)')
+    ap.add_argument('--seed', type=int, default=1, help='random seed for --autoplay')
     args = ap.parse_args()
     rom = open(args.rom, 'rb').read()
     nes = NES(rom, parse_script(args.script))
+    if args.autoplay is not None:
+        import random
+        nes.autoplay_from = args.autoplay
+        nes.rnd = random.Random(args.seed)
     err = None
     try:
         nes.run(args.frames)

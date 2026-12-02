@@ -147,6 +147,7 @@ entry 0 D4FE
 entry 0 D522
 entry 0 D54F
 entry 0 D566
+entry 0 D569
 entry 0 D56C
 entry 0 D56D
 entry 0 D56E
@@ -294,6 +295,8 @@ entry 1 A761
 entry 1 A76E
 entry 1 A777
 entry 1 A78E
+entry 1 A7A2
+entry 1 A7AC
 entry 1 A7B2
 entry 1 A824
 entry 1 A851
@@ -2528,8 +2531,7 @@ code 0 D4C1 D4CA
 code 0 D4E3 D4F4
 code 0 D4FD D504
 code 0 D522 D536
-code 0 D54F D563
-code 0 D566 D59D
+code 0 D54F D59D
 code 0 D5AE D60D
 code 0 D616 D628
 code 0 D65E D6F8
@@ -2581,8 +2583,8 @@ code 1 A6E1 A73E
 code 1 A744 A75B
 code 1 A75E A772
 code 1 A777 A77D
-code 1 A78E A792
-code 1 A7B2 A7B2
+code 1 A78E A79F
+code 1 A7A2 A7B2
 code 1 A824 A880
 code 1 A883 A8AE
 code 1 A8D9 A8FC
@@ -2740,8 +2742,7 @@ code 8 A466 A472
 code 8 A47F A496
 code 8 A4A2 A4A6
 code 8 A4AD A4DF
-code 8 A4E5 A4EC
-code 8 A4F0 A517
+code 8 A4E5 A517
 code 8 A534 A542
 code 8 A55F A574
 code 8 A5D9 A5F0
@@ -2772,8 +2773,7 @@ code 8 AAF0 AAF3
 code 8 AB20 AB3C
 code 8 AC12 AC16
 code 8 AC1A AC88
-code 8 ACA0 ACA4
-code 8 ACB2 ACB6
+code 8 ACA0 ACB6
 code 8 ACD0 ACD0
 code 8 AD74 AD99
 code 8 ADE9 ADED
@@ -2795,8 +2795,7 @@ code 8 B1C4 B1C6
 code 8 B1F8 B204
 code 8 B206 B212
 code 8 B229 B23A
-code 8 B240 B2C1
-code 8 B2C4 B2EF
+code 8 B240 B2EF
 code 8 B2F2 B2F4
 code 8 B309 B330
 code 8 B34A B375
@@ -3514,6 +3513,8 @@ xref 1 A6F8 0
 xref 1 A735 0
 xref 1 A761 0
 xref 1 A76B 0
+xref 1 A7AC 0
+xref 1 A7AF 0
 xref 1 A878 0
 xref 1 A889 0
 xref 1 A8D9 0
@@ -4060,6 +4061,7 @@ read 7 AA4B AA52
 read 8 A000 A002
 read 8 A007 A012
 read 8 A023 A02F
+read 8 A053 A053
 read 8 A080 A081
 read 8 A1E8 A1E8
 read 8 A385 A386
@@ -4486,7 +4488,7 @@ read 15 A047 A04A
 read 15 A04D A04E
 read 15 A050 A051
 read 15 A053 A05B
-read 15 A060 A060
+read 15 A060 A061
 read 15 A063 A063
 read 15 A066 A067
 read 15 A06A A06A
@@ -4494,8 +4496,7 @@ read 15 A06D A06D
 read 15 A072 A072
 read 15 A079 A07B
 read 15 A080 A080
-read 15 A086 A08D
-read 15 A08F A095
+read 15 A086 A095
 read 15 A098 A098
 read 15 A0A0 A0A2
 read 15 A0AD A0AE
@@ -4519,7 +4520,7 @@ read 15 A147 A14A
 read 15 A14D A14E
 read 15 A150 A151
 read 15 A153 A15B
-read 15 A160 A160
+read 15 A160 A161
 read 15 A163 A163
 read 15 A166 A167
 read 15 A16A A16A
@@ -4527,8 +4528,7 @@ read 15 A16D A16D
 read 15 A172 A172
 read 15 A179 A17B
 read 15 A180 A180
-read 15 A186 A18D
-read 15 A18F A195
+read 15 A186 A195
 read 15 A198 A198
 read 15 A1A0 A1A2
 read 15 A1AD A1AE
@@ -4560,8 +4560,7 @@ read 15 A26D A26D
 read 15 A272 A272
 read 15 A279 A27B
 read 15 A280 A280
-read 15 A286 A28D
-read 15 A28F A295
+read 15 A286 A295
 read 15 A298 A298
 read 15 A2A0 A2A2
 read 15 A2AD A2AE
@@ -4593,8 +4592,7 @@ read 15 A36D A36D
 read 15 A372 A372
 read 15 A379 A37B
 read 15 A380 A380
-read 15 A386 A38D
-read 15 A38F A395
+read 15 A386 A395
 read 15 A398 A398
 read 15 A3A0 A3A2
 read 15 A3AD A3AE
@@ -4954,8 +4952,7 @@ read 28 A376 A37B
 read 28 A381 A389
 read 28 A38D A47F
 read 28 A487 A495
-read 28 A497 A4EE
-read 28 A4F0 A5F3
+read 28 A497 A5F3
 read 28 A5FB A616
 read 28 A619 A61A
 read 28 A621 A622
@@ -5011,21 +5008,21 @@ read 28 AEBB AEC1
 read 28 AF24 AF46
 read 28 AF9B AFDA
 read 29 C00C C00D
-read 29 C016 C01D
+read 29 C016 C01F
 read 29 C04E C04F
 read 29 C064 C065
 read 29 C07C C081
 read 29 C096 C09B
 read 29 C09E C09F
 read 29 C0DE C0E3
-read 29 C0FC C113
+read 29 C0FC C119
 read 29 C1A4 C1A9
 read 29 C1E6 C1EB
 read 29 C22E C23F
 read 29 C27C C28D
 read 29 C294 C299
 read 29 C2EE C2EE
-read 29 C2F3 C2F6
+read 29 C2F3 C2F7
 read 29 C30F C30F
 read 29 C31A C31A
 read 29 C326 C328

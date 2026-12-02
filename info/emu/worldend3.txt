@@ -1,0 +1,43 @@
+# World 3's last stage from the debug menu (World End), then autoplay
+# (tools/emu_scripts.py). Run: python3 tools/nesemu.py baserom.nes info/emu/worldend3.txt build/cdl-we3 --frames 9000
+0 -
+250 U
+254 -
+260 U
+264 -
+270 D
+274 -
+280 D
+284 -
+290 L
+294 -
+300 R
+304 -
+310 L
+314 -
+320 R
+324 -
+330 B
+334 -
+340 A
+344 -
+370 S
+374 A
+520 -
+570 S
+574 A
+720 -
+770 S
+774 A
+920 -
+960 D
+964 -
+972 R
+976 -
+984 R
+988 -
+996 S
+1000 -
+1190 A
+1194 -
+1390 autoplay 502

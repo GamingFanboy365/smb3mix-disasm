@@ -11,6 +11,12 @@ screen, then A held through the next screen) and uses it:
                 same script comes out every time)
   ending.txt, ending2.txt   the two Ending items
   soundtest.txt             Sound Test, stepping through the sounds
+  worldendN.txt World End = N: starts World N's last stage, then lets
+                nesemu.py's autoplay play on (the stage, then the map)
+
+Starting a world with Compl World leaves Mario unable to walk on the map
+(seen in furb_cli as well), so worldN.txt only covers the map screens of
+worlds 2-9; worldendN.txt is what reaches their stages.
 
 The menu's items, top to bottom: Sound Test, World End, Ending, Ending 2,
 Get Star, Compl World, Start. Up/Down move the cursor, Left/Right change the
@@ -77,6 +83,19 @@ def world_script(n, frames):
     return lines
 
 
+def world_end_script(n, frames):
+    """World End = n starts World n+1's last stage; autoplay takes over
+    from there (the stage, then the map once Mario dies or finishes)."""
+    lines = menu_prefix()
+    t, f = taps('D' + 'R' * n, MENU_OPEN)
+    lines += t
+    lines += [f'{f} S', f'{f + 4} -']
+    f += 194
+    lines += [f'{f} A', f'{f + 4} -']        # character select: player 1
+    lines += [f'{f + 200} autoplay {500 + n}']
+    return lines
+
+
 def item_script(down, extra, frames):
     lines = menu_prefix()
     t, f = taps('D' * down, MENU_OPEN)
@@ -115,6 +134,13 @@ def main():
                f'# Run: python3 tools/nesemu.py baserom.nes info/emu/{name} build/cdl-w{n + 1} '
                f'--frames {frames}'],
               world_script(n, frames))
+    for n in range(9):
+        name = f'worldend{n + 1}.txt'
+        write(os.path.join(outdir, name),
+              [f'# World {n + 1}\'s last stage from the debug menu (World End), then autoplay',
+               f'# (tools/emu_scripts.py). Run: python3 tools/nesemu.py baserom.nes '
+               f'info/emu/{name} build/cdl-we{n + 1} --frames {frames}'],
+              world_end_script(n, frames))
     for name, down in (('ending.txt', 2), ('ending2.txt', 3)):
         write(os.path.join(outdir, name),
               [f'# The debug menu\'s {name[:-4]} item (tools/emu_scripts.py).',
