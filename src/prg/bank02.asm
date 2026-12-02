@@ -2246,7 +2246,7 @@ loc_02_B24C:
 	STA Objects_SpriteAttr,X
 	JSR Obj_34_Sub1
 	LDA $0544
-	ORA $03CD
+	ORA StatusBar_Step
 	BNE loc_02_B27D
 	LDA Pad_PressedNow
 	AND #$10
@@ -2256,7 +2256,7 @@ loc_02_B24C:
 	LSR A
 	STA $03CE
 loc_02_B27D:
-	LDA $03CD
+	LDA StatusBar_Step
 	CMP #$04
 	BNE loc_02_B28E
 	LDA Pad_PressedNow

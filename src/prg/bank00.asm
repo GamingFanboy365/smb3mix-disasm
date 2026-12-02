@@ -406,7 +406,7 @@ loc_00_C5FF:
 	JMP loc_00_C6B4
 loc_00_C616:
 	LDA #<Slope_Heights
-	STA Objects_Var2+5
+	STA Slope_Ptr
 	TYA
 	LSR A
 	LSR A
@@ -414,7 +414,7 @@ loc_00_C616:
 	LSR A
 	CLC
 	ADC #>Slope_Heights
-	STA Objects_Var2+6
+	STA Slope_Ptr+1
 	TYA
 	ASL A
 	ASL A
@@ -425,7 +425,7 @@ loc_00_C616:
 	TAY
 	LDA Objects_Inverted,X
 	BEQ loc_00_C648
-	LDA (Objects_Var2+5),Y
+	LDA (Slope_Ptr),Y
 	LSR A
 	LSR A
 	LSR A
@@ -439,7 +439,7 @@ loc_00_C616:
 	BCC loc_00_C658
 	BCS loc_00_C6B4
 loc_00_C648:
-	LDA (Objects_Var2+5),Y
+	LDA (Slope_Ptr),Y
 	AND #$0F
 	STA Temp_01
 	LDA Temp_00
@@ -3444,8 +3444,8 @@ Player_Die:
 	LDA #$04
 	STA $F1
 	LDA #$FF
-	STA Objects_Var2+5
-	STA Objects_Var2+6
+	STA Slope_Ptr
+	STA Slope_Ptr+1
 	LDA #$02
 	STA Music_RequestB
 	PLA

@@ -269,9 +269,9 @@ loc_10_C4D9:
 	STA $05D2
 	JMP sub_10_CE86
 loc_10_C502:
-	LDA $03C9
+	LDA Map_DrawStage
 	BEQ loc_10_C50D
-	JSR sub_10_CA43
+	JSR Map_DrawStep
 	JMP sub_10_CE86
 loc_10_C50D:
 	LDY $5B
@@ -293,12 +293,12 @@ loc_10_C50D:
 	STA $0711
 	BNE loc_10_C53D
 loc_10_C538:
-	LDA $03C9
+	LDA Map_DrawStage
 	BEQ loc_10_C54E
 loc_10_C53D:
-	JSR sub_10_CA43
+	JSR Map_DrawStep
 	JSR sub_10_CE86
-	LDA $03C9
+	LDA Map_DrawStage
 	BNE loc_10_C54E
 	LDA #$01
 	STA Map_State
@@ -937,8 +937,9 @@ sub_10_CA39:
 dat_10_CA3F:
 	.word loc_10_CCF0
 	.word loc_10_CD7B
-sub_10_CA43:
-	LDA $03C9
+; Draws part of the world map by Map_DrawStage; bank 62's map setup calls it until that is 0.
+Map_DrawStep:
+	LDA Map_DrawStage
 	JSR JumpTable_Dispatch
 dat_10_CA49:
 	.word loc_10_CA59
@@ -948,13 +949,13 @@ dat_10_CA49:
 	.word loc_10_CBF6
 	.word loc_10_CC03
 	.word loc_10_CC9B
-dat_10_CA57:
+Map_DrawStep_Data1:
 	.byte $00, $0E
 loc_10_CA59:
 	LDX $20
 	LDA $24
 	CLC
-	ADC dat_10_CA57,X
+	ADC Map_DrawStep_Data1,X
 	PHA
 	AND #$F0
 	LSR A
@@ -1015,7 +1016,7 @@ loc_10_CA86:
 	AND #$F0
 	CMP #$C0
 	BNE loc_10_CA86
-	INC $03C9
+	INC Map_DrawStage
 	INC $20
 	LDA $20
 	AND #$01
@@ -1024,32 +1025,32 @@ loc_10_CA86:
 	STA $20
 loc_10_CAD5:
 	JMP sub_10_D122
-dat_10_CAD8:
+Map_DrawStep_Data2:
 	.byte $CC, $CC, $CC, $CC, $CC, $CC, $33, $33, $33, $33, $33, $33
-dat_10_CAE4:
+Map_DrawStep_Data3:
 	.byte $11, $11, $11, $11, $11, $11, $44, $44, $44, $44, $44, $44
-dat_10_CAF0:
+Map_DrawStep_Data4:
 	.byte $2B, $C0, $01, $00, $2B, $C8, $01, $00, $2B, $D0, $01, $00, $2B, $D8, $01, $00
 	.byte $2B, $E0, $01, $00, $2B, $E8, $01, $00, $00, $2B, $C7, $01, $00, $2B, $CF, $01
 	.byte $00, $2B, $D7, $01, $00, $2B, $DF, $01, $00, $2B, $E7, $01, $00, $2B, $EF, $01
 	.byte $00, $00
-dat_10_CB22:
+Map_DrawStep_Data5:
 	.byte $28, $60, $01, $00, $28, $80, $D3, $00, $2A, $E0, $01, $00, $00
-dat_10_CB2F:
+Map_DrawStep_Data6:
 	.byte $80, $81, $FF
-dat_10_CB32:
+Map_DrawStep_Data7:
 	.byte $CC, $CC, $FF
-dat_10_CB35:
+Map_DrawStep_Data8:
 	.byte $82, $83, $FF
-dat_10_CB38:
+Map_DrawStep_Data9:
 	.byte $01, $1E, $1F
 loc_10_CB3B:
-	LDA $03C9
+	LDA Map_DrawStage
 	CMP #$02
 	BNE loc_10_CB97
 	LDY #$0C
 loc_10_CB44:
-	LDA dat_10_CB22,Y
+	LDA Map_DrawStep_Data5,Y
 	STA PPU_Buffer,Y
 	DEY
 	BPL loc_10_CB44
@@ -1058,7 +1059,7 @@ loc_10_CB44:
 	LSR A
 	LSR A
 	LSR A
-	EOR dat_10_CB38,X
+	EOR Map_DrawStep_Data9,X
 	STA Temp_00
 	LDY #$02
 	LDX #$00
@@ -1073,11 +1074,11 @@ loc_10_CB5D:
 	DEY
 	BPL loc_10_CB5D
 	LDY $20
-	LDA dat_10_CB2F,Y
+	LDA Map_DrawStep_Data6,Y
 	STA PPU_Buffer+3
-	LDA dat_10_CB32,Y
+	LDA Map_DrawStep_Data7,Y
 	STA PPU_Buffer+7
-	LDA dat_10_CB35,Y
+	LDA Map_DrawStep_Data8,Y
 	STA PPU_Buffer+11
 	LDA #$0C
 	STA PPU_BufferLen
@@ -1087,7 +1088,7 @@ loc_10_CB5D:
 	BNE loc_10_CB94
 	LDA #$00
 	STA $20
-	INC $03C9
+	INC Map_DrawStage
 loc_10_CB94:
 	JMP sub_10_D122
 loc_10_CB97:
@@ -1097,7 +1098,7 @@ loc_10_CB97:
 	BEQ loc_10_CBA1
 	LDX #$31
 loc_10_CBA1:
-	LDA dat_10_CAF0,X
+	LDA Map_DrawStep_Data4,X
 	STA PPU_Buffer,Y
 	DEX
 	DEY
@@ -1121,8 +1122,8 @@ loc_10_CBC2:
 	EOR Temp_00
 	STA PPU_Buffer+1,X
 	LDA Objects_SpriteAttr2+1,Y
-	AND dat_10_CAD8,Y
-	ORA dat_10_CAE4,Y
+	AND Map_DrawStep_Data2,Y
+	ORA Map_DrawStep_Data3,Y
 	STA PPU_Buffer+3,X
 	INX
 	INX
@@ -1138,16 +1139,16 @@ loc_10_CBC2:
 	AND #$01
 	BNE loc_10_CBF3
 	LDA #$00
-	STA $03C9
+	STA Map_DrawStage
 	STA $20
 loc_10_CBF3:
 	JMP sub_10_D122
 loc_10_CBF6:
 	LDA #$00
 	STA $20
-	INC $03C9
+	INC Map_DrawStage
 	JMP loc_10_CC03
-dat_10_CC00:
+Map_DrawStep_Data10:
 	.byte $00, $0F, $00
 loc_10_CC03:
 	LDA #$47
@@ -1157,7 +1158,7 @@ loc_10_CC03:
 	LDY $20
 	LDA $24
 	CLC
-	ADC dat_10_CC00,Y
+	ADC Map_DrawStep_Data10,Y
 	STA $24
 	AND #$F0
 	LSR A
@@ -1222,7 +1223,7 @@ loc_10_CC77:
 	BNE loc_10_CC8E
 	LDA #$00
 	STA $20
-	INC $03C9
+	INC Map_DrawStage
 loc_10_CC8E:
 	LDA #$47
 	STA MMC3_BANK_SELECT
@@ -1243,7 +1244,7 @@ loc_10_CC9B:
 	BEQ loc_10_CCAE
 	LDX #$31
 loc_10_CCAE:
-	LDA dat_10_CAF0,X
+	LDA Map_DrawStep_Data4,X
 	STA PPU_Buffer,Y
 	DEX
 	DEY
@@ -1273,7 +1274,7 @@ loc_10_CCC2:
 	AND #$01
 	BNE loc_10_CCED
 	LDA #$00
-	STA $03C9
+	STA Map_DrawStage
 	STA $20
 loc_10_CCED:
 	JMP sub_10_D122
@@ -1655,7 +1656,7 @@ loc_10_D085:
 	LDA #$80
 	STA $0710
 	LDA #$04
-	STA $03C9
+	STA Map_DrawStage
 loc_10_D091:
 	LDA $072C
 	CMP #$01

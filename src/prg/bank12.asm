@@ -459,7 +459,8 @@ Map_Layout_W10:
 	.byte $43, $42, $42, $42, $42, $42, $42, $8C, $8D, $8D, $8D, $8D, $8D, $8D, $8D, $8D
 	.byte $42, $BC, $45, $E6, $6B, $5F, $42, $8C, $8D, $8D, $8D, $8D, $8D, $8D, $8D, $8D
 	.byte $FF
-sub_12_B05A:
+; Points Temp_00-07 at the current world's map tables (rows and tilesets, columns, object lists, layouts).
+Map_InitWorld:
 	LDA $073A
 	BEQ loc_12_B062
 	JMP loc_12_B215
@@ -477,15 +478,15 @@ loc_12_B062:
 	STA Temp_03
 	LDA Map_ObjectPtrs,Y
 	STA Temp_04
-	LDA Map_ObjectPtrs+1,Y
+	LDA Map_InitWorld_Data7,Y
 	STA Temp_05
 	LDA Map_LayoutPtrs,Y
 	STA Temp_06
-	LDA Map_LayoutPtrs+1,Y
+	LDA Map_InitWorld_Data8,Y
 	STA Temp_07
 	LDA Map_ScreenStarts,Y
 	STA Temp_08
-	LDA Map_ScreenStarts+1,Y
+	LDA Map_InitWorld_Data6,Y
 	STA Temp_09
 	LDX Player_Current
 	LDY Objects_XHi+1,X
@@ -586,13 +587,13 @@ loc_12_B140:
 	PLA
 	TAY
 	JMP loc_12_B148
-dat_12_B145:
+Map_InitWorld_Data1:
 	.byte $50, $E0, $5F
 loc_12_B148:
 	LDX #$03
 loc_12_B14A:
 	LDA a:$00E5
-	CMP dat_12_B145,X
+	CMP Map_InitWorld_Data1,X
 	BNE loc_12_B156
 	LDA #$13
 	BNE loc_12_B15D
@@ -794,19 +795,19 @@ loc_12_B2E2:
 	LDA #<Objects_DF7B
 	STA Level_ObjectsPtr
 dat_12_B2EE:
-dat_12_B2EF = * + 1
+Map_InitWorld_Data2 = * + 1
 	LDA #>Objects_DF7B
 	STA Level_ObjectsPtr+1
 	LDA #$04
 	STA Level_Tileset
 	RTS
 	.byte $E9, $BF, $90, $BB
-dat_12_B2FC:
+Map_InitWorld_Data3:
 	.byte $C6
-dat_12_B2FD:
+Map_InitWorld_Data4:
 	.byte $BB, $F1, $BE, $81, $B9, $7A, $BF, $E4, $B9, $62, $DF, $6A, $DF, $92, $DF, $9A
 	.byte $DF, $AE
-dat_12_B30F:
+Map_InitWorld_Data5:
 	.byte $DF, $BC, $DF, $D6, $DF, $01, $04, $04, $09, $07, $0E, $0F
 loc_12_B31B:
 	LDA $1E
@@ -815,15 +816,15 @@ loc_12_B31B:
 	TAY
 	LDA dat_12_B2EE,Y
 	STA Level_LayoutPtr
-	LDA dat_12_B2EF,Y
+	LDA Map_InitWorld_Data2,Y
 	STA Level_LayoutPtr+1
-	LDA dat_12_B2FC,Y
+	LDA Map_InitWorld_Data3,Y
 	STA Level_ObjectsPtr
-	LDA dat_12_B2FD,Y
+	LDA Map_InitWorld_Data4,Y
 	STA Level_ObjectsPtr+1
 	PLA
 	TAY
-	LDA dat_12_B30F,Y
+	LDA Map_InitWorld_Data5,Y
 	STA Level_Tileset
 	RTS
 loc_12_B33D:
@@ -857,6 +858,7 @@ loc_12_B33D:
 	STA Map_State
 	RTS
 Map_ScreenStarts:
+Map_InitWorld_Data6 = * + 1
 	.word Map_ScreenStarts_W1
 	.word Map_ScreenStarts_W2
 	.word Map_ScreenStarts_W3
@@ -890,6 +892,7 @@ Map_Columns:
 	.word Map_Columns_W9
 	.word dat_12_B684
 Map_ObjectPtrs:
+Map_InitWorld_Data7 = * + 1
 	.word Map_ObjectPtrs_W1
 	.word Map_ObjectPtrs_W2
 	.word Map_ObjectPtrs_W3
@@ -901,6 +904,7 @@ Map_ObjectPtrs:
 	.word Map_ObjectPtrs_W9
 	.word dat_12_B695
 Map_LayoutPtrs:
+Map_InitWorld_Data8 = * + 1
 	.word Map_LayoutPtrs_W1
 	.word Map_LayoutPtrs_W2
 	.word Map_LayoutPtrs_W3

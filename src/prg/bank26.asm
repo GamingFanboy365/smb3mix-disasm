@@ -13,17 +13,18 @@ dat_26_A000:
 	.byte $30, $0F, $0F, $0F, $30, $0F, $0F, $0F, $30, $0F, $0F, $0F, $30, $0F, $00
 dat_26_A06F:
 	.byte $00
-sub_26_A070:
+; Draws the status bar a piece at a time, StatusBar_Step choosing the piece.
+StatusBar_Update:
 	LDA $03D4
 	BEQ loc_26_A078
-	JSR sub_26_A6EC
+	JSR StatusBar_Update_Sub5
 loc_26_A078:
 	LDA $05D2
 	BEQ loc_26_A082
 	LDA #$02
 	STA $0544
 loc_26_A082:
-	LDA $03CD
+	LDA StatusBar_Step
 	JSR JumpTable_Dispatch
 dat_26_A088:
 	.word loc_26_A092
@@ -41,23 +42,23 @@ loc_26_A092:
 	STA $03CF
 	LDX #$00
 	STX $03CC
-	INC $03CD
+	INC StatusBar_Step
 	LDA $05D2
 	BEQ loc_26_A0BA
 	LDA $03CE
 	CLC
 	ADC #$01
-	JMP sub_26_A4F1
+	JMP StatusBar_Update_Sub4
 loc_26_A0BA:
 	RTS
-dat_26_A0BB:
+StatusBar_Update_Data1:
 	.byte $00, $60, $20, $40
 loc_26_A0BF:
 	LDX PPU_BufferLen
 	LDA $03CB
 	STA PPU_Buffer,X
 	LDY $03CC
-	LDA dat_26_A0BB,Y
+	LDA StatusBar_Update_Data1,Y
 	STA PPU_Buffer+1,X
 	LDA #$60
 	STA PPU_Buffer+2,X
@@ -79,16 +80,16 @@ loc_26_A0BF:
 	LDA #$08
 loc_26_A0F9:
 	STA $03CC
-	INC $03CD
+	INC StatusBar_Step
 loc_26_A0FF:
 	RTS
-dat_26_A100:
+StatusBar_Update_Data2:
 	.byte $3F, $00, $04, $0F, $0F, $30, $3C, $00
 loc_26_A108:
 	LDX PPU_BufferLen
 	LDY #$00
 loc_26_A10D:
-	LDA dat_26_A100,Y
+	LDA StatusBar_Update_Data2,Y
 	STA PPU_Buffer,X
 	INX
 	INY
@@ -108,7 +109,7 @@ loc_26_A125:
 	CLC
 	ADC #$07
 	STA PPU_BufferLen
-	INC $03CD
+	INC StatusBar_Step
 	RTS
 StatusBar_Strings1:
 	.byte $2B, $00, $03, $FC, $A0, $A1, $2B, $03, $1B, $F0, $F0, $A1, $F0, $F0, $A1, $F0
@@ -132,17 +133,17 @@ StatusBar_Strings2:
 	.byte $52, $A4, $2B, $74, $0C, $A5, $A8, $A4, $A4, $A9, $A4, $A4, $A9, $A4, $A4, $A5
 	.byte $FC, $00
 StatusBar_StringPtrs:
+StatusBar_Update_Data3 = * + 1
 	.word StatusBar_Strings2
 	.word StatusBar_Strings1
 StatusBar_PieceStart:
 	.byte $00, $0F, $1E, $23, $41, $65, $28, $89, $81, $90, $9F, $A4, $2A, $4E, $00, $72
 StatusBar_PieceEnd:
 	.byte $0F, $1E, $23, $28, $65, $89, $41, $A2, $90, $9F, $A4, $A9, $4E, $72, $2A, $81
-dat_26_A283:
-dat_26_A284 = * + 1
+StatusBar_Update_Data4:
+StatusBar_Update_Data5 = * + 1
 	.word dat_26_A2AB
-	.word dat_26_A287
-dat_26_A287:
+	.word StatusBar_Update_Data5+3
 	.byte $FE, $FE, $FE, $FE, $20, $21, $30, $31, $22, $23, $32, $33, $0E, $0F, $1E, $1F
 	.byte $0A, $0B, $1A, $1B, $00, $01, $10, $11, $28, $29, $38, $39, $24, $25, $34, $35
 	.byte $06, $07, $16, $17
@@ -154,7 +155,7 @@ loc_26_A2B3:
 	TAX
 	LDA StatusBar_StringPtrs,X
 	STA Temp_0E
-	LDA StatusBar_StringPtrs+1,X
+	LDA StatusBar_Update_Data3,X
 	STA Temp_0F
 	LDY $03CC
 	LDA StatusBar_PieceEnd,Y
@@ -178,7 +179,7 @@ loc_26_A2D3:
 loc_26_A2E9:
 	LDY $05D2
 loc_26_A2EC:
-	LDA dat_26_A322,Y
+	LDA StatusBar_Update_Data6,Y
 	CLC
 	ADC PPU_BufferLen
 	STA Temp_0C
@@ -192,9 +193,9 @@ loc_26_A2EC:
 	SBC #$04
 	CMP #$03
 	BCS loc_26_A30A
-	JSR sub_26_A329
+	JSR StatusBar_Update_Sub1
 loc_26_A30A:
-	JSR sub_26_A3D9
+	JSR StatusBar_Update_Sub2
 	INC $03CC
 	LDA $03CC
 	AND #$07
@@ -202,15 +203,15 @@ loc_26_A30A:
 	LDA $05D2
 	BNE loc_26_A325
 	LDA #$00
-	STA $03CD
+	STA StatusBar_Step
 	RTS
-dat_26_A322:
+StatusBar_Update_Data6:
 	.byte $0C, $06, $09
 loc_26_A325:
-	INC $03CD
+	INC StatusBar_Step
 loc_26_A328:
 	RTS
-sub_26_A329:
+StatusBar_Update_Sub1:
 	LDA $05D2
 	BNE loc_26_A33E
 	LDA #$09
@@ -232,9 +233,9 @@ loc_26_A348:
 	LDA $05D2
 	ASL A
 	TAX
-	LDA dat_26_A283,X
+	LDA StatusBar_Update_Data4,X
 	STA Temp_0E
-	LDA dat_26_A284,X
+	LDA StatusBar_Update_Data5,X
 	STA Temp_0F
 	LDA $03CC
 	CMP #$0E
@@ -316,7 +317,7 @@ loc_26_A3B2:
 	DEC Temp_0A
 	BPL loc_26_A39F
 	RTS
-sub_26_A3D9:
+StatusBar_Update_Sub2:
 	LDA $03CC
 	AND #$07
 	JSR JumpTable_Dispatch
@@ -365,15 +366,15 @@ loc_26_A42F:
 	BNE loc_26_A42F
 loc_26_A43B:
 	RTS
-dat_26_A43C:
+StatusBar_Update_Data7:
 	.byte $18, $E8
-dat_26_A43E:
+StatusBar_Update_Data8:
 	.byte $D8, $00
-dat_26_A440:
+StatusBar_Update_Data9:
 	.byte $18, $C0
-dat_26_A442:
+StatusBar_Update_Data10:
 	.byte $01, $FF
-dat_26_A444:
+StatusBar_Update_Data11:
 	.byte $00, $07
 loc_26_A446:
 	LDA $03D4
@@ -392,13 +393,13 @@ loc_26_A45E:
 	EOR #$01
 	STA $05D2
 	LDA #$00
-	STA $03CD
+	STA StatusBar_Step
 	JMP loc_26_A092
-sub_26_A46E:
+StatusBar_Update_Sub3:
 	LDA #$0C
 	STA $03CC
 	LDA #$03
-	STA $03CD
+	STA StatusBar_Step
 	LDA #$00
 	STA $03D0
 	LDA #$18
@@ -418,17 +419,17 @@ loc_26_A48B:
 	STA Sound_RequestSFX
 	LDA $03D0
 	CLC
-	ADC dat_26_A442,X
+	ADC StatusBar_Update_Data10,X
 	STA $03D0
 	LDA $03CF
 	CLC
-	ADC dat_26_A43C,X
+	ADC StatusBar_Update_Data7,X
 	STA $03CF
-	CMP dat_26_A43E,X
+	CMP StatusBar_Update_Data8,X
 	BNE loc_26_A4BD
-	LDA dat_26_A444,X
+	LDA StatusBar_Update_Data11,X
 	STA $03D0
-	LDA dat_26_A440,X
+	LDA StatusBar_Update_Data9,X
 	STA $03CF
 loc_26_A4BD:
 	LDA $03D0
@@ -436,7 +437,7 @@ loc_26_A4BD:
 	ADC $03CE
 	CLC
 	ADC #$01
-	JSR sub_26_A4F1
+	JSR StatusBar_Update_Sub4
 	JMP loc_26_A4E0
 loc_26_A4CD:
 	LDA Pad_PressedNow
@@ -451,11 +452,11 @@ loc_26_A4D3:
 	JMP loc_26_A502
 loc_26_A4E0:
 	JMP loc_26_A78A
-dat_26_A4E3:
+StatusBar_Update_Data12:
 	.byte $16, $16, $2A, $2A, $2A, $16, $2A, $16, $27, $18, $07, $17, $27, $27
-sub_26_A4F1:
+StatusBar_Update_Sub4:
 	TAX
-	LDA dat_26_A4E3,X
+	LDA StatusBar_Update_Data12,X
 	STA $07D1
 	LDA #$36
 	STA $07B6
@@ -485,9 +486,9 @@ dat_26_A519:
 	.word loc_26_A576
 	.word loc_26_A5EA
 	.word loc_26_A634
-dat_26_A52B:
+StatusBar_Update_Data13:
 	.byte $00, $20, $20, $20, $20, $20, $20, $20, $20
-dat_26_A534:
+StatusBar_Update_Data14:
 	.byte $00, $01, $02, $03, $04, $05, $06, $07, $08, $FF
 dat_26_A53E:
 	.byte $16
@@ -521,9 +522,9 @@ loc_26_A592:
 	JSR sub_26_A5D7
 	LDA #$06
 	STA $5E
-	LDA dat_26_A52B,X
+	LDA StatusBar_Update_Data13,X
 	STA Sound_RequestSFX
-	LDA dat_26_A534,X
+	LDA StatusBar_Update_Data14,X
 	LDX Player_Current
 	STA $03DA
 	CMP #$07
@@ -547,7 +548,7 @@ sub_26_A5C6:
 	ADC $03CE
 	TAX
 	DEC $7C2D,X
-	JSR sub_26_A46E
+	JSR StatusBar_Update_Sub3
 	JMP loc_26_A78A
 sub_26_A5D7:
 	LDA dat_26_A53E,Y
@@ -589,15 +590,15 @@ sub_26_A61A:
 	STA Music_Request
 	JSR sub_26_A5C6
 	JMP loc_26_A45E
-dat_26_A62A:
+StatusBar_Update_Data15:
 	.byte $45, $46
-dat_26_A62C:
+StatusBar_Update_Data16:
 	.byte $FE, $FE
-dat_26_A62E:
+StatusBar_Update_Data17:
 	.byte $E1, $FE
-dat_26_A630:
+StatusBar_Update_Data18:
 	.byte $FE, $C0
-dat_26_A632:
+StatusBar_Update_Data19:
 	.byte $E1, $C0
 loc_26_A634:
 	LDA #$03
@@ -617,7 +618,7 @@ loc_26_A64B:
 	LSR Temp_01
 	PHA
 	TAX
-	LDA dat_26_A62A,X
+	LDA StatusBar_Update_Data15,X
 	STA (TileMem_Ptr),Y
 	TYA
 	ASL A
@@ -660,13 +661,13 @@ loc_26_A677:
 	LDA #$82
 	STA PPU_Buffer+2,Y
 	STA PPU_Buffer+7,Y
-	LDA dat_26_A62C,X
+	LDA StatusBar_Update_Data16,X
 	STA PPU_Buffer+3,Y
-	LDA dat_26_A62E,X
+	LDA StatusBar_Update_Data17,X
 	STA PPU_Buffer+4,Y
-	LDA dat_26_A630,X
+	LDA StatusBar_Update_Data18,X
 	STA PPU_Buffer+8,Y
-	LDA dat_26_A632,X
+	LDA StatusBar_Update_Data19,X
 	STA PPU_Buffer+9,Y
 	LDA #$00
 	STA PPU_Buffer+10,Y
@@ -679,14 +680,14 @@ loc_26_A677:
 	STA Sound_RequestSFX
 	LDA #$14
 	STA $03D4
-	JSR sub_26_A6EC
+	JSR StatusBar_Update_Sub5
 	JMP sub_26_A5C6
 	.byte $00, $F0
-dat_26_A6E0:
+StatusBar_Update_Data20:
 	.byte $2B
-dat_26_A6E1:
+StatusBar_Update_Data21:
 	.byte $3D, $2B, $39, $2B, $35, $2B, $31, $2D, $2F, $2D, $2F
-sub_26_A6EC:
+StatusBar_Update_Sub5:
 	LDA Player_InAir
 	SEC
 	SBC #$08
@@ -733,12 +734,12 @@ loc_26_A716:
 	AND #$1C
 	LSR A
 	TAY
-	LDA dat_26_A6E0,Y
+	LDA StatusBar_Update_Data20,Y
 	STA Sprite_RAM+97
 	STA Sprite_RAM+109
 	STA Sprite_RAM+113
 	STA Sprite_RAM+125
-	LDA dat_26_A6E1,Y
+	LDA StatusBar_Update_Data21,Y
 	STA Sprite_RAM+101
 	STA Sprite_RAM+105
 	STA Sprite_RAM+117
@@ -749,9 +750,9 @@ loc_26_A716:
 	JMP loc_26_A45E
 loc_26_A777:
 	RTS
-dat_26_A778:
+StatusBar_Update_Data22:
 	.byte $01
-dat_26_A779:
+StatusBar_Update_Data23:
 	.byte $01, $85, $85, $87, $87, $9D, $9F, $81, $81, $83, $83, $8B, $8B, $A9, $A9, $99
 	.byte $9B
 loc_26_A78A:
@@ -777,9 +778,9 @@ loc_26_A798:
 	TXA
 	ASL A
 	TAX
-	LDA dat_26_A778,X
+	LDA StatusBar_Update_Data22,X
 	STA Sprite_RAM+1
-	LDA dat_26_A779,X
+	LDA StatusBar_Update_Data23,X
 	STA Sprite_RAM+5
 	LDA Sprite_RAM+1
 	CMP Sprite_RAM+5
@@ -830,15 +831,15 @@ loc_26_A7F2:
 loc_26_A80F:
 	LDX Temp_04
 	RTS
-dat_26_A812:
+Level_SwitchArea_Data1:
 	.byte $8F
-dat_26_A813:
+Level_SwitchArea_Data2:
 	.byte $A5, $9C, $A5, $6B, $A6, $52, $A7, $B8, $A7, $AF, $AA, $21, $AC, $9A, $AC
-dat_26_A822:
+Level_SwitchArea_Data3:
 	.byte $CA
-dat_26_A823:
+Level_SwitchArea_Data4:
 	.byte $C9, $CC, $C9, $CE, $C9, $D0, $C9, $D2, $C9, $EF, $C9, $F1, $C9, $F3, $C9
-dat_26_A832:
+Level_SwitchArea_Data5:
 	.byte $0E, $0E, $0E, $0E, $0E, $0E, $0E, $0E
 loc_26_A83A:
 	JSR sub_26_AB53
@@ -855,7 +856,7 @@ loc_26_A83D:
 	STA $05DC
 	STA $057E
 	INC $7955
-	JSR sub_26_A8A2
+	JSR Level_SwitchArea
 	LDA Scroll_X
 	STA $7994
 	LDA Scroll_XHi
@@ -888,7 +889,8 @@ loc_26_A893:
 	STA Scroll_X
 loc_26_A89F:
 	JMP loc_62_896E
-sub_26_A8A2:
+; By $03C7: 1 loads the next area's layout and objects (Level_NextLayout/Objects, set from a header or by a door or pipe object).
+Level_SwitchArea:
 	LDA $03C7
 	JSR JumpTable_Dispatch
 dat_26_A8A8:
@@ -899,16 +901,16 @@ dat_26_A8A8:
 	.word loc_26_AA6F
 	.word loc_26_AAB5
 sub_26_A8B4:
-	LDA $06D9
+	LDA Level_NextLayout
 	STA Level_LayoutPtr
 	STA $7CED
-	LDA $06DA
+	LDA Level_NextLayout+1
 	STA Level_LayoutPtr+1
 	STA $7CEE
-	LDA $06DB
+	LDA Level_NextObjects
 	STA Level_ObjectsPtr
 	STA $7CEF
-	LDA $06DC
+	LDA Level_NextObjects+1
 	STA Level_ObjectsPtr+1
 	STA $7CF0
 	LDA $06D7
@@ -925,18 +927,18 @@ loc_26_A8E3:
 	LDA Level_Tileset
 	STA $06D6
 	LDY World_Current
-	LDA dat_26_A832,Y
+	LDA Level_SwitchArea_Data5,Y
 	STA Level_Tileset
 	TYA
 	ASL A
 	TAY
-	LDA dat_26_A812,Y
+	LDA Level_SwitchArea_Data1,Y
 	STA Level_LayoutPtr
-	LDA dat_26_A813,Y
+	LDA Level_SwitchArea_Data2,Y
 	STA Level_LayoutPtr+1
-	LDA dat_26_A822,Y
+	LDA Level_SwitchArea_Data3,Y
 	STA Level_ObjectsPtr
-	LDA dat_26_A823,Y
+	LDA Level_SwitchArea_Data4,Y
 	STA Level_ObjectsPtr+1
 	LDX Player_XHi
 	LDA $03EC,X
@@ -970,14 +972,14 @@ loc_26_A93A:
 	LSR A
 	LSR A
 	TAY
-	LDA dat_26_A981,Y
+	LDA Level_SwitchArea_Data6,Y
 	PHA
 	AND #$0F
 	STA Player_YHi
 	PLA
 	AND #$F0
 	STA Player_Y
-	LDA dat_26_A989,Y
+	LDA Level_SwitchArea_Data7,Y
 	STA Scroll_Y
 	LDA #$00
 	STA Scroll_X
@@ -994,9 +996,9 @@ loc_26_A964:
 	LDA $7CF0
 	STA Level_ObjectsPtr+1
 	JMP loc_26_A999
-dat_26_A981:
+Level_SwitchArea_Data6:
 	.byte $00, $40, $70, $B0, $F0, $41, $71, $81
-dat_26_A989:
+Level_SwitchArea_Data7:
 	.byte $00, $00, $30, $70, $B0, $EF, $EF, $EF
 loc_26_A991:
 	LDA #$00
@@ -1053,14 +1055,14 @@ loc_26_A9DB:
 	LSR A
 	LSR A
 	TAY
-	LDA dat_26_A981,Y
+	LDA Level_SwitchArea_Data6,Y
 	PHA
 	AND #$0F
 	STA Player_YHi
 	PLA
 	AND #$F0
 	STA Player_Y
-	LDA dat_26_A989,Y
+	LDA Level_SwitchArea_Data7,Y
 	STA Scroll_Y
 	LDA #$00
 	STA Scroll_X
@@ -1088,44 +1090,44 @@ loc_26_AA24:
 	LDA #$EF
 	STA Scroll_Y
 loc_26_AA2C:
-	JSR sub_26_AA3E
-	JSR sub_62_9627
+	JSR Level_SwitchArea_Sub1
+	JSR Level_SwitchArea_Sub2
 	CMP Scroll_XHi
 	BNE loc_26_AA3D
 	LDA #$00
 	STA Scroll_X
-	JSR sub_26_AA3E
+	JSR Level_SwitchArea_Sub1
 loc_26_AA3D:
 	RTS
-sub_26_AA3E:
+Level_SwitchArea_Sub1:
 	LDA Scroll_X
 	STA $E9
 	LDA Scroll_XHi
 	JMP sub_62_94E2
-dat_26_AA47:
+Level_SwitchArea_Data8:
 	.byte $42
-dat_26_AA48:
+Level_SwitchArea_Data9:
 	.byte $A5, $42, $A5, $42, $A5, $42, $A5, $42, $A5, $42, $A5, $42, $A5, $42, $A5
-dat_26_AA57:
+Level_SwitchArea_Data10:
 	.byte $00
-dat_26_AA58:
+Level_SwitchArea_Data11:
 	.byte $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0, $00, $C0
-dat_26_AA67:
+Level_SwitchArea_Data12:
 	.byte $01, $01, $01, $01, $01, $01, $01, $01
 loc_26_AA6F:
 	LDY World_Current
-	LDA dat_26_AA67,Y
+	LDA Level_SwitchArea_Data12,Y
 	STA Level_Tileset
 	TYA
 	ASL A
 	TAY
-	LDA dat_26_AA47,Y
+	LDA Level_SwitchArea_Data8,Y
 	STA Level_LayoutPtr
-	LDA dat_26_AA48,Y
+	LDA Level_SwitchArea_Data9,Y
 	STA Level_LayoutPtr+1
-	LDA dat_26_AA57,Y
+	LDA Level_SwitchArea_Data10,Y
 	STA Level_ObjectsPtr
-	LDA dat_26_AA58,Y
+	LDA Level_SwitchArea_Data11,Y
 	STA Level_ObjectsPtr+1
 	LDA #$00
 	STA Player_XHi

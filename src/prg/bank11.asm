@@ -1983,7 +1983,7 @@ loc_11_B09D:
 	BPL loc_11_B0BB
 	JSR sub_11_B1FF
 	BCC loc_11_B0BB
-	LDA $03CD
+	LDA StatusBar_Step
 	BNE loc_11_B0BB
 	LDA #$0D
 	STA $072B
@@ -2129,7 +2129,7 @@ sub_11_B1FF:
 	LDA Objects_YHi+3
 	BNE loc_11_B229
 	LDY Temp_0C
-	LDA $03C9
+	LDA Map_DrawStage
 	BNE loc_11_B229
 	LDA $0710
 	BNE loc_11_B229

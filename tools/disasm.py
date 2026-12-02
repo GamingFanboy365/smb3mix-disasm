@@ -1343,6 +1343,18 @@ def name_by_owner(t, cfg):
              if a in t.labels.get(b, {}) and t.in_bank(b, a) and t.cls[b][a - t.base[b]] == CODE}
     stop = set(named)
     assign({n: flood([k], stop, True) for k, n in named.items()})
+    # for the report: how many unnamed labels each unnamed routine would
+    # name if it were named (labels reached from it and no other routine)
+    subs = [(b, a) for b in t.labels for a, k in t.labels[b].items()
+            if k == 'sub' and (b, a) not in cfg.names]
+    stop2 = stop | set(subs)
+    reach = {k: flood([k], stop2, True) for k in subs}
+    cnt = collections.Counter()
+    for k, (code, data) in reach.items():
+        for x in data:
+            cnt[x] += 1
+    t.name_gain = sorted(((sum(1 for x in reach[k][1] if cnt[x] == 1 and x[1] in t.labels.get(x[0], {})
+                                and x not in cfg.names), k) for k in subs), reverse=True)
 
 def progress(t, cfg, prg, writer):
     """Measure how complete the disassembly is.
@@ -1865,6 +1877,10 @@ def main():
                     i = j
             for n, b, s0, e0 in sorted(runs, key=lambda r: (-r[0], r[1], r[2])):
                 f.write(f'  {b:2d} {s0:04X}-{e0:04X}: {n}\n')
+            f.write('\nunnamed routines by the tables only they read (naming one names those too):\n')
+            for g, (b, a) in getattr(t, 'name_gain', [])[:60]:
+                if g:
+                    f.write(f'  {g:3d}  bank {b} {a:04X}\n')
             f.write('\nfar calls:\n')
             for c in t.farcalls:
                 f.write(f'  bank {c[0]} {c[1]:04X}: maps bank {c[2]}, calls {c[3]:04X} in bank {c[4]}\n')

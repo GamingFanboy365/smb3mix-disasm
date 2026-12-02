@@ -1495,7 +1495,7 @@ loc_27_BCDF:
 	CMP #$02
 	BEQ loc_27_BD67
 	LDA #<Slope_Heights
-	STA Objects_Var2+5
+	STA Slope_Ptr
 	TYA
 	LSR A
 	LSR A
@@ -1503,7 +1503,7 @@ loc_27_BCDF:
 	LSR A
 	CLC
 	ADC #>Slope_Heights
-	STA Objects_Var2+6
+	STA Slope_Ptr+1
 	TYA
 	ASL A
 	ASL A
@@ -1514,7 +1514,7 @@ loc_27_BCDF:
 	TAY
 	LDA Gravity_Inverted
 	BNE loc_27_BD53
-	LDA (Objects_Var2+5),Y
+	LDA (Slope_Ptr),Y
 	AND #$0F
 	STA Temp_01
 	LDA Temp_05
@@ -1533,7 +1533,7 @@ loc_27_BD4F:
 	TYA
 	JMP loc_27_BCC8
 loc_27_BD53:
-	LDA (Objects_Var2+5),Y
+	LDA (Slope_Ptr),Y
 	LSR A
 	LSR A
 	LSR A

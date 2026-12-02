@@ -397,10 +397,10 @@ loc_62_8619:
 	STA Scroll_XHi
 	JSR sub_62_94E2
 loc_62_862B:
-	JSR sub_10_CA43
+	JSR Map_DrawStep
 	LDA #$00
 	JSR DrawPPUString
-	LDA $03C9
+	LDA Map_DrawStage
 	BNE loc_62_862B
 	LDA $072B
 	BNE loc_62_86AE
@@ -487,15 +487,15 @@ loc_62_86EA:
 	STA Page_A000
 	JSR MapPage_A000
 	JSR sub_11_B6D2
-	LDA $03CD
+	LDA StatusBar_Step
 	BNE loc_62_8705
 	LDA $05D2
 	BEQ loc_62_871E
 loc_62_8705:
-	LDA #.bank(sub_26_A070)
+	LDA #.bank(StatusBar_Update)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_26_A070
+	JSR StatusBar_Update
 	LDA #$0B
 	STA Page_A000
 	JSR MapPage_A000
@@ -749,10 +749,10 @@ loc_62_891E:
 	BNE loc_62_8933
 	LDA #$16
 	STA Page_C000
-	LDA #.bank(sub_12_B05A)
+	LDA #.bank(Map_InitWorld)
 	STA Page_A000
 	JSR MapPage_Both
-	JSR sub_12_B05A
+	JSR Map_InitWorld
 loc_62_8933:
 	LDA World_Current
 	CMP #$08
@@ -1363,13 +1363,13 @@ loc_62_8E60:
 	LDA #.bank(sub_26_B448)
 	STA Page_A000
 	JSR MapPage_A000
-	LDA $03CD
+	LDA StatusBar_Step
 	BNE loc_62_8E9B
 	JSR sub_26_B448
 	LDA $05D2
 	BEQ loc_62_8EA3
 loc_62_8E9B:
-	JSR sub_26_A070
+	JSR StatusBar_Update
 loc_62_8E9E:
 	LDA #$00
 	STA $7954
@@ -1678,10 +1678,10 @@ loc_62_9146:
 	STA Scroll_XHi
 	JSR sub_62_94E2
 loc_62_9158:
-	JSR sub_10_CA43
+	JSR Map_DrawStep
 	LDA #$00
 	JSR DrawPPUString
-	LDA $03C9
+	LDA Map_DrawStage
 	BNE loc_62_9158
 	LDA Map_State
 	BNE loc_62_9189
@@ -2245,7 +2245,7 @@ Level_InitByTileset_Data13:
 	.byte $44, $4C, $54, $5C, $64, $6C, $74, $84, $C0, $8C, $00
 Level_InitByTileset_Data14:
 	.byte $00, $18
-sub_62_9627:
+Level_SwitchArea_Sub2:
 	LDY Level_Tileset
 	LDA Tileset_BankA000,Y
 	STA Page_A000
@@ -2271,16 +2271,16 @@ loc_62_9644:
 	BEQ loc_62_9697
 	LDY #$00
 	LDA (Level_LayoutPtr),Y
-	STA $06D9
+	STA Level_NextLayout
 	INY
 	LDA (Level_LayoutPtr),Y
-	STA $06DA
+	STA Level_NextLayout+1
 	INY
 	LDA (Level_LayoutPtr),Y
-	STA $06DB
+	STA Level_NextObjects
 	INY
 	LDA (Level_LayoutPtr),Y
-	STA $06DC
+	STA Level_NextObjects+1
 	INY
 	LDA $03C7
 	BNE loc_62_9697

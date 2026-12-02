@@ -221,11 +221,11 @@ sub_08_A1F3:
 	ORA #$10
 	STA Sound_RequestSFX1
 	LDA Player_X
-	STA Objects_Var2+5
+	STA Slope_Ptr
 	LDA Player_Y
 	AND #$F0
-	STA Objects_Var2+6
-	DEC Objects_Var2+6
+	STA Slope_Ptr+1
+	DEC Slope_Ptr+1
 	LDA Level_IsVertical
 	BNE loc_08_A21B
 	LDA Scroll_Y
@@ -345,8 +345,8 @@ loc_08_A2DC:
 	LDA #$03
 	STA $F1
 	LDA #$FF
-	STA Objects_Var2+5
-	STA Objects_Var2+6
+	STA Slope_Ptr
+	STA Slope_Ptr+1
 loc_08_A302:
 	LDA #$01
 	STA $056E
@@ -2301,9 +2301,9 @@ sub_08_B1F8:
 	RTS
 loc_08_B206:
 	LDA #<Slope_Heights
-	STA Objects_Var2+5
+	STA Slope_Ptr
 	LDA #>Slope_Heights
-	STA Objects_Var2+6
+	STA Slope_Ptr+1
 	LDA $0559
 	BEQ loc_08_B229
 	LDA Level_Tileset
@@ -2312,9 +2312,9 @@ loc_08_B206:
 	CMP #$0E
 	BEQ loc_08_B226
 	LDA #$EE
-	STA Objects_Var2+5
+	STA Slope_Ptr
 	LDA #$7C
-	STA Objects_Var2+6
+	STA Slope_Ptr+1
 loc_08_B226:
 	JMP loc_08_B887
 loc_08_B229:
@@ -3381,8 +3381,8 @@ loc_08_B9F5:
 	LSR A
 	LSR A
 	CLC
-	ADC Objects_Var2+6
-	STA Objects_Var2+6
+	ADC Slope_Ptr+1
+	STA Slope_Ptr+1
 	TYA
 	ASL A
 	ASL A
@@ -3436,7 +3436,7 @@ loc_08_BA53:
 loc_08_BA5F:
 	LDA Gravity_Inverted
 	BEQ loc_08_BA7B
-	LDA (Objects_Var2+5),Y
+	LDA (Slope_Ptr),Y
 	AND #$0F
 	STA Temp_01
 	LDA Player_Y
@@ -3454,7 +3454,7 @@ loc_08_BA7B:
 	ADC dat_08_B0F5,X
 	AND #$0F
 	STA Temp_00
-	LDA (Objects_Var2+5),Y
+	LDA (Slope_Ptr),Y
 	LSR A
 	LSR A
 	LSR A
@@ -3533,7 +3533,7 @@ loc_08_BAEF:
 	ASL A
 	ASL A
 	ASL A
-	CMP (Objects_Var2+5),Y
+	CMP (Slope_Ptr),Y
 	BEQ loc_08_BB14
 	BCC loc_08_BB14
 loc_08_BB0A:
@@ -3542,7 +3542,7 @@ loc_08_BB0B:
 	LDA Temp_0D
 	AND #$0F
 	SEC
-	SBC (Objects_Var2+5),Y
+	SBC (Slope_Ptr),Y
 	BMI loc_08_BB0A
 loc_08_BB14:
 	LDA #$00
@@ -3551,7 +3551,7 @@ loc_08_BB14:
 	STA $05D4
 	LDA Gravity_Inverted
 	BEQ loc_08_BB2D
-	LDA (Objects_Var2+5),Y
+	LDA (Slope_Ptr),Y
 	LSR A
 	LSR A
 	LSR A
@@ -3559,7 +3559,7 @@ loc_08_BB14:
 	STA Temp_00
 	JMP loc_08_BB33
 loc_08_BB2D:
-	LDA (Objects_Var2+5),Y
+	LDA (Slope_Ptr),Y
 	AND #$0F
 	STA Temp_00
 loc_08_BB33:

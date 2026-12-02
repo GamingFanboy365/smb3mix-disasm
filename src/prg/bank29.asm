@@ -623,7 +623,7 @@ loc_29_C609:
 	BPL loc_29_C5FD
 	LDA $0567
 	BEQ loc_29_C662
-	LDA Objects_Var2+5
+	LDA Slope_Ptr
 	SEC
 	SBC Scroll_X
 	STA Sprite_RAM+3
@@ -632,7 +632,7 @@ loc_29_C609:
 	ADC #$08
 	STA Sprite_RAM+11
 	STA Sprite_RAM+15
-	LDA Objects_Var2+6
+	LDA Slope_Ptr+1
 	SEC
 	SBC Camera_Y
 	PHA
@@ -1461,7 +1461,7 @@ loc_29_CC1C:
 	JSR sub_29_CD95
 	LDY #$05
 loc_29_CC38:
-	LDA Objects_Var2+5
+	LDA Slope_Ptr
 	CLC
 	ADC #$10
 	STA Sprite_RAM,X
@@ -1606,13 +1606,13 @@ loc_29_CD5E:
 loc_29_CD6B:
 	JMP loc_29_CDC7
 loc_29_CD6E:
-	DEC Objects_Var2+6
-	LDA Objects_Var2+5
+	DEC Slope_Ptr+1
+	LDA Slope_Ptr
 	CMP #$60
 	BCC loc_29_CD80
 	CLC
-	ADC Objects_Var2+6
-	STA Objects_Var2+5
+	ADC Slope_Ptr+1
+	STA Slope_Ptr
 	LDA #$70
 	STA $0500
 loc_29_CD80:
@@ -1628,7 +1628,7 @@ loc_29_CD80:
 sub_29_CD95:
 	LDY #$0E
 loc_29_CD97:
-	LDA Objects_Var2+5
+	LDA Slope_Ptr
 	STA Sprite_RAM,X
 	LDA dat_29_CD18,Y
 	STA Sprite_RAM+1,X

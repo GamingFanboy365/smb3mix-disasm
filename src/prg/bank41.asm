@@ -1941,7 +1941,7 @@ loc_41_AFAD:
 	STA Objects_Var1+5,X
 	LDA Objects_YHi,X
 	SBC #$00
-	STA Objects_Var2+5,X
+	STA Slope_Ptr,X
 loc_41_AFE2:
 	PLA
 	STA Objects_XHi,X
@@ -3858,13 +3858,13 @@ sub_41_BE61:
 	LDA dat_41_BDF8,Y
 	STA $06D7
 	LDA dat_41_BDF9,Y
-	STA $06D9
+	STA Level_NextLayout
 	LDA dat_41_BDFA,Y
-	STA $06DA
+	STA Level_NextLayout+1
 	LDA dat_41_BDFB,Y
-	STA $06DB
+	STA Level_NextObjects
 	LDA dat_41_BDFC,Y
-	STA $06DC
+	STA Level_NextObjects+1
 	TXA
 	PHA
 	LDX Scroll_XHi

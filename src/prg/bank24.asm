@@ -833,13 +833,13 @@ loc_24_A7FE:
 	STA Player_Y
 	LDA #$60
 	STA Player_X,X
-	LDA Objects_Var2+5,X
+	LDA Slope_Ptr,X
 	BEQ loc_24_A835
 	JSR TitleScreen_Sub11
-	LDA Objects_Var2+5,X
+	LDA Slope_Ptr,X
 	CLC
 	ADC #$07
-	STA Objects_Var2+5,X
+	STA Slope_Ptr,X
 	LDA $7E,X
 	CMP #$80
 	PHP
@@ -848,7 +848,7 @@ loc_24_A7FE:
 	PLP
 	BCC loc_24_A864
 	LDA #$00
-	STA Objects_Var2+5,X
+	STA Slope_Ptr,X
 	LDA a:Objects_ScreenX
 	ORA Temp_07
 	STA a:Objects_ScreenX
@@ -1352,7 +1352,7 @@ loc_24_ABF2:
 	LDA Player_Character,X
 	TAX
 	LDA #$A1
-	STA Objects_Var2+5,X
+	STA Slope_Ptr,X
 	LDA #$01
 	STA Sound_RequestSFX1
 	LDA Objects_ScreenX
@@ -1492,12 +1492,12 @@ loc_24_AD29:
 	STA Player_XHi,X
 	RTS
 TitleScreen_Sub11:
-	LDA Objects_Var2+5,X
+	LDA Slope_Ptr,X
 	BMI sub_24_AD4D
 	CMP #$40
 	BMI sub_24_AD4D
 	LDA #$40
-	STA Objects_Var2+5,X
+	STA Slope_Ptr,X
 sub_24_AD4D:
 	TXA
 	PHA
@@ -2028,17 +2028,17 @@ loc_24_B3B6:
 	TXA
 	ASL A
 	ASL A
-	STA Objects_Var2+5,X
+	STA Slope_Ptr,X
 loc_24_B3CE:
 	LDA TitleScreen_Data3+3,X
 	STA Objects_Var1+2,X
 	LDA dat_24_B3AD,X
 	STA Objects_XHi+5,X
 	LDY a:Objects_X+2,X
-	LDA Objects_Var2+5,X
+	LDA Slope_Ptr,X
 	CLC
 	ADC dat_24_B3B0,Y
-	STA Objects_Var2+5,X
+	STA Slope_Ptr,X
 	CMP dat_24_B3B2,Y
 	BNE loc_24_B3F0
 	LDA a:Objects_X+2,X

@@ -713,7 +713,7 @@ loc_30_C52A:
 	BPL loc_30_C53C
 	AND #$F0
 loc_30_C53C:
-	STA Objects_Var2+5
+	STA Slope_Ptr
 	LDA Gravity_Inverted
 	BEQ loc_30_C553
 	LDA Player_Y
@@ -740,7 +740,7 @@ loc_30_C561:
 	SEC
 	SBC #$01
 loc_30_C56A:
-	STA Objects_Var2+6
+	STA Slope_Ptr+1
 	RTS
 dat_30_C56D:
 	.byte $18, $70, $D8, $80

@@ -11,12 +11,12 @@ sub_43_A019:
 	LDX #$07
 loc_43_A020:
 	STX Object_Slot
-	JSR sub_43_A029
+	JSR ExtraObj_Update
 	DEX
 	BPL loc_43_A020
 loc_43_A028:
 	RTS
-sub_43_A029:
+ExtraObj_Update:
 	LDA ExtraObj_ID,X
 	BEQ loc_43_A028
 	LDA $05DE
@@ -56,7 +56,7 @@ loc_43_A05C:
 	BCS loc_43_A0B2
 	BCC loc_43_A081
 loc_43_A07E:
-	JSR sub_43_AE5F
+	JSR ExtraObj_Update_Sub16
 loc_43_A081:
 	LDA ExtraObj_Y,X
 	CLC
@@ -92,7 +92,7 @@ loc_43_A0B5:
 	BCS loc_43_A0D8
 	AND #$01
 	STA Temp_01
-	JSR sub_43_AFBF
+	JSR ExtraObj_Update_Sub18
 	BPL loc_43_A0D8
 	LDY ExtraObj_SpawnIndex,X
 	LDA Level_SpawnState,Y
@@ -129,14 +129,14 @@ dat_43_A0DE:
 	.word loc_43_AFE8
 	.word loc_43_B09D
 	.word loc_43_B255
-dat_43_A112:
+ExtraObj_Update_Data1:
 	.byte $49, $4F, $49, $4F
-dat_43_A116:
+ExtraObj_Update_Data2:
 	.byte $03, $43, $03, $03
 loc_43_A11A:
 	LDA #$12
 	STA CHRBank_Regs+4
-	JSR sub_43_A183
+	JSR ExtraObj_Update_Sub1
 	LDA Objects_Frozen
 	BNE loc_43_A15F
 	LDA ExtraObj_Y,X
@@ -147,7 +147,7 @@ loc_43_A11A:
 	SEC
 	SBC #$08
 	STA ExtraObj_X,X
-	JSR sub_43_AD6B
+	JSR ExtraObj_Update_Sub13
 	BCC loc_43_A15F
 	LDA ExtraObj_Y,X
 	AND #$F0
@@ -184,8 +184,8 @@ loc_43_A160:
 	LDA #$17
 	STA $042C,Y
 	RTS
-sub_43_A183:
-	JSR sub_43_ACDD
+ExtraObj_Update_Sub1:
+	JSR ExtraObj_Update_Sub12
 	JSR ExtraObj_SetSpritePos
 	LDA #$B7
 	STA Sprite_RAM+1,Y
@@ -194,15 +194,15 @@ sub_43_A183:
 	LSR A
 	AND #$03
 	STA Sprite_RAM+2,Y
-	JMP sub_43_A996
+	JMP ExtraObj_Update_Sub8
 ; No caller found.
 sub_43_A19A:
 	RTS
-dat_43_A19B:
+ExtraObj_Update_Data3:
 	.byte $01, $FF
-dat_43_A19D:
+ExtraObj_Update_Data4:
 	.byte $10, $F0
-dat_43_A19F:
+ExtraObj_Update_Data5:
 	.byte $00, $01, $02, $03, $04, $05, $06, $07, $08, $07, $06, $05, $04, $03, $02, $01
 loc_43_A1AF:
 	LDA Objects_Frozen
@@ -215,9 +215,9 @@ loc_43_A1AF:
 	TAY
 	LDA ExtraObj_XVel,X
 	CLC
-	ADC dat_43_A19B,Y
+	ADC ExtraObj_Update_Data3,Y
 	STA ExtraObj_XVel,X
-	CMP dat_43_A19D,Y
+	CMP ExtraObj_Update_Data4,Y
 	BNE loc_43_A1D1
 	INC ExtraObj_Var1,X
 loc_43_A1D1:
@@ -226,16 +226,16 @@ loc_43_A1D1:
 	TAY
 	LDA ExtraObj_YVel,X
 	CLC
-	ADC dat_43_A19B,Y
+	ADC ExtraObj_Update_Data3,Y
 	STA ExtraObj_YVel,X
-	CMP dat_43_A19D,Y
+	CMP ExtraObj_Update_Data4,Y
 	BNE loc_43_A1E9
 	INC ExtraObj_SpawnIndex,X
 loc_43_A1E9:
 	JSR ExtraObj_MoveY
 	LDA ExtraObj_XVel,X
 	BPL loc_43_A1F9
-	JSR sub_43_AD6B
+	JSR ExtraObj_Update_Sub13
 	LDA $7A03,X
 	BEQ loc_43_A1FC
 loc_43_A1F9:
@@ -248,7 +248,7 @@ loc_43_A1FC:
 	AND #$02
 	BNE loc_43_A236
 loc_43_A209:
-	JSR sub_43_ACDD
+	JSR ExtraObj_Update_Sub12
 	JSR ExtraObj_SetSpritePos
 	LDA $055B
 	LSR A
@@ -256,7 +256,7 @@ loc_43_A209:
 	TAX
 	LDA Sprite_RAM,Y
 	CLC
-	ADC dat_43_A19F,X
+	ADC ExtraObj_Update_Data5,X
 	STA Sprite_RAM,Y
 	TXA
 	LDX Object_Slot
@@ -268,7 +268,7 @@ loc_43_A22B:
 	STA Sprite_RAM+1,Y
 	LDA #$01
 	STA Sprite_RAM+2,Y
-	JMP sub_43_A996
+	JMP ExtraObj_Update_Sub8
 loc_43_A236:
 	RTS
 loc_43_A237:
@@ -284,11 +284,11 @@ loc_43_A244:
 	BEQ loc_43_A28A
 	BIT Pad_PressedNow
 	BVC loc_43_A28A
-	JSR sub_43_AE2C
+	JSR ExtraObj_Update_Sub14
 	LDA Temp_0E
 	CMP #$F8
 	BCC loc_43_A28A
-	JSR sub_43_AE45
+	JSR ExtraObj_Update_Sub15
 	LDA Temp_0E
 	CLC
 	ADC #$04
@@ -315,7 +315,7 @@ loc_43_A244:
 	STA $5B
 loc_43_A28A:
 	RTS
-dat_43_A28B:
+ExtraObj_Update_Data6:
 	.byte $30, $31, $32, $31
 loc_43_A28F:
 	LDA $06AC,X
@@ -341,7 +341,7 @@ loc_43_A29A:
 	STA $0523
 	LDA Objects_Var3+5,X
 	STA $0522
-	LDA dat_43_A28B,Y
+	LDA ExtraObj_Update_Data6,Y
 	STA $055A
 	CPY #$02
 	BNE loc_43_A2E5
@@ -410,7 +410,7 @@ loc_43_A33C:
 loc_43_A344:
 	INC ExtraObj_XVel,X
 loc_43_A347:
-	JSR sub_43_ACDD
+	JSR ExtraObj_Update_Sub12
 	LDA ExtraObj_ID,X
 	CMP #$13
 	BNE loc_43_A391
@@ -437,7 +437,7 @@ loc_43_A36C:
 	STA Sprite_RAM+2,Y
 	RTS
 loc_43_A37B:
-	JSR sub_43_A6C5
+	JSR ExtraObj_Update_Sub3
 	LDA #$75
 	STA Sprite_RAM+1,Y
 	STA Sprite_RAM+5,Y
@@ -466,13 +466,13 @@ loc_43_A3A6:
 	LSR A
 	AND #$03
 	TAX
-	LDA dat_43_A112,X
+	LDA ExtraObj_Update_Data1,X
 	STA Sprite_RAM+1,Y
-	LDA dat_43_A116,X
+	LDA ExtraObj_Update_Data2,X
 	STA Sprite_RAM+2,Y
 	LDX Object_Slot
 	RTS
-dat_43_A3C9:
+ExtraObj_Update_Data7:
 	.byte $07, $03, $01, $00
 loc_43_A3CD:
 	LDA ExtraObj_Var1,X
@@ -486,12 +486,12 @@ loc_43_A3CD:
 	AND #$03
 	TAY
 	LDA Frame_Counter
-	AND dat_43_A3C9,Y
+	AND ExtraObj_Update_Data7,Y
 	BNE loc_43_A3EB
 	JSR ExtraObj_MoveY
 	JSR ExtraObj_MoveX
 loc_43_A3EB:
-	JSR sub_43_ACDD
+	JSR ExtraObj_Update_Sub12
 	JSR ExtraObj_SetSpritePos
 	LDA #$73
 	STA Sprite_RAM+1,Y
@@ -564,7 +564,7 @@ loc_43_A46D:
 	AND #$02
 	BNE loc_43_A497
 loc_43_A47A:
-	JSR sub_43_ACDD
+	JSR ExtraObj_Update_Sub12
 	JSR ExtraObj_SetSpritePos
 	LDA $055B
 	LSR A
@@ -577,10 +577,10 @@ loc_43_A48C:
 	STA Sprite_RAM+1,Y
 	LDA #$01
 	STA Sprite_RAM+2,Y
-	JMP sub_43_A996
+	JMP ExtraObj_Update_Sub8
 loc_43_A497:
 	RTS
-dat_43_A498:
+ExtraObj_Update_Data8:
 	.byte $00, $01, $00, $FF
 loc_43_A49C:
 	LDA Objects_Frozen
@@ -622,9 +622,9 @@ loc_43_A4DF:
 	LSR A
 	LSR A
 	TAY
-	LDA dat_43_A498,Y
+	LDA ExtraObj_Update_Data8,Y
 	STA Temp_00
-	JSR sub_43_ACDD
+	JSR ExtraObj_Update_Sub12
 	JSR ExtraObj_SetSpritePos
 	LDA ExtraObj_X,X
 	CLC
@@ -649,9 +649,9 @@ loc_43_A518:
 	INC ExtraObj_XVel,X
 loc_43_A51E:
 	RTS
-dat_43_A51F:
+ExtraObj_Update_Data9:
 	.byte $10, $00
-dat_43_A521:
+ExtraObj_Update_Data10:
 	.byte $10, $20
 loc_43_A523:
 	LDA #$36
@@ -659,15 +659,15 @@ loc_43_A523:
 	LDA Objects_Frozen
 	BNE loc_43_A53D
 	JSR sub_43_A509
-	JSR sub_43_A5F1
+	JSR ExtraObj_Update_Sub2
 	LDA ExtraObj_Var1,X
 	BNE loc_43_A53D
 	DEC ExtraObj_XVel,X
 	DEC ExtraObj_XVel,X
 loc_43_A53D:
-	JSR sub_43_ACDD
+	JSR ExtraObj_Update_Sub12
 	BNE loc_43_A51E
-	JSR sub_43_A6C5
+	JSR ExtraObj_Update_Sub3
 	LDA #$03
 	STA Sprite_RAM+2,Y
 	STA Sprite_RAM+6,Y
@@ -690,8 +690,8 @@ loc_43_A56E:
 	SEC
 	SBC Player_Y
 	SEC
-	SBC dat_43_A51F,Y
-	CMP dat_43_A521,Y
+	SBC ExtraObj_Update_Data9,Y
+	CMP ExtraObj_Update_Data10,Y
 	BCS loc_43_A5C0
 	LDA ExtraObj_X,X
 	CLC
@@ -751,7 +751,7 @@ loc_43_A5E4:
 	SBC Scroll_X
 	STA ScorePopup_X,Y
 	RTS
-sub_43_A5F1:
+ExtraObj_Update_Sub2:
 	LDA $05DC
 	BEQ loc_43_A60C
 	LDY #$00
@@ -767,14 +767,14 @@ loc_43_A5FE:
 	STA Objects_Var3+5,X
 loc_43_A60C:
 	RTS
-dat_43_A60D:
+ExtraObj_Update_Data11:
 	.byte $A1, $95, $9F, $95
-dat_43_A611:
+ExtraObj_Update_Data12:
 	.byte $02, $82, $02, $02
 loc_43_A615:
 	LDA Objects_Frozen
 	BNE loc_43_A62A
-	JSR sub_43_A5F1
+	JSR ExtraObj_Update_Sub2
 	JSR ExtraObj_MoveY
 	LDA ExtraObj_XVel,X
 	BEQ loc_43_A627
@@ -782,8 +782,8 @@ loc_43_A615:
 loc_43_A627:
 	JSR ExtraObj_MoveX
 loc_43_A62A:
-	JSR sub_43_A996
-	JSR sub_43_ACDD
+	JSR ExtraObj_Update_Sub8
+	JSR ExtraObj_Update_Sub12
 	BNE loc_43_A666
 	LDA ExtraObj_YVel,X
 	AND #$80
@@ -794,9 +794,9 @@ loc_43_A62A:
 	ADC Object_Slot
 	AND #$03
 	TAX
-	LDA dat_43_A60D,X
+	LDA ExtraObj_Update_Data11,X
 	STA Sprite_RAM+1,Y
-	LDA dat_43_A611,X
+	LDA ExtraObj_Update_Data12,X
 	EOR Temp_00
 	STA Sprite_RAM+2,Y
 	LDX Object_Slot
@@ -818,7 +818,7 @@ loc_43_A667:
 	JSR ExtraObj_MoveY
 	JSR ExtraObj_MoveX
 loc_43_A671:
-	JSR sub_43_ACDD
+	JSR ExtraObj_Update_Sub12
 	LDA $06AC,X
 	TAX
 	LDA #$FD
@@ -846,13 +846,13 @@ loc_43_A686:
 	ORA #$01
 	EOR Temp_00
 	STA Sprite_RAM+2,Y
-	JMP sub_43_A996
+	JMP ExtraObj_Update_Sub8
 ; No caller found.
 sub_43_A6A7:
 	RTS
 loc_43_A6A8:
 	JSR sub_43_A509
-	JSR sub_43_ACDD
+	JSR ExtraObj_Update_Sub12
 	LDA #$02
 	STA Sprite_RAM+2,Y
 	STA Sprite_RAM+6,Y
@@ -864,7 +864,7 @@ loc_43_A6A8:
 	LDA #$AB
 	STA Sprite_RAM+5,Y
 	LDX Object_Slot
-sub_43_A6C5:
+ExtraObj_Update_Sub3:
 	JSR ExtraObj_SetSpritePos
 	LDA Sprite_RAM,Y
 	STA Sprite_RAM+4,Y
@@ -873,8 +873,8 @@ sub_43_A6C5:
 	ADC #$08
 	STA Sprite_RAM+7,Y
 	RTS
-sub_43_A6D8:
-	JSR sub_43_A6C5
+ExtraObj_Update_Sub4:
+	JSR ExtraObj_Update_Sub3
 	LDA $04B5,X
 	STA Object_LastCollision
 	ASL Object_LastCollision
@@ -899,23 +899,23 @@ loc_43_A6F6:
 loc_43_A707:
 	JSR ExtraObj_MoveY
 loc_43_A70A:
-	JSR sub_43_ACDD
+	JSR ExtraObj_Update_Sub12
 	LDA ExtraObj_Var1,X
 	AND #$02
 	BNE loc_43_A741
-	JSR sub_43_A722
+	JSR ExtraObj_Update_Sub5
 	LDA ExtraObj_Var1,X
 	AND #$01
 	BNE loc_43_A721
 loc_43_A71E:
-	JMP sub_43_A996
+	JMP ExtraObj_Update_Sub8
 loc_43_A721:
 	RTS
-sub_43_A722:
+ExtraObj_Update_Sub5:
 	LDA #$95
 	STA Sprite_RAM+1,Y
 	STA Sprite_RAM+5,Y
-	JSR sub_43_A6C5
+	JSR ExtraObj_Update_Sub3
 	LDA $055B
 	LSR A
 	LSR A
@@ -931,17 +931,17 @@ loc_43_A741:
 	LDA #$91
 	STA Sprite_RAM+1,Y
 	STA Sprite_RAM+5,Y
-	JSR sub_43_A6C5
+	JSR ExtraObj_Update_Sub3
 	LDA #$03
 	STA Sprite_RAM+2,Y
 	EOR #$40
 	STA Sprite_RAM+6,Y
 	BNE loc_43_A71E
-dat_43_A758:
+ExtraObj_Update_Data13:
 	.byte $01, $FF
-dat_43_A75A:
+ExtraObj_Update_Data14:
 	.byte $10, $F0
-dat_43_A75C:
+ExtraObj_Update_Data15:
 	.byte $00, $04, $08, $0C, $10, $14, $18, $1C, $20, $24
 loc_43_A766:
 	LDA #$4F
@@ -1043,13 +1043,13 @@ loc_43_A816:
 	TAY
 	LDA ExtraObj_YVel,X
 	CLC
-	ADC dat_43_A758,Y
+	ADC ExtraObj_Update_Data13,Y
 	STA ExtraObj_YVel,X
-	CMP dat_43_A75A,Y
+	CMP ExtraObj_Update_Data14,Y
 	BNE loc_43_A834
 	INC ExtraObj_SpawnIndex,X
 loc_43_A834:
-	JSR sub_43_ACDD
+	JSR ExtraObj_Update_Sub12
 	BNE loc_43_A874
 	LDA ExtraObj_Var1,X
 	BEQ loc_43_A84F
@@ -1062,7 +1062,7 @@ loc_43_A834:
 	EOR ExtraObj_SpawnIndex,X
 	AND #$10
 	BEQ loc_43_A84F
-	LDY dat_43_A75C,X
+	LDY ExtraObj_Update_Data15,X
 loc_43_A84F:
 	JSR ExtraObj_SetSpritePos
 	LDA #$FF
@@ -1084,19 +1084,19 @@ loc_43_A862:
 loc_43_A874:
 	RTS
 loc_43_A875:
-	JMP sub_43_A996
-dat_43_A878:
+	JMP ExtraObj_Update_Sub8
+ExtraObj_Update_Data16:
 	.byte $08, $F8, $08, $F8, $10, $F8, $FC, $1C
-dat_43_A880:
+ExtraObj_Update_Data17:
 	.byte $03, $03, $03, $03, $FA, $FA, $14, $14
-dat_43_A888:
+ExtraObj_Update_Data18:
 	.byte $12, $0A, $00, $00
-dat_43_A88C:
+ExtraObj_Update_Data19:
 	.byte $10, $16, $10, $16, $00, $10
 loc_43_A892:
 	LDA Objects_Frozen
 	BEQ loc_43_A899
-	JMP sub_43_A932
+	JMP ExtraObj_Update_Sub6
 loc_43_A899:
 	LDA ExtraObj_Var1,X
 	AND #$0F
@@ -1153,13 +1153,13 @@ loc_43_A8F6:
 	LDA a:Objects_X,Y
 	LDY Temp_00
 	CLC
-	ADC dat_43_A878,Y
+	ADC ExtraObj_Update_Data16,Y
 	STA ExtraObj_X,X
 	LDY Temp_01
 	LDA a:Objects_Y,Y
 	CLC
 	LDY Temp_00
-	ADC dat_43_A880,Y
+	ADC ExtraObj_Update_Data17,Y
 	STA ExtraObj_Y,X
 	LDA #$00
 	LDY ExtraObj_YVel,X
@@ -1173,12 +1173,12 @@ loc_43_A919:
 	STA ExtraObj_YVel,X
 	INC $058D,X
 loc_43_A929:
-	JMP sub_43_A932
+	JMP ExtraObj_Update_Sub6
 loc_43_A92C:
 	INC ExtraObj_SpawnIndex,X
 	JSR sub_43_A509
-sub_43_A932:
-	JSR sub_43_ACDD
+ExtraObj_Update_Sub6:
+	JSR ExtraObj_Update_Sub12
 	BEQ loc_43_A938
 	RTS
 loc_43_A938:
@@ -1195,7 +1195,7 @@ loc_43_A946:
 	CPY #$01
 	BNE loc_43_A957
 	LDY Temp_01
-	JSR sub_43_AA90
+	JSR ExtraObj_Update_Sub11
 	JMP loc_43_A984
 loc_43_A957:
 	LDY Temp_01
@@ -1205,7 +1205,7 @@ loc_43_A957:
 	LSR A
 	TAX
 	LDA Temp_00
-	EOR dat_43_AB01,X
+	EOR ExtraObj_Update_Data30,X
 	ORA #$01
 	STA Sprite_RAM+2,Y
 	STA Sprite_RAM+6,Y
@@ -1217,21 +1217,21 @@ loc_43_A974:
 	TXA
 	AND #$03
 	TAX
-	LDA dat_43_AB05,X
+	LDA ExtraObj_Update_Data31,X
 	STA Sprite_RAM+1,Y
-	LDA dat_43_AB07,X
+	LDA ExtraObj_Update_Data32,X
 	STA Sprite_RAM+5,Y
 loc_43_A984:
 	LDX Object_Slot
-	JSR sub_43_A6C5
+	JSR ExtraObj_Update_Sub3
 	LDA ExtraObj_Var1,X
 	AND #$0F
 	BNE loc_43_A9EE
-sub_43_A990:
+ExtraObj_Update_Sub7:
 	LDA $04B5,X
-	BEQ sub_43_A996
+	BEQ ExtraObj_Update_Sub8
 	RTS
-sub_43_A996:
+ExtraObj_Update_Sub8:
 	TXA
 	CLC
 	ADC Frame_Counter
@@ -1252,8 +1252,8 @@ loc_43_A9AC:
 	SEC
 	SBC Player_Y
 	SEC
-	SBC dat_43_A888,Y
-	CMP dat_43_A88C,Y
+	SBC ExtraObj_Update_Data18,Y
+	CMP ExtraObj_Update_Data19,Y
 	BCS loc_43_AA23
 	LDA ExtraObj_X,X
 	CLC
@@ -1309,7 +1309,7 @@ loc_43_AA19:
 loc_43_AA23:
 	CLC
 	RTS
-sub_43_AA25:
+ExtraObj_Update_Sub9:
 	LDA ExtraObj_Y,X
 	CLC
 	ADC #$08
@@ -1330,7 +1330,7 @@ sub_43_AA25:
 loc_43_AA43:
 	CLC
 	RTS
-sub_43_AA45:
+ExtraObj_Update_Sub10:
 	PHA
 	STY Temp_0E
 	JSR sub_00_C494
@@ -1354,19 +1354,19 @@ loc_43_AA5F:
 	STA $0795,Y
 	LDY Temp_0E
 	RTS
-dat_43_AA73:
+ExtraObj_Update_Data20:
 	.byte $00, $40, $40, $C0, $C0, $80, $80, $00
-dat_43_AA7B:
+ExtraObj_Update_Data21:
 	.byte $A1, $A3, $B9, $B9
-dat_43_AA7F:
+ExtraObj_Update_Data22:
 	.byte $A3, $A1, $AF, $AF, $A1, $A3, $B9, $B9
-dat_43_AA87:
+ExtraObj_Update_Data23:
 	.byte $40, $C0, $80, $00
-dat_43_AA8B:
+ExtraObj_Update_Data24:
 	.byte $00
-dat_43_AA8C:
+ExtraObj_Update_Data25:
 	.byte $06, $06, $00, $00
-sub_43_AA90:
+ExtraObj_Update_Sub11:
 	LDA $05A5,X
 	BEQ loc_43_AACB
 	LDA ExtraObj_SpawnIndex,X
@@ -1374,7 +1374,7 @@ sub_43_AA90:
 	LSR A
 	AND #$03
 	TAX
-	LDA dat_43_AA8C,X
+	LDA ExtraObj_Update_Data25,X
 	BIT Temp_02
 	BVC loc_43_AAA6
 	EOR #$06
@@ -1382,14 +1382,14 @@ loc_43_AAA6:
 	CLC
 	ADC Temp_01
 	STA Sprite_RAM+3,Y
-	LDA dat_43_AA8B,X
+	LDA ExtraObj_Update_Data24,X
 	CLC
 	ADC Sprite_RAM,Y
 	STA Sprite_RAM,Y
 	LDA #$D7
 	STA Sprite_RAM+1,Y
 	LDA Temp_02
-	EOR dat_43_AA87,X
+	EOR ExtraObj_Update_Data23,X
 	ORA #$02
 	STA Sprite_RAM+2,Y
 	LDA #$71
@@ -1402,7 +1402,7 @@ loc_43_AACB:
 	LSR A
 	TAX
 	LDA Temp_00
-	EOR dat_43_AA73,X
+	EOR ExtraObj_Update_Data20,X
 	ORA #$01
 	STA Sprite_RAM+2,Y
 	STA Sprite_RAM+6,Y
@@ -1416,31 +1416,31 @@ loc_43_AAE8:
 	TXA
 	AND #$07
 	TAX
-	LDA dat_43_AA7B,X
+	LDA ExtraObj_Update_Data21,X
 	STA Sprite_RAM+1,Y
-	LDA dat_43_AA7F,X
+	LDA ExtraObj_Update_Data22,X
 	STA Sprite_RAM+5,Y
 	RTS
-dat_43_AAF9:
+ExtraObj_Update_Data26:
 	.byte $01, $FF
-dat_43_AAFB:
+ExtraObj_Update_Data27:
 	.byte $20, $E0
-dat_43_AAFD:
+ExtraObj_Update_Data28:
 	.byte $01, $FF
-dat_43_AAFF:
+ExtraObj_Update_Data29:
 	.byte $12, $EE
-dat_43_AB01:
+ExtraObj_Update_Data30:
 	.byte $C0, $C0, $00, $00
-dat_43_AB05:
+ExtraObj_Update_Data31:
 	.byte $8B, $8F
-dat_43_AB07:
+ExtraObj_Update_Data32:
 	.byte $89, $8D, $8B, $8F
 loc_43_AB0B:
 	LDA #$4E
 	STA CHRBank_Regs+4
 	LDA Objects_Frozen
 	BEQ loc_43_AB17
-	JMP sub_43_A932
+	JMP ExtraObj_Update_Sub6
 loc_43_AB17:
 	LDA ExtraObj_Var1,X
 	AND #$0F
@@ -1464,9 +1464,9 @@ loc_43_AB33:
 	TAY
 	LDA ExtraObj_YVel,X
 	CLC
-	ADC dat_43_AAF9,Y
+	ADC ExtraObj_Update_Data26,Y
 	STA ExtraObj_YVel,X
-	CMP dat_43_AAFB,Y
+	CMP ExtraObj_Update_Data27,Y
 	BNE loc_43_AB64
 	LDA #$30
 	STA $06AC,X
@@ -1489,15 +1489,15 @@ loc_43_AB75:
 	TAY
 	LDA ExtraObj_XVel,X
 	CLC
-	ADC dat_43_AAFD,Y
+	ADC ExtraObj_Update_Data28,Y
 	STA ExtraObj_XVel,X
-	CMP dat_43_AAFF,Y
+	CMP ExtraObj_Update_Data29,Y
 	BNE loc_43_AB8A
 	INC $05A5,X
 loc_43_AB8A:
 	JSR ExtraObj_MoveY
 	JSR ExtraObj_MoveX
-	JSR sub_43_A932
+	JSR ExtraObj_Update_Sub6
 	LDA $058D,X
 	BPL loc_43_ABD9
 	TXA
@@ -1537,9 +1537,9 @@ loc_43_AB8A:
 	JMP ExtraObj_Delete
 loc_43_ABD9:
 	RTS
-dat_43_ABDA:
+ExtraObj_Update_Data33:
 	.byte $65, $67, $65, $67
-dat_43_ABDE:
+ExtraObj_Update_Data34:
 	.byte $01, $01, $C1, $C1
 loc_43_ABE2:
 	LDA Objects_Frozen
@@ -1560,7 +1560,7 @@ loc_43_AC04:
 	LDA ExtraObj_ID,X
 	CMP #$0C
 	BNE loc_43_AC0E
-	JSR sub_43_AD6B
+	JSR ExtraObj_Update_Sub13
 loc_43_AC0E:
 	JMP loc_43_AC1D
 	JSR sub_43_A509
@@ -1569,7 +1569,7 @@ loc_43_AC17:
 	JSR ExtraObj_MoveY
 	JSR ExtraObj_MoveX
 loc_43_AC1D:
-	JSR sub_43_ACDD
+	JSR ExtraObj_Update_Sub12
 	BNE loc_43_AC8E
 	JSR ExtraObj_SetSpritePos
 	LDA ExtraObj_ID,X
@@ -1606,10 +1606,10 @@ loc_43_AC51:
 	LSR A
 	AND #$03
 	TAX
-	LDA dat_43_ABDA,X
+	LDA ExtraObj_Update_Data33,X
 	STA Sprite_RAM+1,Y
 	PLA
-	EOR dat_43_ABDE,X
+	EOR ExtraObj_Update_Data34,X
 loc_43_AC6A:
 	STA Sprite_RAM+2,Y
 	LDX Object_Slot
@@ -1622,15 +1622,15 @@ loc_43_AC6A:
 	PHA
 	LDA #$10
 	STA $0541
-	JSR sub_43_A996
+	JSR ExtraObj_Update_Sub8
 	PLA
 	STA $0541
 	RTS
 loc_43_AC8B:
-	JMP sub_43_A996
+	JMP ExtraObj_Update_Sub8
 loc_43_AC8E:
 	RTS
-dat_43_AC8F:
+ExtraObj_Update_Data35:
 	.byte $47, $45, $43, $41
 loc_43_AC93:
 	LDA ExtraObj_Var1,X
@@ -1641,9 +1641,9 @@ loc_43_AC9B:
 	BNE loc_43_ACA2
 	DEC ExtraObj_Var1,X
 loc_43_ACA2:
-	JSR sub_43_ACDD
+	JSR ExtraObj_Update_Sub12
 	BNE loc_43_ACD3
-	JSR sub_43_A6C5
+	JSR ExtraObj_Update_Sub3
 	LDA $055B
 	LSR A
 	LSR A
@@ -1661,14 +1661,14 @@ loc_43_ACA2:
 	LSR A
 	LSR A
 	TAX
-	LDA dat_43_AC8F,X
+	LDA ExtraObj_Update_Data35,X
 	STA Sprite_RAM+1,Y
 	STA Sprite_RAM+5,Y
 	LDX Object_Slot
 loc_43_ACD3:
 	RTS
 	.byte $08, $10, $00, $08, $10, $04, $0C, $14, $0C
-sub_43_ACDD:
+ExtraObj_Update_Sub12:
 	LDY #$07
 	CPX #$09
 	BEQ loc_43_ACE9
@@ -1753,7 +1753,7 @@ loc_43_AD5C:
 	ADC Objects_Var3+5,X
 	STA Objects_Var3+5,X
 	RTS
-sub_43_AD6B:
+ExtraObj_Update_Sub13:
 	LDA #$01
 	STA $7A03,X
 	LDA ExtraObj_Y,X
@@ -1863,7 +1863,7 @@ loc_43_AE21:
 	ORA #$02
 	STA Sound_RequestSFX1
 	JMP loc_43_AA19
-sub_43_AE2C:
+ExtraObj_Update_Sub14:
 	LDA ExtraObj_X,X
 	SEC
 	SBC Player_X
@@ -1878,7 +1878,7 @@ sub_43_AE2C:
 	AND #$40
 	STA Temp_0F
 	RTS
-sub_43_AE45:
+ExtraObj_Update_Sub15:
 	LDA ExtraObj_Y,X
 	SEC
 	SBC Player_Y
@@ -1891,16 +1891,16 @@ sub_43_AE45:
 	LSR A
 	ROR Temp_0E
 	RTS
-dat_43_AE5B:
+ExtraObj_Update_Data36:
 	.byte $00, $08
-dat_43_AE5D:
+ExtraObj_Update_Data37:
 	.byte $80, $40
-sub_43_AE5F:
+ExtraObj_Update_Sub16:
 	LDY #$01
 loc_43_AE61:
 	LDA ExtraObj_X,X
 	CLC
-	ADC dat_43_AE5B,Y
+	ADC ExtraObj_Update_Data36,Y
 	STA Temp_0E
 	LDA $05A5,X
 	ADC #$00
@@ -1911,21 +1911,21 @@ loc_43_AE61:
 	SBC Scroll_XHi
 	BEQ loc_43_AE84
 	LDA $04B5,X
-	ORA dat_43_AE5D,Y
+	ORA ExtraObj_Update_Data37,Y
 	STA $04B5,X
 loc_43_AE84:
 	DEY
 	BPL loc_43_AE61
 	RTS
-dat_43_AE88:
+ExtraObj_Update_Data38:
 	.byte $04
-dat_43_AE89:
+ExtraObj_Update_Data39:
 	.byte $C2
-dat_43_AE8A:
+ExtraObj_Update_Data40:
 	.byte $AC
-dat_43_AE8B:
+ExtraObj_Update_Data41:
 	.byte $B8
-dat_43_AE8C:
+ExtraObj_Update_Data42:
 	.byte $C5, $04, $22, $AB, $6C, $C5, $0D, $21, $AA, $42, $C1, $0E, $58, $AD, $47, $C1
 	.byte $05, $BF, $A8, $42, $C0, $06, $4A, $AB, $57, $C2, $08, $C3, $BC, $93, $DB, $02
 	.byte $6E, $AE, $9F, $C7, $02, $0F, $B5, $B9, $C7, $04, $81, $B5, $B5, $C9, $02, $38
@@ -1933,7 +1933,7 @@ dat_43_AE8C:
 	.byte $B6, $C8, $0A, $5F, $B6, $26, $CB, $05, $57, $AD, $BC, $CB, $05, $57, $AD, $81
 	.byte $CD, $05, $57, $AD, $89, $CD, $07, $10, $B0, $F2, $D4, $03, $E7, $B3, $26, $D6
 	.byte $05, $95, $B1, $65, $D6, $05, $0F, $B3, $AB, $D6, $08, $20, $B6, $CD, $DA
-sub_43_AEFB:
+ExtraObj_Update_Sub17:
 	LDA ExtraObj_X,X
 	SEC
 	SBC Player_X
@@ -1948,7 +1948,7 @@ sub_43_AEFB:
 loc_43_AF0F:
 	LDA $03C7
 	BNE loc_43_AF74
-	JSR sub_43_AEFB
+	JSR ExtraObj_Update_Sub17
 	LDA Temp_0E
 	CMP #$04
 	BPL loc_43_AF94
@@ -1959,13 +1959,13 @@ loc_43_AF0F:
 	INC $058D,X
 	LDA $06D7
 	STA $06E1
-	LDA $06D9
+	LDA Level_NextLayout
 	STA $06DD
-	LDA $06DA
+	LDA Level_NextLayout+1
 	STA $06DE
-	LDA $06DB
+	LDA Level_NextObjects
 	STA $06DF
-	LDA $06DC
+	LDA Level_NextObjects+1
 	STA $06E0
 	LDA ExtraObj_Y,X
 	BEQ loc_43_AF75
@@ -1976,29 +1976,29 @@ loc_43_AF0F:
 	SEC
 	SBC #$05
 	TAY
-	LDA dat_43_AE88,Y
+	LDA ExtraObj_Update_Data38,Y
 	STA $06D7
-	LDA dat_43_AE89,Y
-	STA $06D9
-	LDA dat_43_AE8A,Y
-	STA $06DA
-	LDA dat_43_AE8B,Y
-	STA $06DB
-	LDA dat_43_AE8C,Y
-	STA $06DC
+	LDA ExtraObj_Update_Data39,Y
+	STA Level_NextLayout
+	LDA ExtraObj_Update_Data40,Y
+	STA Level_NextLayout+1
+	LDA ExtraObj_Update_Data41,Y
+	STA Level_NextObjects
+	LDA ExtraObj_Update_Data42,Y
+	STA Level_NextObjects+1
 loc_43_AF74:
 	RTS
 loc_43_AF75:
 	LDA Level_Tileset
 	STA $06D7
 	LDA $7CED
-	STA $06D9
+	STA Level_NextLayout
 	LDA $7CEE
-	STA $06DA
+	STA Level_NextLayout+1
 	LDA $7CEF
-	STA $06DB
+	STA Level_NextObjects
 	LDA $7CF0
-	STA $06DC
+	STA Level_NextObjects+1
 	RTS
 loc_43_AF94:
 	LDA $058D,X
@@ -2007,31 +2007,31 @@ loc_43_AF94:
 	LDA $06E1
 	STA $06D7
 	LDA $06DD
-	STA $06D9
+	STA Level_NextLayout
 	LDA $06DE
-	STA $06DA
+	STA Level_NextLayout+1
 	LDA $06DF
-	STA $06DB
+	STA Level_NextObjects
 	LDA $06E0
-	STA $06DC
+	STA Level_NextObjects+1
 	RTS
-dat_43_AFBB:
+ExtraObj_Update_Data43:
 	.byte $20, $D0
-dat_43_AFBD:
+ExtraObj_Update_Data44:
 	.byte $01, $FF
-sub_43_AFBF:
+ExtraObj_Update_Sub18:
 	LDA Temp_01
 	STA Temp_00
 	TAY
 	LDA Scroll_X
 	CLC
-	ADC dat_43_AFBB,Y
+	ADC ExtraObj_Update_Data43,Y
 	ROL Temp_00
 	CMP ExtraObj_X,X
 	PHP
 	LDA Scroll_XHi
 	LSR Temp_00
-	ADC dat_43_AFBD,Y
+	ADC ExtraObj_Update_Data44,Y
 	PLP
 	SBC $05A5,X
 	STA Temp_00
@@ -2087,7 +2087,7 @@ loc_43_B026:
 	STA Player_YVel
 	BEQ loc_43_B059
 loc_43_B038:
-	JSR sub_43_AEFB
+	JSR ExtraObj_Update_Sub17
 	LDA Temp_0E
 	CMP #$04
 	BPL loc_43_B066
@@ -2115,9 +2115,9 @@ loc_43_B067:
 	LDA Player_YHi
 	BPL loc_43_B066
 	BNE loc_43_B059
-sub_43_B06D:
-	JSR sub_43_ACDD
-	JSR sub_43_A6D8
+ExtraObj_Update_Sub19:
+	JSR ExtraObj_Update_Sub12
+	JSR ExtraObj_Update_Sub4
 	LDA #$85
 	STA Sprite_RAM+1,Y
 	LDA #$87
@@ -2134,13 +2134,13 @@ loc_43_B08C:
 	STA Sprite_RAM+2,Y
 	STA Sprite_RAM+6,Y
 	RTS
-dat_43_B095:
+ExtraObj_Update_Data45:
 	.byte $00, $01, $00, $FF
-dat_43_B099:
+ExtraObj_Update_Data46:
 	.byte $00, $00, $00, $FF
 loc_43_B09D:
 	LDA a:Objects_Frozen
-	BNE sub_43_B06D
+	BNE ExtraObj_Update_Sub19
 	LDA ExtraObj_Var1,X
 	CMP #$EE
 	BEQ loc_43_B0DA
@@ -2150,7 +2150,7 @@ loc_43_B09D:
 	BNE loc_43_B0C2
 	JMP ExtraObj_Delete
 loc_43_B0B6:
-	JSR sub_43_B06D
+	JSR ExtraObj_Update_Sub19
 	LDA #$00
 	STA Sprite_RAM+2,Y
 	STA Sprite_RAM+6,Y
@@ -2168,11 +2168,11 @@ loc_43_B0C2:
 	STA ExtraObj_Var1,X
 loc_43_B0DA:
 	JSR sub_43_A509
-	JMP sub_43_B06D
+	JMP ExtraObj_Update_Sub19
 loc_43_B0E0:
 	LDA Objects_TimerHold,Y
 	BNE loc_43_B0B6
-	JSR sub_43_B06D
+	JSR ExtraObj_Update_Sub19
 	LDA Frame_Counter
 	AND #$08
 	BEQ loc_43_B107
@@ -2187,7 +2187,7 @@ loc_43_B0E0:
 	PLA
 	STA Sprite_RAM+5,Y
 loc_43_B107:
-	JSR sub_43_A990
+	JSR ExtraObj_Update_Sub7
 	LDY ExtraObj_SpawnIndex,X
 	LDA a:Objects_Y,Y
 	SEC
@@ -2209,10 +2209,10 @@ loc_43_B107:
 	TAY
 	LDA Temp_00
 	CLC
-	ADC dat_43_B095,Y
+	ADC ExtraObj_Update_Data45,Y
 	STA ExtraObj_X,X
 	LDA Temp_01
-	ADC dat_43_B099,Y
+	ADC ExtraObj_Update_Data46,Y
 	STA $05A5,X
 	LDA #$08
 	STA Temp_02
@@ -2227,7 +2227,7 @@ loc_43_B14A:
 	STA Temp_00
 	LDA $7C11,Y
 	STA Temp_01
-	JSR sub_43_AA25
+	JSR ExtraObj_Update_Sub9
 	BCC loc_43_B18F
 	LDA $7C0D,Y
 	CMP #$02
@@ -2243,7 +2243,7 @@ loc_43_B16F:
 	STA Objects_TimerHold,Y
 	RTS
 loc_43_B17E:
-	JSR sub_43_B1E5
+	JSR ExtraObj_Update_Sub20
 	LDA $7C15,Y
 	ASL A
 	LDA #$0C
@@ -2271,15 +2271,15 @@ loc_43_B1A8:
 	STA Temp_00
 	LDA a:Objects_X,Y
 	STA Temp_01
-	JSR sub_43_AA25
+	JSR ExtraObj_Update_Sub9
 	BCC loc_43_B1E1
-	JSR sub_43_B1E5
+	JSR ExtraObj_Update_Sub20
 	LDA #$10
 	STA Objects_Timer2,Y
 	LDA $05D5,Y
 	CLC
 	ADC #$05
-	JSR sub_43_AA45
+	JSR ExtraObj_Update_Sub10
 	LDA Objects_State,Y
 	CMP #$04
 	BNE loc_43_B1D7
@@ -2298,7 +2298,7 @@ loc_43_B1E1:
 	DEY
 	BPL loc_43_B198
 	RTS
-sub_43_B1E5:
+ExtraObj_Update_Sub20:
 	TYA
 	PHA
 	LDA #$CC
@@ -2358,7 +2358,7 @@ loc_43_B24B:
 	TAY
 	RTS
 loc_43_B255:
-	JSR sub_43_B2D8
+	JSR ExtraObj_Update_Sub21
 	LDA Objects_Frozen
 	BNE loc_43_B29E
 	LDA ExtraObj_SpawnIndex,X
@@ -2368,14 +2368,14 @@ dat_43_B262:
 	.word loc_43_B29F
 	.word loc_43_B2CC
 loc_43_B268:
-	JSR sub_43_A996
+	JSR ExtraObj_Update_Sub8
 	BCC loc_43_B273
 	INC ExtraObj_SpawnIndex,X
 	JMP loc_43_B2B8
 loc_43_B273:
-	JSR sub_43_AE45
+	JSR ExtraObj_Update_Sub15
 	BPL loc_43_B29E
-	JSR sub_43_AE2C
+	JSR ExtraObj_Update_Sub14
 	LDA Temp_0E
 	CLC
 	ADC #$02
@@ -2394,14 +2394,14 @@ loc_43_B273:
 loc_43_B29E:
 	RTS
 loc_43_B29F:
-	JSR sub_43_A996
+	JSR ExtraObj_Update_Sub8
 	LDA $056E
 	BNE loc_43_B2B8
 	LDA $06AC,X
 	BEQ loc_43_B2B8
 	INC ExtraObj_XVel,X
 	JSR ExtraObj_MoveX
-	JSR sub_43_AD6B
+	JSR ExtraObj_Update_Sub13
 	BCS loc_43_B2B8
 	RTS
 loc_43_B2B8:
@@ -2414,15 +2414,15 @@ loc_43_B2B8:
 	INC ExtraObj_SpawnIndex,X
 	RTS
 loc_43_B2CC:
-	JSR sub_43_A996
+	JSR ExtraObj_Update_Sub8
 	LDA $06AC,X
 	BNE loc_43_B2D7
 	JMP ExtraObj_Delete
 loc_43_B2D7:
 	RTS
-sub_43_B2D8:
-	JSR sub_43_ACDD
-	JSR sub_43_A6C5
+ExtraObj_Update_Sub21:
+	JSR ExtraObj_Update_Sub12
+	JSR ExtraObj_Update_Sub3
 	LDA ExtraObj_SpawnIndex,X
 	AND #$02
 	ASL A
