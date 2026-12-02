@@ -2080,7 +2080,7 @@ sub_10_D4D3:
 	SBC dat_10_D4C8,X
 	TAX
 loc_10_D4EB:
-	LDA dat_12_B65D,X
+	LDA Map_RowTileset_W9,X
 	AND #$0F
 	CMP World_Current
 	BEQ loc_10_D4F9
@@ -2106,11 +2106,11 @@ sub_10_D504:
 	TXA
 	ASL A
 	TAX
-	LDA dat_12_B397,X
+	LDA Map_RowTileset,X
 	STA $02
 	LDA dat_12_B398,X
 	STA $03
-	LDA dat_12_B3AB,X
+	LDA Map_Columns,X
 	STA $04
 	LDA dat_12_B3AC,X
 	STA $05
@@ -2531,7 +2531,7 @@ loc_10_D81E:
 	LDX #$00
 	LDY dat_10_D4D0
 loc_10_D825:
-	LDA dat_12_B65D,X
+	LDA Map_RowTileset_W9,X
 	AND #$0F
 	CMP DebugMenu_World
 	BEQ loc_10_D830

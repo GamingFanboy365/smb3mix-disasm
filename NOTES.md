@@ -79,6 +79,25 @@ items. `furb_cli` (an accurate emulator the owner supplied, run only as an
 outside reference) agrees with `nesemu.py` on the World 1 map, apart from
 scratch RAM, the stack and sound state.
 
+## Levels
+
+The world map's tables in bank 12 list every level by world: map row and
+tileset, column, object list and layout (`Map_RowTileset`, `Map_Columns`,
+`Map_ObjectPtrs`, `Map_LayoutPtrs`, each a table of per-world lists). A
+layout sits in its tileset's $A000 bank (`Tileset_BankA000`); every object
+list is in bank 6 ($C000): a header byte, then 3-byte records, ended by $FF.
+A layout is a 9-byte header (bytes 0-3: the other area's layout and object
+list, the low nibble of byte 6 its tileset) and then generator records up to
+$FF, whose lengths depend on the tileset and generator.
+
+Rather than decode every generator, `tools/levelscan.py` runs the game's own
+loader (bank 62, $9644) in nesemu.py on each layout and notes the last byte
+it reads, and follows the header links to the areas behind pipes and doors.
+Its output, `info/levels.txt` (addresses only), gives 85 map levels and 109
+linked areas; adjacent layouts meet exactly, which checks the method. The
+tracer names and types them all (`Lvl_W1_00_Layout`, `Area_15_A700_Objects`,
+...) and writes every pointer to them as a label.
+
 ## MMC3 layout
 
 PRG mode 1: $8000-$9FFF is fixed to bank 62, $E000-$FFFF to bank 63, and banks

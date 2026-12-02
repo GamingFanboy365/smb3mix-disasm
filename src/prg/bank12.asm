@@ -191,11 +191,11 @@ loc_12_A4D8:
 	TXA
 	ASL A
 	TAY
-	LDA dat_12_B397,Y
+	LDA Map_RowTileset,Y
 	STA $04
 	LDA dat_12_B398,Y
 	STA $05
-	LDA dat_12_B3AB,Y
+	LDA Map_Columns,Y
 	STA $06
 	LDA dat_12_B3AC,Y
 	STA $07
@@ -442,23 +442,23 @@ loc_12_B062:
 	LDA World_Current
 	ASL A
 	TAY
-	LDA dat_12_B397,Y
+	LDA Map_RowTileset,Y
 	STA $00
 	LDA dat_12_B398,Y
 	STA $01
-	LDA dat_12_B3AB,Y
+	LDA Map_Columns,Y
 	STA $02
 	LDA dat_12_B3AC,Y
 	STA $03
-	LDA dat_12_B3BF,Y
+	LDA Map_ObjectPtrs,Y
 	STA $04
 	LDA dat_12_B3C0,Y
 	STA $05
-	LDA dat_12_B3D3,Y
+	LDA Map_LayoutPtrs,Y
 	STA $06
 	LDA dat_12_B3D4,Y
 	STA $07
-	LDA dat_12_B383,Y
+	LDA Map_ScreenStarts,Y
 	STA $08
 	LDA dat_12_B384,Y
 	STA $09
@@ -778,79 +778,350 @@ loc_12_B33D:
 	LDA #$03
 	STA $072A
 	RTS
-dat_12_B383:
-	.byte $E7
-dat_12_B384:
-	.byte $B3, $33, $B4, $79, $B4, $B9, $B4, $0B, $B5, $57, $B5, $AF, $B5, $1F, $B6, $59
-	.byte $B6, $6F, $B6
-dat_12_B397:
-	.byte $EB
-dat_12_B398:
-	.byte $B3, $37, $B4, $7D, $B4, $BD, $B4, $0F, $B5, $5B, $B5, $B3, $B5, $23, $B6, $5D
-	.byte $B6, $73, $B6
-dat_12_B3AB:
-	.byte $F7
-dat_12_B3AC:
-	.byte $B3, $42, $B4, $87, $B4, $CA, $B4, $1B, $B5, $69, $B5, $C5, $B5, $2C, $B6, $66
-	.byte $B6, $84, $B6
-dat_12_B3BF:
-	.byte $03
-dat_12_B3C0:
-	.byte $B4, $4D, $B4, $91, $B4, $D7, $B4, $27, $B5, $77, $B5, $D7, $B5, $35, $B6, $6F
-	.byte $B6, $95, $B6
-dat_12_B3D3:
-	.byte $1B
-dat_12_B3D4:
-	.byte $B4, $63, $B4, $A5, $B4, $F1, $B4, $3F, $B5, $93, $B5, $FB, $B5, $47, $B6, $6F
-	.byte $B6, $B7, $B6, $00, $08, $0C, $0C, $41, $41, $62, $65, $6F, $86, $81, $82, $61
-	.byte $61, $62, $84, $04, $06, $06, $0C, $0E, $06, $08, $0E, $10, $12, $18, $16, $47
-	.byte $C0, $C3, $C0, $4F, $C1, $0B, $C9, $02, $00, $65, $C2, $CC, $C2, $92, $C1, $96
-	.byte $C3, $00, $C4, $E1, $C1, $76, $C4, $82, $A5, $F3, $A8, $3F, $A8, $E3, $A8, $6F
-	.byte $00, $4F, $AA, $6A, $AB, $8E, $A9, $B4, $AD, $31, $AF, $46, $AB, $66, $A9, $00
-	.byte $05, $0B, $0B, $64, $64, $8F, $84, $84, $4E, $65, $84, $82, $8A, $A8, $04, $08
-	.byte $04, $08, $0C, $12, $12, $10, $18, $1C, $14, $6C, $C5, $E3, $C5, $02, $00, $2C
-	.byte $C6, $54, $DB, $C4, $CB, $42, $C9, $A2, $C6, $3F, $C7, $51, $CA, $F1, $C6, $22
-	.byte $AB, $87, $AD, $00, $00, $8C, $AF, $34, $BA, $14, $B1, $5E, $AA, $BA, $B1, $75
-	.byte $AC, $74, $AE, $90, $B0, $00, $08, $0A, $0A, $4E, $6F, $61, $62, $81, $81, $A1
-	.byte $A1, $65, $6A, $08, $04, $0C, $0E, $06, $08, $04, $0C, $12, $16, $97, $CC, $02
-	.byte $00, $03, $CD, $C9, $CB, $4F, $CC, $B4, $CC, $BE, $C8, $52, $CD, $85, $CB, $77
-	.byte $CA, $1A, $B2, $00, $00, $DB, $B7, $EB, $B3, $D3, $B4, $BB, $B5, $84, $B2, $21
-	.byte $BA, $77, $AC, $88, $AF, $00, $08, $0D, $0D, $41, $41, $66, $62, $63, $83, $83
-	.byte $82, $43, $4E, $65, $82, $8A, $04, $06, $06, $0C, $0E, $04, $0C, $0E, $10, $18
-	.byte $12, $14, $18, $E2, $CE, $DA, $CD, $44, $CF, $09, $CF, $D5, $D0, $02, $00, $10
-	.byte $D0, $71, $D0, $02, $00, $C2, $D1, $90, $CF, $38, $D1, $85, $CA, $7C, $BC, $71
-	.byte $BB, $A5, $AB, $B2, $B6, $6F, $AC, $00, $00, $5C, $AA, $8F, $B8, $00, $00, $14
-	.byte $B1, $CE, $AD, $82, $BA, $24, $B0, $00, $07, $0C, $0C, $23, $23, $49, $69, $69
-	.byte $63, $85, $29, $49, $49, $8A, $A3, $04, $08, $0C, $04, $08, $0E, $0E, $12, $10
-	.byte $14, $1A, $10, $02, $00, $F7, $D1, $36, $D2, $B3, $CE, $61, $D2, $02, $00, $8A
-	.byte $D3, $C8, $D2, $7A, $D2, $43, $D3, $FF, $C9, $1A, $D3, $00, $00, $CF, $AC, $5F
-	.byte $B3, $BF, $AF, $5A, $B4, $00, $00, $B6, $B0, $00, $B7, $6D, $B4, $31, $B8, $7F
-	.byte $AC, $AF, $AE, $00, $08, $0E, $0E, $27, $47, $47, $63, $63, $83, $87, $A3, $26
-	.byte $25, $4E, $43, $6A, $83, $08, $04, $0C, $06, $08, $04, $0C, $04, $10, $14, $14
-	.byte $16, $1A, $10, $39, $D4, $2E, $D5, $8E, $D5, $02, $00, $DA, $D5, $F7, $D4, $B1
-	.byte $D4, $26, $D6, $2B, $D6, $65, $D6, $B3, $D6, $B8, $D6, $D5, $CA, $02, $00, $17
-	.byte $AA, $26, $B0, $E4, $B1, $00, $00, $3C, $B2, $40, $AF, $A3, $AE, $E7, $B3, $84
-	.byte $AD, $95, $B1, $14, $B1, $F8, $B3, $79, $B2, $00, $00, $00, $09, $10, $12, $33
-	.byte $5E, $5B, $5E, $53, $53, $73, $73, $72, $53, $53, $58, $73, $7A, $98, $98, $73
-	.byte $9A, $04, $02, $04, $0A, $0C, $0E, $04, $0A, $0E, $10, $18, $1A, $10, $1C, $1A
-	.byte $1E, $20, $20, $2E, $D8, $4A, $D7, $7B, $CE, $DF, $D7, $36, $D8, $D7, $D9, $02
-	.byte $00, $6D, $D8, $22, $D9, $7C, $D9, $DF, $D9, $6F, $DA, $BC, $D8, $E4, $DF, $E7
-	.byte $D9, $EF, $DA, $02, $00, $F2, $CA, $5C, $B7, $66, $B8, $F0, $AB, $36, $B9, $70
-	.byte $B7, $5A, $BD, $00, $00, $84, $B7, $C0, $BC, $62, $BC, $79, $BD, $0D, $B4, $AD
-	.byte $BA, $F5, $BD, $26, $B2, $7A, $B8, $00, $00, $A8, $B3, $00, $09, $09, $09, $53
-	.byte $52, $54, $51, $7F, $7E, $77, $79, $7E, $04, $06, $08, $0A, $06, $08, $0A, $0C
-	.byte $0E, $C9, $C4, $D6, $C7, $A0, $DB, $FB, $DB, $0D, $DD, $98, $DC, $61, $DC, $29
-	.byte $DC, $02, $DE, $94, $A5, $F3, $AE, $AB, $BA, $E2, $BE, $AF, $A8, $4D, $BD, $37
-	.byte $B7, $D1, $BC, $14, $B1, $00, $09, $09, $09
-dat_12_B65D:
-	.byte $22, $41, $43, $60, $69, $64, $87, $85, $A6, $08, $06, $0A, $04, $08, $0C, $06
-	.byte $0A, $08, $00, $08, $11, $11, $2E, $21, $23, $6F, $6F, $AE, $AF, $A3, $2E, $2F
-	.byte $23, $6F, $6F, $8F, $AE, $AF, $A3, $01, $03, $05, $06, $0A, $02, $08, $0A, $11
-	.byte $13, $15, $10, $1A, $12, $11, $13, $15, $C4, $CB, $EC, $CB, $03, $03, $28, $DE
-	.byte $45, $DE, $C2, $D1, $DB, $DD, $04, $03, $B3, $D6, $E9, $DD, $05, $03, $6A, $DE
-	.byte $2D, $DF, $99, $DE, $02, $DE, $0C, $DE, $06, $03, $56, $B1, $F6, $B3, $4B, $01
-	.byte $23, $B0, $78, $B2, $56, $B1, $BD, $AC, $00, $01, $56, $B1, $EA, $AC, $00, $01
-	.byte $02, $B4, $FB, $B7, $FB, $B5, $56, $B1, $8F, $AE, $00, $01
+Map_ScreenStarts:
+dat_12_B384 = * + 1
+	.word Map_ScreenStarts_W1
+	.word Map_ScreenStarts_W2
+	.word Map_ScreenStarts_W3
+	.word Map_ScreenStarts_W4
+	.word Map_ScreenStarts_W5
+	.word Map_ScreenStarts_W6
+	.word Map_ScreenStarts_W7
+	.word Map_ScreenStarts_W8
+	.word Map_ScreenStarts_W9
+	.word Map_ObjectPtrs_W9
+Map_RowTileset:
+dat_12_B398 = * + 1
+	.word Map_RowTileset_W1
+	.word Map_RowTileset_W2
+	.word Map_RowTileset_W3
+	.word Map_RowTileset_W4
+	.word Map_RowTileset_W5
+	.word Map_RowTileset_W6
+	.word Map_RowTileset_W7
+	.word Map_RowTileset_W8
+	.word Map_RowTileset_W9
+	.word dat_12_B673
+Map_Columns:
+dat_12_B3AC = * + 1
+	.word Map_Columns_W1
+	.word Map_Columns_W2
+	.word Map_Columns_W3
+	.word Map_Columns_W4
+	.word Map_Columns_W5
+	.word Map_Columns_W6
+	.word Map_Columns_W7
+	.word Map_Columns_W8
+	.word Map_Columns_W9
+	.word dat_12_B684
+Map_ObjectPtrs:
+dat_12_B3C0 = * + 1
+	.word Map_ObjectPtrs_W1
+	.word Map_ObjectPtrs_W2
+	.word Map_ObjectPtrs_W3
+	.word Map_ObjectPtrs_W4
+	.word Map_ObjectPtrs_W5
+	.word Map_ObjectPtrs_W6
+	.word Map_ObjectPtrs_W7
+	.word Map_ObjectPtrs_W8
+	.word Map_ObjectPtrs_W9
+	.word dat_12_B695
+Map_LayoutPtrs:
+dat_12_B3D4 = * + 1
+	.word Map_LayoutPtrs_W1
+	.word Map_LayoutPtrs_W2
+	.word Map_LayoutPtrs_W3
+	.word Map_LayoutPtrs_W4
+	.word Map_LayoutPtrs_W5
+	.word Map_LayoutPtrs_W6
+	.word Map_LayoutPtrs_W7
+	.word Map_LayoutPtrs_W8
+	.word Map_ObjectPtrs_W9
+	.word dat_12_B6B7
+Map_ScreenStarts_W1:
+	.byte $00, $08, $0C, $0C
+Map_RowTileset_W1:
+	.byte $41, $41, $62, $65, $6F, $86, $81, $82, $61, $61, $62, $84
+Map_Columns_W1:
+	.byte $04, $06, $06, $0C, $0E, $06, $08, $0E, $10, $12, $18, $16
+Map_ObjectPtrs_W1:
+	.word Lvl_W1_00_Objects
+	.word Lvl_W1_01_Objects
+	.word Lvl_W1_02_Objects
+	.word Lvl_W1_03_Objects
+	.byte $02, $00
+	.word Lvl_W1_05_Objects
+	.word Lvl_W1_06_Objects
+	.word Lvl_W1_07_Objects
+	.word Lvl_W1_08_Objects
+	.word Lvl_W1_09_Objects
+	.word Lvl_W1_10_Objects
+	.word Lvl_W1_11_Objects
+Map_LayoutPtrs_W1:
+	.word Lvl_W1_00_Layout
+	.word Lvl_W1_01_Layout
+	.word Lvl_W1_02_Layout
+	.byte $E3, $A8, $6F, $00
+	.word Lvl_W1_05_Layout
+	.word Lvl_W1_06_Layout
+	.word Lvl_W1_07_Layout
+	.word Lvl_W1_08_Layout
+	.word Lvl_W1_09_Layout
+	.word Lvl_W1_10_Layout
+	.word Lvl_W1_11_Layout
+Map_ScreenStarts_W2:
+	.byte $00, $05, $0B, $0B
+Map_RowTileset_W2:
+	.byte $64, $64, $8F, $84, $84, $4E, $65, $84, $82, $8A, $A8
+Map_Columns_W2:
+	.byte $04, $08, $04, $08, $0C, $12, $12, $10, $18, $1C, $14
+Map_ObjectPtrs_W2:
+	.word Lvl_W2_00_Objects
+	.word Lvl_W2_01_Objects
+	.byte $02, $00
+	.word Lvl_W2_03_Objects
+	.word Lvl_W2_04_Objects
+	.word Lvl_W2_05_Objects
+	.word Lvl_W2_06_Objects
+	.word Lvl_W2_07_Objects
+	.word Lvl_W2_08_Objects
+	.word Lvl_W2_09_Objects
+	.word Lvl_W2_10_Objects
+Map_LayoutPtrs_W2:
+	.word Lvl_W2_00_Layout
+	.word Lvl_W2_01_Layout
+	.byte $00, $00
+	.word Lvl_W2_03_Layout
+	.word Lvl_W2_04_Layout
+	.word Lvl_W2_05_Layout
+	.byte $5E, $AA
+	.word Lvl_W2_07_Layout
+	.word Lvl_W2_08_Layout
+	.word Lvl_W2_09_Layout
+	.word Lvl_W2_10_Layout
+Map_ScreenStarts_W3:
+	.byte $00, $08, $0A, $0A
+Map_RowTileset_W3:
+	.byte $4E, $6F, $61, $62, $81, $81, $A1, $A1, $65, $6A
+Map_Columns_W3:
+	.byte $08, $04, $0C, $0E, $06, $08, $04, $0C, $12, $16
+Map_ObjectPtrs_W3:
+	.word Lvl_W3_00_Objects
+	.byte $02, $00
+	.word Lvl_W3_02_Objects
+	.word Lvl_W3_03_Objects
+	.word Lvl_W3_04_Objects
+	.word Lvl_W3_05_Objects
+	.word Lvl_W3_06_Objects
+	.word Lvl_W3_07_Objects
+	.word Lvl_W3_08_Objects
+	.word Lvl_W3_09_Objects
+Map_LayoutPtrs_W3:
+	.word Lvl_W3_00_Layout
+	.byte $00, $00
+	.word Lvl_W3_02_Layout
+	.word Lvl_W3_03_Layout
+	.word Lvl_W3_04_Layout
+	.word Lvl_W3_05_Layout
+	.word Lvl_W3_06_Layout
+	.word Lvl_W3_07_Layout
+	.byte $77, $AC
+	.word Lvl_W3_09_Layout
+Map_ScreenStarts_W4:
+	.byte $00, $08, $0D, $0D
+Map_RowTileset_W4:
+	.byte $41, $41, $66, $62, $63, $83, $83, $82, $43, $4E, $65, $82, $8A
+Map_Columns_W4:
+	.byte $04, $06, $06, $0C, $0E, $04, $0C, $0E, $10, $18, $12, $14, $18
+Map_ObjectPtrs_W4:
+	.word Lvl_W4_00_Objects
+	.word Lvl_W4_01_Objects
+	.word Lvl_W4_02_Objects
+	.word Lvl_W4_03_Objects
+	.word Lvl_W4_04_Objects
+	.byte $02, $00
+	.word Lvl_W4_06_Objects
+	.word Lvl_W4_07_Objects
+	.byte $02, $00
+	.word dat_06_D1C2
+	.word Lvl_W4_10_Objects
+	.word Lvl_W4_11_Objects
+	.word Lvl_W4_12_Objects
+Map_LayoutPtrs_W4:
+	.word Lvl_W4_00_Layout
+	.word Lvl_W4_01_Layout
+	.word Lvl_W4_02_Layout
+	.word Lvl_W4_03_Layout
+	.word Lvl_W4_04_Layout
+	.byte $00, $00
+	.word Lvl_W4_06_Layout
+	.word Lvl_W4_07_Layout
+	.byte $00, $00
+	.word Lvl_W2_05_Layout
+	.byte $CE, $AD
+	.word Lvl_W4_11_Layout
+	.word Lvl_W4_12_Layout
+Map_ScreenStarts_W5:
+	.byte $00, $07, $0C, $0C
+Map_RowTileset_W5:
+	.byte $23, $23, $49, $69, $69, $63, $85, $29, $49, $49, $8A, $A3
+Map_Columns_W5:
+	.byte $04, $08, $0C, $04, $08, $0E, $0E, $12, $10, $14, $1A, $10
+Map_ObjectPtrs_W5:
+	.byte $02, $00
+	.word Lvl_W5_01_Objects
+	.word Lvl_W5_02_Objects
+	.word Lvl_W5_03_Objects
+	.word Lvl_W5_04_Objects
+	.byte $02, $00
+	.word Lvl_W5_06_Objects
+	.word Lvl_W5_07_Objects
+	.word Lvl_W5_08_Objects
+	.word Lvl_W5_09_Objects
+	.word Lvl_W5_10_Objects
+	.word Lvl_W5_11_Objects
+Map_LayoutPtrs_W5:
+	.byte $00, $00
+	.word Lvl_W5_01_Layout
+	.word Lvl_W5_02_Layout
+	.word Lvl_W5_03_Layout
+	.word Lvl_W5_04_Layout
+	.byte $00, $00, $B6, $B0
+	.word Lvl_W5_07_Layout
+	.word Lvl_W5_08_Layout
+	.word Lvl_W5_09_Layout
+	.word Lvl_W5_10_Layout
+	.word Lvl_W5_11_Layout
+Map_ScreenStarts_W6:
+	.byte $00, $08, $0E, $0E
+Map_RowTileset_W6:
+	.byte $27, $47, $47, $63, $63, $83, $87, $A3, $26, $25, $4E, $43, $6A, $83
+Map_Columns_W6:
+	.byte $08, $04, $0C, $06, $08, $04, $0C, $04, $10, $14, $14, $16, $1A, $10
+Map_ObjectPtrs_W6:
+	.word Lvl_W6_00_Objects
+	.word Lvl_W6_01_Objects
+	.word Lvl_W6_02_Objects
+	.byte $02, $00
+	.word Lvl_W6_04_Objects
+	.word Lvl_W6_05_Objects
+	.word Lvl_W6_06_Objects
+	.word Lvl_W6_07_Objects
+	.word Lvl_W6_08_Objects
+	.word Lvl_W6_09_Objects
+	.word dat_06_D6B3
+	.word Lvl_W6_11_Objects
+	.word Lvl_W6_12_Objects
+	.byte $02, $00
+Map_LayoutPtrs_W6:
+	.word Lvl_W6_00_Layout
+	.word Lvl_W6_01_Layout
+	.word Lvl_W6_02_Layout
+	.byte $00, $00
+	.word Lvl_W6_04_Layout
+	.word Lvl_W6_05_Layout
+	.word Lvl_W6_06_Layout
+	.word Lvl_W6_07_Layout
+	.word Lvl_W6_08_Layout
+	.byte $95, $B1
+	.word Lvl_W2_05_Layout
+	.word Lvl_W6_11_Layout
+	.word Lvl_W6_12_Layout
+	.byte $00, $00
+Map_ScreenStarts_W7:
+	.byte $00, $09, $10, $12
+Map_RowTileset_W7:
+	.byte $33, $5E, $5B, $5E, $53, $53, $73, $73, $72, $53, $53, $58, $73, $7A, $98, $98
+	.byte $73, $9A
+Map_Columns_W7:
+	.byte $04, $02, $04, $0A, $0C, $0E, $04, $0A, $0E, $10, $18, $1A, $10, $1C, $1A, $1E
+	.byte $20, $20
+Map_ObjectPtrs_W7:
+	.word Lvl_W7_00_Objects
+	.word Lvl_W7_01_Objects
+	.word Lvl_W7_02_Objects
+	.word Lvl_W7_03_Objects
+	.word Lvl_W7_04_Objects
+	.word Lvl_W7_05_Objects
+	.byte $02, $00
+	.word Lvl_W7_07_Objects
+	.word Lvl_W7_08_Objects
+	.word Lvl_W7_09_Objects
+	.word Lvl_W7_10_Objects
+	.word Lvl_W7_11_Objects
+	.word Lvl_W7_12_Objects
+	.word Lvl_W7_13_Objects
+	.word Lvl_W7_14_Objects
+	.word Lvl_W7_15_Objects
+	.byte $02, $00
+	.word Lvl_W7_17_Objects
+Map_LayoutPtrs_W7:
+	.word Lvl_W7_00_Layout
+	.word Lvl_W7_01_Layout
+	.word Lvl_W7_02_Layout
+	.word Lvl_W7_03_Layout
+	.word Lvl_W7_04_Layout
+	.word Lvl_W7_05_Layout
+	.byte $00, $00
+	.word Lvl_W7_07_Layout
+	.word Lvl_W7_08_Layout
+	.word Lvl_W7_09_Layout
+	.word Lvl_W7_10_Layout
+	.word Lvl_W7_11_Layout
+	.word Lvl_W7_12_Layout
+	.word Lvl_W7_13_Layout
+	.word Lvl_W7_14_Layout
+	.word Lvl_W7_15_Layout
+	.byte $00, $00
+	.word Lvl_W7_17_Layout
+Map_ScreenStarts_W8:
+	.byte $00, $09, $09, $09
+Map_RowTileset_W8:
+	.byte $53, $52, $54, $51, $7F, $7E, $77, $79, $7E
+Map_Columns_W8:
+	.byte $04, $06, $08, $0A, $06, $08, $0A, $0C, $0E
+Map_ObjectPtrs_W8:
+	.word Lvl_W8_00_Objects
+	.word Lvl_W8_01_Objects
+	.word Lvl_W8_02_Objects
+	.word Lvl_W8_03_Objects
+	.word Lvl_W8_04_Objects
+	.word Lvl_W8_05_Objects
+	.word Lvl_W8_06_Objects
+	.word Lvl_W8_07_Objects
+	.word dat_06_DE02
+Map_LayoutPtrs_W8:
+	.word Lvl_W8_00_Layout
+	.word Lvl_W8_01_Layout
+	.word Lvl_W8_02_Layout
+	.word Lvl_W8_03_Layout
+	.word Lvl_W8_04_Layout
+	.word Lvl_W8_05_Layout
+	.word Lvl_W8_06_Layout
+	.word Lvl_W8_07_Layout
+	.word Lvl_W2_05_Layout
+Map_ScreenStarts_W9:
+	.byte $00, $09, $09, $09
+Map_RowTileset_W9:
+	.byte $22, $41, $43, $60, $69, $64, $87, $85, $A6
+Map_Columns_W9:
+	.byte $08, $06, $0A, $04, $08, $0C, $06, $0A, $08
+Map_ObjectPtrs_W9:
+	.byte $00, $08, $11, $11
+dat_12_B673:
+	.byte $2E, $21, $23, $6F, $6F, $AE, $AF, $A3, $2E, $2F, $23, $6F, $6F, $8F, $AE, $AF
+	.byte $A3
+dat_12_B684:
+	.byte $01, $03, $05, $06, $0A, $02, $08, $0A, $11, $13, $15, $10, $1A, $12, $11, $13
+	.byte $15
+dat_12_B695:
+	.byte $C4, $CB, $EC, $CB, $03, $03, $28, $DE, $45, $DE, $C2, $D1, $DB, $DD, $04, $03
+	.byte $B3, $D6, $E9, $DD, $05, $03, $6A, $DE, $2D, $DF, $99, $DE, $02, $DE, $0C, $DE
+	.byte $06, $03
+dat_12_B6B7:
+	.byte $56, $B1, $F6, $B3, $4B, $01, $23, $B0, $78, $B2, $56, $B1, $BD, $AC, $00, $01
+	.byte $56, $B1, $EA, $AC, $00, $01, $02, $B4, $FB, $B7, $FB, $B5, $56, $B1, $8F, $AE
+	.byte $00, $01
 sub_12_B6D9:
 	TXA
 	PHA
@@ -861,11 +1132,11 @@ sub_12_B6D9:
 	STA $02
 	LDA dat_12_A58D,X
 	STA $03
-	LDA dat_12_B397,X
+	LDA Map_RowTileset,X
 	STA $04
 	LDA dat_12_B398,X
 	STA $05
-	LDA dat_12_B3AB,X
+	LDA Map_Columns,X
 	STA $06
 	LDA dat_12_B3AC,X
 	STA $07

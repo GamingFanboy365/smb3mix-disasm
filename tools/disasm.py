@@ -1040,6 +1040,89 @@ def update_readme(path, p):
     open(path, 'w').write(text)
 
 
+def apply_levels(t, cfg, prg, path):
+    """Use info/levels.txt (tools/levelscan.py): name and type every level's
+    layout and object list, make the map's pointer lists (bank 12) and each
+    layout header's link to its other area into words of labels."""
+    LAYOUT_NAMES = {}
+    entries = []
+    for raw in open(path):
+        w = raw.split('#', 1)[0].split()
+        if not w:
+            continue
+        if w[0] == 'level':           # level WORLD IDX TS BANK START END OBJ OEND
+            world, idx, ts, bank = int(w[1]), int(w[2]), int(w[3]), int(w[4])
+            name = f'Lvl_W{world}_{idx:02d}'
+            rest = w[5:9]
+        else:                           # area from BANK LAYOUT TS BANK START END OBJ OEND
+            ts, bank = int(w[4]), int(w[5])
+            name = None
+            rest = w[6:10]
+        lay, lend = int(rest[0], 16), int(rest[1], 16)
+        obj = int(rest[2], 16) if rest[2] != '-' else None
+        oend = int(rest[3], 16) if rest[3] != '-' else None
+        if name is None:
+            name = f'Area_{bank:02d}_{lay:04X}'
+        entries.append((name, ts, bank, lay, lend, obj, oend))
+    for name, ts, bank, lay, lend, obj, oend in entries:
+        key = (bank, lay)
+        if key not in LAYOUT_NAMES:
+            LAYOUT_NAMES[key] = name
+            cfg.names.setdefault((bank, lay), f'{name}_Layout')
+            t.add_data_label(bank, lay)
+            cfg.data.append((bank, lay, lend, 'layout'))
+            # header bytes 0-3: the other area's layout and objects
+            hb = prg[bank * BANK_SIZE:(bank + 1) * BANK_SIZE]
+            alt_l = hb[lay - 0xA000] | hb[lay - 0xA000 + 1] << 8
+            alt_o = hb[lay - 0xA000 + 2] | hb[lay - 0xA000 + 3] << 8
+            alt_ts = hb[lay - 0xA000 + 6] & 0x0F
+            b62 = prg[62 * BANK_SIZE:63 * BANK_SIZE]
+            alt_bank = b62[0x3C4 + alt_ts] if alt_ts < 20 else None
+            if alt_bank is not None and t.in_bank(alt_bank, alt_l) and alt_ts:
+                t.add_data_label(alt_bank, alt_l)
+                t.items[bank][lay] = ('word', alt_bank, alt_l, 0)
+            if t.in_bank(6, alt_o):
+                t.add_data_label(6, alt_o)
+                t.items[bank][lay + 2] = ('word', 6, alt_o, 0)
+        if obj is not None and (6, obj) not in cfg.names:
+            cfg.names[(6, obj)] = f'{name}_Objects'
+            t.add_data_label(6, obj)
+            cfg.data.append((6, obj, oend, 'objects'))
+    # The map's lists in bank 12: per world, row/tileset bytes, columns,
+    # object pointers and layout pointers.
+    mb = prg[12 * BANK_SIZE:13 * BANK_SIZE]
+    rd = lambda a: mb[a - 0xA000]
+    wd = lambda a: rd(a) | rd(a + 1) << 8
+    b62 = prg[62 * BANK_SIZE:63 * BANK_SIZE]
+    tabnames = {0xB383: 'Map_ScreenStarts', 0xB397: 'Map_RowTileset', 0xB3AB: 'Map_Columns',
+                0xB3BF: 'Map_ObjectPtrs', 0xB3D3: 'Map_LayoutPtrs'}
+    for tab, nm in tabnames.items():
+        cfg.names[(12, tab)] = nm
+        for world in range(10):
+            target = wd(tab + 2 * world)
+            t.add_data_label(12, target)
+            t.items[12][tab + 2 * world] = ('word', 12, target, 0)
+            if world < 9:
+                cfg.names.setdefault((12, target), f'{nm}_W{world + 1}')
+    for world in range(8):
+        rowts, col, objp, layp = (wd(tab + 2 * world) for tab in (0xB397, 0xB3AB, 0xB3BF, 0xB3D3))
+        n = col - rowts
+        cfg.data.append((12, rowts, col + n - 1, 'byte'))
+        for i in range(n):
+            ts = rd(rowts + i) & 15
+            o, l = wd(objp + 2 * i), wd(layp + 2 * i)
+            if t.in_bank(6, o):
+                t.add_data_label(6, o)
+                t.items[12][objp + 2 * i] = ('word', 6, o, 0)
+            lb = b62[0x3C4 + ts]
+            if t.in_bank(lb, l):
+                t.add_data_label(lb, l)
+                t.items[12][layp + 2 * i] = ('word', lb, l, 0)
+            cfg.data.append((12, objp + 2 * i, objp + 2 * i + 1, 'word'))
+            cfg.data.append((12, layp + 2 * i, layp + 2 * i + 1, 'word'))
+    cfg.data.append((12, 0xB383, 0xB3E6, 'word'))
+
+
 def write_cfg(path, base):
     lines = ['# Memory layout of Super Mario Bros. 3 Mix for tools/asm6502.py',
              '# (written by tools/disasm.py; the format is a subset of ld65\'s)', '',
@@ -1066,6 +1149,7 @@ def main():
     ap.add_argument('--report')
     ap.add_argument('--readme', help='update the progress section of this README')
     ap.add_argument('--cdl', help='code/data log facts (info/cdl.txt)')
+    ap.add_argument('--levels', help='level extents (info/levels.txt, from tools/levelscan.py)')
     args = ap.parse_args()
     rom = open(args.rom, 'rb').read()
     prg = rom[16:16 + NBANKS * BANK_SIZE]
@@ -1093,6 +1177,8 @@ def main():
         t.add_entry(b, a, {}, 'code')
     t.run()
     t.discover()
+    if args.levels and os.path.exists(args.levels):
+        apply_levels(t, cfg, prg, args.levels)
     w = Writer(t, cfg, prg)
     os.makedirs(os.path.join(args.outdir, 'prg'), exist_ok=True)
     for b in range(NBANKS):

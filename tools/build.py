@@ -81,7 +81,8 @@ def main():
              os.path.join(ROOT, 'info', 'disasm.cfg'), os.path.join(ROOT, 'src'),
              '--report', os.path.join(build, 'trace-report.txt'),
              '--readme', os.path.join(ROOT, 'README.md'),
-             '--cdl', os.path.join(ROOT, 'info', 'cdl.txt')])
+             '--cdl', os.path.join(ROOT, 'info', 'cdl.txt'),
+             '--levels', os.path.join(ROOT, 'info', 'levels.txt')])
 
     out = os.path.join(build, 'smb3mix.nes')
     run([sys.executable, os.path.join(TOOLS, 'asm6502.py'),
