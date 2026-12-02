@@ -21,3 +21,5 @@ MMC3_SelectShadow       = $0721
 Player_Current          = $0726
 Player_Character        = $0727
 World_Current           = $0729
+Sound_DMCRequest        = $07D4
+Sound_DMCPlaying        = $07D5

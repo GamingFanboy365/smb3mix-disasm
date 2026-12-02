@@ -3,6 +3,7 @@
 
 .segment "PRG63"
 
+DMC_SampleData1:
 	.byte $55, $55, $55, $95, $AA, $2A, $95, $E0, $7F, $FC, $C0, $F1, $03, $28, $FE, $FF
 	.byte $FF, $F1, $5F, $3F, $00, $00, $00, $00, $00, $00, $08, $80, $C0, $F1, $FF, $C7
 	.byte $8B, $1F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $AB, $6A, $9B, $AA, $92, $52, $25
@@ -40,32 +41,32 @@
 	.res 18, $55
 	.byte $53, $35, $55, $D5, $54, $55, $55, $55, $A9, $A5, $AA, $AA, $6A, $59, $69, $55
 	.byte $55, $B5, $AA, $AA, $B2, $2C, $2B, $55, $55, $55
-sub_63_E240:
-	LDA $07D4
+Sound_UpdateDMC:
+	LDA Sound_DMCRequest
 	CMP #$7E
 	BEQ loc_63_E256
-	LDA $07D4
+	LDA Sound_DMCRequest
 	BNE loc_63_E261
-	LDA $07D5
+	LDA Sound_DMCPlaying
 	BEQ loc_63_E256
 	DEC $04F8
 	BNE loc_63_E260
 loc_63_E256:
 	LDA #$00
-	STA $07D5
+	STA Sound_DMCPlaying
 	LDA #$0F
 	STA SND_CHN
 loc_63_E260:
 	RTS
 loc_63_E261:
-	STA $07D5
+	STA Sound_DMCPlaying
 	TAY
-	LDA dat_63_E2A9,Y
+	LDA DMC_SampleRate,Y
 	STA DMC_FREQ
 	STA $7A2B
-	LDA dat_63_E289,Y
+	LDA DMC_SampleStart,Y
 	STA DMC_START
-	LDA dat_63_E299,Y
+	LDA DMC_SampleLength,Y
 	STA DMC_LEN
 	LDA #$A0
 	STA $04F8
@@ -73,12 +74,12 @@ loc_63_E261:
 	STA SND_CHN
 	LDA #$1F
 	STA SND_CHN
-dat_63_E289:
+DMC_SampleStart:
 	RTS
 	.byte $80, $82, $70, $82, $A6, $CA, $CA, $AA, $AA, $62, $62, $CA, $72, $B8, $B8
-dat_63_E299:
+DMC_SampleLength:
 	.byte $B8, $08, $1C, $08, $1C, $10, $20, $14, $38, $38, $34, $34, $10, $1C, $48, $48
-dat_63_E2A9:
+DMC_SampleRate:
 	.byte $48, $0F, $0F, $0F, $0F, $0F, $0F, $0E, $0F, $0E, $0F, $0E, $0D, $0F, $0F, $0E
 	.byte $0D, $60
 sub_63_E2BB:
@@ -646,13 +647,13 @@ loc_63_E731:
 	LDA ($6B),Y
 	BEQ loc_63_E75F
 loc_63_E74D:
-	STA $07D4
+	STA Sound_DMCRequest
 	LDA $04DD
 	STA $04DC
 loc_63_E756:
-	JSR sub_63_E240
+	JSR Sound_UpdateDMC
 	LDA #$00
-	STA $07D4
+	STA Sound_DMCRequest
 	RTS
 loc_63_E75F:
 	LDA $04DE
@@ -829,6 +830,7 @@ dat_63_E8AE:
 	.byte $03, $03, $04, $04, $06, $09, $08, $08, $0C, $12, $18, $24, $30, $02, $00, $00
 	.byte $02, $02, $03, $02, $04, $06, $05, $06, $08, $0C, $10, $18, $20
 	.res 53, $00
+DMC_SampleData2:
 	.byte $55, $55, $55, $55, $55, $55, $55, $55, $55, $55, $55, $55, $55, $B5, $82, $DC
 	.byte $7F, $00, $E0, $FF, $03, $E8, $FF, $03, $00, $F8, $FF, $00, $F0, $FF, $62, $0B
 	.byte $40, $DF, $8B, $EA, $27, $00, $FC, $BF, $00, $14, $FD, $FF, $03, $00, $F6, $FF
@@ -2040,7 +2042,7 @@ loc_63_FF88:
 	NOP
 	NOP
 	NOP
-	JMP loc_62_83F6
+	JMP Reset_Main
 ; Writes the six CHR bank numbers in CHRBank_Regs to MMC3 registers 0-5.
 SetCHRBanks:
 	LDY #$05

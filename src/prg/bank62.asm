@@ -94,9 +94,10 @@ dat_62_83E4:
 	.byte $01, $02, $04, $08, $10, $20, $40, $80
 dat_62_83EC:
 	.byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $20
-loc_62_83F6:
+; Continues RESET: waits for VBlank, clears PRG-RAM $6000-$7DFF ($7E00-$7FFF, the battery-backed save, is kept), sets up CHR banks, runs the title screen.
+Reset_Main:
 	LDA PPUSTATUS
-	BPL loc_62_83F6
+	BPL Reset_Main
 	LDA #$00
 	STA PPUMASK
 	STA PPUCTRL
@@ -139,7 +140,7 @@ loc_62_840B:
 	LDA #$A8
 	STA PPUCTRL
 	STA $FF
-	JSR sub_24_A5D4
+	JSR TitleScreen
 loc_62_8460:
 	LDA #$0A
 	STA Page_C000
@@ -1700,7 +1701,7 @@ loc_62_91E5:
 loc_62_9223:
 	LDA #$80
 	STA $04F4
-	JMP loc_62_83F6
+	JMP Reset_Main
 	.byte $20, $49, $93, $A0, $00, $8C, $2B, $07, $AE, $26, $07, $4C, $A7, $87
 sub_62_9239:
 	JSR sub_62_9A27

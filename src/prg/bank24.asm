@@ -536,7 +536,7 @@ loc_24_A5BC:
 	ADC #$00
 	STA $6A
 	JMP sub_24_A58A
-sub_24_A5D4:
+TitleScreen:
 	JSR sub_63_FD4A
 	JSR sub_63_FD6F
 	LDA #$00
