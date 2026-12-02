@@ -1536,7 +1536,7 @@ loc_27_BD78:
 	ORA $0667,Y
 	BNE loc_27_BDA5
 	LDX Objects_State,Y
-	LDA $DDB0,X
+	LDA dat_14_DDB0,X
 	BNE loc_27_BDA5
 	LDX Objects_ID,Y
 	CPX #$E0

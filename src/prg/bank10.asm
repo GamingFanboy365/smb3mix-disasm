@@ -743,7 +743,7 @@ loc_10_C93A:
 	AND #$F0
 	STA Temp_01
 	LDY $20
-	JSR $AB92
+	JSR sub_11_AB92
 	JMP sub_10_CE86
 loc_10_C951:
 	LDA #$00
@@ -2284,7 +2284,7 @@ loc_10_D635:
 	ADC dat_10_D5AF,X
 	TAX
 	PLA
-	JSR $AB48
+	JSR sub_11_AB48
 	PLA
 	TAY
 	PLA

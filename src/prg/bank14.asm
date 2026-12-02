@@ -2820,6 +2820,7 @@ sub_14_DD9B:
 	LDY Temp_0F
 	LDA $0706
 	AND #$F0
+dat_14_DDB0:
 	BEQ loc_14_DDBE
 	LDA $0706
 	AND #$0F

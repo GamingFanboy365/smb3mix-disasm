@@ -828,7 +828,7 @@ loc_62_8A21:
 	LDA #$00
 	STA ObjGroup_Init
 	JSR $D630
-	JSR $CF37
+	JSR sub_22_CF37
 	LDA #$07
 	JSR sub_62_9374
 	LDA #$05
@@ -917,7 +917,7 @@ loc_62_8AC9:
 	JSR sub_26_AB9C
 loc_62_8B10:
 	JSR sub_62_9539
-	JSR $D894
+	JSR sub_00_D894
 	JSR sub_26_B448
 	LDA $14
 	BEQ loc_62_8B10
@@ -1083,7 +1083,7 @@ loc_62_8C80:
 	LDA #$00
 	STA $04EB
 loc_62_8C97:
-	JSR $C85A
+	JSR sub_00_C85A
 	JSR sub_26_B0F0
 	LDA $14
 	BEQ loc_62_8C80
@@ -1637,7 +1637,7 @@ loc_62_9158:
 loc_62_917D:
 	TXA
 	JSR sub_62_9374
-	JSR $C3E4
+	JSR sub_39_C3E4
 	LDA #$00
 	JSR sub_62_9374
 loc_62_9189:

@@ -447,6 +447,7 @@ sub_39_C3B8:
 	BCS loc_39_C409
 	LSR Sound_RequestSFX
 	BCS loc_39_C37E
+sub_39_C3E4:
 	LSR Sound_RequestSFX
 	BCS loc_39_C415
 loc_39_C3E9:

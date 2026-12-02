@@ -1080,7 +1080,7 @@ loc_22_CF1E:
 dat_22_CF1F:
 	.byte $0F, $03, $00, $08, $0F, $05, $00, $F0, $0F, $0B, $00, $F8, $AF, $09, $00, $08
 	.byte $AF, $07, $00, $F0, $AF, $0B, $00, $F8
-loc_22_CF37:
+sub_22_CF37:
 	LDA #$1F
 	STA Temp_00
 	LDY #$60
@@ -1279,7 +1279,7 @@ loc_22_D119:
 	LDA #$30
 	STA $79FB
 	INC $040B
-	JMP loc_22_CF37
+	JMP sub_22_CF37
 loc_22_D141:
 	LDA Pad_PressedNow
 	AND #$C0

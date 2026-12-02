@@ -724,6 +724,7 @@ loc_00_C850:
 	BPL loc_00_C86D
 	LDA Objects_Y,X
 	CLC
+sub_00_C85A:
 	ADC dat_00_C247,Y
 	SEC
 	SBC $0536
@@ -2796,7 +2797,7 @@ loc_00_D849:
 sub_00_D84E:
 	LDA Temp_04
 	LSR A
-	BCS loc_00_D894
+	BCS sub_00_D894
 	LDA Temp_00
 	BIT Temp_07
 	BMI loc_00_D85C
@@ -2819,14 +2820,14 @@ loc_00_D861:
 	STA Sprite_RAM+2,Y
 	STA Sprite_RAM+6,Y
 	BIT Temp_02
-	BVC loc_00_D894
+	BVC sub_00_D894
 	LDA Sprite_RAM+1,Y
 	PHA
 	LDA Sprite_RAM+5,Y
 	STA Sprite_RAM+1,Y
 	PLA
 	STA Sprite_RAM+5,Y
-loc_00_D894:
+sub_00_D894:
 	RTS
 sub_00_D895:
 	LDA Temp_04
@@ -2866,7 +2867,7 @@ loc_00_D8B2:
 	STA Sprite_RAM+6,Y
 	STA Sprite_RAM+10,Y
 	BIT Temp_02
-	BVC loc_00_D894
+	BVC sub_00_D894
 	LDA Sprite_RAM+1,Y
 	PHA
 	LDA Sprite_RAM+9,Y
