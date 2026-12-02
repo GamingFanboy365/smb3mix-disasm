@@ -109,7 +109,7 @@ LevelGen_B19_Variable:
 	DEX
 	TXA
 	JSR JumpTable_Dispatch
-dat_19_A44D:
+LevelGen_B19_Variable_Table:
 	.word LevelGen_V00_B19
 	.word LevelGen_V00_B19
 	.word LevelGen_V00_B19
@@ -172,7 +172,7 @@ LevelGen_B19_Fixed:
 	ADC LevelGen_Param
 	TAX
 	JSR JumpTable_Dispatch
-dat_19_A4C6:
+LevelGen_B19_Fixed_Table:
 	.word $0000
 	.word $0000
 	.word LevelGen_F02_B19
@@ -496,7 +496,7 @@ loc_19_A74E:
 	SBC #$02
 loc_19_A75A:
 	PHA
-	JSR sub_62_97E0
+	JSR TileMem_SetPos
 	PLA
 	TAX
 	LDY TileMem_Offset

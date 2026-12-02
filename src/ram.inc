@@ -94,6 +94,7 @@ Objects_TimerHold       = $0518
 Camera_Y                = $0536
 Player_HurtTimer        = $0540
 Objects_FlickerCycle    = $0554
+Level_TilesetMinus1     = $0556
 Player_SpriteOffset     = $0584
 Objects_SpriteOffset    = $0585
 ExtraObj_XFrac          = $0595

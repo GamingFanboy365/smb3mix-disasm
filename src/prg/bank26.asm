@@ -142,12 +142,13 @@ StatusBar_PieceEnd:
 	.byte $0F, $1E, $23, $28, $65, $89, $41, $A2, $90, $9F, $A4, $A9, $4E, $72, $2A, $81
 StatusBar_Update_Data4:
 StatusBar_Update_Data5 = * + 1
-	.word dat_26_A2AB
-	.word StatusBar_Update_Data5+3
+	.word StatusBar_Update_Data4_00
+	.word StatusBar_Update_Data5_00
+StatusBar_Update_Data5_00:
 	.byte $FE, $FE, $FE, $FE, $20, $21, $30, $31, $22, $23, $32, $33, $0E, $0F, $1E, $1F
 	.byte $0A, $0B, $1A, $1B, $00, $01, $10, $11, $28, $29, $38, $39, $24, $25, $34, $35
 	.byte $06, $07, $16, $17
-dat_26_A2AB:
+StatusBar_Update_Data4_00:
 	.byte $FE, $FE, $FE, $FE, $2E, $2F, $3E, $3F
 loc_26_A2B3:
 	LDA $05D2
@@ -321,7 +322,7 @@ StatusBar_Update_Sub2:
 	LDA $03CC
 	AND #$07
 	JSR JumpTable_Dispatch
-dat_26_A3E1:
+StatusBar_Update_Table:
 	.word loc_26_A39C
 	.word loc_26_A39C
 	.word loc_26_A39C
@@ -636,17 +637,17 @@ loc_26_A64B:
 	LDY #$04
 loc_26_A66B:
 	LDA $7DD7
-	AND dat_62_83E4,Y
+	AND BitMask,Y
 	BEQ loc_26_A677
 	INY
 	JMP loc_26_A66B
 loc_26_A677:
 	LDA $7DD7
-	ORA dat_62_83E4,Y
+	ORA BitMask,Y
 	STA $7DD7
 	LDX Objects_Collision
 	LDA Player_InAir
-	JSR sub_62_949D
+	JSR PPU_AddrFromTilePos
 	PLA
 	TAX
 	LDY PPU_BufferLen
@@ -893,7 +894,7 @@ loc_26_A89F:
 Level_SwitchArea:
 	LDA $03C7
 	JSR JumpTable_Dispatch
-dat_26_A8A8:
+Level_SwitchArea_Table:
 	.word $0000
 	.word sub_26_A8B4
 	.word loc_26_A8E3
@@ -1014,7 +1015,7 @@ loc_26_A999:
 	BMI loc_26_A991
 	LDA Player_Y
 loc_26_A9A6:
-	JSR sub_62_9D30
+	JSR Coord_AddYWrap
 	TYA
 	TAX
 loc_26_A9AB:
@@ -1103,7 +1104,7 @@ Level_SwitchArea_Sub1:
 	LDA Scroll_X
 	STA $E9
 	LDA Scroll_XHi
-	JMP sub_62_94E2
+	JMP Scroll_CalcColumns
 Level_SwitchArea_Data8:
 	.byte $42
 Level_SwitchArea_Data9:

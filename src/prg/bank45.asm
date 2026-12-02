@@ -202,7 +202,7 @@ LevelGen_B45_Variable:
 	DEX
 	TXA
 	JSR JumpTable_Dispatch
-dat_45_A4FE:
+LevelGen_B45_Variable_Table:
 	.word LevelGen_V00_B45
 	.word LevelGen_V01_B45
 	.word LevelGen_V01_B45
@@ -265,7 +265,7 @@ LevelGen_B45_Fixed:
 	ADC LevelGen_Param
 	TAX
 	JSR JumpTable_Dispatch
-dat_45_A577:
+LevelGen_B45_Fixed_Table:
 	.word LevelGen_F00_B45
 	.word LevelGen_F0F_B13
 	.word $0000
@@ -676,7 +676,7 @@ LevelGen_F2A_B45:
 	TAY
 	LDX #$43
 	LDA $7C2A
-	AND dat_62_83E4,Y
+	AND BitMask,Y
 	BEQ loc_45_A851
 	LDX #$80
 loc_45_A851:

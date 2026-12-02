@@ -546,7 +546,7 @@ loc_12_B0E3:
 	RTS
 loc_12_B0F9:
 	LDX Player_Current
-	LDA dat_62_8A1F,X
+	LDA Player_Offset10,X
 	TAX
 	TYA
 	STA $795B
@@ -562,7 +562,7 @@ loc_12_B10C:
 	LDA Player_Current
 	EOR #$01
 	TAY
-	LDA dat_62_8A1F,Y
+	LDA Player_Offset10,Y
 	TAY
 	LDA $795C,Y
 	CMP $795B
@@ -656,7 +656,7 @@ loc_12_B1B3:
 	RTS
 loc_12_B1B9:
 	JSR JumpTable_Dispatch
-dat_12_B1BC:
+Map_InitWorld_Table:
 	.word loc_12_B22B
 	.word loc_12_B2E2
 	.word loc_12_B22B
@@ -902,7 +902,7 @@ Map_InitWorld_Data7 = * + 1
 	.word Map_ObjectPtrs_W7
 	.word Map_ObjectPtrs_W8
 	.word Map_ObjectPtrs_W9
-	.word dat_12_B695
+	.word Map_InitWorld_Data7_08
 Map_LayoutPtrs:
 Map_InitWorld_Data8 = * + 1
 	.word Map_LayoutPtrs_W1
@@ -914,7 +914,7 @@ Map_InitWorld_Data8 = * + 1
 	.word Map_LayoutPtrs_W7
 	.word Map_LayoutPtrs_W8
 	.word Map_ObjectPtrs_W9
-	.word dat_12_B6B7
+	.word Map_InitWorld_Data8_08
 Map_ScreenStarts_W1:
 	.byte $00, $08, $0C, $0C
 Map_RowTileset_W1:
@@ -1021,7 +1021,7 @@ Map_ObjectPtrs_W4:
 	.word Lvl_W4_06_Objects
 	.word Lvl_W4_07_Objects
 	.byte $02, $00
-	.word dat_06_D1C2
+	.word Map_ObjectPtrs_W4_09
 	.word Lvl_W4_10_Objects
 	.word Lvl_W4_11_Objects
 	.word Lvl_W4_12_Objects
@@ -1088,7 +1088,7 @@ Map_ObjectPtrs_W6:
 	.word Lvl_W6_07_Objects
 	.word Lvl_W6_08_Objects
 	.word Lvl_W6_09_Objects
-	.word dat_06_D6B3
+	.word Map_ObjectPtrs_W6_0A
 	.word Lvl_W6_11_Objects
 	.word Lvl_W6_12_Objects
 	.byte $02, $00
@@ -1168,7 +1168,7 @@ Map_ObjectPtrs_W8:
 	.word Lvl_W8_05_Objects
 	.word Lvl_W8_06_Objects
 	.word Lvl_W8_07_Objects
-	.word dat_06_DE02
+	.word Map_ObjectPtrs_W8_08
 Map_LayoutPtrs_W8:
 	.word Lvl_W8_00_Layout
 	.word Lvl_W8_01_Layout
@@ -1193,11 +1193,11 @@ dat_12_B673:
 dat_12_B684:
 	.byte $01, $03, $05, $06, $0A, $02, $08, $0A, $11, $13, $15, $10, $1A, $12, $11, $13
 	.byte $15
-dat_12_B695:
+Map_InitWorld_Data7_08:
 	.byte $C4, $CB, $EC, $CB, $03, $03, $28, $DE, $45, $DE, $C2, $D1, $DB, $DD, $04, $03
 	.byte $B3, $D6, $E9, $DD, $05, $03, $6A, $DE, $2D, $DF, $99, $DE, $02, $DE, $0C, $DE
 	.byte $06, $03
-dat_12_B6B7:
+Map_InitWorld_Data8_08:
 	.byte $56, $B1, $F6, $B3, $4B, $01, $23, $B0, $78, $B2, $56, $B1, $BD, $AC, $00, $01
 	.byte $56, $B1, $EA, $AC, $00, $01, $02, $B4, $FB, $B7, $FB, $B5, $56, $B1, $8F, $AE
 	.byte $00, $01

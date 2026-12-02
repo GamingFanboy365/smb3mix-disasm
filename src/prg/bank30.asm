@@ -326,9 +326,9 @@ loc_30_C224:
 	STA $E6
 	LDA a:$00E5
 	STA Temp_01
-	LDA #<Player_Update_Sub51
+	LDA #<Player_SharedSub2
 	STA FarCall_Target
-	LDA #>Player_Update_Sub51
+	LDA #>Player_SharedSub2
 	STA FarCall_Target+1
 	LDA #$00
 	JSR FarCall_MapC000
@@ -428,7 +428,7 @@ loc_30_C311:
 	RTS
 Objects_SharedSub91:
 	LDY Player_Current
-	LDA dat_62_8A1F,Y
+	LDA Player_Offset10,Y
 	TAY
 	LDA #$FF
 	STA $795C,Y
@@ -784,9 +784,9 @@ Player_Update_Sub44:
 	LDA Level_IsVertical
 	BEQ loc_30_C5DF
 	LDY Player_YHi
-	LDA Player_Update_Data74,Y
+	LDA Player_Update_Data73,Y
 	STA $0535
-	LDA Player_Update_Data75,Y
+	LDA Player_Update_Data74,Y
 	STA Camera_Y
 	LDA Player_Y
 	LDY Player_YHi
@@ -1641,7 +1641,7 @@ loc_30_CD12:
 	BEQ loc_30_CD49
 	CMP #$03
 	BEQ loc_30_CD4A
-	JSR sub_62_9F38
+	JSR MapState_Copy
 	LDA $03FD
 	CMP #$02
 	BNE loc_30_CD34

@@ -11,17 +11,18 @@ LevelGen_F00_B40_Data2:
 LevelGen_F00_B40_Data3:
 	.byte $61, $60, $63, $10, $65, $C0, $66, $70, $68, $20, $6A, $D0, $6B, $80, $6D, $30
 	.byte $6F, $E0, $70, $90, $72, $40, $74, $F0, $75, $A0, $77
-dat_62_801E:
+; Tile memory screens of a vertical level ($F0 bytes each), low and high bytes.
+TileMem_VScreenLo:
 	.byte $00, $F0, $E0, $D0, $C0, $B0, $A0, $90, $80, $70, $60, $50, $40, $30, $20, $10
-dat_62_802E:
+TileMem_VScreenHi:
 	.byte $60, $60, $61, $62, $63, $64, $65, $66, $67, $68, $69, $6A, $6B, $6C, $6D, $6E
 PPUStringPtrs:
 	.word $0301
-	.word dat_62_809C
-	.word dat_62_811B
+	.word PPUString_StatusFrame2700
+	.word PPUString_StatusFrame2B00
 	.word dat_26_A000
 	.word dat_26_A06F
-	.word dat_62_819A
+	.word PPUString_StatusFrame2300
 	.word $07B0
 	.word dat_22_D07D
 	.word dat_22_CA15
@@ -36,7 +37,7 @@ PPUStringPtrs:
 	.word dat_10_C055
 	.word dat_10_C248
 	.word dat_10_C318
-	.word dat_62_8308
+	.word PPUString_Palette
 	.word dat_10_C0D1
 	.word dat_10_C130
 	.word $0000
@@ -60,10 +61,10 @@ PPUStringPtrs:
 	.word $0000
 	.word $0000
 	.word dat_10_C1BB
-	.word dat_62_8330
-	.word dat_62_831E
+	.word PPUString62_2C
+	.word PPUString62_2D
 	.word $0000
-dat_62_809C:
+PPUString_StatusFrame2700:
 	.byte $27, $00, $02, $FC, $A0, $27, $02, $52, $A1, $27, $14, $0C, $A2, $A0, $A1, $A1
 	.byte $A3, $A1, $A1, $A3, $A1, $A1, $A2, $FC, $27, $20, $20, $FC, $A6, $70, $71, $72
 	.byte $73, $FE, $FE, $EF, $EF, $EF, $EF, $EF, $EF, $3C, $3D, $FE, $EC, $F0, $F0, $A7
@@ -72,7 +73,7 @@ dat_62_809C:
 	.byte $F0, $F0, $A7, $A6, $FE, $FE, $AA, $FE, $FE, $AA, $FE, $FE, $A7, $FC, $27, $60
 	.byte $02, $FC, $A8, $27, $62, $52, $A4, $27, $74, $0C, $A5, $A8, $A4, $A4, $A9, $A4
 	.byte $A4, $A9, $A4, $A4, $A5, $FC, $27, $80, $60, $FC, $27, $A0, $60, $FC, $00
-dat_62_811B:
+PPUString_StatusFrame2B00:
 	.byte $2B, $00, $02, $FC, $A0, $2B, $02, $52, $A1, $2B, $14, $0C, $A2, $A0, $A1, $A1
 	.byte $A3, $A1, $A1, $A3, $A1, $A1, $A2, $FC, $2B, $20, $20, $FC, $A6, $70, $71, $72
 	.byte $73, $FE, $FE, $EF, $EF, $EF, $EF, $EF, $EF, $3C, $3D, $FE, $EC, $F0, $F0, $A7
@@ -81,7 +82,7 @@ dat_62_811B:
 	.byte $F0, $F0, $A7, $A6, $FE, $FE, $AA, $FE, $FE, $AA, $FE, $FE, $A7, $FC, $2B, $60
 	.byte $02, $FC, $A8, $2B, $62, $52, $A4, $2B, $74, $0C, $A5, $A8, $A4, $A4, $A9, $A4
 	.byte $A4, $A9, $A4, $A4, $A5, $FC, $2B, $80, $60, $FC, $2B, $A0, $60, $FC, $00
-dat_62_819A:
+PPUString_StatusFrame2300:
 	.byte $23, $00, $02, $FC, $A0, $23, $02, $52, $A1, $23, $14, $0C, $A2, $A0, $A1, $A1
 	.byte $A3, $A1, $A1, $A3, $A1, $A1, $A2, $FC, $23, $20, $20, $FC, $A6, $70, $71, $72
 	.byte $73, $FE, $FE, $EF, $EF, $EF, $EF, $EF, $EF, $3C, $3D, $FE, $EC, $F0, $F0, $A7
@@ -106,30 +107,31 @@ PPUStrings_Unreferenced:
 	.byte $00, $23, $CA, $04, $7F, $5F, $5F, $DF, $23, $D2, $04, $77, $55, $55, $DD, $23
 	.byte $DA, $04, $77, $55, $55, $DD, $23, $E2, $04, $F7, $F5, $F5, $FD, $00, $23, $CA
 	.byte $44, $55, $23, $D2, $44, $55, $23, $DA, $44, $55, $23, $E2, $44, $55, $00
-dat_62_8308:
+PPUString_Palette:
 	.byte $3F, $0D, $43, $0F, $00, $3F, $05, $03, $0F, $30, $3C, $3F, $09, $03, $0F, $10
 	.byte $2C, $3F, $0D, $43, $0F, $00
-dat_62_831E:
+PPUString62_2D:
 	.byte $29, $89, $0E, $85, $8E, $8A, $82, $83, $84, $FC, $85, $8B, $84, $80, $82, $FC
 	.byte $9B, $00
-dat_62_8330:
+PPUString62_2C:
 	.byte $21, $C9, $0E, $85, $8E, $8A, $82, $83, $84, $FC, $85, $8B, $84, $80, $82, $FC
 	.byte $9B, $00
-dat_62_8342:
+Map_PositionTable:
 	.byte $40, $60, $A0, $40, $60, $A0, $30, $50, $00, $40
-dat_62_834C:
+; Tables by tileset (PropA, PropB) or by tileset - 1 (Level_TilesetMinus1: PropC-E).
+Tileset_PropA:
 	.byte $FF, $FC, $FF, $FC, $FC, $FC, $FC, $FF, $FC, $FC, $FC, $FC, $FC, $FC, $FC, $FF
 	.byte $FF, $FF, $FC, $FF
-dat_62_8360:
+Tileset_PropB:
 	.byte $FF, $50, $48, $4B, $47, $51, $48, $48, $48, $47, $49, $47, $47, $47, $4B, $51
 	.byte $FF, $FF, $FC, $FF
-dat_62_8374:
+Tileset_PropC:
 	.byte $FF, $E3, $FF, $FF, $FF, $0D, $FF, $0D, $7E, $FF, $FF, $FF, $FF, $FF, $AB
 Player_Update_Data72:
 	.byte $00, $35, $00, $35, $35, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
-dat_62_8392:
+Tileset_PropD:
 	.byte $66, $66, $66, $66, $66, $F4, $66, $F4, $66, $66, $66, $F4, $66, $66, $66
-dat_62_83A1:
+Tileset_PropE:
 	.byte $00, $00, $4A, $00, $00, $00, $00, $00, $4F, $00, $00, $00, $00, $4A, $00
 ; Bank mapped at $C000 for each tileset (Level_Tileset), 20 entries.
 Tileset_BankC000:
@@ -139,13 +141,13 @@ Tileset_BankC000:
 Tileset_BankA000:
 	.byte $0B, $0F, $15, $10, $11, $28, $12, $2C, $12, $14, $17, $13, $11, $13, $0D, $2D
 	.byte $1A, $1A, $09, $1A
-dat_62_83D8:
+Level_UpdateCHRBanks_Data1:
 	.byte $60, $62, $64, $66
-dat_62_83DC:
+BitMask_Low4:
 	.byte $01, $02, $04, $08
-dat_62_83E0:
+BitMask_High4:
 	.byte $10, $20, $40, $80
-dat_62_83E4:
+BitMask:
 	.byte $01, $02, $04, $08, $10, $20, $40, $80
 Map_WorldMusic:
 	.byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $20
@@ -351,7 +353,7 @@ loc_62_85B3:
 	LDA $0722,Y
 	STA $E9
 	LDA $0724,Y
-	JSR sub_62_94E2
+	JSR Scroll_CalcColumns
 	LDA #$00
 	STA $5B
 	LDA $24
@@ -370,7 +372,7 @@ loc_62_85B3:
 	JSR sub_26_B02B
 	LDA #$00
 	JSR DrawPPUString
-	JSR sub_62_996E
+	JSR Level_DrawFirstScreen
 	LDY #$0D
 	LDA #$00
 loc_62_85FC:
@@ -394,7 +396,7 @@ loc_62_8619:
 	STA $E9
 	LDA $0724,Y
 	STA Scroll_XHi
-	JSR sub_62_94E2
+	JSR Scroll_CalcColumns
 loc_62_862B:
 	JSR Map_DrawStep
 	LDA #$00
@@ -412,13 +414,13 @@ loc_62_862B:
 	BNE loc_62_8664
 loc_62_864E:
 	LDA $7991
-	AND dat_62_83E4,Y
+	AND BitMask,Y
 	BEQ loc_62_865B
 	INC $072B
 	BNE loc_62_86AE
 loc_62_865B:
 	LDA $7991
-	ORA dat_62_83E4,Y
+	ORA BitMask,Y
 	STA $7991
 loc_62_8664:
 	LDA $05D2
@@ -598,7 +600,7 @@ loc_62_87CC:
 	STA Objects_Var3+4
 	STA NMI_Mode
 	STA Map_State
-	JSR sub_62_93FC
+	JSR ObjectRAM_ClearExtras
 	LDA #$28
 	STA ExtraObj_ID+4
 	STA ExtraObj_ID+6
@@ -765,7 +767,7 @@ loc_62_8933:
 	JMP loc_62_8460
 loc_62_894E:
 	LDY Level_Tileset
-	LDA dat_62_834C,Y
+	LDA Tileset_PropA,Y
 	STA $0737
 	LDY #$7F
 	LDA #$00
@@ -832,7 +834,7 @@ loc_62_89CC:
 	JSR Sprites_HideAll
 	JSR Tileset_LoadThresholds
 	LDX Player_Current
-	LDA dat_62_8A1F,X
+	LDA Player_Offset10,X
 	TAX
 	LDA $03C7
 	BNE loc_62_89F4
@@ -848,12 +850,12 @@ loc_62_89F4:
 	LDA #$20
 	STA $060E
 loc_62_89F9:
-	JSR sub_63_FD77
+	JSR PPU_OffClearNametables
 	JSR Sprites_HideAll
 	LDY $06D8
-	LDA dat_62_95B6,Y
+	LDA LevelHeader_PtrLo,Y
 	STA CHRBank_Regs
-	LDA dat_62_95D2,Y
+	LDA LevelHeader_PtrHi,Y
 	LDX $055D
 	BEQ loc_62_8A12
 	LDA #$3E
@@ -863,7 +865,7 @@ loc_62_8A12:
 	CMP #$10
 	BEQ loc_62_8A21
 	JMP loc_62_8A9E
-dat_62_8A1F:
+Player_Offset10:
 	.byte $00, $0A
 loc_62_8A21:
 	LDY #$20
@@ -933,7 +935,7 @@ loc_62_8AA5:
 	STA $0428
 	LDA #$20
 	STA Temp_00
-	JSR sub_63_FDC8
+	JSR PPU_FillNametable
 	LDA #$0D
 	JSR DrawPPUString
 loc_62_8AC9:
@@ -1011,7 +1013,7 @@ loc_62_8B53:
 loc_62_8B77:
 	LDA #$00
 	JSR DrawPPUString
-	JSR sub_62_996E
+	JSR Level_DrawFirstScreen
 	LDA Level_Tileset
 	CMP #$13
 	BEQ loc_62_8BD1
@@ -1099,7 +1101,7 @@ loc_62_8C48:
 	JMP loc_24_B2A8
 loc_62_8C4B:
 	JMP loc_62_8D83
-dat_62_8C4E:
+Table_8C4E:
 	.byte $04, $05, $0B, $07
 loc_62_8C52:
 	LDA #$04
@@ -1149,7 +1151,7 @@ loc_62_8CB2:
 	CMP #$04
 	BCS loc_62_8CE3
 	TAY
-	LDA dat_62_8C4E,Y
+	LDA Table_8C4E,Y
 	STA $0478
 	LDA $0680
 	BNE loc_62_8CE3
@@ -1160,7 +1162,7 @@ loc_62_8CB2:
 	LDA #$00
 	STA PPUMASK
 	INC $7955
-	JSR sub_62_8D53
+	JSR ZeroPage_Clear
 	LDA #$00
 	STA a:Level_ExitRequest
 	JMP loc_62_8904
@@ -1203,7 +1205,7 @@ loc_62_8D2E:
 	CPY #$00
 	BEQ loc_62_8D4B
 	INC $7955
-	JSR sub_62_8D53
+	JSR ZeroPage_Clear
 	LDY #$CF
 loc_62_8D40:
 	STA $0400,Y
@@ -1215,7 +1217,8 @@ loc_62_8D4B:
 	LDA #$00
 	STA $0680
 	JMP loc_62_8EC6
-sub_62_8D53:
+; Clears zero page $00-$FD, except $69-$74.
+ZeroPage_Clear:
 	LDY #$FD
 	LDA #$00
 loc_62_8D57:
@@ -1230,7 +1233,7 @@ loc_62_8D63:
 	CPY #$FF
 	BNE loc_62_8D57
 	RTS
-sub_62_8D68:
+Scroll_SetDrawPos:
 	LDY $5B
 	LDA Level_IsVertical
 	BEQ loc_62_8D7A
@@ -1244,7 +1247,7 @@ loc_62_8D7A:
 	STA $E9
 	LDA Scroll_XHi
 loc_62_8D80:
-	JMP sub_62_94E2
+	JMP Scroll_CalcColumns
 loc_62_8D83:
 	JSR DrawPPUStringNow
 	LDA $04E6
@@ -1259,7 +1262,7 @@ loc_62_8D9A:
 	LDA #$00
 	STA $04EB
 loc_62_8D9F:
-	JSR sub_62_923F
+	JSR Level_UpdateCHRBanks
 	LDA $0376
 	BNE loc_62_8DCC
 	LDA $F1
@@ -1279,11 +1282,11 @@ loc_62_8D9F:
 	AND #$EF
 	STA Pad_Pressed,X
 loc_62_8DCC:
-	JSR sub_62_8DD6
+	JSR Level_CallPause
 	LDA #$06
 	STA $5E
 	JMP loc_62_8D83
-sub_62_8DD6:
+Level_CallPause:
 	LDA #<Level_Pause
 	STA FarCall_Target
 	LDA #>Level_Pause
@@ -1293,7 +1296,7 @@ sub_62_8DD6:
 loc_62_8DE3:
 	LDA $F1
 	BNE loc_62_8DEA
-	JSR sub_62_8D68
+	JSR Scroll_SetDrawPos
 loc_62_8DEA:
 	LDA $03C7
 	BEQ loc_62_8E05
@@ -1447,7 +1450,7 @@ loc_62_8F2A:
 	LDA #.bank(sub_11_B4D8)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_62_9067
+	JSR Map_RestorePlayers
 	JSR sub_11_B4D8
 	LDA #.bank(sub_27_A980)
 	STA Page_A000
@@ -1572,7 +1575,8 @@ loc_62_9057:
 	STA Music_RequestB
 	STY $072B
 	JMP loc_62_848A
-sub_62_9067:
+; Puts each player's saved map position (and the world) back.
+Map_RestorePlayers:
 	LDX $072C
 	DEX
 loc_62_906B:
@@ -1591,7 +1595,7 @@ loc_62_906B:
 	STA World_Current
 	RTS
 ; No caller found.
-sub_62_908C:
+Map_Setup:
 	LDA #$01
 	STA a:Objects_YHi+4,X
 	LDA #$00
@@ -1621,7 +1625,7 @@ loc_62_90A2:
 	INX
 	STX CHRBank_Regs+5
 	JSR MapTilesetBanks
-	JSR sub_62_9067
+	JSR Map_RestorePlayers
 	JSR sub_10_D122
 	LDA #.bank(sub_12_A457)
 	STA Page_A000
@@ -1648,7 +1652,7 @@ loc_62_9103:
 	LDA $0722,Y
 	STA $E9
 	LDA $0724,Y
-	JSR sub_62_94E2
+	JSR Scroll_CalcColumns
 	LDA $24
 	STA $23
 	LDA #$20
@@ -1664,7 +1668,7 @@ loc_62_9103:
 	JSR sub_26_B02B
 	LDA #$00
 	JSR DrawPPUString
-	JSR sub_62_996E
+	JSR Level_DrawFirstScreen
 	LDA ExtraObj_XFrac+3
 	BEQ loc_62_9146
 	JSR sub_10_C469
@@ -1675,7 +1679,7 @@ loc_62_9146:
 	STA $E9
 	LDA $0724,Y
 	STA Scroll_XHi
-	JSR sub_62_94E2
+	JSR Scroll_CalcColumns
 loc_62_9158:
 	JSR Map_DrawStep
 	LDA #$00
@@ -1695,7 +1699,7 @@ loc_62_9158:
 loc_62_917D:
 	TXA
 	JSR DrawPPUString
-	JSR sub_39_C3E4
+	JSR Map_SharedSub1
 	LDA #$00
 	JSR DrawPPUString
 loc_62_9189:
@@ -1767,16 +1771,16 @@ loc_62_9223:
 	STA Music_RequestB
 	JMP Reset_Main
 ; No caller found.
-sub_62_922B:
-	JSR sub_62_9349
+Game_NextLivingPlayer:
+	JSR Players_FindLiving
 	LDY #$00
 	STY $072B
 	LDX Player_Current
 	JMP loc_62_87A7
-sub_62_9239:
+Title_ScrollDraw:
 	JSR Level_ScrollDraw
 	JMP MapTitleScreenBanks
-sub_62_923F:
+Level_UpdateCHRBanks:
 	LDA $05D3
 	BMI loc_62_9251
 	LDY Level_Tileset
@@ -1810,7 +1814,7 @@ loc_62_9272:
 	LSR A
 	LSR A
 	TAX
-	LDA dat_62_83D8,X
+	LDA Level_UpdateCHRBanks_Data1,X
 	STA CHRBank_Regs+1
 loc_62_9280:
 	RTS
@@ -1818,7 +1822,7 @@ loc_62_9281:
 	LDA #$0E
 	STA Page_C000
 	JSR MapPage_Both
-	JSR sub_62_996E
+	JSR Level_DrawFirstScreen
 	LDA #$C0
 	STA NMI_Mode
 	LDA #$80
@@ -1882,7 +1886,7 @@ loc_62_92E6:
 	LDA #$A8
 	STA PPUCTRL
 	STA PPUCTRL_Shadow
-	JSR sub_62_9067
+	JSR Map_RestorePlayers
 	LDA #$00
 	STA a:Level_ExitRequest
 	LDA #$0A
@@ -1896,8 +1900,8 @@ loc_62_92E6:
 loc_62_9343:
 	INC $0713
 	JMP loc_62_8ED0
-; No caller found.
-sub_62_9349:
+; Y = a player who still has lives ($0734,Y positive), counting down.
+Players_FindLiving:
 	LDY $072C
 	CPY #$01
 	BEQ loc_62_935C
@@ -1958,11 +1962,11 @@ Tileset_LoadThresholds_Data1 = * + 1
 	.word Tileset_Thresholds
 	.word Tileset_Thresholds
 	.word Tileset_Thresholds
-	.word dat_62_93C0
-	.word dat_62_93C0
-	.word dat_14_C400
-	.word dat_62_93C0
-dat_62_93C0:
+	.word Tileset_NoThresholds
+	.word Tileset_NoThresholds
+	.word Tileset_LoadThresholds_Data1_11
+	.word Tileset_NoThresholds
+Tileset_NoThresholds:
 	.byte $FF, $FF, $FF, $FF
 Tileset_LoadThresholds:
 	LDA Level_Tileset
@@ -1981,7 +1985,7 @@ loc_62_93D5:
 	RTS
 	.byte $00, $30, $70, $B0, $EF, $21, $22, $23, $28, $29, $6E, $2E, $2E, $6E, $6E, $8E
 	.byte $4E, $4E, $8E, $8E, $73, $33, $33, $73, $73, $6D, $2D, $2D, $6D, $6D
-sub_62_93FC:
+ObjectRAM_ClearExtras:
 	LDY #$1C
 loc_62_93FE:
 	LDA #$00
@@ -2026,7 +2030,7 @@ Unused_9407:
 loc_62_9456:
 	RTS
 ; No caller found.
-sub_62_9457:
+Unused_9457:
 	LDA $0453
 	AND #$C0
 	STA $0454
@@ -2047,7 +2051,7 @@ sub_62_9457:
 	STA $0454
 	RTS
 ; No caller found.
-sub_62_9483:
+Unused_9483:
 	LDA $0453
 	AND #$01
 	STA $0455
@@ -2061,7 +2065,7 @@ loc_62_9498:
 	ROL $0455
 loc_62_949C:
 	RTS
-sub_62_949D:
+PPU_AddrFromTilePos:
 	ASL A
 	ADC #$00
 	ASL A
@@ -2081,7 +2085,7 @@ sub_62_949D:
 	ORA Temp_0D
 	STA Temp_0F
 	RTS
-sub_62_94BC:
+Player_ScaledIndex:
 	TYA
 	PHA
 	TXA
@@ -2109,7 +2113,8 @@ loc_62_94D5:
 	PLA
 	TAY
 	RTS
-sub_62_94E2:
+; A:$E9 = scroll position: the next columns to draw ($23/$24), or rows in a vertical level.
+Scroll_CalcColumns:
 	LDY Level_IsVertical
 	BNE loc_62_94F9
 	LDX #$03
@@ -2225,10 +2230,11 @@ TileMem_SetAllScreensLow:
 	STA $76B0,Y
 	STA $7860,Y
 	RTS
-dat_62_95B6:
+; By $06D8 (low 5 bits of a layout header byte).
+LevelHeader_PtrLo:
 	.byte $00, $08, $10, $1C, $0C, $82, $58, $68, $58, $30, $34, $6E, $18, $38, $22, $24
 	.byte $2C, $5C, $58, $6C, $F6, $34, $28, $80, $84, $48, $4A, $76
-dat_62_95D2:
+LevelHeader_PtrHi:
 	.byte $00, $60, $60, $60, $60, $60, $60, $60, $60, $60, $6A, $60, $60, $60, $60, $5E
 	.byte $2E, $5E, $60, $60, $60, $50, $60, $60, $60, $60, $60, $60
 Level_InitByTileset_Data9:
@@ -2470,7 +2476,7 @@ loc_62_97B7:
 	JSR Level_InitByTileset_Sub1
 	JMP loc_62_9799
 loc_62_97C9:
-	JSR sub_62_97E0
+	JSR TileMem_SetPos
 	LDA LevelGen_Param
 	AND #$F0
 	BEQ loc_62_97D9
@@ -2482,7 +2488,8 @@ loc_62_97DC:
 	JMP loc_62_9799
 loc_62_97DF:
 	RTS
-sub_62_97E0:
+; Temp_0E/0F = block position: TileMem_Offset and the screen's pointer.
+TileMem_SetPos:
 	LDA Temp_0E
 	ASL A
 	ASL A
@@ -2504,9 +2511,9 @@ sub_62_97E0:
 	TXA
 	LSR A
 	TAX
-	LDA dat_62_801E,X
+	LDA TileMem_VScreenLo,X
 	STA TileMem_Ptr
-	LDA dat_62_802E,X
+	LDA TileMem_VScreenHi,X
 	STA TileMem_Ptr+1
 	JMP loc_62_982A
 loc_62_980E:
@@ -2548,9 +2555,9 @@ loc_62_9845:
 	DEY
 	BNE loc_62_9845
 	RTS
-Player_Update_Data73:
+TileMem_ReadAt_Data1:
 	.byte $80, $40, $20, $10, $08, $04, $02, $01
-sub_62_9855:
+TileMem_ReadAt:
 	TYA
 	PHA
 	TXA
@@ -2590,7 +2597,7 @@ loc_62_9887:
 	TAX
 	LDY Temp_0C
 	LDA $7C63,Y
-	ORA Player_Update_Data73,X
+	ORA TileMem_ReadAt_Data1,X
 	STA $7C63,Y
 	PLA
 	STA Temp_0C
@@ -2625,7 +2632,7 @@ Tileset_BlockTables:
 Level_InitByTileset:
 	LDA Level_Tileset
 	JSR JumpTable_Dispatch
-dat_62_98D0:
+Level_InitByTileset_Table:
 	.word $0000
 	.word loc_15_A408
 	.word loc_21_A408
@@ -2694,16 +2701,16 @@ Level_FixedGenByTileset:
 	.word LevelGen_B22_Fixed
 	.word LevelGen_B14_Fixed
 	.word LevelGen_B22_Fixed
-dat_62_9954:
+Level_DrawFirstScreen_Data1:
 	.byte $01, $FF
-dat_62_9956:
+Level_DrawFirstScreen_Data2:
 	.byte $08, $F8
-dat_62_9958:
+Level_DrawFirstScreen_Data3:
 	.byte $00, $08
-dat_62_995A:
+Level_SharedData1:
 	.byte $0C, $0F, $15, $10, $11, $28, $12, $2C, $12, $14, $17, $13, $11, $13, $0D, $2D
 	.byte $16, $16, $0E, $16
-sub_62_996E:
+Level_DrawFirstScreen:
 	LDA Level_IsVertical
 	BNE loc_62_99C4
 	LDX $5B
@@ -2711,10 +2718,10 @@ sub_62_996E:
 	STA $5C,X
 loc_62_9979:
 	LDY Level_Tileset
-	LDA dat_62_995A,Y
+	LDA Level_SharedData1,Y
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_62_9A89
+	JSR Level_DrawColumn
 	LDA #.bank(sub_26_B2DA)
 	STA Page_A000
 	JSR MapPage_A000
@@ -2722,18 +2729,18 @@ loc_62_9979:
 	LDX $5B
 	LDA $5C,X
 	CLC
-	ADC dat_62_9956,X
+	ADC Level_DrawFirstScreen_Data2,X
 	STA $5C,X
-	JSR sub_62_9B2C
+	JSR Level_QueueColumnTiles
 	JSR sub_26_B2DA
 	LDX $5B
 	LDA $5C,X
 	AND #$08
-	CMP dat_62_9958,X
+	CMP Level_DrawFirstScreen_Data3,X
 	BNE loc_62_99B6
 	LDA $23,X
 	CLC
-	ADC dat_62_9954,X
+	ADC Level_DrawFirstScreen_Data1,X
 	STA $23,X
 loc_62_99B6:
 	DEC $060E
@@ -2757,10 +2764,10 @@ loc_62_99C4:
 	STA $23
 loc_62_99DA:
 	LDY Level_Tileset
-	LDA dat_62_995A,Y
+	LDA Level_SharedData1,Y
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_62_9A74
+	JSR Level_DrawRow
 	LDA #.bank(sub_26_B38D)
 	STA Page_A000
 	JSR MapPage_A000
@@ -2822,11 +2829,11 @@ loc_62_9A4F:
 	TAX
 	LDA #$FF
 	STA $5C,X
-	JSR sub_62_9A89
+	JSR Level_DrawColumn
 loc_62_9A5D:
 	LDA $0707
 	BEQ loc_62_9A65
-	JSR sub_62_9B2C
+	JSR Level_QueueColumnTiles
 loc_62_9A65:
 	RTS
 loc_62_9A66:
@@ -2837,19 +2844,19 @@ loc_62_9A66:
 	LDA Scroll_Y
 	AND #$F8
 	STA $5C
-sub_62_9A74:
+Level_DrawRow:
 	LDY Level_Tileset
-	LDA dat_62_995A,Y
+	LDA Level_SharedData1,Y
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_62_9BC8
-	JSR sub_62_9BF3
+	JSR Level_RowPPUAddr
+	JSR Level_QueueRowTiles
 loc_62_9A86:
 	RTS
 	.byte $00, $01
-sub_62_9A89:
+Level_DrawColumn:
 	LDY Level_Tileset
-	LDA dat_62_995A,Y
+	LDA Level_SharedData1,Y
 	STA Page_A000
 	JSR MapPage_A000
 	LDX $5B
@@ -2935,11 +2942,11 @@ loc_62_9B0E:
 	LDA #$20
 	STA $0379
 	JMP MapTilesetBanks
-dat_62_9B28:
+Level_QueueColumnTiles_Data1:
 	.byte $F1, $01
-dat_62_9B2A:
+Level_QueueColumnTiles_Data2:
 	.byte $FF, $0F
-sub_62_9B2C:
+Level_QueueColumnTiles:
 	LDX $5B
 	LDY $23,X
 	TYA
@@ -2947,7 +2954,7 @@ sub_62_9B2C:
 	BEQ loc_62_9B3B
 	TYA
 	CLC
-	ADC dat_62_9B2A,X
+	ADC Level_QueueColumnTiles_Data2,X
 	TAY
 loc_62_9B3B:
 	STY Temp_00
@@ -2990,7 +2997,7 @@ loc_62_9B69:
 	BNE loc_62_9B7F
 	TYA
 	CLC
-	ADC dat_62_9B28,X
+	ADC Level_QueueColumnTiles_Data1,X
 	TAY
 loc_62_9B7F:
 	STY Temp_00
@@ -3035,7 +3042,7 @@ loc_62_9BAC:
 	LDA #$00
 	STA $0707
 	RTS
-sub_62_9BC8:
+Level_RowPPUAddr:
 	LDX $5B
 	LDA $23,X
 	AND #$C0
@@ -3062,14 +3069,14 @@ sub_62_9BC8:
 	STA $037A
 loc_62_9BF2:
 	RTS
-sub_62_9BF3:
+Level_QueueRowTiles:
 	LDX $5B
 	LDA $23,X
 	AND #$0F
 	TAY
-	LDA dat_62_801E,Y
+	LDA TileMem_VScreenLo,Y
 	STA TileMem_Ptr
-	LDA dat_62_802E,Y
+	LDA TileMem_VScreenHi,Y
 	STA TileMem_Ptr+1
 	LDA $23,X
 	AND #$F0
@@ -3081,7 +3088,7 @@ loc_62_9C0E:
 	LDA (TileMem_Ptr),Y
 	STA Temp_0A
 	INC Temp_08
-	JSR sub_62_9CC6
+	JSR Tileset_GetBlockTable
 	LDX Temp_09
 	LDA Scroll_Y
 	AND #$08
@@ -3106,11 +3113,11 @@ loc_62_9C23:
 	BEQ loc_62_9C46
 	BNE loc_62_9C4C
 loc_62_9C46:
-	JSR sub_62_9C4D
-	JSR sub_62_9C70
+	JSR Level_AttrPPUAddr
+	JSR Level_QueueAttributes
 loc_62_9C4C:
 	RTS
-sub_62_9C4D:
+Level_AttrPPUAddr:
 	LDA #$23
 	STA $03B1
 	LDX $5B
@@ -3130,14 +3137,14 @@ sub_62_9C4D:
 	STA $03B2
 loc_62_9C6F:
 	RTS
-sub_62_9C70:
+Level_QueueAttributes:
 	LDX $5B
 	LDA $23,X
 	AND #$0F
 	TAY
-	LDA dat_62_801E,Y
+	LDA TileMem_VScreenLo,Y
 	STA TileMem_Ptr
-	LDA dat_62_802E,Y
+	LDA TileMem_VScreenHi,Y
 	STA TileMem_Ptr+1
 	LDA $23,X
 	AND #$F0
@@ -3154,12 +3161,12 @@ loc_62_9C92:
 	STA Temp_07
 loc_62_9C98:
 	LDY Temp_08
-	JSR sub_62_9CD8
+	JSR Level_PackAttrBits
 	TYA
 	SEC
 	SBC #$0F
 	TAY
-	JSR sub_62_9CD8
+	JSR Level_PackAttrBits
 	INC Temp_08
 	INC Temp_08
 	INC Temp_07
@@ -3178,7 +3185,8 @@ loc_62_9CBA:
 	BPL loc_62_9CBA
 loc_62_9CC5:
 	RTS
-sub_62_9CC6:
+; Temp_0C/0D = the current tileset's 16x16 block table.
+Tileset_GetBlockTable:
 	LDA Level_Tileset
 	ASL A
 	TAX
@@ -3188,7 +3196,7 @@ sub_62_9CC6:
 	STA Temp_0D
 	LDY Temp_0A
 	RTS
-sub_62_9CD8:
+Level_PackAttrBits:
 	LDX Temp_07
 	LDA (TileMem_Ptr),Y
 	ASL A
@@ -3208,11 +3216,11 @@ Player_Update_Sub49:
 	TAY
 	LDA Temp_0D
 	PHA
-	JSR sub_62_9D30
+	JSR Coord_AddYWrap
 	STA Temp_0D
-	LDA dat_62_801E,Y
+	LDA TileMem_VScreenLo,Y
 	STA TileMem_Ptr
-	LDA dat_62_802E,Y
+	LDA TileMem_VScreenHi,Y
 	STA TileMem_Ptr+1
 	LDA Temp_0D
 	AND #$F0
@@ -3231,13 +3239,14 @@ Player_Update_Sub49:
 	LDA (TileMem_Ptr),Y
 	STA $E5
 	RTS
-dat_62_9D20:
+Coord_RowOffsets:
 	.byte $00, $10, $20, $30, $40, $50, $60, $70, $80, $90, $A0, $B0, $C0, $D0, $E0, $F0
-sub_62_9D30:
+; Adds to a Y position, skipping rows $F0-$FF (Y = high byte, incremented on wrap).
+Coord_AddYWrap:
 	CPY #$00
 	BMI loc_62_9D42
 	CLC
-	ADC dat_62_9D20,Y
+	ADC Coord_RowOffsets,Y
 	BCS loc_62_9D3E
 	CMP #$F0
 	BCC loc_62_9D42
@@ -3251,12 +3260,12 @@ Player_Update_Sub50:
 	CPY #$00
 	BMI loc_62_9D4E
 	SEC
-	SBC dat_62_9D20,Y
+	SBC Coord_RowOffsets,Y
 	BCS loc_62_9D4E
 	DEY
 loc_62_9D4E:
 	RTS
-sub_62_9D4F:
+TileMem_PointAt:
 	LDA #$00
 	STA $E6
 	STA $E7
@@ -3297,7 +3306,7 @@ loc_62_9D8D:
 	LDY Temp_0B
 	LDA (TileMem_Ptr),Y
 	STA Temp_01
-Player_Update_Sub51:
+Player_SharedSub2:
 	LDA Temp_01
 loc_62_9D99:
 	AND #$C0
@@ -3331,7 +3340,7 @@ loc_62_9DC4:
 	STA $0378
 	LDA $03D8
 	JMP loc_63_F49B
-sub_62_9DCF:
+IRQ_DelayReload:
 	LDX #$17
 loc_62_9DD1:
 	NOP
@@ -3391,7 +3400,7 @@ loc_62_9E34:
 loc_62_9E36:
 	STA Scroll_Y
 loc_62_9E38:
-	JSR sub_62_8D68
+	JSR Scroll_SetDrawPos
 	LDA $24
 	STA $23
 	RTS
@@ -3450,20 +3459,20 @@ TitleScreen_Sub16:
 	STA Page_A000
 	JSR MapPage_Both
 	RTS
-dat_62_9E9C:
+MapState_Offsets:
 	.byte $00
-dat_62_9E9D:
 	.byte $00, $AA, $00, $54, $01, $FE, $01
-sub_62_9EA4:
+; Copies Temp_04 bytes from (Temp_02) to (Temp_00)+X.
+MemCopy:
 	LDY #$00
 loc_62_9EA6:
 	LDA (Temp_02),Y
-	JSR sub_62_9EB1
+	JSR MemCopy_Byte
 	INY
 	CPY Temp_04
 	BCC loc_62_9EA6
 	RTS
-sub_62_9EB1:
+MemCopy_Byte:
 	STA Temp_09
 	TYA
 	PHA
@@ -3475,7 +3484,7 @@ sub_62_9EB1:
 	TAY
 	INX
 	RTS
-sub_62_9EBF:
+Map_CallTileUpdate:
 	TXA
 	PHA
 	LDA Page_A000
@@ -3488,7 +3497,7 @@ sub_62_9EBF:
 	STA Page_A000
 	JSR MapPage_Both
 	JSR sub_10_D732
-	JSR sub_10_D7CF
+	JSR Map_CallTileUpdate_Sub1
 	PLA
 	STA Page_C000
 	PLA
@@ -3497,15 +3506,16 @@ sub_62_9EBF:
 	PLA
 	TAX
 	RTS
-sub_62_9EEA:
+; A = slot: Temp_00/01 points at its saved map state in RAM ($7E00 + table).
+MapState_Point:
 	ASL A
 	TAY
 	LDA #$00
 	CLC
-	ADC dat_62_9E9C,Y
+	ADC MapState_Offsets,Y
 	STA Temp_00
 	LDA #$7E
-	ADC dat_62_9E9D,Y
+	ADC MapState_Offsets+1,Y
 	STA Temp_01
 	LDA #$00
 	STA Temp_02
@@ -3541,29 +3551,29 @@ loc_62_9F07:
 	EOR #$FF
 	STA Temp_03
 	RTS
-sub_62_9F38:
+MapState_Copy:
 	LDA $045F
 	PHA
 	LDA $0460
 	PHA
-	JSR sub_62_9EBF
+	JSR Map_CallTileUpdate
 	LDA $7DD9
 	ASL A
 	TAY
 	LDA #$00
 	CLC
-	ADC dat_62_9E9C,Y
+	ADC MapState_Offsets,Y
 	STA Temp_00
 	LDA #$7E
-	ADC dat_62_9E9D,Y
+	ADC MapState_Offsets+1,Y
 	STA Temp_01
 	LDX #$00
 	LDA Temp_09
-	JSR sub_62_9EB1
+	JSR MemCopy_Byte
 	LDA $045F
-	JSR sub_62_9EB1
+	JSR MemCopy_Byte
 	LDA $7C1B
-	JSR sub_62_9EB1
+	JSR MemCopy_Byte
 	PLA
 	STA $0460
 	PLA
@@ -3574,39 +3584,39 @@ sub_62_9F38:
 	STA Temp_03
 	LDA #$80
 	STA Temp_04
-	JSR sub_62_9EA4
+	JSR MemCopy
 	LDA #$CE
 	STA Temp_02
 	LDA #$7D
 	STA Temp_03
 	LDA #$0A
 	STA Temp_04
-	JSR sub_62_9EA4
+	JSR MemCopy
 	LDA $7DD8
-	JSR sub_62_9EB1
+	JSR MemCopy_Byte
 	LDA #$2D
 	STA Temp_02
 	LDA #$7C
 	STA Temp_03
 	LDA #$09
 	STA Temp_04
-	JSR sub_62_9EA4
+	JSR MemCopy
 	LDA #$39
 	STA Temp_02
 	LDA #$7C
 	STA Temp_03
 	LDA #$03
 	STA Temp_04
-	JSR sub_62_9EA4
+	JSR MemCopy
 	LDA #$3D
 	STA Temp_02
 	LDA #$7C
 	STA Temp_03
 	LDA #$03
 	STA Temp_04
-	JSR sub_62_9EA4
+	JSR MemCopy
 	LDA $7DD9
-	JSR sub_62_9EEA
+	JSR MapState_Point
 	LDY #$A8
 	LDA Temp_02
 	STA (Temp_00),Y
@@ -3614,7 +3624,7 @@ sub_62_9F38:
 	LDA Temp_03
 	STA (Temp_00),Y
 	RTS
-sub_62_9FD5:
+Title_UpdateObjects:
 	LDA Page_C000
 	PHA
 	LDA Page_A000

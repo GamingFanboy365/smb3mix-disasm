@@ -92,7 +92,7 @@ Sound_SharedSub2:
 Sound_UpdateMusic:
 	JMP loc_63_E3DF
 ; No caller found.
-sub_63_E2C9:
+Unused_E2C9:
 	JMP loc_63_E514
 Sound_Update_Sub1:
 	LDA Music_RequestB
@@ -680,24 +680,24 @@ loc_63_E77E:
 	RTS
 Sound_EnvelopePtrs:
 Sound_EnvelopeValue_Data1 = * + 1
-	.word dat_28_A391
+	.word Sound_EnvelopePtrs_00
 	.word dat_28_A3E8
-	.word dat_28_A43F
-	.word dat_28_A497
-	.word dat_28_A505
-	.word dat_28_A55C
+	.word Sound_EnvelopeValue_Data1_01
+	.word Sound_EnvelopeValue_Data1_02
+	.word Sound_EnvelopeValue_Data1_03
+	.word Sound_EnvelopeValue_Data1_04
 	.word dat_28_A3E8
-	.word dat_28_A59C
+	.word Sound_EnvelopeValue_Data1_06
 Sound_EnvelopePtrsShort:
 Sound_EnvelopeValue_Data2 = * + 1
-	.word dat_28_A3D1
+	.word Sound_EnvelopePtrsShort_00
 	.word dat_28_A428
-	.word dat_28_A47F
-	.word dat_28_A4D7
-	.word dat_28_A4EE
-	.word dat_28_A545
+	.word Sound_EnvelopeValue_Data2_01
+	.word Sound_EnvelopeValue_Data2_02
+	.word Sound_EnvelopeValue_Data2_03
+	.word Sound_EnvelopeValue_Data2_04
 	.word dat_28_A428
-	.word dat_28_A5DC
+	.word Sound_EnvelopeValue_Data2_06
 Sound_EnvelopeValue:
 	PHA
 	TXA
@@ -798,7 +798,7 @@ loc_63_E83A:
 	ORA #$08
 	STA SQ2_HI
 	RTS
-SFX_Play2_Sub1:
+Sound_SetSq2RegsB:
 	STX SQ2_VOL
 	STY SQ2_SWEEP
 Sound_SetNoteSq2:
@@ -1891,7 +1891,7 @@ loc_63_FBD2:
 	NOP
 	NOP
 	NOP
-	JSR sub_62_9DCF
+	JSR IRQ_DelayReload
 	JMP loc_63_F8A9
 loc_63_FBE4:
 	LDX #$03
@@ -1959,11 +1959,11 @@ MMC3_RestorePages:
 	LDA Page_A000
 	STA MMC3_BANK_DATA
 	RTS
-Player_Update_Data74:
+Player_Update_Data73:
 	.byte $00
 Objects_Update_Data21:
 	.byte $00, $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E
-Player_Update_Data75:
+Player_Update_Data74:
 	.byte $00
 Objects_Update_Data22:
 	.byte $F0, $E0, $D0, $C0, $B0, $A0, $90, $80, $70, $60, $50, $40, $30, $20, $10
@@ -1991,7 +1991,7 @@ loc_63_FCB9:
 	DEC Temp_01
 	BPL loc_63_FCB9
 	RTS
-Player_Update_Sub52:
+Player_Update_Sub51:
 	TAY
 	LDA #$01
 	STA Player_Cards,Y
@@ -2087,7 +2087,7 @@ PPU_ClearNametables:
 	LDA #$00
 	STA PPU_BufferLen
 	STA PPU_Buffer
-sub_63_FD77:
+PPU_OffClearNametables:
 	JSR PPU_RenderOff
 	LDA #$20
 	JSR PPU_ClearNametable
@@ -2131,7 +2131,8 @@ loc_63_FDC1:
 	DEY
 	BNE loc_63_FDC1
 	RTS
-sub_63_FDC8:
+; Temp_00 = nametable address high byte: fills its tile area with tile $0737.
+PPU_FillNametable:
 	LDA PPUSTATUS
 	LDA #$00
 	STA PPUCTRL
@@ -2149,25 +2150,25 @@ loc_63_FDE1:
 	DEX
 	BNE loc_63_FDE1
 	RTS
-dat_63_FDEB:
+Unused_FDFA_Data1:
 	.byte $00, $30, $70, $B0, $EF
-dat_63_FDF0:
+Unused_FDFA_Data2:
 	.byte $20, $20, $21, $22, $28
-dat_63_FDF5:
+Unused_FDFA_Data3:
 	.byte $00, $C0, $C0, $C0, $00
 ; No caller found.
-sub_63_FDFA:
+Unused_FDFA:
 	LDY #$04
 	LDA Scroll_Y
 loc_63_FDFE:
-	CMP dat_63_FDEB,Y
+	CMP Unused_FDFA_Data1,Y
 	BEQ loc_63_FE06
 	DEY
 	BPL loc_63_FDFE
 loc_63_FE06:
-	LDA dat_63_FDF0,Y
+	LDA Unused_FDFA_Data2,Y
 	STA Temp_00
-	LDA dat_63_FDF5,Y
+	LDA Unused_FDFA_Data3,Y
 	STA Temp_01
 	LDY #$00
 	LDX #$03

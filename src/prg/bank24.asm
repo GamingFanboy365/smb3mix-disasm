@@ -44,7 +44,7 @@ Objects_UpdateAll_Sub5:
 	STA CHRBank_Regs+1
 	LDA $7F
 	JSR JumpTable_Dispatch
-dat_24_A057:
+Objects_UpdateAll_Table:
 	.word loc_24_A0A7
 	.word loc_24_A20A
 	.word loc_24_A261
@@ -989,7 +989,7 @@ TitleScreen_Sub8:
 	LDA $A6
 	SEC
 	SBC #$01
-	JSR sub_62_9EEA
+	JSR MapState_Point
 	LDY #$A8
 	LDA (Temp_00),Y
 	STA Temp_04
@@ -1149,10 +1149,10 @@ TitleScreen_Sub9:
 	TAY
 	LDA #$00
 	CLC
-	ADC dat_62_9E9C,Y
+	ADC MapState_Offsets,Y
 	STA Temp_00
 	LDA #$7E
-	ADC dat_62_9E9D,Y
+	ADC MapState_Offsets+1,Y
 	STA Temp_01
 	LDY #$A8
 	LDA (Temp_00),Y
@@ -1857,7 +1857,7 @@ loc_24_B256:
 	AND #$7F
 	STA Level_Tileset
 	LDX Player_Current
-	LDA dat_62_8A1F,X
+	LDA Player_Offset10,X
 	TAX
 	LDA #$80
 	STA $7962,X
@@ -1898,8 +1898,8 @@ loc_24_B2BE:
 	STA Music_Request
 loc_24_B2CD:
 	JSR DrawPPUStringNow
-	JSR sub_62_923F
-	JSR sub_62_8D68
+	JSR Level_UpdateCHRBanks
+	JSR Scroll_SetDrawPos
 	JSR Ending_TextPointer
 	JSR sub_24_B244
 	LDA Scroll_X
@@ -1918,7 +1918,7 @@ loc_24_B2CD:
 	BEQ loc_24_B300
 	LDA #$01
 	STA $5B
-	JSR sub_62_9239
+	JSR Title_ScrollDraw
 	JMP loc_24_B2BE
 loc_24_B300:
 	INC $0787
@@ -2231,7 +2231,7 @@ TitleScreen_Sub15:
 	STA Temp_0A
 	TYA
 	JSR JumpTable_Dispatch
-dat_24_B5A5:
+TitleScreen_Table:
 	.word loc_24_B5C0
 	.word loc_24_B5C6
 	.word loc_24_B5CC
@@ -2611,7 +2611,7 @@ loc_24_B84B:
 	LDA #$0A
 	STA Level_Tileset
 	LDX Player_Current
-	LDA dat_62_8A1F,X
+	LDA Player_Offset10,X
 	TAX
 	LDA #$80
 	STA $7962,X
@@ -2656,10 +2656,10 @@ loc_24_B8B2:
 	STA Music_Request
 loc_24_B8C8:
 	JSR DrawPPUStringNow
-	JSR sub_62_923F
-	JSR sub_62_8D68
+	JSR Level_UpdateCHRBanks
+	JSR Scroll_SetDrawPos
 	JSR Sprites_HideAll
-	JSR sub_62_9FD5
+	JSR Title_UpdateObjects
 	JSR Ending_TextPointer
 	LDA Scroll_XHi
 	CMP #$0B
@@ -2722,7 +2722,7 @@ loc_24_B921:
 loc_24_B951:
 	LDA #$00
 	STA $5B
-	JSR sub_62_9239
+	JSR Title_ScrollDraw
 	JMP loc_24_B8B2
 sub_24_B95B:
 	LDA #$E1

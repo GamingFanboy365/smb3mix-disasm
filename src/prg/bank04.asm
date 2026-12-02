@@ -279,7 +279,7 @@ loc_04_A3CA:
 	LDA Objects_Var1,X
 	AND #$03
 	JSR JumpTable_Dispatch
-dat_04_A3D1:
+Obj_82_Main_Table:
 	.word loc_04_A3D9
 	.word loc_04_A3EE
 	.word loc_04_A3D9
@@ -661,7 +661,7 @@ loc_04_A69E:
 	LDA Objects_Var2,X
 	AND #$03
 	JSR JumpTable_Dispatch
-dat_04_A6A5:
+Obj_87_Main_Table:
 	.word loc_04_A6AD
 	.word loc_04_A6C0
 	.word loc_04_A6CF
@@ -877,7 +877,7 @@ loc_04_A82C:
 	LDA Objects_Var2,X
 	AND #$03
 	JSR JumpTable_Dispatch
-dat_04_A833:
+Obj_86_Main_Table:
 	.word loc_04_A83B
 	.word loc_04_A84E
 	.word loc_04_A860
@@ -1433,7 +1433,7 @@ loc_04_AC56:
 	JSR sub_04_ABC3
 	LDA Objects_Var2,X
 	JSR JumpTable_Dispatch
-dat_04_AC65:
+Obj_74_Main_Table:
 	.word loc_04_AC6B
 	.word loc_04_ACB9
 	.word loc_04_ACE5
@@ -2602,7 +2602,7 @@ loc_04_B534:
 	LDA Objects_Var2,X
 	AND #$03
 	JSR JumpTable_Dispatch
-dat_04_B542:
+Obj_7D_Main_Table:
 	.word loc_04_B595
 	.word loc_04_B54A
 	.word loc_04_B582
@@ -2998,7 +2998,7 @@ Obj_89_Main:
 	STA Objects_Frame,X
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
-dat_04_B81A:
+Obj_89_Main_Table:
 	.word loc_04_B820
 	.word loc_04_B86F
 	.word loc_04_B93B
@@ -3535,7 +3535,7 @@ Obj_8A_Main:
 	SEC
 	SBC #$8A
 	JSR JumpTable_Dispatch
-dat_04_BC12:
+Obj_8A_Main_Table:
 	.word Goomba_Main
 	.word Obj_6D_Main
 loc_04_BC16:
@@ -3618,7 +3618,7 @@ loc_04_BC96:
 Obj_8C_Sub1:
 	LDA Objects_Var2,X
 	JSR JumpTable_Dispatch
-dat_04_BCA4:
+Obj_8C_Sub1_Table:
 	.word loc_04_BCAA
 	.word loc_04_BCC5
 	.word loc_04_BCC5
@@ -3693,7 +3693,7 @@ Obj_8E_Main:
 	STA Objects_Frame,X
 	LDA Objects_Var2,X
 	JSR JumpTable_Dispatch
-dat_04_BD25:
+Obj_8E_Main_Table:
 	.word loc_04_BD2D
 	.word loc_04_BD45
 	.word loc_04_BD60

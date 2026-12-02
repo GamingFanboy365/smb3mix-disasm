@@ -296,7 +296,7 @@ loc_02_A36C:
 	STA $0528
 	LDA Objects_Var5,X
 	JSR JumpTable_Dispatch
-dat_02_A38B:
+Obj_47_Main_Table:
 	.word loc_02_A393
 	.word loc_02_A396
 	.word loc_02_A3A9
@@ -2284,7 +2284,7 @@ loc_02_B2AA:
 Obj_34_Sub1:
 	LDA Objects_Var2,X
 	JSR JumpTable_Dispatch
-dat_02_B2B0:
+Obj_34_Sub1_Table:
 	.word loc_02_B2F3
 	.word loc_02_B305
 	.word loc_02_B4E0
@@ -3294,7 +3294,7 @@ Obj_41_Data1:
 Obj_41_Main:
 	LDA Objects_Collision,X
 	JSR JumpTable_Dispatch
-dat_02_BB77:
+Obj_41_Main_Table:
 	.word loc_02_BB87
 	.word $0000
 	.word $0000

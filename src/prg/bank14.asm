@@ -44,7 +44,7 @@ Blocks_B14:
 	.byte $9D, $9F, $9D, $9F, $9D, $9F, $9D, $9F, $73, $73, $71, $41, $43, $AD, $AF, $9B
 	.byte $FF, $FF, $FF, $19, $13, $13
 	.res 61, $FF
-dat_14_C400:
+Tileset_LoadThresholds_Data1_11:
 	.byte $32, $50, $AD, $C1, $32, $50, $AD, $C1
 loc_14_C408:
 	LDY #$00
@@ -83,7 +83,7 @@ LevelGen_B14_Variable:
 	DEX
 	TXA
 	JSR JumpTable_Dispatch
-dat_14_C447:
+LevelGen_B14_Variable_Table:
 	.word LevelGen_V00_B14
 	.word LevelGen_V01_B14
 	.word LevelGen_V02_B14
@@ -117,7 +117,7 @@ LevelGen_B14_Fixed:
 	ADC LevelGen_Param
 	TAX
 	JSR JumpTable_Dispatch
-dat_14_C486:
+LevelGen_B14_Fixed_Table:
 	.word LevelGen_F00_B14
 	.word LevelGen_F01_B14
 	.word LevelGen_F02_B14
@@ -705,7 +705,7 @@ loc_14_C97C:
 	TXA
 	STA Temp_00
 	LDY Level_Tileset
-	LDA dat_62_8360,Y
+	LDA Tileset_PropB,Y
 	CLC
 	ADC Temp_00
 loc_14_C988:
@@ -1760,7 +1760,7 @@ loc_14_D13D:
 	SBC #$02
 loc_14_D149:
 	PHA
-	JSR sub_62_97E0
+	JSR TileMem_SetPos
 	PLA
 	TAX
 	LDY TileMem_Offset
@@ -2920,173 +2920,170 @@ LevelGen_F40_B13:
 	LDA LevelGen_F40_B13_Data1,X
 	STA (TileMem_Ptr),Y
 	RTS
-dat_14_D935:
+LevelGen_ColumnPtrs_00:
 	.byte $35, $AA, $AA, $AA, $AB, $AB
-dat_14_D93B:
+LevelGen_F30_B13_Data1_00:
 	.byte $02
-dat_14_D93C:
+LevelGen_F30_B13_Data1_1E:
 	.byte $86
-dat_14_D93D:
+LevelGen_F30_B13_Data1_1D:
 	.byte $86
-dat_14_D93E:
+LevelGen_F30_B13_Data1_1C:
 	.byte $86
-dat_14_D93F:
+LevelGen_F30_B13_Data1_1B:
 	.byte $9B
-dat_14_D940:
+LevelGen_F30_B13_Data1_1A:
 	.byte $AB
-dat_14_D941:
+LevelGen_F30_B13_Data1_19:
 	.byte $A0
-dat_14_D942:
 	.byte $02
-dat_14_D943:
+LevelGen_F30_B13_Data1_5D:
 	.byte $86
-dat_14_D944:
+LevelGen_F30_B13_Data1_5C:
 	.byte $86
-dat_14_D945:
+LevelGen_F30_B13_Data1_5B:
 	.byte $86
-dat_14_D946:
+LevelGen_F30_B13_Data1_5A:
 	.byte $86
-dat_14_D947:
+LevelGen_F30_B13_Data1_59:
 	.byte $86
-dat_14_D948:
+LevelGen_F30_B13_Data1_58:
 	.byte $A9, $AB, $AB, $AB, $AB, $AB
-dat_14_D94E:
+LevelGen_F30_B13_Data1_03:
 	.byte $33, $A8, $A8, $A0
 dat_14_D952:
 	.byte $86, $86, $9A, $A6
-dat_14_D956:
+LevelGen_F30_B13_Data1_62:
 	.byte $86, $86, $A7, $AC
-dat_14_D95A:
+LevelGen_F30_B13_Data1_63:
 	.byte $86, $86, $A9, $BF, $86
-dat_14_D95F:
+LevelGen_F30_B13_Data1_71:
 	.byte $86, $9C, $A8, $F6, $F6, $AB
-dat_14_D965:
+LevelGen_F30_B13_Data1_01:
 	.byte $02, $86, $86, $86, $86, $9B
-dat_14_D96B:
+LevelGen_F30_B13_Data1_04:
 	.byte $26, $AB, $AB, $AB, $A0
-dat_14_D970:
+LevelGen_F30_B13_Data1_72:
 	.byte $86, $9D, $AB, $AB, $AB, $AB
-dat_14_D976:
+LevelGen_F30_B13_Data1_05:
 	.byte $26, $AB, $AB, $AB, $AB, $A0
 dat_14_D97C:
 	.byte $26, $AB, $AB, $AB, $AB, $AB
-dat_14_D982:
+LevelGen_F30_B13_Data1_08:
 	.byte $26, $AB, $AB, $AB, $AB, $A1
-dat_14_D988:
+LevelGen_F30_B13_Data1_09:
 	.byte $26, $AB, $AB, $AB, $A1
-dat_14_D98D:
+LevelGen_F30_B13_Data1_7A:
 	.byte $86, $9E, $AB, $AB, $AB, $AB
-dat_14_D993:
+LevelGen_F30_B13_Data1_0A:
 	.byte $35, $AA, $AA, $A1, $86
-dat_14_D998:
+LevelGen_F30_B13_Data1_7B:
 	.byte $86, $9F, $AB, $AB, $AB, $AB
-dat_14_D99E:
+LevelGen_F30_B13_Data1_0C:
 	.byte $02, $86, $86, $86, $86, $99
-dat_14_D9A4:
+LevelGen_F30_B13_Data1_0E:
 	.byte $33, $A8, $A8, $A8, $AB, $AB
-dat_14_D9AA:
+LevelGen_F30_B13_Data1_0D:
 	.byte $02
-dat_14_D9AB:
+LevelGen_F30_B13_Data1_0F:
 	.byte $86
-dat_14_D9AC:
+LevelGen_F30_B13_Data1_10:
 	.byte $86
-dat_14_D9AD:
+LevelGen_F30_B13_Data1_11:
 	.byte $86
-dat_14_D9AE:
+LevelGen_F30_B13_Data1_12:
 	.byte $99
-dat_14_D9AF:
+LevelGen_F30_B13_Data1_13:
 	.byte $AB
-dat_14_D9B0:
+LevelGen_F30_B13_Data1_14:
 	.byte $A1
-dat_14_D9B1:
 	.byte $86
-dat_14_D9B2:
+LevelGen_F30_B13_Data1_50:
 	.byte $86
-dat_14_D9B3:
+LevelGen_F30_B13_Data1_51:
 	.byte $86
-dat_14_D9B4:
+LevelGen_F30_B13_Data1_52:
 	.byte $86
-dat_14_D9B5:
+LevelGen_F30_B13_Data1_53:
 	.byte $86
-dat_14_D9B6:
+LevelGen_F30_B13_Data1_54:
 	.byte $86
-dat_14_D9B7:
+LevelGen_F30_B13_Data1_55:
 	.byte $A7, $AB, $AB, $AB, $AB, $AB
-dat_14_D9BD:
+LevelGen_F30_B13_Data1_2A:
 	.byte $A8, $A8, $A8, $A8, $A8, $A8
-dat_14_D9C3:
+LevelGen_F30_B13_Data1_2B:
 	.byte $AA, $AA, $AA, $AA, $AA, $AA
-dat_14_D9C9:
+LevelGen_F30_B13_Data1_2F:
 	.byte $86
-dat_14_D9CA:
+LevelGen_F30_B13_Data1_31:
 	.byte $86
-dat_14_D9CB:
+LevelGen_F30_B13_Data1_33:
 	.byte $86
-dat_14_D9CC:
+LevelGen_F30_B13_Data1_35:
 	.byte $9C, $AB, $A4
-dat_14_D9CF:
+LevelGen_F30_B13_Data1_30:
 	.byte $86
-dat_14_D9D0:
+LevelGen_F30_B13_Data1_32:
 	.byte $86
-dat_14_D9D1:
+LevelGen_F30_B13_Data1_34:
 	.byte $86
-dat_14_D9D2:
+LevelGen_F30_B13_Data1_36:
 	.byte $9D, $AB, $A5
-dat_14_D9D5:
+LevelGen_F30_B13_Data1_3E:
 	.byte $86
-dat_14_D9D6:
+LevelGen_F30_B13_Data1_3C:
 	.byte $86
-dat_14_D9D7:
+LevelGen_F30_B13_Data1_3A:
 	.byte $86
-dat_14_D9D8:
+LevelGen_F30_B13_Data1_38:
 	.byte $9F, $AB, $A3
-dat_14_D9DB:
+LevelGen_F30_B13_Data1_3D:
 	.byte $86
-dat_14_D9DC:
+LevelGen_F30_B13_Data1_3B:
 	.byte $86
-dat_14_D9DD:
+LevelGen_F30_B13_Data1_39:
 	.byte $86
-dat_14_D9DE:
+LevelGen_F30_B13_Data1_37:
 	.byte $9E, $AB, $A2
-dat_14_D9E1:
 	.byte $86, $86, $86
 dat_14_D9E4:
 	.byte $9A, $AB, $AB, $AB, $AB, $AB
-dat_14_D9EA:
+LevelGen_F30_B13_Data1_3F:
 	.byte $A7, $A2
-dat_14_D9EC:
+LevelGen_F30_B13_Data1_47:
 	.byte $86, $86, $86, $86, $9C, $AC
-dat_14_D9F2:
+LevelGen_F30_B13_Data1_40:
 	.byte $9A, $A3
-dat_14_D9F4:
+LevelGen_F30_B13_Data1_48:
 	.byte $86, $86, $86, $86, $9D, $A6
-dat_14_D9FA:
+LevelGen_F30_B13_Data1_41:
 	.byte $9A, $AB, $A2
-dat_14_D9FD:
+LevelGen_F30_B13_Data1_49:
 	.byte $86, $86, $86, $9C, $AB, $A6
-dat_14_DA03:
+LevelGen_F30_B13_Data1_42:
 	.byte $9A, $AB, $A3
-dat_14_DA06:
+LevelGen_F30_B13_Data1_4A:
 	.byte $86, $86, $86, $9D, $AB, $A6
-dat_14_DA0C:
+LevelGen_F30_B13_Data1_43:
 	.byte $9A, $AB, $A4
-dat_14_DA0F:
+LevelGen_F30_B13_Data1_4B:
 	.byte $86, $86, $86, $9E, $AB, $A6
-dat_14_DA15:
+LevelGen_F30_B13_Data1_44:
 	.byte $9A, $AB, $A5
-dat_14_DA18:
+LevelGen_F30_B13_Data1_4C:
 	.byte $86, $86, $86, $9F, $AB, $A6
-dat_14_DA1E:
+LevelGen_F30_B13_Data1_45:
 	.byte $9A, $A4
-dat_14_DA20:
+LevelGen_F30_B13_Data1_4D:
 	.byte $86, $86, $86, $86, $9E, $A6
-dat_14_DA26:
+LevelGen_F30_B13_Data1_46:
 	.byte $A9, $A5
-dat_14_DA28:
+LevelGen_F30_B13_Data1_4E:
 	.byte $86, $86, $86, $86, $9F, $BF
 dat_14_DA2E:
 	.byte $86, $86
-dat_14_DA30:
+LevelGen_F30_B13_Data1_73:
 	.byte $86, $F7, $F8, $AB, $AB, $AB
 dat_14_DA36:
 	.byte $86, $86
@@ -3094,46 +3091,46 @@ dat_14_DA38:
 	.byte $86, $C2, $C3, $E3, $AB, $AB
 dat_14_DA3E:
 	.byte $86, $86
-dat_14_DA40:
+LevelGen_F30_B13_Data1_79:
 	.byte $86, $F5, $F6, $AB, $AB, $AB
-dat_14_DA46:
+LevelGen_F30_B13_Data1_75:
 	.byte $A7, $F6, $F6, $AB, $AB, $AB
-dat_14_DA4C:
+LevelGen_F30_B13_Data1_77:
 	.byte $A9, $F8, $F8, $AB, $AB, $AB
 LevelGen_ColumnPtrs:
 LevelGen_F30_B13_Data1 = * + 1
-	.word dat_14_D935
-	.word dat_14_D93B
-	.word dat_14_D965
-	.word dat_14_D942
-	.word dat_14_D94E
-	.word dat_14_D96B
-	.word dat_14_D976
+	.word LevelGen_ColumnPtrs_00
+	.word LevelGen_F30_B13_Data1_00
+	.word LevelGen_F30_B13_Data1_01
+	.word LevelGen_F30_B13_Data1_19+1
+	.word LevelGen_F30_B13_Data1_03
+	.word LevelGen_F30_B13_Data1_04
+	.word LevelGen_F30_B13_Data1_05
 	.word dat_14_D97C
 	.word dat_14_D97C
-	.word dat_14_D982
-	.word dat_14_D988
-	.word dat_14_D993
-	.word dat_14_D942
-	.word dat_14_D99E
-	.word dat_14_D9AA
-	.word dat_14_D9A4
-	.word dat_14_D9AB
-	.word dat_14_D9AC
-	.word dat_14_D9AD
-	.word dat_14_D9AE
-	.word dat_14_D9AF
-	.word dat_14_D9B0
-	.word dat_14_D9B1
-	.word dat_14_D9B1
-	.word dat_14_D9B1
-	.word dat_14_D9B1
-	.word dat_14_D941
-	.word dat_14_D940
-	.word dat_14_D93F
-	.word dat_14_D93E
-	.word dat_14_D93D
-	.word dat_14_D93C
+	.word LevelGen_F30_B13_Data1_08
+	.word LevelGen_F30_B13_Data1_09
+	.word LevelGen_F30_B13_Data1_0A
+	.word LevelGen_F30_B13_Data1_19+1
+	.word LevelGen_F30_B13_Data1_0C
+	.word LevelGen_F30_B13_Data1_0D
+	.word LevelGen_F30_B13_Data1_0E
+	.word LevelGen_F30_B13_Data1_0F
+	.word LevelGen_F30_B13_Data1_10
+	.word LevelGen_F30_B13_Data1_11
+	.word LevelGen_F30_B13_Data1_12
+	.word LevelGen_F30_B13_Data1_13
+	.word LevelGen_F30_B13_Data1_14
+	.word LevelGen_F30_B13_Data1_14+1
+	.word LevelGen_F30_B13_Data1_14+1
+	.word LevelGen_F30_B13_Data1_14+1
+	.word LevelGen_F30_B13_Data1_14+1
+	.word LevelGen_F30_B13_Data1_19
+	.word LevelGen_F30_B13_Data1_1A
+	.word LevelGen_F30_B13_Data1_1B
+	.word LevelGen_F30_B13_Data1_1C
+	.word LevelGen_F30_B13_Data1_1D
+	.word LevelGen_F30_B13_Data1_1E
 	.word dat_14_D952
 	.word dat_14_D952
 	.word dat_14_D952
@@ -3142,94 +3139,94 @@ LevelGen_F30_B13_Data1 = * + 1
 	.word dat_14_D952
 	.word dat_14_D952
 	.word dat_14_D952
-	.word dat_14_D9B1
-	.word dat_14_D9B1
-	.word dat_14_D9B1
-	.word dat_14_D9BD
-	.word dat_14_D9C3
-	.word dat_14_D9B1
-	.word dat_14_D9B1
-	.word dat_14_D9B1
-	.word dat_14_D9C9
-	.word dat_14_D9CF
-	.word dat_14_D9CA
-	.word dat_14_D9D0
-	.word dat_14_D9CB
-	.word dat_14_D9D1
-	.word dat_14_D9CC
-	.word dat_14_D9D2
-	.word dat_14_D9DE
-	.word dat_14_D9D8
-	.word dat_14_D9DD
-	.word dat_14_D9D7
-	.word dat_14_D9DC
-	.word dat_14_D9D6
-	.word dat_14_D9DB
-	.word dat_14_D9D5
-	.word dat_14_D9EA
-	.word dat_14_D9F2
-	.word dat_14_D9FA
-	.word dat_14_DA03
-	.word dat_14_DA0C
-	.word dat_14_DA15
-	.word dat_14_DA1E
-	.word dat_14_DA26
-	.word dat_14_D9EC
-	.word dat_14_D9F4
-	.word dat_14_D9FD
-	.word dat_14_DA06
-	.word dat_14_DA0F
-	.word dat_14_DA18
-	.word dat_14_DA20
-	.word dat_14_DA28
-	.word dat_14_D9B1
-	.word dat_14_D9B2
-	.word dat_14_D9B3
-	.word dat_14_D9B4
-	.word dat_14_D9B5
-	.word dat_14_D9B6
-	.word dat_14_D9B7
+	.word LevelGen_F30_B13_Data1_14+1
+	.word LevelGen_F30_B13_Data1_14+1
+	.word LevelGen_F30_B13_Data1_14+1
+	.word LevelGen_F30_B13_Data1_2A
+	.word LevelGen_F30_B13_Data1_2B
+	.word LevelGen_F30_B13_Data1_14+1
+	.word LevelGen_F30_B13_Data1_14+1
+	.word LevelGen_F30_B13_Data1_14+1
+	.word LevelGen_F30_B13_Data1_2F
+	.word LevelGen_F30_B13_Data1_30
+	.word LevelGen_F30_B13_Data1_31
+	.word LevelGen_F30_B13_Data1_32
+	.word LevelGen_F30_B13_Data1_33
+	.word LevelGen_F30_B13_Data1_34
+	.word LevelGen_F30_B13_Data1_35
+	.word LevelGen_F30_B13_Data1_36
+	.word LevelGen_F30_B13_Data1_37
+	.word LevelGen_F30_B13_Data1_38
+	.word LevelGen_F30_B13_Data1_39
+	.word LevelGen_F30_B13_Data1_3A
+	.word LevelGen_F30_B13_Data1_3B
+	.word LevelGen_F30_B13_Data1_3C
+	.word LevelGen_F30_B13_Data1_3D
+	.word LevelGen_F30_B13_Data1_3E
+	.word LevelGen_F30_B13_Data1_3F
+	.word LevelGen_F30_B13_Data1_40
+	.word LevelGen_F30_B13_Data1_41
+	.word LevelGen_F30_B13_Data1_42
+	.word LevelGen_F30_B13_Data1_43
+	.word LevelGen_F30_B13_Data1_44
+	.word LevelGen_F30_B13_Data1_45
+	.word LevelGen_F30_B13_Data1_46
+	.word LevelGen_F30_B13_Data1_47
+	.word LevelGen_F30_B13_Data1_48
+	.word LevelGen_F30_B13_Data1_49
+	.word LevelGen_F30_B13_Data1_4A
+	.word LevelGen_F30_B13_Data1_4B
+	.word LevelGen_F30_B13_Data1_4C
+	.word LevelGen_F30_B13_Data1_4D
+	.word LevelGen_F30_B13_Data1_4E
+	.word LevelGen_F30_B13_Data1_14+1
+	.word LevelGen_F30_B13_Data1_50
+	.word LevelGen_F30_B13_Data1_51
+	.word LevelGen_F30_B13_Data1_52
+	.word LevelGen_F30_B13_Data1_53
+	.word LevelGen_F30_B13_Data1_54
+	.word LevelGen_F30_B13_Data1_55
 	.word dat_14_D9E4
 	.word dat_14_D9E4
-	.word dat_14_D948
-	.word dat_14_D947
-	.word dat_14_D946
-	.word dat_14_D945
-	.word dat_14_D944
-	.word dat_14_D943
-	.word dat_14_D9B1
-	.word dat_14_D9B1
-	.word dat_14_D9B1
-	.word dat_14_D9B1
-	.word dat_14_D956
-	.word dat_14_D95A
-	.word dat_14_D9B1
-	.word dat_14_D9B1
-	.word dat_14_D9B1
+	.word LevelGen_F30_B13_Data1_58
+	.word LevelGen_F30_B13_Data1_59
+	.word LevelGen_F30_B13_Data1_5A
+	.word LevelGen_F30_B13_Data1_5B
+	.word LevelGen_F30_B13_Data1_5C
+	.word LevelGen_F30_B13_Data1_5D
+	.word LevelGen_F30_B13_Data1_14+1
+	.word LevelGen_F30_B13_Data1_14+1
+	.word LevelGen_F30_B13_Data1_14+1
+	.word LevelGen_F30_B13_Data1_14+1
+	.word LevelGen_F30_B13_Data1_62
+	.word LevelGen_F30_B13_Data1_63
+	.word LevelGen_F30_B13_Data1_14+1
+	.word LevelGen_F30_B13_Data1_14+1
+	.word LevelGen_F30_B13_Data1_14+1
 	.word dat_14_DA2E
 	.word dat_14_DA36
 	.word dat_14_DA3E
-	.word dat_14_D9E1
+	.word LevelGen_F30_B13_Data1_37+3
 	.word dat_14_DA2E
 	.word dat_14_DA36
 	.word dat_14_DA3E
-	.word dat_14_D9E1
+	.word LevelGen_F30_B13_Data1_37+3
 	.word dat_14_DA2E
 	.word dat_14_DA36
-	.word dat_14_D95F
-	.word dat_14_D970
-	.word dat_14_DA30
+	.word LevelGen_F30_B13_Data1_71
+	.word LevelGen_F30_B13_Data1_72
+	.word LevelGen_F30_B13_Data1_73
 	.word dat_14_DA38
-	.word dat_14_DA46
+	.word LevelGen_F30_B13_Data1_75
 	.word dat_14_D9E4
-	.word dat_14_DA4C
+	.word LevelGen_F30_B13_Data1_77
 	.word dat_14_DA38
-	.word dat_14_DA40
-	.word dat_14_D98D
-	.word dat_14_D998
+	.word LevelGen_F30_B13_Data1_79
+	.word LevelGen_F30_B13_Data1_7A
+	.word LevelGen_F30_B13_Data1_7B
 	.word dat_14_DA36
 	.word dat_14_DA3E
-	.word dat_14_D9E1
+	.word LevelGen_F30_B13_Data1_37+3
 ; Level generator F30 of bank 13, F31 of bank 13, F32 of bank 13, F33 of bank 13, F34 of bank 13, F35 of bank 13, F36 of bank 13, F37 of bank 13, F38 of bank 13, F39 of bank 13, F3A of bank 13, F3B of bank 13, F3C of bank 13, F3D of bank 13, F3E of bank 13, F3F of bank 13, F30 of bank 16, F31 of bank 16, F32 of bank 16, F33 of bank 16, F34 of bank 16, F35 of bank 16, F36 of bank 16, F37 of bank 16, F38 of bank 16, F39 of bank 16, F3A of bank 16, F3B of bank 16, F3C of bank 16, F3D of bank 16, F3E of bank 16, F3F of bank 16.
 LevelGen_F30_B13:
 	LDA TileMem_Ptr
@@ -3424,7 +3421,7 @@ loc_14_DE2C:
 	CMP #$FE
 	BNE loc_14_DE46
 	LDA $03FC
-	AND dat_62_83DC,X
+	AND BitMask_Low4,X
 	PHP
 	LDA #$FE
 	PLP
@@ -3445,7 +3442,7 @@ loc_14_DE46:
 	LDY #$04
 loc_14_DE59:
 	LDA $03FC
-	AND dat_62_83E0,X
+	AND BitMask_High4,X
 	BEQ loc_14_DE63
 	LDY #$08
 loc_14_DE63:
@@ -3660,7 +3657,7 @@ loc_14_DFDB:
 	ADC Temp_0D
 	AND #$0F
 	PHA
-	JSR sub_62_97E0
+	JSR TileMem_SetPos
 	PLA
 	TAX
 	LDY TileMem_Offset

@@ -171,7 +171,7 @@ LevelGen_B40_Variable:
 	DEX
 	TXA
 	JSR JumpTable_Dispatch
-dat_40_A54F:
+LevelGen_B40_Variable_Table:
 	.word LevelGen_V00_B40
 	.word LevelGen_V01_B40
 	.word LevelGen_V02_B40
@@ -234,7 +234,7 @@ LevelGen_B40_Fixed:
 	ADC LevelGen_Param
 	TAX
 	JSR JumpTable_Dispatch
-dat_40_A5C8:
+LevelGen_B40_Fixed_Table:
 	.word LevelGen_F00_B40
 	.word LevelGen_F01_B40
 	.word $0000

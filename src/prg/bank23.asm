@@ -100,7 +100,7 @@ LevelGen_B23_Variable:
 	DEX
 	TXA
 	JSR JumpTable_Dispatch
-dat_23_A43C:
+LevelGen_B23_Variable_Table:
 	.word LevelGen_V00_B23
 	.word LevelGen_V01_B23
 	.word LevelGen_V01_B23
@@ -169,7 +169,7 @@ LevelGen_B23_Fixed:
 	ADC LevelGen_Param
 	TAX
 	JSR JumpTable_Dispatch
-dat_23_A4C1:
+LevelGen_B23_Fixed_Table:
 	.word LevelGen_F00_B23
 	.word LevelGen_F00_B23
 	.word LevelGen_F00_B23

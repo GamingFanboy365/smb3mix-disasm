@@ -164,7 +164,7 @@ loc_27_A139:
 	JSR FarCall_MapA000
 	LDA #$01
 	STA $7DD8
-	JSR sub_62_9F38
+	JSR MapState_Copy
 	LDA #$00
 	STA $7957
 loc_27_A17B:

@@ -636,7 +636,7 @@ Obj_54_Main:
 	LDY #$5A
 	LDA Level_IsVertical
 	BNE loc_03_A669
-	LDA $0556
+	LDA Level_TilesetMinus1
 	CMP #$0E
 	BEQ loc_03_A667
 	CMP #$01
@@ -747,7 +747,7 @@ Obj_50_Main:
 loc_03_A727:
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
-dat_03_A72C:
+Obj_50_Main_Table:
 	.word loc_03_A733
 	.word loc_03_A7B1
 	.word loc_03_A872
@@ -1119,7 +1119,7 @@ Obj_4B_Data3:
 Obj_4B_Main:
 	LDA #$4D
 	STA CHRBank_Regs+4
-	LDA $0556
+	LDA Level_TilesetMinus1
 	CMP #$0B
 	BNE loc_03_AA1D
 	STA Objects_Var6,X
@@ -1223,7 +1223,7 @@ loc_03_AACC:
 loc_03_AAD2:
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
-dat_03_AAD7:
+Obj_4B_Main_Table:
 	.word loc_03_AAE5
 	.word loc_03_AB20
 	.word loc_03_AB2B
@@ -1457,7 +1457,7 @@ loc_03_AC7B:
 	JSR Obj_4B_Sub4
 	LDA $7C03,X
 	JSR JumpTable_Dispatch
-dat_03_AC84:
+Obj_4B_Table:
 	.word loc_03_AC88
 	.word loc_03_ACC1
 loc_03_AC88:
@@ -1787,7 +1787,7 @@ loc_03_AF53:
 	LDA Objects_Var2,X
 	AND #$03
 	JSR JumpTable_Dispatch
-dat_03_AF5E:
+Obj_56_Main_Table:
 	.word loc_03_AF90
 	.word loc_03_AF66
 	.word loc_03_AF83
@@ -3177,7 +3177,7 @@ loc_03_B9A3:
 	JSR Object_PlayerContact
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
-dat_03_B9B5:
+Obj_5A_Main_Table:
 	.word loc_03_B9BB
 	.word loc_03_B9D3
 	.word loc_03_BA01
@@ -3287,7 +3287,7 @@ Obj_5B_Main:
 	JSR Object_PlayerContact
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
-dat_03_BA85:
+Obj_5B_Main_Table:
 	.word loc_03_BA8B
 	.word loc_03_BABE
 	.word loc_03_BADE
@@ -3377,7 +3377,7 @@ Obj_5D_Main:
 	LDA Objects_Var1,X
 	AND #$03
 	JSR JumpTable_Dispatch
-dat_03_BB28:
+Obj_5D_Main_Table:
 	.word loc_03_BB30
 	.word loc_03_BB4B
 	.word loc_03_BB30
@@ -3543,7 +3543,7 @@ loc_03_BC73:
 	LDA a:Objects_Var2,X
 	AND #$0F
 	JSR JumpTable_Dispatch
-dat_03_BC7B:
+Obj_4E_Main_Table:
 	.word loc_03_BCE3
 	.word loc_03_BD04
 	.word loc_03_BD3E
@@ -3889,7 +3889,7 @@ loc_03_BEF9:
 Obj_48_Main:
 	LDA Objects_Var2,X
 	JSR JumpTable_Dispatch
-dat_03_BF07:
+Obj_48_Main_Table:
 	.word loc_03_BF11
 	.word loc_03_BF42
 	.word loc_03_BF99

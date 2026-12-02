@@ -1419,6 +1419,41 @@ def name_by_owner(t, cfg):
             part = 'SharedData' if kind == 'data' else 'SharedSub'
             counts[(sysname, part)] += 1
             cfg.names[(b, a)] = f'{sysname}_{part}{counts[(sysname, part)]}'
+    # Inline dispatch tables (after JSR JumpTable_Dispatch) take the name of
+    # the routine that dispatches through them.
+    for (b, a), owners in list(nc.items()) + list(oc.items()):
+        if len(owners) != 1:
+            continue
+        d = t.decode(b, a)
+        if d and d[0] == 'JSR' and d[3] in cfg.dispatch and (b, a + 3) not in cfg.names \
+                and a + 3 in t.labels.get(b, {}):
+            o = next(iter(owners))
+            n = f'{o}_Table' if o != 'Obj' else None
+            if n and n not in cfg.names.values():
+                cfg.names[(b, a + 3)] = n
+    # Labels reached only through one named table of pointers: the table's
+    # name and the entry.
+    pointed = collections.defaultdict(list)
+    for b, its in t.items.items():
+        for la, (kind, tb, target, adj) in its.items():
+            if kind in ('word', 'lo') and tb is not None:
+                pointed[(tb, target)].append((b, la, kind))
+    for (tb, ta), srcs in sorted(pointed.items()):
+        if (tb, ta) in cfg.names or ta not in t.labels.get(tb, {}) or t.refs.get((tb, ta)):
+            continue
+        tables = set()
+        for b, la, kind in srcs:
+            base = max((x for x in t.labels.get(b, {}) if x <= la), default=None)
+            if base is None or (b, base) not in cfg.names:
+                tables.add(None)
+                continue
+            step = 2 if kind == 'word' else 1
+            tables.add((cfg.names[(b, base)], (la - base) // step))
+        if len(tables) == 1 and None not in tables:
+            n, i = tables.pop()
+            name = f'{n}_{i:02X}'
+            if name not in cfg.names.values():
+                cfg.names[(tb, ta)] = name
     # for the report: how many unnamed labels each unnamed routine would
     # name if it were named (labels reached from it and no other routine)
     subs = [(b, a) for b in t.labels for a, k in t.labels[b].items()
@@ -1894,6 +1929,10 @@ def main():
                 cfg.data.append((eb, start, p, 'ppustring'))
     name_generators(t, cfg)
     name_by_owner(t, cfg)
+    dup = collections.Counter(cfg.names.values())
+    dup = sorted(n for n, k in dup.items() if k > 1)
+    if dup:
+        sys.exit('names used twice in the configuration: ' + ', '.join(dup))
     w = Writer(t, cfg, prg)
     os.makedirs(os.path.join(args.outdir, 'prg'), exist_ok=True)
     for b in range(NBANKS):

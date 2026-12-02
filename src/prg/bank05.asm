@@ -1002,7 +1002,7 @@ loc_05_A899:
 	LDA Objects_Var2,X
 	AND #$03
 	JSR JumpTable_Dispatch
-dat_05_A8A6:
+Obj_A0_Main_Table:
 	.word loc_05_A92F
 	.word loc_05_A8AE
 	.word loc_05_A8E6
@@ -1259,7 +1259,7 @@ loc_05_AA73:
 	JSR Obj_AD_Sub3
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
-dat_05_AA7F:
+Obj_AD_Main_Table:
 	.word loc_05_AA8D
 	.word loc_05_AAA5
 	.word loc_05_AAB5
@@ -1727,7 +1727,7 @@ loc_05_ADCD:
 	STA Objects_Frame,X
 	LDA Objects_Var4,X
 	JSR JumpTable_Dispatch
-dat_05_ADD7:
+Obj_AF_Main_Table:
 	.word loc_05_ADE5
 	.word loc_05_ADF4
 	.word loc_05_AE87
@@ -2041,8 +2041,8 @@ loc_05_B02A:
 	STA Temp_00
 	LDA #$00
 	STA Objects_State,X
-	LDY $0556
-	LDA dat_62_8374,Y
+	LDY Level_TilesetMinus1
+	LDA Tileset_PropC,Y
 	CMP #$FF
 	BEQ loc_05_B054
 	SEC
@@ -3154,7 +3154,7 @@ loc_05_B7DD:
 	CMP #$23
 	BNE loc_05_B7F2
 	LDX Player_Current
-	LDA dat_62_8A1F,X
+	LDA Player_Offset10,X
 	TAX
 	LDA $795B
 	CMP $795C,X
@@ -3167,7 +3167,7 @@ loc_05_B7F2:
 	BCS loc_05_B802
 	TAX
 	LDA $03FC
-	AND dat_62_83E0,X
+	AND BitMask_High4,X
 	BNE loc_05_B867
 loc_05_B802:
 	LDX #$04
@@ -3465,7 +3465,7 @@ Objects_Update_Sub6:
 	LDA $055C
 	BEQ loc_05_BA2E
 	JSR JumpTable_Dispatch
-dat_05_BA12:
+Objects_Update_Table:
 	.word Object_DoNothing
 	.word loc_05_BB0C
 	.word loc_05_BB67
@@ -3923,7 +3923,7 @@ loc_05_BD57:
 	JSR FarCall_MapC000
 	LDA #$4F
 	STA CHRBank_Regs+5
-	LDA $0556
+	LDA Level_TilesetMinus1
 	CMP #$0A
 	BNE loc_05_BD82
 	LDA #$01

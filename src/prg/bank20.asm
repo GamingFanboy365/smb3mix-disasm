@@ -117,7 +117,7 @@ LevelGen_B20_Variable:
 	DEX
 	TXA
 	JSR JumpTable_Dispatch
-dat_20_A458:
+LevelGen_B20_Variable_Table:
 	.word LevelGen_V00_B20
 	.word LevelGen_V01_B20
 	.word LevelGen_V02_B20
@@ -187,7 +187,7 @@ LevelGen_B20_Fixed:
 	ADC LevelGen_Param
 	TAX
 	JSR JumpTable_Dispatch
-dat_20_A4DF:
+LevelGen_B20_Fixed_Table:
 	.word LevelGen_F00_B20
 	.word LevelGen_F01_B20
 	.word LevelGen_F02_B20
@@ -941,7 +941,7 @@ loc_20_AA42:
 	STA Temp_01
 	DEX
 	BPL loc_20_AA3E
-	JSR sub_62_97E0
+	JSR TileMem_SetPos
 	LDA TileMem_Ptr
 	STA Temp_00
 	LDA TileMem_Ptr+1

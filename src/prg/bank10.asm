@@ -284,7 +284,7 @@ loc_10_C50D:
 	LDA Scroll_XHi
 	ADC Map_StartMusic_Data2,Y
 	STA Scroll_XHi
-	JSR sub_62_94E2
+	JSR Scroll_CalcColumns
 	JSR Level_ScrollDraw
 	JSR sub_10_D122
 	DEC $0710
@@ -320,7 +320,7 @@ loc_10_C555:
 loc_10_C56A:
 	LDA $072B
 	JSR JumpTable_Dispatch
-dat_10_C570:
+Map_StartMusic_Table:
 	.word loc_10_C58E
 	.word loc_10_C82A
 	.word loc_11_A736
@@ -591,7 +591,7 @@ loc_10_C779:
 WorldMap_Update:
 	LDA Map_State
 	JSR JumpTable_Dispatch
-dat_10_C782:
+WorldMap_Update_Table:
 	.word loc_10_C794
 	.word loc_10_C79F
 	.word sub_10_C5FA
@@ -942,7 +942,7 @@ dat_10_CA3F:
 Map_DrawStep:
 	LDA Map_DrawStage
 	JSR JumpTable_Dispatch
-dat_10_CA49:
+Map_DrawStep_Table:
 	.word loc_10_CA59
 	.word loc_10_CA59
 	.word loc_10_CB3B
@@ -2124,7 +2124,7 @@ sub_10_D433:
 	STA MMC3_BANK_SELECT
 	LDA #$0C
 	STA MMC3_BANK_DATA
-	JSR sub_62_9CC6
+	JSR Tileset_GetBlockTable
 	LDA $0455
 	CLC
 	ADC Temp_0D
@@ -2617,7 +2617,7 @@ loc_10_D7BB:
 	STA $7DCE
 loc_10_D7CE:
 	RTS
-sub_10_D7CF:
+Map_CallTileUpdate_Sub1:
 	TXA
 	PHA
 	LDX #$00

@@ -38,7 +38,7 @@ Player_Update_Sub2:
 	JMP FarCall_MapC000
 Player_Update:
 	LDA #$04
-	LDY $0556
+	LDY Level_TilesetMinus1
 	CPY #$0A
 	BNE loc_08_A09E
 	LDA #$3C
@@ -46,7 +46,7 @@ loc_08_A09E:
 	STA CHRBank_Regs+3
 	LDY Level_Tileset
 	DEY
-	STY $0556
+	STY Level_TilesetMinus1
 	JSR Player_Update_Sub6
 	JSR Player_Update_Sub7
 	LDA $03D9
@@ -432,7 +432,7 @@ Player_Update_Sub12:
 	LDA $057A
 	AND Player_Update_Data12,X
 	BNE loc_08_A481
-	LDA $0556
+	LDA Level_TilesetMinus1
 	CMP #$04
 	BNE loc_08_A44F
 	LDA Temp_00,X
@@ -587,7 +587,7 @@ loc_08_A534:
 	BCC loc_08_A55F
 	INC Player_XHi
 loc_08_A55F:
-	LDA $0556
+	LDA Level_TilesetMinus1
 	ASL A
 	ASL A
 	STA Temp_02
@@ -662,7 +662,7 @@ loc_08_A5D9:
 	LDA $EF
 	AND #$7F
 	STA $EF
-	LDY $0556
+	LDY Level_TilesetMinus1
 	LDA #$43
 	SEC
 	SBC Temp_00
@@ -2061,9 +2061,9 @@ loc_08_AF92:
 	LDA #$00
 	STA Player_XHi
 	LDY $22
-	LDA Player_Update_Data74,Y
+	LDA Player_Update_Data73,Y
 	STA Temp_00
-	LDA Player_Update_Data75,Y
+	LDA Player_Update_Data74,Y
 	STA Temp_01
 	LDA Player_Y
 	SEC
@@ -2130,7 +2130,7 @@ loc_08_B010:
 loc_08_B01F:
 	LDA Camera_Y
 	LDY $0535
-	JSR sub_62_9D30
+	JSR Coord_AddYWrap
 	STA Scroll_Y
 	STY $13
 loc_08_B02C:
@@ -2240,7 +2240,7 @@ loc_08_B18D:
 loc_08_B198:
 	STY Temp_09
 	STX Temp_0A
-	JSR sub_62_9D4F
+	JSR TileMem_PointAt
 	LDX Temp_0A
 	LDY $0567
 	BNE loc_08_B1A9
@@ -2574,7 +2574,7 @@ loc_08_B3EF:
 loc_08_B3F3:
 	LDA #$01
 	JSR sub_08_BE92
-	JSR sub_62_9855
+	JSR TileMem_ReadAt
 	LDA Sound_RequestSFX
 	ORA #$01
 	STA Sound_RequestSFX
@@ -2650,14 +2650,14 @@ sub_08_B477:
 loc_08_B49D:
 	LDY Level_Tileset
 	SEC
-	SBC dat_62_8360,Y
+	SBC Tileset_PropB,Y
 	CMP #$03
 	BCS loc_08_B4C9
 	STA Temp_02
 	TXA
 	PHA
 	LDA Temp_02
-	JSR Player_Update_Sub52
+	JSR Player_Update_Sub51
 	PLA
 	TAX
 	LDA #$01
@@ -2711,7 +2711,7 @@ loc_08_B54D:
 	INY
 	INY
 	INY
-	LDA $0556
+	LDA Level_TilesetMinus1
 	CMP #$08
 	BNE loc_08_B559
 	INY
@@ -2978,7 +2978,7 @@ loc_08_B731:
 	STA $0506
 	JMP loc_08_B6A4
 loc_08_B745:
-	JSR sub_62_9855
+	JSR TileMem_ReadAt
 	LDA #$00
 	STA $057C
 	LDY #$07
@@ -3052,7 +3052,7 @@ sub_08_B7BE:
 	SBC #$10
 	STA Temp_0D
 	STX Temp_04
-	JSR sub_62_9D4F
+	JSR TileMem_PointAt
 	LDX Temp_04
 	CMP #$40
 	BNE loc_08_B7E1
@@ -3114,7 +3114,7 @@ Objects_SharedSub89:
 	STA $0573
 	STA $0574
 loc_08_B840:
-	LDA $0556
+	LDA Level_TilesetMinus1
 	CMP #$0A
 	BNE loc_08_B87F
 	LDX #$04
@@ -3683,7 +3683,7 @@ Player_Update_Sub24:
 	ORA $0507
 	ORA $053D
 	BNE loc_08_BC70
-	LDY $0556
+	LDY Level_TilesetMinus1
 	LDA Player_Update_Data27,Y
 	STA Temp_0F
 	LDA Player_InAir
@@ -3825,7 +3825,7 @@ loc_08_BCFF:
 	PLA
 	RTS
 loc_08_BD1A:
-	LDY $0556
+	LDY Level_TilesetMinus1
 	LDA Player_InAir
 	BNE loc_08_BD45
 	LDA $055D
@@ -3849,7 +3849,7 @@ loc_08_BD42:
 loc_08_BD45:
 	LDX #$02
 loc_08_BD47:
-	LDA dat_62_8374,Y
+	LDA Tileset_PropC,Y
 	CMP #$FF
 	BEQ loc_08_BD68
 	SEC
@@ -3881,7 +3881,7 @@ loc_08_BD75:
 	BCC loc_08_BD84
 loc_08_BD7C:
 	LDA $0601,X
-	CMP dat_62_8392,Y
+	CMP Tileset_PropD,Y
 	BNE loc_08_BD91
 loc_08_BD84:
 	LDA $056D
@@ -3910,7 +3910,7 @@ loc_08_BD94:
 	LDA #$02
 	STA $057F
 loc_08_BDB7:
-	LDA $0556
+	LDA Level_TilesetMinus1
 	CMP #$0B
 	BNE loc_08_BDF8
 	LDA Player_InAir
@@ -3949,14 +3949,14 @@ loc_08_BDF5:
 	DEX
 	BPL loc_08_BDC4
 loc_08_BDF8:
-	LDY $0556
-	LDA dat_62_83A1,Y
+	LDY Level_TilesetMinus1
+	LDA Tileset_PropE,Y
 	BEQ loc_08_BE72
 	LDA Player_YVel
 	BMI loc_08_BE72
 	LDX #$03
 loc_08_BE06:
-	LDA dat_62_83A1,Y
+	LDA Tileset_PropE,Y
 	SEC
 	SBC $0601,X
 	CMP #$02

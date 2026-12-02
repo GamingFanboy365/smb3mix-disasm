@@ -877,7 +877,7 @@ loc_41_A7E9:
 	JSR Obj_E7_Sub1
 	LDA Objects_Var2,X
 	JSR JumpTable_Dispatch
-dat_41_A7F1:
+Obj_E7_Main_Table:
 	.word loc_41_A7F7
 	.word loc_41_A826
 	.word loc_41_A936
@@ -1137,7 +1137,7 @@ loc_41_A9D7:
 	BNE loc_41_A9EA
 	LDA Objects_Var2,X
 	JSR JumpTable_Dispatch
-dat_41_A9E0:
+Obj_E6_Main_Table:
 	.word sub_41_AA23
 	.word loc_41_AA05
 	.word loc_41_AAB7
@@ -1705,6 +1705,7 @@ loc_41_AE1D:
 	JMP loc_41_AF19
 Obj_E8_Sub2:
 	JSR JumpTable_Dispatch
+Obj_E8_Sub2_Table:
 	.word loc_41_AE29
 	.word loc_41_AEC8
 	.word loc_41_AEF5
@@ -2361,7 +2362,7 @@ Obj_ED_Main:
 	BNE loc_41_B2FD
 	LDA Objects_Var2,X
 	JSR JumpTable_Dispatch
-dat_41_B2F1:
+Obj_ED_Main_Table:
 	.word loc_41_B4BA
 	.word loc_41_B2FE
 	.word loc_41_B312
@@ -2651,7 +2652,7 @@ loc_41_B517:
 	JSR Obj_EE_Sub2
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
-dat_41_B51F:
+Obj_EE_Main_Table:
 	.word loc_41_B583
 	.word loc_41_B5A8
 	.word loc_41_B6B3
@@ -3008,7 +3009,7 @@ Obj_EF_Main:
 loc_41_B7CE:
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
-dat_41_B7D3:
+Obj_EF_Main_Table:
 	.word loc_41_B7DF
 	.word loc_41_B80C
 	.word loc_41_B8B2
@@ -3500,7 +3501,7 @@ loc_41_BB6C:
 	BNE loc_41_BB8B
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
-dat_41_BB75:
+Obj_F3_Main_Table:
 	.word loc_41_BBAA
 	.word loc_41_BBBF
 	.word loc_41_BD41
@@ -3883,7 +3884,7 @@ Objects_SharedSub96:
 	LDA #$00
 	STA $06D5
 	LDY Temp_00
-	LDA dat_62_83E4,Y
+	LDA BitMask,Y
 	STA Temp_00
 	LDA $7C2A
 	ORA Temp_00

@@ -1842,7 +1842,7 @@ loc_43_ADFF:
 	CMP #$14
 	CLC
 	BNE loc_43_AE1B
-	LDA $0556
+	LDA Level_TilesetMinus1
 	ASL A
 	ASL A
 	CLC
@@ -2363,7 +2363,7 @@ loc_43_B255:
 	BNE loc_43_B29E
 	LDA ExtraObj_SpawnIndex,X
 	JSR JumpTable_Dispatch
-dat_43_B262:
+ExtraObj_Update_Table:
 	.word loc_43_B268
 	.word loc_43_B29F
 	.word loc_43_B2CC

@@ -6,283 +6,283 @@
 Player_FramePtrs:
 Player_Update_Data31 = * + 1
 	.word Player_FrameTiles
-	.word dat_29_C0C0
-	.word dat_29_C0C6
-	.word dat_29_C0CC
-	.word dat_29_C0D2
-	.word dat_29_C0D8
-	.word dat_29_C0DE
-	.word dat_29_C0E4
-	.word dat_29_C0EA
-	.word dat_29_C0F0
-	.word dat_29_C0F6
-	.word dat_29_C0FC
-	.word dat_29_C102
-	.word dat_29_C108
-	.word dat_29_C10E
-	.word dat_29_C114
-	.word dat_29_C11A
-	.word dat_29_C120
-	.word dat_29_C126
-	.word dat_29_C12C
-	.word dat_29_C132
-	.word dat_29_C138
-	.word dat_29_C13E
-	.word dat_29_C144
-	.word dat_29_C14A
-	.word dat_29_C150
-	.word dat_29_C156
-	.word dat_29_C15C
-	.word dat_29_C162
-	.word dat_29_C168
-	.word dat_29_C16E
-	.word dat_29_C174
-	.word dat_29_C17A
-	.word dat_29_C180
-	.word dat_29_C186
-	.word dat_29_C18C
-	.word dat_29_C192
-	.word dat_29_C198
-	.word dat_29_C19E
-	.word dat_29_C1A4
-	.word dat_29_C1AA
-	.word dat_29_C1B0
-	.word dat_29_C1B6
-	.word dat_29_C1BC
-	.word dat_29_C1C2
-	.word dat_29_C1C8
-	.word dat_29_C1CE
-	.word dat_29_C1D4
-	.word dat_29_C1DA
-	.word dat_29_C1E0
-	.word dat_29_C1E6
-	.word dat_29_C1EC
-	.word dat_29_C1F2
-	.word dat_29_C1F8
-	.word dat_29_C1FE
-	.word dat_29_C204
-	.word dat_29_C20A
-	.word dat_29_C210
-	.word dat_29_C216
-	.word dat_29_C21C
-	.word dat_29_C222
-	.word dat_29_C228
-	.word dat_29_C22E
-	.word dat_29_C234
-	.word dat_29_C23A
-	.word dat_29_C240
-	.word dat_29_C246
-	.word dat_29_C24C
-	.word dat_29_C252
-	.word dat_29_C258
-	.word dat_29_C25E
-	.word dat_29_C264
-	.word dat_29_C26A
-	.word dat_29_C270
-	.word dat_29_C276
-	.word dat_29_C27C
-	.word dat_29_C282
-	.word dat_29_C288
-	.word dat_29_C28E
-	.word dat_29_C294
-	.word dat_29_C29A
-	.word dat_29_C2A0
-	.word dat_29_C2A6
-	.word dat_29_C2AC
-	.word dat_29_C2B2
-	.word dat_29_C2B8
-	.word dat_29_C2BE
-	.word dat_29_C2C4
-	.word dat_29_C2CA
-	.word dat_29_C2D0
-	.word dat_29_C2D6
-	.word dat_29_C2DC
-	.word dat_29_C2E2
+	.word Player_Update_Data31_00
+	.word Player_Update_Data31_01
+	.word Player_Update_Data31_02
+	.word Player_Update_Data31_03
+	.word Player_Update_Data31_04
+	.word Player_Update_Data31_05
+	.word Player_Update_Data31_06
+	.word Player_Update_Data31_07
+	.word Player_Update_Data31_08
+	.word Player_Update_Data31_09
+	.word Player_Update_Data31_0A
+	.word Player_Update_Data31_0B
+	.word Player_Update_Data31_0C
+	.word Player_Update_Data31_0D
+	.word Player_Update_Data31_0E
+	.word Player_Update_Data31_0F
+	.word Player_Update_Data31_10
+	.word Player_Update_Data31_11
+	.word Player_Update_Data31_12
+	.word Player_Update_Data31_13
+	.word Player_Update_Data31_14
+	.word Player_Update_Data31_15
+	.word Player_Update_Data31_16
+	.word Player_Update_Data31_17
+	.word Player_Update_Data31_18
+	.word Player_Update_Data31_19
+	.word Player_Update_Data31_1A
+	.word Player_Update_Data31_1B
+	.word Player_Update_Data31_1C
+	.word Player_Update_Data31_1D
+	.word Player_Update_Data31_1E
+	.word Player_Update_Data31_1F
+	.word Player_Update_Data31_20
+	.word Player_Update_Data31_21
+	.word Player_Update_Data31_22
+	.word Player_Update_Data31_23
+	.word Player_Update_Data31_24
+	.word Player_Update_Data31_25
+	.word Player_Update_Data31_26
+	.word Player_Update_Data31_27
+	.word Player_Update_Data31_28
+	.word Player_Update_Data31_29
+	.word Player_Update_Data31_2A
+	.word Player_Update_Data31_2B
+	.word Player_Update_Data31_2C
+	.word Player_Update_Data31_2D
+	.word Player_Update_Data31_2E
+	.word Player_Update_Data31_2F
+	.word Player_Update_Data31_30
+	.word Player_Update_Data31_31
+	.word Player_Update_Data31_32
+	.word Player_Update_Data31_33
+	.word Player_Update_Data31_34
+	.word Player_Update_Data31_35
+	.word Player_Update_Data31_36
+	.word Player_Update_Data31_37
+	.word Player_Update_Data31_38
+	.word Player_Update_Data31_39
+	.word Player_Update_Data31_3A
+	.word Player_Update_Data31_3B
+	.word Player_Update_Data31_3C
+	.word Player_Update_Data31_3D
+	.word Player_Update_Data31_3E
+	.word Player_Update_Data31_3F
+	.word Player_Update_Data31_40
+	.word Player_Update_Data31_41
+	.word Player_Update_Data31_42
+	.word Player_Update_Data31_43
+	.word Player_Update_Data31_44
+	.word Player_Update_Data31_45
+	.word Player_Update_Data31_46
+	.word Player_Update_Data31_47
+	.word Player_Update_Data31_48
+	.word Player_Update_Data31_49
+	.word Player_Update_Data31_4A
+	.word Player_Update_Data31_4B
+	.word Player_Update_Data31_4C
+	.word Player_Update_Data31_4D
+	.word Player_Update_Data31_4E
+	.word Player_Update_Data31_4F
+	.word Player_Update_Data31_50
+	.word Player_Update_Data31_51
+	.word Player_Update_Data31_52
+	.word Player_Update_Data31_53
+	.word Player_Update_Data31_54
+	.word Player_Update_Data31_55
+	.word Player_Update_Data31_56
+	.word Player_Update_Data31_57
+	.word Player_Update_Data31_58
+	.word Player_Update_Data31_59
+	.word Player_Update_Data31_5A
+	.word Player_Update_Data31_5B
 Player_FrameTiles:
 	.byte $01, $03, $F1, $05, $07, $09
-dat_29_C0C0:
+Player_Update_Data31_00:
 	.byte $0B, $0D, $F1, $0F, $29, $2B
-dat_29_C0C6:
+Player_Update_Data31_01:
 	.byte $2D, $2F, $F1, $19, $1B, $1D
-dat_29_C0CC:
+Player_Update_Data31_02:
 	.byte $2D, $2F, $F1, $19, $1B, $09
-dat_29_C0D2:
+Player_Update_Data31_03:
 	.byte $21, $21, $F1, $23, $23, $F1
-dat_29_C0D8:
+Player_Update_Data31_04:
 	.byte $25, $25, $F1, $27, $27, $F1
-dat_29_C0DE:
+Player_Update_Data31_05:
 	.byte $01, $03, $F1, $05, $07, $F1
-dat_29_C0E4:
+Player_Update_Data31_06:
 	.byte $31, $33, $F1, $35, $37, $39
-dat_29_C0EA:
+Player_Update_Data31_07:
 	.byte $01, $03, $F1, $05, $07, $39
-dat_29_C0F0:
+Player_Update_Data31_08:
 	.byte $01, $03, $F1, $05, $07, $09
-dat_29_C0F6:
+Player_Update_Data31_09:
 	.byte $01, $03, $F1, $05, $07, $3B
-dat_29_C0FC:
+Player_Update_Data31_0A:
 	.byte $F1, $F1, $F1, $3D, $3F, $F1
-dat_29_C102:
+Player_Update_Data31_0B:
 	.byte $01, $03, $F1, $05, $07, $F1
-dat_29_C108:
+Player_Update_Data31_0C:
 	.byte $0B, $0D, $F1, $0F, $29, $F1
-dat_29_C10E:
+Player_Update_Data31_0D:
 	.byte $2D, $2F, $F1, $19, $1B, $F1
-dat_29_C114:
+Player_Update_Data31_0E:
 	.byte $31, $33, $F1, $35, $37, $F1
-dat_29_C11A:
+Player_Update_Data31_0F:
 	.byte $09, $2F, $F1, $1D, $1F, $F1
-dat_29_C120:
+Player_Update_Data31_10:
 	.byte $2D, $2F, $F1, $39, $3B, $F1
-dat_29_C126:
+Player_Update_Data31_11:
 	.byte $31, $31, $F1, $33, $33, $F1
-dat_29_C12C:
+Player_Update_Data31_12:
 	.byte $35, $35, $F1, $37, $37, $F1
-dat_29_C132:
+Player_Update_Data31_13:
 	.byte $3D, $3D, $F1, $3F, $3F, $F1
-dat_29_C138:
+Player_Update_Data31_14:
 	.byte $2D, $2F, $F1, $19, $1B, $F1
-dat_29_C13E:
+Player_Update_Data31_15:
 	.byte $0B, $0D, $F1, $0F, $29, $2B
-dat_29_C144:
+Player_Update_Data31_16:
 	.byte $2D, $2F, $F1, $19, $1B, $1D
-dat_29_C14A:
+Player_Update_Data31_17:
 	.byte $2D, $2F, $F1, $A9, $AB, $F1
-dat_29_C150:
+Player_Update_Data31_18:
 	.byte $2D, $2F, $F1, $A9, $AD, $F1
-dat_29_C156:
+Player_Update_Data31_19:
 	.byte $01, $03, $05, $07, $09, $0B
-dat_29_C15C:
+Player_Update_Data31_1A:
 	.byte $0D, $0F, $39, $3B, $3D, $3F
-dat_29_C162:
+Player_Update_Data31_1B:
 	.byte $19, $1B, $1D, $1F, $21, $23
-dat_29_C168:
+Player_Update_Data31_1C:
 	.byte $25, $27, $29, $2B, $2D, $2F
-dat_29_C16E:
+Player_Update_Data31_1D:
 	.byte $31, $33, $F1, $35, $37, $F1
-dat_29_C174:
+Player_Update_Data31_1E:
 	.byte $25, $29, $2D, $33, $37, $0D
-dat_29_C17A:
+Player_Update_Data31_1F:
 	.byte $25, $29, $2D, $33, $37, $0F
-dat_29_C180:
+Player_Update_Data31_20:
 	.byte $19, $1D, $21, $1B, $1F, $23
-dat_29_C186:
+Player_Update_Data31_21:
 	.byte $25, $29, $2D, $27, $2B, $2F
-dat_29_C18C:
+Player_Update_Data31_22:
 	.byte $25, $29, $2D, $33, $37, $3B
-dat_29_C192:
+Player_Update_Data31_23:
 	.byte $01, $01, $F1, $03, $03, $F1
-dat_29_C198:
+Player_Update_Data31_24:
 	.byte $05, $05, $F1, $07, $07, $F1
-dat_29_C19E:
+Player_Update_Data31_25:
 	.byte $09, $09, $F1, $0B, $0B, $F1
-dat_29_C1A4:
+Player_Update_Data31_26:
 	.byte $31, $33, $F1, $35, $37, $F1
-dat_29_C1AA:
+Player_Update_Data31_27:
 	.byte $31, $35, $F1, $39, $3D, $F1
-dat_29_C1B0:
+Player_Update_Data31_28:
 	.byte $01, $03, $F1, $05, $07, $09
-dat_29_C1B6:
+Player_Update_Data31_29:
 	.byte $01, $03, $F1, $0B, $0D, $0F
-dat_29_C1BC:
+Player_Update_Data31_2A:
 	.byte $01, $03, $F1, $21, $23, $25
-dat_29_C1C2:
+Player_Update_Data31_2B:
 	.byte $31, $33, $F1, $35, $37, $F1
-dat_29_C1C8:
+Player_Update_Data31_2C:
 	.byte $27, $19, $F1, $1D, $1F, $F1
-dat_29_C1CE:
+Player_Update_Data31_2D:
 	.byte $F1, $F1, $F1, $35, $37, $F1
-dat_29_C1D4:
+Player_Update_Data31_2E:
 	.byte $F1, $F1, $F1, $31, $33, $F1
-dat_29_C1DA:
+Player_Update_Data31_2F:
 	.byte $29, $2B, $F1, $2D, $2F, $F1
-dat_29_C1E0:
+Player_Update_Data31_30:
 	.byte $39, $3B, $F1, $3D, $3F, $F1
-dat_29_C1E6:
+Player_Update_Data31_31:
 	.byte $F1, $F1, $F1, $2F, $2F, $F1
-dat_29_C1EC:
+Player_Update_Data31_32:
 	.byte $F1, $F1, $F1, $2B, $2D, $F1
-dat_29_C1F2:
+Player_Update_Data31_33:
 	.byte $29, $2B, $F1, $0D, $0F, $27
-dat_29_C1F8:
+Player_Update_Data31_34:
 	.byte $29, $2B, $F1, $09, $0B, $25
-dat_29_C1FE:
+Player_Update_Data31_35:
 	.byte $29, $2B, $F1, $01, $03, $3F
-dat_29_C204:
+Player_Update_Data31_36:
 	.byte $29, $2B, $F1, $01, $03, $05
-dat_29_C20A:
+Player_Update_Data31_37:
 	.byte $29, $2B, $F1, $01, $03, $07
-dat_29_C210:
+Player_Update_Data31_38:
 	.byte $29, $2B, $F1, $31, $33, $3D
-dat_29_C216:
+Player_Update_Data31_39:
 	.byte $29, $2B, $F1, $35, $37, $3D
-dat_29_C21C:
+Player_Update_Data31_3A:
 	.byte $29, $2B, $F1, $39, $3B, $3D
-dat_29_C222:
+Player_Update_Data31_3B:
 	.byte $29, $2B, $F1, $0D, $1F, $25
-dat_29_C228:
+Player_Update_Data31_3C:
 	.byte $29, $2B, $F1, $0D, $2D, $2F
-dat_29_C22E:
+Player_Update_Data31_3D:
 	.byte $F1, $F1, $F1, $05, $07, $F1
-dat_29_C234:
+Player_Update_Data31_3E:
 	.byte $F1, $F1, $F1, $01, $03, $F1
-dat_29_C23A:
+Player_Update_Data31_3F:
 	.byte $F1, $F1, $F1, $19, $1B, $F1
-dat_29_C240:
+Player_Update_Data31_40:
 	.byte $F1, $F1, $F1, $21, $23, $F1
-dat_29_C246:
+Player_Update_Data31_41:
 	.byte $F1, $F1, $F1, $1D, $1F, $F1
-dat_29_C24C:
+Player_Update_Data31_42:
 	.byte $05, $07, $F1, $A9, $AB, $F1
-dat_29_C252:
+Player_Update_Data31_43:
 	.byte $05, $07, $F1, $A9, $AD, $F1
-dat_29_C258:
+Player_Update_Data31_44:
 	.byte $29, $2B, $F1, $01, $03, $05
-dat_29_C25E:
+Player_Update_Data31_45:
 	.byte $F1, $F1, $F1, $25, $27, $F1
-dat_29_C264:
+Player_Update_Data31_46:
 	.byte $F1, $F1, $F1, $29, $2B, $F1
-dat_29_C26A:
+Player_Update_Data31_47:
 	.byte $F1, $F1, $F1, $29, $2F, $F1
-dat_29_C270:
+Player_Update_Data31_48:
 	.byte $F1, $F1, $F1, $25, $2D, $F1
-dat_29_C276:
+Player_Update_Data31_49:
 	.byte $F1, $F1, $F1, $09, $0B, $F1
-dat_29_C27C:
+Player_Update_Data31_4A:
 	.byte $F1, $F1, $F1, $0D, $0D, $F1
-dat_29_C282:
+Player_Update_Data31_4B:
 	.byte $F1, $F1, $F1, $31, $33, $F1
-dat_29_C288:
+Player_Update_Data31_4C:
 	.byte $F1, $F1, $F1, $35, $37, $F1
-dat_29_C28E:
+Player_Update_Data31_4D:
 	.byte $F1, $F1, $F1, $0F, $3F, $F1
-dat_29_C294:
+Player_Update_Data31_4E:
 	.byte $19, $1B, $F1, $1D, $21, $F1
-dat_29_C29A:
+Player_Update_Data31_4F:
 	.byte $19, $1B, $F1, $1D, $21, $23
-dat_29_C2A0:
+Player_Update_Data31_50:
 	.byte $1D, $1F, $F1, $2B, $3B, $F1
-dat_29_C2A6:
+Player_Update_Data31_51:
 	.byte $F1, $F1, $F1, $39, $3B, $F1
-dat_29_C2AC:
+Player_Update_Data31_52:
 	.byte $01, $03, $F1, $05, $07, $F1
-dat_29_C2B2:
+Player_Update_Data31_53:
 	.byte $09, $0B, $F1, $0D, $0F, $F1
-dat_29_C2B8:
+Player_Update_Data31_54:
 	.byte $09, $0B, $F1, $0D, $0F, $3F
-dat_29_C2BE:
+Player_Update_Data31_55:
 	.byte $F1, $F1, $F1, $21, $23, $F1
-dat_29_C2C4:
+Player_Update_Data31_56:
 	.byte $11, $13, $F1, $21, $23, $F1
-dat_29_C2CA:
+Player_Update_Data31_57:
 	.byte $15, $17, $F1, $25, $27, $F1
-dat_29_C2D0:
+Player_Update_Data31_58:
 	.byte $F1, $F1, $F1, $19, $1B, $F1
-dat_29_C2D6:
+Player_Update_Data31_59:
 	.byte $F1, $F1, $F1, $1D, $1F, $F1
-dat_29_C2DC:
+Player_Update_Data31_5A:
 	.byte $11, $13, $F1, $21, $23, $F1
-dat_29_C2E2:
+Player_Update_Data31_5B:
 	.byte $15, $17, $F1, $25, $27, $3D
 Player_Update_Data32:
 	.res 18, $00
@@ -850,7 +850,7 @@ loc_29_C7A8:
 loc_29_C7C1:
 	PLA
 	JSR JumpTable_Dispatch
-dat_29_C7C5:
+Player_Update_Table:
 	.word loc_29_C7CF
 	.word loc_29_C7D0
 	.word loc_29_C7ED
@@ -1331,7 +1331,7 @@ loc_29_CB3D:
 	INC $0535
 loc_29_CB4C:
 	LDY $0535
-	JSR sub_62_9D30
+	JSR Coord_AddYWrap
 	STA Scroll_Y
 	STY $13
 	LDA Player_Y
@@ -1495,7 +1495,7 @@ loc_29_CC5A:
 	BPL loc_29_CC5A
 loc_29_CC78:
 	JSR DrawPPUStringNow
-	JSR sub_62_923F
+	JSR Level_UpdateCHRBanks
 	LDA $03FD
 	ASL A
 	ASL A
@@ -1526,7 +1526,7 @@ loc_29_CCA8:
 	STA Sound_RequestSFX
 loc_29_CCB8:
 	JSR DrawPPUStringNow
-	JSR sub_62_923F
+	JSR Level_UpdateCHRBanks
 	LDA $04E2
 	BNE loc_29_CCB8
 	JSR Sprites_HideAll
@@ -1538,7 +1538,7 @@ loc_29_CCB8:
 	STA $0715
 	STA $0716
 	STA $0717
-	LDA dat_62_8A1F,X
+	LDA Player_Offset10,X
 	TAX
 	LDA #$FF
 	STA $795C,X
@@ -1747,12 +1747,12 @@ sub_29_CE69:
 	BEQ loc_29_CE9F
 	LDA $0523
 	LDY $0522
-	JSR sub_62_9D30
+	JSR Coord_AddYWrap
 	STA $0523
 	STY $0522
-	LDA dat_62_801E,Y
+	LDA TileMem_VScreenLo,Y
 	STA TileMem_Ptr
-	LDA dat_62_802E,Y
+	LDA TileMem_VScreenHi,Y
 	STA TileMem_Ptr+1
 	LDA $0523
 	AND #$F0

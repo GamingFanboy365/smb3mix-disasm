@@ -126,7 +126,7 @@ LevelGen_B18_Variable:
 	DEX
 	TXA
 	JSR JumpTable_Dispatch
-dat_18_A47F:
+LevelGen_B18_Variable_Table:
 	.word LevelGen_V00_B18
 	.word LevelGen_V01_B18
 	.word LevelGen_V02_B18
@@ -197,7 +197,7 @@ LevelGen_B18_Fixed:
 	ADC LevelGen_Param
 	TAX
 	JSR JumpTable_Dispatch
-dat_18_A508:
+LevelGen_B18_Fixed_Table:
 	.word LevelGen_F00_B18
 	.word LevelGen_F00_B18
 	.word LevelGen_F00_B18
@@ -1036,7 +1036,7 @@ Lvl_W6_08_Layout:
 	.byte $27, $76, $17, $42, $0B, $10, $E7, $12, $11, $E0, $11, $12, $E2, $71, $13, $A2
 	.byte $70, $14, $A0, $72, $1A, $A0, $73, $1A, $A2, $74, $1C, $A3, $75, $1F, $A2, $76
 	.byte $1F, $A0, $34, $11, $42, $37, $1F, $41, $17, $1B, $D2, $74
-dat_18_ADF4:
+Lvl_W1_11_Layout_00:
 	.byte $24, $41, $0B, $2A, $E4, $0F, $2B, $E3, $70, $2C, $A1, $75, $27, $A0, $76, $27
 	.byte $A2, $78, $2B, $A4, $79, $2B, $A0, $16, $2D, $E1, $17, $2F, $E0, $31, $21, $84
 	.byte $68, $4D, $80, $67, $46, $80, $68, $49, $80, $68, $4F, $80, $69, $41, $80, $6D

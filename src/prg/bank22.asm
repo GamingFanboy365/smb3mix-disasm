@@ -92,12 +92,12 @@ LevelGen_B22_Variable:
 	DEX
 	TXA
 	JSR JumpTable_Dispatch
-dat_22_C492:
+LevelGen_B22_Variable_Table:
 	.word LevelGen_V00_B22
 LevelGen_B22_Fixed:
 	LDA LevelGen_Param
 	JSR JumpTable_Dispatch
-dat_22_C49A:
+LevelGen_B22_Fixed_Table:
 	.word LevelGen_F00_B22
 	.word LevelGen_F01_B22
 	.word LevelGen_F02_B22
@@ -1056,7 +1056,7 @@ loc_22_CE0B:
 	CMP #$01
 	BNE loc_22_CE1F
 	LDX #$03
-	JSR sub_62_94BC
+	JSR Player_ScaledIndex
 	INC $0440
 	RTS
 loc_22_CE1F:
@@ -1370,7 +1370,7 @@ dat_22_D0EA:
 loc_22_D0EE:
 	LDA Objects_Var4+4
 	JSR JumpTable_Dispatch
-dat_22_D0F4:
+LevelGen_F07_B22_Table:
 	.word loc_22_D0F8
 	.word loc_22_D100
 loc_22_D0F8:
@@ -1782,10 +1782,10 @@ loc_22_D416:
 	STA $0403,X
 	RTS
 TileBlockPtrs_B22:
-	.word dat_22_D438
+	.word TileBlockPtrs_B22_00
 	.word dat_22_D4E0
 	.word dat_22_D588
-dat_22_D438:
+TileBlockPtrs_B22_00:
 	.byte $FE, $FE, $FE, $FE, $FE, $9D, $9E, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE
 	.byte $AC, $AD, $AE, $AF, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $BC, $FC, $FC, $BF
 	.byte $FE, $FE, $FE, $FE, $FE, $FE, $FE, $9C, $CC, $FC, $FC, $CF, $9F, $FE, $FE, $FE

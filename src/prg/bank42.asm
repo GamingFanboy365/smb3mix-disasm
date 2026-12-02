@@ -20,7 +20,7 @@ Objects_SharedSub98:
 Obj_E1_Sub3:
 	LDA World_Current
 	JSR JumpTable_Dispatch
-dat_42_A020:
+Obj_E1_Sub3_Table:
 	.word loc_42_A065
 	.word loc_42_A034
 	.word loc_42_A065
@@ -130,7 +130,7 @@ dat_42_A0F2:
 Obj_E1_Sub5:
 	LDA World_Current
 	JSR JumpTable_Dispatch
-dat_42_A10C:
+Obj_E1_Sub5_Table:
 	.word loc_42_A11A
 	.word loc_42_A11A
 	.word loc_42_A11B
@@ -583,7 +583,7 @@ loc_42_A44F:
 	LDA Objects_Var1,X
 	AND #$7F
 	JSR JumpTable_Dispatch
-dat_42_A456:
+Obj_E1_Sub4_Table:
 	.word loc_42_A488
 	.word loc_42_A178
 	.word loc_42_A45C
@@ -1606,7 +1606,7 @@ loc_42_AC1F:
 loc_42_AC33:
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
-dat_42_AC38:
+Obj_F2_Sub1_Table:
 	.word loc_42_AC4A
 	.word loc_42_AC50
 	.word loc_42_AC85
@@ -2036,7 +2036,7 @@ Obj_E0_Sub3:
 	BEQ loc_42_AF8B
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
-dat_42_AF81:
+Obj_E0_Sub3_Table:
 	.word loc_42_AFC7
 	.word loc_42_AFE3
 	.word sub_42_B100
@@ -2468,7 +2468,7 @@ loc_42_B2C7:
 	BNE loc_42_B2E2
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
-dat_42_B2D0:
+Obj_E2_Sub7_Table:
 	.word loc_42_B2E5
 	.word loc_42_B2EC
 	.word loc_42_B30C
@@ -2689,7 +2689,7 @@ loc_42_B47F:
 	LDA Objects_Var1,X
 	AND #$7F
 	JSR JumpTable_Dispatch
-dat_42_B486:
+Obj_E1_Table:
 	.word loc_42_B49C
 	.word loc_42_B4C6
 	.word loc_42_B555
@@ -3273,7 +3273,7 @@ Obj_F5_Sub4:
 	JSR Obj_F5_Sub5
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
-dat_42_B92C:
+Obj_F5_Sub4_Table:
 	.word loc_42_B9AB
 	.word loc_42_BA6A
 	.word loc_42_BA80
@@ -3741,7 +3741,7 @@ loc_42_BC98:
 loc_42_BCA4:
 	LDA Objects_Timer,X
 	BNE loc_42_BCE0
-	JSR sub_62_9EBF
+	JSR Map_CallTileUpdate
 	JSR Obj_F5_Sub11
 	LDA Object_LastCollision
 	CMP #$01
@@ -3795,7 +3795,7 @@ Obj_F5_Data7:
 Obj_F7_Sub1:
 	LDA World_Current
 	JSR JumpTable_Dispatch
-dat_42_BD23:
+Obj_F7_Sub1_Table:
 	.word sub_42_BD4C
 	.word loc_42_BD5E
 	.word loc_42_BD6F
@@ -3846,7 +3846,7 @@ loc_42_BD6F:
 Obj_F7_Sub2:
 	LDA World_Current
 	JSR JumpTable_Dispatch
-dat_42_BD7E:
+Obj_F7_Sub2_Table:
 	.word loc_42_BEB1
 	.word loc_42_BFA9
 	.word loc_42_BF8B

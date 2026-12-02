@@ -182,7 +182,7 @@ loc_09_A171:
 	STA $68CD,X
 	DEX
 	BPL loc_09_A171
-	JMP sub_62_8DD6
+	JMP Level_CallPause
 loc_09_A17A:
 	LDA a:Player_XHi
 	JSR JumpTable_Dispatch
@@ -3536,11 +3536,11 @@ loc_09_BD96:
 	TAY
 	LDA (Temp_00),Y
 	STA Temp_00
-	LDY $0556
-	LDA dat_62_8392,Y
+	LDY Level_TilesetMinus1
+	LDA Tileset_PropD,Y
 	CMP Temp_00
 	BEQ loc_09_BDE3
-	LDA dat_62_8374,Y
+	LDA Tileset_PropC,Y
 	CMP #$FF
 	BEQ loc_09_BDE6
 	SEC

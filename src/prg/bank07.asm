@@ -746,7 +746,7 @@ loc_07_A581:
 	LDY Temp_00
 	CMP $7CE3,Y
 	BCS loc_07_A5AF
-	LDA $0556
+	LDA Level_TilesetMinus1
 	ASL A
 	ASL A
 	CLC
@@ -1453,7 +1453,7 @@ loc_07_AB13:
 loc_07_AB1B:
 	PLA
 	JSR JumpTable_Dispatch
-dat_07_AB1F:
+Level_UpdateExtras_Table:
 	.word loc_07_AB04
 	.word loc_07_AE93
 	.word loc_07_AE93

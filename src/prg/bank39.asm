@@ -348,13 +348,13 @@ loc_39_C2DB:
 	LDA #$68
 	JSR SFX_Play1_Sub1
 loc_39_C2F1:
-SFX_Play2_Data1 = * + 2
+dat_39_C2F3 = * + 2
 	JMP loc_39_C2BE
 	.byte $23, $2F, $35, $2A, $47
-SFX_Play2_Data2:
+dat_39_C2F9:
 	.byte $54, $6A, $74, $6A, $64, $5C, $52, $5C, $52, $4C, $44, $66, $70, $66, $60, $58
 	.byte $4E, $58, $4E, $48, $40, $56, $60, $56, $50, $48, $3E, $48, $3E, $38, $30
-SFX_Play2_Data3:
+dat_39_C318:
 	.byte $30, $7E, $3E, $40, $32, $7E, $40, $42, $34, $7E, $42, $44, $36, $7E, $44, $46
 	.byte $38, $7E, $46, $48, $3A, $7E, $48, $4A, $3C, $7E, $4A, $4C, $3E, $7E, $4C, $4E
 loc_39_C338:
@@ -370,7 +370,7 @@ loc_39_C348:
 	STA $04E8
 	LDY #$7F
 	LDA #$5E
-	JSR SFX_Play2_Sub1
+	JSR Sound_SetSq2RegsB
 loc_39_C352:
 	LDA $04E8
 	CMP #$30
@@ -404,11 +404,11 @@ loc_39_C386:
 	LSR A
 	BCS loc_39_C397
 	TAY
-	LDA SFX_Play2_Data2,Y
+	LDA dat_39_C2F9,Y
 	LDX #$5D
 	LDY #$7F
 loc_39_C394:
-	JSR SFX_Play2_Sub1
+	JSR Sound_SetSq2RegsB
 loc_39_C397:
 	DEC $04E8
 	BNE loc_39_C3AB
@@ -449,7 +449,7 @@ SFX_Play2:
 	BCS loc_39_C409
 	LSR Sound_RequestSFX
 	BCS loc_39_C37E
-sub_39_C3E4:
+Map_SharedSub1:
 	LSR Sound_RequestSFX
 	BCS loc_39_C415
 loc_39_C3E9:
@@ -495,7 +495,7 @@ loc_39_C422:
 	DEX
 	BNE loc_39_C422
 	TAY
-	LDA SFX_Play2_Data1,Y
+	LDA dat_39_C2F3,Y
 	STA SQ2_LO
 	LDX #$82
 	LDY #$7F
@@ -525,7 +525,7 @@ loc_39_C457:
 	BEQ loc_39_C470
 	LDA #$9D
 	STA SQ2_VOL
-	LDA SFX_Play2_Data3,Y
+	LDA dat_39_C318,Y
 	JSR Sound_SetNoteSq2
 	RTS
 loc_39_C470:
@@ -560,7 +560,7 @@ loc_39_C498:
 loc_39_C4A1:
 	INC $04E8
 	LDY $04E8
-	LDA SFX_Play2_Data4,Y
+	LDA dat_39_C4CA,Y
 	BEQ loc_39_C4C2
 	BPL loc_39_C4B3
 	STA $04E9
@@ -576,7 +576,7 @@ loc_39_C4C2:
 	LDA #$00
 	STA $04E8
 	JMP loc_39_C39C
-SFX_Play2_Data4:
+dat_39_C4CA:
 	.byte $9F, $30, $34, $36, $38, $9F, $3A, $3C, $3E, $40, $9A, $3A, $3C, $3E, $40, $9C
 	.byte $3A, $3C, $3E, $40, $96, $3A, $3C, $3E, $40, $98, $3A, $3C, $3E, $40, $00, $9F
 	.byte $2E, $2A, $26, $22, $9D, $2E, $2A, $7E, $7E, $9F, $30, $2E, $2A, $28, $9D, $30

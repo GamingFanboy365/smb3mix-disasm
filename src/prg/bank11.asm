@@ -191,7 +191,7 @@ loc_11_A255:
 	CMP #$02
 	BEQ loc_11_A2A5
 	LDA $7DCE,X
-	AND dat_62_83E4,Y
+	AND BitMask,Y
 	BNE loc_11_A2A0
 loc_11_A281:
 	LDA $7957
@@ -243,7 +243,7 @@ loc_11_A2D4:
 	STA $7977
 	RTS
 Map_PlacePlayers_Sub1:
-	LDA dat_62_8342,Y
+	LDA Map_PositionTable,Y
 	STA $797B,X
 	STA $7983,X
 	LDA #$20
@@ -588,7 +588,7 @@ loc_11_A5BD:
 	LDY World_Current
 	LDA $75,X
 	SEC
-	SBC dat_62_8342,Y
+	SBC Map_PositionTable,Y
 	STA $8E
 	LDA $79,X
 	SEC
@@ -611,7 +611,7 @@ loc_11_A5BD:
 loc_11_A5F0:
 	LDY World_Current
 	LDA $75,X
-	CMP dat_62_8342,Y
+	CMP Map_PositionTable,Y
 	BCS loc_11_A608
 	LDA #$FF
 	EOR $8E
@@ -757,7 +757,7 @@ loc_11_A708:
 	LDA #$F0
 	STA $79,X
 	LDY World_Current
-	LDA dat_62_8342,Y
+	LDA Map_PositionTable,Y
 	STA $75,X
 	INC Map_State
 	JMP loc_11_A6C4
@@ -1297,7 +1297,7 @@ loc_11_AB02:
 	BCS loc_11_AB2E
 	LDX World_Current
 	LDA $7DCE,X
-	ORA dat_62_83E4,Y
+	ORA BitMask,Y
 	STA $7DCE,X
 	LDA $05B6,Y
 	CMP #$03
@@ -1321,7 +1321,7 @@ loc_11_AB37:
 loc_11_AB45:
 	JMP sub_11_AFBE
 sub_11_AB48:
-	JSR sub_62_949D
+	JSR PPU_AddrFromTilePos
 	LDX PPU_BufferLen
 	LDA Temp_0E
 	STA PPU_Buffer,X
@@ -2786,7 +2786,7 @@ loc_11_B728:
 loc_11_B732:
 	INC $0460
 	LDA Temp_02
-	AND dat_62_83E4,Y
+	AND BitMask,Y
 	BEQ loc_11_B73F
 	INC $045F
 loc_11_B73F:

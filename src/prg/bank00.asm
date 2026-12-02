@@ -4,11 +4,11 @@
 .segment "PRG00"
 
 Slope_ListPtrs:
-	.word dat_00_C008
+	.word Slope_ListPtrs_00
 	.word dat_00_C031
 	.word dat_00_C04E
 	.word dat_00_C075
-dat_00_C008:
+Slope_ListPtrs_00:
 	.byte $03, $03, $08, $05, $06, $11, $12, $13, $14, $01, $07, $02, $0C, $0D, $0E, $0F
 	.byte $07, $03, $03, $03, $03, $03, $03, $07, $04, $07, $04, $04, $03, $03, $03, $03
 	.byte $03, $07, $04, $07, $04, $04, $04, $04, $04
@@ -586,14 +586,14 @@ Objects_SharedSub5:
 	BEQ loc_00_C76A
 	CMP #$E1
 	BEQ loc_00_C76A
-	LDA $0556
+	LDA Level_TilesetMinus1
 	CMP #$04
 	BNE loc_00_C759
 	LDA $E5
 	CMP #$E2
 	BCS loc_00_C76A
 loc_00_C759:
-	LDA $0556
+	LDA Level_TilesetMinus1
 	ASL A
 	ASL A
 	CLC
@@ -654,8 +654,8 @@ loc_00_C7B4:
 	STA $04A0
 	STA $0633
 	PHA
-	LDY $0556
-	LDA dat_62_83A1,Y
+	LDY Level_TilesetMinus1
+	LDA Tileset_PropE,Y
 	BEQ loc_00_C7D5
 	SEC
 	SBC $E5
@@ -1891,7 +1891,7 @@ loc_00_D10D:
 	PLA
 loc_00_D125:
 	JSR JumpTable_Dispatch
-dat_00_D128:
+Object_Run_Table:
 	.word loc_00_D13C
 	.word loc_00_D174
 	.word loc_00_D16E
@@ -2666,7 +2666,7 @@ Object_RunByType:
 	LDA ObjGroup_Attr3,Y
 	AND #$0F
 	JSR JumpTable_Dispatch
-dat_00_D6F9:
+Object_RunByType_Table:
 	.word loc_02_A67B
 	.word Object_Draw
 	.word Object_DrawByFrame
@@ -3660,11 +3660,11 @@ sub_00_DE28:
 	BEQ loc_00_DE44
 	LDY Temp_0C
 	LDA Temp_0D
-	JSR sub_62_9D30
+	JSR Coord_AddYWrap
 	PHA
-	LDA dat_62_801E,Y
+	LDA TileMem_VScreenLo,Y
 	STA Temp_00
-	LDA dat_62_802E,Y
+	LDA TileMem_VScreenHi,Y
 	STA Temp_01
 	PLA
 	JMP loc_00_DE5A

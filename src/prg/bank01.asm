@@ -1341,7 +1341,7 @@ Obj_09_Main:
 loc_01_AB29:
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
-dat_01_AB2E:
+Obj_09_Main_Table:
 	.word loc_01_AD6B
 	.word loc_01_AB4E
 	.word loc_01_AB5F
@@ -1637,7 +1637,7 @@ loc_01_AD57:
 Obj_05_Sub1:
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
-dat_01_AD5D:
+Obj_05_Sub1_Table:
 	.word loc_01_AD6B
 	.word loc_01_ADB4
 	.word loc_01_B390
@@ -1699,7 +1699,7 @@ loc_01_ADB4:
 loc_01_ADD3:
 	LDA Objects_Var2,X
 	JSR JumpTable_Dispatch
-dat_01_ADD8:
+Obj_05_Table:
 	.word loc_01_ADEA
 	.word loc_01_AEE3
 	.word loc_01_AF6A
@@ -2846,7 +2846,7 @@ loc_01_B72B:
 	JMP Object_Delete
 loc_01_B72E:
 	LDY Player_Current
-	LDA dat_62_8A1F,Y
+	LDA Player_Offset10,Y
 	TAY
 	LDA $795B
 	STA $795C,Y
@@ -2945,14 +2945,14 @@ loc_01_B7F6:
 	STA Objects_Frozen
 	STA $0544
 	LDA $03FC
-	ORA dat_62_83E0,Y
+	ORA BitMask_High4,Y
 	STA $03FC
 	LDA #$00
 	STA Objects_State,X
 	RTS
 loc_01_B80C:
 	LDA $03FC
-	AND dat_62_83DC,Y
+	AND BitMask_Low4,Y
 	BEQ loc_01_B833
 	JSR Object_DeleteIfOffscreen
 	LDA Objects_Frozen
@@ -3213,7 +3213,7 @@ loc_01_B9D8:
 loc_01_B9ED:
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
-dat_01_B9F2:
+Obj_0E_Main_Table:
 	.word loc_01_BA04
 	.word loc_01_BA97
 	.word loc_01_BAB3
@@ -3604,7 +3604,7 @@ loc_01_BCCC:
 	JSR Object_Draw
 	LDA Objects_Var1,X
 	JSR JumpTable_Dispatch
-dat_01_BCDA:
+Obj_16_Main_Table:
 	.word loc_01_BA04
 	.word loc_01_BA97
 	.word loc_01_BAB3
