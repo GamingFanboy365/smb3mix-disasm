@@ -133,12 +133,44 @@ dat_20_A458:
 	.word loc_20_A8BF
 	.word loc_20_A920
 	.word loc_20_A981
-	.byte $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9
-	.byte $3E, $C6, $3E, $C6, $3E, $C6, $98, $C6, $98, $C6, $67, $C7, $67, $C7, $CC, $C7
-	.byte $CC, $C7, $68, $CD, $AC, $CD, $AC, $CD, $25, $CE, $25, $CE, $25, $CE, $25, $CE
-	.byte $25, $CE, $25, $CE, $25, $CE, $82, $AF, $46, $AF, $EE, $C6, $A1, $A9, $C8, $A9
-	.byte $C8, $A9, $C8, $A9, $C8, $A9, $C8, $CE, $E9, $A9, $EF, $A9, $10, $AA, $24, $AA
-	.byte $CD, $AA, $E9, $AA, $FD, $AA, $2B, $C8, $8E, $C9, $21, $CE
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C63E
+	.word loc_14_C63E
+	.word loc_14_C63E
+	.word loc_14_C698
+	.word loc_14_C698
+	.word loc_14_C767
+	.word loc_14_C767
+	.word loc_14_C7CC
+	.word loc_14_C7CC
+	.word loc_14_CD68
+	.word loc_14_CDAC
+	.word loc_14_CDAC
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_20_AF82
+	.word loc_20_AF46
+	.word loc_14_C6EE
+	.word loc_20_A9A1
+	.word loc_20_A9C8
+	.word loc_20_A9C8
+	.word loc_20_A9C8
+	.word loc_20_A9C8
+	.word loc_14_CEC8
+	.byte $E9, $A9, $EF, $A9, $10, $AA, $24, $AA, $CD, $AA, $E9, $AA, $FD, $AA, $2B, $C8
+	.byte $8E, $C9, $21, $CE
 LevelGen_B20_Fixed:
 	LDA Temp_0E
 	AND #$E0
@@ -159,10 +191,38 @@ dat_20_A4DF:
 	.word loc_20_AEAD
 	.word loc_20_AEC0
 	.word loc_20_ADD1
-	.byte $1D, $C6, $E0, $AD, $66, $C9, $62, $C9, $5E, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $7C, $C8, $08, $C9
+	.word loc_14_C61D
+	.word loc_20_ADE0
+	.word loc_14_C966
+	.word loc_14_C962
+	.word loc_14_C95E
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C87C
+	.word loc_14_C908
 	.byte $10, $DE, $14, $DE, $18, $DE, $1C, $DE
 loc_20_A53D:
 	LDA $0706
@@ -172,10 +232,10 @@ loc_20_A53D:
 sub_20_A546:
 	LDA #$AB
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	LDA #$AC
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEX
 	BPL sub_20_A546
 	RTS
@@ -198,7 +258,7 @@ sub_20_A573:
 loc_20_A57A:
 	LDA dat_20_A558,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	INX
 	CPX #$04
 	BEQ loc_20_A58B
@@ -237,7 +297,7 @@ sub_20_A5C6:
 loc_20_A5CD:
 	LDA dat_20_A5A1,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	INX
 	CPX #$06
 	BEQ loc_20_A5E2
@@ -278,7 +338,7 @@ sub_20_A62B:
 loc_20_A632:
 	LDA dat_20_A5F8,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	INX
 	CPX #$08
 	BEQ loc_20_A64B
@@ -347,10 +407,10 @@ loc_20_A69E:
 loc_20_A6A7:
 	LDA #$5B
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	LDA #$5D
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEX
 	BPL loc_20_A6A7
 	RTS
@@ -373,7 +433,7 @@ loc_20_A6D4:
 loc_20_A6DB:
 	LDA dat_20_A6B9,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	INX
 	CPX #$04
 	BEQ loc_20_A6EC
@@ -412,7 +472,7 @@ loc_20_A727:
 loc_20_A72E:
 	LDA dat_20_A702,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	INX
 	CPX #$06
 	BEQ loc_20_A743
@@ -453,7 +513,7 @@ loc_20_A78C:
 loc_20_A793:
 	LDA dat_20_A759,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	INX
 	CPX #$08
 	BEQ loc_20_A7AC
@@ -734,20 +794,39 @@ loc_20_A981:
 	LDY TileMem_Offset
 	LDA #$08
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEX
 loc_20_A992:
 	LDA #$33
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEX
 	BNE loc_20_A992
 	LDA #$07
 	STA (TileMem_Ptr),Y
 	RTS
-	.byte $AD, $06, $07, $29, $0F, $AA, $AC, $00, $07, $A9, $51, $91, $63, $4C, $B5, $A9
-	.byte $A9, $51, $91, $63, $98, $18, $69, $10, $A8, $A5, $64, $69, $00, $85, $64, $CA
-	.byte $10, $EE, $60
+loc_20_A9A1:
+	LDA $0706
+	AND #$0F
+	TAX
+	LDY TileMem_Offset
+	LDA #$51
+	STA (TileMem_Ptr),Y
+	JMP loc_20_A9B5
+loc_20_A9B1:
+	LDA #$51
+	STA (TileMem_Ptr),Y
+loc_20_A9B5:
+	TYA
+	CLC
+	ADC #$10
+	TAY
+	LDA TileMem_Ptr+1
+	ADC #$00
+	STA TileMem_Ptr+1
+	DEX
+	BPL loc_20_A9B1
+	RTS
 dat_20_A9C4:
 	.byte $93, $7E, $7D, $7F
 loc_20_A9C8:
@@ -910,10 +989,10 @@ loc_20_AB25:
 loc_20_AB2C:
 	LDA #$AB
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	LDA #$AC
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEC Temp_05
 	BPL loc_20_AB2C
 	LDA Temp_00
@@ -979,7 +1058,7 @@ loc_20_ABA2:
 loc_20_ABA9:
 	LDA dat_20_A558,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	INX
 	CPX #$04
 	BEQ loc_20_ABBA
@@ -1066,7 +1145,7 @@ loc_20_AC3D:
 loc_20_AC44:
 	LDA dat_20_A5A1,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	INX
 	CPX #$06
 	BEQ loc_20_AC59
@@ -1155,7 +1234,7 @@ loc_20_ACDD:
 loc_20_ACE4:
 	LDA dat_20_A5F8,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	INX
 	CPX #$08
 	BEQ loc_20_ACFD
@@ -1404,7 +1483,7 @@ loc_20_AE8E:
 loc_20_AE90:
 	LDA dat_20_AE50,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEX
 	BPL loc_20_AE90
 	RTS
@@ -1468,7 +1547,7 @@ loc_20_AEF5:
 loc_20_AEF8:
 	LDA dat_20_AEBD,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	INX
 	CPX #$03
 	BNE loc_20_AEF8
@@ -1510,26 +1589,45 @@ sub_20_AF2B:
 	STA TileMem_Ptr+1
 	STA Temp_01
 	RTS
-	.byte $A0, $00, $B1, $61, $85, $03, $A5, $61, $18, $69, $01, $85, $61, $A5, $62, $69
-	.byte $00, $85, $62, $A5, $63, $85, $00, $A5, $64, $85, $01, $AD, $06, $07, $29, $0F
-	.byte $85, $02, $AC, $00, $07
+loc_20_AF46:
+	LDY #$00
+	LDA (Level_LayoutPtr),Y
+	STA Temp_03
+	LDA Level_LayoutPtr
+	CLC
+	ADC #$01
+	STA Level_LayoutPtr
+	LDA Level_LayoutPtr+1
+	ADC #$00
+	STA Level_LayoutPtr+1
+	LDA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	STA Temp_01
+	LDA $0706
+	AND #$0F
+	STA Temp_02
+	LDY TileMem_Offset
 loc_20_AF6B:
 	LDA Temp_02
 	STA Temp_04
 loc_20_AF6F:
 	LDA #$54
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEC Temp_04
 	BPL loc_20_AF6F
 	JSR sub_20_AF2B
 	DEC Temp_03
 	BPL loc_20_AF6B
 	RTS
-	.byte $A2, $0B, $4C, $30, $CE, $00, $00, $00, $00, $09, $00, $20, $09, $0E, $14, $0A
-	.byte $54, $16, $0B, $13, $12, $0B, $04, $55, $02, $C4, $00, $75, $0E, $34, $12, $05
-	.byte $F4, $11, $0A, $07, $6F, $05, $51, $0D, $0E, $A1, $27, $08, $A0, $14, $02, $0D
-	.byte $16, $07, $0E, $15, $0C, $0F, $56, $15, $04, $36, $19, $70, $FF
+loc_20_AF82:
+	LDX #$0B
+	JMP loc_14_CE30
+	.byte $00, $00, $00, $00, $09, $00, $20, $09, $0E, $14, $0A, $54, $16, $0B, $13, $12
+	.byte $0B, $04, $55, $02, $C4, $00, $75, $0E, $34, $12, $05, $F4, $11, $0A, $07, $6F
+	.byte $05, $51, $0D, $0E, $A1, $27, $08, $A0, $14, $02, $0D, $16, $07, $0E, $15, $0C
+	.byte $0F, $56, $15, $04, $36, $19, $70, $FF
 Lvl_W5_03_Layout:
 	.word Area_20_B284_Layout
 	.word Objects_D21A

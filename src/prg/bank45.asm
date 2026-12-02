@@ -207,13 +207,16 @@ dat_45_A4FE:
 	.word loc_45_A6A7
 	.word loc_45_A6A7
 	.word loc_45_A6E2
-	.byte $DF, $CB, $0B, $A7, $07, $A7, $08, $C9, $10, $DE, $14, $DE, $18, $DE, $1C, $DE
-	.byte $4A, $A7, $50, $A7, $15, $CF, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9
-	.byte $C2, $C9, $C2, $C9, $C2, $C9, $3E, $C6, $3E, $C6, $3E, $C6, $98, $C6, $98, $C6
-	.byte $67, $C7, $67, $C7, $CC, $C7, $CC, $C7, $68, $CD, $AC, $CD, $AC, $CD, $25, $CE
-	.byte $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $B8, $A7
-	.byte $EE, $C6, $BE, $A7, $25, $CE, $D7, $A7, $02, $A8, $55, $C7, $2B, $C8, $18, $A8
-	.byte $8E, $C9, $21, $CE
+	.word loc_14_CBDF
+	.word loc_45_A70B
+	.word loc_45_A707
+	.word loc_14_C908
+	.byte $10, $DE, $14, $DE, $18, $DE, $1C, $DE, $4A, $A7, $50, $A7, $15, $CF, $C2, $C9
+	.byte $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $3E, $C6
+	.byte $3E, $C6, $3E, $C6, $98, $C6, $98, $C6, $67, $C7, $67, $C7, $CC, $C7, $CC, $C7
+	.byte $68, $CD, $AC, $CD, $AC, $CD, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE
+	.byte $25, $CE, $25, $CE, $25, $CE, $B8, $A7, $EE, $C6, $BE, $A7, $25, $CE, $D7, $A7
+	.byte $02, $A8, $55, $C7, $2B, $C8, $18, $A8, $8E, $C9, $21, $CE
 LevelGen_B45_Fixed:
 	LDA Temp_0E
 	AND #$E0
@@ -224,12 +227,13 @@ LevelGen_B45_Fixed:
 	JSR JumpTable_Dispatch
 dat_45_A577:
 	.word loc_45_A6DA
-	.byte $1D, $C6, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $66, $C9
-	.byte $62, $C9, $5E, $C9, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $0C, $C9
+	.word loc_14_C61D
+	.byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $66, $C9, $62, $C9
+	.byte $5E, $C9, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $0C, $C9, $0C, $C9
 	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
 	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $7C, $C8, $2E, $A8, $00, $00, $AC, $D8
+	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $7C, $C8
+	.byte $2E, $A8, $00, $00, $AC, $D8
 sub_45_A5D1:
 	LDA Temp_00
 	STA TileMem_Ptr
@@ -283,13 +287,13 @@ loc_45_A61A:
 	STA Temp_04
 	LDA dat_45_A5EC,X
 	JSR sub_45_A66E
-	JSR $DDE5
+	JSR sub_14_DDE5
 loc_45_A633:
 	LDA Temp_04
 	BEQ loc_45_A645
 	LDA dat_45_A5EF,X
 	JSR sub_45_A66E
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEC Temp_04
 	JMP loc_45_A633
 loc_45_A645:
@@ -377,7 +381,7 @@ loc_45_A6C6:
 	EOR #$01
 	TAX
 	JSR sub_45_A685
-	JSR $D2FA
+	JSR sub_14_D2FA
 	DEC Temp_02
 	BPL loc_45_A6C6
 	RTS
@@ -505,22 +509,63 @@ loc_45_A7AD:
 	DEC Temp_03
 	BPL loc_45_A763
 	RTS
-	.byte $A2, $00, $F0, $04, $AA, $AB, $A2, $01, $AD, $06, $07, $29, $0F, $85, $03, $AC
-	.byte $00, $07, $BD, $BC, $A7, $91, $63, $20, $E5, $DD, $C6, $03, $10, $F4, $60, $AD
-	.byte $06, $07, $29, $0F, $0A, $18, $69, $02, $85, $03, $4A, $85, $04, $AC, $00, $07
-	.byte $A9, $8A, $A6, $03, $E4, $04, $90, $08, $D0, $04, $A9, $89, $D0, $02, $A9, $88
-	.byte $91, $63, $20, $FA, $D2, $C6, $03, $10, $E7, $60, $AD, $06, $07, $29, $0F, $85
-	.byte $03, $AC, $00, $07, $A9, $7B, $91, $63, $20, $E5, $DD, $C6, $03, $10, $F5, $60
-	.byte $AD, $06, $07, $29, $0F, $85, $03, $AC, $00, $07, $A9, $7B, $91, $63, $20, $FA
-	.byte $D2, $C6, $03, $10, $F5, $60, $AD, $00, $07, $29, $40, $49, $40, $4A, $4A, $4A
-	.byte $4A, $85, $00, $AD, $00, $07, $29, $0F, $4A, $4A, $05, $00, $A8, $A2, $43, $AD
-	.byte $2A, $7C, $39, $E4, $83, $F0, $02, $A2, $80, $AC, $00, $07, $8A, $91, $63, $20
-	.byte $FA, $D2, $8A, $91, $63, $60, $00, $00, $00, $00, $69, $00, $20, $1B, $D3, $26
-	.byte $03, $83, $25, $00, $1F, $2B, $0A, $D1, $10, $06, $12, $04, $0C, $04, $13, $04
-	.byte $18, $00, $11, $19, $12, $0B, $11, $01, $11, $13, $26, $11, $1A, $36, $17, $14
-	.byte $00, $17, $0D, $00, $0E, $0C, $43, $18, $11, $43, $0C, $11, $51, $02, $09, $05
-	.byte $61, $02, $07, $0E, $72, $03, $12, $0E, $F2, $72, $00, $21, $01, $44, $01, $E2
-	.byte $61, $07, $12, $71, $04, $32, $FF
+	.byte $A2, $00, $F0, $04
+dat_45_A7BC:
+	.byte $AA, $AB, $A2, $01, $AD, $06, $07, $29, $0F, $85, $03, $AC, $00, $07
+loc_45_A7CA:
+	LDA dat_45_A7BC,X
+	STA (TileMem_Ptr),Y
+	JSR sub_14_DDE5
+	DEC Temp_03
+	BPL loc_45_A7CA
+	RTS
+	.byte $AD, $06, $07, $29, $0F, $0A, $18, $69, $02, $85, $03, $4A, $85, $04, $AC, $00
+	.byte $07
+loc_45_A7E8:
+	LDA #$8A
+	LDX Temp_03
+	CPX Temp_04
+	BCC loc_45_A7F8
+	BNE loc_45_A7F6
+	LDA #$89
+	BNE loc_45_A7F8
+loc_45_A7F6:
+	LDA #$88
+loc_45_A7F8:
+	STA (TileMem_Ptr),Y
+	JSR sub_14_D2FA
+	DEC Temp_03
+	BPL loc_45_A7E8
+	RTS
+	.byte $AD, $06, $07, $29, $0F, $85, $03, $AC, $00, $07
+loc_45_A80C:
+	LDA #$7B
+	STA (TileMem_Ptr),Y
+	JSR sub_14_DDE5
+	DEC Temp_03
+	BPL loc_45_A80C
+	RTS
+	.byte $AD, $06, $07, $29, $0F, $85, $03, $AC, $00, $07
+loc_45_A822:
+	LDA #$7B
+	STA (TileMem_Ptr),Y
+	JSR sub_14_D2FA
+	DEC Temp_03
+	BPL loc_45_A822
+	RTS
+	.byte $AD, $00, $07, $29, $40, $49, $40, $4A, $4A, $4A, $4A, $85, $00, $AD, $00, $07
+	.byte $29, $0F, $4A, $4A, $05, $00, $A8, $A2, $43, $AD, $2A, $7C, $39, $E4, $83, $F0
+	.byte $02, $A2, $80, $AC, $00, $07, $8A, $91, $63
+	JSR sub_14_D2FA
+	TXA
+	STA (TileMem_Ptr),Y
+	RTS
+	.byte $00, $00, $00, $00, $69, $00, $20, $1B, $D3, $26, $03, $83, $25, $00, $1F, $2B
+	.byte $0A, $D1, $10, $06, $12, $04, $0C, $04, $13, $04, $18, $00, $11, $19, $12, $0B
+	.byte $11, $01, $11, $13, $26, $11, $1A, $36, $17, $14, $00, $17, $0D, $00, $0E, $0C
+	.byte $43, $18, $11, $43, $0C, $11, $51, $02, $09, $05, $61, $02, $07, $0E, $72, $03
+	.byte $12, $0E, $F2, $72, $00, $21, $01, $44, $01, $E2, $61, $07, $12, $71, $04, $32
+	.byte $FF
 Lvl_W8_04_Layout:
 	.word Area_45_A943_Layout
 	.word Objects_DD51

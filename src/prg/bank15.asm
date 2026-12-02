@@ -101,13 +101,21 @@ LevelGen_B15_Variable:
 	TXA
 	JSR JumpTable_Dispatch
 dat_15_A43C:
-	.byte $87, $CF, $87, $CF, $87, $CF, $87, $CF, $9A, $D0, $9A, $D0, $9A, $D0, $9A, $D0
-	.byte $8B, $D1, $9F, $D1, $C8, $CE, $0E, $D2, $0E, $D2, $AB, $D2, $AF, $D1, $C2, $C9
-	.byte $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $3E, $C6
-	.byte $3E, $C6, $3E, $C6, $98, $C6, $98, $C6, $67, $C7, $67, $C7, $CC, $C7, $CC, $C7
-	.byte $68, $CD, $AC, $CD, $AC, $CD, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE
-	.byte $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $2A, $A5, $EE, $C6, $C2, $CE
-	.byte $05, $A5, $26, $A5, $8E, $C9, $21, $CE
+	.word loc_14_CF87
+	.word loc_14_CF87
+	.word loc_14_CF87
+	.word loc_14_CF87
+	.word loc_14_D09A
+	.word loc_14_D09A
+	.word loc_14_D09A
+	.word loc_14_D09A
+	.word loc_14_D18B
+	.byte $9F, $D1, $C8, $CE, $0E, $D2, $0E, $D2, $AB, $D2, $AF, $D1, $C2, $C9, $C2, $C9
+	.byte $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $3E, $C6, $3E, $C6
+	.byte $3E, $C6, $98, $C6, $98, $C6, $67, $C7, $67, $C7, $CC, $C7, $CC, $C7, $68, $CD
+	.byte $AC, $CD, $AC, $CD, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE
+	.byte $25, $CE, $25, $CE, $25, $CE, $25, $CE, $2A, $A5, $EE, $C6, $C2, $CE, $05, $A5
+	.byte $26, $A5, $8E, $C9, $21, $CE
 LevelGen_B15_Fixed:
 	LDA Temp_0E
 	AND #$E0
@@ -117,12 +125,22 @@ LevelGen_B15_Fixed:
 	TAX
 	JSR JumpTable_Dispatch
 dat_15_A4B1:
-	.byte $57, $CA, $5E, $CA, $65, $CA, $18, $D1, $1D, $C6, $06, $C6, $5D, $D1, $0D, $CF
-	.byte $66, $C9, $62, $C9, $5E, $C9, $08, $C9, $10, $DE, $14, $DE, $18, $DE, $1C, $DE
+	.word loc_14_CA57
+	.word loc_14_CA5E
+	.word loc_14_CA65
+	.word loc_14_D118
+	.word loc_14_C61D
+	.word loc_14_C606
+	.word loc_14_D15D
+	.word loc_14_CF0D
+	.word loc_14_C966
+	.word loc_14_C962
+	.word loc_14_C95E
+	.word loc_14_C908
+	.byte $10, $DE, $14, $DE, $18, $DE, $1C, $DE, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
 	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
 	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $7C, $C8
+	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $7C, $C8
 loc_15_A505:
 	LDA $0706
 	AND #$0F

@@ -111,17 +111,89 @@ LevelGen_B16_Variable:
 	TXA
 	JSR JumpTable_Dispatch
 dat_16_A448:
-	.byte $2D, $D3, $86, $D3, $06, $D4, $77, $D4, $2D, $D3, $86, $D3, $06, $D4, $77, $D4
-	.byte $2D, $D3, $86, $D3, $06, $D4, $77, $D4, $C7, $D6, $C7, $D6, $C7, $D6, $C2, $C9
-	.byte $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $C2, $C9, $3E, $C6
-	.byte $3E, $C6, $3E, $C6, $98, $C6, $98, $C6, $67, $C7, $67, $C7, $CC, $C7, $CC, $C7
-	.byte $68, $CD, $AC, $CD, $AC, $CD, $25, $CE, $25, $CE, $25, $CE, $25, $CE, $25, $CE
-	.byte $25, $CE, $25, $CE, $8F, $A5, $89, $DF, $EE, $C6, $D0, $D4, $3F, $D5, $D3, $D5
-	.byte $5E, $D6, $D0, $D4, $3F, $D5, $D3, $D5, $5E, $D6, $D0, $D4, $3F, $D5, $D3, $D5
-	.byte $5E, $D6, $F0, $D6, $F0, $D6, $F0, $D6, $22, $D8, $22, $D8, $22, $D8, $16, $D7
-	.byte $16, $D7, $16, $D7, $16, $D7, $16, $D7, $16, $D7, $95, $D7, $95, $D7, $95, $D7
-	.byte $DE, $D8, $55, $C7, $1C, $C6, $01, $D9, $B5, $DE, $1C, $C6, $E3, $CB, $1A, $D8
-	.byte $B1, $DE, $8E, $C9, $21, $CE
+	.word loc_14_D32D
+	.word loc_14_D386
+	.word loc_14_D406
+	.word loc_14_D477
+	.word loc_14_D32D
+	.word loc_14_D386
+	.word loc_14_D406
+	.word loc_14_D477
+	.word loc_14_D32D
+	.word loc_14_D386
+	.word loc_14_D406
+	.word loc_14_D477
+	.word loc_14_D6C7
+	.word loc_14_D6C7
+	.word loc_14_D6C7
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C9C2
+	.word loc_14_C63E
+	.word loc_14_C63E
+	.word loc_14_C63E
+	.word loc_14_C698
+	.word loc_14_C698
+	.word loc_14_C767
+	.word loc_14_C767
+	.word loc_14_C7CC
+	.word loc_14_C7CC
+	.word loc_14_CD68
+	.word loc_14_CDAC
+	.word loc_14_CDAC
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_14_CE25
+	.word loc_16_A58F
+	.word loc_14_DF89
+	.word loc_14_C6EE
+	.word loc_14_D4D0
+	.word loc_14_D53F
+	.word loc_14_D5D3
+	.word loc_14_D65E
+	.word loc_14_D4D0
+	.word loc_14_D53F
+	.word loc_14_D5D3
+	.word loc_14_D65E
+	.word loc_14_D4D0
+	.word loc_14_D53F
+	.word loc_14_D5D3
+	.word loc_14_D65E
+	.word loc_14_D6F0
+	.word loc_14_D6F0
+	.word loc_14_D6F0
+	.word loc_14_D822
+	.word loc_14_D822
+	.word loc_14_D822
+	.word loc_14_D716
+	.word loc_14_D716
+	.word loc_14_D716
+	.word loc_14_D716
+	.word loc_14_D716
+	.word loc_14_D716
+	.word loc_14_D795
+	.word loc_14_D795
+	.word loc_14_D795
+	.word loc_14_D8DE
+	.word loc_14_C755
+	.word loc_14_C61C
+	.word loc_14_D901
+	.word loc_14_DEB5
+	.word loc_14_C61C
+	.word loc_14_CBE3
+	.word loc_14_D81A
+	.word loc_14_DEB1
+	.word loc_14_C98E
+	.word loc_14_CE21
 LevelGen_B16_Fixed:
 	LDA Temp_0E
 	AND #$E0
@@ -131,16 +203,77 @@ LevelGen_B16_Fixed:
 	TAX
 	JSR JumpTable_Dispatch
 dat_16_A4FB:
-	.byte $12, $D3, $12, $D3, $12, $D3, $12, $D3, $12, $D3, $12, $D3, $12, $D3, $12, $D3
-	.byte $12, $D3, $12, $D3, $12, $D3, $12, $D3, $66, $C9, $62, $C9, $5E, $C9, $1D, $C6
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $7C, $C8, $57, $CA, $5E, $CA, $65, $CA, $AC, $D8, $AC, $D8, $AC, $D8
-	.byte $52, $DB, $52, $DB, $52, $DB, $52, $DB, $52, $DB, $52, $DB, $52, $DB, $52, $DB
-	.byte $52, $DB, $52, $DB, $52, $DB, $52, $DB, $52, $DB, $52, $DB, $52, $DB, $52, $DB
-	.byte $29, $D9, $29, $D9, $29, $D9, $10, $DE, $14, $DE, $18, $DE, $1C, $DE, $08, $C9
-	.byte $B2, $DF, $A8, $D8, $A2, $0A, $4C, $30, $CE
+	.word loc_14_D312
+	.word loc_14_D312
+	.word loc_14_D312
+	.word loc_14_D312
+	.word loc_14_D312
+	.word loc_14_D312
+	.word loc_14_D312
+	.word loc_14_D312
+	.word loc_14_D312
+	.word loc_14_D312
+	.word loc_14_D312
+	.word loc_14_D312
+	.word loc_14_C966
+	.word loc_14_C962
+	.word loc_14_C95E
+	.word loc_14_C61D
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C90C
+	.word loc_14_C87C
+	.word loc_14_CA57
+	.word loc_14_CA5E
+	.word loc_14_CA65
+	.word loc_14_D8AC
+	.word loc_14_D8AC
+	.word loc_14_D8AC
+	.word loc_14_DB52
+	.word loc_14_DB52
+	.word loc_14_DB52
+	.word loc_14_DB52
+	.word loc_14_DB52
+	.word loc_14_DB52
+	.word loc_14_DB52
+	.word loc_14_DB52
+	.word loc_14_DB52
+	.word loc_14_DB52
+	.word loc_14_DB52
+	.word loc_14_DB52
+	.word loc_14_DB52
+	.word loc_14_DB52
+	.word loc_14_DB52
+	.word loc_14_DB52
+	.word loc_14_D929
+	.word loc_14_D929
+	.word loc_14_D929
+	.byte $10, $DE, $14, $DE, $18, $DE, $1C, $DE, $08, $C9, $B2, $DF, $A8, $D8
+loc_16_A58F:
+	LDX #$0A
+	JMP loc_14_CE30
 Lvl_W8_00_Layout:
 	.word Area_15_B1B4_Layout
 	.word Objects_C531

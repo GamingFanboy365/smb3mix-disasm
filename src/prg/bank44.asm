@@ -120,12 +120,15 @@ LevelGen_B44_Fixed:
 	TAX
 	JSR JumpTable_Dispatch
 dat_44_A4C7:
-	.byte $1D, $C6, $5F, $A8, $89, $A8, $D8, $A8, $00, $00, $00, $00, $00, $00, $00, $00
-	.byte $66, $C9, $62, $C9, $5E, $C9, $73, $A9, $73, $A9, $73, $A9, $73, $A9, $00, $00
+	.word loc_14_C61D
+	.word loc_44_A85F
+	.word loc_44_A889
+	.word loc_44_A8D8
+	.byte $00, $00, $00, $00, $00, $00, $00, $00, $66, $C9, $62, $C9, $5E, $C9, $73, $A9
+	.byte $73, $A9, $73, $A9, $73, $A9, $00, $00, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
 	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
 	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9
-	.byte $0C, $C9, $7C, $C8
+	.byte $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $0C, $C9, $7C, $C8
 sub_44_A51B:
 	LDA Temp_00
 	STA TileMem_Ptr
@@ -415,23 +418,30 @@ dat_44_A722:
 loc_44_A79A:
 	LDA dat_44_A71F,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	LDA dat_44_A720,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	LDA dat_44_A721,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEC Temp_02
 	BPL loc_44_A79A
 	LDA dat_44_A722,X
 	STA (TileMem_Ptr),Y
 	RTS
-	.byte $85, $05, $B1, $63, $C9, $80, $D0, $04, $A5, $05, $91, $63, $4C, $E5, $DD, $53
-	.byte $93, $C3, $A5, $63, $85, $00, $A5, $64, $85, $01, $A0, $00, $B1, $61, $85, $02
-	.byte $A5, $61, $18, $69, $01, $85, $61, $A5, $62, $69, $00, $85, $62, $AD, $06, $07
-	.byte $29, $0F, $AA, $BD, $CB, $A7, $85, $03, $AC, $00, $07, $A5, $03, $91, $63, $20
-	.byte $FA, $D2, $C6, $02, $10, $F5, $60
+	.byte $85, $05, $B1, $63, $C9, $80, $D0, $04, $A5, $05, $91, $63
+	JMP sub_14_DDE5
+	.byte $53, $93, $C3, $A5, $63, $85, $00, $A5, $64, $85, $01, $A0, $00, $B1, $61, $85
+	.byte $02, $A5, $61, $18, $69, $01, $85, $61, $A5, $62, $69, $00, $85, $62, $AD, $06
+	.byte $07, $29, $0F, $AA, $BD, $CB, $A7, $85, $03, $AC, $00, $07
+loc_44_A7F7:
+	LDA Temp_03
+	STA (TileMem_Ptr),Y
+	JSR sub_14_D2FA
+	DEC Temp_02
+	BPL loc_44_A7F7
+	RTS
 loc_44_A803:
 	LDA $0706
 	SEC
@@ -474,8 +484,16 @@ loc_44_A837:
 	RTS
 dat_44_A84A:
 	.byte $CD, $CD, $CD, $CD, $CD, $CD, $CD, $CD, $1F, $CA, $CB, $CC, $1F, $CD, $CD, $CD
-	.byte $CD, $CD, $CD, $CD, $CD, $A5, $63, $85, $00, $A5, $64, $85, $01, $A2, $00, $AC
-	.byte $00, $07, $A9, $02, $85, $03
+	.byte $CD, $CD, $CD, $CD, $CD
+loc_44_A85F:
+	LDA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	STA Temp_01
+	LDX #$00
+	LDY TileMem_Offset
+	LDA #$02
+	STA Temp_03
 loc_44_A870:
 	LDA #$06
 	STA Temp_02
@@ -483,15 +501,27 @@ loc_44_A874:
 	LDA dat_44_A84A,X
 	STA (TileMem_Ptr),Y
 	INX
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEC Temp_02
 	BPL loc_44_A874
 	JSR sub_44_A51B
 	DEC Temp_03
 	BPL loc_44_A870
 	RTS
-	.byte $A2, $88, $AC, $00, $07, $A5, $0E, $29, $10, $D0, $04, $C0, $C0, $90, $08, $98
-	.byte $38, $E9, $C0, $A8, $4C, $AB, $A8
+loc_44_A889:
+	LDX #$88
+	LDY TileMem_Offset
+	LDA Temp_0E
+	AND #$10
+	BNE loc_44_A898
+	CPY #$C0
+	BCC loc_44_A8A0
+loc_44_A898:
+	TYA
+	SEC
+	SBC #$C0
+	TAY
+	JMP loc_44_A8AB
 loc_44_A8A0:
 	TXA
 	EOR #$01
@@ -526,9 +556,18 @@ loc_44_A8C7:
 	CPY #$F0
 	BNE loc_44_A8C7
 	RTS
-dat_44_A8D8:
-	.byte $CD, $CD, $CD, $CD, $1E, $CD, $CD, $CD, $CD, $A5, $63, $85, $00, $A5, $64, $85
-	.byte $01, $A2, $00, $AC, $00, $07, $A9, $02, $85, $03
+loc_44_A8D8:
+	CMP dat_14_CDCD
+	CMP dat_14_CD1E
+	CMP dat_14_CDCD
+	LDA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	STA Temp_01
+	LDX #$00
+	LDY TileMem_Offset
+	LDA #$02
+	STA Temp_03
 loc_44_A8F2:
 	LDA #$02
 	STA Temp_04
@@ -544,13 +583,13 @@ loc_44_A8FB:
 	LDA #$02
 	STA Temp_02
 loc_44_A904:
-	LDA dat_44_A8D8,X
+	LDA loc_44_A8D8,X
 	STA (TileMem_Ptr),Y
 	INX
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEC Temp_02
 	BPL loc_44_A904
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEC Temp_04
 	BPL loc_44_A8FB
 	JSR sub_44_A51B
@@ -567,19 +606,27 @@ loc_44_A93E:
 	DEC Temp_03
 	BPL loc_44_A93E
 	RTS
+dat_44_A94B:
 	.byte $B8, $B9, $AD, $06, $07, $4A, $4A, $4A, $4A, $4A, $29, $01, $AA, $AD, $06, $07
-	.byte $29, $0F, $85, $03, $AC, $00, $07, $BD, $4B, $A9, $91, $63, $20, $E5, $DD, $C6
-	.byte $03, $10, $F4, $60, $7A, $7B, $7D, $7E, $8A, $38, $E9, $0B, $AA, $AC, $00, $07
-	.byte $BD, $6F, $A9, $91, $63, $60, $00, $00, $00, $00, $05, $00, $20, $07, $00, $3A
-	.byte $00, $4F, $0E, $02, $19, $00, $14, $05, $23, $04, $0E, $03, $23, $06, $11, $04
-	.byte $D2, $17, $06, $E1, $18, $08, $00, $3A, $10, $4F, $16, $14, $11, $00, $16, $15
-	.byte $21, $04, $17, $16, $E1, $18, $18, $00, $14, $16, $F1, $0B, $05, $F2, $4B, $04
-	.byte $E2, $54, $15, $E1, $77, $1C, $11, $75, $20, $13, $76, $10, $21, $76, $23, $30
-	.byte $03, $3A, $20, $4F, $77, $21, $30, $03, $75, $25, $30, $01, $75, $2C, $31, $01
-	.byte $76, $30, $32, $01, $74, $28, $30, $01, $6D, $21, $31, $01, $6E, $21, $30, $01
-	.byte $6F, $21, $31, $01, $70, $21, $30, $01, $6E, $27, $40, $02, $71, $24, $30, $01
-	.byte $33, $1C, $F1, $57, $1A, $06, $57, $19, $06, $57, $18, $06, $57, $17, $06, $57
-	.byte $16, $06, $57, $15, $06, $57, $14, $06, $37, $05, $41, $FF
+	.byte $29, $0F, $85, $03, $AC, $00, $07
+loc_44_A962:
+	LDA dat_44_A94B,X
+	STA (TileMem_Ptr),Y
+	JSR sub_14_DDE5
+	DEC Temp_03
+	BPL loc_44_A962
+	RTS
+	.byte $7A, $7B, $7D, $7E, $8A, $38, $E9, $0B, $AA, $AC, $00, $07, $BD, $6F, $A9, $91
+	.byte $63, $60, $00, $00, $00, $00, $05, $00, $20, $07, $00, $3A, $00, $4F, $0E, $02
+	.byte $19, $00, $14, $05, $23, $04, $0E, $03, $23, $06, $11, $04, $D2, $17, $06, $E1
+	.byte $18, $08, $00, $3A, $10, $4F, $16, $14, $11, $00, $16, $15, $21, $04, $17, $16
+	.byte $E1, $18, $18, $00, $14, $16, $F1, $0B, $05, $F2, $4B, $04, $E2, $54, $15, $E1
+	.byte $77, $1C, $11, $75, $20, $13, $76, $10, $21, $76, $23, $30, $03, $3A, $20, $4F
+	.byte $77, $21, $30, $03, $75, $25, $30, $01, $75, $2C, $31, $01, $76, $30, $32, $01
+	.byte $74, $28, $30, $01, $6D, $21, $31, $01, $6E, $21, $30, $01, $6F, $21, $31, $01
+	.byte $70, $21, $30, $01, $6E, $27, $40, $02, $71, $24, $30, $01, $33, $1C, $F1, $57
+	.byte $1A, $06, $57, $19, $06, $57, $18, $06, $57, $17, $06, $57, $16, $06, $57, $15
+	.byte $06, $57, $14, $06, $37, $05, $41, $FF
 Lvl_W6_00_Layout:
 	.word Area_44_ABD7_Layout
 	.word Objects_D46B

@@ -168,20 +168,20 @@ loc_19_A536:
 loc_19_A556:
 	LDA dat_19_A51A,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	LDA dat_19_A521,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEC Temp_03
 	BPL loc_19_A556
 	JSR sub_19_AA06
 loc_19_A56D:
 	LDA dat_19_A528,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	LDA dat_19_A52F,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEC Temp_02
 	BPL loc_19_A56D
 	RTS
@@ -204,10 +204,10 @@ loc_19_A58B:
 loc_19_A59F:
 	LDA dat_19_A582,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	LDA dat_19_A585,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	LDA dat_19_A588,X
 	STA (TileMem_Ptr),Y
 	JSR sub_19_AA06
@@ -261,7 +261,7 @@ loc_19_A5DD:
 	LDA Temp_01
 	STA TileMem_Ptr+1
 	LDY TileMem_Offset
-	JSR $DDE5
+	JSR sub_14_DDE5
 	STY TileMem_Offset
 	LDA TileMem_Ptr
 	STA Temp_00
@@ -281,7 +281,7 @@ loc_19_A633:
 loc_19_A63A:
 	LDA dat_19_A620,X
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEC Temp_03
 	BPL loc_19_A63A
 	JSR sub_19_AA06
@@ -343,7 +343,7 @@ loc_19_A6F9:
 loc_19_A6FC:
 	STA (TileMem_Ptr),Y
 loc_19_A6FE:
-	JSR $DDE5
+	JSR sub_14_DDE5
 	INX
 	JMP loc_19_A6B5
 loc_19_A705:
@@ -443,7 +443,7 @@ loc_19_A7C1:
 	LDA dat_19_A792,X
 loc_19_A7C4:
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEC Temp_03
 	BNE loc_19_A7C1
 	LDA dat_19_A796,X
@@ -470,7 +470,7 @@ loc_19_A801:
 	LDA dat_19_A7E0,X
 loc_19_A804:
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEC Temp_04
 	BNE loc_19_A801
 	LDA dat_19_A7E4,X
@@ -490,9 +490,28 @@ loc_19_A804:
 loc_19_A82C:
 	RTS
 	.byte $AD, $06, $07, $29, $0F, $85, $02, $AC, $00, $07, $A2, $E2, $B1, $63, $C9, $CC
-	.byte $F0, $0F, $A2, $E5, $4C, $4E, $A8, $A2, $E3, $B1, $63, $C9, $CC, $F0, $02, $A2
-	.byte $E6, $8A, $91, $63, $20, $E5, $DD, $C6, $02, $D0, $EC, $A2, $E4, $B1, $63, $C9
-	.byte $CC, $F0, $02, $A2, $E7, $8A, $91, $63, $60
+	.byte $F0, $0F, $A2, $E5, $4C, $4E, $A8
+loc_19_A844:
+	LDX #$E3
+	LDA (TileMem_Ptr),Y
+	CMP #$CC
+	BEQ loc_19_A84E
+	LDX #$E6
+loc_19_A84E:
+	TXA
+	STA (TileMem_Ptr),Y
+	JSR sub_14_DDE5
+	DEC Temp_02
+	BNE loc_19_A844
+	LDX #$E4
+	LDA (TileMem_Ptr),Y
+	CMP #$CC
+	BEQ loc_19_A862
+	LDX #$E7
+loc_19_A862:
+	TXA
+	STA (TileMem_Ptr),Y
+	RTS
 dat_19_A866:
 	.byte $0A, $36
 dat_19_A868:
@@ -522,7 +541,7 @@ loc_19_A892:
 loc_19_A895:
 	LDX Temp_03
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEC Temp_04
 	BPL loc_19_A878
 	JSR sub_19_AA06
@@ -559,7 +578,7 @@ loc_19_A8DB:
 loc_19_A8DE:
 	LDX Temp_03
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEC Temp_04
 	BPL loc_19_A8C1
 	JSR sub_19_AA06
@@ -568,12 +587,60 @@ loc_19_A8DE:
 	BNE loc_19_A8BA
 	RTS
 	.byte $A5, $63, $85, $00, $A5, $64, $85, $01, $AC, $00, $07, $A9, $89, $91, $63, $A2
-	.byte $00, $86, $02, $4C, $21, $A9, $B1, $63, $C9, $80, $D0, $53, $A9, $8A, $4C, $15
-	.byte $A9, $A9, $8B, $91, $63, $20, $E5, $DD, $CA, $D0, $F6, $A9, $8C, $91, $63, $A5
-	.byte $00, $85, $63, $A5, $01, $85, $64, $AD, $00, $07, $18, $69, $10, $8D, $00, $07
-	.byte $A8, $88, $98, $29, $0F, $C9, $0F, $D0, $18, $A5, $63, $38, $E9, $B0, $85, $63
-	.byte $85, $00, $A5, $64, $E9, $01, $85, $64, $85, $01, $C8, $98, $29, $F0, $09, $0F
-	.byte $A8, $8C, $00, $07, $A5, $02, $18, $69, $02, $85, $02, $AA, $4C, $08, $A9, $60
+	.byte $00, $86, $02, $4C, $21, $A9
+loc_19_A908:
+	LDA (TileMem_Ptr),Y
+	CMP #$80
+	BNE loc_19_A961
+	LDA #$8A
+	JMP loc_19_A915
+loc_19_A913:
+	LDA #$8B
+loc_19_A915:
+	STA (TileMem_Ptr),Y
+	JSR sub_14_DDE5
+	DEX
+	BNE loc_19_A913
+	LDA #$8C
+	STA (TileMem_Ptr),Y
+	LDA Temp_00
+	STA TileMem_Ptr
+	LDA Temp_01
+	STA TileMem_Ptr+1
+	LDA TileMem_Offset
+	CLC
+	ADC #$10
+	STA TileMem_Offset
+	TAY
+	DEY
+	TYA
+	AND #$0F
+	CMP #$0F
+	BNE loc_19_A953
+	LDA TileMem_Ptr
+	SEC
+	SBC #$B0
+	STA TileMem_Ptr
+	STA Temp_00
+	LDA TileMem_Ptr+1
+	SBC #$01
+	STA TileMem_Ptr+1
+	STA Temp_01
+	INY
+	TYA
+	AND #$F0
+	ORA #$0F
+	TAY
+loc_19_A953:
+	STY TileMem_Offset
+	LDA Temp_02
+	CLC
+	ADC #$02
+	STA Temp_02
+	TAX
+	JMP loc_19_A908
+loc_19_A961:
+	RTS
 dat_19_A962:
 	.byte $C5, $C5, $C5, $C9, $CF, $FF, $C9, $CF, $D0, $CC, $CD, $FF, $CE, $CC, $CC, $C6
 	.byte $C5, $FF, $C5, $C7, $CD, $C5, $C5, $FF, $C9, $CF, $C9, $CF, $C5, $FF, $CE, $CC
@@ -585,7 +652,7 @@ loc_19_A9AB:
 	CMP #$FF
 	BEQ loc_19_A9BB
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	INX
 	JMP loc_19_A9AB
 loc_19_A9BB:
@@ -602,7 +669,7 @@ loc_19_A9CD:
 loc_19_A9D4:
 	LDA #$C5
 	STA (TileMem_Ptr),Y
-	JSR $DDE5
+	JSR sub_14_DDE5
 	DEC Temp_03
 	LDA Temp_03
 	CMP #$FF
