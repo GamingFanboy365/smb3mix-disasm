@@ -1350,6 +1350,22 @@ def apply_music(t, cfg, prg):
         if 31 <= bk3 <= 39:
             s2.setdefault(seg, bk3)
     sets.append((0xA09E, s2, 'MusicSegB'))
+    # Set 3 (by the high nibble of Music_Request): $A91F first, $A92E last,
+    # $A93D loop, $A94C bank; segments through $A5F9.
+    f3 = [rd(0xA91F + i) for i in range(15)]
+    l3 = [rd(0xA92E + i) for i in range(15)]
+    b3 = [rd(0xA94C + i) for i in range(15)]
+    s3 = {}
+    for song in range(15):
+        if 31 <= b3[song] <= 39 and f3[song] <= l3[song]:
+            for seg in range(f3[song] + 1, l3[song] + 2):
+                s3.setdefault(seg, b3[song])
+    if s3:
+        sets.append((0xA5F9, s3, 'MusicSegC'))
+    for a, nm in ((0xA91F, 'MusicC_FirstSegment'), (0xA92E, 'MusicC_LastSegment'),
+                  (0xA93D, 'MusicC_LoopSegment'), (0xA94C, 'MusicC_SongBank')):
+        cfg.names.setdefault((28, a), nm)
+        cfg.data.append((28, a, a + 14, 'byte'))
     for a, n, nm in ((0xA34C, 15, 'MusicB_FirstSegment'), (0xA35B, 15, 'MusicB_LastSegment'),
                      (0xA36A, 15, 'MusicB_LoopSegment'), (0xA379, 8, 'MusicC_SegmentBank'),
                      (0xA381, 15, 'MusicB_SongBank')):

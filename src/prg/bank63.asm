@@ -173,15 +173,15 @@ loc_63_E361:
 	LSR A
 	LSR A
 	TAY
-	LDA dat_28_A94C,Y
+	LDA MusicC_SongBank,Y
 	JSR sub_28_AFDB
-	LDA dat_28_A91F,Y
+	LDA MusicC_FirstSegment,Y
 	STA Music_SegFirst
-	LDA dat_28_A92E,Y
+	LDA MusicC_LastSegment,Y
 	CLC
 	ADC #$02
 	STA Music_SegEnd
-	LDA dat_28_A93D,Y
+	LDA MusicC_LoopSegment,Y
 	STA Music_SegLoop
 	LDA Music_SegFirst
 loc_63_E385:
@@ -200,9 +200,9 @@ loc_63_E39E:
 	TYA
 	ASL A
 	TAY
-	LDA dat_28_A5F9,Y
+	LDA MusicSegCmentPtrs,Y
 	STA Temp_00
-	LDA dat_28_A5FA,Y
+	LDA MusicSegCmentPtrs+1,Y
 	STA Temp_01
 loc_63_E3AB:
 	LDA #$00

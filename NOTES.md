@@ -92,11 +92,8 @@ differs because the game itself reads its code bytes as tile data: bank 62's
 $9B49 looks up a tile-memory row pointer at $8000,Y, and for a map position
 off the map's edge the index runs past that table and the pointer lands in
 bank 63 around $F000 - so those bytes must stay put (a port must keep them,
-or handle that edge). Banks 26 and 28 still differ (from frames 1625 and 75):
-a raw reference into each remains. For bank 28, the title music's segment
-number already differs at frame 13 (54 vs 55), so a lookup in the song or
-segment tables still reads one byte off after the shift - trace the song-start
-code in bank 63 ($E2C6 on) against the tables to find it.
+or handle that edge). Bank 28 plays the same too since its third song set was found. Bank 26
+still differs (from frame 1625): a raw reference into it remains.
 
 ## Found bugs and quirks in Mix
 
@@ -148,7 +145,8 @@ songs as runs of segments. Song set 1: `Music_FirstSegment`,
 at $C000 for the song's data, banks 31-37), segments through
 `Music_SegmentPtrs` ($A95A). Song set 2 (`MusicB_*`, $A34C-$A38F; banks 36
 and 39) and set 3 (`MusicC_SegmentBank`, one segment each) go through
-`MusicSegB_mentPtrs` ($A09E). A segment header is 7 bytes in bank 28: the
+`MusicSegB_mentPtrs` ($A09E). Song set 3 (`MusicC_*`, $A91F-$A95A, by the
+high nibble of Music_Request) goes through `MusicSegCmentPtrs` ($A5F9). A segment header is 7 bytes in bank 28: the
 note-length table offset, a pointer to the segment's data (in the song's
 bank), and the offsets of the triangle, square 1, noise and DMC streams from
 it (square 2's starts at the pointer). The tracer names every header
