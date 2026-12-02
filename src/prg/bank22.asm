@@ -1248,7 +1248,7 @@ sub_22_D0E4:
 	JSR JumpTable_Dispatch
 dat_22_D0EA:
 	.word loc_22_D0EE
-	.byte $09, $D1
+	.word loc_22_D109
 loc_22_D0EE:
 	LDA $040A
 	JSR JumpTable_Dispatch
@@ -1265,7 +1265,8 @@ loc_22_D100:
 	LDA #$00
 	STA $0419
 	RTS
-	.byte $AD, $0B, $04
+loc_22_D109:
+	LDA $040B
 	JSR JumpTable_Dispatch
 dat_22_D10F:
 	.word loc_22_D119

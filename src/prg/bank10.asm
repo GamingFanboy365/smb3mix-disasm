@@ -317,10 +317,10 @@ loc_10_C59A:
 	JSR sub_10_C5BF
 sub_10_C59D:
 	LDA $0711
-	BNE loc_10_C5A7
+	BNE sub_10_C5A7
 	LDA #$80
 	STA $0711
-loc_10_C5A7:
+sub_10_C5A7:
 	DEC $0711
 	BNE loc_10_C5AF
 	INC Map_State
@@ -543,8 +543,18 @@ loc_10_C74E:
 	JMP loc_10_CF63
 loc_10_C761:
 	RTS
-	.byte $AD, $11, $07, $D0, $05, $A9, $10, $8D, $11, $07, $20, $A7, $C5, $AD, $11, $07
-	.byte $D0, $05, $A9, $00, $8D, $00, $05
+loc_10_C762:
+	LDA $0711
+	BNE loc_10_C76C
+	LDA #$10
+	STA $0711
+loc_10_C76C:
+	JSR sub_10_C5A7
+	LDA $0711
+	BNE loc_10_C779
+	LDA #$00
+	STA $0500
+loc_10_C779:
 	JMP sub_10_CE86
 WorldMap_Update:
 	LDA Map_State
@@ -554,7 +564,11 @@ dat_10_C782:
 	.word loc_10_C79F
 	.word sub_10_C5FA
 	.word loc_10_C808
-	.byte $BD, $A5, $9F, $A6, $08, $A7, $1D, $A7, $62, $C7
+	.word loc_11_A5BD
+	.word loc_11_A69F
+	.word loc_11_A708
+	.word loc_11_A71D
+	.word loc_10_C762
 loc_10_C794:
 	LDA Music_CurrentB
 	BNE loc_10_C79C

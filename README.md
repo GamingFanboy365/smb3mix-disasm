@@ -23,29 +23,29 @@ Lookup tables are counted from their label to the next label (at most 256
 bytes), since only their start is known for certain; they are listed apart.
 
 <!-- progress:start (written by tools/disasm.py; do not edit by hand) -->
-**Overall: 73.8%** (70% weight on mapped bytes, 30% on named labels)
+**Overall: 74.0%** (70% weight on mapped bytes, 30% on named labels)
 
 | Measure | Done | Of | % |
 |---|---:|---:|---:|
-| PRG bytes mapped (code, typed data, lookup tables, free space) | 518,890 | 524,288 | 99.0% |
-| ...of which traced code | 138,081 | | |
+| PRG bytes mapped (code, typed data, lookup tables, free space) | 520,150 | 524,288 | 99.2% |
+| ...of which traced code | 139,127 | | |
 | ...of which free space ($FF fill) | 196,744 | | |
-| ...of which lookup tables (read as table,X/Y; end taken at the next label) | 14,012 | | |
-| Labels with real names | 1,757 | 11,533 | 15.2% |
+| ...of which lookup tables (read as table,X/Y; end taken at the next label) | 13,923 | | |
+| Labels with real names | 1,758 | 11,612 | 15.1% |
 | RAM addresses named | 81 | | |
 
 Mapped bytes by bank:
 
 | | | | | | | | |
 |---|---|---|---|---|---|---|---|
-| 00: 99% | 01: 96% | 02: 99% | 03: 99% | 04: 100% | 05: 100% | 06: 91% | 07: 100% |
-| 08: 98% | 09: 96% | 10: 96% | 11: 95% | 12: 98% | 13: 100% | 14: 100% | 15: 100% |
+| 00: 100% | 01: 98% | 02: 99% | 03: 99% | 04: 100% | 05: 100% | 06: 91% | 07: 100% |
+| 08: 98% | 09: 99% | 10: 97% | 11: 99% | 12: 98% | 13: 100% | 14: 100% | 15: 100% |
 | 16: 100% | 17: 100% | 18: 100% | 19: 100% | 20: 100% | 21: 100% | 22: 95% | 23: 100% |
 | 24: 99% | 25: 99% | 26: 97% | 27: 100% | 28: 96% | 29: 99% | 30: 100% | 31: 100% |
 | 32: 100% | 33: 100% | 34: 100% | 35: 100% | 36: 100% | 37: 100% | 38: 100% | 39: 99% |
-| 40: 100% | 41: 98% | 42: 97% | 43: 99% | 44: 100% | 45: 100% | 46: 100% | 47: 100% |
+| 40: 100% | 41: 98% | 42: 99% | 43: 100% | 44: 100% | 45: 100% | 46: 100% | 47: 100% |
 | 48: 100% | 49: 100% | 50: 100% | 51: 100% | 52: 100% | 53: 100% | 54: 100% | 55: 100% |
-| 56: 100% | 57: 100% | 58: 100% | 59: 100% | 60: 100% | 61: 100% | 62: 94% | 63: 99% |
+| 56: 100% | 57: 100% | 58: 100% | 59: 100% | 60: 100% | 61: 100% | 62: 96% | 63: 99% |
 <!-- progress:end -->
 
 ## Building (bring your own ROM)

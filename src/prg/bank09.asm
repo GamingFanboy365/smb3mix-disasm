@@ -3,22 +3,119 @@
 
 .segment "PRG09"
 
-	.byte $00, $02, $03, $01, $05, $01, $01, $01, $00, $40, $40, $40, $40, $40, $40, $40
-	.byte $00, $01, $01, $01, $01, $01, $01, $01, $20, $9C, $A0, $A2, $00, $A0, $00, $20
-	.byte $26, $A0, $A2, $00, $A0, $01, $84, $00, $86, $01, $BD, $36, $7C, $F0, $0A, $BD
-	.byte $37, $7C, $F0, $05, $BD, $38, $7C, $D0, $05, $60, $00, $01, $02, $04, $BC, $36
-	.byte $7C, $B9, $3A, $A0, $BC, $37, $7C, $19, $3A, $A0, $BC, $38, $7C, $19, $3A, $A0
-	.byte $A8, $A6, $00, $AD, $F2, $04, $19, $08, $A0, $8D, $F2, $04, $B9, $10, $A0, $9D
-	.byte $A3, $69, $BD, $24, $68, $9D, $A7, $69, $BD, $13, $68, $38, $E9, $08, $9D, $A5
-	.byte $69, $B9, $00, $A0, $48, $9D, $A9, $69, $18, $7D, $34, $07, $9D, $34, $07, $68
-	.byte $F0, $0D, $A6, $01, $A9, $00, $9D, $36, $7C, $9D, $37, $7C, $9D, $38, $7C, $60
-	.byte $F3, $71, $73, $FF, $65, $FF, $67, $67, $FF, $67, $B0, $B8, $A2, $01, $86, $00
-	.byte $20, $A7, $A0, $CA, $10, $F8, $60, $BD, $A3, $69, $F0, $09, $C9, $20, $90, $06
-	.byte $A9, $00, $9D, $A3, $69, $60, $A5, $76, $D0, $08, $A5, $15, $4A, $90, $03, $FE
-	.byte $A3, $69, $BC, $9A, $A0, $BD, $A5, $69, $38, $FD, $A3, $69, $99, $00, $02, $99
-	.byte $04, $02, $BD, $A7, $69, $99, $03, $02, $18, $69, $08, $99, $07, $02, $A9, $02
-	.byte $99, $02, $02, $99, $06, $02, $BD, $A9, $69, $AA, $BD, $8F, $A0, $99, $01, $02
-	.byte $BD, $94, $A0, $99, $05, $02, $A6, $00, $60
+dat_09_A000:
+	.byte $00, $02, $03, $01, $05, $01, $01, $01
+dat_09_A008:
+	.byte $00, $40, $40, $40, $40, $40, $40, $40
+dat_09_A010:
+	.byte $00, $01, $01, $01, $01, $01, $01, $01
+sub_09_A018:
+	JSR sub_09_A09C
+	LDX #$00
+	LDY #$00
+	JSR sub_09_A026
+	LDX #$00
+	LDY #$01
+sub_09_A026:
+	STY Temp_00
+	STX Temp_01
+	LDA $7C36,X
+	BEQ loc_09_A039
+	LDA $7C37,X
+	BEQ loc_09_A039
+	LDA $7C38,X
+	BNE loc_09_A03E
+loc_09_A039:
+	RTS
+dat_09_A03A:
+	.byte $00, $01, $02, $04
+loc_09_A03E:
+	LDY $7C36,X
+	LDA dat_09_A03A,Y
+	LDY $7C37,X
+	ORA dat_09_A03A,Y
+	LDY $7C38,X
+	ORA dat_09_A03A,Y
+	TAY
+	LDX Temp_00
+	LDA Sound_RequestSFX
+	ORA dat_09_A008,Y
+	STA Sound_RequestSFX
+	LDA dat_09_A010,Y
+	STA $69A3,X
+	LDA $6824,X
+	STA $69A7,X
+	LDA $6813,X
+	SEC
+	SBC #$08
+	STA $69A5,X
+	LDA dat_09_A000,Y
+	PHA
+	STA $69A9,X
+	CLC
+	ADC $0734,X
+	STA $0734,X
+	PLA
+	BEQ loc_09_A08F
+	LDX Temp_01
+	LDA #$00
+	STA $7C36,X
+	STA $7C37,X
+	STA $7C38,X
+loc_09_A08F:
+	RTS
+	.byte $F3, $71, $73, $FF
+dat_09_A094:
+	.byte $65, $FF, $67, $67, $FF, $67
+dat_09_A09A:
+	.byte $B0, $B8
+sub_09_A09C:
+	LDX #$01
+loc_09_A09E:
+	STX Temp_00
+	JSR sub_09_A0A7
+	DEX
+	BPL loc_09_A09E
+	RTS
+sub_09_A0A7:
+	LDA $69A3,X
+	BEQ loc_09_A0B5
+	CMP #$20
+	BCC loc_09_A0B6
+	LDA #$00
+	STA $69A3,X
+loc_09_A0B5:
+	RTS
+loc_09_A0B6:
+	LDA Objects_XHi
+	BNE loc_09_A0C2
+	LDA Frame_Counter
+	LSR A
+	BCC loc_09_A0C2
+	INC $69A3,X
+loc_09_A0C2:
+	LDY dat_09_A09A,X
+	LDA $69A5,X
+	SEC
+	SBC $69A3,X
+	STA Sprite_RAM,Y
+	STA Sprite_RAM+4,Y
+	LDA $69A7,X
+	STA Sprite_RAM+3,Y
+	CLC
+	ADC #$08
+	STA Sprite_RAM+7,Y
+	LDA #$02
+	STA Sprite_RAM+2,Y
+	STA Sprite_RAM+6,Y
+	LDA $69A9,X
+	TAX
+	LDA loc_09_A08F,X
+	STA Sprite_RAM+1,Y
+	LDA dat_09_A094,X
+	STA Sprite_RAM+5,Y
+	LDX Temp_00
+	RTS
 dat_09_A0F9:
 	.byte $20, $00, $41, $2C, $00
 dat_09_A0FE:
@@ -91,7 +188,7 @@ loc_09_A17A:
 	JSR JumpTable_Dispatch
 dat_09_A180:
 	.word loc_09_A190
-	.byte $56, $A2
+	.word loc_09_A256
 dat_09_A184:
 	.byte $00, $01, $02, $00, $03, $04, $05, $00, $00, $01, $05, $00
 loc_09_A190:
@@ -186,7 +283,9 @@ loc_09_A23B:
 	DEX
 	BPL loc_09_A23B
 	RTS
-	.byte $20, $18, $A0, $AD, $78, $04
+loc_09_A256:
+	JSR sub_09_A018
+	LDA $0478
 	JSR JumpTable_Dispatch
 dat_09_A25F:
 	.word loc_09_A277

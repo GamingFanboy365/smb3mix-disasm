@@ -119,7 +119,14 @@ loc_42_A0E3:
 dat_42_A0F2:
 	.word loc_42_A065
 	.word loc_42_A4C2
-	.byte $4F, $A4, $68, $A5, $B4, $A8, $25, $A5, $78, $B4, $65, $A0, $65, $A0, $A4, $B8
+	.word loc_42_A44F
+	.word loc_42_A568
+	.word loc_42_A8B4
+	.word loc_42_A525
+	.word loc_42_B478
+	.word loc_42_A065
+	.word loc_42_A065
+	.word loc_42_B8A4
 sub_42_A106:
 	LDA World_Current
 	JSR JumpTable_Dispatch
@@ -572,7 +579,9 @@ loc_42_A44A:
 	DEC Temp_00
 	BPL loc_42_A417
 	RTS
-	.byte $B5, $9A, $29, $7F
+loc_42_A44F:
+	LDA $9A,X
+	AND #$7F
 	JSR JumpTable_Dispatch
 dat_42_A456:
 	.word loc_42_A488
@@ -670,10 +679,27 @@ sub_42_A51C:
 	LDA Temp_00
 	JSR sub_42_A3C6
 	RTS
-	.byte $4C, $44, $A1, $FE, $E2, $06, $A9, $90, $8D, $1D, $07, $A9, $0F, $8D, $CF, $07
-	.byte $8D, $5F, $7C, $A9, $0F, $8D, $D0, $07, $8D, $60, $7C, $A9, $30, $8D, $D1, $07
-	.byte $8D, $61, $7C, $A9, $2A, $8D, $D2, $07, $8D, $62, $7C, $B5, $9A, $30, $D1, $29
-	.byte $7F
+loc_42_A522:
+	JMP loc_42_A144
+loc_42_A525:
+	INC $06E2,X
+	LDA #$90
+	STA CHRBank_Regs+4
+	LDA #$0F
+	STA $07CF
+	STA $7C5F
+	LDA #$0F
+	STA $07D0
+	STA $7C60
+	LDA #$30
+	STA $07D1
+	STA $7C61
+	LDA #$2A
+	STA $07D2
+	STA $7C62
+	LDA $9A,X
+	BMI loc_42_A522
+	AND #$7F
 	JSR JumpTable_Dispatch
 dat_42_A556:
 	.word sub_42_A688
@@ -685,11 +711,23 @@ dat_42_A556:
 	.word loc_42_A630
 	.word $0000
 	.word loc_42_A860
-	.word loc_63_E2FE
-	.word loc_42_A906
-	.byte $0F, $8D, $CF, $07, $8D, $5F, $7C, $A9, $0F, $8D, $D0, $07, $8D, $60, $7C, $A9
-	.byte $30, $8D, $D1, $07, $8D, $61, $7C, $A9, $2A, $8D, $D2, $07, $8D, $62, $7C, $B5
-	.byte $9A, $30, $93, $29, $7F
+loc_42_A568:
+	INC $06E2,X
+	LDA #$0F
+	STA $07CF
+	STA $7C5F
+	LDA #$0F
+	STA $07D0
+	STA $7C60
+	LDA #$30
+	STA $07D1
+	STA $7C61
+	LDA #$2A
+	STA $07D2
+	STA $7C62
+	LDA $9A,X
+	BMI loc_42_A522
+	AND #$7F
 	JSR JumpTable_Dispatch
 dat_42_A594:
 	.word sub_42_A688
@@ -1115,6 +1153,7 @@ loc_42_A882:
 	STA Objects_ID,X
 	LDX $CD
 	RTS
+loc_42_A8B4:
 	JSR sub_42_A1ED
 	LDY #$02
 	LDA Objects_State,Y
@@ -1160,7 +1199,6 @@ sub_42_A8F2:
 	LDA dat_42_A93E
 	ASL A
 	ASL A
-loc_42_A906:
 	STA Temp_00
 	LDA dat_42_A93F
 	ORA Temp_00
@@ -2642,9 +2680,14 @@ loc_42_B456:
 dat_42_B474:
 	.byte $10, $F0
 dat_42_B476:
-	.byte $02, $FE, $A5, $CE, $F0, $03
+	.byte $02, $FE
+loc_42_B478:
+	LDA $CE
+	BEQ loc_42_B47F
 	JMP sub_42_B5B6
-	.byte $B5, $9A, $29, $7F
+loc_42_B47F:
+	LDA $9A,X
+	AND #$7F
 	JSR JumpTable_Dispatch
 dat_42_B486:
 	.word loc_42_B49C
@@ -3166,11 +3209,29 @@ sub_42_B884:
 	STA Objects_ID,X
 	LDX $CD
 	RTS
-	.byte $B5, $91, $C5, $FD, $B5, $76, $E5, $12, $F0, $03
+loc_42_B8A4:
+	LDA Objects_X,X
+	CMP Scroll_X
+	LDA Objects_XHi,X
+	SBC Scroll_XHi
+	BEQ loc_42_B8B1
 	JMP sub_00_D5FB
-	.byte $A9, $90, $8D, $1D, $07, $A9, $F0, $95, $BE, $BC, $77, $06, $B5, $D0, $D9, $57
-	.byte $A6, $D0, $08, $BD, $77, $06, $49, $01, $9D, $77, $06, $18, $79, $59, $A6, $95
-	.byte $D0
+loc_42_B8B1:
+	LDA #$90
+	STA CHRBank_Regs+4
+	LDA #$F0
+	STA Objects_XVel,X
+	LDY $0677,X
+	LDA Objects_YVel,X
+	CMP dat_42_A657,Y
+	BNE loc_42_B8CC
+	LDA $0677,X
+	EOR #$01
+	STA $0677,X
+loc_42_B8CC:
+	CLC
+	ADC dat_42_A659,Y
+	STA Objects_YVel,X
 	JSR sub_00_DEBD
 	JSR sub_00_DE96
 	JSR sub_42_A1ED

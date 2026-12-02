@@ -1018,6 +1018,8 @@ class Tracer:
             mnem, mode, size, val = d
             if mnem in ('RTS', 'RTI', 'JMP'):
                 return True
+            if mnem == 'JSR' and (val in self.cfg.dispatch or val in self.cfg.noreturn):
+                return True               # a table follows, or nothing returns here
             # a branch right after loading a constant that decides it is
             # always taken (LDX #0 / BEQ): it ends the run like a JMP
             if mode == 'rel' and prev and prev[1] == 'imm' and prev[0][:2] == 'LD' and \

@@ -1567,7 +1567,12 @@ sub_01_AD58:
 	JSR JumpTable_Dispatch
 dat_01_AD5D:
 	.word loc_01_AD6B
-	.byte $B4, $AD, $90, $B3, $3A, $B4, $6A, $B4, $92, $B4, $57, $AD
+	.word loc_01_ADB4
+	.word loc_01_B390
+	.word loc_01_B43A
+	.word loc_01_B46A
+	.word loc_01_B492
+	.word loc_01_AD57
 loc_01_AD6B:
 	JSR sub_01_B284
 	LDA $0637,X
@@ -1605,8 +1610,14 @@ loc_01_AD9D:
 	INC $9A,X
 loc_01_ADB3:
 	RTS
-	.byte $20, $5A, $B3, $AD, $5B, $05, $29, $1F, $0D, $FE, $79, $D0, $12, $BD, $5F, $06
-	.byte $48
+loc_01_ADB4:
+	JSR sub_01_B35A
+	LDA $055B
+	AND #$1F
+	ORA $79FE
+	BNE loc_01_ADD3
+	LDA $065F,X
+	PHA
 	JSR sub_01_B009
 	PLA
 	CMP $065F,X
@@ -2256,10 +2267,35 @@ sub_01_B34B:
 	PLA
 	STA Objects_X,X
 	RTS
-	.byte $B5, $88, $C9, $01, $30, $06, $B5, $B5, $C9, $88, $B0, $10, $BD, $47, $06, $C9
-	.byte $02, $F0, $22, $A9, $02, $9D, $47, $06, $A9, $D0, $95, $D0, $A9, $02, $95, $9A
-	.byte $4A, $8D, $D3, $05, $A9, $06, $9D, $4F, $06, $A9, $00, $95, $BE, $8D, $FE, $79
-	.byte $A9, $30, $9D, $86, $06, $60
+sub_01_B35A:
+	LDA Objects_YHi,X
+	CMP #$01
+	BMI loc_01_B366
+	LDA $B5,X
+	CMP #$88
+	BCS loc_01_B376
+loc_01_B366:
+	LDA Objects_State,X
+	CMP #$02
+	BEQ loc_01_B38F
+	LDA #$02
+	STA Objects_State,X
+	LDA #$D0
+	STA Objects_YVel,X
+loc_01_B376:
+	LDA #$02
+	STA $9A,X
+	LSR A
+	STA $05D3
+	LDA #$06
+	STA Objects_Frame,X
+	LDA #$00
+	STA Objects_XVel,X
+	STA $79FE
+	LDA #$30
+	STA $0686,X
+loc_01_B38F:
+	RTS
 loc_01_B390:
 	LDY $0686,X
 	DEY
@@ -2392,12 +2428,51 @@ loc_01_B485:
 	INC $9A,X
 loc_01_B491:
 	RTS
-	.byte $A9, $FF, $8D, $44, $05, $A5, $AB, $29, $FE, $C9, $80, $F0, $04, $90, $1D, $B0
-	.byte $32, $A9, $00, $8D, $D5, $06, $A9, $00, $8D, $44, $05, $A0, $0D, $BD, $57, $06
-	.byte $C9, $18, $F0, $02, $A0, $D0, $8C, $F5, $04, $F6, $9A, $60, $A9, $01, $8D, $5B
-	.byte $00, $AD, $FD, $00, $38, $E9, $02, $8D, $FD, $00, $AD, $12, $00, $E9, $00, $8D
-	.byte $12, $00, $60, $A9, $00, $8D, $5B, $00, $AD, $FD, $00, $18, $69, $02, $8D, $FD
-	.byte $00, $AD, $12, $00, $69, $00, $8D, $12, $00, $60
+loc_01_B492:
+	LDA #$FF
+	STA $0544
+	LDA $AB
+	AND #$FE
+	CMP #$80
+	BEQ loc_01_B4A3
+	BCC loc_01_B4BE
+	BCS loc_01_B4D5
+loc_01_B4A3:
+	LDA #$00
+	STA $06D5
+	LDA #$00
+	STA $0544
+	LDY #$0D
+	LDA Objects_ID,X
+	CMP #$18
+	BEQ loc_01_B4B8
+	LDY #$D0
+loc_01_B4B8:
+	STY Music_Request
+	INC $9A,X
+	RTS
+loc_01_B4BE:
+	LDA #$01
+	STA a:$005B
+	LDA a:Scroll_X
+	SEC
+	SBC #$02
+	STA a:Scroll_X
+	LDA a:Scroll_XHi
+	SBC #$00
+	STA a:Scroll_XHi
+	RTS
+loc_01_B4D5:
+	LDA #$00
+	STA a:$005B
+	LDA a:Scroll_X
+	CLC
+	ADC #$02
+	STA a:Scroll_X
+	LDA a:Scroll_XHi
+	ADC #$00
+	STA a:Scroll_XHi
+	RTS
 Obj_0F_Init:
 	LDA Objects_ID,X
 	CLC

@@ -581,24 +581,149 @@ loc_11_A58A:
 	STA Sprite_RAM+7
 loc_11_A5BC:
 	RTS
-	.byte $AE, $26, $07, $A5, $C5, $D0, $59, $AC, $29, $07, $B5, $75, $38, $F9, $42, $83
-	.byte $85, $8E, $B5, $79, $38, $E9, $20, $85, $92, $A9, $00, $85, $98, $85, $93, $85
-	.byte $8F, $B5, $79, $C9, $20, $B0, $0C, $A9, $01, $85, $98, $A9, $FF, $45, $92, $A8
-	.byte $C8, $84, $92, $AC, $29, $07, $B5, $75, $D9, $42, $83, $B0, $0E, $A9, $FF, $45
-	.byte $8E, $A8, $C8, $84, $8E, $A5, $98, $09, $02, $85, $98, $A0, $04, $18, $46, $8E
-	.byte $66, $8F, $18, $46, $92, $66, $93, $88, $10, $F3, $A9, $20, $85, $97, $E6, $C5
-	.byte $A9, $80, $8D, $F3, $04, $A5, $98, $29, $01, $F0, $16, $A5, $94, $18, $65, $93
-	.byte $85, $94, $B5, $79, $65, $92, $95, $79, $B5, $77, $69, $00, $95, $77, $4C, $51
-	.byte $A6, $A5, $94, $38, $E5, $93, $85, $94, $B5, $79, $E5, $92, $95, $79, $B5, $77
-	.byte $E9, $00, $95, $77, $A5, $98, $29, $02, $F0, $10, $A5, $90, $18, $65, $8F, $85
-	.byte $90, $B5, $75, $65, $8E, $95, $75, $4C, $74, $A6, $A5, $90, $38, $E5, $8F, $85
-	.byte $90, $B5, $75, $E5, $8E, $95, $75, $C6, $97, $D0, $24, $A9, $08, $8D, $2A, $07
-	.byte $AE, $26, $07, $A9, $00, $85, $C5, $9D, $8C, $00, $9D, $8B, $79, $9D, $8D, $79
-	.byte $B5, $75, $9D, $83, $79, $B5, $77, $9D, $85, $79, $B5, $79, $9D, $87, $79
+loc_11_A5BD:
+	LDX Player_Current
+	LDA Objects_XVel+7
+	BNE loc_11_A61D
+	LDY World_Current
+	LDA Player_XHi,X
+	SEC
+	SBC dat_62_8342,Y
+	STA Objects_YHi+6
+	LDA Objects_XHi+3,X
+	SEC
+	SBC #$20
+	STA Objects_X+1
+	LDA #$00
+	STA Objects_X+7
+	STA Objects_X+2
+	STA Objects_YHi+7
+	LDA Objects_XHi+3,X
+	CMP #$20
+	BCS loc_11_A5F0
+	LDA #$01
+	STA Objects_X+7
+	LDA #$FF
+	EOR Objects_X+1
+	TAY
+	INY
+	STY Objects_X+1
+loc_11_A5F0:
+	LDY World_Current
+	LDA Player_XHi,X
+	CMP dat_62_8342,Y
+	BCS loc_11_A608
+	LDA #$FF
+	EOR Objects_YHi+6
+	TAY
+	INY
+	STY Objects_YHi+6
+	LDA Objects_X+7
+	ORA #$02
+	STA Objects_X+7
+loc_11_A608:
+	LDY #$04
+loc_11_A60A:
+	CLC
+	LSR Objects_YHi+6
+	ROR Objects_YHi+7
+	CLC
+	LSR Objects_X+1
+	ROR Objects_X+2
+	DEY
+	BPL loc_11_A60A
+	LDA #$20
+	STA Objects_X+6
+	INC Objects_XVel+7
+loc_11_A61D:
+	LDA #$80
+	STA $04F3
+	LDA Objects_X+7
+	AND #$01
+	BEQ loc_11_A63E
+	LDA Objects_X+3
+	CLC
+	ADC Objects_X+2
+	STA Objects_X+3
+	LDA Objects_XHi+3,X
+	ADC Objects_X+1
+	STA Objects_XHi+3,X
+	LDA Objects_XHi+1,X
+	ADC #$00
+	STA Objects_XHi+1,X
+	JMP loc_11_A651
+loc_11_A63E:
+	LDA Objects_X+3
+	SEC
+	SBC Objects_X+2
+	STA Objects_X+3
+	LDA Objects_XHi+3,X
+	SBC Objects_X+1
+	STA Objects_XHi+3,X
+	LDA Objects_XHi+1,X
+	SBC #$00
+	STA Objects_XHi+1,X
+loc_11_A651:
+	LDA Objects_X+7
+	AND #$02
+	BEQ loc_11_A667
+	LDA Player_X
+	CLC
+	ADC Objects_YHi+7
+	STA Player_X
+	LDA Player_XHi,X
+	ADC Objects_YHi+6
+	STA Player_XHi,X
+	JMP loc_11_A674
+loc_11_A667:
+	LDA Player_X
+	SEC
+	SBC Objects_YHi+7
+	STA Player_X
+	LDA Player_XHi,X
+	SBC Objects_YHi+6
+	STA Player_XHi,X
+loc_11_A674:
+	DEC Objects_X+6
+	BNE loc_11_A69C
+loc_11_A678:
+	LDA #$08
+	STA Map_State
+	LDX Player_Current
+	LDA #$00
+	STA Objects_XVel+7
+	STA a:Objects_YHi+4,X
+	STA $798B,X
+	STA $798D,X
+	LDA Player_XHi,X
+	STA $7983,X
+	LDA Objects_XHi+1,X
+	STA $7985,X
+	LDA Objects_XHi+3,X
+	STA $7987,X
+loc_11_A69C:
 	JMP sub_10_CE86
-	.byte $AE, $26, $07, $B5, $79, $38, $E9, $02, $95, $79, $B5, $77, $E9, $00, $95, $77
-	.byte $B5, $79, $38, $E5, $FD, $D0, $0E, $A9, $00, $9D, $22, $07, $9D, $24, $07, $9D
-	.byte $7D, $79, $EE, $2A, $07, $A9, $80, $8D, $F3, $04
+loc_11_A69F:
+	LDX Player_Current
+	LDA Objects_XHi+3,X
+	SEC
+	SBC #$02
+	STA Objects_XHi+3,X
+	LDA Objects_XHi+1,X
+	SBC #$00
+	STA Objects_XHi+1,X
+	LDA Objects_XHi+3,X
+	SEC
+	SBC Scroll_X
+	BNE loc_11_A6C4
+	LDA #$00
+	STA $0722,X
+	STA $0724,X
+	STA $797D,X
+	INC Map_State
+loc_11_A6C4:
+	LDA #$80
+	STA $04F3
 	JSR sub_11_A6CF
 	JMP sub_10_CE86
 sub_11_A6CF:
@@ -627,9 +752,28 @@ sub_11_A6CF:
 	STA Sprite_RAM+7
 loc_11_A707:
 	RTS
-	.byte $AE, $26, $07, $A9, $F0, $95, $79, $AC, $29, $07, $B9, $42, $83, $95, $75, $EE
-	.byte $2A, $07, $4C, $C4, $A6, $AE, $26, $07, $B5, $79, $38, $E9, $02, $95, $79, $C9
-	.byte $20, $D0, $03, $4C, $78, $A6, $A9, $80, $8D, $F3, $04, $4C, $C4, $A6
+loc_11_A708:
+	LDX Player_Current
+	LDA #$F0
+	STA Objects_XHi+3,X
+	LDY World_Current
+	LDA dat_62_8342,Y
+	STA Player_XHi,X
+	INC Map_State
+	JMP loc_11_A6C4
+loc_11_A71D:
+	LDX Player_Current
+	LDA Objects_XHi+3,X
+	SEC
+	SBC #$02
+	STA Objects_XHi+3,X
+	CMP #$20
+	BNE loc_11_A72E
+	JMP loc_11_A678
+loc_11_A72E:
+	LDA #$80
+	STA $04F3
+	JMP loc_11_A6C4
 loc_11_A736:
 	LDX Player_Current
 	LDA Objects_XVel+7

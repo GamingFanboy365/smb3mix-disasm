@@ -1172,9 +1172,16 @@ dat_00_CBA7:
 	.word loc_00_CC10
 	.word loc_00_CF4A
 	.word loc_00_CD85
-	.byte $0D, $D1, $C7, $D1, $BD, $CB
+	.word loc_00_D10D
+	.word loc_00_D1C7
+	.word loc_00_CBBD
 dat_00_CBB9:
-	.byte $47, $45, $41, $43, $BD, $08, $05, $D0, $03, $4C, $C4, $D1
+	.byte $47, $45, $41, $43
+loc_00_CBBD:
+	LDA $0508,X
+	BNE loc_00_CBC5
+	JMP loc_00_D1C4
+loc_00_CBC5:
 	JSR sub_00_DF41
 	BNE loc_00_CC07
 	JSR sub_00_D722
@@ -1858,8 +1865,20 @@ sub_00_D0F6:
 loc_00_D106:
 	RTS
 dat_00_D107:
-	.byte $FE, $0D, $0F, $02, $02, $02, $20, $B1, $D1, $AC, $CA, $03, $B9, $68, $A1, $29
-	.byte $0F, $F0, $0B, $E0, $05, $B0, $07, $48, $A9, $02, $9D, $4F, $06, $68
+	.byte $FE, $0D, $0F, $02, $02, $02
+loc_00_D10D:
+	JSR sub_00_D1B1
+	LDY Object_GroupIndex
+	LDA ObjGroup_Attr4,Y
+	AND #$0F
+	BEQ loc_00_D125
+	CPX #$05
+	BCS loc_00_D125
+	PHA
+	LDA #$02
+	STA Objects_Frame,X
+	PLA
+loc_00_D125:
 	JSR JumpTable_Dispatch
 dat_00_D128:
 	.word loc_00_D13C
@@ -1934,8 +1953,19 @@ sub_00_D1A9:
 	JSR sub_00_D1F1
 loc_00_D1B0:
 	RTS
-	.byte $AD, $D6, $03, $F0, $06, $B5, $B5, $C9, $C8, $90, $F4, $B5, $88, $C9, $02, $30
-	.byte $EE, $68, $68
+sub_00_D1B1:
+	LDA $03D6
+	BEQ loc_00_D1BC
+	LDA $B5,X
+	CMP #$C8
+	BCC loc_00_D1B0
+loc_00_D1BC:
+	LDA Objects_YHi,X
+	CMP #$02
+	BMI loc_00_D1B0
+	PLA
+	PLA
+loc_00_D1C4:
 	JMP sub_00_D623
 loc_00_D1C7:
 	LDA $0686,X

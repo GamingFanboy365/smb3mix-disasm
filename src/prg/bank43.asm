@@ -119,14 +119,34 @@ dat_43_A0DE:
 	.word loc_43_A3CD
 	.word loc_43_A49C
 	.word loc_43_A409
-	.byte $3A, $A2, $22, $A3, $E2, $AB, $22, $A3, $AF, $A1, $1A, $A1, $93, $AC, $E8, $AF
-	.byte $9D, $B0, $55, $B2
+	.word loc_43_A23A
+	.word loc_43_A322
+	.word loc_43_ABE2
+	.word loc_43_A322
+	.word loc_43_A1AF
+	.word loc_43_A11A
+	.word loc_43_AC93
+	.word loc_43_AFE8
+	.word loc_43_B09D
+	.word loc_43_B255
 dat_43_A112:
 	.byte $49, $4F, $49, $4F
 dat_43_A116:
-	.byte $03, $43, $03, $03, $A9, $12, $8D, $1D, $07, $20, $83, $A1, $A5, $CE, $D0, $39
-	.byte $BD, $AD, $05, $18, $69, $08, $9D, $AD, $05, $BD, $B5, $05, $38, $E9, $08, $9D
-	.byte $B5, $05
+	.byte $03, $43, $03, $03
+loc_43_A11A:
+	LDA #$12
+	STA CHRBank_Regs+4
+	JSR sub_43_A183
+	LDA $CE
+	BNE loc_43_A15F
+	LDA $05AD,X
+	CLC
+	ADC #$08
+	STA $05AD,X
+	LDA $05B5,X
+	SEC
+	SBC #$08
+	STA $05B5,X
 	JSR sub_43_AD6B
 	BCC loc_43_A15F
 	LDA $05AD,X
@@ -164,6 +184,7 @@ loc_43_A160:
 	LDA #$17
 	STA $042C,Y
 	RTS
+sub_43_A183:
 	JSR sub_43_ACDD
 	JSR sub_43_A653
 	LDA #$B7
@@ -174,13 +195,41 @@ loc_43_A160:
 	AND #$03
 	STA Sprite_RAM+2,Y
 	JMP sub_43_A996
-	.byte $60, $01, $FF, $10, $F0
+	.byte $60
+dat_43_A19B:
+	.byte $01, $FF
+dat_43_A19D:
+	.byte $10, $F0
 dat_43_A19F:
 	.byte $00, $01, $02, $03, $04, $05, $06, $07, $08, $07, $06, $05, $04, $03, $02, $01
-	.byte $A5, $CE, $D0, $49, $A5, $15, $29, $07, $D0, $30, $BD, $A4, $06, $29, $01, $A8
-	.byte $BD, $BD, $05, $18, $79, $9B, $A1, $9D, $BD, $05, $D9, $9D, $A1, $D0, $03, $FE
-	.byte $A4, $06, $BD, $9C, $06, $29, $01, $A8, $BD, $C5, $05, $18, $79, $9B, $A1, $9D
-	.byte $C5, $05, $D9, $9D, $A1, $D0, $03, $FE, $9C, $06
+loc_43_A1AF:
+	LDA $CE
+	BNE loc_43_A1FC
+	LDA Frame_Counter
+	AND #$07
+	BNE loc_43_A1E9
+	LDA $06A4,X
+	AND #$01
+	TAY
+	LDA $05BD,X
+	CLC
+	ADC dat_43_A19B,Y
+	STA $05BD,X
+	CMP dat_43_A19D,Y
+	BNE loc_43_A1D1
+	INC $06A4,X
+loc_43_A1D1:
+	LDA $069C,X
+	AND #$01
+	TAY
+	LDA $05C5,X
+	CLC
+	ADC dat_43_A19B,Y
+	STA $05C5,X
+	CMP dat_43_A19D,Y
+	BNE loc_43_A1E9
+	INC $069C,X
+loc_43_A1E9:
 	JSR sub_43_AD19
 	LDA $05BD,X
 	BPL loc_43_A1F9
@@ -222,7 +271,8 @@ loc_43_A236:
 	RTS
 loc_43_A237:
 	JMP sub_43_A9F9
-	.byte $BD, $A4, $06
+loc_43_A23A:
+	LDA $06A4,X
 	JSR JumpTable_Dispatch
 dat_43_A240:
 	.word loc_43_A244
@@ -339,7 +389,10 @@ loc_43_A30C:
 	STA Scroll_XHi
 loc_43_A321:
 	RTS
-	.byte $A5, $CE, $D0, $21, $FE, $9C, $06
+loc_43_A322:
+	LDA $CE
+	BNE loc_43_A347
+	INC $069C,X
 	JSR sub_43_A509
 	LDA $0443,X
 	CMP #$13
@@ -1573,9 +1626,16 @@ loc_43_AC8B:
 loc_43_AC8E:
 	RTS
 dat_43_AC8F:
-	.byte $47, $45, $43, $41, $BD, $A4, $06, $D0, $03
+	.byte $47, $45, $43, $41
+loc_43_AC93:
+	LDA $06A4,X
+	BNE loc_43_AC9B
 	JMP sub_43_A9F9
-	.byte $A5, $CE, $D0, $03, $DE, $A4, $06
+loc_43_AC9B:
+	LDA $CE
+	BNE loc_43_ACA2
+	DEC $06A4,X
+loc_43_ACA2:
 	JSR sub_43_ACDD
 	BNE loc_43_ACD3
 	JSR sub_43_A6C5
@@ -1976,9 +2036,22 @@ sub_43_AFBF:
 	STA Temp_00
 loc_43_AFE5:
 	LDA Temp_00
+loc_43_AFE7:
 	RTS
-	.byte $AD, $D2, $03, $F0, $04, $CE, $D2, $03, $60, $A5, $CE, $D0, $F2, $A5, $1E, $C9
-	.byte $04, $F0, $EC, $BD, $8D, $05, $D0, $66, $BD, $AD, $05
+loc_43_AFE8:
+	LDA $03D2
+	BEQ loc_43_AFF1
+	DEC $03D2
+	RTS
+loc_43_AFF1:
+	LDA $CE
+	BNE loc_43_AFE7
+	LDA $1E
+	CMP #$04
+	BEQ loc_43_AFE7
+	LDA $058D,X
+	BNE loc_43_B066
+	LDA $05AD,X
 	JSR JumpTable_Dispatch
 dat_43_B006:
 	.word loc_43_B038
