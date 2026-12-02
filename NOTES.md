@@ -100,6 +100,13 @@ from a table (table,X and table+1,X, or two split tables) and then reads
 through it, the table's entries are written as labels while they point into
 its bank or a fixed bank.
 
+With every bank that can be shifted moved at once, the World 1, World End
+4, ending and ending2 scripts all play the same for 2400 frames. Getting
+there took symbolic level, palette and text pointers that were loaded as
+immediates (the tracer now follows a pointer stored from immediates to a
+read through it past a join; `immptr`, `ptr` and `offtable` in
+`info/disasm.cfg` cover the rest) and complete generator dispatch tables.
+
 ## Found bugs and quirks in Mix
 
 - Bank 30's object code at $C8FC (far-called from bank 7, so bank 30 is at
