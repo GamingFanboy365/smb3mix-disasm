@@ -125,6 +125,25 @@ Banks 0-29 are reworked versions of the original game's banks 0-29 at the same
 windows; banks 62 and 63 correspond to its fixed banks 30 and 31. Banks 30-45
 are new; banks 46-61 are empty ($FF).
 
+## Where it stands, and what is next
+
+README's progress section has the numbers. Done so far: every code path the
+emulator has seen run is traced; levels (85 map levels, 109 linked areas),
+object lists, world maps, music headers and banks, DMC samples, and the
+dispatch tables of the title screen, NMI, IRQ and level generators are typed
+and written with labels. Next, roughly in order of size:
+
+1. Tileset banks (13, 15-23, 40, 44, 45 at $A000): besides the layout data
+   and generator code, they hold the 16x16 block definitions and other
+   tables; the block-drawing code reads them through a pointer, not by
+   direct address, so start from the routine that draws a block.
+2. Bank 38 (window unconfirmed, $C000 assumed) and the rest of bank 31.
+3. Banks 25 and 27 (title/ending and map support data) and bank 12's
+   remaining tables.
+4. The music streams inside each segment (split by the channel offsets).
+5. Names: routines and RAM variables, from the systems above outward.
+6. The one linked area in info/levels.txt whose load did not finish.
+
 ## Later: the Genesis port
 
 The port compiles the game natively instead of emulating it (an emulator
