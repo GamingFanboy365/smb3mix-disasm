@@ -3,7 +3,7 @@
 
 .segment "PRG12"
 
-dat_12_A000:
+Map_TileInfo_Data1:
 	.byte $12, $FE, $FF, $8C, $8C, $8C, $8C, $8C, $8C, $8C, $8C, $8C, $8C, $FF, $FF, $FF
 	.byte $FF, $FF, $FF, $8C, $8C, $8C, $8C, $8C, $8C, $8C, $8C, $8C, $8C
 	.res 20, $FF
@@ -20,7 +20,7 @@ dat_12_A000:
 	.byte $3A, $BE, $47, $FE, $FE, $BE, $FE, $FF, $FE, $FE, $FE, $FE, $FE, $FE, $60, $90
 	.byte $21, $6C, $FF, $B6, $D0, $26, $FE, $26, $58, $12, $C4, $7A, $7A, $C4, $FF, $FF
 	.byte $B1, $B2, $FE, $B4, $FE, $BD, $FE, $FE, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-dat_12_A100:
+Map_TileInfo_Data2:
 	.byte $13, $E1, $FF, $8E, $8E, $8E, $8E, $8E, $8E, $8E, $8E, $8E, $8E, $FF, $FF, $FF
 	.byte $FF, $FF, $FF, $88, $88, $88, $88, $88, $88, $88, $88, $88, $88
 	.res 19, $FF
@@ -37,7 +37,7 @@ dat_12_A100:
 	.byte $45, $3B, $BE, $BE, $8A, $FE, $BE, $FE, $FF, $FE, $E1, $FE, $E1, $FE, $E1, $61
 	.byte $91, $23, $6D, $FF, $B7, $D1, $27, $CE, $20, $59, $13, $C5, $7E, $47, $BB, $FF
 	.byte $B0, $FE, $FF, $B3, $FE, $B5, $BD, $FE, $FE, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-dat_12_A200:
+Map_TileInfo_Data3:
 	.byte $14, $FE, $FF, $8D, $8D, $8D, $8D, $8D, $8D, $8D, $8D, $8D, $8D, $FF, $FF, $FF
 	.byte $FF, $FF, $FF, $8D, $8D, $8D, $8D, $8D, $8D, $8D, $8D, $8D, $8D
 	.res 19, $FF
@@ -54,7 +54,7 @@ dat_12_A200:
 	.byte $41, $3C, $41, $25, $FE, $89, $BE, $FE, $FF, $FE, $FE, $C0, $FE, $C0, $C0, $62
 	.byte $92, $24, $6E, $FF, $B8, $D2, $28, $FE, $28, $5A, $14, $C6, $7B, $7B, $C6, $FF
 	.byte $B0, $FF, $FE, $B3, $B4, $FE, $FE, $ED, $FE, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-dat_12_A300:
+Map_TileInfo_Data4:
 	.byte $15, $CD, $FF, $8F, $A4, $A5, $A6, $A7, $C8, $C9, $CA, $CB, $BF, $FF, $FF, $FF
 	.byte $FF, $FF, $FF, $8F, $A4, $A5, $A6, $A7, $C8, $C9, $CA, $CB, $BF
 	.res 19, $FF
@@ -72,9 +72,9 @@ dat_12_A300:
 	.byte $93, $46, $6F, $FF, $B9, $D3, $29, $CE, $29, $5B, $15, $C7, $7F, $7F, $C7, $FF
 	.byte $FE, $B1, $B2, $FF, $FE, $B5, $FE, $ED, $FE, $FF, $FF, $FF, $FF, $FF, $FF, $FF
 	.byte $03, $59, $BF, $E6, $03, $59, $BF, $E6
-	JSR sub_12_A40E
+	JSR Map_ClearTileMem
 	JMP loc_62_97B7
-sub_12_A40E:
+Map_ClearTileMem:
 	LDY #$00
 loc_12_A410:
 	LDA #$02
@@ -83,19 +83,19 @@ loc_12_A410:
 	CPY #$F0
 	BNE loc_12_A410
 	RTS
-dat_12_A41D:
+Map_PrepareTileMem_Data1:
 	.byte $00, $01, $0B, $03, $04, $05, $06, $07, $02, $08
-dat_12_A427:
+Map_PrepareTileMem_Data2:
 	.byte $08, $08, $08, $09, $0A, $08, $08, $08, $08, $08, $80, $40, $20, $10, $08, $04
 	.byte $02, $01
-dat_12_A439:
+Map_TileClassify_Data1:
 	.byte $67, $EB, $6A, $65, $50, $5F, $5E, $E6, $69, $EC
-dat_12_A443:
+Map_TileClassify_Data2:
 	.byte $60, $EE, $5A, $63, $41, $41, $5D, $E8, $59, $ED
-dat_12_A44D:
+Map_PrepareTileMem_Data3:
 	.byte $4F, $4F, $4F, $4F, $E7, $4F, $4F, $4E, $4F, $4F
-sub_12_A457:
-	JSR sub_12_A40E
+Map_PrepareTileMem:
+	JSR Map_ClearTileMem
 	LDX #$30
 loc_12_A45C:
 	TXA
@@ -123,7 +123,7 @@ loc_12_A45C:
 	TAY
 	LDA Map_Layouts,Y
 	STA Temp_00
-	LDA Map_Layouts+1,Y
+	LDA Map_SharedData20,Y
 	STA Temp_01
 	LDA #$10
 	STA Temp_02
@@ -165,7 +165,7 @@ loc_12_A4AF:
 loc_12_A4D0:
 	LDY #$E0
 	LDX World_Current
-	LDA dat_12_A44D,X
+	LDA Map_PrepareTileMem_Data3,X
 loc_12_A4D8:
 	JSR TileMem_SetAllScreensLow
 	INY
@@ -173,9 +173,9 @@ loc_12_A4D8:
 	BNE loc_12_A4D8
 	LDA World_Current
 	TAY
-	LDA dat_12_A41D,Y
+	LDA Map_PrepareTileMem_Data1,Y
 	STA Level_PaletteIndex
-	LDA dat_12_A427,Y
+	LDA Map_PrepareTileMem_Data2,Y
 	STA $0739
 	LDA TileMem_ScreenPtrs
 	STA TileMem_Ptr
@@ -186,22 +186,22 @@ loc_12_A4D8:
 	STY Temp_00
 	STY Temp_01
 	LDX World_Current
-	LDA dat_10_D4C8,X
+	LDA Map_SharedData16,X
 	STA Temp_02
 	TXA
 	ASL A
 	TAY
 	LDA Map_RowTileset,Y
 	STA Temp_04
-	LDA Map_RowTileset+1,Y
+	LDA Map_SharedData21,Y
 	STA Temp_05
 	LDA Map_Columns,Y
 	STA Temp_06
-	LDA Map_Columns+1,Y
+	LDA Map_SharedData22,Y
 	STA Temp_07
 loc_12_A521:
 	LDY World_Current
-	LDA dat_10_D4C9,Y
+	LDA Map_SharedData17,Y
 	CMP Temp_02
 	BNE loc_12_A52C
 	RTS
@@ -215,7 +215,7 @@ loc_12_A52C:
 	CMP Temp_00
 	BEQ loc_12_A541
 	STA Temp_00
-	JSR sub_10_D684
+	JSR TileMem_NextScreen
 loc_12_A541:
 	LDA $7D4E,X
 	AND #$30
@@ -231,9 +231,9 @@ loc_12_A541:
 	AND #$0F
 	ORA Temp_03
 	TAY
-	JSR sub_12_A563
+	JSR Map_TileClassify
 	JMP loc_12_A521
-sub_12_A563:
+Map_TileClassify:
 	LDA (TileMem_Ptr),Y
 	STY Temp_03
 	STA $E5
@@ -246,21 +246,22 @@ loc_12_A573:
 	LDA $E5
 	LDX #$09
 loc_12_A577:
-	CMP dat_12_A439,X
+	CMP Map_TileClassify_Data1,X
 	BEQ loc_12_A581
 	DEX
 	BPL loc_12_A577
 	BMI loc_12_A588
 loc_12_A581:
-	LDA dat_12_A443,X
+	LDA Map_TileClassify_Data2,X
 loc_12_A584:
 	LDY Temp_03
 	STA (TileMem_Ptr),Y
 loc_12_A588:
-	JSR sub_10_D5B7
+	JSR Map_TileNeighbors
 	RTS
 ; Each world's map: screens of 9 rows x 16 tiles, then $FF.
 Map_Layouts:
+Map_SharedData20 = * + 1
 	.word Map_Layout_W1
 	.word Map_Layout_W2
 	.word Map_Layout_W3
@@ -470,11 +471,11 @@ loc_12_B062:
 	TAY
 	LDA Map_RowTileset,Y
 	STA Temp_00
-	LDA Map_RowTileset+1,Y
+	LDA Map_SharedData21,Y
 	STA Temp_01
 	LDA Map_Columns,Y
 	STA Temp_02
-	LDA Map_Columns+1,Y
+	LDA Map_SharedData22,Y
 	STA Temp_03
 	LDA Map_ObjectPtrs,Y
 	STA Temp_04
@@ -870,6 +871,7 @@ Map_InitWorld_Data6 = * + 1
 	.word Map_ScreenStarts_W9
 	.word Map_ObjectPtrs_W9
 Map_RowTileset:
+Map_SharedData21 = * + 1
 	.word Map_RowTileset_W1
 	.word Map_RowTileset_W2
 	.word Map_RowTileset_W3
@@ -879,8 +881,9 @@ Map_RowTileset:
 	.word Map_RowTileset_W7
 	.word Map_RowTileset_W8
 	.word Map_RowTileset_W9
-	.word dat_12_B673
+	.word Map_SharedData21_08
 Map_Columns:
+Map_SharedData22 = * + 1
 	.word Map_Columns_W1
 	.word Map_Columns_W2
 	.word Map_Columns_W3
@@ -890,7 +893,7 @@ Map_Columns:
 	.word Map_Columns_W7
 	.word Map_Columns_W8
 	.word Map_Columns_W9
-	.word dat_12_B684
+	.word Map_SharedData22_08
 Map_ObjectPtrs:
 Map_InitWorld_Data7 = * + 1
 	.word Map_ObjectPtrs_W1
@@ -1187,10 +1190,10 @@ Map_Columns_W9:
 	.byte $08, $06, $0A, $04, $08, $0C, $06, $0A, $08
 Map_ObjectPtrs_W9:
 	.byte $00, $08, $11, $11
-dat_12_B673:
+Map_SharedData21_08:
 	.byte $2E, $21, $23, $6F, $6F, $AE, $AF, $A3, $2E, $2F, $23, $6F, $6F, $8F, $AE, $AF
 	.byte $A3
-dat_12_B684:
+Map_SharedData22_08:
 	.byte $01, $03, $05, $06, $0A, $02, $08, $0A, $11, $13, $15, $10, $1A, $12, $11, $13
 	.byte $15
 Map_InitWorld_Data7_08:
@@ -1201,7 +1204,7 @@ Map_InitWorld_Data8_08:
 	.byte $56, $B1, $F6, $B3, $4B, $01, $23, $B0, $78, $B2, $56, $B1, $BD, $AC, $00, $01
 	.byte $56, $B1, $EA, $AC, $00, $01, $02, $B4, $FB, $B7, $FB, $B5, $56, $B1, $8F, $AE
 	.byte $00, $01
-sub_12_B6D9:
+Map_PointLayout:
 	TXA
 	PHA
 	TXA
@@ -1209,24 +1212,24 @@ sub_12_B6D9:
 	TAX
 	LDA Map_Layouts,X
 	STA Temp_02
-	LDA Map_Layouts+1,X
+	LDA Map_SharedData20,X
 	STA Temp_03
 	LDA Map_RowTileset,X
 	STA Temp_04
-	LDA Map_RowTileset+1,X
+	LDA Map_SharedData21,X
 	STA Temp_05
 	LDA Map_Columns,X
 	STA Temp_06
-	LDA Map_Columns+1,X
+	LDA Map_SharedData22,X
 	STA Temp_07
 	PLA
 	TAX
 	RTS
-dat_12_B6FF:
+Map_LayoutTile_Data1:
 	.byte $E0
-dat_12_B700:
+Map_LayoutTile_Data2:
 	.byte $FF, $70, $00, $00, $01, $90, $01
-sub_12_B707:
+Map_LayoutTile:
 	TYA
 	PHA
 	LDA (Temp_04),Y
@@ -1245,10 +1248,10 @@ sub_12_B707:
 	TAY
 	LDA Temp_02
 	CLC
-	ADC dat_12_B6FF,Y
+	ADC Map_LayoutTile_Data1,Y
 	STA Temp_0A
 	LDA Temp_03
-	ADC dat_12_B700,Y
+	ADC Map_LayoutTile_Data2,Y
 	STA Temp_0B
 	LDY Temp_09
 	LDA (Temp_0A),Y

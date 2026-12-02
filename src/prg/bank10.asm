@@ -73,7 +73,7 @@ dat_10_C318:
 	.byte $29, $E0, $47, $E4, $29, $E7, $01, $E5, $29, $5C, $04, $D8, $F0, $E9, $EC, $29
 	.byte $40, $01, $EE, $29, $BA, $04, $FD, $F0, $BC, $EE, $29, $A3, $01, $FB, $2B, $D0
 	.byte $42, $00, $2B, $D6, $44, $00, $2B, $DE, $42, $00, $00
-sub_10_C393:
+Map_ScrollCalc:
 	LDA Scroll_X
 	LSR A
 	LSR A
@@ -115,10 +115,10 @@ loc_10_C3D2:
 	CPX #$08
 	BNE loc_10_C3A9
 	RTS
-dat_10_C3D8:
+Unused_10_C3E4_Data1:
 	.byte $BA, $BC, $E9, $FC, $F0, $00, $EC, $DA, $FC, $EB, $FC, $00
 ; No caller found.
-sub_10_C3E4:
+Unused_10_C3E4:
 	LDY Player_Current
 	LDX #$00
 	CPY #$00
@@ -127,7 +127,7 @@ sub_10_C3E4:
 loc_10_C3EF:
 	LDY #$00
 loc_10_C3F1:
-	LDA dat_10_C3D8,X
+	LDA Unused_10_C3E4_Data1,X
 	STA PPU_Buffer+3,Y
 	INX
 	INY
@@ -190,7 +190,7 @@ loc_10_C440:
 	LDA #$00
 	STA PPU_Buffer+9
 	RTS
-sub_10_C469:
+Map_DrawBottomRows:
 	LDA PPUSTATUS
 	LDA PPUCTRL_Shadow
 	AND #$FB
@@ -249,7 +249,7 @@ loc_10_C4C9:
 loc_10_C4D2:
 	LDA $8B
 	BEQ loc_10_C4D9
-	JMP Map_StartMusic_Sub6
+	JMP Map_StartMusic_Sub4
 loc_10_C4D9:
 	LDA $0710
 	BNE loc_10_C502
@@ -267,12 +267,12 @@ loc_10_C4D9:
 	LDA $05D2
 	EOR #$01
 	STA $05D2
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 loc_10_C502:
 	LDA Map_DrawStage
 	BEQ loc_10_C50D
 	JSR Map_DrawStep
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 loc_10_C50D:
 	LDY $5B
 	LDA Scroll_X
@@ -285,7 +285,7 @@ loc_10_C50D:
 	STA Scroll_XHi
 	JSR Scroll_CalcColumns
 	JSR Level_ScrollDraw
-	JSR sub_10_D122
+	JSR Map_InitSprites
 	DEC $0710
 	DEC $0710
 	BNE loc_10_C538
@@ -297,7 +297,7 @@ loc_10_C538:
 	BEQ loc_10_C54E
 loc_10_C53D:
 	JSR Map_DrawStep
-	JSR sub_10_CE86
+	JSR Map_DrawNextCard
 	LDA Map_DrawStage
 	BNE loc_10_C54E
 	LDA #$01
@@ -344,12 +344,12 @@ Map_StartMusic_Table1:
 	.word loc_10_C74E
 loc_10_C59A:
 	JSR Map_StartMusic_Sub1
-WorldMap_SharedSub1:
+Map_SharedSub1:
 	LDA $0711
-	BNE sub_10_C5A7
+	BNE Map_SharedSub2
 	LDA #$80
 	STA $0711
-sub_10_C5A7:
+Map_SharedSub2:
 	DEC $0711
 	BNE loc_10_C5AF
 	INC Map_State
@@ -375,15 +375,15 @@ loc_10_C5C1:
 	STA Sprite_RAM+137
 	RTS
 ; No caller found.
-sub_10_C5DD:
+Unused_Rts_10_C5DD:
 	RTS
 loc_10_C5DE:
-	JSR sub_10_C5FA
-	JMP Map_StartMusic_Sub10
-dat_10_C5E4:
+	JSR Map_State2
+	JMP Map_StartMusic_Sub8
+Map_State2_Data1:
 	.byte $29, $00, $88, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $29, $00, $88, $FF, $FF
 	.byte $FF, $FF, $FF, $FF, $FF, $FF
-sub_10_C5FA:
+Map_State2:
 	LDA #$0C
 	STA Page_A000
 	JSR MapPage_A000
@@ -427,7 +427,7 @@ loc_10_C63D:
 	BEQ loc_10_C659
 	LDY #$15
 loc_10_C644:
-	LDA dat_10_C5E4,Y
+	LDA Map_State2_Data1,Y
 	STA PPU_Buffer,Y
 	DEY
 	BPL loc_10_C644
@@ -523,7 +523,7 @@ loc_10_C6FE:
 	TXA
 	AND #$0F
 	BNE loc_10_C713
-	JSR sub_10_D684
+	JSR TileMem_NextScreen
 	LDA $20
 	AND #$F0
 	TAX
@@ -565,7 +565,7 @@ loc_10_C745:
 	JSR MapPage_A000
 	RTS
 loc_10_C74E:
-	JSR Map_StartMusic_Sub10
+	JSR Map_StartMusic_Sub8
 	LDA a:$008B
 	BNE loc_10_C761
 	INC $072B
@@ -574,39 +574,40 @@ loc_10_C74E:
 	JMP loc_10_CF63
 loc_10_C761:
 	RTS
-loc_10_C762:
+Map_State8:
 	LDA $0711
 	BNE loc_10_C76C
 	LDA #$10
 	STA $0711
 loc_10_C76C:
-	JSR sub_10_C5A7
+	JSR Map_SharedSub2
 	LDA $0711
 	BNE loc_10_C779
 	LDA #$00
 	STA $0500
 loc_10_C779:
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 WorldMap_Update:
 	LDA Map_State
 	JSR JumpTable_Dispatch
 WorldMap_Update_Table:
-	.word loc_10_C794
-	.word loc_10_C79F
-	.word sub_10_C5FA
-	.word loc_10_C808
-	.word loc_11_A5BD
-	.word loc_11_A69F
-	.word loc_11_A708
-	.word loc_11_A71D
-	.word loc_10_C762
-loc_10_C794:
+	.word Map_State0
+	.word Map_State1
+	.word Map_State2
+	.word Map_State3
+	.word Map_State4
+	.word Map_State5
+	.word Map_State6
+	.word Map_State7
+	.word Map_State8
+; Map_State 0: waits for the music before moving on.
+Map_State0:
 	LDA Music_CurrentB
 	BNE loc_10_C79C
 	INC Map_State
 loc_10_C79C:
 	JMP loc_10_C7FC
-loc_10_C79F:
+Map_State1:
 	LDA Pad_PressedNow
 	AND #$0C
 	BEQ loc_10_C7B5
@@ -639,7 +640,7 @@ loc_10_C7D6:
 	DEY
 	BPL loc_10_C7D6
 	JMP loc_10_C7E7
-WorldMap_Update_Data1:
+Map_SharedData1:
 	.byte $64, $61, $00, $50, $64, $61, $40, $58
 loc_10_C7E7:
 	LDA $7C41
@@ -653,18 +654,18 @@ loc_10_C7E7:
 loc_10_C7FC:
 	LDY #$07
 loc_10_C7FE:
-	LDA WorldMap_Update_Data1,Y
+	LDA Map_SharedData1,Y
 	STA Sprite_RAM+132,Y
 	DEY
 	BPL loc_10_C7FE
 	RTS
-loc_10_C808:
+Map_State3:
 	LDA $0711
 	BNE loc_10_C812
 	LDA #$10
 	STA $0711
 loc_10_C812:
-	JSR WorldMap_SharedSub1
+	JSR Map_SharedSub1
 	LDA Map_State
 	CMP #$04
 	BNE loc_10_C827
@@ -675,11 +676,11 @@ loc_10_C812:
 loc_10_C824:
 	INC Map_State
 loc_10_C827:
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 loc_10_C82A:
 	LDA #$0D
 	STA $072B
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 loc_10_C832:
 	LDA $0711
 	BNE loc_10_C83C
@@ -690,7 +691,7 @@ loc_10_C83C:
 	BNE loc_10_C844
 	INC $072B
 loc_10_C844:
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 loc_10_C847:
 	LDA $20
 	BEQ loc_10_C84E
@@ -708,7 +709,7 @@ loc_10_C860:
 	JSR Map_StartMusic_Sub2
 	LDA $0711
 	BEQ loc_10_C88F
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 Map_StartMusic_Data5:
 	.byte $29, $28, $29, $2A
 Map_StartMusic_Data6:
@@ -814,15 +815,15 @@ loc_10_C93A:
 	AND #$F0
 	STA Temp_01
 	LDY $20
-	JSR Map_StartMusic_Sub9
-	JMP sub_10_CE86
+	JSR Map_StartMusic_Sub7
+	JMP Map_DrawNextCard
 loc_10_C951:
 	LDA #$00
 	STA $0741
 	STA $20
 loc_10_C958:
 	INC $072B
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 Map_StartMusic_Sub2:
 	LDA $0711
 	AND #$04
@@ -837,9 +838,9 @@ loc_10_C96D:
 	BEQ loc_10_C97A
 	LDA #$0C
 	STA $072B
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 loc_10_C97A:
-	JSR sub_10_CE86
+	JSR Map_DrawNextCard
 	LDY #$08
 loc_10_C97F:
 	LDA $053C,Y
@@ -891,10 +892,10 @@ loc_10_C9B3:
 loc_10_C9DC:
 	LDA $0711
 	BNE loc_10_C9EC
-	JSR sub_11_B7B6
+	JSR Map_SaveObjects
 	LDA #$08
 	STA $0711
-	JSR sub_10_CE9F
+	JSR Map_CheckCards
 loc_10_C9EC:
 	DEC $0711
 	BNE loc_10_CA36
@@ -923,18 +924,18 @@ loc_10_CA17:
 	STA $073C,X
 	LDA #$0F
 	STA $072B
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 loc_10_CA2E:
 	INC $072B
 	LDA #$00
 	STA Map_State
 loc_10_CA36:
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 ; No caller found.
-sub_10_CA39:
+Unused_10_CA39:
 	LDA Map_State
 	JSR JumpTable_Dispatch
-dat_10_CA3F:
+Unused_10_CA39_Table:
 	.word loc_10_CCF0
 	.word loc_10_CD7B
 ; Draws part of the world map by Map_DrawStage; bank 62's map setup calls it until that is 0.
@@ -1024,7 +1025,7 @@ loc_10_CA86:
 	LDA #$00
 	STA $20
 loc_10_CAD5:
-	JMP sub_10_D122
+	JMP Map_InitSprites
 Map_DrawStep_Data2:
 	.byte $CC, $CC, $CC, $CC, $CC, $CC, $33, $33, $33, $33, $33, $33
 Map_DrawStep_Data3:
@@ -1090,7 +1091,7 @@ loc_10_CB5D:
 	STA $20
 	INC Map_DrawStage
 loc_10_CB94:
-	JMP sub_10_D122
+	JMP Map_InitSprites
 loc_10_CB97:
 	LDY #$18
 	LDX #$18
@@ -1142,7 +1143,7 @@ loc_10_CBC2:
 	STA Map_DrawStage
 	STA $20
 loc_10_CBF3:
-	JMP sub_10_D122
+	JMP Map_InitSprites
 loc_10_CBF6:
 	LDA #$00
 	STA $20
@@ -1229,7 +1230,7 @@ loc_10_CC8E:
 	STA MMC3_BANK_SELECT
 	LDA #$0B
 	STA MMC3_BANK_DATA
-	JMP sub_10_D122
+	JMP Map_InitSprites
 loc_10_CC9B:
 	LDA Scroll_X
 	LSR A
@@ -1277,19 +1278,19 @@ loc_10_CCC2:
 	STA Map_DrawStage
 	STA $20
 loc_10_CCED:
-	JMP sub_10_D122
+	JMP Map_InitSprites
 loc_10_CCF0:
 	INC Map_State
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 ; No caller found.
-sub_10_CCF6:
+Unused_10_CCF6:
 	LDX Player_Current
 	LDA #$00
 	STA $073A
 	STA $070F
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 ; No caller found.
-sub_10_CD04:
+Unused_10_CD04:
 	LDA #$03
 	STA $0713
 	LDA #$80
@@ -1299,18 +1300,18 @@ sub_10_CD04:
 	STA $073A
 	INC Map_State
 loc_10_CD19:
-	JMP sub_10_CE86
-Map_StartMusic_Data11:
+	JMP Map_DrawNextCard
+Map_LevelStateBits_Data1:
 	.byte $00, $00, $00, $00, $02, $00, $00, $00, $FE
-Map_StartMusic_Data12:
+Map_LevelStateBits_Data2:
 	.byte $00, $02, $FE, $00, $00, $00, $00, $00, $00
-Map_StartMusic_Data13:
+Map_LevelStateBits_Data3:
 	.byte $00, $00, $FF, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $01, $00, $00
 	.byte $00, $FF, $00, $01, $FF, $00, $00, $00, $00, $00, $00, $00, $00, $FF, $00, $00
 	.byte $00, $00, $00, $00, $06, $05, $0A, $09, $09, $0A, $05, $06
-Map_StartMusic_Data14:
+Unused_10_CD04_Data1:
 	.byte $50, $BC, $E0, $C9, $5F, $DF, $66, $BD, $E6
-dat_10_CD63:
+Unused_10_D5A0_Data1:
 	.byte $E9, $5F, $60, $EE, $16, $16, $27, $16, $2A, $17, $30, $16, $1A, $00, $00, $00
 	.byte $00, $0F, $0F, $16, $0F, $0F, $0F, $0F
 loc_10_CD7B:
@@ -1327,7 +1328,7 @@ loc_10_CD8D:
 	LDA $0711
 	BEQ loc_10_CD9D
 	DEC $0711
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 loc_10_CD9D:
 	LDA Pad_PressedNow
 	AND #$0F
@@ -1335,14 +1336,14 @@ loc_10_CD9D:
 	LDA #$02
 	STA Sound_RequestSFX1
 loc_10_CDA8:
-	JSR Map_StartMusic_Sub3
+	JSR sub_10_D174
 	AND #$C0
 	CLC
 	ROL A
 	ROL A
 	ROL A
 	TAY
-	JSR Map_StartMusic_Sub4
+	JSR Unused_10_CD04_Sub1
 	LDA Sound_RequestSFX6
 	BEQ loc_10_CDBF
 	LDA #$00
@@ -1377,7 +1378,7 @@ loc_10_CDEC:
 	LDA #$00
 	STA Map_State
 	STA $7973
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 loc_10_CDFF:
 	LDA Pad_PressedNow
 	AND #$80
@@ -1385,7 +1386,7 @@ loc_10_CDFF:
 	LDA $E5
 	LDY #$08
 loc_10_CE09:
-	CMP Map_StartMusic_Data14,Y
+	CMP Unused_10_CD04_Data1,Y
 	BEQ loc_10_CDE7
 	DEY
 	BPL loc_10_CE09
@@ -1400,9 +1401,9 @@ loc_10_CE09:
 	CMP $7CE7,Y
 	BCS loc_10_CDE7
 loc_10_CE21:
-	JMP sub_10_CE86
-sub_10_CE24:
-	JSR sub_10_D504
+	JMP Map_DrawNextCard
+Map_LevelStateBits:
+	JSR Map_WorldRange
 	LDA $7D4E,Y
 	STA Temp_00
 	STA $0786
@@ -1428,29 +1429,29 @@ loc_10_CE4E:
 	TAY
 	LDA $75,X
 	CLC
-	ADC Map_StartMusic_Data11,Y
+	ADC Map_LevelStateBits_Data1,Y
 	STA $75,X
 	LDA $79,X
 	CLC
-	ADC Map_StartMusic_Data12,Y
+	ADC Map_LevelStateBits_Data2,Y
 	STA $79,X
 	LDA $77,X
-	ADC Map_StartMusic_Data13,Y
+	ADC Map_LevelStateBits_Data3,Y
 	STA $77,X
 	LDA $7B,X
 	AND #$1F
-	BNE sub_10_CE86
-	JSR sub_10_CE9F
-	JSR Map_StartMusic_Sub3
+	BNE Map_DrawNextCard
+	JSR Map_CheckCards
+	JSR sub_10_D174
 	CMP #$E6
-	BNE sub_10_CE86
+	BNE Map_DrawNextCard
 	LDX Player_Current
 	LDA Random_Bytes+1,X
 	AND #$01
-	BNE sub_10_CE86
+	BNE Map_DrawNextCard
 	INC $072B
 	JMP loc_10_CDEC
-sub_10_CE86:
+Map_DrawNextCard:
 	LDA $072F
 	BEQ loc_10_CE95
 	SEC
@@ -1463,10 +1464,10 @@ loc_10_CE95:
 	LDA #$00
 	STA Temp_02
 	JMP loc_10_CF63
-sub_10_CE9F:
+Map_CheckCards:
 	TXA
 	PHA
-	JSR sub_10_CE24
+	JSR Map_LevelStateBits
 	TYA
 	BPL loc_10_CEB5
 	LDA #$00
@@ -1480,41 +1481,41 @@ loc_10_CEB5:
 	PLA
 	TAX
 	RTS
-dat_10_CEBD:
+Map_SharedData2:
 	.byte $20, $20, $30, $30, $20, $30, $30, $00
-dat_10_CEC5:
+Map_SharedData3:
 	.byte $27
-dat_10_CEC6:
+Map_SharedData4:
 	.byte $27
-dat_10_CEC7:
+Map_SharedData5:
 	.byte $41
-dat_10_CEC8:
+Map_SharedData6:
 	.byte $43, $55, $55, $57, $59, $55, $55, $57, $59, $5B, $5B, $5F, $5F, $63, $65, $67
 	.byte $69, $6B, $6B, $57, $59, $6D, $6D, $6F, $71, $27, $27, $43, $41, $55, $55, $59
 	.byte $57, $55, $55, $59, $57, $5D, $5D, $61, $61, $65, $63, $69, $67, $6B, $6B, $59
 	.byte $57, $6D, $6D, $71, $6F
-dat_10_CEFD:
+Map_SharedData7:
 	.byte $00
-dat_10_CEFE:
+Map_SharedData8:
 	.byte $40
-dat_10_CEFF:
+Map_SharedData9:
 	.byte $00
-dat_10_CF00:
+Map_SharedData10:
 	.byte $00, $00, $40, $00, $00, $00, $40, $00, $00, $00, $40, $00, $40, $00, $00, $00
 	.byte $00, $00, $40, $00, $00, $00, $40, $00, $00, $00, $40, $40, $40, $00, $40, $40
 	.byte $40, $00, $40, $40, $40, $00, $40, $00, $40, $40, $40, $40, $40, $00, $40, $40
 	.byte $40, $00, $40, $40, $40
-dat_10_CF35:
+Map_SharedData11:
 	.byte $0D, $0F, $00, $04, $05, $06
-dat_10_CF3B:
+Map_SharedData12:
 	.byte $0F
-dat_10_CF3C:
+Map_SharedData13:
 	.byte $0D, $2D, $2F, $0D, $0F, $3D, $3F
-dat_10_CF43:
+Map_SharedData14:
 	.byte $40
-dat_10_CF44:
+Map_SharedData15:
 	.byte $40, $00, $00, $00, $00, $00, $00
-dat_10_CF4B:
+Map_InitSprites_Data1:
 	.byte $10, $03, $01, $08, $10, $05, $01, $F0, $10, $0B, $01, $F8, $B0, $09, $01, $08
 	.byte $B0, $07, $01, $F0, $B0, $0B, $01, $F8
 loc_10_CF63:
@@ -1560,24 +1561,24 @@ loc_10_CFA0:
 	TAY
 loc_10_CFAE:
 	TYA
-	ORA dat_10_CEFD,X
+	ORA Map_SharedData7,X
 	STA Sprite_RAM+134
-	LDA dat_10_CEC5,X
+	LDA Map_SharedData3,X
 	STA Sprite_RAM+133
 	TYA
-	ORA dat_10_CEFE,X
+	ORA Map_SharedData8,X
 	STA Sprite_RAM+138
-	LDA dat_10_CEC6,X
+	LDA Map_SharedData4,X
 	STA Sprite_RAM+137
 	TYA
-	ORA dat_10_CEFF,X
+	ORA Map_SharedData9,X
 	STA Sprite_RAM+142
-	LDA dat_10_CEC7,X
+	LDA Map_SharedData5,X
 	STA Sprite_RAM+141
 	TYA
-	ORA dat_10_CF00,X
+	ORA Map_SharedData10,X
 	STA Sprite_RAM+146
-	LDA dat_10_CEC8,X
+	LDA Map_SharedData6,X
 	STA Sprite_RAM+145
 	LDA Sprite_RAM+133
 	CMP #$27
@@ -1598,7 +1599,7 @@ loc_10_CFF1:
 	BNE loc_10_D043
 loc_10_D008:
 	LDX Player_Current
-	LDA dat_10_CF35,X
+	LDA Map_SharedData11,X
 	STA Sprite_RAM+145
 	LDA #$03
 	STA Sprite_RAM+146
@@ -1612,13 +1613,13 @@ loc_10_D024:
 	LDA $96
 	AND #$06
 	TAY
-	LDA dat_10_CF3B,Y
+	LDA Map_SharedData12,Y
 	STA Sprite_RAM+141
-	LDA dat_10_CF3C,Y
+	LDA Map_SharedData13,Y
 	STA Sprite_RAM+145
-	LDA dat_10_CF43,Y
+	LDA Map_SharedData14,Y
 	STA Sprite_RAM+142
-	LDA dat_10_CF44,Y
+	LDA Map_SharedData15,Y
 	STA Sprite_RAM+146
 loc_10_D043:
 	LDA $072B
@@ -1640,7 +1641,7 @@ loc_10_D056:
 	BCC loc_10_D078
 	LDY World_Current
 	LDA $23
-	CMP dat_10_CEBD,Y
+	CMP Map_SharedData2,Y
 	BEQ loc_10_D091
 	LDX #$00
 	JMP loc_10_D085
@@ -1682,7 +1683,7 @@ loc_10_D091:
 	BNE loc_10_D0DC
 	LDA $75,X
 	STA Sprite_RAM+148
-	LDA dat_10_CF35,X
+	LDA Map_SharedData11,X
 	STA Sprite_RAM+149
 	LDA #$03
 	STA Sprite_RAM+150
@@ -1696,29 +1697,29 @@ loc_10_D0DC:
 	LDA $072B
 	CMP #$01
 	BCC loc_10_D0E6
-	JSR sub_11_AFBE
+	JSR Map_ObjectsRun
 loc_10_D0E6:
 	LDA World_Current
 	CMP #$08
 	BNE loc_10_D0F0
-	JSR sub_10_D111
+	JSR Map_DrawExtraSprites
 loc_10_D0F0:
 	RTS
-dat_10_D0F1:
+Map_DrawExtraSprites_Data1:
 	.byte $5C, $83, $01, $54, $48, $85, $01, $64, $28, $87, $01, $84, $48, $89, $01, $A4
 	.byte $5C, $8B, $01, $B4, $6F, $8D, $01, $A4, $8F, $8F, $01, $84, $6F, $91, $01, $64
-sub_10_D111:
+Map_DrawExtraSprites:
 	LDA a:$008B
 	BNE loc_10_D121
 	LDY #$1F
 loc_10_D118:
-	LDA dat_10_D0F1,Y
+	LDA Map_DrawExtraSprites_Data1,Y
 	STA Sprite_RAM+152,Y
 	DEY
 	BPL loc_10_D118
 loc_10_D121:
 	RTS
-sub_10_D122:
+Map_InitSprites:
 	LDA #$20
 	STA Temp_00
 	LDY #$60
@@ -1753,12 +1754,12 @@ loc_10_D128:
 	BPL loc_10_D128
 	LDY #$17
 loc_10_D16A:
-	LDA dat_10_CF4B,Y
+	LDA Map_InitSprites_Data1,Y
 	STA Sprite_RAM+108,Y
 	DEY
 	BPL loc_10_D16A
 	RTS
-Map_StartMusic_Sub3:
+sub_10_D174:
 	LDX Player_Current
 	LDA $77,X
 	ASL A
@@ -1784,7 +1785,7 @@ Map_StartMusic_Sub3:
 	STA $E5
 	RTS
 ; No caller found.
-sub_10_D19E:
+Unused_10_D19E:
 	LDX Player_Current
 	LDA $7D,X
 	EOR #$03
@@ -1794,7 +1795,7 @@ sub_10_D19E:
 loc_10_D1AB:
 	STA $7D,X
 	RTS
-Map_StartMusic_Data15:
+dat_10_D1AE:
 	.byte $01, $02, $04, $08, $02, $01, $08, $04
 dat_10_D1B6:
 dat_10_D1B7 = * + 1
@@ -1811,13 +1812,13 @@ dat_10_D1D8:
 dat_10_D1E5:
 	.byte $46, $46, $46, $B1, $AA, $AB, $B0, $DB, $BA, $3A, $6C, $6E, $52, $B2, $B2, $B1
 	.byte $B1, $00, $00, $01, $01
-Map_StartMusic_Data16:
+dat_10_D1FA:
 	.byte $00, $00, $10, $F0
-Map_StartMusic_Data17:
+dat_10_D1FE:
 	.byte $10, $F0, $00, $00
-Map_StartMusic_Data18:
+dat_10_D202:
 	.byte $00, $FF, $00, $00
-Map_StartMusic_Sub4:
+Unused_10_CD04_Sub1:
 	LDA Pad_HeldNow
 	STA Temp_03
 	LDA Debug_Unlocked
@@ -1845,7 +1846,7 @@ loc_10_D235:
 	LDA Temp_03
 	AND #$0F
 loc_10_D23B:
-	CMP Map_StartMusic_Data15,Y
+	CMP dat_10_D1AE,Y
 	BEQ loc_10_D244
 	DEY
 	BPL loc_10_D23B
@@ -1866,7 +1867,7 @@ loc_10_D24C:
 	STA Temp_00
 	LDA dat_10_D1B7,X
 	STA Temp_01
-	JSR sub_10_D2ED
+	JSR Map_TileInDirection
 	LDY #$09
 loc_10_D260:
 	CMP (Temp_00),Y
@@ -1894,14 +1895,14 @@ loc_10_D280:
 	LDX Player_Current
 	LDA $75,X
 	CLC
-	ADC Map_StartMusic_Data16,Y
+	ADC dat_10_D1FA,Y
 	STA Temp_00
 	LDA $79,X
 	CLC
-	ADC Map_StartMusic_Data17,Y
+	ADC dat_10_D1FE,Y
 	STA Temp_01
 	LDA $77,X
-	ADC Map_StartMusic_Data18,Y
+	ADC dat_10_D202,Y
 	STA Temp_02
 loc_10_D2A3:
 	LDA a:Pad_PressedNow
@@ -1912,7 +1913,7 @@ loc_10_D2A3:
 loc_10_D2AF:
 	RTS
 ; No caller found.
-sub_10_D2B0:
+Unused_10_D2B0:
 	LDY $0500,X
 	CPY Temp_00
 	BNE loc_10_D2A3
@@ -1938,24 +1939,25 @@ loc_10_D2CD:
 	LDX #$02
 	STX Sound_RequestSFX6
 	RTS
-dat_10_D2E1:
+Map_TileInDirection_Data1:
 	.byte $F0, $F0, $00, $E0
-dat_10_D2E5:
+Map_TileInDirection_Data2:
 	.byte $00, $FF, $00, $00
-dat_10_D2E9:
+Map_TileInDirection_Data3:
 	.byte $10, $F0, $00, $00
-sub_10_D2ED:
+; The map position next to the current player, in direction Y.
+Map_TileInDirection:
 	LDX Player_Current
 	LDA $75,X
 	CLC
-	ADC dat_10_D2E1,Y
+	ADC Map_TileInDirection_Data1,Y
 	STA Temp_0E
 	LDA $79,X
 	CLC
-	ADC dat_10_D2E9,Y
+	ADC Map_TileInDirection_Data3,Y
 	STA Temp_0F
 	LDA $77,X
-	ADC dat_10_D2E5,Y
+	ADC Map_TileInDirection_Data2,Y
 	ASL A
 	TAX
 	LDA TileMem_ScreenPtrs,X
@@ -1975,11 +1977,11 @@ sub_10_D2ED:
 	TAY
 	LDA (TileMem_Ptr),Y
 	RTS
-dat_10_D325:
+Map_ChangeTile_Data1:
 	.byte $F0, $20, $20, $F0
-dat_10_D329:
+Map_ChangeTile_Data2:
 	.byte $F0, $20, $20, $F0
-sub_10_D32D:
+Map_ChangeTile:
 	STA $0459
 	STY $0458
 	STX $045B
@@ -2001,7 +2003,7 @@ loc_10_D34A:
 loc_10_D351:
 	LDA $0459
 	CLC
-	ADC dat_10_D325,X
+	ADC Map_ChangeTile_Data1,X
 	STA $045C
 	LDA $0458
 	SEC
@@ -2024,7 +2026,7 @@ loc_10_D375:
 loc_10_D37C:
 	LDA $0458
 	CLC
-	ADC dat_10_D329,X
+	ADC Map_ChangeTile_Data2,X
 	STA $045D
 	LDA $0459
 	SEC
@@ -2033,22 +2035,22 @@ loc_10_D37C:
 loc_10_D38F:
 	LDA $045D
 	LDX $045C
-	JSR sub_10_D463
+	JSR Map_PPUAddrFromTilePos
 	LDA Temp_0E
 	STA $0447
 	LDA Temp_0F
 	STA $044B
-	JSR sub_10_D41D
+	JSR Map_TileRow
 	LDA $0447
 	STA $0451
 	LDA $044B
 	STA $0453
-	JSR sub_10_D3BD
+	JSR Map_ChangeTileStep
 	LDA #$00
 	STA PPU_Buffer,Y
 	STY PPU_BufferLen
 	RTS
-sub_10_D3BD:
+Map_ChangeTileStep:
 	LDA $045B
 	AND #$03
 	BNE loc_10_D3C9
@@ -2078,7 +2080,7 @@ loc_10_D3EA:
 	LDA #$FF
 	BNE loc_10_D3F6
 loc_10_D3F3:
-	JSR sub_10_D433
+	JSR Map_TileBlock
 loc_10_D3F6:
 	STA PPU_Buffer,Y
 	INY
@@ -2100,7 +2102,7 @@ loc_10_D419:
 	DEX
 	BPL loc_10_D3EA
 	RTS
-sub_10_D41D:
+Map_TileRow:
 	LDA $045D
 	AND #$F0
 	STA $045A
@@ -2112,10 +2114,10 @@ sub_10_D41D:
 	ORA $045A
 	STA $045A
 	RTS
-sub_10_D433:
+Map_TileBlock:
 	STY Temp_01
 	STX Temp_04
-	JSR sub_10_D482
+	JSR Map_TileAttrBits
 	LDY $045A
 	LDA $6450,Y
 	STA Temp_0A
@@ -2135,7 +2137,7 @@ sub_10_D433:
 	LDY Temp_01
 	LDX Temp_04
 	RTS
-sub_10_D463:
+Map_PPUAddrFromTilePos:
 	ASL A
 	ADC #$00
 	ASL A
@@ -2155,7 +2157,7 @@ sub_10_D463:
 	ORA Temp_0D
 	STA Temp_0F
 	RTS
-sub_10_D482:
+Map_TileAttrBits:
 	LDA $0453
 	AND #$01
 	STA $0455
@@ -2169,15 +2171,15 @@ loc_10_D497:
 	ROL $0455
 loc_10_D49B:
 	RTS
-dat_10_D49C:
+Map_LoadPaletteColors_Data1:
 	.byte $16, $36, $0F, $2A, $36, $0F, $2A, $26, $0F, $17, $36, $0F, $30, $36, $0F, $27
 	.byte $36, $16, $02, $05, $08, $0B, $0E, $11
 ; No caller found.
-sub_10_D4B4:
-	LDY dat_10_D52A,X
+Map_LoadPaletteColors:
+	LDY Map_LoadPaletteColors_Data2,X
 	LDX #$02
 loc_10_D4B9:
-	LDA dat_10_D49C,Y
+	LDA Map_LoadPaletteColors_Data1,Y
 	STA $07C4,X
 	DEY
 	DEX
@@ -2185,26 +2187,26 @@ loc_10_D4B9:
 	LDA #$06
 	STA $5E
 	RTS
-dat_10_D4C8:
+Map_SharedData16:
 	.byte $00
-dat_10_D4C9:
+Map_SharedData17:
 	.byte $0C, $17, $21, $2E, $3A, $48, $5A
 dat_10_D4D0:
 	.byte $63
 dat_10_D4D1:
 	.byte $6C, $7D
-sub_10_D4D3:
+Map_UpdateFromBank12:
 	LDA #$47
 	STA MMC3_BANK_SELECT
 	LDA #$0C
 	STA MMC3_BANK_DATA
 	LDX #$08
-	LDA dat_10_D4C9,X
+	LDA Map_SharedData17,X
 	SEC
 	SBC #$01
 	TAY
 	SEC
-	SBC dat_10_D4C8,X
+	SBC Map_SharedData16,X
 	TAX
 loc_10_D4EB:
 	LDA Map_RowTileset_W9,X
@@ -2219,14 +2221,15 @@ loc_10_D4F9:
 	ORA #$10
 	STA $7D4E,Y
 	JMP MapPage_A000
-sub_10_D504:
+; The current world's range in bank 12's per-world tables.
+Map_WorldRange:
 	LDA #$0C
 	STA Page_A000
 	JSR MapPage_A000
 	LDX World_Current
-	LDA dat_10_D4C9,X
+	LDA Map_SharedData17,X
 	SEC
-	SBC dat_10_D4C8,X
+	SBC Map_SharedData16,X
 	SEC
 	SBC #$01
 	TAY
@@ -2235,12 +2238,12 @@ sub_10_D504:
 	TAX
 	LDA Map_RowTileset,X
 	STA Temp_02
-	LDA Map_RowTileset+1,X
+	LDA Map_SharedData21,X
 	STA Temp_03
 	LDA Map_Columns,X
-dat_10_D52A:
+Map_LoadPaletteColors_Data2:
 	STA Temp_04
-	LDA Map_Columns+1,X
+	LDA Map_SharedData22,X
 	STA Temp_05
 	LDX Player_Current
 	LDA $77,X
@@ -2268,7 +2271,7 @@ loc_10_D54C:
 	CMP Temp_01
 	BNE loc_10_D570
 	LDX World_Current
-	LDA dat_10_D4C8,X
+	LDA Map_SharedData16,X
 	STA Temp_00
 	TYA
 	CLC
@@ -2285,28 +2288,28 @@ loc_10_D570:
 	PLA
 	PLA
 	JMP loc_10_D567
-sub_10_D578:
+Map_TileInfo:
 	LDY a:$00E5
 	LDA #$0C
 	STA Page_A000
 	JSR MapPage_A000
-	LDA dat_12_A000,Y
+	LDA Map_TileInfo_Data1,Y
 	STA Temp_00
-	LDA dat_12_A100,Y
+	LDA Map_TileInfo_Data2,Y
 	STA Temp_01
-	LDA dat_12_A200,Y
+	LDA Map_TileInfo_Data3,Y
 	STA Temp_02
-	LDA dat_12_A300,Y
+	LDA Map_TileInfo_Data4,Y
 	STA Temp_03
 	LDA #$0B
 	STA Page_A000
 	JSR MapPage_A000
 	RTS
 ; No caller found.
-sub_10_D5A0:
+Unused_10_D5A0:
 	LDX #$03
 loc_10_D5A2:
-	CMP dat_10_CD63,X
+	CMP Unused_10_D5A0_Data1,X
 	BEQ loc_10_D5AE
 	DEX
 	BPL loc_10_D5A2
@@ -2314,21 +2317,21 @@ loc_10_D5A2:
 	CMP #$10
 loc_10_D5AE:
 	RTS
-dat_10_D5AF:
+Map_TileVariant_Data1:
 	.byte $00, $00, $F0, $10
-dat_10_D5B3:
+Map_TileVariant_Data2:
 	.byte $F0, $10, $00, $00
-sub_10_D5B7:
+Map_TileNeighbors:
 	TYA
 	SEC
 	SBC #$10
 	TAY
-	JSR sub_10_D621
+	JSR Map_TileVariant
 	TYA
 	CLC
 	ADC #$20
 	TAY
-	JSR sub_10_D621
+	JSR Map_TileVariant
 	LDA TileMem_Ptr
 	PHA
 	LDA TileMem_Ptr+1
@@ -2356,7 +2359,7 @@ sub_10_D5B7:
 loc_10_D5EE:
 	DEY
 loc_10_D5EF:
-	JSR sub_10_D621
+	JSR Map_TileVariant
 loc_10_D5F2:
 	PLA
 	TAY
@@ -2368,7 +2371,7 @@ loc_10_D5F2:
 	AND #$0F
 	CMP #$0F
 	BNE loc_10_D60A
-	JSR sub_10_D684
+	JSR TileMem_NextScreen
 	TYA
 	AND #$F0
 	TAY
@@ -2376,15 +2379,15 @@ loc_10_D5F2:
 loc_10_D60A:
 	INY
 loc_10_D60B:
-	JSR sub_10_D621
+	JSR Map_TileVariant
 	RTS
-dat_10_D60F:
+Map_TileVariant_Data3:
 	.byte $6B, $6C, $3B, $3C, $D4, $D5, $6D, $6E
-dat_10_D617:
+Map_TileVariant_Data4:
 	.byte $45, $46, $39, $3A, $DA, $DB, $45, $46
-dat_10_D61F:
+Map_TileVariant_Data5:
 	.byte $05, $07
-sub_10_D621:
+Map_TileVariant:
 	LDA $7C1B
 	AND #$20
 	ASL A
@@ -2393,15 +2396,15 @@ sub_10_D621:
 	ROL A
 	AND #$01
 	TAX
-	LDA dat_10_D61F,X
+	LDA Map_TileVariant_Data5,X
 	TAX
 	LDA (TileMem_Ptr),Y
 	STA $E5
 loc_10_D635:
 	LDA $E5
-	CMP dat_10_D60F,X
+	CMP Map_TileVariant_Data3,X
 	BNE loc_10_D670
-	LDA dat_10_D617,X
+	LDA Map_TileVariant_Data4,X
 	STA (TileMem_Ptr),Y
 	STA $E5
 	LDA $7C1B
@@ -2416,14 +2419,14 @@ loc_10_D635:
 	LDY Player_Current
 	LDA a:$0075,Y
 	CLC
-	ADC dat_10_D5B3,X
+	ADC Map_TileVariant_Data2,X
 	PHA
 	LDA a:$0079,Y
 	CLC
-	ADC dat_10_D5AF,X
+	ADC Map_TileVariant_Data1,X
 	TAX
 	PLA
-	JSR sub_11_AB48
+	JSR Map_QueueTileChange
 	PLA
 	TAY
 	PLA
@@ -2442,7 +2445,7 @@ loc_10_D67C:
 loc_10_D680:
 	INC $7C1B
 	RTS
-sub_10_D684:
+TileMem_NextScreen:
 	LDA TileMem_Ptr
 	CLC
 	ADC #$B0
@@ -2455,18 +2458,18 @@ Reset_Main_Sub2:
 	LDX World_Current
 	LDA #$00
 	STA $7C29
-sub_10_D69A:
+Map_ApplyLevelStates:
 	LDA #$00
 	STA $045F
 	STA $0460
-	JSR sub_12_B6D9
-	LDA dat_10_D4C9,X
+	JSR Map_PointLayout
+	LDA Map_SharedData17,X
 	SEC
-	SBC dat_10_D4C8,X
+	SBC Map_SharedData16,X
 	STA Temp_08
 	LDY #$00
 loc_10_D6B0:
-	JSR sub_12_B707
+	JSR Map_LayoutTile
 	TYA
 	PHA
 	PHA
@@ -2475,7 +2478,7 @@ loc_10_D6B0:
 	BCC loc_10_D6CB
 	LDY #$08
 loc_10_D6BE:
-	LDA dat_10_D71E,Y
+	LDA Map_ApplyLevelStates_Data1,Y
 	CMP Temp_09
 	BEQ loc_10_D6CB
 	DEY
@@ -2491,7 +2494,7 @@ loc_10_D6CB:
 	PLA
 	PHA
 	CLC
-	ADC dat_10_D4C8,X
+	ADC Map_SharedData16,X
 	TAY
 	LDA $7D4E,Y
 	ORA #$17
@@ -2499,14 +2502,14 @@ loc_10_D6CB:
 loc_10_D6E8:
 	PLA
 	CLC
-	ADC dat_10_D4C8,X
+	ADC Map_SharedData16,X
 	TAY
 	LDA $7D4E,Y
 	AND #$07
 	TAY
 	LDA $045F
 	CLC
-	ADC dat_10_D726,Y
+	ADC Map_SharedData18,Y
 	STA $045F
 	PLA
 	TAY
@@ -2515,23 +2518,23 @@ loc_10_D6E8:
 	BCC loc_10_D6B0
 	LDA $7DD8
 	BEQ loc_10_D71D
-	LDA #.bank(sub_11_B713)
+	LDA #.bank(Map_ObjectTable)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_11_B713
+	JSR Map_ObjectTable
 	LDA #$0C
 	STA Page_A000
 	JSR MapPage_A000
 loc_10_D71D:
 	RTS
-dat_10_D71E:
+Map_ApplyLevelStates_Data1:
 	.byte $67, $EB, $6A, $65, $5E, $69, $EC, $E6
-dat_10_D726:
+Map_SharedData18:
 	.byte $00, $01, $01, $02, $01, $02, $02, $03
-Map_StartMusic_Sub5:
+Map_StartMusic_Sub3:
 	LDA #$08
 	BNE loc_10_D734
-sub_10_D732:
+Map_RefreshTiles:
 	LDA #$0A
 loc_10_D734:
 	STA Temp_0F
@@ -2545,7 +2548,7 @@ loc_10_D744:
 	PHA
 	LDA $0460
 	PHA
-	JSR sub_10_D69A
+	JSR Map_ApplyLevelStates
 	PLA
 	CLC
 	ADC $0460
@@ -2595,7 +2598,7 @@ loc_10_D792:
 loc_10_D7A5:
 	LDA #$01
 	STA $7C29
-	JSR sub_10_D69A
+	JSR Map_ApplyLevelStates
 	DEX
 	BPL loc_10_D7A5
 	LDA $B3
@@ -2686,29 +2689,29 @@ loc_10_D838:
 	BCC loc_10_D825
 	RTS
 ; Runs the routine below for X = 6..0 (far-called from bank 27).
-sub_10_D840:
+Map_RefreshAll:
 	LDX #$06
 loc_10_D842:
-	JSR sub_10_D849
+	JSR Map_RefreshWorld
 	DEX
 	BPL loc_10_D842
 	RTS
-sub_10_D849:
-	JSR sub_12_B6D9
-	LDA dat_10_D4C9,X
+Map_RefreshWorld:
+	JSR Map_PointLayout
+	LDA Map_SharedData17,X
 	SEC
-	SBC dat_10_D4C8,X
+	SBC Map_SharedData16,X
 	STA Temp_08
 	LDY #$00
 loc_10_D857:
-	JSR sub_12_B707
+	JSR Map_LayoutTile
 	LDA Temp_09
 	CMP #$50
 	BNE loc_10_D871
 	TYA
 	PHA
 	CLC
-	ADC dat_10_D4C8,X
+	ADC Map_SharedData16,X
 	TAY
 	LDA $7D4E,Y
 	AND #$EF

@@ -140,11 +140,11 @@ loc_27_A126:
 loc_27_A139:
 	LDA Pad_PressedNow
 	BPL loc_27_A182
-	LDA #<sub_10_D4D3
+	LDA #<Map_UpdateFromBank12
 	STA FarCall_Target
-	LDA #>sub_10_D4D3
+	LDA #>Map_UpdateFromBank12
 	STA FarCall_Target+1
-	LDA #.bank(sub_10_D4D3)
+	LDA #.bank(Map_UpdateFromBank12)
 	JSR FarCall_MapC000
 	LDY $0787
 	BEQ loc_27_A17B
@@ -156,9 +156,9 @@ loc_27_A139:
 	STA FarCall_Target+1
 	LDA #.bank(sub_26_ABF2)
 	JSR FarCall_MapA000
-	LDA #<sub_10_D840
+	LDA #<Map_RefreshAll
 	STA FarCall_Target
-	LDA #>sub_10_D840
+	LDA #>Map_RefreshAll
 	STA FarCall_Target+1
 	LDA #$0C
 	JSR FarCall_MapA000
@@ -382,9 +382,9 @@ MapTitleScreenBanks_Sub2:
 loc_27_A98E:
 	TXA
 	PHA
-	LDA #<sub_10_D732
+	LDA #<Map_RefreshTiles
 	STA FarCall_Target
-	LDA #>sub_10_D732
+	LDA #>Map_RefreshTiles
 	STA FarCall_Target+1
 	LDA #$0C
 	JSR FarCall_MapA000

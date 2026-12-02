@@ -1246,7 +1246,7 @@ loc_22_CF7F:
 	DEY
 	BPL loc_22_CF7F
 	RTS
-loc_22_CF89:
+NMI_Mode40:
 	LDA #$00
 	STA PPUMASK
 	STA OAMADDR
@@ -1256,9 +1256,9 @@ loc_22_CF89:
 	LDA $5E
 	ASL A
 	TAX
-	LDA dat_22_D06F,X
+	LDA NMI_Mode40_Data1,X
 	STA $69
-	LDA dat_22_D070,X
+	LDA NMI_Mode40_Data2,X
 	STA $6A
 	JSR sub_26_B291
 	LDA #$00
@@ -1349,9 +1349,9 @@ loc_22_D036:
 	PLA
 	PLP
 	RTI
-dat_22_D06F:
+NMI_Mode40_Data1:
 	.byte $01
-dat_22_D070:
+NMI_Mode40_Data2:
 	.byte $03, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $BE, $07
 dat_22_D07D:
 	.byte $20, $20, $60, $FC, $20, $40, $60, $FC, $20, $61, $5E, $A1, $22, $E0, $60, $FF

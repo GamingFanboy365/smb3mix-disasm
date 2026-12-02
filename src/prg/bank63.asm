@@ -1069,14 +1069,14 @@ loc_63_F4B5:
 ; NMI handlers by mode ($0100 / 16), through RTS.
 NMI_ModeTable:
 NMI_Data3 = * + 1
-	.word loc_63_F4D4 - 1
+	.word NMI_Mode00 - 1
 	.word NMI_TitleScreen - 1
-	.word loc_22_CF89 - 1
-	.word loc_63_F676 - 1
-	.word loc_63_F58D - 1
-	.word loc_63_F676 - 1
+	.word NMI_Mode40 - 1
+	.word NMI_Mode60 - 1
+	.word NMI_Mode80 - 1
+	.word NMI_Mode60 - 1
 	.word NMI_Gameplay - 1
-loc_63_F4D4:
+NMI_Mode00:
 	LDA #$47
 	STA MMC3_BANK_SELECT
 	LDA #$1A
@@ -1098,7 +1098,7 @@ NMI_Gameplay:
 	STA MMC3_BANK_DATA
 	JSR sub_26_B2DA
 	JSR sub_26_B291
-	JSR NMI_Gameplay_Sub3
+	JSR NMI_SharedSub1
 	JSR MMC3_RestorePages
 	LDA $5E
 	BNE loc_63_F517
@@ -1163,7 +1163,7 @@ loc_63_F565:
 	PLA
 	PLP
 	RTI
-loc_63_F58D:
+NMI_Mode80:
 	LDA #$00
 	STA PPUMASK
 	STA OAMADDR
@@ -1178,7 +1178,7 @@ loc_63_F58D:
 	STA MMC3_BANK_DATA
 	JSR sub_26_B38D
 	JSR sub_26_B291
-	JSR NMI_Gameplay_Sub3
+	JSR NMI_SharedSub1
 	JSR MMC3_RestorePages
 	LDA $5E
 	BNE loc_63_F5C3
@@ -1224,10 +1224,10 @@ loc_63_F604:
 	BEQ loc_63_F625
 	CMP #$01
 	BNE loc_63_F622
-	JSR NMI_Gameplay_Sub1
+	JSR NMI_Mode00_Sub1
 	JMP loc_63_F625
 loc_63_F622:
-	JSR NMI_Gameplay_Sub2
+	JSR NMI_Mode00_Sub3
 loc_63_F625:
 	LDA PPUSTATUS
 	LDA $13
@@ -1262,7 +1262,7 @@ loc_63_F660:
 	CLI
 	DEC Frame_SyncFlag
 	JMP loc_63_F565
-loc_63_F676:
+NMI_Mode60:
 	LDA #$00
 	STA PPUMASK
 	STA OAMADDR
@@ -1277,7 +1277,7 @@ loc_63_F676:
 	STA MMC3_BANK_DATA
 	JSR sub_26_B2DA
 	JSR sub_26_B291
-	JSR NMI_Gameplay_Sub3
+	JSR NMI_SharedSub1
 	JSR MMC3_RestorePages
 	LDA $5E
 	BNE loc_63_F6AC
@@ -1416,10 +1416,10 @@ IRQ_ModeTable:
 IRQ_Data1 = * + 1
 	.word IRQ_Gameplay - 1
 	.word IRQ_TitleScreen - 1
-	.word loc_63_F982 - 1
-	.word loc_63_FADA - 1
-	.word loc_63_F8A6 - 1
-	.word loc_63_FB73 - 1
+	.word IRQ_Mode40 - 1
+	.word IRQ_Mode60 - 1
+	.word IRQ_Mode80 - 1
+	.word IRQ_ModeA0 - 1
 ; IRQ_Mode $00: the map and levels.
 IRQ_Gameplay:
 	LDA Level_IsVertical
@@ -1519,7 +1519,7 @@ loc_63_F892:
 	STA PPUSCROLL
 	LDA Scroll_Y
 	STA PPUSCROLL
-loc_63_F8A6:
+IRQ_Mode80:
 	STA MMC3_IRQ_DISABLE
 loc_63_F8A9:
 	LDA MMC3_SelectShadow
@@ -1616,8 +1616,8 @@ loc_63_F966:
 	STA PPUSCROLL
 	LDA Scroll_Y
 	STA PPUSCROLL
-	JMP loc_63_F8A6
-loc_63_F982:
+	JMP IRQ_Mode80
+IRQ_Mode40:
 	LDA $0378
 	BMI loc_63_F98C
 	BEQ loc_63_F9DC
@@ -1768,22 +1768,22 @@ loc_63_FA50:
 	STA PPUSCROLL
 	LDA #$00
 	STA $0378
-	JMP loc_63_F8A6
-IRQ_Gameplay_Data1:
+	JMP IRQ_Mode80
+IRQ_Mode60_Data1:
 	.byte $02, $02, $02, $06
-IRQ_Gameplay_Data2:
+IRQ_Mode60_Data2:
 	.byte $34, $34, $34, $00
-loc_63_FADA:
+IRQ_Mode60:
 	STA MMC3_IRQ_DISABLE
 	STA MMC3_IRQ_ENABLE
 	LDY $0378
 	CPY #$03
 	BEQ loc_63_FAF0
-	LDA IRQ_Gameplay_Data2,Y
+	LDA IRQ_Mode60_Data2,Y
 	STA MMC3_IRQ_LATCH
 	STA MMC3_IRQ_ENABLE
 loc_63_FAF0:
-	LDX IRQ_Gameplay_Data1,Y
+	LDX IRQ_Mode60_Data1,Y
 loc_63_FAF3:
 	NOP
 	DEX
@@ -1839,8 +1839,8 @@ loc_63_FB5A:
 	STA PPUSCROLL
 	LDA #$00
 	STA $0378
-	JMP loc_63_F8A6
-loc_63_FB73:
+	JMP IRQ_Mode80
+IRQ_ModeA0:
 	STA MMC3_IRQ_DISABLE
 	STA MMC3_IRQ_ENABLE
 	LDA $0378
@@ -1947,7 +1947,7 @@ loc_63_FBE6:
 	STA PPUSCROLL
 	LDA #$00
 	STA $0378
-	JMP loc_63_F8A6
+	JMP IRQ_Mode80
 ; Writes Page_C000 and Page_A000 back to the MMC3 (after something else has switched banks).
 MMC3_RestorePages:
 	LDA #$46

@@ -7,170 +7,171 @@ Blocks_B11:
 	.byte $00, $01, $02, $03, $04, $05, $06, $07
 Map_PlacePlayers_Data1:
 	.byte $02, $04, $03, $FF, $03, $04, $03, $05
-dat_11_A010:
-dat_11_A011 = * + 1
-	.word dat_11_A074
-	.word dat_11_A07D
-	.word dat_11_A086
-	.word dat_11_A08F
-	.word dat_11_A098
-	.word dat_11_A0A1
-	.word dat_11_A0AA
-	.word dat_11_A0B3
+Map_ObjTableA:
+Map_LoadObjects_Data1 = * + 1
+	.word Map_ObjTableA_00
+	.word Map_LoadObjects_Data1_00
+	.word Map_LoadObjects_Data1_01
+	.word Map_LoadObjects_Data1_02
+	.word Map_LoadObjects_Data1_03
+	.word Map_LoadObjects_Data1_04
+	.word Map_LoadObjects_Data1_05
+	.word Map_LoadObjects_Data1_06
 	.byte $00, $00, $BC, $A0
-dat_11_A024:
-dat_11_A025 = * + 1
-	.word dat_11_A0C5
-	.word dat_11_A0CE
-	.word dat_11_A0D7
-	.word dat_11_A0E0
-	.word dat_11_A0E9
-	.word dat_11_A0F2
-	.word dat_11_A0FB
-	.word dat_11_A104
+Map_ObjTableB:
+Map_LoadObjects_Data2 = * + 1
+	.word Map_ObjTableB_00
+	.word Map_LoadObjects_Data2_00
+	.word Map_LoadObjects_Data2_01
+	.word Map_LoadObjects_Data2_02
+	.word Map_LoadObjects_Data2_03
+	.word Map_LoadObjects_Data2_04
+	.word Map_LoadObjects_Data2_05
+	.word Map_LoadObjects_Data2_06
 	.byte $00, $00, $0D, $A1
-dat_11_A038:
-dat_11_A039 = * + 1
-	.word dat_11_A116
-	.word dat_11_A11F
-	.word dat_11_A128
-	.word dat_11_A131
-	.word dat_11_A13A
-	.word dat_11_A143
-	.word dat_11_A14C
-	.word dat_11_A155
+Map_ObjTableC:
+Map_LoadObjects_Data3 = * + 1
+	.word Map_ObjTableC_00
+	.word Map_LoadObjects_Data3_00
+	.word Map_LoadObjects_Data3_01
+	.word Map_LoadObjects_Data3_02
+	.word Map_LoadObjects_Data3_03
+	.word Map_LoadObjects_Data3_04
+	.word Map_LoadObjects_Data3_05
+	.word Map_LoadObjects_Data3_06
 	.byte $00, $00, $5E, $A1
-dat_11_A04C:
-dat_11_A04D = * + 1
-	.word dat_11_A167
-	.word dat_11_A170
-	.word dat_11_A179
-	.word dat_11_A182
-	.word dat_11_A18B
-	.word dat_11_A194
-	.word dat_11_A19D
-	.word dat_11_A1A6
+Map_ObjTableD:
+Map_SharedData19 = * + 1
+	.word Map_ObjTableD_00
+	.word Map_SharedData19_00
+	.word Map_SharedData19_01
+	.word Map_SharedData19_02
+	.word Map_SharedData19_03
+	.word Map_SharedData19_04
+	.word Map_SharedData19_05
+	.word Map_SharedData19_06
 	.byte $00, $00, $AF, $A1
-dat_11_A060:
-dat_11_A061 = * + 1
-	.word dat_11_A1B8
-	.word dat_11_A1C1
-	.word dat_11_A1CA
-	.word dat_11_A1D3
-	.word dat_11_A1DC
-	.word dat_11_A1E5
-	.word dat_11_A1EE
-	.word dat_11_A1F7
+Map_ObjTableE:
+Map_LoadObjects_Data4 = * + 1
+	.word Map_ObjTableE_00
+	.word Map_LoadObjects_Data4_00
+	.word Map_LoadObjects_Data4_01
+	.word Map_LoadObjects_Data4_02
+	.word Map_LoadObjects_Data4_03
+	.word Map_LoadObjects_Data4_04
+	.word Map_LoadObjects_Data4_05
+	.word Map_LoadObjects_Data4_06
 	.byte $00, $00, $00, $A2
-dat_11_A074:
+Map_ObjTableA_00:
 	.byte $60, $40, $80, $80, $80, $40, $60, $00, $F0
-dat_11_A07D:
+Map_LoadObjects_Data1_00:
 	.byte $60, $80, $80, $80, $60, $60, $00, $00, $00
-dat_11_A086:
+Map_LoadObjects_Data1_01:
 	.byte $A0, $80, $60, $50, $40, $60, $70, $80, $60
-dat_11_A08F:
+Map_LoadObjects_Data1_02:
 	.byte $40, $60, $80, $80, $60, $80, $40, $00, $00
-dat_11_A098:
+Map_LoadObjects_Data1_03:
 	.byte $60, $40, $40, $A0, $20, $40, $80, $00, $00
-dat_11_A0A1:
+Map_LoadObjects_Data1_04:
 	.byte $40, $60, $80, $20, $60, $60, $00, $00, $00
-dat_11_A0AA:
+Map_LoadObjects_Data1_05:
 	.byte $30, $50, $50, $50, $50, $70, $70, $90, $50
-dat_11_A0B3:
+Map_LoadObjects_Data1_06:
 	.byte $50, $70, $50, $70, $00, $00, $00, $00, $00, $80, $60, $00, $00, $00, $00, $00
 	.byte $00, $F0
-dat_11_A0C5:
+Map_ObjTableB_00:
 	.byte $01, $00, $00, $01, $00, $00, $01, $00, $00
-dat_11_A0CE:
+Map_LoadObjects_Data2_00:
 	.byte $00, $00, $00, $01, $00, $01, $00, $00, $00
-dat_11_A0D7:
+Map_LoadObjects_Data2_01:
 	.byte $00, $00, $00, $00, $00, $01, $01, $00, $01
-dat_11_A0E0:
+Map_LoadObjects_Data2_02:
 	.byte $00, $00, $00, $00, $00, $01, $01, $00, $00
-dat_11_A0E9:
+Map_LoadObjects_Data2_03:
 	.byte $00, $00, $01, $01, $01, $00, $01, $00, $00
-dat_11_A0F2:
+Map_LoadObjects_Data2_04:
 	.byte $00, $00, $00, $01, $00, $00, $00, $00, $00
-dat_11_A0FB:
+Map_LoadObjects_Data2_05:
 	.byte $00, $00, $00, $00, $00, $00, $01, $01, $01
-dat_11_A104:
+Map_LoadObjects_Data2_06:
 	.byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $01, $00, $00, $00, $00, $00, $00
 	.byte $00, $00
-dat_11_A116:
+Map_ObjTableC_00:
 	.byte $00, $40, $60, $60, $E0, $A0, $40, $00, $00
-dat_11_A11F:
+Map_LoadObjects_Data3_00:
 	.byte $40, $80, $C0, $00, $A0, $40, $00, $00, $00
-dat_11_A128:
+Map_LoadObjects_Data3_01:
 	.byte $40, $60, $A0, $20, $80, $20, $10, $80, $70
-dat_11_A131:
+Map_LoadObjects_Data3_02:
 	.byte $40, $60, $E0, $C0, $80, $00, $60, $00, $00
-dat_11_A13A:
+Map_LoadObjects_Data3_03:
 	.byte $40, $C0, $00, $00, $20, $60, $00, $00, $00
-dat_11_A143:
+Map_LoadObjects_Data3_04:
 	.byte $40, $80, $C0, $00, $E0, $40, $00, $00, $00
-dat_11_A14C:
+Map_LoadObjects_Data3_05:
 	.byte $40, $C0, $E0, $A0, $20, $E0, $C0, $A0, $80
-dat_11_A155:
+Map_LoadObjects_Data3_06:
 	.byte $80, $C0, $40, $80, $00, $00, $00, $00, $00, $60, $C0, $00, $00, $00, $00, $00
 	.byte $00, $00
-dat_11_A167:
+Map_ObjTableD_00:
 	.byte $03, $04, $04, $04, $03, $05, $05, $00, $00
-dat_11_A170:
+Map_SharedData19_00:
 	.byte $04, $03, $03, $04, $06, $06, $00, $00, $00
-dat_11_A179:
+Map_SharedData19_01:
 	.byte $03, $04, $01, $01, $03, $03, $01, $04, $01
-dat_11_A182:
+Map_SharedData19_02:
 	.byte $04, $04, $03, $03, $07, $07, $07, $00, $00
-dat_11_A18B:
+Map_SharedData19_03:
 	.byte $04, $03, $04, $03, $03, $08, $08, $00, $00
-dat_11_A194:
+Map_SharedData19_04:
 	.byte $04, $03, $04, $03, $09, $09, $00, $00, $00
-dat_11_A19D:
+Map_SharedData19_05:
 	.byte $02, $02, $02, $04, $04, $03, $03, $03, $02
-dat_11_A1A6:
+Map_SharedData19_06:
 	.byte $03, $03, $03, $04, $00, $00, $00, $00, $00, $0B, $0B, $00, $00, $00, $00, $00
 	.byte $00, $00
-dat_11_A1B8:
+Map_ObjTableE_00:
 	.byte $00, $00, $00, $00, $00, $02, $07, $00, $00
-dat_11_A1C1:
+Map_LoadObjects_Data4_00:
 	.byte $00, $00, $00, $00, $02, $07, $00, $00, $00
-dat_11_A1CA:
+Map_LoadObjects_Data4_01:
 	.byte $00, $00, $05, $09, $00, $00, $00, $00, $00
-dat_11_A1D3:
+Map_LoadObjects_Data4_02:
 	.byte $00, $00, $07, $09, $03, $03, $07, $00, $00
-dat_11_A1DC:
+Map_LoadObjects_Data4_03:
 	.byte $00, $00, $0B, $07, $09, $04, $05, $00, $00
-dat_11_A1E5:
+Map_LoadObjects_Data4_04:
 	.byte $00, $00, $00, $0D, $02, $04, $00, $00, $00
-dat_11_A1EE:
+Map_LoadObjects_Data4_05:
 	.byte $00, $00, $00, $00, $00, $00, $00, $00, $00
-dat_11_A1F7:
+Map_LoadObjects_Data4_06:
 	.byte $00, $00, $00, $00, $06, $00, $00, $00, $00, $06, $06, $00, $00, $00, $00, $00
 	.byte $00, $00, $03, $04, $05, $01, $03, $05, $01, $01, $00, $00, $00, $00, $00, $00
 	.byte $00, $00
-sub_11_A219:
+; Points Temp_08-0F at the current world's five tables of map objects (Map_ObjTableA-E).
+Map_LoadObjects:
 	LDA World_Current
 	ASL A
 	TAX
-	LDA dat_11_A010,X
+	LDA Map_ObjTableA,X
 	STA Temp_0A
-	LDA dat_11_A011,X
+	LDA Map_LoadObjects_Data1,X
 	STA Temp_0B
-	LDA dat_11_A024,X
+	LDA Map_ObjTableB,X
 	STA Temp_0C
-	LDA dat_11_A025,X
+	LDA Map_LoadObjects_Data2,X
 	STA Temp_0D
-	LDA dat_11_A038,X
+	LDA Map_ObjTableC,X
 	STA Temp_0E
-	LDA dat_11_A039,X
+	LDA Map_LoadObjects_Data3,X
 	STA Temp_0F
-	LDA dat_11_A04C,X
+	LDA Map_ObjTableD,X
 	STA Temp_08
-	LDA dat_11_A04D,X
+	LDA Map_SharedData19,X
 	STA Temp_09
-	LDA dat_11_A060,X
+	LDA Map_ObjTableE,X
 	STA Temp_06
-	LDA dat_11_A061,X
+	LDA Map_LoadObjects_Data4,X
 	STA Temp_07
 	LDY #$08
 	LDX World_Current
@@ -278,13 +279,13 @@ Map_PlacePlayers_Sub2:
 	.byte $00, $F0, $02, $FE, $F0, $00, $50, $70, $70, $70, $70, $70, $90, $90, $90, $00
 	.byte $00, $00, $00, $00, $00, $00, $00, $00, $40, $40, $40, $40, $40, $40, $80, $80
 	.byte $80
-Map_StartMusic_Sub6:
+Map_StartMusic_Sub4:
 	LDA #$00
 	STA $0597
 	LDA $8B
 	AND #$7F
 	JSR JumpTable_Dispatch
-Map_StartMusic_Sub6_Table1:
+Map_StartMusic_Sub4_Table1:
 	.word $0000
 	.word loc_11_A380
 	.word loc_11_A3A3
@@ -304,7 +305,7 @@ loc_11_A380:
 	LDA #.bank(Level_Pause)
 	JSR FarCall_MapC000
 	RTS
-Map_StartMusic_Sub7:
+Map_StartMusic_Sub5:
 	LDA $89
 	BNE loc_11_A396
 	LDA #$20
@@ -328,7 +329,7 @@ loc_11_A3A3:
 	BCC loc_11_A3B3
 	INC $8B
 loc_11_A3B3:
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 loc_11_A3B6:
 	LDA World_Current
 	STA $03DB
@@ -344,15 +345,15 @@ loc_11_A3C0:
 	STA $0722,X
 	STA $0724,X
 	INC $8B
-	JMP sub_10_CE86
-Map_StartMusic_Data19:
+	JMP Map_DrawNextCard
+Map_StartMusic_Data11:
 	.byte $60, $40, $20, $40, $60, $80, $A0, $80, $00, $60
-Map_StartMusic_Data20:
+Map_StartMusic_Data12:
 	.byte $40, $60, $80, $A0, $C0, $A0, $80, $60, $00, $80
 loc_11_A3EC:
 	LDY $03DB
 	LDX Player_Current
-	LDA Map_StartMusic_Data20,Y
+	LDA Map_StartMusic_Data12,Y
 	STA $79,X
 	LDA #$00
 	STA $77,X
@@ -377,7 +378,7 @@ loc_11_A412:
 	CLC
 	ADC #$04
 	STA $75,X
-	CMP Map_StartMusic_Data19,Y
+	CMP Map_StartMusic_Data11,Y
 	BNE loc_11_A43B
 	LDA #$00
 	STA $8C
@@ -390,11 +391,11 @@ loc_11_A435:
 	STA $89
 	STA $8B
 loc_11_A43B:
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 loc_11_A43E:
 	LDA $072E
 	JSR JumpTable_Dispatch
-Map_StartMusic_Sub7_Table1:
+Map_StartMusic_Sub5_Table1:
 	.word loc_11_A44A
 	.word loc_11_A465
 	.word loc_11_A477
@@ -410,20 +411,20 @@ loc_11_A44A:
 	LDA $79,X
 	STA $88
 	INC $072E
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 loc_11_A465:
-	JSR Map_StartMusic_Sub7
+	JSR Map_StartMusic_Sub5
 	LDA $89
 	BNE loc_11_A474
 	INC $072E
 	LDA #$02
 	STA Sound_RequestSFX
 loc_11_A474:
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 loc_11_A477:
 	LDA #$01
 	STA Temp_00
-	JSR Map_StartMusic_Sub8
+	JSR Map_StartMusic_Sub6
 	LDA $89
 	CMP #$20
 	BNE loc_11_A498
@@ -436,7 +437,7 @@ loc_11_A477:
 	STA $072E
 	RTS
 loc_11_A498:
-	JSR sub_10_CE86
+	JSR Map_DrawNextCard
 	LDX Player_Current
 	LDA $75,X
 	CLC
@@ -449,9 +450,9 @@ loc_11_A498:
 	LDA #$00
 	STA Temp_02
 	JMP loc_11_A4E3
-Map_StartMusic_Data21:
+Map_StartMusic_Data13:
 	.byte $FF, $01
-Map_StartMusic_Sub8:
+Map_StartMusic_Sub6:
 	LDA Frame_Counter
 	AND #$01
 	BNE loc_11_A4DC
@@ -465,7 +466,7 @@ Map_StartMusic_Sub8:
 	LDX Player_Current
 	LDA $86
 	CLC
-	ADC Map_StartMusic_Data21,Y
+	ADC Map_StartMusic_Data13,Y
 	STA $86
 	INC $89
 	LDA $89
@@ -475,11 +476,11 @@ Map_StartMusic_Sub8:
 	STA $797A
 loc_11_A4DC:
 	RTS
-Map_StartMusic_Data22:
+Map_StartMusic_Data14:
 	.byte $01, $03
-Map_StartMusic_Data23:
+Map_StartMusic_Data15:
 	.byte $15, $FF
-Map_StartMusic_Data24:
+Map_StartMusic_Data16:
 	.byte $19, $FF
 loc_11_A4E3:
 	LDX #$07
@@ -530,7 +531,7 @@ loc_11_A524:
 	STA Sprite_RAM+132
 	STA Sprite_RAM+136
 loc_11_A54B:
-	LDA Map_StartMusic_Data22,X
+	LDA Map_StartMusic_Data14,X
 	STA Sprite_RAM+98
 	STA Sprite_RAM+102
 	LDA Temp_01
@@ -538,11 +539,11 @@ loc_11_A54B:
 	CLC
 	ADC #$08
 	STA Sprite_RAM+103
-	LDY Map_StartMusic_Data23,X
+	LDY Map_StartMusic_Data15,X
 	LDA $89
 	AND #$10
 	BEQ loc_11_A56B
-	LDY Map_StartMusic_Data24,X
+	LDY Map_StartMusic_Data16,X
 loc_11_A56B:
 	STY Sprite_RAM+97
 	INY
@@ -581,7 +582,7 @@ loc_11_A58A:
 	STA Sprite_RAM+7
 loc_11_A5BC:
 	RTS
-loc_11_A5BD:
+Map_State4:
 	LDX Player_Current
 	LDA $C5
 	BNE loc_11_A61D
@@ -702,8 +703,8 @@ loc_11_A678:
 	LDA $79,X
 	STA $7987,X
 loc_11_A69C:
-	JMP sub_10_CE86
-loc_11_A69F:
+	JMP Map_DrawNextCard
+Map_State5:
 	LDX Player_Current
 	LDA $79,X
 	SEC
@@ -724,9 +725,9 @@ loc_11_A69F:
 loc_11_A6C4:
 	LDA #$80
 	STA Sound_RequestSFX3
-	JSR sub_11_A6CF
-	JMP sub_10_CE86
-sub_11_A6CF:
+	JSR Map_SharedSub3
+	JMP Map_DrawNextCard
+Map_SharedSub3:
 	LDX Player_Current
 	LDA $75,X
 	STA Sprite_RAM
@@ -752,7 +753,7 @@ sub_11_A6CF:
 	STA Sprite_RAM+7
 loc_11_A707:
 	RTS
-loc_11_A708:
+Map_State6:
 	LDX Player_Current
 	LDA #$F0
 	STA $79,X
@@ -761,7 +762,7 @@ loc_11_A708:
 	STA $75,X
 	INC Map_State
 	JMP loc_11_A6C4
-loc_11_A71D:
+Map_State7:
 	LDX Player_Current
 	LDA $79,X
 	SEC
@@ -939,7 +940,7 @@ loc_11_A84A:
 loc_11_A857:
 	DEC $97
 loc_11_A859:
-	JSR sub_10_CE86
+	JSR Map_DrawNextCard
 	LDA $97
 	ORA $053D
 	ORA $0710
@@ -1001,8 +1002,8 @@ loc_11_A8C7:
 loc_11_A8D6:
 	LDA #$80
 	STA Sound_RequestSFX3
-	JSR sub_11_A6CF
-	JMP sub_10_CE86
+	JSR Map_SharedSub3
+	JMP Map_DrawNextCard
 loc_11_A8E1:
 	LDX Player_Current
 	LDA $7983,X
@@ -1083,18 +1084,18 @@ loc_11_A962:
 	STA $073C,X
 loc_11_A97D:
 	JMP loc_11_A8D6
-Map_StartMusic_Data25:
+Map_StartMusic_Data17:
 	.byte $2B
-Map_StartMusic_Data26:
+Map_StartMusic_Data18:
 	.byte $3D, $2B, $39, $2B, $35, $2B, $31, $2D, $2F, $2D, $2F, $25, $25, $27, $27, $25
 	.byte $25
-Map_StartMusic_Data27:
+Map_StartMusic_Data19:
 	.byte $50, $E6, $BD, $E0
-Map_StartMusic_Data28:
+Map_StartMusic_Data20:
 	.byte $50, $E0, $BC, $5F
-Map_StartMusic_Data29:
+Map_StartMusic_Data21:
 	.byte $67, $EB, $6A, $65, $50, $5F, $5E, $E6, $69, $EC
-Map_StartMusic_Data30:
+Map_StartMusic_Data22:
 	.byte $60, $EE, $5A, $63, $41, $41, $5D, $E8, $59, $ED
 loc_11_A9AE:
 	LDA $7978
@@ -1102,10 +1103,10 @@ loc_11_A9AE:
 	INC $7973
 	BNE loc_11_A9F3
 loc_11_A9B8:
-	JSR Map_StartMusic_Sub3
+	JSR sub_10_D174
 	LDX #$03
 loc_11_A9BD:
-	CMP Map_StartMusic_Data28,X
+	CMP Map_StartMusic_Data20,X
 	BEQ loc_11_A9C8
 	DEX
 	BPL loc_11_A9BD
@@ -1113,7 +1114,7 @@ loc_11_A9BD:
 loc_11_A9C8:
 	INC $7973
 loc_11_A9CB:
-	JSR Map_StartMusic_Sub3
+	JSR sub_10_D174
 	AND #$C0
 	CLC
 	ROL A
@@ -1123,7 +1124,7 @@ loc_11_A9CB:
 	LDX #$03
 	LDA $E5
 loc_11_A9D9:
-	CMP Map_StartMusic_Data27,X
+	CMP Map_StartMusic_Data19,X
 	BEQ loc_11_A9E6
 	DEX
 	BPL loc_11_A9D9
@@ -1198,9 +1199,9 @@ loc_11_AA4F:
 	PLA
 	LDX #$09
 loc_11_AA52:
-	CMP Map_StartMusic_Data29,X
+	CMP Map_StartMusic_Data21,X
 	BNE loc_11_AA5C
-	LDA Map_StartMusic_Data30,X
+	LDA Map_StartMusic_Data22,X
 	BNE loc_11_AA5F
 loc_11_AA5C:
 	DEX
@@ -1210,17 +1211,17 @@ loc_11_AA5F:
 	STA $E5
 	TYA
 	PHA
-	JSR sub_11_B4D8
+	JSR Map_CardBonusCheck
 	LDA $0786
 	AND #$30
 	STA $7C1B
 	LDY Player_Current
 	LDX $79,Y
 	LDA a:$0075,Y
-	JSR sub_11_AB48
+	JSR Map_QueueTileChange
 	PLA
 	TAY
-	JSR sub_10_D5B7
+	JSR Map_TileNeighbors
 	JMP loc_11_AAC9
 loc_11_AA83:
 	LDX Player_Current
@@ -1238,7 +1239,7 @@ loc_11_AA83:
 	TYA
 	ASL A
 	TAY
-	LDA Map_StartMusic_Data25,Y
+	LDA Map_StartMusic_Data17,Y
 	STA Sprite_RAM+97
 	STA Sprite_RAM+101
 	LDA #$03
@@ -1254,7 +1255,7 @@ loc_11_AA83:
 loc_11_AAC0:
 	JMP loc_11_AB37
 loc_11_AAC3:
-	JSR Map_StartMusic_Sub9
+	JSR Map_StartMusic_Sub7
 	JMP loc_11_AB45
 loc_11_AAC9:
 	LDA $7978
@@ -1319,8 +1320,8 @@ loc_11_AB37:
 	LDA #$08
 	STA $072B
 loc_11_AB45:
-	JMP sub_11_AFBE
-sub_11_AB48:
+	JMP Map_ObjectsRun
+Map_QueueTileChange:
 	JSR PPU_AddrFromTilePos
 	LDX PPU_BufferLen
 	LDA Temp_0E
@@ -1334,7 +1335,7 @@ sub_11_AB48:
 	LDA #$02
 	STA PPU_Buffer+2,X
 	STA PPU_Buffer+7,X
-	JSR sub_10_D578
+	JSR Map_TileInfo
 	LDX PPU_BufferLen
 	LDA Temp_00
 	STA PPU_Buffer+3,X
@@ -1351,7 +1352,7 @@ sub_11_AB48:
 	ADC #$0A
 	STA PPU_BufferLen
 	RTS
-Map_StartMusic_Sub9:
+Map_StartMusic_Sub7:
 	LDA Temp_00
 	SEC
 	SBC #$08
@@ -1407,12 +1408,12 @@ loc_11_ABF9:
 	BCC loc_11_ABFF
 	LDX #$0A
 loc_11_ABFF:
-	LDA Map_StartMusic_Data25,X
+	LDA Map_StartMusic_Data17,X
 	STA Sprite_RAM+97
 	STA Sprite_RAM+109
 	STA Sprite_RAM+113
 	STA Sprite_RAM+125
-	LDA Map_StartMusic_Data26,X
+	LDA Map_StartMusic_Data18,X
 	STA Sprite_RAM+101
 	STA Sprite_RAM+105
 	STA Sprite_RAM+117
@@ -1431,9 +1432,9 @@ loc_11_AC1E:
 	PHA
 	LDA $7DD8
 	BEQ loc_11_AC61
-	LDA #<Map_StartMusic_Sub5
+	LDA #<Map_StartMusic_Sub3
 	STA FarCall_Target
-	LDA #>Map_StartMusic_Sub5
+	LDA #>Map_StartMusic_Sub3
 	STA FarCall_Target+1
 	LDA #$0C
 	JSR FarCall_MapA000
@@ -1454,10 +1455,10 @@ loc_11_AC61:
 	STA $045F
 loc_11_AC69:
 	INC $072B
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 loc_11_AC6F:
-	JSR Map_StartMusic_Sub6
-	JMP sub_10_CE86
+	JSR Map_StartMusic_Sub4
+	JMP Map_DrawNextCard
 loc_11_AC75:
 	LDA $072B
 	CMP #$0D
@@ -1486,7 +1487,7 @@ loc_11_AC95:
 	STA $072B
 	INC $8B
 loc_11_ACA9:
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 loc_11_ACAC:
 	LDA #$0C
 	STA $072B
@@ -1500,7 +1501,7 @@ loc_11_ACB4:
 	BNE loc_11_ACB4
 	JMP loc_11_A435
 ; No caller found.
-sub_11_ACC5:
+Map_FindObjectSlot:
 	LDY #$02
 loc_11_ACC7:
 	LDA $05B6,Y
@@ -1509,9 +1510,9 @@ loc_11_ACC7:
 	JMP loc_11_ACC7
 loc_11_ACD0:
 	RTS
-dat_11_ACD1:
+Map_ObjectsUpdate_Data1:
 	.byte $00, $00, $00, $00, $00, $20, $20, $20, $20, $20, $00, $20
-sub_11_ACDD:
+Map_ObjectsUpdate:
 	LDA $7973
 	BNE loc_11_AD12
 	LDY #$08
@@ -1525,7 +1526,7 @@ loc_11_ACF2:
 	LDA $05B6,Y
 	BEQ loc_11_ACFE
 	TAX
-	LDA dat_11_ACD1,X
+	LDA Map_ObjectsUpdate_Data1,X
 	STA $053C,Y
 loc_11_ACFE:
 	DEY
@@ -1535,14 +1536,14 @@ loc_11_AD04:
 	LDX Temp_0C
 	LDA $05B6,X
 	BEQ loc_11_AD0E
-	JSR sub_11_AD13
+	JSR Map_ObjectUpdate
 loc_11_AD0E:
 	DEC Temp_0C
 	BPL loc_11_AD04
 loc_11_AD12:
 	RTS
-sub_11_AD13:
-	JSR sub_11_B52F
+Map_ObjectUpdate:
+	JSR Map_ObjectTilePos
 	LDY $072B
 	CPY #$0B
 	BNE loc_11_AD22
@@ -1551,7 +1552,7 @@ sub_11_AD13:
 loc_11_AD22:
 	LDA $05B6,X
 	JSR JumpTable_Dispatch
-dat_11_AD28:
+Map_ObjectUpdate_Table:
 	.word loc_11_AD12
 	.word loc_11_AD12
 	.word loc_11_AD12
@@ -1564,16 +1565,16 @@ dat_11_AD28:
 	.word loc_11_AD8C
 	.word loc_11_AD8C
 	.word loc_11_AD8C
-dat_11_AD40:
+Map_ObjectUpdate_Data1:
 	.byte $00, $00, $01, $FF
-dat_11_AD44:
+Map_ObjectUpdate_Data2:
 	.byte $01, $FF, $00, $00
-dat_11_AD48:
+Map_ObjectUpdate_Data3:
 	.byte $00, $FF, $00, $00
-dat_11_AD4C:
+Map_ObjectUpdate_Data4:
 	.byte $F8, $F9, $FA, $FB, $FC, $FD, $FE, $FF, $00, $01, $02, $03, $04, $05, $06, $07
 	.byte $08, $07, $06, $05, $04, $03, $02, $01, $00, $FF, $FE, $FD, $FC, $FB, $FA, $F9
-dat_11_AD6C:
+Map_ObjectUpdate_Data5:
 	.byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
 	.res 17, $00
 	.byte $FF, $FF, $FF, $FF, $FF, $FF, $FF
@@ -1609,10 +1610,10 @@ loc_11_ADB1:
 	TAY
 	LDA $05A4,X
 	CLC
-	ADC dat_11_AD4C,Y
+	ADC Map_ObjectUpdate_Data4,Y
 	STA $050F,X
 	LDA $051E,X
-	ADC dat_11_AD6C,Y
+	ADC Map_ObjectUpdate_Data5,Y
 	STA $051E,X
 loc_11_ADD4:
 	RTS
@@ -1650,7 +1651,7 @@ loc_11_AE09:
 	BNE loc_11_AE1B
 	LDA Random_Bytes+1,Y
 	AND #$03
-	JSR sub_11_AEE0
+	JSR Map_ObjRandomStep
 loc_11_AE1B:
 	LDY Temp_0C
 	LDA $05B6,Y
@@ -1664,18 +1665,18 @@ loc_11_AE2D:
 	LDX $052D,Y
 	LDA $0500,Y
 	CLC
-	ADC dat_11_AD40,X
+	ADC Map_ObjectUpdate_Data1,X
 	STA $0500,Y
 	LDA $050F,Y
 	CLC
-	ADC dat_11_AD44,X
+	ADC Map_ObjectUpdate_Data2,X
 	STA $050F,Y
 	LDA $051E,Y
-	ADC dat_11_AD48,X
+	ADC Map_ObjectUpdate_Data3,X
 	STA $051E,Y
 loc_11_AE4D:
 	LDX Temp_0C
-	JSR sub_11_AEA1
+	JSR Map_ObjCopyPos
 	DEC $053C,X
 	BNE loc_11_AE87
 	LDA $049F
@@ -1712,12 +1713,12 @@ loc_11_AE88:
 loc_11_AE96:
 	RTS
 ; No caller found.
-sub_11_AE97:
+Map_ObjMode0B:
 	LDA $072B
 	CMP #$0B
 	BNE loc_11_AE96
 	JMP loc_11_AE4D
-sub_11_AEA1:
+Map_ObjCopyPos:
 	LDA $050F,X
 	STA $05A4,X
 	LDA $051E,X
@@ -1734,7 +1735,7 @@ LevelGen_B11_Variable_Data4:
 	.byte $EE, $E5, $6A, $65, $63, $5E
 LevelGen_B11_Variable_Data5:
 	.byte $5D, $50, $E0, $C9, $66
-sub_11_AEE0:
+Map_ObjRandomStep:
 	STA Temp_00
 	LDA #$04
 	STA Temp_01
@@ -1855,11 +1856,11 @@ LevelGen_B11_Variable_Sub1:
 	ORA Temp_02
 	STA Temp_02
 	RTS
-dat_11_AFB2:
+Map_ObjectsRun_Data1:
 	.byte $08, $60, $10, $58, $18, $50, $20, $48, $28, $40, $30, $38
-sub_11_AFBE:
-	JSR sub_11_ACDD
-	JSR sub_11_B612
+Map_ObjectsRun:
+	JSR Map_ObjectsUpdate
+	JSR Map_ObjectsSpecial
 	LDA #$0D
 	STA Temp_0C
 	INC $04A1
@@ -1882,13 +1883,13 @@ loc_11_AFD7:
 	SBC #$0B
 loc_11_AFEB:
 	TAX
-	LDA dat_11_AFB2,X
+	LDA Map_ObjectsRun_Data1,X
 	STA Temp_05
 loc_11_AFF1:
 	LDX Temp_0C
 	LDA $0587,X
 	BEQ loc_11_AFFB
-	JSR sub_11_B010
+	JSR Map_ObjectCheck
 loc_11_AFFB:
 	DEC Temp_0C
 	BPL loc_11_AFD7
@@ -1902,7 +1903,7 @@ loc_11_AFFF:
 	INC $053C
 loc_11_B00F:
 	RTS
-sub_11_B010:
+Map_ObjectCheck:
 	LDA $05B6,X
 	BEQ loc_11_B00F
 	CPX $D7
@@ -1926,7 +1927,7 @@ loc_11_B01E:
 	LDA $05B6,X
 	STA Temp_07
 	JSR JumpTable_Dispatch
-dat_11_B042:
+Map_ObjectCheck_Table:
 	.word loc_11_AD12
 	.word loc_11_B0DA
 	.word loc_11_B05A
@@ -1981,7 +1982,7 @@ loc_11_B09D:
 	STA Sprite_RAM+158,Y
 	LDA Pad_PressedNow
 	BPL loc_11_B0BB
-	JSR sub_11_B1FF
+	JSR Map_PlayerMoveInput
 	BCC loc_11_B0BB
 	LDA StatusBar_Step
 	BNE loc_11_B0BB
@@ -1990,7 +1991,7 @@ loc_11_B09D:
 	JMP loc_11_B1D2
 loc_11_B0BB:
 	RTS
-dat_11_B0BC:
+Map_ObjectCheck_Data1:
 	.byte $08, $0C, $11, $4C, $08, $08, $00, $00, $08, $4C, $11, $0C, $08, $08, $00, $00
 	.byte $05, $08, $08, $08, $08, $08, $08, $14, $88, $54, $08, $08, $08, $08
 loc_11_B0DA:
@@ -2004,7 +2005,7 @@ loc_11_B0DA:
 	INC $052D,X
 loc_11_B0EC:
 	LDY $052D,X
-	LDA dat_11_B0BC,Y
+	LDA Map_ObjectCheck_Data1,Y
 	PHA
 	LDY Temp_05
 	AND #$3F
@@ -2047,12 +2048,12 @@ loc_11_B126:
 	STA Sprite_RAM+157,Y
 loc_11_B140:
 	JMP loc_11_B1D2
-dat_11_B143:
+Map_ObjectCheck_Data2:
 	.byte $99
-dat_11_B144:
+Map_ObjectCheck_Data3:
 	.byte $9B, $99, $9D, $AD, $AF, $BD, $BF, $C1, $C3, $C5, $C7, $C9, $CB, $CD, $CF, $D1
 	.byte $D3, $D5, $D7, $D9, $DB, $DD, $DF, $E1, $E3, $E5, $E7
-dat_11_B15F:
+Map_ObjectCheck_Data4:
 	.byte $01, $01, $01, $01, $01, $01, $01
 loc_11_B166:
 	LDX Temp_0C
@@ -2074,18 +2075,18 @@ loc_11_B180:
 	ADC Temp_00
 	TAX
 	LDY Temp_05
-	LDA dat_11_B143,X
+	LDA Map_ObjectCheck_Data2,X
 	STA Sprite_RAM+153,Y
-	LDA dat_11_B144,X
+	LDA Map_ObjectCheck_Data3,X
 	STA Sprite_RAM+157,Y
 	LDX Temp_0C
 	LDA $05B6,X
 	SEC
 	SBC #$05
 	TAX
-	LDA dat_11_B15F,X
+	LDA Map_ObjectCheck_Data4,X
 	STA Sprite_RAM+154,Y
-	LDA dat_11_B15F,X
+	LDA Map_ObjectCheck_Data4,X
 	STA Sprite_RAM+158,Y
 	LDX Temp_0C
 	LDA $052D,X
@@ -2104,7 +2105,7 @@ loc_11_B180:
 	EOR #$40
 	STA Sprite_RAM+158,Y
 loc_11_B1D2:
-	JSR sub_11_B1F8
+	JSR Map_PlayerInput
 	BCC loc_11_B1F7
 	LDX Player_Current
 	LDA #$00
@@ -2121,11 +2122,11 @@ loc_11_B1D2:
 	JMP loc_11_AFFF
 loc_11_B1F7:
 	RTS
-sub_11_B1F8:
+Map_PlayerInput:
 	LDA $072B
 	CMP #$0D
 	BNE loc_11_B229
-sub_11_B1FF:
+Map_PlayerMoveInput:
 	LDA $8B
 	BNE loc_11_B229
 	LDY Temp_0C
@@ -2149,7 +2150,7 @@ loc_11_B229:
 	CLC
 	RTS
 ; No caller found.
-sub_11_B22B:
+Unused_11_B22B:
 	LDX Player_Current
 	LDA $7D,X
 	EOR #$03
@@ -2159,25 +2160,25 @@ sub_11_B22B:
 loc_11_B238:
 	STA $7D,X
 	RTS
-Map_StartMusic_Sub10:
+Map_StartMusic_Sub8:
 	LDA a:$008B
 	JSR JumpTable_Dispatch
-Map_StartMusic_Sub10_Table1:
+Map_StartMusic_Sub8_Table1:
 	.word loc_11_B261
 	.word loc_11_A3A3
 	.word loc_11_B2EF
-Map_StartMusic_Data31:
+Map_StartMusic_Data23:
 	.byte $14, $10, $0C, $08, $04, $00, $1C, $18
-Map_StartMusic_Data32:
+dat_11_B24F:
 	.byte $00, $18, $30, $47, $5A, $6A, $76, $7D, $80, $7D, $76, $6A, $5A, $47, $30, $18
-Map_StartMusic_Data33:
+Unused_Jmp_11_B2EC_Data1:
 	.byte $11, $13
 loc_11_B261:
 	LDA #$01
 	STA Sound_RequestSFX6
 	LDX #$07
 loc_11_B268:
-	LDA Map_StartMusic_Data31,X
+	LDA Map_StartMusic_Data23,X
 	STA $BC,X
 	DEX
 	BPL loc_11_B268
@@ -2218,12 +2219,12 @@ loc_11_B29B:
 loc_11_B2B5:
 	LDX $B1
 	LDA $03C4
-	JSR Map_StartMusic_Sub15
+	JSR Map_StartMusic_Sub9
 	STA $AF
 	STX $03C2
 	LDX $B2
 	LDA $03C5
-	JSR Map_StartMusic_Sub15
+	JSR Map_StartMusic_Sub9
 	STA $BA
 	STX $03C3
 loc_11_B2CF:
@@ -2239,11 +2240,11 @@ loc_11_B2CF:
 	LDX $C4
 	CPX #$02
 	BEQ loc_11_B2EB
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 loc_11_B2EB:
 	RTS
 ; No caller found.
-sub_11_B2EC:
+Unused_Jmp_11_B2EC:
 	JMP loc_11_B363
 loc_11_B2EF:
 	LDA $B9
@@ -2309,7 +2310,7 @@ loc_11_B357:
 	LDX $C4
 	CPX #$02
 	BEQ loc_11_B360
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 loc_11_B360:
 	RTS
 loc_11_B361:
@@ -2324,7 +2325,7 @@ loc_11_B363:
 	EOR #$01
 	STA $B7
 	TAX
-	LDA Map_StartMusic_Data33,X
+	LDA Unused_Jmp_11_B2EC_Data1,X
 	STA $B8
 loc_11_B378:
 	LDY #$00
@@ -2343,25 +2344,25 @@ loc_11_B389:
 	ADC $B3
 	AND #$1F
 	STA $BC,X
-	JSR Map_StartMusic_Sub11
-	JSR Map_StartMusic_Sub13
+	JSR Unused_Jmp_11_B2EC_Sub1
+	JSR Unused_Jmp_11_B2EC_Sub2
 	DEX
 	BPL loc_11_B389
 	LDX $C4
 	CPX #$02
 	BEQ loc_11_B3A4
-	JMP sub_10_CE86
+	JMP Map_DrawNextCard
 loc_11_B3A4:
 	RTS
-Map_StartMusic_Sub11:
+Unused_Jmp_11_B2EC_Sub1:
 	LDA $BC,X
 	AND #$0F
 	TAY
-	LDA Map_StartMusic_Data32,Y
+	LDA dat_11_B24F,Y
 	STA Temp_00
 	LDA $AB
 	LDY $B4
-	JSR Map_StartMusic_Sub12
+	JSR Unused_Jmp_11_B2EC_Sub1_Sub1
 	LDA $BC,X
 	AND #$18
 	CMP #$10
@@ -2381,7 +2382,7 @@ loc_11_B3D1:
 	STA Temp_06
 	LDA $B1
 	STA Temp_07
-	JSR Map_StartMusic_Sub14
+	JSR Unused_Jmp_11_B2EC_Sub1_Sub2
 	LDA Temp_05
 	BMI loc_11_B432
 	LDA $9B,X
@@ -2389,7 +2390,7 @@ loc_11_B3D1:
 	ADC #$08
 	STA Temp_09
 	STA Temp_06
-	JSR Map_StartMusic_Sub14
+	JSR Unused_Jmp_11_B2EC_Sub1_Sub2
 	LDA Temp_05
 	BMI loc_11_B432
 	LDA $BC,X
@@ -2397,11 +2398,11 @@ loc_11_B3D1:
 	ADC #$08
 	AND #$0F
 	TAY
-	LDA Map_StartMusic_Data32,Y
+	LDA dat_11_B24F,Y
 	STA Temp_00
 	LDA $AB
 	LDY $B4
-	JSR Map_StartMusic_Sub12
+	JSR Unused_Jmp_11_B2EC_Sub1_Sub1
 	LDA $BC,X
 	SEC
 	SBC #$08
@@ -2423,7 +2424,7 @@ loc_11_B422:
 	STA Temp_06
 	LDA $B2
 	STA Temp_07
-	JSR Map_StartMusic_Sub14
+	JSR Unused_Jmp_11_B2EC_Sub1_Sub2
 	LDA Temp_05
 	BMI loc_11_B432
 	RTS
@@ -2434,7 +2435,7 @@ loc_11_B432:
 	STA $9B,X
 	STA Temp_09
 	RTS
-Map_StartMusic_Sub12:
+Unused_Jmp_11_B2EC_Sub1_Sub1:
 	STA Temp_01
 	LDA #$00
 	STA Temp_02
@@ -2454,7 +2455,7 @@ loc_11_B458:
 	DEY
 	BNE loc_11_B445
 	RTS
-Map_StartMusic_Sub13:
+Unused_Jmp_11_B2EC_Sub2:
 	TXA
 	ASL A
 	ASL A
@@ -2475,7 +2476,7 @@ Map_StartMusic_Sub13:
 	LDA Temp_09
 	STA Sprite_RAM+159,Y
 	RTS
-Map_StartMusic_Sub14:
+Unused_Jmp_11_B2EC_Sub1_Sub2:
 	LDA Temp_06
 	EOR Temp_07
 	AND #$80
@@ -2496,7 +2497,7 @@ loc_11_B4A1:
 	LDA #$FF
 	STA Temp_05
 	RTS
-Map_StartMusic_Sub15:
+Map_StartMusic_Sub9:
 	STX Temp_03
 	STA Temp_04
 	SEC
@@ -2528,11 +2529,11 @@ loc_11_B4D2:
 	BPL loc_11_B4C3
 	LDX Temp_02
 	RTS
-sub_11_B4D8:
+Map_CardBonusCheck:
 	LDX Player_Current
 	LDA $073C,X
 	BNE loc_11_B52C
-	JSR sub_10_D504
+	JSR Map_WorldRange
 	LDA Player_Cards
 	ASL A
 	ASL A
@@ -2549,7 +2550,7 @@ sub_11_B4D8:
 	STA $0740
 	LDA $7D4E,Y
 	PHA
-	ORA dat_11_B52D,X
+	ORA Map_CardBonusCheck_Data1,X
 	ORA Temp_00
 	STA $7D4E,Y
 	STA $0786
@@ -2562,13 +2563,13 @@ sub_11_B4D8:
 	TAX
 	LDA $045F
 	CLC
-	ADC dat_10_D726,X
+	ADC Map_SharedData18,X
 	STA $045F
 loc_11_B52C:
 	RTS
-dat_11_B52D:
+Map_CardBonusCheck_Data1:
 	.byte $10, $20
-sub_11_B52F:
+Map_ObjectTilePos:
 	LDY #$00
 	LDA $05AD,X
 	ASL A
@@ -2597,7 +2598,7 @@ loc_11_B556:
 	STA $0587,X
 	RTS
 ; No caller found.
-sub_11_B55B:
+Map_ObjectFromPlayer:
 	LDY Player_Current
 	LDA $0597
 	BEQ loc_11_B57E
@@ -2627,13 +2628,13 @@ loc_11_B57E:
 	STA $0597
 loc_11_B5A3:
 	RTS
-dat_11_B5A4:
+Map_ObjectsSpecial_Data1:
 	.byte $F8
-dat_11_B5A5:
+Map_ObjectsSpecial_Data2:
 	.byte $81
-dat_11_B5A6:
+Map_ObjectsSpecial_Data3:
 	.byte $01
-dat_11_B5A7:
+Map_ObjectsSpecial_Data4:
 	.byte $F0, $F0, $83, $01, $F8, $E8, $85, $01, $00, $E8, $85, $41, $08, $F0, $83, $41
 	.byte $10, $F8, $81, $41, $18, $08, $81, $81, $F0, $10, $83, $81, $F8, $18, $85, $81
 	.byte $00, $18, $85, $C1, $08, $10, $83, $C1, $10, $08, $81, $C1, $18, $E8, $0B, $01
@@ -2641,9 +2642,9 @@ dat_11_B5A7:
 	.byte $E8, $00, $0B, $01, $E8, $10, $0B, $01, $E8, $F0, $0B, $01, $20, $00, $0B, $01
 	.byte $20, $10, $0B, $01, $20, $E0, $87, $01, $F8, $E0, $87, $01, $10, $20, $87, $81
 	.byte $F8, $20, $87, $81
-dat_11_B60B:
+Map_ObjectsSpecial_Data5:
 	.byte $10, $E0, $E8, $D8, $F0, $D0, $F8
-sub_11_B612:
+Map_ObjectsSpecial:
 	LDY $0598
 	BEQ loc_11_B61F
 	LDX Player_Current
@@ -2658,14 +2659,14 @@ loc_11_B620:
 	STA $045E
 	LDA $79,X
 	CLC
-	ADC dat_11_B60B,Y
+	ADC Map_ObjectsSpecial_Data5,Y
 	LDY $75,X
 	LDX #$01
-	JSR sub_10_D32D
+	JSR Map_ChangeTile
 	INC $0598
 	LDA $0598
 	LSR A
-	BCC sub_11_B612
+	BCC Map_ObjectsSpecial
 loc_11_B63F:
 	LDX Player_Current
 	LDY #$00
@@ -2684,7 +2685,7 @@ loc_11_B651:
 	LDA $7D,X
 	TAX
 	PLA
-	JSR sub_10_D32D
+	JSR Map_ChangeTile
 loc_11_B660:
 	LDY #$54
 	LDX Player_Current
@@ -2699,15 +2700,15 @@ loc_11_B660:
 loc_11_B675:
 	LDA Temp_00
 	CLC
-	ADC dat_11_B5A4,X
+	ADC Map_ObjectsSpecial_Data1,X
 	STA Sprite_RAM+8,Y
-	LDA dat_11_B5A5,X
+	LDA Map_ObjectsSpecial_Data2,X
 	STA Sprite_RAM+9,Y
-	LDA dat_11_B5A6,X
+	LDA Map_ObjectsSpecial_Data3,X
 	STA Sprite_RAM+10,Y
 	LDA Temp_01
 	CLC
-	ADC dat_11_B5A7,X
+	ADC Map_ObjectsSpecial_Data4,X
 	STA Sprite_RAM+11,Y
 	DEY
 	DEY
@@ -2765,16 +2766,16 @@ loc_11_B70C:
 	LDA dat_11_B6CE,Y
 	STA CHRBank_Regs
 	RTS
-sub_11_B713:
+Map_ObjectTable:
 	LDA $7DCE,X
 	STA Temp_02
 	TXA
 	PHA
 	ASL A
 	TAX
-	LDA dat_11_A04C,X
+	LDA Map_ObjTableD,X
 	STA Temp_00
-	LDA dat_11_A04D,X
+	LDA Map_SharedData19,X
 	STA Temp_01
 	LDY #$07
 loc_11_B728:
@@ -2797,7 +2798,7 @@ loc_11_B73F:
 	RTS
 dat_11_B745:
 	.byte $00, $09
-sub_11_B747:
+Map_FindWorldSlot:
 	LDX Player_Current
 	LDA $7981,X
 	STA Temp_00
@@ -2824,13 +2825,13 @@ loc_11_B775:
 	LDX #$00
 	RTS
 Reset_Main_Sub4:
-	JSR sub_11_B747
+	JSR Map_FindWorldSlot
 	LDA Temp_00
 	CMP $7D4C,X
 	BEQ loc_11_B78B
 	STA $7D4C,X
-	JSR sub_11_A219
-	JMP sub_11_B7B6
+	JSR Map_LoadObjects
+	JMP Map_SaveObjects
 loc_11_B78B:
 	LDA dat_11_B745,X
 	TAX
@@ -2851,8 +2852,8 @@ loc_11_B791:
 	CPY #$09
 	BCC loc_11_B791
 	RTS
-sub_11_B7B6:
-	JSR sub_11_B747
+Map_SaveObjects:
+	JSR Map_FindWorldSlot
 	LDA dat_11_B745,X
 	TAX
 	LDY #$00

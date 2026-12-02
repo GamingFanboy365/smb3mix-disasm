@@ -3,20 +3,20 @@
 
 .segment "PRG09"
 
-dat_09_A000:
+Mode12_Update_Data1:
 	.byte $00, $02, $03, $01, $05, $01, $01, $01
-dat_09_A008:
+Mode12_Update_Data2:
 	.byte $00, $40, $40, $40, $40, $40, $40, $40
-dat_09_A010:
+Mode12_Update_Data3:
 	.byte $00, $01, $01, $01, $01, $01, $01, $01
-sub_09_A018:
-	JSR sub_09_A09C
+Mode12_Update_Sub1:
+	JSR Mode12_Update_Sub3
 	LDX #$00
 	LDY #$00
-	JSR sub_09_A026
+	JSR Mode12_Update_Sub2
 	LDX #$00
 	LDY #$01
-sub_09_A026:
+Mode12_Update_Sub2:
 	STY Temp_00
 	STX Temp_01
 	LDA Player_Cards,X
@@ -27,21 +27,21 @@ sub_09_A026:
 	BNE loc_09_A03E
 loc_09_A039:
 	RTS
-dat_09_A03A:
+Mode12_Update_Data4:
 	.byte $00, $01, $02, $04
 loc_09_A03E:
 	LDY Player_Cards,X
-	LDA dat_09_A03A,Y
+	LDA Mode12_Update_Data4,Y
 	LDY Player_Cards+1,X
-	ORA dat_09_A03A,Y
+	ORA Mode12_Update_Data4,Y
 	LDY Player_Cards+2,X
-	ORA dat_09_A03A,Y
+	ORA Mode12_Update_Data4,Y
 	TAY
 	LDX Temp_00
 	LDA Sound_RequestSFX
-	ORA dat_09_A008,Y
+	ORA Mode12_Update_Data2,Y
 	STA Sound_RequestSFX
-	LDA dat_09_A010,Y
+	LDA Mode12_Update_Data3,Y
 	STA $69A3,X
 	LDA $6824,X
 	STA $69A7,X
@@ -49,7 +49,7 @@ loc_09_A03E:
 	SEC
 	SBC #$08
 	STA $69A5,X
-	LDA dat_09_A000,Y
+	LDA Mode12_Update_Data1,Y
 	PHA
 	STA $69A9,X
 	CLC
@@ -65,19 +65,19 @@ loc_09_A03E:
 loc_09_A08F:
 	RTS
 	.byte $F3, $71, $73, $FF
-dat_09_A094:
+Mode12_Update_Data5:
 	.byte $65, $FF, $67, $67, $FF, $67
-dat_09_A09A:
+Mode12_Update_Data6:
 	.byte $B0, $B8
-sub_09_A09C:
+Mode12_Update_Sub3:
 	LDX #$01
 loc_09_A09E:
 	STX Temp_00
-	JSR sub_09_A0A7
+	JSR Mode12_Update_Sub4
 	DEX
 	BPL loc_09_A09E
 	RTS
-sub_09_A0A7:
+Mode12_Update_Sub4:
 	LDA $69A3,X
 	BEQ loc_09_A0B5
 	CMP #$20
@@ -94,7 +94,7 @@ loc_09_A0B6:
 	BCC loc_09_A0C2
 	INC $69A3,X
 loc_09_A0C2:
-	LDY dat_09_A09A,X
+	LDY Mode12_Update_Data6,X
 	LDA $69A5,X
 	SEC
 	SBC $69A3,X
@@ -112,28 +112,28 @@ loc_09_A0C2:
 	TAX
 	LDA loc_09_A08F,X
 	STA Sprite_RAM+1,Y
-	LDA dat_09_A094,X
+	LDA Mode12_Update_Data5,X
 	STA Sprite_RAM+5,Y
 	LDX Temp_00
 	RTS
-dat_09_A0F9:
+Mode12_Update_Data7:
 	.byte $20, $00, $41, $2C, $00
-dat_09_A0FE:
+Mode12_Update_Data8:
 	.byte $48, $53, $00, $10, $20, $E7, $E9, $EB
-sub_09_A106:
+Mode12_Update_Sub5:
 	TXA
 	PHA
 	LDY #$00
 	LDX PPU_BufferLen
 loc_09_A10D:
-	LDA dat_09_A0F9,Y
+	LDA Mode12_Update_Data7,Y
 	STA PPU_Buffer,X
 	INX
 	INY
 	CPY #$05
 	BNE loc_09_A10D
 	LDY Temp_0F
-	LDA dat_09_A0FE,Y
+	LDA Mode12_Update_Data8,Y
 	CLC
 	ADC $6930,Y
 	STA Sprite_RAM+253,X
@@ -186,12 +186,12 @@ loc_09_A171:
 loc_09_A17A:
 	LDA a:Player_XHi
 	JSR JumpTable_Dispatch
-Level_UpdateCHRBanks_Sub1_Table1:
-	.word loc_09_A190
-	.word loc_09_A256
-Level_UpdateCHRBanks_Sub1_Data1:
+Mode12_Dispatch:
+	.word Mode12_Init
+	.word Mode12_Update
+Mode12_Init_Data1:
 	.byte $00, $01, $02, $00, $03, $04, $05, $00, $00, $01, $05, $00
-loc_09_A190:
+Mode12_Init:
 	LDY #$00
 	LDA #$00
 loc_09_A194:
@@ -206,11 +206,11 @@ loc_09_A194:
 	STA $692D
 	INC a:Player_XHi
 	LDY $0478
-	LDA Level_UpdateCHRBanks_Sub1_Data1,Y
+	LDA Mode12_Init_Data1,Y
 	STA $699C
 	TYA
 	JSR JumpTable_Dispatch
-Level_UpdateCHRBanks_Sub1_Table2:
+Mode12_Init_Table:
 	.word loc_09_A1D1
 	.word loc_09_A1D1
 	.word loc_09_A1D1
@@ -225,9 +225,9 @@ Level_UpdateCHRBanks_Sub1_Table2:
 	.word loc_09_A1EE
 loc_09_A1D1:
 	RTS
-Level_UpdateCHRBanks_Sub1_Data2:
+Mode12_Init_Data2:
 	.byte $44, $34, $54, $A4, $C4, $B4, $14, $34, $54, $A4, $C4, $E4, $24, $D4
-Level_UpdateCHRBanks_Sub1_Data3:
+Mode12_Init_Data3:
 	.byte $C0, $20, $20, $20, $20, $C0, $70, $70, $70, $70, $70, $70, $C0, $C0
 loc_09_A1EE:
 	LDX #$0D
@@ -241,11 +241,11 @@ loc_09_A1F0:
 	STA Temp_0F
 	LDX #$04
 loc_09_A1FE:
-	JSR sub_09_A21C
+	JSR Mode12_Init_Sub1
 	TAY
-	LDA Level_UpdateCHRBanks_Sub1_Data2,Y
+	LDA Mode12_Init_Data2,Y
 	STA $682B,X
-	LDA Level_UpdateCHRBanks_Sub1_Data3,Y
+	LDA Mode12_Init_Data3,Y
 	STA $681A,X
 	LDA #$01
 	STA $6809,X
@@ -254,20 +254,20 @@ loc_09_A1FE:
 	DEX
 	BPL loc_09_A1FE
 	RTS
-sub_09_A21C:
-	JSR sub_09_B876
+Mode12_Init_Sub1:
+	JSR Mode12_SharedSub2
 	AND #$0F
 	TAY
 	LDA a:Temp_00,Y
-	BMI sub_09_A21C
+	BMI Mode12_Init_Sub1
 	PHA
 	LDA #$FF
 	STA a:Temp_00,Y
 	PLA
 	RTS
-dat_09_A22F:
+Mode12_Init_Data4:
 	.byte $10, $E8, $2C, $CC, $7C
-dat_09_A234:
+Mode12_Init_Data5:
 	.byte $48, $48, $B0, $B0, $30
 loc_09_A239:
 	LDX #$04
@@ -275,19 +275,19 @@ loc_09_A23B:
 	INC $6804,X
 	LDA #$07
 	STA $68BD,X
-	LDA dat_09_A234,X
+	LDA Mode12_Init_Data5,X
 	STA $6815,X
-	LDA dat_09_A22F,X
+	LDA Mode12_Init_Data4,X
 	STA $6826,X
-	JSR sub_09_ABCB
+	JSR Mode12_SharedSub1
 	DEX
 	BPL loc_09_A23B
 	RTS
-loc_09_A256:
-	JSR sub_09_A018
+Mode12_Update:
+	JSR Mode12_Update_Sub1
 	LDA $0478
 	JSR JumpTable_Dispatch
-dat_09_A25F:
+Mode12_Update_Table1:
 	.word loc_09_A277
 	.word loc_09_A277
 	.word loc_09_A277
@@ -301,31 +301,31 @@ dat_09_A25F:
 	.word loc_09_A277
 	.word loc_09_A287
 loc_09_A277:
-	JSR sub_09_A386
-	JSR sub_09_AB49
-	JSR sub_09_ACA7
-	JSR sub_09_B72F
-	JSR sub_09_B588
+	JSR Mode12_Update_Sub8
+	JSR Mode12_Update_Sub18
+	JSR Mode12_Update_Sub22
+	JSR Mode12_Update_Sub42
+	JSR Mode12_Update_Sub40
 	RTS
 loc_09_A287:
-	JSR sub_09_A386
-	JSR sub_09_AB49
-	JSR sub_09_ACA7
+	JSR Mode12_Update_Sub8
+	JSR Mode12_Update_Sub18
+	JSR Mode12_Update_Sub22
 	RTS
 loc_09_A291:
-	JSR sub_09_A386
-	JSR sub_09_A2BD
-	JSR sub_09_ACA7
+	JSR Mode12_Update_Sub8
+	JSR Mode12_Update_Sub6
+	JSR Mode12_Update_Sub22
 	RTS
-	JSR sub_09_A2A9
+	JSR Mode12_Update_Sub51
 	RTS
 loc_09_A29F:
-	JSR sub_09_A386
-	JSR sub_09_ACA7
-	JSR sub_09_B72F
+	JSR Mode12_Update_Sub8
+	JSR Mode12_Update_Sub22
+	JSR Mode12_Update_Sub42
 	RTS
 ; No caller found.
-sub_09_A2A9:
+Mode12_Update_Sub51:
 	LDA Frame_Counter
 	AND #$07
 	BNE loc_09_A2BC
@@ -336,7 +336,7 @@ sub_09_A2A9:
 	JMP loc_09_A3D0
 loc_09_A2BC:
 	RTS
-sub_09_A2BD:
+Mode12_Update_Sub6:
 	LDA Frame_Counter
 	AND #$07
 	ORA $68CD
@@ -366,22 +366,22 @@ loc_09_A2E7:
 	STA $6815,X
 	LDA #$7C
 	STA $6826,X
-	JSR sub_09_B876
+	JSR Mode12_SharedSub2
 	AND #$0F
 	ADC #$A8
 	STA $6837,X
-	JSR sub_09_B876
+	JSR Mode12_SharedSub2
 	AND #$1F
 	SBC #$10
 	STA $6848,X
-	JSR sub_09_ABCB
+	JSR Mode12_SharedSub1
 	INC $68A8,X
 	LDA #$30
 	STA $6920,X
-dat_09_A314:
+Mode12_Update_Sub7_Data1:
 	RTS
 	.byte $B8, $B8, $C8
-sub_09_A318:
+Mode12_Update_Sub7:
 	LDX #$02
 	LDY #$02
 	LDA $6910
@@ -412,13 +412,13 @@ loc_09_A342:
 	CLC
 	ADC #$07
 	STA $68BD,X
-	LDA dat_09_A314,Y
+	LDA Mode12_Update_Sub7_Data1,Y
 	STA $6837,X
 	INC $6804,X
 	LDY Temp_00
 	LDA #$00
 	STA Player_Cards,Y
-	JSR sub_09_ABCB
+	JSR Mode12_SharedSub1
 	LDY $6910
 	LDA $6824,Y
 	STA $6826,X
@@ -436,7 +436,7 @@ loc_09_A36F:
 	STA $68EB,X
 	LDX $6910
 	RTS
-sub_09_A386:
+Mode12_Update_Sub8:
 	LDA #$FF
 	STA $690D
 	LDA #$01
@@ -454,14 +454,14 @@ loc_09_A3A2:
 	BEQ loc_09_A3AA
 	DEC $698B,X
 loc_09_A3AA:
-	JSR sub_09_A3B9
+	JSR Mode12_Update_Sub9
 	LDA #$00
 	STA $6941,X
 	DEX
 	BPL loc_09_A392
-	JSR sub_09_AA03
+	JSR Mode12_Update_Sub15
 	RTS
-sub_09_A3B9:
+Mode12_Update_Sub9:
 	LDA $68CD,X
 	BEQ loc_09_A3C3
 	DEC $68CD,X
@@ -485,19 +485,19 @@ loc_09_A3DB:
 loc_09_A3DC:
 	LDA $6802,X
 	BEQ loc_09_A3DB
-	JMP sub_09_A96E
+	JMP Mode12_Update_Sub14
 loc_09_A3E4:
 	LDA $6802,X
 	JSR JumpTable_Dispatch
-dat_09_A3EA:
+Mode12_Update_Table:
 	.word loc_09_A3F8
 	.word loc_09_A443
 	.word loc_09_A716
 	.word loc_09_A677
-dat_09_A3F2:
+Mode12_Update_Data9:
 	.word loc_09_B040
 	.byte $10, $E0
-dat_09_A3F6:
+Mode12_Update_Data10:
 	.byte $01, $02
 loc_09_A3F8:
 	LDY $68E9,X
@@ -513,7 +513,7 @@ loc_09_A403:
 	STA $6802,X
 	TXA
 	TAY
-	LDA dat_09_A3F6,Y
+	LDA Mode12_Update_Data10,Y
 	STA $6866,X
 	LDA #$90
 	STA $6813,X
@@ -523,15 +523,15 @@ loc_09_A403:
 	INY
 	INY
 loc_09_A426:
-	LDA dat_09_A3F2,Y
+	LDA Mode12_Update_Data9,Y
 	STA $6824,X
 loc_09_A42C:
 	RTS
-dat_09_A42D:
+Mode12_Update_Data11:
 	.byte $10, $20, $40, $60, $80, $A0, $C0
-dat_09_A434:
+Mode12_Update_Data12:
 	.byte $E0, $04, $FC
-dat_09_A437:
+Mode12_Update_Data13:
 	.byte $00, $00, $00, $00, $00, $00, $00, $01, $00, $00, $00, $01
 loc_09_A443:
 	LDA $68BB
@@ -549,7 +549,7 @@ loc_09_A443:
 	STA $6835,X
 	LDA #$03
 	STA $6802,X
-	JMP sub_09_A96E
+	JMP Mode12_Update_Sub14
 loc_09_A46A:
 	LDA Pad_HeldNow
 	BEQ loc_09_A473
@@ -560,7 +560,7 @@ loc_09_A473:
 	BEQ loc_09_A485
 	CMP #$08
 	BNE loc_09_A47F
-	JSR sub_09_A318
+	JSR Mode12_Update_Sub7
 loc_09_A47F:
 	NOP
 	NOP
@@ -666,7 +666,7 @@ loc_09_A528:
 	STA Sound_RequestSFX1
 	LDA #$C8
 	JMP loc_09_A569
-dat_09_A53A:
+Mode12_Update_Data14:
 	.byte $BE, $BE, $BE, $BE, $BE, $BE, $BE, $CA, $C8, $C6, $C4, $C2, $C0, $BE
 loc_09_A548:
 	LDA Pad_PressedNow
@@ -685,7 +685,7 @@ loc_09_A563:
 	LSR A
 	LSR A
 	TAY
-	LDA dat_09_A53A,Y
+	LDA Mode12_Update_Data14,Y
 loc_09_A569:
 	STA $6835,X
 loc_09_A56C:
@@ -705,7 +705,7 @@ loc_09_A582:
 	STA $6846,X
 loc_09_A588:
 	LDY $0478
-	LDA dat_09_A437,Y
+	LDA Mode12_Update_Data13,Y
 	BEQ loc_09_A5AB
 	LDA #$01
 	LDY $6846,X
@@ -717,12 +717,12 @@ loc_09_A598:
 	AND Pad_HeldNow
 	BEQ loc_09_A5A5
 	TAY
-	LDA dat_09_A434,Y
+	LDA Mode12_Update_Data12,Y
 loc_09_A5A5:
 	STA $6846,X
 	JMP loc_09_A5AE
 loc_09_A5AB:
-	JSR sub_09_B836
+	JSR Mode12_Update_Sub49
 loc_09_A5AE:
 	LDA $68B9,X
 	BEQ loc_09_A5B8
@@ -749,7 +749,7 @@ loc_09_A5B8:
 	ADC #$0E
 	STA $6813,X
 loc_09_A5DF:
-	JSR sub_09_B842
+	JSR Mode12_Update_Sub50
 	LDA $6835,X
 	BMI loc_09_A5EB
 	CMP #$40
@@ -795,7 +795,7 @@ loc_09_A624:
 	TAY
 	LDA $699E,X
 	CLC
-	ADC dat_09_A42D,Y
+	ADC Mode12_Update_Data11,Y
 	STA $699E,X
 	BCC loc_09_A636
 	INC $69A0,X
@@ -830,8 +830,8 @@ loc_09_A660:
 	ORA #$80
 	STA Sound_RequestSFX3
 loc_09_A670:
-	JSR sub_09_A96E
-	JSR sub_09_A76D
+	JSR Mode12_Update_Sub14
+	JSR Mode12_Update_Sub10
 	RTS
 loc_09_A677:
 	LDA Pad_HeldNow
@@ -865,7 +865,7 @@ loc_09_A699:
 	CMP $6911,X
 	BNE loc_09_A6EF
 	DEC $6813,X
-	JSR sub_09_A76D
+	JSR Mode12_Update_Sub10
 	LDA $6911,X
 	CMP #$C0
 	BEQ loc_09_A6C3
@@ -903,21 +903,21 @@ loc_09_A6EF:
 loc_09_A6FF:
 	LDA #$07
 	STA $6800,X
-	JSR sub_09_A76D
+	JSR Mode12_Update_Sub10
 	LDA $6857,X
 	AND #$04
 	LSR A
 	LSR A
 	ADC #$01
 	STA $6866,X
-	JMP sub_09_A96E
+	JMP Mode12_Update_Sub14
 loc_09_A716:
 	LDA #$06
 	STA $6800,X
-	JSR sub_09_A96E
+	JSR Mode12_Update_Sub14
 	LDA $68E9,X
 	BNE loc_09_A74E
-	JSR sub_09_B842
+	JSR Mode12_Update_Sub50
 	LDA $6835,X
 	BMI loc_09_A72F
 	CMP #$40
@@ -938,15 +938,15 @@ loc_09_A735:
 	STA $6802,X
 loc_09_A74E:
 	RTS
-dat_09_A74F:
+Mode12_Update_Data15:
 	.byte $08, $08, $02, $0E, $04, $0C, $04, $04, $00, $08, $04, $04
-dat_09_A75B:
+Mode12_Update_Data16:
 	.byte $00, $00, $08, $08, $10, $10
-dat_09_A761:
+Mode12_Update_Data17:
 	.byte $08, $08, $02, $01, $04, $04
-dat_09_A767:
+Mode12_Update_Data18:
 	.byte $00, $00, $00, $00, $80, $40
-sub_09_A76D:
+Mode12_Update_Sub10:
 	LDA $6897,X
 	STA Temp_0D
 	LDA #$00
@@ -958,7 +958,7 @@ loc_09_A77F:
 	STY Temp_0F
 	LDA $6813,X
 	CLC
-	ADC dat_09_A75B,Y
+	ADC Mode12_Update_Data16,Y
 	AND #$F0
 	STA Temp_00
 	CPX #$02
@@ -973,9 +973,9 @@ loc_09_A77F:
 loc_09_A79C:
 	LDA $6824,X
 	CLC
-	ADC dat_09_A74F,Y
+	ADC Mode12_Update_Data15,Y
 	STA Temp_01
-	JSR sub_09_A931
+	JSR Mode12_Update_Sub12
 	LDY Temp_0F
 	BCS loc_09_A7AF
 	JMP loc_09_A8CC
@@ -1043,7 +1043,7 @@ loc_09_A803:
 	LDY Temp_02
 	LDA #$00
 	STA $6000,Y
-	JSR sub_09_A8E8
+	JSR Mode12_Update_Sub11
 	LDX #$06
 loc_09_A83E:
 	LDA $6804,X
@@ -1053,7 +1053,7 @@ loc_09_A83E:
 	LDX #$06
 loc_09_A848:
 	STX Temp_00
-	JSR sub_09_ABCB
+	JSR Mode12_SharedSub1
 	INC $6804,X
 	LDA #$0B
 	STA $68BD,X
@@ -1097,7 +1097,7 @@ loc_09_A885:
 loc_09_A8A2:
 	LDY Temp_0F
 	LDA $6897,X
-	ORA dat_09_A761,Y
+	ORA Mode12_Update_Data17,Y
 	STA $6897,X
 	CPX #$02
 	BCC loc_09_A8B8
@@ -1112,7 +1112,7 @@ loc_09_A8B8:
 	BNE loc_09_A8CC
 loc_09_A8C3:
 	LDA $6897,X
-	ORA dat_09_A767,Y
+	ORA Mode12_Update_Data18,Y
 	STA $6897,X
 loc_09_A8CC:
 	CPY #$02
@@ -1130,7 +1130,7 @@ loc_09_A8DF:
 	JMP loc_09_A77F
 loc_09_A8E7:
 	RTS
-sub_09_A8E8:
+Mode12_Update_Sub11:
 	LDY PPU_BufferLen
 	LDA #$08
 	STA Temp_03
@@ -1166,7 +1166,7 @@ sub_09_A8E8:
 	ADC #$08
 	STA PPU_BufferLen
 	RTS
-sub_09_A931:
+Mode12_Update_Sub12:
 	LDA Temp_01
 	LSR A
 	LSR A
@@ -1187,21 +1187,21 @@ sub_09_A931:
 	PLA
 	CMP $7CE7,Y
 	RTS
-sub_09_A950:
+Mode12_Update_Sub13:
 	TXA
 	CLC
 	ADC #$02
 	TAX
-	JSR sub_09_A76D
+	JSR Mode12_Update_Sub10
 	LDX $6910
 	RTS
-dat_09_A95C:
+Mode12_Update_Data19:
 	.byte $C5
-dat_09_A95D:
+Mode12_Update_Data20:
 	.byte $C7, $C1, $C3, $D1, $D3, $CD, $CF, $C9, $CB, $D5, $D7, $D9, $D9, $DB
-dat_09_A96B:
+Mode12_Update_Data21:
 	.byte $DD, $40, $00
-sub_09_A96E:
+Mode12_Update_Sub14:
 	LDA $6944,X
 	BNE loc_09_A9E5
 	LDA $690C,X
@@ -1226,7 +1226,7 @@ loc_09_A97E:
 	LDA $6866,X
 	TAX
 	PHA
-	LDA dat_09_A96B,X
+	LDA Mode12_Update_Data21,X
 	STA Sprite_RAM+34,Y
 	STA Sprite_RAM+38,Y
 	LDX $6910
@@ -1236,15 +1236,15 @@ loc_09_A97E:
 	PLA
 	CMP #$01
 	BEQ loc_09_A9C2
-	LDA dat_09_A95C,X
+	LDA Mode12_Update_Data19,X
 	STA Sprite_RAM+33,Y
-	LDA dat_09_A95D,X
+	LDA Mode12_Update_Data20,X
 	STA Sprite_RAM+37,Y
 	JMP loc_09_A9CE
 loc_09_A9C2:
-	LDA dat_09_A95C,X
+	LDA Mode12_Update_Data19,X
 	STA Sprite_RAM+37,Y
-	LDA dat_09_A95D,X
+	LDA Mode12_Update_Data20,X
 	STA Sprite_RAM+33,Y
 loc_09_A9CE:
 	LDX $6910
@@ -1270,7 +1270,7 @@ loc_09_A9E5:
 loc_09_A9FF:
 	LDX $6910
 	RTS
-sub_09_AA03:
+Mode12_Update_Sub15:
 	LDA $6802
 	CMP #$02
 	BEQ loc_09_AA3C
@@ -1282,14 +1282,14 @@ sub_09_AA03:
 	LDX #$01
 	LDY #$04
 loc_09_AA1A:
-	JSR sub_09_AAE5
+	JSR Mode12_Update_Sub16
 	DEY
 	DEY
 	DEY
 	DEY
 	DEX
 	BPL loc_09_AA1A
-	JSR sub_09_AB02
+	JSR Mode12_Update_Sub17
 	BCC loc_09_AA3C
 	LDA #$01
 	STA $6802
@@ -1301,21 +1301,21 @@ loc_09_AA39:
 	DEC $68BB
 loc_09_AA3C:
 	RTS
-dat_09_AA3D:
+Mode12_Update_Data22:
 	.byte $10
-dat_09_AA3E:
+Mode12_Update_Data23:
 	.byte $F0, $10, $F0
-dat_09_AA41:
+Mode12_Update_Data24:
 	.byte $D0
-dat_09_AA42:
+Mode12_Update_Data25:
 	.byte $00, $D0
-dat_09_AA44:
+Mode12_Update_Data26:
 	.byte $00
-dat_09_AA45:
+Mode12_Update_Data27:
 	.byte $12, $00
-dat_09_AA47:
+Mode12_Update_Data28:
 	.byte $00
-dat_09_AA48:
+Mode12_Update_Data29:
 	.byte $04, $00
 loc_09_AA4A:
 	LDA $6813
@@ -1334,32 +1334,32 @@ loc_09_AA59:
 	BCC loc_09_AA63
 	INY
 loc_09_AA63:
-	LDA dat_09_AA41,Y
+	LDA Mode12_Update_Data24,Y
 	AND $6835
 	BMI loc_09_AA87
-	LDA dat_09_AA41,Y
+	LDA Mode12_Update_Data24,Y
 	STA $6835
 	LDA $6897
 	AND #$04
 	BEQ loc_09_AA87
-	LDA dat_09_AA44,Y
+	LDA Mode12_Update_Data26,Y
 	STA $68B7
 	LDA Sound_RequestSFX1
-	ORA dat_09_AA47,Y
+	ORA Mode12_Update_Data28,Y
 	STA Sound_RequestSFX1
 loc_09_AA87:
-	LDA dat_09_AA42,Y
+	LDA Mode12_Update_Data25,Y
 	AND $6836
 	BMI loc_09_AAAB
-	LDA dat_09_AA42,Y
+	LDA Mode12_Update_Data25,Y
 	STA $6836
 	LDA $6898
 	AND #$04
 	BEQ loc_09_AAAB
-	LDA dat_09_AA45,Y
+	LDA Mode12_Update_Data27,Y
 	STA $68B8
 	LDA Sound_RequestSFX1
-	ORA dat_09_AA48,Y
+	ORA Mode12_Update_Data29,Y
 	STA Sound_RequestSFX1
 loc_09_AAAB:
 	RTS
@@ -1381,9 +1381,9 @@ loc_09_AAB8:
 loc_09_AAC9:
 	INY
 loc_09_AACA:
-	LDA dat_09_AA3D,Y
+	LDA Mode12_Update_Data22,Y
 	STA $6846
-	LDA dat_09_AA3E,Y
+	LDA Mode12_Update_Data23,Y
 	STA $6847
 	TYA
 	AND #$01
@@ -1393,7 +1393,7 @@ loc_09_AACA:
 	EOR #$03
 	STA $6866
 	RTS
-sub_09_AAE5:
+Mode12_Update_Sub16:
 	LDA $6813,X
 	CLC
 	ADC #$02
@@ -1407,7 +1407,7 @@ sub_09_AAE5:
 	LDA #$08
 	STA a:Temp_03,Y
 	RTS
-sub_09_AB02:
+Mode12_Update_Sub17:
 	TXA
 	PHA
 	LDX #$01
@@ -1429,18 +1429,18 @@ loc_09_AB1C:
 	PLA
 	TAX
 	RTS
-dat_09_AB1F:
+Mode12_Update_Data30:
 	.byte $00, $00, $00, $00, $00, $01, $01, $01, $01, $01, $00, $01, $00, $01, $00, $00
 	.byte $02, $00, $02, $00, $01, $02, $01, $02, $01, $02, $02, $02, $02, $02
-dat_09_AB3D:
+Mode12_Update_Data31:
 	.byte $10, $E0
-dat_09_AB3F:
+Mode12_Update_Data32:
 	.byte $06, $FA, $06, $10, $F0, $10
-dat_09_AB45:
+Mode12_Update_Data33:
 	.byte $08, $E8
-dat_09_AB47:
+Mode12_Update_Data34:
 	.byte $10, $F0
-sub_09_AB49:
+Mode12_Update_Sub18:
 	LDA $68CD
 	ORA $68CE
 	ORA $6932
@@ -1451,7 +1451,7 @@ sub_09_AB49:
 	BNE loc_09_AB74
 	INC $690F
 	BNE loc_09_AB74
-	JSR sub_09_AB85
+	JSR Mode12_Update_Sub19
 	TXA
 	BMI loc_09_AB74
 	LDA #$10
@@ -1468,25 +1468,25 @@ loc_09_AB74:
 	LDA $690E
 	AND #$07
 	BNE loc_09_ABEF
-sub_09_AB85:
+Mode12_Update_Sub19:
 	LDX #$06
-	JSR sub_09_AC3F
+	JSR Mode12_Update_Sub20
 	TXA
 	BMI loc_09_ABEE
 	DEC $68CC
 	CPX #$05
 	BCS loc_09_AB97
-	JMP sub_09_B555
+	JMP Mode12_Update_Sub39
 loc_09_AB97:
 	LDA $690E
 	LSR A
 	AND #$01
 	TAY
-	LDA dat_09_AB47,Y
+	LDA Mode12_Update_Data34,Y
 	STA $6848,X
-	LDA dat_09_AB45,Y
+	LDA Mode12_Update_Data33,Y
 	STA $6826,X
-	JSR sub_09_B876
+	JSR Mode12_SharedSub2
 	LDY #$00
 	LDA $6813,Y
 	STA $6815,X
@@ -1495,11 +1495,11 @@ loc_09_AB97:
 	LDA #$00
 	STA $6837,X
 	STA $68A8,X
-	JSR sub_09_ABCB
+	JSR Mode12_SharedSub1
 	LDA #$20
 	STA $68EB,X
 	RTS
-sub_09_ABCB:
+Mode12_SharedSub1:
 	LDA #$00
 	STA $6946,X
 	STA $68A8,X
@@ -1527,14 +1527,14 @@ loc_09_ABEF:
 	ADC $699C
 	ADC $68CC
 	TAY
-	LDA dat_09_AB1F,Y
+	LDA Mode12_Update_Data30,Y
 	JSR JumpTable_Dispatch
-dat_09_AC0F:
-	.word sub_09_AC3D
+Mode12_SharedSub1_Table1:
+	.word Mode12_SharedSub1_Sub1
 	.word loc_09_AC31
 	.word loc_09_AC15
 loc_09_AC15:
-	JSR sub_09_AC3D
+	JSR Mode12_SharedSub1_Sub1
 	TXA
 	BMI loc_09_AC30
 	LDA #$02
@@ -1544,24 +1544,24 @@ loc_09_AC15:
 	DEC $6962
 	LDA #$01
 	STA $6955,X
-	JSR sub_09_AC67
+	JSR Mode12_Update_Sub21
 loc_09_AC30:
 	RTS
 loc_09_AC31:
-	JSR sub_09_AC3D
+	JSR Mode12_SharedSub1_Sub1
 	TXA
 	BMI loc_09_AC3C
 	LDA #$03
 	STA $68BD,X
 loc_09_AC3C:
 	RTS
-sub_09_AC3D:
+Mode12_SharedSub1_Sub1:
 	LDX #$04
-sub_09_AC3F:
+Mode12_Update_Sub20:
 	LDA $6804,X
 	BEQ loc_09_AC48
 	DEX
-	BPL sub_09_AC3F
+	BPL Mode12_Update_Sub20
 	RTS
 loc_09_AC48:
 	INC $68CC
@@ -1573,14 +1573,14 @@ loc_09_AC48:
 	STA $6837,X
 	LDA #$00
 	STA $68BD,X
-	JSR sub_09_ABCB
+	JSR Mode12_SharedSub1
 	LDA #$30
 	STA $6920,X
-sub_09_AC67:
+Mode12_Update_Sub21:
 	LDA $68CC
 	AND #$01
 	TAY
-	LDA dat_09_AB3D,Y
+	LDA Mode12_Update_Data31,Y
 	STA $6826,X
 sub_09_AC73:
 	LDA $68CC
@@ -1593,14 +1593,14 @@ sub_09_AC73:
 	INY
 	INY
 loc_09_AC85:
-	LDA dat_09_AB3F,Y
+	LDA Mode12_Update_Data32,Y
 	STA $6848,X
 	RTS
-dat_09_AC8C:
+Mode12_Update_Data35:
 	.byte $30, $98, $38, $90, $40, $88, $48, $80, $50, $78, $58, $70
-dat_09_AC98:
+Mode12_Update_Data36:
 	.byte $60, $68, $30, $98, $38, $90, $40, $88, $48, $80, $50, $78, $58, $70, $60
-sub_09_ACA7:
+Mode12_Update_Sub22:
 	DEC $68CB
 	BPL loc_09_ACB1
 	LDA #$0D
@@ -1613,15 +1613,15 @@ loc_09_ACB3:
 	CLC
 	ADC $68CB
 	TAY
-	LDA dat_09_AC8C,Y
+	LDA Mode12_Update_Data35,Y
 	STA $68CA
-	JSR sub_09_B876
-	JSR sub_09_ACCC
+	JSR Mode12_SharedSub2
+	JSR Mode12_Update_Sub23
 	DEX
 	BPL loc_09_ACB3
 loc_09_ACCB:
 	RTS
-sub_09_ACCC:
+Mode12_Update_Sub23:
 	LDA $68CF,X
 	BEQ loc_09_ACD4
 	DEC $68CF,X
@@ -1633,7 +1633,7 @@ loc_09_ACDC:
 	LDA $6804,X
 	BEQ loc_09_ACCB
 	JSR JumpTable_Dispatch
-dat_09_ACE4:
+Mode12_Update_Sub23_Table1:
 	.word loc_09_ACCB
 	.word loc_09_ACEC
 	.word loc_09_B4A7
@@ -1642,8 +1642,8 @@ loc_09_ACEC:
 	LDA $68CF,X
 	ORA $697E,X
 	BEQ loc_09_AD04
-	JSR sub_09_A950
-	JSR sub_09_AFE6
+	JSR Mode12_Update_Sub13
+	JSR Mode12_Update_Sub27
 	LDA $68BD,X
 	CMP #$07
 	BEQ loc_09_AD14
@@ -1675,7 +1675,7 @@ loc_09_AD31:
 	STA $6964,X
 	LDA $68BD,X
 	JSR JumpTable_Dispatch
-dat_09_AD3A:
+Mode12_Update_Sub23_Table2:
 	.word loc_09_AF6A
 	.word loc_09_AEB3
 	.word loc_09_AF6A
@@ -1689,8 +1689,8 @@ dat_09_AD3A:
 	.word loc_09_AD7B
 	.word loc_09_AD52
 loc_09_AD52:
-	JSR sub_09_B824
-	JSR sub_09_B82A
+	JSR Mode12_Update_Sub47
+	JSR Mode12_Update_Sub48
 	LDA $6837,X
 	BMI loc_09_AD61
 	CMP #$7D
@@ -1702,17 +1702,17 @@ loc_09_AD61:
 loc_09_AD6A:
 	LDA $6946,X
 	BEQ loc_09_AD72
-	JMP sub_09_B555
+	JMP Mode12_Update_Sub39
 loc_09_AD72:
-	JSR sub_09_B0C8
+	JSR Mode12_Update_Sub28
 	RTS
 loc_09_AD76:
 	LDA #$00
 	STA $6848,X
 loc_09_AD7B:
-	JSR sub_09_B824
-	JSR sub_09_B82A
-	JSR sub_09_A950
+	JSR Mode12_Update_Sub47
+	JSR Mode12_Update_Sub48
+	JSR Mode12_Update_Sub13
 	INC $6837,X
 	LDA $68BD,X
 	CMP #$0A
@@ -1722,14 +1722,14 @@ loc_09_AD7B:
 	AND #$03
 	AND $6868,X
 	BEQ loc_09_AD9E
-	JSR sub_09_B2C0
+	JSR Mode12_Update_Sub32
 loc_09_AD9E:
 	LDA $6946,X
 	BNE loc_09_ADD3
 	LDA $6899,X
 	AND #$04
 	BEQ loc_09_ADC1
-	JSR sub_09_AFD8
+	JSR Mode12_Update_Sub26
 	LDA $68BD,X
 	CMP #$0A
 	BNE loc_09_ADBE
@@ -1738,38 +1738,38 @@ loc_09_AD9E:
 	LDA #$DC
 	STA $6837,X
 loc_09_ADBE:
-	JSR sub_09_AFE6
+	JSR Mode12_Update_Sub27
 loc_09_ADC1:
 	LDY $68BD,X
-	LDX dat_09_B07E,Y
+	LDX Mode12_Update_Data42,Y
 	LDA Frame_Counter
 	LSR A
 	LSR A
 	AND #$03
-	JSR sub_09_B0F0
-	JSR sub_09_B300
+	JSR Mode12_Update_Sub29
+	JSR Mode12_Update_Sub35
 loc_09_ADD3:
 	RTS
-dat_09_ADD4:
+Mode12_Update_Data37:
 	.byte $09, $0F, $09, $0F
-dat_09_ADD8:
+Mode12_Update_Data38:
 	.byte $91, $91, $91, $95, $91, $95, $95, $95
 loc_09_ADE0:
 	LDY $68EB,X
 	BEQ loc_09_ADEB
 	DEY
 	BNE loc_09_AE1D
-	JMP sub_09_B555
+	JMP Mode12_Update_Sub39
 loc_09_ADEB:
 	LDA $6932
 	ORA a:Objects_XHi
 	ORA $68CF,X
 	BNE loc_09_AE1D
-	JSR sub_09_A950
+	JSR Mode12_Update_Sub13
 	LDA $68A8,X
 	BEQ loc_09_AE17
-	JSR sub_09_B824
-	JSR sub_09_B82A
+	JSR Mode12_Update_Sub47
+	JSR Mode12_Update_Sub48
 	INC $6837,X
 	INC $6837,X
 	LDA $6815,X
@@ -1779,7 +1779,7 @@ loc_09_ADEB:
 	STA $6804,X
 	RTS
 loc_09_AE17:
-	JSR sub_09_B300
+	JSR Mode12_Update_Sub35
 	INC $6859,X
 loc_09_AE1D:
 	LDY $68CA
@@ -1819,7 +1819,7 @@ loc_09_AE52:
 	LSR A
 	AND #$07
 	TAX
-	LDA dat_09_ADD8,X
+	LDA Mode12_Update_Data38,X
 	STA Sprite_RAM+1,Y
 	CLC
 	ADC #$02
@@ -1846,33 +1846,33 @@ loc_09_AE99:
 	ADC $6910
 	AND #$03
 	TAY
-	LDA dat_09_ADD4,Y
+	LDA Mode12_Update_Data37,Y
 	LDY $68CA
 	STA Sprite_RAM+1,Y
 loc_09_AEAE:
 	RTS
 	.byte $D0
-dat_09_AEB0:
+Mode12_Update_Data39:
 	.byte $20, $E0
-dat_09_AEB2:
+Mode12_Update_Data40:
 	.byte $10
 loc_09_AEB3:
 	ASL $FA
-sub_09_AEB5:
+Mode12_Update_Sub24:
 	LDA $6848,X
 	PHA
 	LDA $6920,X
 	BEQ loc_09_AEC7
 	LDY $6868,X
-	LDA dat_09_AEB2,Y
+	LDA Mode12_Update_Data40,Y
 	STA $6848,X
 loc_09_AEC7:
-	JSR sub_09_B824
+	JSR Mode12_Update_Sub47
 	PLA
 	STA $6848,X
 	RTS
 loc_09_AECF:
-	JSR sub_09_AF30
+	JSR Mode12_Update_Sub25
 	LDY $68EB,X
 	BEQ loc_09_AEDF
 	DEY
@@ -1880,8 +1880,8 @@ loc_09_AECF:
 	LDA #$E4
 	STA $6837,X
 loc_09_AEDF:
-	JSR sub_09_AEB5
-	JSR sub_09_B82A
+	JSR Mode12_Update_Sub24
+	JSR Mode12_Update_Sub48
 	LDA $6837,X
 	BMI loc_09_AEEE
 	CMP #$40
@@ -1889,7 +1889,7 @@ loc_09_AEDF:
 loc_09_AEEE:
 	INC $6837,X
 loc_09_AEF1:
-	JSR sub_09_A950
+	JSR Mode12_Update_Sub13
 	LDA $6899,X
 	AND #$04
 	BNE loc_09_AF07
@@ -1906,8 +1906,8 @@ loc_09_AF07:
 	LDA #$10
 	STA $68EB,X
 loc_09_AF15:
-	JSR sub_09_AFD8
-	JSR sub_09_AFE6
+	JSR Mode12_Update_Sub26
+	JSR Mode12_Update_Sub27
 	LDA $6920,X
 	BEQ loc_09_AF2D
 	LDA #$00
@@ -1917,7 +1917,7 @@ loc_09_AF15:
 	STA $6859,X
 loc_09_AF2D:
 	JMP loc_09_AFCE
-sub_09_AF30:
+Mode12_Update_Sub25:
 	LDA $6815,X
 	CMP #$A0
 	BCC loc_09_AF69
@@ -1929,27 +1929,27 @@ sub_09_AF30:
 	STA $6920,X
 	BNE loc_09_AF69
 loc_09_AF49:
-	CMP dat_09_AEB0,Y
+	CMP Mode12_Update_Data39,Y
 	BNE loc_09_AF69
 	LDA #$20
 	STA $6815,X
 	LDA Random_Bytes+1
 	AND #$01
 	TAY
-	LDA dat_09_AB3D,Y
+	LDA Mode12_Update_Data31,Y
 	STA $6826,X
 	EOR $6848,X
 	BPL loc_09_AF67
-	JSR sub_09_B2C0
+	JSR Mode12_Update_Sub32
 loc_09_AF67:
 	PLA
 	PLA
 loc_09_AF69:
 	RTS
 loc_09_AF6A:
-	JSR sub_09_AF30
-	JSR sub_09_AEB5
-	JSR sub_09_B82A
+	JSR Mode12_Update_Sub25
+	JSR Mode12_Update_Sub24
+	JSR Mode12_Update_Sub48
 	LDA $6837,X
 	BMI loc_09_AF7C
 	CMP #$40
@@ -1958,7 +1958,7 @@ loc_09_AF7C:
 	INC $6837,X
 	INC $6837,X
 loc_09_AF82:
-	JSR sub_09_A950
+	JSR Mode12_Update_Sub13
 	LDA $6899,X
 	AND #$04
 	BNE loc_09_AF92
@@ -1967,8 +1967,8 @@ loc_09_AF82:
 loc_09_AF92:
 	LDA $6837,X
 	PHA
-	JSR sub_09_AFD8
-	JSR sub_09_AFE6
+	JSR Mode12_Update_Sub26
+	JSR Mode12_Update_Sub27
 	LDA $68BD,X
 	CMP #$02
 	BNE loc_09_AFA6
@@ -1993,11 +1993,11 @@ loc_09_AFBC:
 	LDA #$00
 	STA $6971,X
 loc_09_AFCE:
-	JSR sub_09_B0C8
-	JSR sub_09_B1FE
-	JSR sub_09_B300
+	JSR Mode12_Update_Sub28
+	JSR Mode12_Update_Sub30
+	JSR Mode12_Update_Sub35
 	RTS
-sub_09_AFD8:
+Mode12_Update_Sub26:
 	LDA $6815,X
 	AND #$F0
 	STA $6815,X
@@ -2005,7 +2005,7 @@ sub_09_AFD8:
 	STA $6837,X
 loc_09_AFE5:
 	RTS
-sub_09_AFE6:
+Mode12_Update_Sub27:
 	LDA $6837,X
 	BMI loc_09_AFE5
 	LDA $6920,X
@@ -2035,7 +2035,7 @@ loc_09_AFFC:
 	LDA #$01
 	STA $6955,X
 	LDA $6848,X
-	JSR sub_09_B4C8
+	JSR Mode12_Update_Sub37
 	JMP loc_09_B048
 loc_09_B031:
 	LDA $6804,X
@@ -2074,21 +2074,21 @@ loc_09_B06C:
 	STA $6837,X
 loc_09_B071:
 	RTS
-dat_09_B072:
+Mode12_Update_Data41:
 	.byte $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $02
-dat_09_B07E:
+Mode12_Update_Data42:
 	.byte $00, $00, $04, $0C, $08, $08, $08, $10, $12, $14, $16, $18
-dat_09_B08A:
+Mode12_Update_Data43:
 	.byte $00, $00, $01, $02, $00, $00, $00, $00, $02, $02, $02, $02
-dat_09_B096:
+Mode12_Update_Data44:
 	.byte $B5
-dat_09_B097:
+Mode12_Update_Data45:
 	.byte $B7, $B1, $B3, $8D, $8F, $9D, $9F, $A1, $A3, $A5, $A7, $E9, $E9, $EB, $EB, $09
 	.byte $09, $E7, $E7, $E9, $E9, $EB, $EB, $37, $37, $91, $93, $95, $97, $B1, $B3, $E1
 	.byte $F1
-dat_09_B0B8:
+Mode12_Update_Data46:
 	.byte $08, $08, $08, $00, $08, $00, $00, $00, $00, $00, $00, $08, $00, $08, $08, $08
-sub_09_B0C8:
+Mode12_Update_Sub28:
 	LDY $68BD,X
 	CPY #$04
 	BEQ loc_09_B0D3
@@ -2101,15 +2101,15 @@ loc_09_B0D3:
 	LSR A
 	AND #$0F
 	TAY
-	LDA dat_09_B0B8,Y
+	LDA Mode12_Update_Data46,Y
 	STA $6859,X
 	LDX #$1A
 	LDA #$03
-	JMP sub_09_B0F0
+	JMP Mode12_Update_Sub29
 loc_09_B0EA:
-	LDX dat_09_B07E,Y
-	LDA dat_09_B072,Y
-sub_09_B0F0:
+	LDX Mode12_Update_Data42,Y
+	LDA Mode12_Update_Data41,Y
+Mode12_Update_Sub29:
 	STA Temp_00
 	STX Temp_01
 	LDX $6910
@@ -2118,7 +2118,7 @@ sub_09_B0F0:
 	RTS
 loc_09_B0FD:
 	LDY $68BD,X
-	LDA dat_09_B08A,Y
+	LDA Mode12_Update_Data43,Y
 	STA Temp_04
 	LDA $6933,X
 	BEQ loc_09_B10E
@@ -2233,20 +2233,20 @@ loc_09_B1D8:
 	LDA Sprite_RAM+2,Y
 	AND #$40
 	BEQ loc_09_B1EE
-	LDA dat_09_B096,X
+	LDA Mode12_Update_Data44,X
 	STA Sprite_RAM+5,Y
-	LDA dat_09_B097,X
+	LDA Mode12_Update_Data45,X
 	STA Sprite_RAM+1,Y
 	JMP loc_09_B1FA
 loc_09_B1EE:
-	LDA dat_09_B096,X
+	LDA Mode12_Update_Data44,X
 	STA Sprite_RAM+1,Y
-	LDA dat_09_B097,X
+	LDA Mode12_Update_Data45,X
 	STA Sprite_RAM+5,Y
 loc_09_B1FA:
 	LDX $6910
 	RTS
-sub_09_B1FE:
+Mode12_Update_Sub30:
 	CPX #$00
 	BEQ loc_09_B215
 	TXA
@@ -2259,12 +2259,12 @@ sub_09_B1FE:
 	DEY
 	STY Temp_0F
 loc_09_B20E:
-	JSR sub_09_B216
+	JSR Mode12_Update_Sub31
 	DEC Temp_0F
 	BPL loc_09_B20E
 loc_09_B215:
 	RTS
-sub_09_B216:
+Mode12_Update_Sub31:
 	LDY Temp_0F
 	LDA $68BD,Y
 	CMP #$04
@@ -2288,11 +2288,11 @@ loc_09_B237:
 loc_09_B241:
 	LDX Temp_0F
 	LDY #$04
-	JSR sub_09_B2D8
+	JSR Mode12_Update_Sub34
 	LDX $6910
 	LDY #$00
-	JSR sub_09_B2D8
-	JSR sub_09_AB02
+	JSR Mode12_Update_Sub34
+	JSR Mode12_Update_Sub17
 	BCC loc_09_B2BC
 	LDY Temp_0F
 	LDA $6899,X
@@ -2316,7 +2316,7 @@ loc_09_B27C:
 	ROR A
 	EOR $6848,X
 	BMI loc_09_B28B
-	JSR sub_09_B2C0
+	JSR Mode12_Update_Sub32
 loc_09_B28B:
 	LDA $68CF,Y
 	BNE loc_09_B2BC
@@ -2336,21 +2336,21 @@ loc_09_B2A6:
 	EOR $6848,Y
 	BMI loc_09_B2B7
 	LDX Temp_0F
-	JSR sub_09_B2C0
+	JSR Mode12_Update_Sub32
 loc_09_B2B7:
 	LDY Temp_0F
 	LDX $6910
 loc_09_B2BC:
 	LDX $6910
 	RTS
-sub_09_B2C0:
+Mode12_Update_Sub32:
 	LDA $6848,X
 	EOR #$FF
 	CLC
 	ADC #$01
 	STA $6848,X
 	RTS
-sub_09_B2CC:
+Mode12_Update_Sub33:
 	LDA $6824,Y
 	LDY #$00
 	SBC $6826,X
@@ -2358,7 +2358,7 @@ sub_09_B2CC:
 	INY
 loc_09_B2D7:
 	RTS
-sub_09_B2D8:
+Mode12_Update_Sub34:
 	LDA $6815,X
 	CLC
 	ADC #$06
@@ -2378,9 +2378,9 @@ loc_09_B2FA:
 	STA a:Temp_03,Y
 loc_09_B2FD:
 	RTS
-dat_09_B2FE:
+Mode12_Update_Data47:
 	.byte $E0, $20
-sub_09_B300:
+Mode12_Update_Sub35:
 	LDA $6802
 	CMP #$03
 	BEQ loc_09_B30B
@@ -2417,11 +2417,11 @@ loc_09_B33B:
 	JMP loc_09_B3E9
 loc_09_B33E:
 	LDY #$04
-	JSR sub_09_AAE5
+	JSR Mode12_Update_Sub16
 	LDY #$00
 	LDX $6910
-	JSR sub_09_B2D8
-	JSR sub_09_AB02
+	JSR Mode12_Update_Sub34
+	JSR Mode12_Update_Sub17
 	LDY Temp_0F
 	BCC loc_09_B33B
 	LDA $68BD,X
@@ -2445,7 +2445,7 @@ loc_09_B35C:
 	ADC $6931
 	CMP #$05
 	BNE loc_09_B390
-sub_09_B381:
+Mode12_Update_Sub36:
 	LDY #$0B
 	LDA #$FF
 loc_09_B385:
@@ -2455,7 +2455,7 @@ loc_09_B385:
 	LDA #$80
 	STA $6932
 loc_09_B390:
-	JSR sub_09_A106
+	JSR Mode12_Update_Sub5
 	RTS
 loc_09_B394:
 	LDA $6804,X
@@ -2489,7 +2489,7 @@ loc_09_B39F:
 	BEQ loc_09_B3E1
 	CMP #$05
 	BEQ loc_09_B3E1
-	JSR sub_09_B2CC
+	JSR Mode12_Update_Sub33
 	INY
 	TYA
 	STA $6868,X
@@ -2515,7 +2515,7 @@ loc_09_B3F4:
 	BMI loc_09_B406
 	INY
 loc_09_B406:
-	LDA dat_09_B2FE,Y
+	LDA Mode12_Update_Data47,Y
 	STA $6848,X
 	LDY Temp_0F
 	LDA #$03
@@ -2548,23 +2548,23 @@ loc_09_B443:
 	BMI loc_09_B458
 loc_09_B448:
 	LDA $6848,X
-	JSR sub_09_B4C8
+	JSR Mode12_Update_Sub37
 	LDA #$01
 	STA $6933,X
 	BNE loc_09_B458
 loc_09_B455:
-	JSR sub_09_B381
+	JSR Mode12_Update_Sub36
 loc_09_B458:
 	LDX $6910
 	LDY Temp_0F
 	LDA #$05
 	STA $6800,Y
-	JSR sub_09_A106
+	JSR Mode12_Update_Sub5
 	RTS
 loc_09_B466:
 	LDA $68EB,X
 	BNE loc_09_B49A
-	JSR sub_09_B555
+	JSR Mode12_Update_Sub39
 	LDA Sound_RequestSFX6
 	ORA #$10
 	STA Sound_RequestSFX6
@@ -2586,9 +2586,9 @@ loc_09_B485:
 	STA Player_Cards,Y
 loc_09_B49A:
 	RTS
-dat_09_B49B:
+Mode12_Update_Data48:
 	.byte $02, $02, $04, $08, $10, $10
-dat_09_B4A1:
+Mode12_Update_Data49:
 	.byte $0A, $F6, $0C, $F4, $10, $F0
 loc_09_B4A7:
 	LDA $68CF,X
@@ -2597,7 +2597,7 @@ loc_09_B4A7:
 	STA $6859,X
 	LDA $68EB,X
 	BNE loc_09_B4E9
-	JSR sub_09_B0C8
+	JSR Mode12_Update_Sub28
 	LDA #$01
 	STA $6804,X
 	LDA $6971,X
@@ -2605,7 +2605,7 @@ loc_09_B4A7:
 	LDA #$00
 	STA $6971,X
 	PLA
-sub_09_B4C8:
+Mode12_Update_Sub37:
 	PHP
 	BPL loc_09_B4D0
 	EOR #$FF
@@ -2627,7 +2627,7 @@ loc_09_B4DE:
 	BPL loc_09_B4E2
 	INY
 loc_09_B4E2:
-	LDA dat_09_B4A1,Y
+	LDA Mode12_Update_Data49,Y
 	STA $6848,X
 	RTS
 loc_09_B4E9:
@@ -2646,27 +2646,27 @@ loc_09_B4F2:
 	LSR A
 	TAY
 	LDA Frame_Counter
-	AND dat_09_B49B,Y
+	AND Mode12_Update_Data48,Y
 	BEQ loc_09_B50E
 	INC $699D
 	LDA #$08
 	STA $6859,X
 loc_09_B50E:
-	JSR sub_09_A950
+	JSR Mode12_Update_Sub13
 	LDA $6899,X
 	AND #$04
 	BEQ loc_09_B523
-	JSR sub_09_AFD8
+	JSR Mode12_Update_Sub26
 	LDA #$00
 	STA $6848,X
-	JSR sub_09_AFE6
+	JSR Mode12_Update_Sub27
 loc_09_B523:
-	JSR sub_09_B529
+	JSR Mode12_Update_Sub38
 loc_09_B526:
 	JMP loc_09_AFCE
-sub_09_B529:
-	JSR sub_09_B824
-	JSR sub_09_B82A
+Mode12_Update_Sub38:
+	JSR Mode12_Update_Sub47
+	JSR Mode12_Update_Sub48
 	LDA $6837,X
 	BMI loc_09_B538
 	CMP #$40
@@ -2687,12 +2687,12 @@ loc_09_B549:
 	BCC loc_09_B55B
 	LDA $6946,X
 	BNE loc_09_B55B
-sub_09_B555:
+Mode12_Update_Sub39:
 	LDA #$00
 	STA $6804,X
 	RTS
 loc_09_B55B:
-	JSR sub_09_B529
+	JSR Mode12_Update_Sub38
 	INC $6837,X
 	LDA Frame_Counter
 	AND #$01
@@ -2705,18 +2705,18 @@ loc_09_B55B:
 loc_09_B574:
 	INC $6848,X
 loc_09_B577:
-	JMP sub_09_B0C8
+	JMP Mode12_Update_Sub28
 loc_09_B57A:
 	RTS
-dat_09_B57B:
+Mode12_Update_Data50:
 	.byte $00, $01, $04, $03
-dat_09_B57F:
+Mode12_Update_Data51:
 	.byte $B9
-dat_09_B580:
+Mode12_Update_Data52:
 	.byte $BB, $99, $9B, $89, $8B
-dat_09_B585:
+Mode12_Update_Data53:
 	.byte $01, $04, $06
-sub_09_B588:
+Mode12_Update_Sub40:
 	LDA $68BC
 	STA Temp_00
 	BEQ loc_09_B59B
@@ -2724,7 +2724,7 @@ sub_09_B588:
 	LSR A
 	AND #$03
 	TAY
-	LDA dat_09_B57B,Y
+	LDA Mode12_Update_Data50,Y
 	STA Scroll_Y
 loc_09_B59B:
 	LDA $6940
@@ -2743,9 +2743,9 @@ loc_09_B59B:
 	LDA $6940
 	ASL A
 	TAY
-	LDA dat_09_B57F,Y
+	LDA Mode12_Update_Data51,Y
 	STA Sprite_RAM+17
-	LDA dat_09_B580,Y
+	LDA Mode12_Update_Data52,Y
 	STA Sprite_RAM+21
 	LDA #$02
 	STA Sprite_RAM+18
@@ -2759,7 +2759,7 @@ loc_09_B5D3:
 	CMP #$01
 	BNE loc_09_B653
 	LDY #$00
-	JSR sub_09_AAE5
+	JSR Mode12_Update_Sub16
 	LDA #$98
 	STA Temp_04
 	LDA #$78
@@ -2768,12 +2768,12 @@ loc_09_B5D3:
 	STA Temp_07
 	LDY $6940
 	SEC
-	SBC dat_09_B585,Y
+	SBC Mode12_Update_Data53,Y
 	STA Temp_06
-	JSR sub_09_AB02
+	JSR Mode12_Update_Sub17
 	BCC loc_09_B653
 	LDY $6940
-	LDA dat_09_B585,Y
+	LDA Mode12_Update_Data53,Y
 	STA $6941,X
 	LDA $6813,X
 	SEC
@@ -2813,22 +2813,22 @@ loc_09_B653:
 	JMP loc_09_B5D3
 loc_09_B659:
 	RTS
-dat_09_B65A:
+Mode12_Update_Data54:
 	.byte $FF, $01
-dat_09_B65C:
+Mode12_Update_Data55:
 	.byte $F0
-dat_09_B65D:
+Mode12_Update_Data56:
 	.byte $10, $E8, $08
 loc_09_B660:
 	LDA $68EB,X
 	BEQ loc_09_B66F
 	CMP #$20
 	BNE loc_09_B66C
-	JMP sub_09_B555
+	JMP Mode12_Update_Sub39
 loc_09_B66C:
-	JMP sub_09_B0C8
+	JMP Mode12_Update_Sub28
 loc_09_B66F:
-	JSR sub_09_B0C8
+	JSR Mode12_Update_Sub28
 	INC $6859,X
 	INC $6859,X
 	LDA $6859,X
@@ -2847,7 +2847,7 @@ loc_09_B66F:
 loc_09_B698:
 	LDY $6868,X
 	LDA $6826,X
-	CMP dat_09_B65D,Y
+	CMP Mode12_Update_Data56,Y
 	BNE loc_09_B6AF
 	LDA $68BD,X
 	CMP #$04
@@ -2855,8 +2855,8 @@ loc_09_B698:
 	LDA #$40
 	STA $68EB,X
 loc_09_B6AF:
-	JSR sub_09_B300
-	JSR sub_09_A950
+	JSR Mode12_Update_Sub35
+	JSR Mode12_Update_Sub13
 	LDA $68BC
 	BNE loc_09_B6C1
 	LDA $68FC,X
@@ -2869,16 +2869,16 @@ loc_09_B6C6:
 	LDA $68BD,X
 	CMP #$04
 	BNE loc_09_B6EC
-	JSR sub_09_B824
-	JSR sub_09_B82A
+	JSR Mode12_Update_Sub47
+	JSR Mode12_Update_Sub48
 	LDA $68A8,X
 	AND #$01
 	TAY
 	LDA $6837,X
 	CLC
-	ADC dat_09_B65A,Y
+	ADC Mode12_Update_Data54,Y
 	STA $6837,X
-	CMP dat_09_B65C,Y
+	CMP Mode12_Update_Data55,Y
 	BNE loc_09_B6EB
 	INC $68A8,X
 loc_09_B6EB:
@@ -2890,23 +2890,23 @@ loc_09_B6EC:
 	AND #$03
 	AND $6868,X
 	BEQ loc_09_B6FD
-	JSR sub_09_B2C0
+	JSR Mode12_Update_Sub32
 loc_09_B6FD:
 	LDA $6899,X
 	AND #$0C
 	AND $6964,X
-	BEQ sub_09_B712
+	BEQ Mode12_Update_Sub41
 	LDA $6837,X
 	EOR #$FF
 	CLC
 	ADC #$01
 	STA $6837,X
-sub_09_B712:
-	JSR sub_09_B824
-	JSR sub_09_B82A
+Mode12_Update_Sub41:
+	JSR Mode12_Update_Sub47
+	JSR Mode12_Update_Sub48
 	RTS
 loc_09_B719:
-	JSR sub_09_B712
+	JSR Mode12_Update_Sub41
 	INC $6837,X
 	INC $6837,X
 	LDA $6815,X
@@ -2916,7 +2916,7 @@ loc_09_B719:
 	STA $6804,X
 loc_09_B72E:
 	RTS
-sub_09_B72F:
+Mode12_Update_Sub42:
 	LDX #$01
 loc_09_B731:
 	STX $6910
@@ -2924,36 +2924,36 @@ loc_09_B731:
 	CLC
 	ADC $68CB
 	TAY
-	LDA dat_09_AC98,Y
+	LDA Mode12_Update_Data36,Y
 	STA $68CA
 	LDA $6811,X
 	BEQ loc_09_B760
 	PHA
 	CMP #$0E
 	BNE loc_09_B74D
-	JSR sub_09_B7BE
+	JSR Mode12_Update_Sub45
 loc_09_B74D:
 	PLA
 	CMP #$01
 	BNE loc_09_B75D
-	JSR sub_09_B7AB
+	JSR Mode12_Update_Sub44
 	LDY $690A,X
 	LDA #$C1
 	STA $6000,Y
 loc_09_B75D:
-	JSR sub_09_B764
+	JSR Mode12_Update_Sub43
 loc_09_B760:
 	DEX
 	BPL loc_09_B731
 	RTS
-sub_09_B764:
+Mode12_Update_Sub43:
 	LDA Objects_XHi
 	ORA $68CD
 	ORA $68CE
 	ORA $6932
 	BNE loc_09_B780
 	DEC $6811,X
-	JSR sub_09_B81E
+	JSR Mode12_Update_Sub46
 	LDA $6844,X
 	CLC
 	ADC #$05
@@ -2976,7 +2976,7 @@ loc_09_B780:
 	LDA #$83
 	STA Sprite_RAM+5,Y
 	RTS
-sub_09_B7AB:
+Mode12_Update_Sub44:
 	LDA #$02
 	STA Temp_0C
 	LDA #$03
@@ -2986,7 +2986,7 @@ sub_09_B7AB:
 	LDA #$13
 	STA Temp_0F
 	JMP loc_09_B7C8
-sub_09_B7BE:
+Mode12_Update_Sub45:
 	LDA #$FF
 	STA Temp_0C
 	STA Temp_0D
@@ -3034,34 +3034,34 @@ loc_09_B7C8:
 	ADC #$0A
 	STA PPU_BufferLen
 	RTS
-sub_09_B81E:
+Mode12_Update_Sub46:
 	TXA
 	CLC
 	ADC #$0F
 	BPL loc_09_B82E
-sub_09_B824:
+Mode12_Update_Sub47:
 	TXA
 	CLC
 	ADC #$13
 	BPL loc_09_B82E
-sub_09_B82A:
+Mode12_Update_Sub48:
 	TXA
 	CLC
 	ADC #$02
 loc_09_B82E:
 	TAX
-	JSR sub_09_B842
+	JSR Mode12_Update_Sub50
 	LDX $6910
 	RTS
-sub_09_B836:
+Mode12_Update_Sub49:
 	TXA
 	CLC
 	ADC #$11
 	TAX
-	JSR sub_09_B842
+	JSR Mode12_Update_Sub50
 	LDX $6910
 	RTS
-sub_09_B842:
+Mode12_Update_Sub50:
 	LDA $6835,X
 	ASL A
 	ASL A
@@ -3094,7 +3094,7 @@ loc_09_B861:
 	STA $6944,X
 loc_09_B875:
 	RTS
-sub_09_B876:
+Mode12_SharedSub2:
 	LDA $692D
 	ASL A
 	ASL A
@@ -3117,7 +3117,8 @@ loc_09_B895:
 	STA $692F
 	RTS
 	.byte $80, $B7, $85, $00, $A5, $AB, $A4
-Level_CallPause_Sub1:
+; Runs each frame of a level while $0576 is set, by $799C.
+Event576_Update:
 	LDA $0542
 	ORA $053F
 	ORA Objects_Frozen
@@ -3137,17 +3138,17 @@ loc_09_B8BD:
 loc_09_B8C8:
 	LDA $799C
 	JSR JumpTable_Dispatch
-Level_CallPause_Sub1_Table1:
+Event576_Update_Table:
 	.word loc_09_BB5A
 	.word loc_09_BB5A
 	.word loc_09_BE66
 	.word loc_09_BD1F
 	.word loc_09_BCCC
 	.word loc_09_BDFC
-dat_09_B8DA:
+Event576_Update_Data1:
 	.byte $00, $04, $00, $04, $04, $04, $04, $00, $00, $00, $00, $04, $04, $04, $03, $00
 	.byte $00, $04, $00, $00, $00
-dat_09_B8EF:
+Event576_Update_Data2:
 	.byte $04, $10, $00, $04, $00, $01, $00, $02, $00, $01, $00, $02, $00, $01, $00, $00
 	.byte $02, $00, $01, $00, $70, $04, $00, $01, $00, $02, $00, $01, $00, $01, $00, $02
 	.byte $00, $01, $00, $02, $00, $01, $00, $04, $00, $01, $00, $02, $00, $01, $00, $02
@@ -3163,7 +3164,7 @@ dat_09_B8EF:
 	.byte $00, $30, $02, $00, $01, $00, $01, $04, $10, $00, $06, $04, $00, $01, $00, $30
 	.byte $04, $00, $00, $0A, $00, $04, $00, $01, $00, $02, $00, $01, $50, $01, $00, $08
 	.byte $00, $06, $02, $00, $00, $60, $80, $04, $00, $04, $10, $00, $04, $10
-dat_09_B9DD:
+Event576_Update_Data3:
 	.byte $08, $03, $80, $08, $40, $08, $3C, $10, $1E, $08, $87, $08, $19, $08, $FF, $88
 	.byte $08, $45, $08, $35, $01, $08, $62, $06, $6E, $10, $62, $0A, $60, $06, $4C, $08
 	.byte $6C, $06, $2C, $08, $31, $04, $93, $08, $FF, $08, $2E, $0E, $68, $10, $6A, $16
@@ -3179,23 +3180,23 @@ dat_09_B9DD:
 	.byte $20, $03, $0C, $28, $06, $42, $01, $0F, $02, $E6, $05, $03, $27, $0A, $27, $0B
 	.byte $08, $FF, $79, $08, $48, $08, $0E, $0C, $0E, $10, $0E, $04, $04, $18, $10, $08
 	.byte $18, $08, $08, $FF, $8A, $01, $01, $08, $F9, $08, $05, $E8, $08, $04
-dat_09_BACB:
+Event576_Update_Data4:
 	.byte $00, $01
-dat_09_BACD:
+Event576_Update_Data5:
 	.byte $FF
-dat_09_BACE:
+Event576_Update_Data6:
 	.byte $FF, $00, $04, $08, $0D, $11, $14, $1F, $2D
-dat_09_BAD7:
+Event576_Update_Data7:
 	.byte $00, $02, $00, $01, $00, $02, $00, $01, $00, $02, $00, $01, $00, $02, $01, $00
 	.byte $02, $00, $04, $00, $00, $04, $00, $00, $02, $00, $01, $00, $01, $00, $02, $00
 	.byte $05, $04, $00, $02, $00, $01, $00, $02, $00, $01, $00, $02, $00, $01
-dat_09_BB05:
+Event576_Update_Data8:
 	.byte $FF, $10, $20, $10, $20, $0A, $26, $0A, $26, $04, $08, $08, $08, $04, $10, $0E
 	.byte $10, $0E, $08, $FF, $68, $08, $F0, $F4, $10, $66, $10, $76, $10, $66, $10, $95
 	.byte $02, $02, $90, $04, $78, $04, $78, $04, $78, $04, $78, $04, $78, $02
-dat_09_BB33:
+Event576_Update_Data9:
 	.byte $27, $27, $27, $17, $07, $17
-sub_09_BB39:
+Event576_Update_Sub1:
 	DEC $7A02
 	BPL loc_09_BB59
 	LDA #$05
@@ -3208,30 +3209,30 @@ sub_09_BB39:
 	STA $7A01
 loc_09_BB52:
 	TAY
-	LDA dat_09_BB33,Y
+	LDA Event576_Update_Data9,Y
 	STA $07BA
 loc_09_BB59:
 	RTS
 loc_09_BB5A:
 	LDX #$00
-	JSR sub_09_BEDF
+	JSR Event576_Update_Sub6
 	LDA $799D
 	CMP #$11
 	BNE loc_09_BB6B
 	PHA
-	JSR sub_09_BB39
+	JSR Event576_Update_Sub1
 	PLA
 loc_09_BB6B:
 	CMP #$0E
 	BNE loc_09_BB72
-	JSR sub_09_BE3B
+	JSR Event576_Update_Sub4
 loc_09_BB72:
-	JSR sub_09_BC46
+	JSR Event576_Update_Sub2
 	LDA $79A4
 	LSR A
 	BCS loc_09_BBB1
 	PHA
-	JSR sub_09_BEDD
+	JSR Event576_Update_Sub5
 	PLA
 	BNE loc_09_BBB1
 	LDA $79A3
@@ -3243,7 +3244,7 @@ loc_09_BB8A:
 loc_09_BB8F:
 	LDY $799D
 	LDA $799E
-	CMP Objects_Update_Data20+1,Y
+	CMP Event576_Update_Data20,Y
 	BNE loc_09_BBBC
 	CPY #$13
 	BCC loc_09_BBA1
@@ -3251,7 +3252,7 @@ loc_09_BB8F:
 loc_09_BBA1:
 	LDA #$00
 	STA $79A9
-	LDA dat_09_B8DA,Y
+	LDA Event576_Update_Data1,Y
 	BNE loc_09_BBB2
 	STA $79AA
 	STA $79AB
@@ -3265,7 +3266,7 @@ loc_09_BBB2:
 loc_09_BBBC:
 	INC $799E
 	LDY $799E
-	LDA dat_09_B8EF,Y
+	LDA Event576_Update_Data2,Y
 	LSR A
 	LSR A
 	LSR A
@@ -3273,18 +3274,18 @@ loc_09_BBBC:
 	BEQ loc_09_BC06
 	STA $799F
 	LDY $799E
-	LDA dat_09_B9DD,Y
+	LDA Event576_Update_Data3,Y
 	STA $79A0
 loc_09_BBD7:
 	LDY $799F
-	LDA dat_09_BACD,Y
+	LDA Event576_Update_Data5,Y
 	STA $79A1
 loc_09_BBE0:
 	LDY $799F
 	LDA $79A1
-	CMP dat_09_BACE,Y
+	CMP Event576_Update_Data6,Y
 	BNE loc_09_BBFB
-	LDA dat_09_BACD,Y
+	LDA Event576_Update_Data5,Y
 	STA $79A1
 	LDA $79A0
 	BMI loc_09_BBFB
@@ -3293,10 +3294,10 @@ loc_09_BBE0:
 loc_09_BBFB:
 	INC $79A1
 	LDY $79A1
-	LDA dat_09_BB05,Y
+	LDA Event576_Update_Data8,Y
 	BNE loc_09_BC09
 loc_09_BC06:
-	LDA dat_09_B9DD,Y
+	LDA Event576_Update_Data3,Y
 loc_09_BC09:
 	STA $79A3
 loc_09_BC0C:
@@ -3304,32 +3305,32 @@ loc_09_BC0C:
 	LDA $79A0
 	BEQ loc_09_BC1C
 	LDY $79A1
-	LDA dat_09_BAD7,Y
+	LDA Event576_Update_Data7,Y
 	BPL loc_09_BC22
 loc_09_BC1C:
 	LDY $799E
-	LDA dat_09_B8EF,Y
+	LDA Event576_Update_Data2,Y
 loc_09_BC22:
 	PHA
 	LSR A
 	LSR A
 	AND #$03
 	TAY
-	LDA dat_09_BACB,Y
+	LDA Event576_Update_Data4,Y
 	CLC
 	ADC $79A9
 	STA $79A9
 	PLA
 	AND #$03
 	TAY
-	LDA dat_09_BACB,Y
+	LDA Event576_Update_Data4,Y
 	CLC
 	ADC $79AA
 	STA $79AA
 	LDA #$04
 	STA $79A4
 	RTS
-sub_09_BC46:
+Event576_Update_Sub2:
 	LDA #$01
 	STA $05DC
 	LDY Player_InAir
@@ -3399,13 +3400,13 @@ loc_09_BCB4:
 	STA $0747
 loc_09_BCC3:
 	RTS
-dat_09_BCC4:
+Event576_Update_Data10:
 	.byte $8C, $90
-dat_09_BCC6:
+Event576_Update_Data11:
 	.byte $FA, $06
-dat_09_BCC8:
+Event576_Update_Data12:
 	.byte $FF, $01
-dat_09_BCCA:
+Event576_Update_Data13:
 	.byte $80, $C0
 loc_09_BCCC:
 	LDA #$81
@@ -3416,14 +3417,14 @@ loc_09_BCCC:
 	STA $05DC
 	LDY $799E
 	LDA $79AA
-	CMP dat_09_BCC6,Y
+	CMP Event576_Update_Data11,Y
 	BEQ loc_09_BCF6
 	LDA Frame_Counter
 	AND #$07
 	BNE loc_09_BCF6
 	LDA $79AA
 	CLC
-	ADC dat_09_BCC8,Y
+	ADC Event576_Update_Data12,Y
 	STA $79AA
 loc_09_BCF6:
 	LDA Scroll_Y
@@ -3434,20 +3435,20 @@ loc_09_BCF6:
 	BCC loc_09_BD13
 loc_09_BD03:
 	LDY $799D
-	CMP dat_09_BCCA,Y
+	CMP Event576_Update_Data13,Y
 	BCS loc_09_BD13
 loc_09_BD0B:
 	LDA $799E
 	EOR #$01
 	STA $799E
 loc_09_BD13:
-	JSR sub_09_BEDD
+	JSR Event576_Update_Sub5
 	RTS
-dat_09_BD17:
+Event576_Update_Data14:
 	.byte $FF, $01
-dat_09_BD19:
+Event576_Update_Data15:
 	.byte $F8, $08
-dat_09_BD1B:
+Event576_Update_Data16:
 	.byte $7C, $EF, $CF, $EF
 loc_09_BD1F:
 	LDA Level_Tileset
@@ -3460,16 +3461,16 @@ loc_09_BD1F:
 loc_09_BD30:
 	LDA $79A4
 	BNE loc_09_BD7C
-	JSR sub_09_BEDD
+	JSR Event576_Update_Sub5
 	LDA Frame_Counter
 	AND #$07
 	BNE loc_09_BD50
 	LDY $799E
 	LDA $79AA
-	CMP dat_09_BD19,Y
+	CMP Event576_Update_Data15,Y
 	BEQ loc_09_BD50
 	CLC
-	ADC dat_09_BD17,Y
+	ADC Event576_Update_Data14,Y
 	STA $79AA
 loc_09_BD50:
 	LDA $799D
@@ -3477,7 +3478,7 @@ loc_09_BD50:
 	ORA $799E
 	TAY
 	LDA $79A8
-	CMP dat_09_BD1B,Y
+	CMP Event576_Update_Data16,Y
 	BNE loc_09_BD84
 	LDA #$00
 	STA $79AA
@@ -3499,7 +3500,7 @@ loc_09_BD84:
 	LDA #$01
 	STA $0581
 	LDA #$81
-sub_09_BD8B:
+Event576_Update_Sub3:
 	STA $03D8
 	LDA #$06
 	LDY Player_Power
@@ -3553,21 +3554,21 @@ loc_09_BDE6:
 	LDA #$81
 	STA $05DC
 	RTS
-dat_09_BDEC:
+Event576_Update_Data17:
 	.byte $FC, $04
-dat_09_BDEE:
+Event576_Update_Data18:
 	.byte $C4, $EA, $94, $EA, $C4, $EA, $D4, $EA, $90, $EA, $B4, $EA, $CF, $EA
 loc_09_BDFC:
-	JSR sub_09_BEDD
+	JSR Event576_Update_Sub5
 	LDA Frame_Counter
 	AND #$07
 	BNE loc_09_BE17
 	LDY $799E
 	LDA $79AA
-	CMP dat_09_BDEC,Y
+	CMP Event576_Update_Data17,Y
 	BEQ loc_09_BE17
 	CLC
-	ADC dat_09_BD17,Y
+	ADC Event576_Update_Data14,Y
 	STA $79AA
 loc_09_BE17:
 	LDA $799D
@@ -3575,7 +3576,7 @@ loc_09_BE17:
 	ORA $799E
 	TAY
 	LDA $79A8
-	CMP dat_09_BDEE,Y
+	CMP Event576_Update_Data18,Y
 	BNE loc_09_BE2F
 	LDA $799E
 	EOR #$01
@@ -3583,12 +3584,12 @@ loc_09_BE17:
 loc_09_BE2F:
 	LDA $799D
 	CMP #$04
-	BCC sub_09_BE3B
+	BCC Event576_Update_Sub4
 	LDA #$00
-	JMP sub_09_BD8B
-sub_09_BE3B:
+	JMP Event576_Update_Sub3
+Event576_Update_Sub4:
 	LDA #$01
-	JSR sub_09_BD8B
+	JSR Event576_Update_Sub3
 	LDA $0537
 	BNE loc_09_BE5D
 	TAY
@@ -3599,12 +3600,12 @@ sub_09_BE3B:
 	INY
 loc_09_BE50:
 	LDA Player_ScreenY
-	CMP dat_09_BCC4,Y
+	CMP Event576_Update_Data10,Y
 	TAY
 	ROR A
 	CPY #$80
 	ROR A
-dat_09_BE5C = * + 2
+Event576_Update_Data19 = * + 2
 	STA $057A
 loc_09_BE5D:
 	RTS
@@ -3654,7 +3655,7 @@ loc_09_BEA9:
 	INC $79A5
 loc_09_BEBE:
 	AND #$F0
-	CMP dat_09_BE5C,Y
+	CMP Event576_Update_Data19,Y
 	BNE loc_09_BEDA
 	STA $79A7
 	LDA #$EF
@@ -3669,10 +3670,10 @@ loc_09_BED5:
 loc_09_BED7:
 	STY $05DF
 loc_09_BEDA:
-	JMP sub_09_BC46
-sub_09_BEDD:
+	JMP Event576_Update_Sub2
+Event576_Update_Sub5:
 	LDX #$01
-sub_09_BEDF:
+Event576_Update_Sub6:
 	LDA $79A9,X
 	ASL A
 	ASL A
@@ -3712,6 +3713,7 @@ Objects_Update_Sub14:
 	RTS
 Objects_Update_Data20:
 	.byte $FF
+Event576_Update_Data20:
 	.byte $02, $13, $14, $26, $32, $4D, $60, $62, $71, $85, $90, $A5, $C6, $C9, $CF, $E4
 	.byte $E5, $E6, $E8, $EB, $ED
 	.res 205, $FF

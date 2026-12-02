@@ -606,7 +606,7 @@ loc_26_A634:
 	STA Temp_00
 loc_26_A638:
 	LDY Temp_00
-	JSR sub_10_D2ED
+	JSR Map_TileInDirection
 	SEC
 	SBC #$51
 	CMP #$02
@@ -1329,9 +1329,9 @@ loc_26_AC07:
 	LDA $0402
 	BNE loc_26_AC07
 	RTS
-dat_26_AC13:
+NMI_Mode00_Data1:
 	.byte $40, $40, $20, $00, $00, $00
-NMI_Gameplay_Sub1:
+NMI_Mode00_Sub1:
 	LDA PPUSTATUS
 	LDX Objects_Var3+4
 	LDA ExtraObj_ID+4,X
@@ -1380,7 +1380,7 @@ loc_26_AC73:
 	DEY
 	BPL loc_26_AC47
 loc_26_AC7F:
-	JSR NMI_Gameplay_Sub1_Sub1
+	JSR NMI_Mode00_Sub2
 	INC Objects_Var3+4
 	LDA Objects_Var3+4
 	AND #$03
@@ -1394,7 +1394,7 @@ loc_26_AC7F:
 	LDX #$1F
 	LDA #$2B
 	STA PPUADDR
-	LDA dat_26_AC13,Y
+	LDA NMI_Mode00_Data1,Y
 	STA PPUADDR
 loc_26_ACA7:
 	LDA #$FF
@@ -1403,10 +1403,10 @@ loc_26_ACA7:
 	BPL loc_26_ACA7
 loc_26_ACAF:
 	RTS
-NMI_Gameplay_Sub1_Sub1:
+NMI_Mode00_Sub2:
 	LDA Objects_Var3+4
 	JSR JumpTable_Dispatch
-NMI_Gameplay_Sub1_Sub1_Table1:
+NMI_Mode00_Sub2_Table1:
 	.word loc_26_ACBE
 	.word loc_26_AD03
 	.word loc_26_ACEE
@@ -1468,7 +1468,7 @@ loc_26_AD1E:
 	DEC ExtraObj_ID+3
 	DEC ExtraObj_ID+3
 	RTS
-NMI_Gameplay_Sub2:
+NMI_Mode00_Sub3:
 	LDA PPUSTATUS
 	LDA Objects_Var3+4
 	AND #$02
@@ -1514,28 +1514,28 @@ loc_26_AD90:
 	DEY
 	BPL loc_26_AD90
 loc_26_AD99:
-	JSR NMI_Gameplay_Sub2_Sub1
+	JSR NMI_Mode00_Sub4
 	INC Objects_Var3+4
 	LDA Objects_Var3+4
 	AND #$03
 	STA Objects_Var3+4
 	INC Objects_Var3+5
 	RTS
-dat_26_ADAB:
+NMI_Mode00_Data2:
 	.byte $20, $00, $00, $00, $28
-dat_26_ADB0:
+NMI_Mode00_Data3:
 	.byte $23, $00, $00, $00, $2A
-NMI_Gameplay_Sub2_Sub1:
+NMI_Mode00_Sub4:
 	LDA Objects_Var3+4
 	JSR JumpTable_Dispatch
-NMI_Gameplay_Sub2_Sub1_Table1:
+NMI_Mode00_Table:
 	.word loc_26_ADC3
 	.word loc_26_AE46
 	.word loc_26_AE04
 	.word loc_26_AE97
 loc_26_ADC3:
 	LDX $0460
-	LDA dat_26_ADAB,X
+	LDA NMI_Mode00_Data2,X
 	LDX Objects_Var3+4
 	CMP ExtraObj_ID+4,X
 	BNE loc_26_ADDA
@@ -1566,7 +1566,7 @@ loc_26_AE03:
 	RTS
 loc_26_AE04:
 	LDX $0460
-	LDA dat_26_ADAB,X
+	LDA NMI_Mode00_Data2,X
 	LDX Objects_Var3+4
 	CMP ExtraObj_ID+4,X
 	BNE loc_26_AE1F
@@ -1597,7 +1597,7 @@ loc_26_AE45:
 	RTS
 loc_26_AE46:
 	LDX $0460
-	LDA dat_26_ADB0,X
+	LDA NMI_Mode00_Data3,X
 	LDX Objects_Var3+4
 	CMP ExtraObj_ID+4,X
 	BNE loc_26_AE64
@@ -1634,7 +1634,7 @@ loc_26_AE96:
 	RTS
 loc_26_AE97:
 	LDX $0460
-	LDA dat_26_ADAB,X
+	LDA NMI_Mode00_Data2,X
 	LDX Objects_Var3+4
 	CMP ExtraObj_ID+4,X
 	BNE loc_26_AEB8
@@ -2312,7 +2312,7 @@ loc_26_B3D3:
 	STA $03B1
 loc_26_B3E3:
 	RTS
-NMI_Gameplay_Sub3:
+NMI_SharedSub1:
 	LDY $036C
 	BEQ loc_26_B38C
 	LDA PPUSTATUS

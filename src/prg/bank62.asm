@@ -199,7 +199,7 @@ loc_62_840B:
 	STA PPUCTRL_Shadow
 	JSR TitleScreen
 loc_62_8460:
-	LDA #.bank(sub_10_D122)
+	LDA #.bank(Map_InitSprites)
 	STA Page_C000
 	LDA #.bank(Map_PlacePlayers)
 	STA Page_A000
@@ -327,8 +327,8 @@ loc_62_857A:
 	LDA #$00
 	STA $070F
 	JSR MapTilesetBanks
-	JSR sub_10_D122
-	LDA #.bank(sub_12_A457)
+	JSR Map_InitSprites
+	LDA #.bank(Map_PrepareTileMem)
 	STA Page_A000
 	JSR MapPage_A000
 	LDA #<Reset_Main_Sub4
@@ -338,7 +338,7 @@ loc_62_857A:
 	LDA #.bank(Reset_Main_Sub4)
 	JSR FarCall_MapA000
 	JSR Reset_Main_Sub2
-	JSR sub_12_A457
+	JSR Map_PrepareTileMem
 	JSR Tileset_LoadThresholds
 	LDA $05D2
 	BNE loc_62_85B3
@@ -381,7 +381,7 @@ loc_62_85FC:
 	BPL loc_62_85FC
 	LDA ExtraObj_XFrac+3
 	BEQ loc_62_860A
-	JSR sub_10_C469
+	JSR Map_DrawBottomRows
 loc_62_860A:
 	LDA World_Current
 	CMP #$FF
@@ -428,7 +428,7 @@ loc_62_8664:
 	LDA #$0B
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_10_C393
+	JSR Map_ScrollCalc
 	LDX #$0E
 	LDA Scroll_X
 	BEQ loc_62_867C
@@ -500,7 +500,7 @@ loc_62_8705:
 	LDA #$0B
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_10_CE86
+	JSR Map_DrawNextCard
 	JMP loc_62_86EA
 loc_62_871E:
 	LDA #$0B
@@ -578,7 +578,7 @@ loc_62_87B5:
 	LDA #$00
 	STA $072B
 	STA $0785
-	JSR sub_10_CE9F
+	JSR Map_CheckCards
 	JMP loc_62_848A
 loc_62_87CC:
 	JSR DrawPPUStringNow
@@ -1334,10 +1334,10 @@ loc_62_8E05:
 	JSR Level_UpdateExtras
 	LDA $0576
 	BEQ loc_62_8E4F
-	LDA #.bank(Level_CallPause_Sub1)
+	LDA #.bank(Event576_Update)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR Level_CallPause_Sub1
+	JSR Event576_Update
 loc_62_8E4F:
 	LDA Level_ExitRequest
 	BEQ loc_62_8E60
@@ -1447,11 +1447,11 @@ loc_62_8F2A:
 	LDA #$0A
 	STA Page_C000
 	JSR MapPage_C000
-	LDA #.bank(sub_11_B4D8)
+	LDA #.bank(Map_CardBonusCheck)
 	STA Page_A000
 	JSR MapPage_A000
 	JSR Map_RestorePlayers
-	JSR sub_11_B4D8
+	JSR Map_CardBonusCheck
 	LDA #.bank(MapTitleScreenBanks_Sub2)
 	STA Page_A000
 	JSR MapPage_A000
@@ -1626,11 +1626,11 @@ loc_62_90A2:
 	STX CHRBank_Regs+5
 	JSR MapTilesetBanks
 	JSR Map_RestorePlayers
-	JSR sub_10_D122
-	LDA #.bank(sub_12_A457)
+	JSR Map_InitSprites
+	LDA #.bank(Map_PrepareTileMem)
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_12_A457
+	JSR Map_PrepareTileMem
 	LDX Player_Current
 	LDA $7998,X
 	STA Objects_XHi+7,X
@@ -1671,7 +1671,7 @@ loc_62_9103:
 	JSR Level_DrawFirstScreen
 	LDA ExtraObj_XFrac+3
 	BEQ loc_62_9146
-	JSR sub_10_C469
+	JSR Map_DrawBottomRows
 loc_62_9146:
 	LDY Player_Current
 	LDA $0722,Y
@@ -1691,7 +1691,7 @@ loc_62_9158:
 	LDA #$0B
 	STA Page_A000
 	JSR MapPage_A000
-	JSR sub_10_C393
+	JSR Map_ScrollCalc
 	LDX #$12
 	LDA Scroll_X
 	BEQ loc_62_917D
@@ -1699,7 +1699,7 @@ loc_62_9158:
 loc_62_917D:
 	TXA
 	JSR DrawPPUString
-	JSR Map_SharedSub1
+	JSR Map_SharedSub4
 	LDA #$00
 	JSR DrawPPUString
 loc_62_9189:
@@ -3491,12 +3491,12 @@ Map_CallTileUpdate:
 	PHA
 	LDA Page_C000
 	PHA
-	LDA #.bank(sub_10_D732)
+	LDA #.bank(Map_RefreshTiles)
 	STA Page_C000
 	LDA #$0C
 	STA Page_A000
 	JSR MapPage_Both
-	JSR sub_10_D732
+	JSR Map_RefreshTiles
 	JSR Map_CallTileUpdate_Sub1
 	PLA
 	STA Page_C000
