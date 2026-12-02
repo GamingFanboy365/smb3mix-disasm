@@ -79,6 +79,16 @@ items. `furb_cli` (an accurate emulator the owner supplied, run only as an
 outside reference) agrees with `nesemu.py` on the World 1 map, apart from
 scratch RAM, the stack and sound state.
 
+## Shift test (can the source move?)
+
+`tools/shifttest.py baserom.nes SCRIPT FRAMES [BANK...]` builds a copy of
+the source with one extra byte before each chosen bank's first code label
+(and one byte less of its last $FF fill), plays it and the original from the
+same input in nesemu.py, and compares the screens every frame. Banks without
+$FF fill (0 and 62) cannot be shifted this way and are skipped. So far:
+bank 4 plays the same for 2400 frames of World 1; bank 63 differs from frame
+1017, so something still reaches into it by a raw address - next to find.
+
 ## Found bugs and quirks in Mix
 
 - Bank 30's object code at $C8FC (far-called from bank 7, so bank 30 is at

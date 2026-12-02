@@ -1373,9 +1373,9 @@ IRQ:
 	LDA $7957
 	CMP #$5A
 	BEQ loc_63_F79C
-	LDA dat_63_FFFC
+	LDA Vectors+2
 	STA Temp_00
-	LDA dat_63_FFFD
+	LDA Vectors+3
 	STA Temp_01
 	JMP (Temp_00)
 loc_63_F79C:
@@ -2381,8 +2381,7 @@ MapPage_C000:
 	STA MMC3_BANK_DATA
 	RTS
 	.res 18, $FF
-	.byte $88, $F4
-dat_63_FFFC:
-	.byte $48
-dat_63_FFFD:
-	.byte $FF, $81, $F7
+Vectors:
+	.word NMI
+	.word RESET
+	.word IRQ
