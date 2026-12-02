@@ -1531,7 +1531,7 @@ loc_11_B229:
 	CLC
 	RTS
 	.byte $AE, $26, $07, $B5, $7D, $49, $03, $C9, $03, $D0, $02, $49, $0F, $95, $7D, $60
-loc_11_B23B:
+sub_11_B23B:
 	LDA a:Objects_YHi+3
 	JSR JumpTable_Dispatch
 dat_11_B241:

@@ -208,7 +208,7 @@ loc_10_C4C9:
 loc_10_C4D2:
 	LDA Objects_YHi+3
 	BEQ loc_10_C4D9
-	JMP $A35E
+	JMP sub_11_A35E
 loc_10_C4D9:
 	LDA $0710
 	BNE loc_10_C502
@@ -323,7 +323,7 @@ loc_10_C5C1:
 	.byte $60
 loc_10_C5DE:
 	JSR sub_10_C5FA
-	JMP $B23B
+	JMP sub_11_B23B
 dat_10_C5E4:
 	.byte $29, $00, $88, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $29, $00, $88, $FF, $FF
 	.byte $FF, $FF, $FF, $FF, $FF, $FF
@@ -509,7 +509,7 @@ loc_10_C745:
 	JSR MapPage_A000
 	RTS
 loc_10_C74E:
-	JSR $B23B
+	JSR sub_11_B23B
 	LDA a:Objects_YHi+3
 	BNE loc_10_C761
 	INC $072B

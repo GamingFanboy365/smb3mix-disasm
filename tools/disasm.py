@@ -481,6 +481,7 @@ class Tracer:
             elif mnem in ('JSR', 'JMP') and mode == 'abs':
                 tb = self.resolve_at(addr, val, bank, state)
                 if tb is not None and tb != bank and tb not in FIXED and \
+                        (bank, val) not in self.cfg.callbank and \
                         not self.looks_like_code(tb, val):
                     tb = self.other_code_bank(tb, val)
                 if tb is None and 0xA000 <= val < 0xE000:
