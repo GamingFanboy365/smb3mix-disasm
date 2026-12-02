@@ -23,27 +23,27 @@ Lookup tables are counted from their label to the next label (at most 256
 bytes), since only their start is known for certain; they are listed apart.
 
 <!-- progress:start (written by tools/disasm.py; do not edit by hand) -->
-**Overall: 73.5%** (70% weight on mapped bytes, 30% on named labels)
+**Overall: 73.6%** (70% weight on mapped bytes, 30% on named labels)
 
 | Measure | Done | Of | % |
 |---|---:|---:|---:|
-| PRG bytes mapped (code, typed data, lookup tables, free space) | 516,463 | 524,288 | 98.5% |
+| PRG bytes mapped (code, typed data, lookup tables, free space) | 517,012 | 524,288 | 98.6% |
 | ...of which traced code | 138,033 | | |
 | ...of which free space ($FF fill) | 196,744 | | |
-| ...of which lookup tables (read as table,X/Y; end taken at the next label) | 14,889 | | |
-| Labels with real names | 1,731 | 11,511 | 15.0% |
+| ...of which lookup tables (read as table,X/Y; end taken at the next label) | 14,020 | | |
+| Labels with real names | 1,748 | 11,521 | 15.2% |
 | RAM addresses named | 81 | | |
 
 Mapped bytes by bank:
 
 | | | | | | | | |
 |---|---|---|---|---|---|---|---|
-| 00: 99% | 01: 95% | 02: 94% | 03: 95% | 04: 96% | 05: 97% | 06: 91% | 07: 100% |
-| 08: 98% | 09: 96% | 10: 96% | 11: 95% | 12: 98% | 13: 100% | 14: 91% | 15: 100% |
+| 00: 99% | 01: 96% | 02: 94% | 03: 99% | 04: 97% | 05: 100% | 06: 91% | 07: 100% |
+| 08: 98% | 09: 96% | 10: 96% | 11: 95% | 12: 98% | 13: 100% | 14: 88% | 15: 100% |
 | 16: 100% | 17: 100% | 18: 100% | 19: 100% | 20: 100% | 21: 100% | 22: 95% | 23: 100% |
 | 24: 99% | 25: 99% | 26: 93% | 27: 100% | 28: 96% | 29: 99% | 30: 100% | 31: 100% |
 | 32: 100% | 33: 100% | 34: 100% | 35: 100% | 36: 100% | 37: 100% | 38: 100% | 39: 99% |
-| 40: 100% | 41: 97% | 42: 97% | 43: 99% | 44: 100% | 45: 100% | 46: 100% | 47: 100% |
+| 40: 100% | 41: 98% | 42: 97% | 43: 99% | 44: 100% | 45: 100% | 46: 100% | 47: 100% |
 | 48: 100% | 49: 100% | 50: 100% | 51: 100% | 52: 100% | 53: 100% | 54: 100% | 55: 100% |
 | 56: 100% | 57: 100% | 58: 100% | 59: 100% | 60: 100% | 61: 100% | 62: 94% | 63: 99% |
 <!-- progress:end -->

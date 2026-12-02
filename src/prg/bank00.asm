@@ -2835,7 +2835,7 @@ loc_00_D861:
 	CLC
 	ADC #$08
 	STA Sprite_RAM+7,Y
-	LDA sub_04_A1B0,X
+	LDA ObjGroup_SpriteTiles,X
 	STA Sprite_RAM+1,Y
 	LDA ObjGroup_SpriteTiles+1,X
 	STA Sprite_RAM+5,Y
@@ -2879,11 +2879,11 @@ loc_00_D8B2:
 	CLC
 	ADC #$08
 	STA Sprite_RAM+11,Y
-	LDA sub_04_A1B0,X
+	LDA ObjGroup2_SpriteTiles,X
 	STA Sprite_RAM+1,Y
-	LDA dat_02_A1B1,X
+	LDA ObjGroup2_SpriteTiles+1,X
 	STA Sprite_RAM+5,Y
-	LDA dat_02_A1B2,X
+	LDA ObjGroup2_SpriteTiles+2,X
 	STA Sprite_RAM+9,Y
 	LDA Temp_02
 	ORA Temp_03

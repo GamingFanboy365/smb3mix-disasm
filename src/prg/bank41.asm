@@ -93,16 +93,18 @@ ObjGroup41_Attr3:
 ObjGroup41_CHRBank:
 	.byte $00, $00, $00, $00, $00, $00, $1E, $0B, $20, $9B, $9B, $56, $56, $00, $57, $57
 	.byte $21, $21, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
-	.byte $FF, $FF, $FF, $FF, $05, $49, $05, $05, $05, $05, $00, $09, $05, $05, $05, $00
-	.byte $65, $00, $09, $09, $00, $00, $09, $07, $00, $00, $00, $00, $00, $00, $00, $00
-	.byte $00, $00, $00, $00, $FF, $FF, $FF, $FF, $00, $10, $16, $45, $45, $45, $31, $45
-	.byte $49, $57, $57, $65, $5F, $83, $71, $83, $91, $99, $A5, $A5, $B1, $B1, $C9, $D1
-	.byte $D1, $D1, $D1, $D1, $D1, $D1, $D1, $D1, $D1, $D1, $D1, $D1
-dat_41_A1B0:
+	.byte $FF, $FF, $FF, $FF
+ObjGroup41_Attr4:
+	.byte $05, $49, $05, $05, $05, $05, $00, $09, $05, $05, $05, $00, $65, $00, $09, $09
+	.byte $00, $00, $09, $07, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
+	.byte $FF, $FF, $FF, $FF
+ObjGroup41_Attr5:
+	.byte $00, $10, $16, $45, $45, $45, $31, $45, $49, $57, $57, $65, $5F, $83, $71, $83
+	.byte $91, $99, $A5, $A5, $B1, $B1, $C9, $D1, $D1, $D1, $D1, $D1, $D1, $D1, $D1, $D1
+	.byte $D1, $D1, $D1, $D1
+ObjGroup41_SpriteTiles:
 	.byte $C1
-dat_41_A1B1:
 	.byte $C3
-dat_41_A1B2:
 	.byte $C5, $C7, $CD, $CF, $D1, $D3, $DD, $DF, $E1, $E3, $C1, $C3, $C5, $D9, $C1, $C3
 	.byte $C5, $C7, $C9, $CB
 dat_41_A1C6:
@@ -2081,9 +2083,9 @@ sub_41_B11E:
 	STA Sprite_RAM+2,Y
 	STA Sprite_RAM+6,Y
 	LDX Temp_05
-	LDA dat_41_A1B0,X
+	LDA ObjGroup41_SpriteTiles,X
 	STA Sprite_RAM+1,Y
-	LDA dat_41_A1B2,X
+	LDA ObjGroup41_SpriteTiles+2,X
 	STA Sprite_RAM+5,Y
 	LDX $CD
 loc_41_B173:
@@ -3878,11 +3880,11 @@ loc_41_BF4D:
 	CLC
 	ADC #$08
 	STA Sprite_RAM+11,Y
-	LDA dat_41_A1B0,X
+	LDA ObjGroup41_SpriteTiles,X
 	STA Sprite_RAM+1,Y
-	LDA dat_41_A1B1,X
+	LDA ObjGroup41_SpriteTiles+1,X
 	STA Sprite_RAM+5,Y
-	LDA dat_41_A1B2,X
+	LDA ObjGroup41_SpriteTiles+2,X
 	STA Sprite_RAM+9,Y
 	LDA Temp_08
 	ORA Temp_02

@@ -98,18 +98,18 @@ ObjGroup2_Attr3:
 ObjGroup2_CHRBank:
 	.byte $00, $00, $0E, $0E, $0E, $0A, $0A, $1E, $0E, $1A, $92, $12, $12, $12, $00, $0A
 	.byte $05, $00, $0E, $0E, $0E, $0A, $93, $CF, $0E, $0A, $1A, $93, $00, $00, $00, $CF
-	.byte $0E, $12, $0A, $00, $00, $00, $00, $00, $00, $00, $05, $03, $00, $09, $00, $00
-	.byte $17, $05, $00, $00, $00, $00, $00, $00, $00, $00, $00, $09, $00, $00, $00, $05
-	.byte $00, $00, $00, $00, $00, $17, $09, $00
-dat_02_A18C:
+	.byte $0E, $12, $0A, $00
+ObjGroup2_Attr4:
+	.byte $00, $00, $00, $00, $00, $00, $05, $03, $00, $09, $00, $00, $17, $05, $00, $00
+	.byte $00, $00, $00, $00, $00, $00, $00, $09, $00, $00, $00, $05, $00, $00, $00, $00
+	.byte $00, $17, $09, $00
+ObjGroup2_Attr5:
 	.byte $7E, $08, $28, $28, $28, $A8, $B2, $2E, $90, $54, $C8, $08, $0C, $12, $1E, $42
 	.byte $4A, $00, $28, $28, $28, $42, $C2, $BC, $28, $4E, $28, $96, $22, $CC, $3A, $BC
 	.byte $28, $0C, $B2, $08
-dat_02_A1B0:
+ObjGroup2_SpriteTiles:
 	.byte $AD
-dat_02_A1B1:
 	.byte $AF
-dat_02_A1B2:
 	.byte $B5, $B7, $81, $83, $85, $87, $95, $97, $B9, $BF, $85, $87, $89, $8B, $81, $83
 	.byte $A1, $A3, $A5, $A7, $A1, $A3, $AB, $AD, $A1, $A3, $A5, $A7, $B9, $BB, $BD, $BF
 	.byte $89, $8B, $8B, $8B, $8B, $8D, $8F, $9D, $9D, $9D, $9D, $9F, $A9, $AB, $AD, $AF
@@ -647,11 +647,11 @@ loc_02_A67B:
 	BNE loc_02_A6AA
 	JSR sub_00_D722
 	LDY Object_GroupIndex
-	LDA dat_02_A18C,Y
+	LDA ObjGroup2_Attr5,Y
 	CLC
 	ADC Objects_Frame,X
 	TAY
-	LDA dat_02_A1B0,Y
+	LDA ObjGroup2_SpriteTiles,Y
 	LDY $0585,X
 	STA Sprite_RAM+1,Y
 	LDA $B5,X

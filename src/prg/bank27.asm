@@ -1475,9 +1475,9 @@ loc_27_BCDF:
 	TYA
 	ASL A
 	TAX
-	LDA Slope_ListPtrs,X
+	LDA $C000,X
 	STA Temp_02
-	LDA Slope_ListPtrs+1,X
+	LDA $C001,X
 	STA Temp_03
 	LDX $CD
 	LDA Temp_00
@@ -1486,7 +1486,7 @@ loc_27_BCDF:
 	TAY
 	LDA (Temp_02),Y
 	TAY
-	LDA Slope_RowOffset,Y
+	LDA $C1F5,Y
 	CMP #$80
 	BEQ loc_27_BD67
 	STA Temp_06
@@ -1560,7 +1560,7 @@ loc_27_BD78:
 	ORA $0667,Y
 	BNE loc_27_BDA5
 	LDX Objects_State,Y
-	LDA dat_14_DDB0,X
+	LDA $DDB0,X
 	BNE loc_27_BDA5
 	LDX Objects_ID,Y
 	CPX #$E0
@@ -1570,7 +1570,7 @@ loc_27_BD78:
 	SBC #$2C
 	TAX
 loc_27_BD94:
-	LDA dat_00_C32B,X
+	LDA $C32B,X
 	STA Temp_00
 	AND #$20
 	BNE loc_27_BDA5
