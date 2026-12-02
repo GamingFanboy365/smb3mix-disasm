@@ -94,19 +94,32 @@ MusicSegBmentPtrs = * + 2
 	.word MusicSegB_018
 	.word MusicSegB_019
 	.word MusicSegB_020
-	.byte $BA, $A1
+	.word MusicSegB_021
 	.word MusicSegB_022
 	.word MusicSegB_023
 	.word MusicSegB_024
-	.byte $51, $A1, $58, $A1
+	.word MusicSegB_025
+	.word MusicSegB_023
 	.word MusicSegB_027
 	.word MusicSegB_028
 	.word MusicSegB_027
 	.word MusicSegB_030
 	.word MusicSegB_031
 	.word MusicSegB_032
-	.byte $43, $A2, $4A, $A2, $51, $A2, $58, $A2, $5F, $A2, $66, $A2, $6D, $A2, $74, $A2
-	.byte $7B, $A2, $82, $A2, $89, $A2, $90, $A2, $97, $A2, $00, $00
+	.word MusicSegB_033
+	.word MusicSegB_034
+	.word MusicSegB_035
+	.word MusicSegB_036
+	.word MusicSegB_037
+	.word MusicSegB_038
+	.word MusicSegB_039
+	.word MusicSegB_040
+	.word MusicSegB_041
+	.word MusicSegB_042
+	.word MusicSegB_043
+	.word MusicSegB_044
+	.word MusicSegB_045
+	.byte $00, $00
 	.word MusicSegB_047
 	.word MusicSegB_048
 	.word MusicSegB_049
@@ -150,7 +163,9 @@ MusicSegB_028:
 MusicSegB_030:
 	.byte $00
 	.word MusicSegB_030_Data
-	.byte $00, $0A, $00, $00, $00, $8A, $C3, $00, $0B, $00, $00
+	.byte $00, $0A, $00, $00
+MusicSegB_025:
+	.byte $00, $8A, $C3, $00, $0B, $00, $00
 MusicSegB_023:
 	.byte $00
 	.word MusicSegB_023_Data
@@ -206,7 +221,9 @@ MusicSegB_019:
 MusicSegB_020:
 	.byte $40
 	.word MusicSegB_020_Data
-	.byte $69, $1F, $00, $AF, $10, $CE, $CD, $29, $15, $37, $50
+	.byte $69, $1F, $00, $AF
+MusicSegB_021:
+	.byte $10, $CE, $CD, $29, $15, $37, $50
 MusicSegB_024:
 	.byte $80
 	.word MusicSegB_024_Data
@@ -275,12 +292,33 @@ MusicSegB_052:
 MusicSegB_053:
 	.byte $40
 	.word MusicSegB_053_Data
-	.byte $3D, $37, $00, $7F, $40, $F9, $CE, $2F, $27, $00, $83, $40, $AE, $CF, $33, $27
-	.byte $00, $87, $40, $69, $D0, $2F, $27, $00, $83, $40, $1E, $D1, $2F, $27, $00, $83
-	.byte $40, $D7, $D1, $33, $27, $00, $6B, $40, $96, $D2, $39, $29, $00, $85, $40, $87
-	.byte $D3, $3B, $2B, $00, $87, $40, $7A, $D4, $39, $29, $00, $85, $40, $6B, $D5, $29
-	.byte $1D, $00, $8B, $40, $3E, $D6, $2F, $23, $00, $7D, $40, $EF, $D6, $31, $25, $00
-	.byte $A9, $40, $E8, $D7, $25, $1D, $00, $75, $40, $89, $D8, $11, $09, $00, $61
+	.byte $3D, $37, $00, $7F
+MusicSegB_033:
+	.byte $40, $F9, $CE, $2F, $27, $00, $83
+MusicSegB_034:
+	.byte $40, $AE, $CF, $33, $27, $00, $87
+MusicSegB_035:
+	.byte $40, $69, $D0, $2F, $27, $00, $83
+MusicSegB_036:
+	.byte $40, $1E, $D1, $2F, $27, $00, $83
+MusicSegB_037:
+	.byte $40, $D7, $D1, $33, $27, $00, $6B
+MusicSegB_038:
+	.byte $40, $96, $D2, $39, $29, $00, $85
+MusicSegB_039:
+	.byte $40, $87, $D3, $3B, $2B, $00, $87
+MusicSegB_040:
+	.byte $40, $7A, $D4, $39, $29, $00, $85
+MusicSegB_041:
+	.byte $40, $6B, $D5, $29, $1D, $00, $8B
+MusicSegB_042:
+	.byte $40, $3E, $D6, $2F, $23, $00, $7D
+MusicSegB_043:
+	.byte $40, $EF, $D6, $31, $25, $00, $A9
+MusicSegB_044:
+	.byte $40, $E8, $D7, $25, $1D, $00, $75
+MusicSegB_045:
+	.byte $40, $89, $D8, $11, $09, $00, $61
 MusicSegB_054:
 	.byte $40
 	.word MusicSegB_054_Data
@@ -545,13 +583,14 @@ MusicSegmentPtrs:
 	.word MusicSeg_054
 	.word MusicSeg_055
 	.word MusicSeg_056
-	.byte $45, $AC
+	.word MusicSeg_057
 	.word MusicSeg_058
 	.word MusicSeg_059
 	.word MusicSeg_060
 	.word MusicSeg_061
-	.byte $68, $AC, $68, $AC
-	.word MusicSeg_064
+	.word MusicSeg_062
+	.word MusicSeg_062
+	.word MusicSeg_062
 	.word MusicSeg_065
 	.word MusicSeg_066
 	.word MusicSeg_067
@@ -875,7 +914,9 @@ MusicSeg_055:
 MusicSeg_056:
 	.byte $40
 	.word MusicSeg_056_Data
-	.byte $5B, $55, $00, $00, $40, $CA, $C9, $23, $21, $00, $00
+	.byte $5B, $55, $00, $00
+MusicSeg_057:
+	.byte $40, $CA, $C9, $23, $21, $00, $00
 MusicSeg_058:
 	.byte $40
 	.word MusicSeg_058_Data
@@ -892,7 +933,7 @@ MusicSeg_061:
 	.byte $40
 	.word MusicSeg_061_Data
 	.byte $1D, $09, $00, $25
-MusicSeg_064:
+MusicSeg_062:
 	.byte $40
 	.word MusicSeg_064_Data
 	.byte $00, $33, $00, $00

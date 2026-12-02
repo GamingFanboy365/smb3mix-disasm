@@ -23,15 +23,15 @@ Lookup tables are counted from their label to the next label (at most 256
 bytes), since only their start is known for certain; they are listed apart.
 
 <!-- progress:start (written by tools/disasm.py; do not edit by hand) -->
-**Overall: 71.5%** (70% weight on mapped bytes, 30% on named labels)
+**Overall: 71.6%** (70% weight on mapped bytes, 30% on named labels)
 
 | Measure | Done | Of | % |
 |---|---:|---:|---:|
-| PRG bytes mapped (code, typed data, lookup tables, free space) | 504,728 | 524,288 | 96.3% |
+| PRG bytes mapped (code, typed data, lookup tables, free space) | 504,766 | 524,288 | 96.3% |
 | ...of which traced code | 136,977 | | |
 | ...of which free space ($FF fill) | 196,746 | | |
 | ...of which lookup tables (read as table,X/Y; end taken at the next label) | 17,658 | | |
-| Labels with real names | 1,498 | 10,899 | 13.7% |
+| Labels with real names | 1,514 | 10,915 | 13.9% |
 | RAM addresses named | 81 | | |
 
 Mapped bytes by bank:

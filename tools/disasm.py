@@ -1358,6 +1358,16 @@ def apply_music(t, cfg, prg):
     data_ptrs = collections.defaultdict(set)
     for table, seg_bank, prefix in sets:
         cfg.names.setdefault((28, table), f'{prefix}mentPtrs')
+        # every slot up to the highest segment used points at a header in
+        # bank 28, whether or not its song (and so its data bank) is known
+        for seg in range(1, max(seg_bank) + 1):
+            slot = table + 2 * seg
+            hdr = rd(slot) | rd(slot + 1) << 8
+            if t.in_bank(28, hdr) and t.in_bank(28, hdr + 6) and slot not in t.items[28]:
+                t.items[28][slot] = ('word', 28, hdr, 0)
+                cfg.data.append((28, slot, slot + 1, 'word'))
+                cfg.names.setdefault((28, hdr), f'{prefix}_{seg:03d}')
+                t.add_data_label(28, hdr)
         for seg, mb in sorted(seg_bank.items()):
             slot = table + 2 * seg
             hdr = rd(slot) | rd(slot + 1) << 8

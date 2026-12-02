@@ -93,7 +93,10 @@ $9B49 looks up a tile-memory row pointer at $8000,Y, and for a map position
 off the map's edge the index runs past that table and the pointer lands in
 bank 63 around $F000 - so those bytes must stay put (a port must keep them,
 or handle that edge). Banks 26 and 28 still differ (from frames 1625 and 75):
-a raw reference into each remains.
+a raw reference into each remains. For bank 28, the title music's segment
+number already differs at frame 13 (54 vs 55), so a lookup in the song or
+segment tables still reads one byte off after the shift - trace the song-start
+code in bank 63 ($E2C6 on) against the tables to find it.
 
 ## Found bugs and quirks in Mix
 
