@@ -3,6 +3,7 @@
 
 .segment "PRG44"
 
+Blocks_B44:
 	.byte $FC, $DC, $2C, $05, $05, $E8, $2E, $09, $09, $FE, $FE, $FE, $FD, $FD, $FD, $FC
 	.byte $FD, $03, $18, $1A, $FD, $1A, $24, $26, $40, $42, $44, $46, $60, $62, $FF, $FC
 	.byte $0F, $FD, $FD, $FD, $FD, $12, $12, $FF, $FF, $FF, $4A, $4B, $4C, $4D, $B8, $B8

@@ -1275,9 +1275,10 @@ def main():
             slot = a + 2 * i
             o = slot - t.base[b]
             target = prg[b * BANK_SIZE + o] | prg[b * BANK_SIZE + o + 1] << 8
-            if t.in_bank(tb, target):
-                t.add_data_label(tb, target)
-                t.items[b][slot] = ('word', tb, target, 0)
+            eb = cfg.table_bank.get((b, slot), tb)
+            if t.in_bank(eb, target):
+                t.add_data_label(eb, target)
+                t.items[b][slot] = ('word', eb, target, 0)
         cfg.data.append((b, a, a + 2 * n - 1, 'word'))
     w = Writer(t, cfg, prg)
     os.makedirs(os.path.join(args.outdir, 'prg'), exist_ok=True)

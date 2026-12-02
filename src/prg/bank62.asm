@@ -2431,12 +2431,27 @@ loc_62_9887:
 	PLA
 	TAY
 	RTS
-dat_62_98A2:
-	.byte $00
-dat_62_98A3:
-	.byte $A0, $00, $A0, $00, $A0, $00, $A0, $00, $A0, $00, $A0, $00, $A0, $00, $A0, $00
-	.byte $A0, $00, $A0, $00, $A0, $00, $A0, $00, $A0, $00, $A0, $00, $A0, $00, $A0, $00
-	.byte $C0, $00, $C0, $00, $C0, $00, $C0
+Tileset_BlockTables:
+	.word Blocks_B11
+	.word Blocks_B15
+	.word Blocks_B21
+	.word Blocks_B16
+	.word Blocks_B17
+	.byte $00, $A0
+	.word Blocks_B18
+	.word Blocks_B44
+	.word Blocks_B18
+	.word Blocks_B20
+	.word Blocks_B23
+	.word Blocks_B19
+	.word Blocks_B17
+	.word Blocks_B19
+	.word Blocks_B13
+	.word Blocks_B45
+	.word Blocks_B22
+	.word Blocks_B22
+	.word Blocks_B14
+	.word Blocks_B22
 sub_62_98CA:
 	LDA Level_Tileset
 	JSR JumpTable_Dispatch
@@ -2674,10 +2689,10 @@ loc_62_9ABA:
 	LDA Level_Tileset
 	ASL A
 	TAY
-	LDA dat_62_98A2,Y
+	LDA Tileset_BlockTables,Y
 	STA $0A
 	STA $0C
-	LDX dat_62_98A3,Y
+	LDX Tileset_BlockTables+1,Y
 	LDA $F4
 	BEQ loc_62_9ACF
 	INX
@@ -2979,9 +2994,9 @@ sub_62_9CC6:
 	LDA Level_Tileset
 	ASL A
 	TAX
-	LDA dat_62_98A2,X
+	LDA Tileset_BlockTables,X
 	STA $0C
-	LDA dat_62_98A3,X
+	LDA Tileset_BlockTables+1,X
 	STA $0D
 	LDY $0A
 	RTS

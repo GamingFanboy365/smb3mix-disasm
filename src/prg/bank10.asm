@@ -388,9 +388,9 @@ loc_10_C660:
 	LDA Level_Tileset
 	ASL A
 	TAY
-	LDA dat_62_98A2,Y
+	LDA Tileset_BlockTables,Y
 	STA $0E
-	LDA dat_62_98A3,Y
+	LDA Tileset_BlockTables+1,Y
 	STA $0F
 	LDY $00
 	LDA ($63),Y
@@ -1104,9 +1104,9 @@ loc_10_CC31:
 	LDA Level_Tileset
 	ASL A
 	TAY
-	LDA dat_62_98A2,Y
+	LDA Tileset_BlockTables,Y
 	STA $0E
-	LDA dat_62_98A3,Y
+	LDA Tileset_BlockTables+1,Y
 	STA $0F
 	LDY $00
 	LDA ($63),Y

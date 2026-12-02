@@ -3,6 +3,7 @@
 
 .segment "PRG14"
 
+Blocks_B14:
 	.byte $FC, $3B, $FF, $CC
 	.res 46, $FF
 	.byte $BC, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $DC, $EC

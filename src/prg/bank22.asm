@@ -3,6 +3,7 @@
 
 .segment "PRG22"
 
+Blocks_B22:
 	.byte $FD, $FD, $FD, $A6, $A7, $A8, $A4, $A5, $FE, $FF, $FD
 	.res 53, $FF
 	.byte $0A, $FD, $4C, $58, $5C, $68, $6C, $78, $7C, $FD, $44, $FD, $54, $60, $64, $70

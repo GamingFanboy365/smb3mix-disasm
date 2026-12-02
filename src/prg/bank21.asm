@@ -3,6 +3,7 @@
 
 .segment "PRG21"
 
+Blocks_B21:
 	.byte $FC, $DC, $FF, $05, $05, $E8, $20, $22, $22, $05, $05, $7E, $05, $64, $05, $05
 	.byte $66, $FF, $FF, $0E, $0C, $0D, $2F, $2E
 	.res 22, $FF

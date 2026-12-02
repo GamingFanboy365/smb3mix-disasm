@@ -3,6 +3,7 @@
 
 .segment "PRG18"
 
+Blocks_B18:
 	.byte $FF, $DC, $FF, $05, $05, $E8, $FF, $99, $99, $FF, $62, $63, $7C, $7E
 	.res 32, $FF
 	.byte $B8, $B8, $B8, $B8, $BC, $FF, $B0, $B1, $86, $FF, $FF, $FF, $FF, $FF, $FF, $FF
