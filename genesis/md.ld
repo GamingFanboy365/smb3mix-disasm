@@ -2,7 +2,10 @@
 MEMORY
 {
     rom (rx) : ORIGIN = 0x000000, LENGTH = 4M
-    ram (rw) : ORIGIN = 0xFF0000, LENGTH = 0xFE00
+    /* NES RAM is at $FF8000-$FF87FF and its PRG RAM at $FFE000-$FFFFFF;
+       the port's own variables go between them, where absolute short
+       addressing reaches them; the 68000 stack is below $FF8000 */
+    ram (rw) : ORIGIN = 0xFFFF8800, LENGTH = 0x5800
 }
 SECTIONS
 {

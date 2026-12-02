@@ -410,6 +410,8 @@ class Assembler:
         self.cond = []
         self.out = {name: [None] * m['size'] for name, m in self.memories.items()}
         self.listing = [] if self.final_pass else None
+        self.insns = []
+        self.words = []
         self.cur_line = ''
         self.cur_loc = ''
         self.include(path)
@@ -515,11 +517,14 @@ class Assembler:
             self.emit(data)
         elif d in ('.word', '.addr', '.dw'):
             data = []
-            for a in split_args(args):
+            for i, a in enumerate(split_args(args)):
                 v = self.eval(a) or 0
                 if not -0x8000 <= v <= 0xFFFF and self.final_pass:
                     raise AsmError(f'word value out of range: {a}')
                 data += [v & 0xFF, (v >> 8) & 0xFF]
+                if self.final_pass:
+                    mem = self.memories[self.segments[self.seg]['load']]
+                    self.words.append({'bank': mem['bank'], 'pc': self.pc + 2 * i, 'value': v, 'expr': a})
             self.emit(data)
         elif d == '.dbyt':
             data = []
@@ -623,10 +628,12 @@ class Assembler:
             raise AsmError(f'{mnem} does not take addressing mode {mode}')
         size = MODE_SIZE[mode]
         data = [ENCODE[(mnem, mode)]]
+        full = None
         if size > 1:
             v = self.eval(expr)
             if v is None:
                 v = 0
+            full = v
             if mode == 'rel':
                 d = v - (self.pc + 2)
                 if self.final_pass and not -128 <= d <= 127:
@@ -641,6 +648,10 @@ class Assembler:
                 if self.final_pass and not 0 <= v <= 0xFFFF:
                     raise AsmError(f'operand out of range: {expr} = {v}')
                 data.append((v >> 8) & 0xFF)
+        if self.final_pass:
+            mem = self.memories[self.segments[self.seg]['load']]
+            self.insns.append({'bank': mem['bank'], 'pc': self.pc, 'mnem': mnem, 'mode': mode,
+                               'value': full, 'expr': expr, 'size': size})
         self.emit(data)
 
     @staticmethod
@@ -672,6 +683,8 @@ def main():
     ap.add_argument('-o', '--output', required=True)
     ap.add_argument('-l', '--listing')
     ap.add_argument('--symbols', help='write "name = $value" lines for every label')
+    ap.add_argument('--json', help='write every instruction (bank, address, mode, value, operand) '
+                                   'and label (bank, value), for tools/recomp.py')
     args = ap.parse_args()
     asm = Assembler(args.config)
     try:
@@ -684,6 +697,14 @@ def main():
         with open(args.listing, 'w') as f:
             for loc, pc, data, src in asm.listing:
                 f.write(f'{pc:04X}  {data[:4].hex(" ").upper():12s} {src}\n')
+    if args.json:
+        import json
+        labels = {}
+        for name, v in asm.symbols.items():
+            seg = asm.sym_seg.get(name)
+            bank = asm.memories[asm.segments[seg]['load']]['bank'] if seg else None
+            labels[name] = [bank, v]
+        json.dump({'insns': asm.insns, 'words': asm.words, 'labels': labels}, open(args.json, 'w'))
     if args.symbols:
         with open(args.symbols, 'w') as f:
             for name, v in sorted(asm.symbols.items(), key=lambda kv: (kv[1], kv[0])):

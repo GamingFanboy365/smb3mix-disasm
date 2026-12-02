@@ -3,7 +3,7 @@
 | GNU as, Motorola syntax with optional register prefixes (see mdbuild.py).
 
 	.section .text.vectors,"ax"
-	.long	0x00FFFE00		| initial stack pointer (top of work RAM, below a scratch area)
+	.long	0x00FF8000		| initial stack pointer (just below NES RAM at $FF8000)
 	.long	Start			| reset
 	.rept	23
 	.long	Exception		| vectors 2-24: bus error .. spurious interrupt
@@ -65,11 +65,7 @@ Start:
 	move.l	#0xC0000000, VDP_CTRL	| CRAM 0: background colour
 	move.w	#0x0E20, VDP_DATA	| (blue-ish, to show it runs)
 	move.w	#0x8174, VDP_CTRL	| display on, VInt on, DMA on, V28
-	move.w	#0x2500, sr		| interrupts on (level 6 and up)
-MainLoop:
-	bsr	WaitVBlank
-	addq.w	#1, FrameCount
-	bra.s	MainLoop
+	jmp	rt_start		| runtime.s: runs the game (and turns interrupts on)
 
 | Waits for the next vertical interrupt (counted in VIntCount). Frames are
 | timed by the interrupt only, never by polling the VBlank flag or the V
@@ -84,9 +80,11 @@ WaitVBlank:
 
 VInt:
 	addq.w	#1, VIntCount
+	jsr	rt_vint			| runtime.s: the NES's VBlank and NMI
 	rte
 
 HInt:
+	jsr	rt_hint			| runtime.s: the MMC3's scanline IRQ
 	rte
 
 Exception:
