@@ -62,6 +62,48 @@ def ram_abs(addr):
     return f'(-0x{0x8000 - addr:X}).w' if addr < 0x8000 else None
 
 
+# 68000 instructions that change the X flag (a call may do anything)
+X_WRITERS = re.compile(r'(add|addi|addq|addx|sub|subi|subq|subx|neg|negx|asl|asr|lsl|lsr|roxl|roxr|'
+                       r'abcd|sbcd|nbcd)\.|(jsr|jbsr|bsr|jmp|rts|rte)\b')
+# ... and those that leave the whole CCR alone
+CCR_KEEPERS = re.compile(r's(cc|cs|vc|vs|ne|eq|pl|mi|t|f|hi|ls|ge|lt|gt|le)\s|(jb\w+|jbra|bra|lea|movea|pea|nop)\b|'
+                         r'(addq|subq)\.[wl]\s+#\d+,(a\d|sp)$')
+
+
+# Routines the runtime does natively (they talk to NES hardware only):
+# their translation starts with a jump there.
+NATIVE = {
+    (63, 0xFF30): 'rt_ReadPadBits',     # ReadPadBits
+}
+
+
+# Hardware registers whose write only keeps the value somewhere (or
+# nothing): translated inline
+HW_STORE = {'2001': 'ppu_mask+1', '2003': 'oam_addr+1', 'mmc3_8000': 'mmc3_select+1',
+            'mmc3_C000': 'mmc3_irq_latch+1', 'mmc3_A001': None, 'mmc3_C001': None}
+
+# The main loop's waits for the frame (DrawPPUStringNow, and the title's
+# Title_SetPPUString); test builds run an NMI held back there (runtime.s,
+# rt_held_nmi), and others count the time to spare
+WAIT_LOOPS = {(62, 0x954F), (24, 0xA54D)}
+
+# Runtime routines that leave a1, NES RAM and the page table alone
+KEEP_POINTER = {'rt_ppu_refill', 'rt_write_2000', 'rt_write_2001', 'rt_write_2003', 'rt_write_2005',
+                'rt_write_2006', 'rt_read_2002', 'rt_write_mmc3_8000', 'rt_ppu_fill'}
+
+
+class Out(list):
+    """The output lines; each is shown to the translator first, which keeps
+    track of what the 68000 flags and a0 still hold."""
+    def __init__(self, rc):
+        super().__init__()
+        self.rc = rc
+
+    def append(self, line):
+        self.rc.track(line)
+        super().append(line)
+
+
 class Recomp:
     def __init__(self, data):
         self.labels = data['labels']
@@ -87,8 +129,32 @@ class Recomp:
             m = re.match(r'([A-Za-z_]\w*)', w['expr'] or '')
             if m and m.group(1) in self.labels and self.labels[m.group(1)][0] is not None:
                 self.routine_entries.add((self.labels[m.group(1)][0], w['value']))
-        self.out = []
+        self.outside_entries = set(self.routine_entries)
+        for (bank, v), names in self.label_at.items():
+            if any(not n.startswith('loc_') for n in names):
+                self.outside_entries.add((bank, v))
+        for i in data['insns']:
+            if i['mnem'] in BRANCH or i['bank'] is None:
+                continue
+            for name in re.findall(r'[A-Za-z_]\w*', i['expr'] or ''):
+                if name in self.labels and self.labels[name][0] is not None:
+                    lb = tuple(self.labels[name])
+                    if not (i['mnem'] == 'JMP' and i['mode'] == 'abs' and lb[0] == i['bank']):
+                        self.outside_entries.add(lb)
+        for w in data['words']:
+            for name in re.findall(r'[A-Za-z_]\w*', w['expr'] or ''):
+                if name in self.labels and self.labels[name][0] is not None:
+                    self.outside_entries.add(tuple(self.labels[name]))
+        self.want = None                        # what the block being translated wants in a1 (see block_wants)
+        self.out = Out(self)
+        self.flags = None
+        self.a0 = None                          # the absolute address lea'd into a0, while known
+        self.p1 = None                          # the zero-page pointer a1 holds (page and low byte)
+        self.reads_now = self.writes_now = frozenset()
+        self.defined = set()
+        self.live_now = frozenset()
         self.drop_pending = False
+        self.marks = False                      # --marks: a comment before each 6502 instruction
         self.warnings = []
         self.entries = defaultdict(set)         # bank -> code addresses reachable indirectly
 
@@ -130,25 +196,118 @@ class Recomp:
         return (insn['pc'] if insn else 0xA000) & 0xE000
 
     # -- emitting -------------------------------------------------------------
-    def emit(self, s, clobbers=True):
-        """One 68000 line. clobbers: it changes the CCR, so lazy C/V held in
-        the CCR are saved first when they may still be read."""
-        if clobbers:
-            self.save_ccr_flags()
+    def emit(self, s, clobbers=True, takes_carry=False):
+        """One 68000 line. Lazy C and V it would destroy are saved first when
+        they may still be read (takes_carry: this line itself consumes the
+        carry in X, so the instruction's own read of C does not count)."""
+        if s.startswith('lea ') and s.endswith(',a0') and s == self.a0:
+            return                              # a0 holds it already
+        self.save_ccr_flags(s, takes_carry)
         self.out.append('\t' + s)
 
-    def save_ccr_flags(self):
+    @staticmethod
+    def writes_x(s):
+        return bool(X_WRITERS.match(s) or re.search(r',(ccr|sr)$', s))
+
+    @staticmethod
+    def keeps_ccr(s):
+        return bool(CCR_KEEPERS.match(s))
+
+    def save_ccr_flags(self, s, takes_carry=False):
+        """Before line s: save C and V that s would destroy and are wanted."""
         st = self.flags
-        if st['C'][0] == 'ccr' and 'C' in self.live_now:
-            self.out.append('\t' + ('scc d6' if st['C'][1] else 'scs d6'))
-            st['C'] = ('home',)
-        if st['V'][0] == 'ccr' and 'V' in self.live_now:
+        if st is None or self.keeps_ccr(s):
+            return
+        if st['V'][0] == 'ccr' and self.wanted('V'):
             self.out.append('\tsvs d5')
             st['V'] = ('home',)
-        if st['C'][0] == 'ccr':
+        c = st['C'][0]
+        if self.wanted('C', takes_carry) and (c == 'cmpc' or (c in ('ccr', 'x') and self.writes_x(s))):
+            self.carry_home()
+
+    def carry_home(self):
+        """The carry, held in the CCR's C or in X, to d6 ($FF set, $00 clear)."""
+        st = self.flags
+        if st['C'][0] in ('ccr', 'cmpc'):
+            self.out.append('\t' + ('scc d6' if st['C'][1] else 'scs d6'))
+        else:                                   # in X: d6 = 0 - 0 - X
+            inv = st['C'][1]
+            if st['V'][0] == 'ccr' and self.wanted('V'):
+                self.out.append('\tsvs d5')
+                st['V'] = ('home',)
+            self.out.append('\tsubx.b d6,d6')
+            if inv:
+                self.out.append('\tnot.b d6')
+        st['C'] = ('home',)
+
+    def loses_pointer(self, s):
+        """Whether 68000 line s may change a1 or the pointer a1 was made from."""
+        m = re.match(r'(\w+)(?:\.[bwl])?\s*(.*)$', s)
+        mn, ops = m.group(1), m.group(2)
+        if mn in ('jsr', 'jbsr') and ops in KEEP_POINTER:
+            return False
+        if mn in ('jsr', 'jbsr', 'bsr', 'jmp', 'rts', 'rte'):
+            return True
+        if mn in ('cmp', 'cmpi', 'cmpa', 'tst', 'btst', 'pea') or mn.startswith('jb') or not ops:
+            return False
+        dest = re.split(r',(?![^()]*\))', ops)[-1]
+        if dest in ('a1', '(a1)+', '-(a1)'):
+            return True
+        if re.fullmatch(r'[ad]\d|sp|ccr|sr', dest) or dest in ('(a5)', '-(a4)'):
+            return False
+        if re.fullmatch(r'\(.*\)\.[wl]', dest):         # an absolute address
+            return dest in (ram_abs(self.p1), ram_abs(self.p1 + 1))
+        return True                             # through a register: could be anywhere
+
+    def track(self, line):
+        """What line leaves in the flags and a0."""
+        s = line.strip()
+        if line.startswith('|'):
+            return
+        if not line.startswith('\t'):
+            self.a0 = None
+            if not re.fullmatch(r'\d+:', s):
+                self.p1 = None                  # a label: reached from elsewhere
+            return
+        if s.startswith(('.', '|')):
+            return
+        if self.want is not None:
+            self.note_loss(s)
+        if self.p1 is not None and self.loses_pointer(s):
+            self.p1 = None
+        if s.startswith('lea ') and s.endswith(',a0') and not re.search(r'\b[ad]\d\b|\bsp\b|pc\)', s[4:-3]):
+            self.a0 = s
+        elif re.search(r',a0$|\(a0\)\+|-\(a0\)|^(jsr|jbsr|bsr|jmp|rts)\b', s):
+            self.a0 = None
+        st = self.flags
+        if st is None or self.keeps_ccr(s):
+            return
+        x = self.writes_x(s)
+        if st['C'][0] == 'cmpc':
+            st['C'] = ('lost',)
+        elif st['C'][0] == 'ccr':
+            st['C'] = ('lost',) if x else ('x', st['C'][1])
+        elif st['C'][0] == 'x' and x:
             st['C'] = ('lost',)
         if st['V'][0] == 'ccr':
             st['V'] = ('lost',)
+        if st['N'] == ('cmp',):
+            st['N'] = st['Z'] = ('lost',)
+
+    def define(self, flag, state):
+        """The current 6502 instruction gives C or V a new value."""
+        self.flags[flag] = state
+        self.defined.add(flag)
+
+    def wanted(self, flag, takes_carry=False):
+        """Whether the value C or V has now may still be read: by the
+        current instruction (unless this line is the one consuming it), or
+        after it, unless the instruction gives the flag a new value."""
+        if flag in self.defined:
+            return flag in self.live_now
+        if flag in self.writes_now:
+            return flag in self.reads_now and not takes_carry
+        return flag in self.live_now or (flag in self.reads_now and not takes_carry)
 
     def set_nz(self, reg):
         self.flags['N'] = self.flags['Z'] = ('reg', reg)
@@ -158,6 +317,8 @@ class Recomp:
         the CCR alone) set N and Z from reg's low byte."""
         for line in reversed(self.out):
             s = line.strip()
+            if line.startswith('|'):
+                continue
             if not line.startswith('\t') or s.startswith(('jsr', 'jmp', 'bsr', 'jb', '.')):
                 return False                  # a label, call or directive
             m = re.match(r's(cs|cc|vs|vc|ne|eq|t|f)\s+d\d$', s)
@@ -175,14 +336,6 @@ class Recomp:
 
     def materialize(self, need='NZCV'):
         st = self.flags
-        if 'C' in need:
-            if st['C'][0] == 'ccr':
-                self.out.append('\t' + ('scc d6' if st['C'][1] else 'scs d6'))
-            elif st['C'][0] == 'const':
-                self.out.append('\t' + ('st d6' if st['C'][1] else 'sf d6'))
-            elif st['C'][0] == 'lost':
-                self.warnings.append(f'{self.where}: carry lost before the block ends')
-            st['C'] = ('home',)
         if 'V' in need:
             if st['V'][0] == 'ccr':
                 self.out.append('\tsvs d5')
@@ -192,8 +345,18 @@ class Recomp:
                 self.out.append(f'\tbtst #6,{st["V"][1]}')
                 self.out.append('\tsne d5')
             st['V'] = ('home',)
+        if 'C' in need:
+            if st['C'][0] in ('ccr', 'x', 'cmpc'):
+                self.carry_home()
+            elif st['C'][0] == 'const':
+                self.out.append('\t' + ('st d6' if st['C'][1] else 'sf d6'))
+            elif st['C'][0] == 'lost':
+                self.warnings.append(f'{self.where}: carry lost before the block ends')
+            st['C'] = ('home',)
         if 'N' in need or 'Z' in need:
             n, z = st['N'], st['Z']
+            if n[0] in ('cmp', 'lost') or z[0] in ('cmp', 'lost'):
+                self.warnings.append(f'{self.where}: N/Z wanted after they were let go')
             if n == z and n[0] == 'reg' and n[1] != 'd7':
                 self.out.append(f'\tmove.b {n[1]},d7')
             elif n[0] == 'bit' or z[0] == 'bit':
@@ -226,7 +389,12 @@ class Recomp:
             self.emit(f'move.b (a0,{"d1" if m == "abx" else "d2"}.w),{dest}')
             return
         if m in ('abs', 'abx', 'aby') and HW_LO <= v <= HW_HI:
-            if m == 'abs':
+            if m == 'abs' and v == 0x2002:
+                # (inline: the VBlank flag and the write latch cleared)
+                self.emit('move.b (ppu_status+1).w,d3')
+                self.emit('andi.b #0x7F,(ppu_status+1).w')
+                self.emit('clr.w (ppu_toggle).w')
+            elif m == 'abs':
                 self.emit(f'jsr rt_read_{v:04X}', clobbers=True)
             else:
                 self.emit(f'move.w #0x{v:04X},d4')
@@ -256,8 +424,8 @@ class Recomp:
                     self.emit(f'move.b (a0,{idx}.w),{dest}')
             return
         if m == 'izy':
-            self.pointer(v, 'd2')
-            self.emit(f'move.b (a0,d3.w),{dest}')
+            self.pointer(v)
+            self.emit(f'move.b (a1,d2.w),{dest}')
             return
         if m == 'izx':
             self.emit(f'move.b {v - 0x80}(a6,d1.w),d3')
@@ -268,16 +436,50 @@ class Recomp:
             return
         raise ValueError(f'{self.where}: cannot read {m} ${v:04X}')
 
-    def pointer(self, zp, index):
-        """a0/d3: page base and offset for (zp),index."""
+    def pointer(self, zp):
+        """a1: where the pointer at zp points, for (zp),Y as (a1,d2.w) (a
+        page's next one follows it, as the page table has them). a1 keeps
+        it until something may change it (see track)."""
+        if self.want is not None:
+            if not {ram_abs(zp), ram_abs(zp + 1)} & self.want['written']:
+                self.want['zp'] = zp
+            self.want = None
+        if self.p1 != zp:
+            self.load_pointer(zp)
+
+    def load_pointer(self, zp):
         self.emit('moveq #0,d3')
         self.emit(f'move.b {ram_abs(zp + 1)},d3')
         self.emit('add.w d3,d3')
         self.emit('add.w d3,d3')
-        self.emit('movea.l (a3,d3.w),a0', clobbers=False)
+        self.emit('movea.l (a3,d3.w),a1')
         self.emit('moveq #0,d3')
         self.emit(f'move.b {ram_abs(zp)},d3')
-        self.emit(f'add.w {index}.w,d3' if False else f'add.w {index},d3')
+        self.emit('adda.w d3,a1')
+        self.p1 = zp
+
+    def note_loss(self, s):
+        """While a block has not used a pointer yet: whether line s ends
+        what can be said of the one it will use (a call, or a store through
+        a register), or which absolute address it writes."""
+        m = re.match(r'(\w+)(?:\.[bwl])?\s*(.*)$', s)
+        mn, ops = m.group(1), m.group(2)
+        if mn in ('jsr', 'jbsr') and ops in KEEP_POINTER:
+            return
+        if mn in ('jsr', 'jbsr', 'bsr', 'jmp', 'rts', 'rte'):
+            self.want['lost'] = True
+            self.want = None
+            return
+        if mn in ('cmp', 'cmpi', 'cmpa', 'tst', 'btst', 'pea') or mn.startswith('jb') or not ops:
+            return
+        dest = re.split(r',(?![^()]*\))', ops)[-1]
+        if re.fullmatch(r'[ad]\d|sp|ccr|sr', dest) or dest in ('(a5)', '-(a4)', 'a1'):
+            return
+        if re.fullmatch(r'\(.*\)\.[wl]', dest):
+            self.want['written'].add(dest)
+            return
+        self.want['lost'] = True
+        self.want = None
 
     def store(self, bank, insn, src):
         m, v = insn['mode'], insn['value']
@@ -304,14 +506,29 @@ class Recomp:
                 self.emit(f'add.w {"d1" if m == "abx" else "d2"},d4')
                 self.emit('jsr rt_write_indexed')
                 return
+            if v == 0x2007:
+                # the PPU's data port, inline: a5 is where the byte goes and
+                # a2 the step, while ppu_wleft says the cache still holds
+                self.emit('subq.w #1,(ppu_wleft).w')
+                self.emit('jbpl 1f')
+                self.emit('jsr rt_ppu_refill')
+                self.out.append('1:')
+                self.emit(f'move.b {src},(a5)')
+                self.emit('adda.l a2,a5')
+                return
+            reg = f'{v:04X}' if v < 0x8000 else f'mmc3_{(v & 0xE000) | (v & 1):04X}'
+            if reg in HW_STORE:
+                # (registers that only keep the value, inline; None: ignored)
+                if HW_STORE[reg]:
+                    self.emit(f'move.b {src},({HW_STORE[reg]}).w')
+                return
             if src != 'd3':
                 self.emit(f'move.b {src},d3')
-            reg = f'{v:04X}' if v < 0x8000 else f'mmc3_{(v & 0xE000) | (v & 1):04X}'
             self.emit(f'jsr rt_write_{reg}')
             return
         if m == 'izy':
-            self.pointer(v, 'd2')
-            self.emit(f'move.b {src},(a0,d3.w)')
+            self.pointer(v)
+            self.emit(f'move.b {src},(a1,d2.w)')
             return
         raise ValueError(f'{self.where}: cannot write {m} ${v:04X}')
 
@@ -323,51 +540,41 @@ class Recomp:
         self.store(bank, insn, 'd3')
 
     def shift_or_step(self, op, r):
-        if op == 'INC':
-            self.emit(f'addq.b #1,{r}')
-            if r not in ('d0', 'd1', 'd2'):
-                self.emit(f'move.b {r},d7')
-            self.set_nz(r if r in ('d0', 'd1', 'd2') else 'd7')
-            return
-        if op == 'DEC':
-            self.emit(f'subq.b #1,{r}')
-            if r not in ('d0', 'd1', 'd2'):
-                self.emit(f'move.b {r},d7')
-            self.set_nz(r if r in ('d0', 'd1', 'd2') else 'd7')
-            return
-        if op in ('ROL', 'ROR'):
+        nz = 'N' in self.live_now or 'Z' in self.live_now
+        if op in ('INC', 'DEC'):
+            self.emit(f'{"addq" if op == "INC" else "subq"}.b #1,{r}')
+        elif op in ('ROL', 'ROR'):
             self.carry_to_x()
-            self.emit(f'{"roxl" if op == "ROL" else "roxr"}.b #1,{r}')
+            self.emit(f'{"roxl" if op == "ROL" else "roxr"}.b #1,{r}', takes_carry=True)
+            self.define('C', ('ccr', False))
         else:
             self.emit(f'{"lsl" if op == "ASL" else "lsr"}.b #1,{r}')
-        self.flags['C'] = ('ccr', False)
+            self.define('C', ('ccr', False))
         if r in ('d0', 'd1', 'd2'):
             self.set_nz(r)
-        else:
-            self.out.append(f'\tscs d6')        # keep C: the store clobbers the CCR
-            self.flags['C'] = ('home',)
-            self.out.append(f'\tmove.b {r},d7')
+        elif nz:
+            self.emit(f'move.b {r},d7')
             self.set_nz('d7')
+        else:
+            self.flags['N'] = self.flags['Z'] = ('lost',)
 
     def carry_to_x(self, invert=False):
         """Put the 6502 carry (or its inverse, for SBC) into the 68000 X flag."""
-        self.save_ccr_flags()
         c = self.flags['C']
+        if c[0] in ('ccr', 'x') and c[1] == invert:
+            return                              # X holds it already
         if c[0] == 'const':
             bit = c[1] ^ invert
-            self.out.append('\tori #0x10,ccr' if bit else '\tandi #0xEF,ccr')
+            self.emit('ori #0x10,ccr' if bit else 'andi #0xEF,ccr')
             return
-        if c[0] == 'ccr':
-            self.materialize('C')
-        if c[0] == 'lost':
+        if c[0] in ('ccr', 'x', 'cmpc'):
+            self.carry_home()
+        if self.flags['C'][0] == 'lost':
             self.warnings.append(f'{self.where}: carry read after it was lost')
+        self.emit('move.b d6,d4')
         if invert:
-            self.out.append('\tmove.b d6,d4')
-            self.out.append('\tnot.b d4')
-            self.out.append('\tadd.b d4,d4')
-        else:
-            self.out.append('\tmove.b d6,d4')
-            self.out.append('\tadd.b d4,d4')
+            self.emit('not.b d4')
+        self.emit('add.b d4,d4')
 
     # -- one bank ----------------------------------------------------------
     def translate_bank(self, bank):
@@ -466,25 +673,168 @@ class Recomp:
                 if i['mnem'] in ('RTS', 'RTI', 'PHP'):
                     live |= ALL
         self.live_out = live_out
+        self.live_at = live_at
+        self.starts = starts
         # 6502 stack depth at each instruction (pushes since the routine began)
         depth = self.stack_depths(bank, pcs, insns, starts)
         self.out.append(f'\n| ---- bank {bank} ----')
         self.out.append(f'\t.section .text.b{bank:02d},"ax"')
+        # a1 keeps a (zp),Y pointer; where a block's predecessors all
+        # leave the same one there, the block starts with it (found by
+        # translating again until that settles; blocks that can be entered
+        # from elsewhere start with none)
+        preds = defaultdict(list)
+        for b in blocks:
+            for t in succ[b[0]][0]:
+                if t in block_of:
+                    preds[block_of[t]].append(b[0])
+        self.outside = {pc for pc in pcs if (bank, pc) in self.outside_entries}
+        self.preds = preds
+        n_out, n_warn = len(self.out), len(self.warnings)
+        self.succ = succ
+        before = {}
+        self.wants = {}
+        for attempt in range(8):
+            exits, used = self.emit_bank(bank, pcs, insns, starts, live_at, live_out, block_of, depth, before)
+            self.wants = self.block_wants()
+            if all(self.common_exit(pc, exits) == p for pc, p in used.items()):
+                return                          # every block began with what its predecessors left
+            del self.out[n_out:]
+            del self.warnings[n_warn:]
+            before = exits
+        # (it did not settle: nothing kept from block to block)
+        self.wants = {}
+        self.emit_bank(bank, pcs, insns, starts, live_at, live_out, block_of, depth, None)
+
+    def block_wants(self):
+        """The pointer each block uses before anything may change it, either
+        itself or (using none) in every block it goes on to."""
+        info = self.want_info
+        wants = {b: w['zp'] for b, w in info.items() if w.get('zp') is not None}
+        changed = True
+        while changed:
+            changed = False
+            for b, w in info.items():
+                if b in wants or w.get('lost') or w.get('zp') is not None or not w.get('done'):
+                    continue
+                nexts = {wants.get(t) for t in self.succ[b][0]}
+                if len(nexts) == 1:
+                    zp = nexts.pop()
+                    if zp is not None and not {ram_abs(zp), ram_abs(zp + 1)} & w['written']:
+                        wants[b] = zp
+                        changed = True
+        return wants
+
+    def preload(self, nxt, block, before, exits):
+        """At the end of a block that runs on into nxt: load the pointer nxt
+        uses when every other way into it already brings it (a loop's
+        first time round)."""
+        zp = self.wants.get(nxt)
+        if zp is None or self.p1 == zp or nxt in self.outside:
+            return
+        known = {**before, **exits}
+        others = [p for p in self.preds.get(nxt, ()) if p != block]
+        if others and all(known.get(p) == zp for p in others):
+            self.load_pointer(zp)
+
+    def common_exit(self, pc, exits):
+        """The pointer every predecessor of block pc leaves in a1 (or None)."""
+        ps = self.preds.get(pc)
+        if not ps or pc in self.outside:
+            return None
+        vals = {exits.get(p) for p in ps}
+        return vals.pop() if len(vals) == 1 else None
+
+    def emit_bank(self, bank, pcs, insns, starts, live_at, live_out, block_of, depth, before):
+        """Translate the bank's code once. A block begins with a1 holding
+        what all its predecessors leave there: as this pass left it for
+        those already done, as the pass before did for the rest (before;
+        None: nothing is kept). Returns where each block leaves a1 and what
+        each block began with."""
+        exits, used = {}, {}
+        self.want_info = {}
+        self.want = None
+        self.p1 = self.a0 = None
         self.flags = None
         pending_rts_jump = 0
+        skip = set()
         for pc in pcs:
             i = insns[pc]
+            if pc in skip:
+                continue
             self.where = f'bank {bank} ${pc:04X}'
             if pc in starts or self.flags is None:
                 self.flags = {f: ('home',) for f in 'NZCV'}
                 if (bank, pc) in self.label_at:
                     self.out.append(f'\t.globl {lab(bank, pc)}')
                 self.out.append(f'{lab(bank, pc)}:')
+                if (bank, pc) in WAIT_LOOPS:
+                    self.out.append('\t.ifdef LOCKSTEP')
+                    self.out.append('\tjsr rt_held_nmi')
+                    self.out.append('\t.else')
+                    self.out.append('\taddq.l #1,(rt_idle_spins).l')   # (time to spare, for measuring)
+                    self.out.append('\t.endif')
+                self.p1 = None
+                if pc in starts and before is not None:
+                    self.p1 = self.common_exit(pc, {**before, **exits})
+                    used[pc] = self.p1
+                if pc in starts:
+                    self.want = self.want_info[pc] = {'written': set()}
             nxt = pc + i['size']
             self.live_now = live_at[pc]
+            self.writes_now = frozenset(WRITES.get(i['mnem'], ''))
+            self.defined = set()
+            self.reads_now = frozenset(READS.get(i['mnem'], '')) | (
+                frozenset(BRANCH[i['mnem']][0]) if i['mnem'] in BRANCH else frozenset())
             self.block_live_out = live_out[block_of[pc]]
             ends = nxt in starts or nxt not in insns or i['mnem'] in ('JMP', 'RTS', 'RTI', 'BRK')
+            loop = self.delay_loop(insns, pc) if pc in starts else None
+            fill = self.fill_loop(insns, pc) if pc in starts else None
+            if fill:
+                # STA $2007, DEX or DEY, BNE back: the runtime writes A
+                # X or Y times (0: 256)
+                reg = fill
+                skip.update(range(pc + 1, pc + 6))
+                self.emit('moveq #0,d3')
+                self.emit(f'move.b {reg},d3')
+                self.emit('jbne 1f')
+                self.emit('move.w #256,d3')
+                self.out.append('1:')
+                self.emit('jsr rt_ppu_fill')
+                self.emit(f'moveq #0,{reg}')
+                self.set_nz(reg)
+                self.materialize(''.join(sorted(live_out[block_of[pc]])))
+                if before is not None and pc + 6 in starts:
+                    self.preload(pc + 6, block_of[pc], before, exits)
+                self.want_info.setdefault(block_of[pc], {'written': set()})['done'] = True
+                self.want = None
+                exits[block_of[pc]] = self.p1
+                continue
+            if (bank, pc) in NATIVE:
+                self.emit(f'jmp {NATIVE[(bank, pc)]}')    # the runtime does it natively
+                self.flags = None
+                continue
+            if loop:
+                # a delay loop (NOPs, DEX or DEY, back while not zero or not
+                # negative) only spends NES time: the register's last value
+                end, reg, kind = loop
+                skip.update(range(pc + 1, end))
+                if kind == 'BNE':
+                    self.emit(f'moveq #0,{reg}')
+                else:                           # BPL: to $FF, or one less if that is negative
+                    self.emit(f'subq.b #1,{reg}')
+                    self.emit('jbmi 1f')
+                    self.emit(f'st {reg}')
+                    self.out.append('1:')
+                self.set_nz(reg)
+                self.materialize(''.join(sorted(live_out[block_of[pc]])))
+                exits[block_of[pc]] = self.p1
+                continue
+            if ends and i['mnem'] == 'JMP':
+                exits[block_of[pc]] = self.p1     # (as the jump leaves)
             try:
+                if self.marks:
+                    self.out.append(f'|@{bank}:{pc:04X}')
                 self.translate(bank, pc, i, depth.get(pc, 0))
             except ValueError as e:
                 self.warnings.append(str(e))
@@ -493,6 +843,36 @@ class Recomp:
                 if i['mnem'] == 'JSR' and i['value'] == DISPATCH:
                     continue
                 self.materialize(''.join(sorted(live_out[block_of[pc]])))
+                if before is not None and nxt in starts:
+                    self.preload(nxt, block_of[pc], before, exits)
+            if ends:
+                self.want_info.setdefault(block_of[pc], {'written': set(), 'lost': True})['done'] = True
+                self.want = None
+            if ends and i['mnem'] != 'JMP':
+                exits[block_of[pc]] = self.p1
+        return exits, used
+
+    @staticmethod
+    def fill_loop(insns, pc):
+        """The register counted if a PPU fill loop starts at pc."""
+        i = insns.get(pc)
+        if not (i and i['mnem'] == 'STA' and i['mode'] == 'abs' and i['value'] == 0x2007):
+            return None
+        d, b = insns.get(pc + 3), insns.get(pc + 4)
+        if d and b and d['mnem'] in ('DEX', 'DEY') and b['mnem'] == 'BNE' and b['value'] == pc:
+            return REG[d['mnem'][2]]
+        return None
+
+    @staticmethod
+    def delay_loop(insns, pc):
+        """(end, register, branch) if a delay loop starts at pc."""
+        k = pc
+        while k in insns and insns[k]['mnem'] == 'NOP':
+            k += 1
+        if k in insns and insns[k]['mnem'] in ('DEX', 'DEY') and k + 1 in insns and \
+                insns[k + 1]['mnem'] in ('BNE', 'BPL') and insns[k + 1]['value'] == pc:
+            return k + 3, REG[insns[k]['mnem'][2]], insns[k + 1]['mnem']
+        return None
 
     def stack_depths(self, bank, pcs, insns, starts):
         """Bytes pushed on the 6502 stack since the routine began, at each
@@ -535,6 +915,27 @@ class Recomp:
     def branch(self, bank, insn):
         flag, want = BRANCH[insn['mnem']]
         target = lab(bank, insn['value'])
+        st = self.flags
+        n_moves = ({'N', 'Z'} & self.block_live_out) and not (
+            st['N'] == st['Z'] and st['N'][0] == 'reg' and st['N'][1] == 'd7')
+        if flag == 'C' and st['C'][0] in ('ccr', 'cmpc') and 'C' not in self.block_live_out and not n_moves:
+            # the carry is still the CCR's C (CMP, SBC, shifts...): branch on it
+            self.materialize(''.join(sorted(self.block_live_out)))
+            set_when = want ^ st['C'][1]
+            self.out.append(f'\t{"jbcs" if set_when else "jbcc"} {target}')
+            return
+        if flag == 'C' and st['C'][0] == 'x' and 'C' not in self.block_live_out and not n_moves:
+            # subx.b d6,d6 leaves 0 - X in d6, so N is X
+            inv = st['C'][1]
+            self.materialize(''.join(sorted(self.block_live_out)))
+            self.out.append('\tsubx.b d6,d6')
+            self.out.append(f'\t{"jbmi" if want ^ inv else "jbpl"} {target}')
+            return
+        if flag in 'NZ' and st[flag] == ('cmp',):
+            self.materialize(''.join(sorted(self.block_live_out - {'N', 'Z'})))
+            cc = {('N', 0): 'jbpl', ('N', 1): 'jbmi', ('Z', 0): 'jbne', ('Z', 1): 'jbeq'}[(flag, want)]
+            self.out.append(f'\t{cc} {target}')
+            return
         # the flags read after the branch (either way) go home first; the
         # one tested is tested where it is
         if flag in 'NZ' and self.flags[flag][0] != 'bit':
@@ -564,8 +965,6 @@ class Recomp:
     def translate(self, bank, pc, i, depth):
         mn, m, v = i['mnem'], i['mode'], i['value']
         st = self.flags
-        if 'C' in READS.get(mn, '') and st['C'][0] == 'ccr':
-            self.materialize('C')
         if mn in BRANCH:
             self.branch(bank, i)
             return
@@ -601,9 +1000,9 @@ class Recomp:
                 self.emit('add.b d3,d0')
             else:
                 self.carry_to_x()
-                self.emit('addx.b d3,d0')
-            st['C'] = ('ccr', False)
-            st['V'] = ('ccr',)
+                self.emit('addx.b d3,d0', takes_carry=True)
+            self.define('C', ('ccr', False))
+            self.define('V', ('ccr',))
             self.set_nz('d0')
         elif mn == 'SBC':
             c = st['C']
@@ -615,12 +1014,24 @@ class Recomp:
                 self.emit('sub.b d3,d0')
             else:
                 self.carry_to_x(invert=True)
-                self.emit('subx.b d3,d0')
-            st['C'] = ('ccr', True)
-            st['V'] = ('ccr',)
+                self.emit('subx.b d3,d0', takes_carry=True)
+            self.define('C', ('ccr', True))
+            self.define('V', ('ccr',))
             self.set_nz('d0')
         elif mn in ('CMP', 'CPX', 'CPY'):
             r = {'CMP': 'd0', 'CPX': 'd1', 'CPY': 'd2'}[mn]
+            nxt = self.insns[bank].get(pc + i['size'])
+            if nxt and nxt['mnem'] in BRANCH and pc + i['size'] not in self.starts and \
+                    not ({'N', 'Z'} & self.live_at[pc + i['size']]) and st['V'][0] != 'bit6':
+                # only the branch reads N and Z: compare, and branch on the CCR
+                if m == 'imm':
+                    self.emit(f'cmpi.b #0x{v & 0xFF:02X},{r}')
+                else:
+                    self.load(bank, i, 'd3')
+                    self.emit(f'cmp.b d3,{r}')
+                self.define('C', ('cmpc', True))       # (CMP leaves X alone)
+                st['N'] = st['Z'] = ('cmp',)
+                return
             if m == 'imm':
                 self.emit(f'move.b {r},d7')
                 self.emit(f'subi.b #0x{v & 0xFF:02X},d7')
@@ -628,13 +1039,13 @@ class Recomp:
                 self.load(bank, i, 'd3')
                 self.emit(f'move.b {r},d7')
                 self.emit('sub.b d3,d7')
-            st['C'] = ('ccr', True)
+            self.define('C', ('ccr', True))
             self.set_nz('d7')
         elif mn == 'BIT':
             self.load(bank, i, 'd4')
             self.emit('btst #6,d4')
             self.out.append('\tsne d5')
-            st['V'] = ('home',)
+            self.define('V', ('home',))
             self.out.append('\tmove.b d4,d7')
             st['N'] = st['Z'] = ('bit', 'd7')
         elif mn in ('ASL', 'LSR', 'ROL', 'ROR'):
@@ -645,11 +1056,11 @@ class Recomp:
         elif mn in ('INC', 'DEC'):
             self.rmw(bank, i, mn)
         elif mn == 'CLC':
-            st['C'] = ('const', 0)
+            self.define('C', ('const', 0))
         elif mn == 'SEC':
-            st['C'] = ('const', 1)
+            self.define('C', ('const', 1))
         elif mn == 'CLV':
-            st['V'] = ('const', 0)
+            self.define('V', ('const', 0))
         elif mn in ('CLI', 'SEI'):
             self.emit(f'move.b #{1 if mn == "SEI" else 0},(rt_irq_disabled).w', clobbers=False)
         elif mn in ('CLD', 'SED', 'NOP'):
@@ -807,15 +1218,17 @@ class Recomp:
 
 
 def main():
-    data = json.load(open(sys.argv[1]))
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    data = json.load(open(args[0]))
     r = Recomp(data)
+    r.marks = '--marks' in sys.argv
     r.out.append('| Made by tools/recomp.py from the disassembly; not for the repository.')
     for bank in sorted(r.insns):
         r.translate_bank(bank)
     r.entry_tables()
-    open(sys.argv[2], 'w').write('\n'.join(r.out) + '\n')
+    open(args[1], 'w').write('\n'.join(r.out) + '\n')
     n = sum(len(v) for v in r.insns.values())
-    print(f'{sys.argv[2]}: {n} instructions translated, {len(r.out)} lines, {len(r.warnings)} warnings')
+    print(f'{args[1]}: {n} instructions translated, {len(r.out)} lines, {len(r.warnings)} warnings')
     for w in r.warnings[:40]:
         print('  ' + w)
 

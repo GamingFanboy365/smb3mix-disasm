@@ -3,8 +3,9 @@
 
     mdbuild.py [baserom.nes] [OUT] [--lockstep]   (defaults: baserom.nes, build/smb3mix-md.bin)
 
---lockstep makes a test build that copies NES RAM to $FF1000 as each NMI
-begins, for tools/lockstep.py.
+--lockstep makes a test build for tools/lockstep.py: it copies NES RAM to
+$FF1000 as each NMI begins, and holds each NMI back until the main loop
+waits for it (so it never lags).
 
 1. tools/asm6502.py exports the disassembly (src/) as build/prg.json;
 2. tools/recomp.py translates its 6502 code into build/md-gen/code.s;

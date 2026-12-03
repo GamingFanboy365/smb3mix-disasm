@@ -103,6 +103,10 @@ class Halt(Exception):
 
 
 class NES:
+    # CPU cycles per scanline are multiplied by this: tools/lockstep.py runs a
+    # faster NES (4), which never lags, as the reference for the port.
+    speed = 1
+
     def __init__(self, rom, script):
         hdr = rom[:16]
         prg_size = hdr[4] * 0x4000
@@ -613,7 +617,7 @@ class NES:
     # -- main loop ------------------------------------------------------------
     def run(self, frames):
         line = 0
-        line_cycles = 341 / 3
+        line_cycles = 341 / 3 * self.speed
         next_line = line_cycles
         events = collections.defaultdict(list)
         for f, kind, a, b in self.script:

@@ -5,11 +5,16 @@
 
 PORT.bin must be a test build (tools/mdbuild.py --lockstep): it copies NES RAM
 to $FF1000 as each NMI begins. A "game frame" is an NMI that finds the main
-loop waiting for it ($1C set); the port can lag on frames the NES does not,
-so both are compared, and given their input, by game frame:
+loop waiting for it ($1C set). A test build holds each NMI back until the
+main loop waits for it, so that it never lags either: this compares what
+the translated code does, not how fast it is (tools/mdbuild.py's normal
+build is the one for that). Both are compared, and given their input, by
+game frame:
 
-1. nesemu.py runs the input script (its frames are the NES's frames); each
-   game frame's NES RAM at the NMI and the buttons then held are noted;
+1. nesemu.py runs the input script (its frames are the NES's frames), on a
+   NES with four times the CPU time a frame so that it never lags (see
+   NES_SPEED); each game frame's NES RAM at the NMI and the buttons then
+   held are noted;
 2. the port runs with those buttons pressed by its own game frame count
    (runtime.s's rt_game_frames), and its NES RAM is noted the same way;
 3. the first game frame whose RAM differs is printed, with the addresses
@@ -26,6 +31,12 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import mdharness  # noqa: E402
 import nesemu  # noqa: E402
 
+# The reference NES has four times the CPU time a frame, so it never lags:
+# a lag frame (an NMI that finds the main loop still busy) still runs the
+# NMI's sound and frame counter, so lags on either side would make the two
+# drift apart. (The test build's NMI waits for the main loop likewise.)
+NES_SPEED = 4
+
 NES_TO_MD = [(0x01, 'B'), (0x02, 'A'), (0x04, 'C'), (0x08, 'Start'), (0x10, 'Up'),
              (0x20, 'Down'), (0x40, 'Left'), (0x80, 'Right')]
 
@@ -33,6 +44,7 @@ NES_TO_MD = [(0x01, 'B'), (0x02, 'A'), (0x04, 'C'), (0x08, 'Start'), (0x10, 'Up'
 def nes_game_frames(rom, frames, script):
     """[(RAM at the NMI, buttons held)] for each game frame."""
     n = nesemu.NES(open(rom, 'rb').read(), nesemu.parse_script(script) if script else [])
+    n.speed = NES_SPEED
     out = []
     orig = n.interrupt
 
