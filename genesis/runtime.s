@@ -71,6 +71,10 @@ rt_game_frames:	.space 2		| NMIs that found it waiting: the game's own frames
 rt_irq_count:	.space 2		| IRQs passed on to the game
 rt_hint_count:	.space 2		| line interrupts taken
 rt_nmi_held:	.space 2		| test builds: an NMI waits for the main loop
+prof_lines:	.space 2		| profile builds: lines until the MMC3's IRQ
+	.globl	rt_pages_dirty
+rt_pages_dirty:	.space 2		| set: a bank switch since the page table was last put right
+rt_code_cache:	.space 2048		| rt_find_code's last finds: 256 of (6502 address.w, bank.w, code.l)
 	.globl	rt_idle_spins
 rt_idle_spins:	.space 4		| turns of the main loop's wait for the frame (50 cycles each)
 
@@ -96,7 +100,12 @@ rt_start:
 	move.l	#prg63, rt_win_E000
 	move.b	#1, mmc3_regs+6		| (as the windows say)
 	move.b	#0, mmc3_regs+7
+	clr.w	rt_pages_dirty		| (and the page table, once built)
 	bsr	rt_build_pagetable
+	.ifdef	PROFILE			| profile builds: a line interrupt on every line
+	move.w	#0x8A00, VDP_CTRL
+	move.w	#0x8014, VDP_CTRL
+	.endif
 	move.w	#0x2300, sr		| interrupts on: line (4) and vertical (6)
 	jmp	NES_RESET
 
@@ -177,6 +186,10 @@ rt_vint:
 	bra	rt_crash
 7:
 	.endif
+	.ifdef	PROFILE
+	move.w	mmc3_irq_latch, prof_lines
+	addq.w	#1, prof_lines
+	.endif
 	bsr	rt_read_pad
 	ori.w	#0x80, ppu_status	| the NES's VBlank flag
 	jbsr	rt_nmi
@@ -210,11 +223,13 @@ rt_nmi:
 4:	addq.w	#1, rt_game_frames
 2:
 	.ifdef	LOCKSTEP			| test builds: NES RAM as the NMI begins, for tools/lockstep.py
+	.ifndef	PROFILE
 	lea	NES_RAM, a0
 	lea	0xFF1000, a1
 	move.w	#511, d0
 3:	move.l	(a0)+, (a1)+
 	dbra	d0, 3b
+	.endif
 	.endif
 	.ifdef	LOCKSTEP			| test builds: the NMI must leave the 68000 stack as it found it
 	move.l	#0x4E4D4931, -(sp)
@@ -246,7 +261,9 @@ rt_held_nmi:
 	jbne	1f
 	rts
 1:	move.w	sr, -(sp)
+	.ifndef	PROFILE			| (profile builds: the line interrupt still samples)
 	move.w	#0x2600, sr		| (the line interrupt waits, as in VBlank)
+	.endif
 	movem.l	d0-d7/a0-a1/a3-a4/a6, -(sp)
 	move.w	#-1, rt_nmi_held	| (now)
 	jbsr	rt_nmi
@@ -308,7 +325,22 @@ rt_find_code:
 	jbeq	1f
 	move.b	mmc3_regs+6, d1		| $C000: R6
 1:	andi.w	#63, d1
-2:	lsl.w	#2, d1
+2:	move.w	d4, d0			| d1 = bank: first the cache (rt_code_cache)
+	eor.b	d1, d0
+	andi.w	#0xFF, d0
+	lsl.w	#3, d0
+	lea	rt_code_cache, a1
+	adda.w	d0, a1
+	cmp.w	(a1), d4
+	jbne	7f
+	cmp.w	2(a1), d1
+	jbne	7f
+	movea.l	4(a1), a0
+	movem.l	(sp)+, d0-d3/a1
+	rts
+7:	move.l	a1, -(sp)		| (the entry to fill)
+	move.w	d1, -(sp)
+	lsl.w	#2, d1
 	lea	rt_entry_tables, a1
 	movea.l	(a1,d1.w), a1		| the bank's table: count, then (addr.w, code.l)
 	move.w	(a1)+, d1		| count
@@ -318,8 +350,10 @@ rt_find_code:
 	move.w	d2, d3
 	add.w	d1, d3
 	lsr.w	#1, d3
-	move.w	d3, d0
-	mulu.w	#6, d0
+	move.w	d3, d0			| (6 bytes an entry)
+	add.w	d0, d0
+	add.w	d3, d0
+	add.w	d0, d0
 	cmp.w	(a1,d0.w), d4
 	jbeq	5f
 	jbcs	4f			| d4 < entry
@@ -329,9 +363,15 @@ rt_find_code:
 4:	move.w	d3, d1
 	jbra	3b
 5:	movea.l	2(a1,d0.w), a0
+	move.w	(sp)+, d1
+	movea.l	(sp)+, a1
+	move.w	d4, (a1)+
+	move.w	d1, (a1)+
+	move.l	a0, (a1)
 	movem.l	(sp)+, d0-d3/a1
 	rts
-6:	movem.l	(sp)+, d0-d3/a1
+6:	addq.l	#6, sp
+	movem.l	(sp)+, d0-d3/a1
 	bra	rt_crash
 
 | ---------------------------------------------------------------- flags and stack
@@ -404,8 +444,12 @@ rt_read_2007:
 | Register writes take the value in d3.
 	.globl	rt_write_2000, rt_write_2001, rt_write_2003, rt_write_2005, rt_write_2006, rt_write_2007
 rt_write_2000:
-	bsr	ppu_sync		| (the step may change)
-	move.b	d3, ppu_ctrl+1
+	move.b	ppu_ctrl+1, d4
+	eor.b	d3, d4
+	btst	#2, d4
+	jbeq	1f
+	bsr	ppu_sync		| (the step changes)
+1:	move.b	d3, ppu_ctrl+1
 	rts
 rt_write_2001:
 	move.b	d3, ppu_mask+1
@@ -615,28 +659,49 @@ rt_write_mmc3_8001:
 	lea	mmc3_regs, a0
 	cmp.b	(a0,d4.w), d3
 	jbeq	2f			| no change
-	move.b	d3, (a0,d4.w)
 	subq.w	#6, d4
-	jbcs	2f			| CHR banks: kept for drawing
-	move.l	a1, -(sp)		| PRG: R6 at $C000, R7 at $A000 (mode 1)
-	andi.w	#63, d3
-	add.w	d3, d3
-	add.w	d3, d3
-	lea	rt_bank_base, a1
-	movea.l	(a1,d3.w), a1
-	lea	rt_pagetable+0x300, a0	| page $C0 (R6)
+	jbcs	3f			| CHR banks: kept for drawing
+	st	rt_pages_dirty		| PRG: R6 at $C000, R7 at $A000 (mode 1); the
+	move.b	d3, 6(a0,d4.w)		| page entries are put right when next needed
+	andi.w	#63, d3			| (rt_fix_pages: dirty set before and after, so
+	add.w	d3, d3			| that an interrupt in between cannot leave it
+	add.w	d3, d3			| clear with the entries wrong)
+	lea	rt_bank_base, a0
 	tst.w	d4
 	jbeq	1f
-	lea	rt_pagetable+0x280, a0	| page $A0 (R7)
-	move.l	a1, rt_win_A000
-	jbsr	rt_fill_pages
-	movea.l	(sp)+, a1
+	move.l	(a0,d3.w), rt_win_A000
+	st	rt_pages_dirty
 	movea.l	(sp)+, a0
 	rts
-1:	move.l	a1, rt_win_C000
-	jbsr	rt_fill_pages
-	movea.l	(sp)+, a1
+1:	move.l	(a0,d3.w), rt_win_C000
+	st	rt_pages_dirty
 2:	movea.l	(sp)+, a0
+	rts
+3:	addq.w	#6, d4
+	move.b	d3, (a0,d4.w)
+	movea.l	(sp)+, a0
+	rts
+
+| Translated code calls this before using the page table while
+| rt_pages_dirty is set: both switchable windows' 32 entries are made those
+| of the banks they hold now. (Interrupts wait meanwhile, as they could do
+| the same.) All registers are kept.
+| (Both are always filled: keeping only the banks they were filled for, to
+| fill just those that changed, went wrong in World 1; not yet known why.)
+	.globl	rt_fix_pages
+rt_fix_pages:
+	move.w	sr, -(sp)
+	ori.w	#0x0700, sr
+	movem.l	a0-a1, -(sp)
+	clr.w	rt_pages_dirty
+	movea.l	rt_win_A000, a1
+	lea	rt_pagetable+0x280, a0
+	jbsr	rt_fill_pages
+	movea.l	rt_win_C000, a1
+	lea	rt_pagetable+0x300, a0
+	jbsr	rt_fill_pages
+	movem.l	(sp)+, a0-a1
+	move.w	(sp)+, sr
 	rts
 
 | Where each of the 64 PRG banks is.
@@ -665,10 +730,15 @@ rt_write_mmc3_C001:
 	rts
 rt_write_mmc3_E000:
 	clr.w	mmc3_irq_on
+	.ifndef	PROFILE
 	move.w	#0x8004, VDP_CTRL	| line interrupts off
+	.endif
 	rts
 rt_write_mmc3_E001:
 	move.w	#1, mmc3_irq_on
+	.ifdef	PROFILE
+	rts
+	.endif
 	move.w	d4, -(sp)
 	move.w	mmc3_irq_latch, d4
 	ori.w	#0x8A00, d4
@@ -679,6 +749,20 @@ rt_write_mmc3_E001:
 
 	.globl	rt_hint
 rt_hint:
+	.ifdef	PROFILE			| profile builds: where the line found the 68000;
+	movem.l	d0/a0, -(sp)		| and the MMC3's counter, by line
+	move.w	0xFF2FFE, d0
+	lea	0xFF3000, a0
+	move.l	14(sp), (a0,d0.w)	| (after the 8 saved bytes, the JSR's 4 and SR's 2)
+	addq.w	#4, d0
+	andi.w	#0x7FF, d0
+	move.w	d0, 0xFF2FFE
+	movem.l	(sp)+, d0/a0
+	subq.w	#1, prof_lines
+	jbne	1f
+	move.w	mmc3_irq_latch, prof_lines
+	addq.w	#1, prof_lines
+	.endif
 	addq.w	#1, rt_hint_count
 	tst.w	mmc3_irq_on
 	jbeq	1f
@@ -700,6 +784,9 @@ rt_hint:
 	move.b	#1, rt_irq_disabled	| (the 6502 sets I as it takes the IRQ)
 	jbsr	rt_clean_regs
 	addq.w	#1, rt_irq_count
+	.ifdef	PROFILE
+	move.w	#0x2300, sr		| (line interrupts still sample)
+	.endif
 	.ifdef	LOCKSTEP
 	move.l	#0x49525131, -(sp)
 	move.l	a4, -(sp)

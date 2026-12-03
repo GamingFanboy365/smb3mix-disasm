@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """mdbuild.py - build the Genesis ROM of the port from the user's ROM.
 
-    mdbuild.py [baserom.nes] [OUT] [--lockstep]   (defaults: baserom.nes, build/smb3mix-md.bin)
+    mdbuild.py [baserom.nes] [OUT] [--lockstep | --profile]   (defaults: baserom.nes, build/smb3mix-md.bin)
 
 --lockstep makes a test build for tools/lockstep.py: it copies NES RAM to
 $FF1000 as each NMI begins, and holds each NMI back until the main loop
-waits for it (so it never lags).
+waits for it (so it never lags). --profile makes one that also notes,
+on every line, where the 68000 is (at $FF3000, 512 longs, the next one at
+$FF2FFE), with the MMC3's scanline counter kept by those interrupts.
 
 1. tools/asm6502.py exports the disassembly (src/) as build/prg.json;
 2. tools/recomp.py translates its 6502 code into build/md-gen/code.s;
@@ -37,9 +39,11 @@ def run(args, **kw):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
-    lockstep = '--lockstep' in sys.argv
+    profile = '--profile' in sys.argv
+    lockstep = '--lockstep' in sys.argv or profile
     rom_path = args[0] if args else os.path.join(ROOT, 'baserom.nes')
     out = args[1] if len(args) > 1 else os.path.join(ROOT, 'build',
+                                                     'smb3mix-md-profile.bin' if profile else
                                                      'smb3mix-md-lockstep.bin' if lockstep else 'smb3mix-md.bin')
     if os.path.exists(out):                   # never leave an old ROM to be mistaken for this one
         os.remove(out)
@@ -70,7 +74,8 @@ def main():
             [os.path.join(gen, 'code.s'), os.path.join(gen, 'prg.s')]:
         obj = os.path.join(obj_dir, os.path.basename(src)[:-2] + '.o')
         run(['m68k-linux-gnu-as', '-m68000', '--register-prefix-optional'] +
-            (['--defsym', 'LOCKSTEP=1'] if lockstep else []) + ['-o', obj, src])
+            (['--defsym', 'LOCKSTEP=1'] if lockstep else []) +
+            (['--defsym', 'PROFILE=1'] if profile else []) + ['-o', obj, src])
         objs.append(obj)
     elf = os.path.join(obj_dir, 'smb3mix-md.elf')
     run(['m68k-linux-gnu-ld', '-T', os.path.join(ROOT, 'genesis', 'md.ld'), '-Map',

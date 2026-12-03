@@ -89,7 +89,7 @@ WAIT_LOOPS = {(62, 0x954F), (24, 0xA54D)}
 
 # Runtime routines that leave a1, NES RAM and the page table alone
 KEEP_POINTER = {'rt_ppu_refill', 'rt_write_2000', 'rt_write_2001', 'rt_write_2003', 'rt_write_2005',
-                'rt_write_2006', 'rt_read_2002', 'rt_write_mmc3_8000', 'rt_ppu_fill'}
+                'rt_write_2006', 'rt_read_2002', 'rt_write_mmc3_8000', 'rt_ppu_fill', 'rt_fix_pages'}
 
 
 class Out(list):
@@ -453,6 +453,14 @@ class Recomp:
         self.emit('add.w d3,d3')
         self.emit('add.w d3,d3')
         self.emit('movea.l (a3,d3.w),a1')
+        # (the page table may be behind a bank switch: then put right, and
+        # read again; checked after reading, so an interrupt between the
+        # two cannot leave the entry wrong)
+        self.emit('tst.w (rt_pages_dirty).w')
+        self.emit('jbeq 1f')
+        self.emit('jsr rt_fix_pages')
+        self.emit('movea.l (a3,d3.w),a1')
+        self.out.append('1:')
         self.emit('moveq #0,d3')
         self.emit(f'move.b {ram_abs(zp)},d3')
         self.emit('adda.w d3,a1')
