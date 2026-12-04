@@ -28,7 +28,9 @@ rt_win_8000:	.space 4		| 68000 address of the bank mapped at $8000
 rt_win_A000:	.space 4		| ... $A000
 rt_win_C000:	.space 4		| ... $C000
 rt_win_E000:	.space 4		| ... $E000
-rt_pagetable:	.space 1024		| 256 longs: the 68000 address of each 6502 page
+rt_pagetable:	.space 8*1024		| page tables, 256 longs each: the 68000 address of each
+					| 6502 page, for eight pairs of banks at $A000 and $C000
+					| (a3 is at the one for the pair mapped: rt_fix_pages)
 rt_irq_disabled: .space 2
 rt_in_nmi:	.space 2
 	.globl	mmc3_regs, mmc3_select, mmc3_irq_latch, ppu_mask, oam_addr, ppu_status, ppu_toggle
@@ -75,7 +77,8 @@ rt_nmi_held:	.space 2		| test builds: an NMI waits for the main loop
 prof_lines:	.space 2		| profile builds: lines until the MMC3's IRQ
 	.globl	rt_pages_dirty
 rt_pages_dirty:	.space 2		| set: a bank switch since the page table was last put right
-rt_pages_bank:	.space 2		| the banks the page table has at $A000 and $C000
+rt_table_keys:	.space 16		| each page table's banks: R6 ($C000), R7 ($A000)
+rt_table_next:	.space 2		| the table last made, times 2: the next one after it is reused
 rt_code_cache:	.space 2048		| rt_find_code's last finds: 256 of (6502 address.w, bank.w, code.l)
 	.globl	rt_idle_spins
 rt_idle_spins:	.space 4		| turns of the main loop's wait for the frame (50 cycles each)
@@ -102,12 +105,11 @@ rt_start:
 	move.l	#prg63, rt_win_E000
 	move.b	#1, mmc3_regs+6		| (as the windows say)
 	move.b	#0, mmc3_regs+7
-	move.w	#0x0001, rt_pages_bank	| (and the page table, once built)
 	clr.w	rt_pages_dirty
 	bsr	rt_build_pagetable
 	jbsr	ppu_set_mirroring
-	.ifdef	PROFILE			| profile builds: a line interrupt on every line
-	move.w	#0x8A00, VDP_CTRL
+	.ifdef	PROFILE			| profile builds: a line interrupt every 4 lines (every
+	move.w	#0x8A03, VDP_CTRL	| line slows the game enough to move its IRQs)
 	move.w	#0x8014, VDP_CTRL
 	.endif
 	move.w	#0x2300, sr		| interrupts on: line (4) and vertical (6)
@@ -142,6 +144,19 @@ rt_build_pagetable:
 	moveq	#3, d3			| $80-$FF: the four bank windows
 4:	bsr.s	rt_window_pages
 	dbra	d3, 4b
+	movem.l	d0/a0-a1, -(sp)		| the other seven tables: as the first, for no banks yet
+	lea	rt_pagetable, a0
+	lea	rt_pagetable+1024, a1
+	move.w	#7*256-1, d0
+5:	move.l	(a0)+, (a1)+
+	dbra	d0, 5b
+	lea	rt_table_keys, a0
+	move.w	#0x0100, (a0)+		| (the first: R6 = 1, R7 = 0, as rt_start maps)
+	moveq	#6, d0
+6:	move.w	#0xFFFF, (a0)+
+	dbra	d0, 6b
+	clr.w	rt_table_next
+	movem.l	(sp)+, d0/a0-a1
 	rts
 
 | d3 = window (0-3): its 32 page entries from rt_win_xxxx.
@@ -253,7 +268,8 @@ rt_nmi:
 	.else
 	jsr	NES_NMI
 	.endif
-	move.w	(sp)+, rt_irq_disabled
+	st	rt_pages_dirty		| (the handler's bank switches may have reused the table
+	move.w	(sp)+, rt_irq_disabled	| the interrupted code's a3 is at)
 	clr.w	rt_in_nmi
 1:	rts
 
@@ -743,76 +759,109 @@ rt_map_r6:
 	movea.l	(sp)+, a0
 	rts
 
-| Translated code calls this before using the page table while
-| rt_pages_dirty is set: each switchable window's 32 entries are made those
-| of the bank its register (R7, R6) names now, unless they already are.
-| Both what is filled and the bank it is noted as come from the register:
-| a switch sets the register and rt_win_xxxx one after the other, and an
-| interrupt between the two must not fill one bank under the other's name.
-| (Interrupts wait meanwhile, as they could do the same.) All registers
-| are kept.
+| Translated code calls this to read the page table while rt_pages_dirty is
+| set, with d3 = 4 * the page: a3 is put at the table for the banks that R6
+| and R7 name now (one of eight kept: the game goes round a few pairs of
+| banks, and a table already made costs only the search), and a1 = the
+| page's address from it. A pair with no table takes the place of the
+| oldest, whose windows are filled again where the bank differs. The banks
+| come from the registers, not rt_win_xxxx: a switch sets the two one after
+| the other, and an interrupt between them must not fill one bank under
+| the other's name. (Interrupts wait meanwhile, as they could do the same;
+| and a1 is read before they are let in again, as a handler's own switches
+| could reuse the table.) All registers but a1 and a3 are kept.
 	.globl	rt_fix_pages
 rt_fix_pages:
 	move.w	sr, -(sp)
 	ori.w	#0x0700, sr
-	movem.l	d3/a0-a1, -(sp)
-	clr.w	rt_pages_dirty
-	moveq	#0, d3
-	move.b	mmc3_regs+7, d3		| $A000: R7
-	andi.b	#63, d3
-	cmp.b	rt_pages_bank, d3
-	.ifdef	LOCKSTEP
-	jbne	4f
-	lea	rt_pagetable+0x280, a0
-	jbsr	5f
-	jbra	1f
-4:
-	.else
+	move.l	d4, -(sp)
+	clr.w	(rt_pages_dirty).w
+	move.w	(mmc3_regs+6).w, d4
+	andi.w	#0x3F3F, d4
+	lea	(rt_table_keys).w, a1
+	.set	n, 0
+	.rept	8
+	cmp.w	(a1)+, d4
+	jbeq	rt_fix_hit+8*n
+	.set	n, n+1
+	.endr
+	movem.l	d3/a0-a1, -(sp)		| none: the next table round is made this pair's
+	move.w	rt_table_next, d3
+	addq.w	#2, d3
+	andi.w	#14, d3
+	move.w	d3, rt_table_next
+	lea	rt_table_keys, a0
+	move.w	(a0,d3.w), -(sp)	| (the pair it had)
+	move.w	d4, (a0,d3.w)
+	lsl.w	#8, d3
+	add.w	d3, d3			| (1024 bytes a table)
+	lea	rt_pagetable, a3
+	adda.w	d3, a3
+	move.w	(sp)+, d3
+	eor.w	d4, d3			| a byte not zero: that window's bank differs
+	move.w	d3, -(sp)
+	tst.b	d3
 	jbeq	1f
-	.endif
-	move.b	d3, rt_pages_bank
-	lea	rt_pagetable+0x280, a0
+	moveq	#0, d3			| $A000: R7
+	move.b	d4, d3
+	lea	0x280(a3), a0
 	jbsr	2f
-1:	move.b	mmc3_regs+6, d3		| $C000: R6
-	andi.b	#63, d3
-	cmp.b	rt_pages_bank+1, d3
-	.ifdef	LOCKSTEP
-	jbne	4f
-	lea	rt_pagetable+0x300, a0
-	jbsr	5f
-	jbra	3f
-4:
-	.else
+1:	move.w	(sp)+, d3
+	andi.w	#0xFF00, d3
 	jbeq	3f
-	.endif
-	move.b	d3, rt_pages_bank+1
-	lea	rt_pagetable+0x300, a0
+	move.w	d4, d3			| $C000: R6
+	lsr.w	#8, d3
+	lea	0x300(a3), a0
 	jbsr	2f
 3:	movem.l	(sp)+, d3/a0-a1
-	move.w	(sp)+, sr
-	rts
+	jbra	rt_fix_done
 2:	add.w	d3, d3			| bank d3's 32 entries at a0
 	add.w	d3, d3
 	lea	rt_bank_base, a1
 	movea.l	(a1,d3.w), a1
 	jbra	rt_fill_pages
-	.ifdef	LOCKSTEP			| test builds: entries at a0 noted as bank d3's must be
-5:	move.w	d3, -(sp)		| (first and last)
+	.balign	8
+rt_fix_hit:
+	.set	n, 0
+	.rept	8
+	lea	(rt_pagetable+1024*n).w, a3	| (8 bytes each: rt_fix_hit+8*n)
+	jbra	rt_fix_done
+	.balign	8
+	.set	n, n+1
+	.endr
+rt_fix_done:
+	.ifdef	LOCKSTEP			| test builds: the table's windows must be the banks'
+	move.l	d3, -(sp)
+	moveq	#0, d3
+	move.b	d4, d3
 	add.w	d3, d3
 	add.w	d3, d3
 	lea	rt_bank_base, a1
 	movea.l	(a1,d3.w), a1
-	cmpa.l	(a0), a1
+	cmpa.l	0x280(a3), a1
 	jbne	6f
 	lea	31*256(a1), a1
-	cmpa.l	31*4(a0), a1
+	cmpa.l	0x2FC(a3), a1
 	jbne	6f
-	move.w	(sp)+, d3
-	rts
-	move.w	(sp)+, d3
-	move.w	#7, rt_stack_check
+	move.w	d4, d3
+	lsr.w	#8, d3
+	add.w	d3, d3
+	add.w	d3, d3
+	lea	rt_bank_base, a1
+	movea.l	(a1,d3.w), a1
+	cmpa.l	0x300(a3), a1
+	jbne	6f
+	lea	31*256(a1), a1
+	cmpa.l	0x37C(a3), a1
+	jbeq	7f
+6:	move.w	#7, rt_stack_check
 	bra	rt_crash
+7:	move.l	(sp)+, d3
 	.endif
+	move.l	(sp)+, d4
+	movea.l	(a3,d3.w), a1
+	move.w	(sp)+, sr
+	rts
 
 | Where each of the 64 PRG banks is.
 rt_bank_base:
@@ -868,11 +917,16 @@ rt_hint:
 	addq.w	#4, d0
 	andi.w	#0x7FF, d0
 	move.w	d0, 0xFF2FFE
+	subq.w	#4, prof_lines
+	jbgt	8f
+	move.w	mmc3_irq_latch, d0	| (the lines over carried into the next count)
+	addq.w	#1, d0
+	add.w	d0, prof_lines
 	movem.l	(sp)+, d0/a0
-	subq.w	#1, prof_lines
-	jbne	1f
-	move.w	mmc3_irq_latch, prof_lines
-	addq.w	#1, prof_lines
+	jbra	9f
+8:	movem.l	(sp)+, d0/a0
+	rts
+9:
 	.endif
 	addq.w	#1, rt_hint_count
 	tst.w	mmc3_irq_on
@@ -915,6 +969,7 @@ rt_hint:
 	.else
 	jsr	NES_IRQ
 	.endif
+	st	rt_pages_dirty		| (as after the NMI)
 	move.w	(sp)+, rt_irq_disabled
 	movem.l	(sp)+, d0-d7/a0-a1/a3-a4/a6
 1:	rts
