@@ -77,6 +77,12 @@ NATIVE = {
 }
 
 
+# 6502 registers each instruction writes (for static_select)
+WRITES_REG = {'LDA': 'A', 'LDX': 'X', 'LDY': 'Y', 'TAX': 'X', 'TAY': 'Y', 'TXA': 'A', 'TYA': 'A',
+              'TSX': 'X', 'PLA': 'A', 'INX': 'X', 'INY': 'Y', 'DEX': 'X', 'DEY': 'Y',
+              'ADC': 'A', 'SBC': 'A', 'AND': 'A', 'ORA': 'A', 'EOR': 'A',
+              'ASL': 'A', 'LSR': 'A', 'ROL': 'A', 'ROR': 'A'}
+
 # Hardware registers whose write only keeps the value somewhere (or
 # nothing): translated inline
 HW_STORE = {'2001': 'ppu_mask+1', '2003': 'oam_addr+1', 'mmc3_8000': 'mmc3_select+1',
@@ -447,6 +453,33 @@ class Recomp:
         if self.p1 != zp:
             self.load_pointer(zp)
 
+    def static_select(self):
+        """The MMC3 register (0-7) a $8001 write at self.pc goes to, if
+        this block selected it with a constant: the last $8000 write before
+        it in the block stored a register last loaded with an immediate (and
+        nothing called out in between)."""
+        insns = self.cur_insns
+        pcs = []
+        x = self.block_of[self.cur_pc]
+        while x < self.cur_pc and x in insns:
+            pcs.append(x)
+            x += insns[x]['size']
+        sel_reg = None
+        for x in reversed(pcs):
+            i = insns[x]
+            if i['mnem'] in ('JSR', 'BRK', 'RTI', 'RTS', 'JMP'):
+                return None
+            if sel_reg is None:
+                if i['mnem'] in ('STA', 'STX', 'STY') and i['mode'] == 'abs' and \
+                        (i['value'] & 0xE001) == 0x8000:
+                    sel_reg = i['mnem'][2]
+                continue
+            if sel_reg in WRITES_REG.get(i['mnem'], ''):
+                if i['mnem'] == 'LD' + sel_reg and i['mode'] == 'imm':
+                    return i['value'] & 7
+                return None
+        return None
+
     def load_pointer(self, zp):
         self.emit('moveq #0,d3')
         self.emit(f'move.b {ram_abs(zp + 1)},d3')
@@ -525,6 +558,22 @@ class Recomp:
                 self.emit('adda.l a2,a5')
                 return
             reg = f'{v:04X}' if v < 0x8000 else f'mmc3_{(v & 0xE000) | (v & 1):04X}'
+            if reg == 'mmc3_8001' and m == 'abs':
+                sel = self.static_select()
+                if sel is not None and sel < 6:
+                    # a CHR bank, with the select known: only kept (for drawing)
+                    self.emit(f'move.b {src},(mmc3_regs+{sel}).w')
+                    return
+                if sel is not None:
+                    # a PRG bank, with the select known: unless it is the
+                    # one there, R6 ($C000) or R7 ($A000) switched
+                    self.emit(f'cmp.b (mmc3_regs+{sel}).w,{src}')
+                    self.emit('jbeq 1f')
+                    if src != 'd3':
+                        self.emit(f'move.b {src},d3')
+                    self.emit(f'jsr rt_map_r{sel}')
+                    self.out.append('1:')
+                    return
             if reg in HW_STORE:
                 # (registers that only keep the value, inline; None: ignored)
                 if HW_STORE[reg]:
@@ -771,6 +820,7 @@ class Recomp:
             if pc in skip:
                 continue
             self.where = f'bank {bank} ${pc:04X}'
+            self.cur_pc, self.cur_insns, self.block_of = pc, insns, block_of
             if pc in starts or self.flags is None:
                 self.flags = {f: ('home',) for f in 'NZCV'}
                 if (bank, pc) in self.label_at:

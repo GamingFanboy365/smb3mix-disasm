@@ -31,10 +31,11 @@ rt_win_E000:	.space 4		| ... $E000
 rt_pagetable:	.space 1024		| 256 longs: the 68000 address of each 6502 page
 rt_irq_disabled: .space 2
 rt_in_nmi:	.space 2
-	.globl	mmc3_select, mmc3_irq_latch, ppu_mask, oam_addr, ppu_status, ppu_toggle
+	.globl	mmc3_regs, mmc3_select, mmc3_irq_latch, ppu_mask, oam_addr, ppu_status, ppu_toggle
 mmc3_select:	.space 2
 mmc3_regs:	.space 8		| R0-R7
 mmc3_mirror:	.space 2		| $A000: 0 vertical, 1 horizontal
+ppu_nt_base:	.space 16		| where nametables $2000/$2400/$2800/$2C00 are, by the mirroring
 mmc3_irq_latch:	.space 2
 mmc3_irq_on:	.space 2
 ppu_ctrl:	.space 2
@@ -104,6 +105,7 @@ rt_start:
 	move.w	#0x0001, rt_pages_bank	| (and the page table, once built)
 	clr.w	rt_pages_dirty
 	bsr	rt_build_pagetable
+	jbsr	ppu_set_mirroring
 	.ifdef	PROFILE			| profile builds: a line interrupt on every line
 	move.w	#0x8A00, VDP_CTRL
 	move.w	#0x8014, VDP_CTRL
@@ -475,7 +477,8 @@ rt_write_2006:
 	move.b	d3, ppu_tmp		| high byte
 	move.w	#1, ppu_toggle
 	rts
-1:	bsr	ppu_sync
+1:	move.l	a5, ppu_wbase		| (the cache emptied: v is replaced, so what it
+	clr.w	ppu_wleft		| added does not matter)
 	move.b	d3, ppu_tmp+1
 	move.w	ppu_tmp, ppu_addr
 	andi.w	#0x3FFF, ppu_addr
@@ -500,12 +503,12 @@ rt_ppu_refill:
 	.ifdef	LOCKSTEP
 	addq.w	#1, 0xFF1FF0
 	.endif
-	jbsr	ppu_sync
 	movem.l	d4-d5/a0, -(sp)
-	move.w	ppu_addr, d4
-	jbsr	ppu_vram_ptr		| a0: where v is
-	movea.l	a0, a5
-	move.l	a0, ppu_wbase
+	move.l	a5, d4			| v brought up to date (ppu_sync)
+	sub.l	ppu_wbase, d4
+	add.w	ppu_addr, d4
+	andi.w	#0x3FFF, d4
+	move.w	d4, ppu_addr
 	suba.l	a2, a2
 	addq.w	#1, a2			| step 1 ...
 	btst	#2, ppu_ctrl+1
@@ -516,6 +519,10 @@ rt_ppu_refill:
 	cmpi.w	#0x3F00, d4
 	jbcc	8f
 	move.w	d4, d5			| a nametable: to the end of its 1 KB (or $3F00)
+	jbsr	ppu_nt_ptr
+	movea.l	a0, a5
+	move.l	a0, ppu_wbase
+	move.w	d5, d4
 	ori.w	#0x03FF, d5
 	addq.w	#1, d5
 	cmpi.w	#0x3F00, d5
@@ -528,7 +535,13 @@ rt_ppu_refill:
 	lsr.w	#5, d5
 3:	subq.w	#1, d5			| (less this write)
 	move.w	d5, ppu_wleft
-8:	movem.l	(sp)+, d4-d5/a0
+	movem.l	(sp)+, d4-d5/a0
+	rts
+8:	jbsr	ppu_vram_ptr		| CHR or the palette: one write at a time
+	movea.l	a0, a5
+	move.l	a0, ppu_wbase
+	clr.w	ppu_wleft
+	movem.l	(sp)+, d4-d5/a0
 	rts
 
 | d3.w (1-256) writes of d0 to $2007, for a translated fill loop: as many
@@ -596,38 +609,54 @@ ppu_increment:
 | a0 = where the PPU address v lives here: nametables (mirrored), the
 | palette, or a scratch byte for CHR (CHR-ROM is not written).
 ppu_vram_ptr:
-	movem.l	d4-d5, -(sp)
+	move.w	d4, -(sp)
 	move.w	ppu_addr, d4
 	cmpi.w	#0x2000, d4
 	jbcs	3f
 	cmpi.w	#0x3F00, d4
 	jbcc	4f
-	andi.w	#0x0FFF, d4		| $2000-$2FFF (and $3000-$3EFF)
-	tst.w	mmc3_mirror
-	jbne	1f
-	andi.w	#0x07FF, d4		| vertical: $2000=$2800, $2400=$2C00
-	jbra	2f
-1:	move.w	d4, d5			| horizontal: $2000=$2400, $2800=$2C00
-	andi.w	#0x03FF, d4
-	andi.w	#0x0800, d5
-	lsr.w	#1, d5
-	or.w	d5, d4
-2:	lea	nes_vram, a0
-	adda.w	d4, a0
-	movem.l	(sp)+, d4-d5
+	jbsr	ppu_nt_ptr
+	move.w	(sp)+, d4
 	rts
 3:	lea	rt_open_bus, a0		| CHR
-	movem.l	(sp)+, d4-d5
+	move.w	(sp)+, d4
 	rts
 4:	andi.w	#0x1F, d4		| palette: $3F10/14/18/1C are $3F00/04/08/0C
-	move.w	d4, d5
-	andi.w	#0x13, d5
-	cmpi.w	#0x10, d5
+	move.w	d4, -(sp)
+	andi.w	#0x13, d4
+	cmpi.w	#0x10, d4
+	movem.w	(sp)+, d4		| (flags kept)
 	jbne	5f
 	andi.w	#0x0F, d4
 5:	lea	nes_pal, a0
 	adda.w	d4, a0
-	movem.l	(sp)+, d4-d5
+	move.w	(sp)+, d4
+	rts
+
+| a0 = where nametable address d4 ($2000-$3EFF) is: through ppu_nt_base,
+| the four nametables' places by the mirroring. d4 is changed.
+ppu_nt_ptr:
+	move.w	d4, -(sp)
+	andi.w	#0x0C00, d4		| nametable 0-3, times 4
+	lsr.w	#8, d4
+	lea	ppu_nt_base, a0
+	movea.l	(a0,d4.w), a0
+	move.w	(sp)+, d4
+	andi.w	#0x03FF, d4
+	adda.w	d4, a0
+	rts
+
+| ppu_nt_base for the mirroring in mmc3_mirror.
+ppu_set_mirroring:
+	move.l	#nes_vram, ppu_nt_base
+	move.l	#nes_vram+0x400, ppu_nt_base+12
+	tst.w	mmc3_mirror
+	jbne	1f
+	move.l	#nes_vram+0x400, ppu_nt_base+4	| vertical: $2000=$2800, $2400=$2C00
+	move.l	#nes_vram, ppu_nt_base+8
+	rts
+1:	move.l	#nes_vram, ppu_nt_base+4	| horizontal: $2000=$2400, $2800=$2C00
+	move.l	#nes_vram+0x400, ppu_nt_base+8
 	rts
 
 | ---------------------------------------------------------------- OAM DMA
@@ -682,6 +711,35 @@ rt_write_mmc3_8001:
 	rts
 3:	addq.w	#6, d4
 	move.b	d3, (a0,d4.w)
+	movea.l	(sp)+, a0
+	rts
+
+| d3 = bank: a $8001 write with R7 ($A000) or R6 ($C000) selected, for
+| translated code that knows the select and has seen the bank change. As
+| rt_write_mmc3_8001: dirty set before and after. d3 is changed.
+	.globl	rt_map_r6, rt_map_r7
+rt_map_r7:
+	st	rt_pages_dirty
+	move.b	d3, mmc3_regs+7
+	move.l	a0, -(sp)
+	andi.w	#63, d3
+	add.w	d3, d3
+	add.w	d3, d3
+	lea	rt_bank_base, a0
+	move.l	(a0,d3.w), rt_win_A000
+	st	rt_pages_dirty
+	movea.l	(sp)+, a0
+	rts
+rt_map_r6:
+	st	rt_pages_dirty
+	move.b	d3, mmc3_regs+6
+	move.l	a0, -(sp)
+	andi.w	#63, d3
+	add.w	d3, d3
+	add.w	d3, d3
+	lea	rt_bank_base, a0
+	move.l	(a0,d3.w), rt_win_C000
+	st	rt_pages_dirty
 	movea.l	(sp)+, a0
 	rts
 
@@ -769,6 +827,7 @@ rt_write_mmc3_A000:
 	moveq	#1, d4
 	and.b	d3, d4
 	move.w	d4, mmc3_mirror
+	jbsr	ppu_set_mirroring
 	rts
 rt_write_mmc3_A001:
 	rts
