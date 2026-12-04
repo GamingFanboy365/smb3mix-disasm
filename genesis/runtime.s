@@ -74,6 +74,7 @@ rt_nmi_held:	.space 2		| test builds: an NMI waits for the main loop
 prof_lines:	.space 2		| profile builds: lines until the MMC3's IRQ
 	.globl	rt_pages_dirty
 rt_pages_dirty:	.space 2		| set: a bank switch since the page table was last put right
+rt_pages_bank:	.space 2		| the banks the page table has at $A000 and $C000
 rt_code_cache:	.space 2048		| rt_find_code's last finds: 256 of (6502 address.w, bank.w, code.l)
 	.globl	rt_idle_spins
 rt_idle_spins:	.space 4		| turns of the main loop's wait for the frame (50 cycles each)
@@ -100,7 +101,8 @@ rt_start:
 	move.l	#prg63, rt_win_E000
 	move.b	#1, mmc3_regs+6		| (as the windows say)
 	move.b	#0, mmc3_regs+7
-	clr.w	rt_pages_dirty		| (and the page table, once built)
+	move.w	#0x0001, rt_pages_bank	| (and the page table, once built)
+	clr.w	rt_pages_dirty
 	bsr	rt_build_pagetable
 	.ifdef	PROFILE			| profile builds: a line interrupt on every line
 	move.w	#0x8A00, VDP_CTRL
@@ -211,7 +213,8 @@ rt_nmi:
 	addq.w	#1, rt_lag_frames
 	rts
 8:	clr.w	rt_nmi_held
-	.endif
+	bsr	rt_read_pad		| (the pad as the NMI runs: tools/lockstep.py gives
+	.endif				| each game frame its buttons)
 	move.w	#1, rt_in_nmi
 	jbsr	rt_clean_regs
 	move.w	rt_irq_disabled, -(sp)	| restored after: RTI gives the interrupted code its I flag back
@@ -683,26 +686,75 @@ rt_write_mmc3_8001:
 	rts
 
 | Translated code calls this before using the page table while
-| rt_pages_dirty is set: both switchable windows' 32 entries are made those
-| of the banks they hold now. (Interrupts wait meanwhile, as they could do
-| the same.) All registers are kept.
-| (Both are always filled: keeping only the banks they were filled for, to
-| fill just those that changed, went wrong in World 1; not yet known why.)
+| rt_pages_dirty is set: each switchable window's 32 entries are made those
+| of the bank its register (R7, R6) names now, unless they already are.
+| Both what is filled and the bank it is noted as come from the register:
+| a switch sets the register and rt_win_xxxx one after the other, and an
+| interrupt between the two must not fill one bank under the other's name.
+| (Interrupts wait meanwhile, as they could do the same.) All registers
+| are kept.
 	.globl	rt_fix_pages
 rt_fix_pages:
 	move.w	sr, -(sp)
 	ori.w	#0x0700, sr
-	movem.l	a0-a1, -(sp)
+	movem.l	d3/a0-a1, -(sp)
 	clr.w	rt_pages_dirty
-	movea.l	rt_win_A000, a1
+	moveq	#0, d3
+	move.b	mmc3_regs+7, d3		| $A000: R7
+	andi.b	#63, d3
+	cmp.b	rt_pages_bank, d3
+	.ifdef	LOCKSTEP
+	jbne	4f
 	lea	rt_pagetable+0x280, a0
-	jbsr	rt_fill_pages
-	movea.l	rt_win_C000, a1
+	jbsr	5f
+	jbra	1f
+4:
+	.else
+	jbeq	1f
+	.endif
+	move.b	d3, rt_pages_bank
+	lea	rt_pagetable+0x280, a0
+	jbsr	2f
+1:	move.b	mmc3_regs+6, d3		| $C000: R6
+	andi.b	#63, d3
+	cmp.b	rt_pages_bank+1, d3
+	.ifdef	LOCKSTEP
+	jbne	4f
 	lea	rt_pagetable+0x300, a0
-	jbsr	rt_fill_pages
-	movem.l	(sp)+, a0-a1
+	jbsr	5f
+	jbra	3f
+4:
+	.else
+	jbeq	3f
+	.endif
+	move.b	d3, rt_pages_bank+1
+	lea	rt_pagetable+0x300, a0
+	jbsr	2f
+3:	movem.l	(sp)+, d3/a0-a1
 	move.w	(sp)+, sr
 	rts
+2:	add.w	d3, d3			| bank d3's 32 entries at a0
+	add.w	d3, d3
+	lea	rt_bank_base, a1
+	movea.l	(a1,d3.w), a1
+	jbra	rt_fill_pages
+	.ifdef	LOCKSTEP			| test builds: entries at a0 noted as bank d3's must be
+5:	move.w	d3, -(sp)		| (first and last)
+	add.w	d3, d3
+	add.w	d3, d3
+	lea	rt_bank_base, a1
+	movea.l	(a1,d3.w), a1
+	cmpa.l	(a0), a1
+	jbne	6f
+	lea	31*256(a1), a1
+	cmpa.l	31*4(a0), a1
+	jbne	6f
+	move.w	(sp)+, d3
+	rts
+	move.w	(sp)+, d3
+	move.w	#7, rt_stack_check
+	bra	rt_crash
+	.endif
 
 | Where each of the 64 PRG banks is.
 rt_bank_base:
