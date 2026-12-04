@@ -263,7 +263,32 @@ class Recomp:
             return False
         if re.fullmatch(r'\(.*\)\.[wl]', dest):         # an absolute address
             return dest in (ram_abs(self.p1), ram_abs(self.p1 + 1))
+        r = self.store_range(dest)
+        if r:                                   # indexed from a known base
+            return r[0] <= self.p1 + 1 and self.p1 <= r[1]
         return True                             # through a register: could be anywhere
+
+    def store_range(self, dest):
+        """The NES RAM addresses (first, last) a store to dest can reach when
+        dest is a known base indexed by X or Y (which are bytes), or None."""
+        m = re.fullmatch(r'(-?\d+)\(a6,d[12]\.w\)', dest)
+        if m:
+            lo = 0x80 + int(m.group(1))
+            return lo, lo + 255
+        if re.fullmatch(r'\(a0,d[12]\.w\)', dest) and self.a0:
+            m = re.fullmatch(r'lea \(-0x([0-9A-F]+)\)\.w,a0', self.a0)
+            if m:
+                lo = 0x8000 - int(m.group(1), 16)
+                return lo, lo + 255
+        return None
+
+    @staticmethod
+    def want_touched(w, zp):
+        """Whether what a block wrote before using a pointer (w: its
+        want_info) may have changed the pointer at zp."""
+        if {ram_abs(zp), ram_abs(zp + 1)} & w['written']:
+            return True
+        return any(lo <= zp + 1 and zp <= hi for lo, hi in w.get('ranges', ()))
 
     def track(self, line):
         """What line leaves in the flags and a0."""
@@ -447,7 +472,7 @@ class Recomp:
         page's next one follows it, as the page table has them). a1 keeps
         it until something may change it (see track)."""
         if self.want is not None:
-            if not {ram_abs(zp), ram_abs(zp + 1)} & self.want['written']:
+            if not self.want_touched(self.want, zp):
                 self.want['zp'] = zp
             self.want = None
         if self.p1 != zp:
@@ -517,6 +542,10 @@ class Recomp:
             return
         if re.fullmatch(r'\(.*\)\.[wl]', dest):
             self.want['written'].add(dest)
+            return
+        r = self.store_range(dest)
+        if r:
+            self.want.setdefault('ranges', []).append(r)
             return
         self.want['lost'] = True
         self.want = None
@@ -781,21 +810,26 @@ class Recomp:
         self.succ = succ
         before = {}
         self.wants = {}
-        for attempt in range(8):
+        for attempt in range(12):
             exits, used = self.emit_bank(bank, pcs, insns, starts, live_at, live_out, block_of, depth, before)
-            self.wants = self.block_wants()
-            if all(self.common_exit(pc, exits) == p for pc, p in used.items()):
+            wants, self.wants = self.wants, self.block_wants()
+            if attempt and wants == self.wants and exits == before and \
+                    all(self.common_exit(pc, exits) == p for pc, p in used.items()):
                 return                          # every block began with what its predecessors left
+                                                # (and the pass knew what each block would use and
+                                                # leave, for loading ahead of a loop)
             del self.out[n_out:]
             del self.warnings[n_warn:]
             before = exits
         # (it did not settle: nothing kept from block to block)
+        print(f'bank {bank}: pointers did not settle')
         self.wants = {}
         self.emit_bank(bank, pcs, insns, starts, live_at, live_out, block_of, depth, None)
 
     def block_wants(self):
         """The pointer each block uses before anything may change it, either
-        itself or (using none) in every block it goes on to."""
+        itself or (using none) in a block it goes on to: where those differ,
+        the one a branch back (a loop) leads to."""
         info = self.want_info
         wants = {b: w['zp'] for b, w in info.items() if w.get('zp') is not None}
         changed = True
@@ -804,10 +838,12 @@ class Recomp:
             for b, w in info.items():
                 if b in wants or w.get('lost') or w.get('zp') is not None or not w.get('done'):
                     continue
-                nexts = {wants.get(t) for t in self.succ[b][0]}
+                nexts = {wants.get(t) for t in self.succ[b][0]} - {None}
+                if len(nexts) > 1:
+                    nexts = {wants.get(t) for t in self.succ[b][0] if t <= b} - {None}
                 if len(nexts) == 1:
                     zp = nexts.pop()
-                    if zp is not None and not {ram_abs(zp), ram_abs(zp + 1)} & w['written']:
+                    if not self.want_touched(w, zp):
                         wants[b] = zp
                         changed = True
         return wants
