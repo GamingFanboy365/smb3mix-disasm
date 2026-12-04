@@ -591,9 +591,40 @@ class Recomp:
     def rmw(self, bank, insn, op):
         """INC/DEC/ASL/LSR/ROL/ROR on memory: value through d3 (d4 is the
         carry's scratch register)."""
+        if op in ('INC', 'DEC') and self.step_in_place(bank, insn, op):
+            return
         self.load(bank, insn, 'd3')
         self.shift_or_step(op, 'd3')
         self.store(bank, insn, 'd3')
+
+    def step_in_place(self, bank, insn, op):
+        """INC/DEC of RAM as one 68000 instruction on the byte itself, when
+        nothing reads N and Z after it, or only the branch that follows
+        does (which then goes by the CCR). False: not done."""
+        m, v = insn['mode'], insn['value']
+        ram = v < 0x800 or 0x6000 <= v < 0x8000
+        nxt_pc = self.cur_pc + insn['size']
+        nxt = self.insns[bank].get(nxt_pc)
+        if not ({'N', 'Z'} & self.live_now):
+            by_ccr = False
+        elif nxt and nxt['mnem'] in BRANCH and BRANCH[nxt['mnem']][0] in 'NZ' and \
+                nxt_pc not in self.starts and not ({'N', 'Z'} & self.live_at[nxt_pc]) and \
+                self.flags['V'][0] != 'bit6':
+            by_ccr = True
+        else:
+            return False
+        if m in ('zp', 'abs') and ram:
+            ea = ram_abs(v)
+        elif m == 'zpx':
+            ea = f'{v - 0x80}(a6,d1.w)'
+        elif m == 'abx' and ram:
+            self.emit(f'lea {ram_abs(v)},a0', clobbers=False)
+            ea = '(a0,d1.w)'
+        else:
+            return False
+        self.emit(f'{"addq" if op == "INC" else "subq"}.b #1,{ea}')
+        self.flags['N'] = self.flags['Z'] = ('cmp',) if by_ccr else ('lost',)
+        return True
 
     def shift_or_step(self, op, r):
         nz = 'N' in self.live_now or 'Z' in self.live_now
@@ -1274,6 +1305,60 @@ class Recomp:
                 self.out.append(f'\t.long {lab(bank, a)}')
 
 
+def d3_unread(lines, j):
+    """Whether d3, as set before line j, is not read from there on (it is
+    the translator's scratch register: nothing keeps it past a label or a
+    call into translated code)."""
+    for line in lines[j:j + 16]:
+        if not line.startswith('\t'):
+            return True                          # a label
+        s = line.strip()
+        if s.startswith('|') or s.startswith('.globl'):
+            continue
+        if s.startswith('.') or re.match(r'(jsr|jbsr|bsr)\s+rt_', s):
+            return False                         # (runtime routines take d3)
+        if re.match(r'(jsr|jbsr|bsr|jmp|jbra|bra|rts|rte)\b', s):
+            return True
+        m = re.fullmatch(r'(?:move\.b|moveq) (.+),d3', s)
+        if m and 'd3' not in m.group(1):
+            return True                          # set again
+        if 'd3' in s:
+            return False
+    return False
+
+
+def peephole(lines):
+    """The finished lines, with what a single 6502 instruction's translation
+    cannot see: runs of one-bit shifts as one shift, an operand loaded to d3
+    only to be used once as the operand itself, and small constants loaded
+    with moveq. (Each leaves the flags as the lines it replaces did.)"""
+    out = []
+    i, n = 0, len(lines)
+    while i < n:
+        line = lines[i]
+        m = re.fullmatch(r'\t(ls[lr])\.b #1,(d\d)', line)
+        if m:
+            k = 1
+            while k < 8 and i + k < n and lines[i + k] == line:
+                k += 1
+            out.append(f'\t{m.group(1)}.b #{k},{m.group(2)}')
+            i += k
+            continue
+        m = re.fullmatch(r'\tmove\.b (.+),d3', line)
+        if m and 'd3' not in m.group(1) and i + 1 < n:
+            m2 = re.fullmatch(r'\t(or|and|add|sub|cmp)\.b d3,(d[0-24-7])', lines[i + 1])
+            if m2 and d3_unread(lines, i + 2):
+                out.append(f'\t{m2.group(1)}.b {m.group(1)},{m2.group(2)}')
+                i += 2
+                continue
+        m = re.fullmatch(r'\tmove\.b #0x([0-7][0-9A-F]),(d[0-4])', line)
+        if m:
+            line = f'\tmoveq #0x{m.group(1)},{m.group(2)}'
+        out.append(line)
+        i += 1
+    return out
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     data = json.load(open(args[0]))
@@ -1283,7 +1368,7 @@ def main():
     for bank in sorted(r.insns):
         r.translate_bank(bank)
     r.entry_tables()
-    open(args[1], 'w').write('\n'.join(r.out) + '\n')
+    open(args[1], 'w').write('\n'.join(peephole(r.out)) + '\n')
     n = sum(len(v) for v in r.insns.values())
     print(f'{args[1]}: {n} instructions translated, {len(r.out)} lines, {len(r.warnings)} warnings')
     for w in r.warnings[:40]:
