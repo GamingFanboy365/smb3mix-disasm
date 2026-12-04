@@ -271,6 +271,8 @@ class Recomp:
     def store_range(self, dest):
         """The NES RAM addresses (first, last) a store to dest can reach when
         dest is a known base indexed by X or Y (which are bytes), or None."""
+        if not self.ptr_new:
+            return None
         m = re.fullmatch(r'(-?\d+)\(a6,d[12]\.w\)', dest)
         if m:
             lo = 0x80 + int(m.group(1))
@@ -805,6 +807,11 @@ class Recomp:
                 if t in block_of:
                     preds[block_of[t]].append(b[0])
         self.outside = {pc for pc in pcs if (bank, pc) in self.outside_entries}
+        import os as _os2
+        self.outside |= {int(x, 16) for x in _os2.environ.get('PTR_SKIP', '').split(',') if x}
+        import os as _os
+        _b = _os.environ.get('PTR_BANKS')
+        self.ptr_new = _b is None or str(bank) in _b.split(',')
         self.preds = preds
         n_out, n_warn = len(self.out), len(self.warnings)
         self.succ = succ
@@ -813,7 +820,7 @@ class Recomp:
         for attempt in range(12):
             exits, used = self.emit_bank(bank, pcs, insns, starts, live_at, live_out, block_of, depth, before)
             wants, self.wants = self.wants, self.block_wants()
-            if attempt and wants == self.wants and exits == before and \
+            if (attempt and wants == self.wants and exits == before or not self.ptr_new) and \
                     all(self.common_exit(pc, exits) == p for pc, p in used.items()):
                 return                          # every block began with what its predecessors left
                                                 # (and the pass knew what each block would use and
@@ -838,12 +845,14 @@ class Recomp:
             for b, w in info.items():
                 if b in wants or w.get('lost') or w.get('zp') is not None or not w.get('done'):
                     continue
-                nexts = {wants.get(t) for t in self.succ[b][0]} - {None}
+                nexts = {wants.get(t) for t in self.succ[b][0]}
+                if self.ptr_new:
+                    nexts -= {None}
                 if len(nexts) > 1:
                     nexts = {wants.get(t) for t in self.succ[b][0] if t <= b} - {None}
                 if len(nexts) == 1:
                     zp = nexts.pop()
-                    if not self.want_touched(w, zp):
+                    if zp is not None and not self.want_touched(w, zp):
                         wants[b] = zp
                         changed = True
         return wants
