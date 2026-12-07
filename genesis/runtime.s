@@ -931,7 +931,11 @@ rt_hint:
 	addq.w	#1, rt_hint_count
 	tst.w	mmc3_irq_on
 	jbeq	1f
-	tst.b	rt_irq_disabled
+	btst	#3, ppu_mask+1		| the MMC3 counts only lines the PPU draws: with the
+	jbne	2f			| background and sprites both off (the game loading a
+	btst	#4, ppu_mask+1		| level, which takes the port more than a frame) the
+	jbeq	1f			| NES has no IRQ to give
+2:	tst.b	rt_irq_disabled
 	jbne	1f
 	movem.l	d0-d7/a0-a1/a3-a4/a6, -(sp)
 	.ifdef	LOCKSTEP
