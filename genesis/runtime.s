@@ -241,6 +241,14 @@ rt_nmi:
 	rts
 8:	clr.w	(rt_nmi_held).w
 	bsr	rt_lockstep_pad		| (the buttons tools/lockstep.py gives this game frame)
+	.else				| other builds: an NMI while the game is still busy with
+	tst.b	NES_RAM+0x1C		| its frame is taken in the game's map and levels
+	jbne	9f			| (NMI_Mode $C0), whose handler copes, as the NES can be
+	cmpi.b	#0xC0, NES_RAM+0x100	| late there too; elsewhere it waits for the next
+	jbeq	9f			| VBlank. The port is late where the NES never is: the
+	addq.w	#1, (rt_lag_frames).w	| title screen's first frame, drawn with the NMI on,
+	rts				| whose handler would set PPUADDR between the game's
+9:					| $2006 and $2007 writes and lose a row of the logo
 	.endif
 	move.w	#1, (rt_in_nmi).w
 	jbsr	rt_push_slots
