@@ -2,15 +2,19 @@
 """mdharness.py - run a Genesis ROM headless, for testing the port.
 
     mdharness.py ROM FRAMES [--shot FRAME:FILE.png ...] [--ram FRAME:FILE.bin ...]
-                 [--input SCRIPT] [--core atgames|PATH]
+                 [--input SCRIPT] [--core atgames|PATH] [--wav FILE [--wav-from FRAME]]
 
 Loads the ROM into the Genesis Plus GX libretro core (the distribution's
 libretro-genesisplusgx package) through a minimal libretro front end, runs it
 for FRAMES frames, and saves screenshots (PNG) and dumps of the 68000's 64 KB
 of work RAM at the frames asked for. The input script has lines of
 `FRAME BUTTONS` (as nesemu.py's: A B C Start Up Down Left Right, or `-`).
+--wav saves the sound the core made (16-bit stereo, at the core's rate) as
+a WAV file, from frame --wav-from on (default 0).
 
-Also importable: MD(rom).run_frame(buttons), .frame (RGB rows), .ram().
+Also importable: MD(rom).run_frame(buttons), .frame (RGB rows), .ram(),
+and with MD(rom, audio=True), .audio (the samples so far, as bytes) and
+.save_wav(path).
 """
 
 import ctypes as C
@@ -54,16 +58,27 @@ POLL = C.CFUNCTYPE(None)
 STATE = C.CFUNCTYPE(C.c_int16, C.c_uint, C.c_uint, C.c_uint, C.c_uint)
 
 
+class Timing(C.Structure):
+    _fields_ = [('fps', C.c_double), ('sample_rate', C.c_double)]
+
+
+class AVInfo(C.Structure):
+    _fields_ = [('base_width', C.c_uint), ('base_height', C.c_uint), ('max_width', C.c_uint),
+                ('max_height', C.c_uint), ('aspect_ratio', C.c_float), ('timing', Timing)]
+
+
 class MD:
-    def __init__(self, rom_path, workdir=None, core=CORE):
+    def __init__(self, rom_path, workdir=None, core=CORE, audio=False):
         self.lib = C.CDLL(core)
         self.held = set()
+        self.audio = bytearray() if audio else None
+        self.sample_rate = 44100
         self.pixfmt = 0
         self.frame = None
         self.width = self.height = 0
         self.workdir = (workdir or os.path.dirname(os.path.abspath(rom_path))).encode()
-        self._cb = [ENV(self._env), VIDEO(self._video), AUDIO(lambda l, r: None),
-                    AUDIO_BATCH(lambda d, n: n), POLL(lambda: None), STATE(self._state)]
+        self._cb = [ENV(self._env), VIDEO(self._video), AUDIO(self._sample),
+                    AUDIO_BATCH(self._batch), POLL(lambda: None), STATE(self._state)]
         self.lib.retro_set_environment(self._cb[0])
         self.lib.retro_set_video_refresh(self._cb[1])
         self.lib.retro_set_audio_sample(self._cb[2])
@@ -78,6 +93,26 @@ class MD:
             raise RuntimeError('the core did not load the ROM')
         self.lib.retro_get_memory_data.restype = C.c_void_p
         self.lib.retro_get_memory_size.restype = C.c_size_t
+        av = AVInfo()
+        self.lib.retro_get_system_av_info(C.byref(av))
+        if av.timing.sample_rate > 0:
+            self.sample_rate = int(round(av.timing.sample_rate))
+
+    def _sample(self, left, right):
+        if self.audio is not None:
+            self.audio += struct.pack('<hh', left, right)
+
+    def _batch(self, data, frames):
+        if self.audio is not None and data:
+            self.audio += C.string_at(data, frames * 4)     # (little-endian hosts only)
+        return frames
+
+    def save_wav(self, path, start=0):
+        """The sound from byte offset START of .audio on, as a WAV file."""
+        pcm = bytes(self.audio[start:])
+        hdr = struct.pack('<4sI4s4sIHHIIHH4sI', b'RIFF', 36 + len(pcm), b'WAVE', b'fmt ', 16, 1, 2,
+                          self.sample_rate, self.sample_rate * 4, 4, 16, b'data', len(pcm))
+        open(path, 'wb').write(hdr + pcm)
 
     def _env(self, cmd, data):
         if cmd == RETRO_ENVIRONMENT_SET_PIXEL_FORMAT:
@@ -147,6 +182,7 @@ def main():
     args = sys.argv[1:]
     rom, frames = args[0], int(args[1])
     shots, rams, script, core = {}, {}, {}, CORE
+    wav, wav_from = None, 0
     i = 2
     while i < len(args):
         if args[i] == '--shot':
@@ -155,6 +191,10 @@ def main():
         elif args[i] == '--ram':
             f, p = args[i + 1].split(':', 1)
             rams[int(f)] = p
+        elif args[i] == '--wav':
+            wav = args[i + 1]
+        elif args[i] == '--wav-from':
+            wav_from = int(args[i + 1])
         elif args[i] == '--core':
             core = {'atgames': ATGAMES_CORE}.get(args[i + 1], args[i + 1])
         elif args[i] == '--input':
@@ -163,15 +203,20 @@ def main():
                 if w and not w[0].startswith('#'):
                     script[int(w[0])] = [] if w[1:] == ['-'] else w[1:]
         i += 2
-    md = MD(rom, core=core)
+    md = MD(rom, core=core, audio=wav is not None)
     held = []
+    start = 0
     for f in range(frames):
         held = script.get(f, held)
+        if f == wav_from:
+            start = len(md.audio or b'')
         md.run_frame(held)
         if f in shots and md.frame:
             write_png(shots[f], md.frame, md.width, md.height)
         if f in rams:
             open(rams[f], 'wb').write(md.ram())
+    if wav:
+        md.save_wav(wav, start)
     print(f'{frames} frames run; last picture {md.width}x{md.height}')
 
 
