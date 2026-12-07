@@ -540,16 +540,44 @@ rt_write_2006:
 	move.b	d3, (ppu_tmp).w		| high byte
 	move.w	#1, (ppu_toggle).w
 	rts
-1:	jbsr	ren_note_writes		| (render.s: the run of writes that ends here)
+1:	move.b	d3, (ppu_tmp+1).w
+	jbsr	ren_note_scratch	| (render.s: the run of writes that ends here)
 	clr.w	(ppu_toggle).w
 	addq.w	#1, (ppu_2006_count).w	| (render.s: a split that moves v)
-	move.b	d3, (ppu_tmp+1).w
-	movem.l	d4-d6/a0, -(sp)
-	move.w	(ppu_tmp).w, d4
-	andi.w	#0x3FFF, d4
-	move.w	d4, (ppu_addr).w
-	moveq	#0, d6			| (the cache made ready for the writes to come: the
-	jbra	ppu_point		| game sets v to write there, mostly)
+	move.w	(ppu_tmp).w, d4		| the cache made ready for the writes to come
+	andi.w	#0x3FFF, d4		| (the game sets v to write there, mostly):
+	move.w	d4, (ppu_addr).w	| a nametable here, with d3, d4 and a0 (the
+	cmpi.w	#0x2000, d4		| translated code's scratch) alone, as ppu_point
+	jbcs	5f
+	cmpi.w	#0x3F00, d4
+	jbcc	5f
+	moveq	#0x0C, d3
+	and.b	(ppu_tmp).w, d3		| (which of the four, times 4)
+	lea	(ppu_nt_base).w, a0
+	movea.l	(a0,d3.w), a0
+	move.w	d4, d3
+	andi.w	#0x03FF, d3
+	adda.w	d3, a0
+	movea.l	a0, a5
+	move.l	a0, (ppu_wbase).w
+	neg.w	d3
+	addi.w	#0x400, d3		| bytes left in it
+	cmpi.w	#0x3C00, d4
+	jbcs	2f
+	subi.w	#0x100, d3		| (to $3F00)
+2:	btst	#2, (ppu_ctrl+1).w
+	jbne	3f
+	movea.w	#1, a2
+	move.w	d3, (ppu_wleft).w
+	rts
+3:	movea.w	#32, a2
+	addi.w	#31, d3
+	lsr.w	#5, d3
+	move.w	d3, (ppu_wleft).w
+	rts
+5:	movem.l	d4-d6/a0, -(sp)		| the palette, or CHR
+	moveq	#0, d6
+	jbra	ppu_point
 | Runs of nametable writes (the game clears and fills whole screens this
 | way) take the fast path: the cache says where the byte goes.
 rt_write_2007:
@@ -582,11 +610,10 @@ rt_ppu_refill:
 | step, ppu_wleft the writes it takes, less d6. d4-d6/a0 are restored from
 | the stack.
 ppu_point:
-	suba.l	a2, a2
-	addq.w	#1, a2			| step 1 ...
+	movea.w	#1, a2			| step 1 ...
 	btst	#2, (ppu_ctrl+1).w
 	jbeq	1f
-	lea	31(a2), a2		| ... or 32
+	movea.w	#32, a2			| ... or 32
 1:	cmpi.w	#0x2000, d4
 	jbcs	8f
 	cmpi.w	#0x3F00, d4

@@ -286,12 +286,36 @@ class Recomp:
         if m:
             lo = 0x80 + int(m.group(1))
             return lo, lo + 255
-        if re.fullmatch(r'\(a0,d[12]\.w\)', dest) and self.a0:
-            m = re.fullmatch(r'lea \(-0x([0-9A-F]+)\)\.w,a0', self.a0)
-            if m:
-                lo = 0x8000 - int(m.group(1), 16)
+        m = re.fullmatch(r'(-?\d+)?\(a0,d[12]\.w\)', dest)
+        if m and self.a0:
+            k = self.lea_key(self.a0)
+            if k and k[0] == 'ram':
+                lo = k[1] + int(m.group(1) or 0)
                 return lo, lo + 255
         return None
+
+    @staticmethod
+    def lea_key(s):
+        """Where `lea X,a0` (s) points: ('ram', NES address) or (ROM bank
+        symbol, offset); None for other forms."""
+        m = re.fullmatch(r'lea \(-0x([0-9A-F]+)\)\.w,a0', s)
+        if m:
+            return 'ram', 0x8000 - int(m.group(1), 16)
+        m = re.fullmatch(r'lea \((prg\d\d)\+0x([0-9A-F]+)\)\.l,a0', s)
+        if m:
+            return m.group(1), int(m.group(2), 16)
+        return None
+
+    def indexed(self, lea, idx):
+        """The operand for a table (lea: the `lea X,a0` for it) indexed by
+        idx: through a0 as it is when it holds the same kind of base within
+        a byte's displacement of X, else after the lea."""
+        k, cur = self.lea_key(lea), self.a0 and self.lea_key(self.a0)
+        if k and cur and k[0] == cur[0] and -128 <= k[1] - cur[1] <= 127:
+            d = k[1] - cur[1]
+            return f'{d}(a0,{idx}.w)' if d else f'(a0,{idx}.w)'
+        self.emit(lea, clobbers=False)
+        return f'(a0,{idx}.w)'
 
     @staticmethod
     def want_touched(w, zp):
@@ -427,8 +451,8 @@ class Recomp:
             self.emit(f'move.b {v - 0x80}(a6,d2.w),{dest}')
             return
         if m in ('abx', 'aby') and (v < 0x800 or 0x6000 <= v < 0x8000):
-            self.emit(f'lea {ram_abs(v)},a0', clobbers=False)
-            self.emit(f'move.b (a0,{"d1" if m == "abx" else "d2"}.w),{dest}')
+            ea = self.indexed(f'lea {ram_abs(v)},a0', 'd1' if m == 'abx' else 'd2')
+            self.emit(f'move.b {ea},{dest}')
             return
         if m in ('abs', 'abx', 'aby') and HW_LO <= v <= HW_HI:
             if m == 'abs' and v == 0x2002:
@@ -477,8 +501,8 @@ class Recomp:
                 if idx is None:
                     self.emit(f'move.b ({addr}).l,{dest}')
                 else:
-                    self.emit(f'lea ({addr}).l,a0', clobbers=False)
-                    self.emit(f'move.b (a0,{idx}.w),{dest}')
+                    ea = self.indexed(f'lea ({addr}).l,a0', idx)
+                    self.emit(f'move.b {ea},{dest}')
             else:
                 win = v & 0xE000
                 self.emit(f'movea.l (rt_win_{win:04X}).w,a0', clobbers=False)
@@ -679,8 +703,8 @@ class Recomp:
             self.emit(f'move.b {src},{v - 0x80}(a6,d2.w)')
             return
         if m in ('abx', 'aby') and (v < 0x800 or 0x6000 <= v < 0x8000):
-            self.emit(f'lea {ram_abs(v)},a0', clobbers=False)
-            self.emit(f'move.b {src},(a0,{"d1" if m == "abx" else "d2"}.w)')
+            ea = self.indexed(f'lea {ram_abs(v)},a0', 'd1' if m == 'abx' else 'd2')
+            self.emit(f'move.b {src},{ea}')
             return
         if m in ('abs', 'abx', 'aby') and (HW_LO <= v <= HW_HI or v >= 0x8000):
             if m != 'abs':
@@ -764,8 +788,7 @@ class Recomp:
         elif m == 'zpx':
             ea = f'{v - 0x80}(a6,d1.w)'
         elif m == 'abx' and ram:
-            self.emit(f'lea {ram_abs(v)},a0', clobbers=False)
-            ea = '(a0,d1.w)'
+            ea = self.indexed(f'lea {ram_abs(v)},a0', 'd1')
         else:
             return False
         self.emit(f'{"addq" if op == "INC" else "subq"}.b #1,{ea}')

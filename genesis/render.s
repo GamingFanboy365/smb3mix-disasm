@@ -157,7 +157,39 @@ ren_init:
 | on): the writes since ppu_wbase, up to a5, a2 apart. A run in the
 | nametables is noted in ren_log; one in the palette sets ren_pal_dirty.
 | All registers are kept, the CCR aside.
-	.globl	ren_note_writes
+	.globl	ren_note_writes, ren_note_scratch
+| The same for a caller that leaves d3, d4 and a0 to it (rt_write_2006):
+| a run in the nametables noted with nothing saved.
+ren_note_scratch:
+	move.l	(ppu_wbase).w, d4
+	cmpa.l	d4, a5
+	jbne	1f
+	rts
+1:	subi.l	#nes_vram, d4
+	cmpi.l	#0x800, d4
+	jbcc	ren_note_writes		| (the palette, or CHR)
+	move.w	sr, -(sp)
+	ori.w	#0x0700, sr
+	move.w	(ren_log_n).w, d3
+	cmpi.w	#LOG_MAX, d3
+	jbcc	2f
+	addq.w	#1, (ren_log_n).w
+	add.w	d3, d3
+	movea.w	d3, a0
+	add.w	d3, d3
+	adda.w	d3, a0			| (6 bytes an entry)
+	lea	ren_log(a0), a0
+	move.w	d4, (a0)+		| where it starts
+	move.l	a5, d3
+	sub.l	(ppu_wbase).w, d3
+	move.w	d3, (a0)+		| bytes it covers
+	move.w	a2, (a0)		| step
+	move.w	(sp)+, sr
+	rts
+2:	st	(ren_log_full).w
+	move.w	(sp)+, sr
+	rts
+
 ren_note_writes:
 	cmpa.l	(ppu_wbase).w, a5
 	jbne	1f
