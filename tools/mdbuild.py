@@ -69,11 +69,12 @@ def main():
         lines.append(f'prg{b:02d}:')
         lines.append(f'\t.incbin "{os.path.join(gen, "prg.bin")}", 0x{b * 0x2000:X}, 0x2000')
     open(os.path.join(gen, 'prg.s'), 'w').write('\n'.join(lines) + '\n')
+    run([py, '-I', os.path.join(ROOT, 'tools', 'z80drv.py'), os.path.join(gen, 'z80drv.s')])
     objs = []
     for src in sorted(glob.glob(os.path.join(ROOT, 'genesis', '*.s'))) + \
-            [os.path.join(gen, 'code.s'), os.path.join(gen, 'prg.s')]:
+            [os.path.join(gen, 'code.s'), os.path.join(gen, 'prg.s'), os.path.join(gen, 'z80drv.s')]:
         obj = os.path.join(obj_dir, os.path.basename(src)[:-2] + '.o')
-        run(['m68k-linux-gnu-as', '-m68000', '--register-prefix-optional'] +
+        run(['m68k-linux-gnu-as', '-m68000', '--register-prefix-optional', '-I', gen] +
             (['--defsym', 'LOCKSTEP=1'] if lockstep else []) +
             (['--defsym', 'PROFILE=1'] if profile else []) + ['-o', obj, src])
         objs.append(obj)

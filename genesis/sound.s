@@ -20,15 +20,22 @@
 |   (kept silent): the NES's noise period p (CPU cycles a shift) is a tone
 |   divider of p / 16. It is always the PSG's white noise; the NES's short
 |   ("metallic") mode, which this game does not use, sounds the same here.
-| - the DMC (samples) is not played yet: its registers are only kept.
+| - the DMC's samples play on the YM2612's DAC, from the Z80
+|   (tools/z80drv.py's program): the game's sample bytes are copied into
+|   the Z80's RAM at the start, and a sample the game starts ($4015 bit 4)
+|   is found there by its NES address and played at its rate, decoded as
+|   the APU decodes it. How long it plays is counted here in frames, so
+|   that bit 4 restarts only a sample that has ended, as on the NES.
 |
 | Envelopes, sweeps, length counters and the triangle's linear counter
 | run as on the NES, four quarter-frame and two half-frame clocks a frame;
 | the chips play each channel as it is after the frame's first quarter-
 | frame clock (a sound started by a write is heard from then).
 |
-| The 68000 writes the YM2612 directly: boot.s holds the Z80's bus from
-| the start and nothing gives it back. Nothing here reads back into the
+| The 68000 writes the YM2612 itself, with the Z80 stopped for the time
+| (its bus taken), and selects the DAC's register again afterwards: the Z80
+| only writes the DAC's data. Until the Z80's program is in (the first
+| frame), boot.s holds its bus. Nothing here reads back into the
 | game ($4015 is never read by it), so sound cannot change what it does.
 |
 | The write routines are called by translated code with the value in d3
@@ -36,6 +43,11 @@
 
 	.equ	PSG, 0xC00011
 	.equ	YM_ADDR1, 0xA04000		| YM2612 part I: register, then data at +1
+	.equ	YM_ADDR2, 0xA04002		| part II
+	.equ	Z80_RAM, 0xA00000
+	.equ	Z80_BUS, 0xA11100
+	.equ	Z80_RST, 0xA11200
+	.include "z80drv.inc"		| (made by tools/z80drv.py: the Z80's addresses)
 	.equ	TRI_TL, 12			| the triangle's level (0.75 dB steps down from full):
 					| as loud as a full 50% pulse, as on the NES
 
@@ -58,6 +70,8 @@ apu_env:	.space 6		| envelopes (decay level, divider): pulse 1, pulse 2, noise
 apu_sweepdiv:	.space 2		| sweep dividers: pulse 1, pulse 2
 apu_linear:	.space 1		| the triangle's linear counter
 apu_flags:	.space 1		| F_ bits above
+dmc_frames:	.space 1		| frames until the DMC's sample ends (0: not playing)
+z80_on:		.space 1		| set once the Z80 runs its program
 psg_div:	.space 6		| PSG tone dividers last set, channels 0-2
 psg_att:	.space 4		| PSG attenuations last set, channels 0-3 (3: noise)
 fm_period:	.space 2		| the triangle period the YM2612 was last set for
@@ -146,6 +160,21 @@ apu_lengths:				| the APU's length counter values, in half frames
 | write of 0 and then $0F, as the game makes, silences everything).
 rt_write_4015:
 	move.b	d3, (apu_regs+0x15).w
+	tst.b	(z80_on).w
+	beq.s	4f
+	btst	#4, d3
+	bne.s	5f
+	tst.b	(dmc_frames).w		| bit 4 clear: the sample stops
+	beq.s	4f
+	clr.b	(dmc_frames).w
+	jbsr	z80_stop
+	move.b	#2, (Z80_CMD).l
+	jbsr	z80_go
+	bra.s	4f
+5:	tst.b	(dmc_frames).w		| set: a sample that has ended starts again
+	bne.s	4f
+	jbsr	dmc_start
+4:
 	not.b	d3
 	andi.b	#15, d3			| (the channels turned off)
 	beq.s	3f
@@ -158,7 +187,90 @@ rt_write_4015:
 	bne.s	1b
 3:	rts
 
-| The DMC's registers and the frame counter's are only kept.
+| The DMC starts: its address ($C000 + 64 * $4012) is looked for among
+| the samples copied to the Z80 (one from bank 10 counts only while bank
+| 10 is at $C000, where the game plays it from); its length is 16 * $4013
+| + 1 bytes, its rate from $4010. d3 is kept; d4, a0 and a1 are used.
+dmc_start:
+	move.w	d3, -(sp)
+	moveq	#0, d4
+	move.b	(apu_regs+0x12).w, d4
+	lsl.w	#6, d4
+	addi.w	#0xC000, d4
+	lea	dmc_regions(pc), a0
+1:	move.w	(a0), d3
+	jbeq	9f			| (none: not played)
+	cmp.w	d3, d4
+	bcs.s	2f
+	cmp.w	2(a0), d4
+	bcc.s	2f
+	move.b	4(a0), d3
+	bmi.s	3f
+	cmp.b	(mmc3_regs+6).w, d3
+	beq.s	3f
+2:	addq.w	#8, a0
+	bra.s	1b
+3:	sub.w	(a0), d4
+	add.w	6(a0), d4		| the Z80's address
+	jbsr	z80_stop
+	lea	(Z80_RAM).l, a1
+	move.b	d4, Z80_SRC-Z80_RAM(a1)
+	lsr.w	#8, d4
+	move.b	d4, Z80_SRC+1-Z80_RAM(a1)
+	moveq	#0, d4
+	move.b	(apu_regs+0x13).w, d4
+	lsl.w	#4, d4
+	addq.w	#1, d4
+	move.b	d4, Z80_CNT-Z80_RAM(a1)
+	move.w	d4, d3
+	lsr.w	#8, d3
+	move.b	d3, Z80_CNT+1-Z80_RAM(a1)
+	moveq	#15, d3
+	and.b	(apu_regs+0x10).w, d3
+	lea	dmc_delays, a0
+	move.b	(a0,d3.w), Z80_DLY-Z80_RAM(a1)
+	move.b	#1, Z80_CMD-Z80_RAM(a1)
+	jbsr	z80_go
+	add.w	d3, d3			| frames: 8 bits a byte at the rate's period
+	lea	dmc_periods(pc), a0	| (NES CPU cycles), 29781 cycles a frame
+	mulu	(a0,d3.w), d4
+	lsl.l	#3, d4
+	divu	#29781, d4
+	addq.b	#1, d4
+	move.b	d4, (dmc_frames).w
+9:	move.w	(sp)+, d3
+	rts
+dmc_periods:
+	.word	428, 380, 340, 320, 286, 254, 226, 214, 190, 160, 142, 128, 106, 84, 72, 54
+
+| The samples copied to the Z80's RAM: NES start and end (the end past the
+| longest sample the game starts there), bank 10 at $C000 needed (10) or
+| any ($FF), and where in the Z80's RAM. apu_init_chips copies them.
+dmc_regions:
+	.word	0xE000, 0xE241
+	.byte	0xFF, 0
+	.word	Z80_SAMPLES
+	.word	0xE980, 0xF481
+	.byte	0xFF, 0
+	.word	Z80_SAMPLES+0x250
+	.word	0xD880, 0xDE41
+	.byte	10, 0
+	.word	Z80_SAMPLES+0xD60
+	.word	0
+
+| The Z80 stopped (its bus taken, waited for) and let go again; d3, d4 and
+| the address registers are kept.
+	.globl	z80_stop, z80_go
+z80_stop:
+	move.w	#0x100, (Z80_BUS).l
+1:	btst	#0, (Z80_BUS).l
+	bne.s	1b
+	rts
+z80_go:
+	move.w	#0, (Z80_BUS).l
+	rts
+
+| The DMC's other registers and the frame counter's are only kept.
 rt_write_4010:
 	move.b	d3, (apu_regs+0x10).w
 	rts
@@ -298,6 +410,9 @@ apu_frame:
 	tst.b	(apu_ready).w
 	bne.s	1f
 	bsr	apu_init_chips
+1:	tst.b	(dmc_frames).w
+	beq.s	1f
+	subq.b	#1, (dmc_frames).w
 1:	move.b	(apu_flags).w, d7	| (the flags in d7, but for apu_output)
 	env_first apu_regs+0x00, apu_env+0, F_ENV1
 	env_first apu_regs+0x04, apu_env+2, F_ENV2
@@ -570,6 +685,16 @@ apu_triangle:
 | YM2612 part I: register d0, value d1 (a0 is used). Waits for the chip's
 | busy flag first, though not for ever.
 fm_write:
+	tst.b	(z80_on).w
+	beq.s	fm_write_held
+	jbsr	z80_stop
+	bsr.s	fm_write_held
+	moveq	#63, d7			| the DAC's register again, for the Z80
+1:	btst	#7, (a0)
+	dbeq	d7, 1b
+	move.b	#0x2A, (a0)
+	jbra	z80_go
+fm_write_held:
 	lea	(YM_ADDR1).l, a0
 	moveq	#63, d7
 1:	btst	#7, (a0)
@@ -582,6 +707,7 @@ fm_write:
 | noise white and clocked by tone channel 2; the YM2612's six channels
 | keyed off, its DAC, LFO and timers off, and channel 1 the triangle.
 apu_init_chips:
+	bsr	z80_load		| (first: the Z80's reset resets the YM2612 too)
 	lea	(PSG).l, a1
 	move.b	#0x9F, (a1)		| attenuation 15 on all four
 	move.b	#0xBF, (a1)
@@ -598,16 +724,71 @@ apu_init_chips:
 1:	move.b	(a1)+, d0
 	beq.s	2f
 	move.b	(a1)+, d1
-	bsr.s	fm_write
+	bsr	fm_write
 	bra.s	1b
-2:	st	(apu_ready).w
+2:	jbsr	z80_stop		| channel 6 (the DAC) in both speakers
+	lea	(YM_ADDR2).l, a0
+	moveq	#63, d7
+3:	btst	#7, (YM_ADDR1).l
+	dbeq	d7, 3b
+	move.b	#0xB6, (a0)
+	move.b	#0xC0, 1(a0)
+	jbsr	z80_go
+	st	(apu_ready).w
+	rts
+
+| The Z80's program, its table and the samples into its RAM (its bus is
+| still boot.s's), then the Z80 started. (Its reset resets the YM2612.)
+z80_load:
+	move.l	a2, -(sp)
+	lea	(Z80_RAM).l, a1
+	move.w	#0x1FFF, d0		| all of it cleared first
+1:	clr.b	(a1,d0.w)
+	dbf	d0, 1b
+	lea	z80_prog, a0
+	move.w	#Z80_PROG_LEN-1, d0
+1:	move.b	(a0)+, (a1)+
+	dbf	d0, 1b
+	lea	z80_table, a0
+	lea	(Z80_TABLE).l, a1
+	moveq	#3, d1
+2:	moveq	#127, d0
+1:	move.b	(a0)+, (a1)+
+	dbf	d0, 1b
+	lea	128(a1), a1
+	dbf	d1, 2b
+	lea	dmc_regions(pc), a2
+3:	moveq	#0, d0
+	move.w	(a2), d0
+	beq.s	5f
+	lea	prg63-0xE000, a0	| (bank 63 at $E000, or bank 10 at $C000)
+	tst.b	4(a2)
+	bmi.s	4f
+	lea	prg10-0xC000, a0
+4:	adda.l	d0, a0
+	lea	(Z80_RAM).l, a1
+	adda.w	6(a2), a1
+	move.w	2(a2), d1
+	sub.w	d0, d1
+	subq.w	#1, d1
+1:	move.b	(a0)+, (a1)+
+	dbf	d1, 1b
+	addq.w	#8, a2
+	bra.s	3b
+5:	move.w	#0, (Z80_RST).l		| reset, the bus let go, reset over: it runs
+	move.w	#0, (Z80_BUS).l
+	moveq	#31, d0
+1:	dbf	d0, 1b
+	move.w	#0x100, (Z80_RST).l
+	st	(z80_on).w
+	movea.l	(sp)+, a2
 	rts
 
 | (register, value) pairs, ending at register 0.
 apu_fm_setup:
 	.byte	0x22, 0x00		| LFO off
 	.byte	0x27, 0x00		| timers off, channel 3 normal
-	.byte	0x2B, 0x00		| DAC off
+	.byte	0x2B, 0x80		| DAC on (channel 6: the Z80's samples)
 	.byte	0x28, 0x00, 0x28, 0x01, 0x28, 0x02	| all six channels keyed off
 	.byte	0x28, 0x04, 0x28, 0x05, 0x28, 0x06
 	.byte	0x30, 0x01, 0x34, 0x03, 0x38, 0x05, 0x3C, 0x07	| channel 1's operators: harmonics

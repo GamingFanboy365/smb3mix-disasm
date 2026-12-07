@@ -259,5 +259,8 @@ Requirements carried over from the owner's other Genesis work:
   Genesis's chips: the pulses on PSG tone channels 0 and 1 (the PSG's
   divider is the NES period + 1, as its clock is twice the NES CPU's), the
   noise on the PSG's noise channel, the triangle on a YM2612 channel made
-  of four sines at a triangle's harmonic levels. The DMC is not played yet.
+  of four sines at a triangle's harmonic levels. The DMC's samples play on
+  the YM2612's DAC from a small Z80 program (`tools/z80drv.py`, assembled
+  by that script): the samples are copied into the Z80's RAM at the start,
+  and the Z80 decodes them as the APU does.
   `tools/mdharness.py --wav` saves what the core plays, for checking.
