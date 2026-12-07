@@ -254,3 +254,10 @@ Requirements carried over from the owner's other Genesis work:
   libretro-genesisplusgx`, with deb-src enabled) into `build/cores/`. The
   port must behave the same on both.
 - Aim: a steady 60 frames a second.
+- Sound: `genesis/sound.s` keeps the game's APU register writes and, once
+  a frame, runs the APU's envelopes, sweeps and counters and sets the
+  Genesis's chips: the pulses on PSG tone channels 0 and 1 (the PSG's
+  divider is the NES period + 1, as its clock is twice the NES CPU's), the
+  noise on the PSG's noise channel, the triangle on a YM2612 channel made
+  of four sines at a triangle's harmonic levels. The DMC is not played yet.
+  `tools/mdharness.py --wav` saves what the core plays, for checking.

@@ -214,6 +214,7 @@ rt_vint:
 	bsr	rt_read_pad
 	ori.w	#0x80, ppu_status	| the NES's VBlank flag
 	jbsr	rt_nmi
+	jbsr	apu_frame		| sound.s: the APU's frame, on the sound chips
 	movem.l	(sp)+, d0-d7/a0-a1/a3-a4/a6
 	rts
 
@@ -1085,34 +1086,10 @@ rt_write_indexed:
 	jbeq	rt_write_2007
 	cmpi.w	#0x2006, d4
 	jbeq	rt_write_2006
-	rts
+	jbra	apu_write_indexed	| (sound.s: the APU's, and $4016)
 
-| ---------------------------------------------------------------- APU (silent for now)
-	.globl	rt_write_4000, rt_write_4001, rt_write_4002, rt_write_4003
-	.globl	rt_write_4004, rt_write_4005, rt_write_4006, rt_write_4007
-	.globl	rt_write_4008, rt_write_400A, rt_write_400B, rt_write_400C
-	.globl	rt_write_400E, rt_write_400F, rt_write_4010, rt_write_4012
-	.globl	rt_write_4013, rt_write_4015, rt_write_4017
-rt_write_4000:
-rt_write_4001:
-rt_write_4002:
-rt_write_4003:
-rt_write_4004:
-rt_write_4005:
-rt_write_4006:
-rt_write_4007:
-rt_write_4008:
-rt_write_400A:
-rt_write_400B:
-rt_write_400C:
-rt_write_400E:
-rt_write_400F:
-rt_write_4010:
-rt_write_4012:
-rt_write_4013:
-rt_write_4015:
-rt_write_4017:
-	rts
+| ---------------------------------------------------------------- APU
+| The APU's registers ($4000-$4015, $4017) are sound.s's.
 
 | The end of the runtime's code (translated code follows it).
 	.text
