@@ -79,7 +79,7 @@ prof_lines:	.space 2		| profile builds: lines until the MMC3's IRQ
 rt_pages_dirty:	.space 2		| set: a bank switch since the page table was last put right
 rt_table_keys:	.space 16		| each page table's banks: R6 ($C000), R7 ($A000)
 rt_table_next:	.space 2		| the table last made, times 2: the next one after it is reused
-rt_code_cache:	.space 2048		| rt_find_code's last finds: 256 of (6502 address.w, bank.w, code.l)
+rt_code_cache:	.space 2048		| rt_find_code's last finds: 256 of (6502 address.w, unused.w, code.l)
 	.globl	rt_idle_spins
 rt_idle_spins:	.space 4		| turns of the main loop's wait for the frame (50 cycles each)
 
@@ -328,46 +328,46 @@ rt_call_window:
 	jbsr	rt_find_code
 	jmp	(a0)			| (the JSR into rt_call_window left the return address)
 
-| a0 = the translated code at d4.w in the bank its window holds now.
+| a0 = the translated code at d4.w in the bank its window holds now. Its
+| callers jump to a block's start next, where d3, d4, a1 hold nothing, so
+| the cache's hit (rt_code_cache) changes them and saves nothing. An entry
+| is found at (address ^ bank) & $FF, so one there with the address is the
+| bank's too, and only the address is kept in it.
 rt_find_code:
-	movem.l	d0-d3/a1, -(sp)
-	move.w	d4, d0
-	rol.w	#3, d0
-	andi.w	#7, d0			| window: 4-7 for $8000-$FFFF
-	moveq	#62, d1
-	cmpi.w	#4, d0
-	jbeq	2f
-	moveq	#63, d1
-	cmpi.w	#7, d0
-	jbeq	2f
-	moveq	#0, d1
-	move.b	mmc3_regs+7, d1		| $A000: R7
-	cmpi.w	#5, d0
-	jbeq	1f
-	move.b	mmc3_regs+6, d1		| $C000: R6
-1:	andi.w	#63, d1
-2:	move.w	d4, d0			| d1 = bank: first the cache (rt_code_cache)
-	eor.b	d1, d0
-	andi.w	#0xFF, d0
-	lsl.w	#3, d0
+	cmpi.w	#0xA000, d4		| d3 = the bank at the address's window
+	jbcs	1f
+	cmpi.w	#0xE000, d4
+	jbcc	2f
+	moveq	#63, d3
+	cmpi.w	#0xC000, d4
+	jbcc	3f
+	and.b	mmc3_regs+7, d3		| $A000: R7
+	jbra	4f
+3:	and.b	mmc3_regs+6, d3		| $C000: R6
+	jbra	4f
+1:	moveq	#62, d3
+	jbra	4f
+2:	moveq	#63, d3
+4:	eor.b	d4, d3
+	andi.w	#0xFF, d3
+	lsl.w	#3, d3
 	lea	rt_code_cache, a1
-	adda.w	d0, a1
+	adda.w	d3, a1
 	cmp.w	(a1), d4
-	jbne	7f
-	cmp.w	2(a1), d1
-	jbne	7f
+	jbne	5f
 	movea.l	4(a1), a0
-	movem.l	(sp)+, d0-d3/a1
 	rts
-7:	move.l	a1, -(sp)		| (the entry to fill)
-	move.w	d1, -(sp)
-	lsl.w	#2, d1
-	lea	rt_entry_tables, a1
-	movea.l	(a1,d1.w), a1		| the bank's table: count, then (addr.w, code.l)
-	move.w	(a1)+, d1		| count
-	moveq	#0, d2			| binary search over [d2, d1)
-3:	cmp.w	d1, d2
-	jbge	6f
+5:	movem.l	d0-d2, -(sp)		| not there: the bank's table, by binary search
+	lsr.w	#3, d3
+	eor.b	d4, d3			| (the bank again)
+	andi.w	#63, d3
+	lsl.w	#2, d3
+	lea	rt_entry_tables, a0
+	movea.l	(a0,d3.w), a0		| the bank's table: count, then (addr.w, code.l)
+	move.w	(a0)+, d1		| count
+	moveq	#0, d2			| over [d2, d1)
+6:	cmp.w	d1, d2
+	jbge	9f
 	move.w	d2, d3
 	add.w	d1, d3
 	lsr.w	#1, d3
@@ -375,24 +375,20 @@ rt_find_code:
 	add.w	d0, d0
 	add.w	d3, d0
 	add.w	d0, d0
-	cmp.w	(a1,d0.w), d4
-	jbeq	5f
-	jbcs	4f			| d4 < entry
+	cmp.w	(a0,d0.w), d4
+	jbeq	8f
+	jbcs	7f			| d4 < entry
 	move.w	d3, d2
 	addq.w	#1, d2
-	jbra	3b
-4:	move.w	d3, d1
-	jbra	3b
-5:	movea.l	2(a1,d0.w), a0
-	move.w	(sp)+, d1
-	movea.l	(sp)+, a1
-	move.w	d4, (a1)+
-	move.w	d1, (a1)+
-	move.l	a0, (a1)
-	movem.l	(sp)+, d0-d3/a1
+	jbra	6b
+7:	move.w	d3, d1
+	jbra	6b
+8:	movea.l	2(a0,d0.w), a0
+	move.w	d4, (a1)
+	move.l	a0, 4(a1)
+	movem.l	(sp)+, d0-d2
 	rts
-6:	addq.l	#6, sp
-	movem.l	(sp)+, d0-d3/a1
+9:	movem.l	(sp)+, d0-d2
 	bra	rt_crash
 
 | ---------------------------------------------------------------- flags and stack
@@ -732,31 +728,27 @@ rt_write_mmc3_8001:
 
 | d3 = bank: a $8001 write with R7 ($A000) or R6 ($C000) selected, for
 | translated code that knows the select and has seen the bank change. As
-| rt_write_mmc3_8001: dirty set before and after. d3 is changed.
+| rt_write_mmc3_8001: dirty set before and after. d3 and a0 are changed.
 	.globl	rt_map_r6, rt_map_r7
 rt_map_r7:
 	st	rt_pages_dirty
 	move.b	d3, mmc3_regs+7
-	move.l	a0, -(sp)
 	andi.w	#63, d3
 	add.w	d3, d3
 	add.w	d3, d3
 	lea	rt_bank_base, a0
 	move.l	(a0,d3.w), rt_win_A000
 	st	rt_pages_dirty
-	movea.l	(sp)+, a0
 	rts
 rt_map_r6:
 	st	rt_pages_dirty
 	move.b	d3, mmc3_regs+6
-	move.l	a0, -(sp)
 	andi.w	#63, d3
 	add.w	d3, d3
 	add.w	d3, d3
 	lea	rt_bank_base, a0
 	move.l	(a0,d3.w), rt_win_C000
 	st	rt_pages_dirty
-	movea.l	(sp)+, a0
 	rts
 
 | Translated code calls this to read the page table while rt_pages_dirty is
