@@ -31,7 +31,9 @@ the block's end (and before a 68000 instruction would destroy it), and only
 if a later instruction can read it.
 """
 
+import glob
 import json
+import os
 import re
 import sys
 from collections import defaultdict
@@ -1516,6 +1518,25 @@ def peephole(lines):
     return out
 
 
+def relax(lines, outside):
+    """Lets the assembler take the short branch forms: a branch to a global
+    symbol is always assembled long (a branch over a JMP to its absolute
+    address), as is any JMP or JSR. So the labels are kept local, but those
+    named in outside (the game's vectors, used by the runtime); and JSR and
+    JMP to translated code become jbsr and jbra, which become BSR and BRA
+    within a bank (and stay JSR and JMP across banks)."""
+    out = []
+    for line in lines:
+        m = re.fullmatch(r'\t\.globl (c\d\d_[0-9A-F]{4})', line)
+        if m and m.group(1) not in outside:
+            continue
+        m = re.fullmatch(r'\t(jsr|jmp) (c\d\d_[0-9A-F]{4})', line)
+        if m:
+            line = f'\t{"jbsr" if m.group(1) == "jsr" else "jbra"} {m.group(2)}'
+        out.append(line)
+    return out
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     data = json.load(open(args[0]))
@@ -1525,7 +1546,11 @@ def main():
     for bank in sorted(r.insns):
         r.translate_bank(bank)
     r.entry_tables()
-    open(args[1], 'w').write('\n'.join(peephole(r.out)) + '\n')
+    here = os.path.dirname(os.path.abspath(__file__))
+    outside = set()                         # translated labels the runtime names
+    for f in glob.glob(os.path.join(here, '..', 'genesis', '*.s')):
+        outside |= set(re.findall(r'\bc\d\d_[0-9A-F]{4}\b', open(f).read()))
+    open(args[1], 'w').write('\n'.join(relax(peephole(r.out), outside)) + '\n')
     n = sum(len(v) for v in r.insns.values())
     print(f'{args[1]}: {n} instructions translated, {len(r.out)} lines, {len(r.warnings)} warnings')
     for w in r.warnings[:40]:

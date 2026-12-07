@@ -95,9 +95,9 @@ rt_idle_spins:	.space 4		| turns of the main loop's wait for the frame (50 cycle
 rt_start:
 	lea	NES_RAM+0x80, a6
 	lea	NES_RAM+0x200, a4	| S = $FF
-	lea	rt_pagetable, a3
+	lea	(rt_pagetable).w, a3
 	lea	rt_open_bus, a5		| the $2007 cache, empty
-	move.l	a5, ppu_wbase
+	move.l	a5, (ppu_wbase).w
 	movea.w	#1, a2
 	moveq	#0, d0
 	moveq	#0, d1
@@ -105,13 +105,13 @@ rt_start:
 	moveq	#0, d5
 	moveq	#0, d6
 	moveq	#0, d7
-	move.l	#prg62, rt_win_8000
-	move.l	#prg00, rt_win_A000
-	move.l	#prg01, rt_win_C000
-	move.l	#prg63, rt_win_E000
-	move.b	#1, mmc3_regs+6		| (as the windows say)
-	move.b	#0, mmc3_regs+7
-	clr.w	rt_pages_dirty
+	move.l	#prg62, (rt_win_8000).w
+	move.l	#prg00, (rt_win_A000).w
+	move.l	#prg01, (rt_win_C000).w
+	move.l	#prg63, (rt_win_E000).w
+	move.b	#1, (mmc3_regs+6).w		| (as the windows say)
+	move.b	#0, (mmc3_regs+7).w
+	clr.w	(rt_pages_dirty).w
 	bsr	rt_build_pagetable
 	jbsr	ren_init
 	jbsr	ppu_set_mirroring
@@ -125,7 +125,7 @@ rt_start:
 | The page table: for each 6502 page, the 68000 address it reads.
 rt_build_pagetable:
 	movem.l	d0-d1/a0-a1, -(sp)
-	lea	rt_pagetable, a0
+	lea	(rt_pagetable).w, a0
 	moveq	#0, d0			| pages $00-$1F: 2 KB of RAM, mirrored
 1:	move.l	d0, d1
 	andi.l	#7, d1
@@ -152,17 +152,17 @@ rt_build_pagetable:
 4:	bsr.s	rt_window_pages
 	dbra	d3, 4b
 	movem.l	d0/a0-a1, -(sp)		| the other seven tables: as the first, for no banks yet
-	lea	rt_pagetable, a0
-	lea	rt_pagetable+1024, a1
+	lea	(rt_pagetable).w, a0
+	lea	(rt_pagetable+1024).w, a1
 	move.w	#7*256-1, d0
 5:	move.l	(a0)+, (a1)+
 	dbra	d0, 5b
-	lea	rt_table_keys, a0
+	lea	(rt_table_keys).w, a0
 	move.w	#0x0100, (a0)+		| (the first: R6 = 1, R7 = 0, as rt_start maps)
 	moveq	#6, d0
 6:	move.w	#0xFFFF, (a0)+
 	dbra	d0, 6b
-	clr.w	rt_table_next
+	clr.w	(rt_table_next).w
 	movem.l	(sp)+, d0/a0-a1
 	rts
 
@@ -171,9 +171,9 @@ rt_window_pages:
 	movem.l	d0/a0-a1, -(sp)
 	move.w	d3, d0
 	lsl.w	#2, d0
-	lea	rt_win_8000, a1
+	lea	(rt_win_8000).w, a1
 	movea.l	(a1,d0.w), a1		| base of the bank
-	lea	rt_pagetable+0x200, a0	| page $80
+	lea	(rt_pagetable+0x200).w, a0	| page $80
 	lsl.w	#5, d0			| window * 32 pages * 4 bytes
 	adda.w	d0, a0
 	jbsr	rt_fill_pages
@@ -209,16 +209,16 @@ rt_vint:
 	or.l	8(sp), d0
 	andi.l	#0xFFFFFF00, d0
 	jbeq	7f
-	move.w	#5, rt_stack_check
+	move.w	#5, (rt_stack_check).w
 	bra	rt_crash
 7:
 	.endif
 	.ifdef	PROFILE
-	move.w	mmc3_irq_latch, prof_lines
-	addq.w	#1, prof_lines
+	move.w	(mmc3_irq_latch).w, (prof_lines).w
+	addq.w	#1, (prof_lines).w
 	.endif
 	bsr	rt_read_pad
-	ori.w	#0x80, ppu_status	| the NES's VBlank flag
+	ori.w	#0x80, (ppu_status).w	| the NES's VBlank flag
 	jbsr	rt_nmi
 	jbsr	apu_frame		| sound.s: the APU's frame, on the sound chips
 	jbsr	ren_prepare		| render.s: the next frame's updates, made ready
@@ -227,36 +227,36 @@ rt_vint:
 
 | The NES's NMI, unless it is off or the last one is still running.
 rt_nmi:
-	tst.w	rt_in_nmi
+	tst.w	(rt_in_nmi).w
 	jbne	1f			| still in the last frame's NMI
-	btst	#7, ppu_ctrl+1
+	btst	#7, (ppu_ctrl+1).w
 	jbeq	1f			| NMI off
 	.ifdef	LOCKSTEP			| test builds: the NMI waits for the main loop to wait for
-	tst.w	rt_nmi_held		| it (rt_held_nmi), as on tools/lockstep.py's NES, which
+	tst.w	(rt_nmi_held).w		| it (rt_held_nmi), as on tools/lockstep.py's NES, which
 	jbmi	8f			| has time to spare
-	move.w	#1, rt_nmi_held
+	move.w	#1, (rt_nmi_held).w
 	tst.b	NES_RAM+0x1C
 	jbne	1f
-	addq.w	#1, rt_lag_frames
+	addq.w	#1, (rt_lag_frames).w
 	rts
-8:	clr.w	rt_nmi_held
+8:	clr.w	(rt_nmi_held).w
 	bsr	rt_lockstep_pad		| (the buttons tools/lockstep.py gives this game frame)
 	.endif
-	move.w	#1, rt_in_nmi
+	move.w	#1, (rt_in_nmi).w
 	jbsr	rt_push_slots
 	jbsr	rt_clean_regs
-	move.w	rt_irq_disabled, -(sp)	| restored after: RTI gives the interrupted code its I flag back
-	move.b	#1, rt_irq_disabled	| (the 6502 sets I as it takes the NMI)
+	move.w	(rt_irq_disabled).w, -(sp)	| restored after: RTI gives the interrupted code its I flag back
+	move.b	#1, (rt_irq_disabled).w	| (the 6502 sets I as it takes the NMI)
 	tst.b	NES_RAM+0x1C
 	jbne	4f
-	addq.w	#1, rt_lag_frames
+	addq.w	#1, (rt_lag_frames).w
 	jbra	2f
 4:
 	.ifdef	LOCKSTEP			| test builds: NES RAM as the NMI begins, for tools/lockstep.py,
 	.ifndef	PROFILE			| at $FF1000 for an even game frame, $FF3800 for an odd one (a
 	lea	NES_RAM, a0		| held NMI can run late in one of its frames, and the next on
 	lea	0xFF1000, a1		| time); made before rt_game_frames counts it, so that it is
-	btst	#0, rt_game_frames+1	| whole once the count shows
+	btst	#0, (rt_game_frames+1).w	| whole once the count shows
 	jbne	3f
 	lea	0xFF3800, a1
 3:	move.w	#511, d0
@@ -264,7 +264,7 @@ rt_nmi:
 	dbra	d0, 7b
 	.endif
 	.endif
-	addq.w	#1, rt_game_frames
+	addq.w	#1, (rt_game_frames).w
 2:
 	.ifdef	LOCKSTEP			| test builds: the NMI must leave the 68000 stack as it found it
 	move.l	#0x4E4D4931, -(sp)
@@ -273,20 +273,20 @@ rt_nmi:
 	move.l	(sp)+, d0
 	cmpi.l	#0x4E4D4931, (sp)+
 	jbeq	5f
-	move.w	#1, rt_stack_check
+	move.w	#1, (rt_stack_check).w
 	bra	rt_crash
 5:	cmpa.l	d0, a4
 	jbeq	6f
-	move.w	#2, rt_stack_check		| (or the 6502 stack)
+	move.w	#2, (rt_stack_check).w		| (or the 6502 stack)
 	bra	rt_crash
 6:
 	.else
 	jsr	NES_NMI
 	.endif
-	st	rt_pages_dirty		| (the handler's bank switches may have reused the table
-	move.w	(sp)+, rt_irq_disabled	| the interrupted code's a3 is at)
+	st	(rt_pages_dirty).w		| (the handler's bank switches may have reused the table
+	move.w	(sp)+, (rt_irq_disabled).w	| the interrupted code's a3 is at)
 	jbsr	rt_pop_slots
-	clr.w	rt_in_nmi
+	clr.w	(rt_in_nmi).w
 1:	rts
 
 	.ifdef	LOCKSTEP
@@ -295,19 +295,19 @@ rt_nmi:
 | than the pad: a Genesis frame can hold two game frames (a held NMI run
 | late in it, then its own), and the pad only one state.
 rt_lockstep_pad:
-	move.w	rt_game_frames, d0
+	move.w	(rt_game_frames).w, d0
 	andi.w	#3, d0
 	lea	0xFF1FF8, a0
 	moveq	#0, d2
 	move.b	(a0,d0.w), d2
-	move.w	d2, pad_now
+	move.w	d2, (pad_now).w
 	rts
 
 | Test builds: called as the main loop waits for the frame; an NMI held
 | back (rt_nmi) runs now, as if VBlank came now.
 	.globl	rt_held_nmi
 rt_held_nmi:
-	tst.w	rt_nmi_held
+	tst.w	(rt_nmi_held).w
 	jbne	1f
 	rts
 1:	move.w	sr, -(sp)
@@ -315,7 +315,7 @@ rt_held_nmi:
 	move.w	#0x2600, sr		| (the line interrupt waits, as in VBlank)
 	.endif
 	movem.l	d0-d7/a0-a1/a3-a4/a6, -(sp)
-	move.w	#-1, rt_nmi_held	| (now)
+	move.w	#-1, (rt_nmi_held).w	| (now)
 	jbsr	rt_nmi
 	movem.l	(sp)+, d0-d7/a0-a1/a3-a4/a6
 	move.w	(sp)+, sr
@@ -327,13 +327,13 @@ rt_held_nmi:
 | handlers' callers have saved them).
 rt_push_slots:
 	movea.l	(sp)+, a0
-	movem.l	rt_ptr_slots, d0-d3
+	movem.l	(rt_ptr_slots).w, d0-d3
 	movem.l	d0-d3, -(sp)
 	jmp	(a0)
 rt_pop_slots:
 	movea.l	(sp)+, a0
 	movem.l	(sp)+, d0-d3
-	movem.l	d0-d3, rt_ptr_slots
+	movem.l	d0-d3, (rt_ptr_slots).w
 	jmp	(a0)
 
 | An interrupt can find the runtime's own code using d0-d2 for other
@@ -350,8 +350,8 @@ rt_clean_regs:
 	.globl	rt_crash
 rt_crash:
 	move.w	#0x2700, sr
-	movem.l	d0-d7/a0-a7, rt_crash_regs	| for a debugger: the registers as it stopped
-	move.l	(sp), rt_crash_pc
+	movem.l	d0-d7/a0-a7, (rt_crash_regs).w	| for a debugger: the registers as it stopped
+	move.l	(sp), (rt_crash_pc).w
 	move.l	#0xC0000000, VDP_CTRL
 	move.w	#0x000E, VDP_DATA	| red
 1:	bra.s	1b
@@ -384,9 +384,9 @@ rt_find_code:
 	moveq	#63, d3
 	cmpi.w	#0xC000, d4
 	jbcc	3f
-	and.b	mmc3_regs+7, d3		| $A000: R7
+	and.b	(mmc3_regs+7).w, d3		| $A000: R7
 	jbra	4f
-3:	and.b	mmc3_regs+6, d3		| $C000: R6
+3:	and.b	(mmc3_regs+6).w, d3		| $C000: R6
 	jbra	4f
 1:	moveq	#62, d3
 	jbra	4f
@@ -394,7 +394,7 @@ rt_find_code:
 4:	eor.b	d4, d3
 	andi.w	#0xFF, d3
 	lsl.w	#3, d3
-	lea	rt_code_cache, a1
+	lea	(rt_code_cache).w, a1
 	adda.w	d3, a1
 	cmp.w	(a1), d4
 	jbne	5f
@@ -438,7 +438,7 @@ rt_find_code:
 	.globl	rt_php, rt_plp, rt_txs, rt_tsx
 rt_php:
 	moveq	#0x30, d4		| (bits 5 and 4 are pushed set)
-	tst.b	rt_irq_disabled
+	tst.b	(rt_irq_disabled).w
 	jbeq	1f
 	ori.b	#0x04, d4
 1:	tst.b	d6
@@ -457,7 +457,7 @@ rt_php:
 rt_plp:
 	move.b	(a4)+, d4
 	btst	#2, d4
-	sne	rt_irq_disabled
+	sne	(rt_irq_disabled).w
 	btst	#0, d4
 	sne	d6
 	btst	#6, d4
@@ -486,17 +486,17 @@ rt_tsx:
 | Register reads return the value in d3.
 	.globl	rt_read_2002, rt_read_2007
 rt_read_2002:
-	move.w	ppu_status, d3
-	andi.w	#0x7F, ppu_status
-	clr.w	ppu_toggle
+	move.w	(ppu_status).w, d3
+	andi.w	#0x7F, (ppu_status).w
+	clr.w	(ppu_toggle).w
 	rts
 rt_read_2007:
 	bsr	ppu_sync
-	move.w	ppu_readbuf, d3
+	move.w	(ppu_readbuf).w, d3
 	movem.l	d4/a0, -(sp)
 	bsr	ppu_vram_ptr		| a0 = byte at v (or 0 if CHR)
 	move.b	(a0), d4
-	move.w	d4, ppu_readbuf
+	move.w	d4, (ppu_readbuf).w
 	bsr	ppu_increment
 	movem.l	(sp)+, d4/a0
 	rts
@@ -504,47 +504,48 @@ rt_read_2007:
 | Register writes take the value in d3.
 	.globl	rt_write_2000, rt_write_2001, rt_write_2003, rt_write_2005, rt_write_2006, rt_write_2007
 rt_write_2000:
-	move.b	ppu_ctrl+1, d4
+	move.b	(ppu_ctrl+1).w, d4
 	eor.b	d3, d4
 	btst	#2, d4
 	jbeq	1f
 	bsr	ppu_sync		| (the step changes)
-1:	move.b	d3, ppu_ctrl+1
+1:	move.b	d3, (ppu_ctrl+1).w
 	rts
 rt_write_2001:
-	move.b	d3, ppu_mask+1
+	move.b	d3, (ppu_mask+1).w
 	rts
 rt_write_2003:
-	move.b	d3, oam_addr+1
+	move.b	d3, (oam_addr+1).w
 	rts
 rt_write_2005:
-	tst.w	ppu_toggle
+	tst.w	(ppu_toggle).w
 	jbne	1f
-	move.b	d3, ppu_scroll_x+1
-	move.w	#1, ppu_toggle
+	move.b	d3, (ppu_scroll_x+1).w
+	move.w	#1, (ppu_toggle).w
 	rts
-1:	move.b	d3, ppu_scroll_y+1
-	clr.w	ppu_toggle
+1:	move.b	d3, (ppu_scroll_y+1).w
+	clr.w	(ppu_toggle).w
 	rts
 rt_write_2006:
-	tst.w	ppu_toggle
+	tst.w	(ppu_toggle).w
 	jbne	1f
-	move.b	d3, ppu_tmp		| high byte
-	move.w	#1, ppu_toggle
+	move.b	d3, (ppu_tmp).w		| high byte
+	move.w	#1, (ppu_toggle).w
 	rts
 1:	jbsr	ren_note_writes		| (render.s: the run of writes that ends here)
-	move.l	a5, ppu_wbase		| (the cache emptied: v is replaced, so what it
-	clr.w	ppu_wleft		| added does not matter)
-	move.b	d3, ppu_tmp+1
-	move.w	ppu_tmp, ppu_addr
-	andi.w	#0x3FFF, ppu_addr
-	clr.w	ppu_toggle
-	addq.w	#1, ppu_2006_count	| (render.s: a split that moves v)
-	rts
+	clr.w	(ppu_toggle).w
+	addq.w	#1, (ppu_2006_count).w	| (render.s: a split that moves v)
+	move.b	d3, (ppu_tmp+1).w
+	movem.l	d4-d6/a0, -(sp)
+	move.w	(ppu_tmp).w, d4
+	andi.w	#0x3FFF, d4
+	move.w	d4, (ppu_addr).w
+	moveq	#0, d6			| (the cache made ready for the writes to come: the
+	jbra	ppu_point		| game sets v to write there, mostly)
 | Runs of nametable writes (the game clears and fills whole screens this
 | way) take the fast path: the cache says where the byte goes.
 rt_write_2007:
-	subq.w	#1, ppu_wleft
+	subq.w	#1, (ppu_wleft).w
 	jbpl	1f
 	jbsr	rt_ppu_refill
 1:	move.b	d3, (a5)
@@ -553,53 +554,78 @@ rt_write_2007:
 
 | Called by a $2007 write (translated code does the rest inline) when the
 | cache is used up: v brought up to date, then a5/a2/ppu_wleft set for
-| this write and the ones after it that go to the same nametable. CHR and
-| the palette are written one at a time. All else is kept, the CCR aside.
+| this write and the ones after it that go to the same nametable (or the
+| palette, step 1). CHR is written one at a time. All else is kept, the
+| CCR aside.
 	.globl	rt_ppu_refill
 rt_ppu_refill:
 	.ifdef	LOCKSTEP
 	addq.w	#1, 0xFF1FF0
 	.endif
 	jbsr	ren_note_writes		| (render.s: the run of writes that ends here)
-	movem.l	d4-d5/a0, -(sp)
+	movem.l	d4-d6/a0, -(sp)
 	move.l	a5, d4			| v brought up to date (ppu_sync)
-	sub.l	ppu_wbase, d4
-	add.w	ppu_addr, d4
+	sub.l	(ppu_wbase).w, d4
+	add.w	(ppu_addr).w, d4
 	andi.w	#0x3FFF, d4
-	move.w	d4, ppu_addr
+	move.w	d4, (ppu_addr).w
+	moveq	#1, d6			| (this write among those the cache takes)
+| The cache set for v = d4 (also in ppu_addr): a5 where it lives, a2 the
+| step, ppu_wleft the writes it takes, less d6. d4-d6/a0 are restored from
+| the stack.
+ppu_point:
 	suba.l	a2, a2
 	addq.w	#1, a2			| step 1 ...
-	btst	#2, ppu_ctrl+1
+	btst	#2, (ppu_ctrl+1).w
 	jbeq	1f
 	lea	31(a2), a2		| ... or 32
 1:	cmpi.w	#0x2000, d4
 	jbcs	8f
 	cmpi.w	#0x3F00, d4
-	jbcc	8f
-	move.w	d4, d5			| a nametable: to the end of its 1 KB (or $3F00)
-	jbsr	ppu_nt_ptr
+	jbcc	7f
+	move.w	d4, d5			| a nametable: to the end of its 1 KB (or $3F00),
+	andi.w	#0x0C00, d5		| through ppu_nt_base (as ppu_nt_ptr)
+	lsr.w	#8, d5
+	lea	(ppu_nt_base).w, a0
+	movea.l	(a0,d5.w), a0
+	move.w	d4, d5
+	andi.w	#0x03FF, d5
+	adda.w	d5, a0
 	movea.l	a0, a5
-	move.l	a0, ppu_wbase
-	move.w	d5, d4
-	ori.w	#0x03FF, d5
-	addq.w	#1, d5
-	cmpi.w	#0x3F00, d5
-	jbls	2f
-	move.w	#0x3F00, d5
-2:	sub.w	d4, d5			| bytes left in it
-	cmpa.w	#1, a2
+	move.l	a0, (ppu_wbase).w
+	neg.w	d5
+	addi.w	#0x400, d5		| bytes left in it
+	cmpi.w	#0x3C00, d4
+	jbcs	2f
+	subi.w	#0x100, d5		| (to $3F00)
+2:	cmpa.w	#1, a2
 	jbeq	3f
 	addi.w	#31, d5
 	lsr.w	#5, d5
-3:	subq.w	#1, d5			| (less this write)
-	move.w	d5, ppu_wleft
-	movem.l	(sp)+, d4-d5/a0
+3:	sub.w	d6, d5
+	move.w	d5, (ppu_wleft).w
+	movem.l	(sp)+, d4-d6/a0
 	rts
-8:	jbsr	ppu_vram_ptr		| CHR or the palette: one write at a time
+7:	cmpa.w	#1, a2
+	jbne	8f
+	andi.w	#0x1F, d4		| the palette, step 1: to the end of its 32 bytes
+	lea	(nes_pal).w, a0		| (render.s folds the backdrop's mirrors, $3F10
+	adda.w	d4, a0			| and the like, as it notes the run)
 	movea.l	a0, a5
-	move.l	a0, ppu_wbase
-	clr.w	ppu_wleft
-	movem.l	(sp)+, d4-d5/a0
+	move.l	a0, (ppu_wbase).w
+	moveq	#32, d5
+	sub.w	d4, d5
+	sub.w	d6, d5
+	move.w	d5, (ppu_wleft).w
+	movem.l	(sp)+, d4-d6/a0
+	rts
+8:	jbsr	ppu_vram_ptr		| CHR, or the palette by 32s: one write at a time
+	movea.l	a0, a5
+	move.l	a0, (ppu_wbase).w
+	moveq	#1, d5
+	sub.w	d6, d5
+	move.w	d5, (ppu_wleft).w
+	movem.l	(sp)+, d4-d6/a0
 	rts
 
 | d3.w (1-256) writes of d0 to $2007, for a translated fill loop: as many
@@ -608,9 +634,9 @@ rt_ppu_refill:
 	.globl	rt_ppu_fill
 rt_ppu_fill:
 	move.w	d4, -(sp)
-1:	move.w	ppu_wleft, d4		| writes the cache still takes
+1:	move.w	(ppu_wleft).w, d4		| writes the cache still takes
 	jbgt	2f
-	subq.w	#1, ppu_wleft		| none: one the usual way
+	subq.w	#1, (ppu_wleft).w		| none: one the usual way
 	jbsr	rt_ppu_refill
 	move.b	d0, (a5)
 	adda.l	a2, a5
@@ -620,7 +646,7 @@ rt_ppu_fill:
 2:	cmp.w	d3, d4
 	jbls	3f
 	move.w	d3, d4			| d4: as many as both allow
-3:	sub.w	d4, ppu_wleft
+3:	sub.w	d4, (ppu_wleft).w
 	sub.w	d4, d3
 	subq.w	#1, d4
 	cmpa.w	#1, a2
@@ -639,29 +665,29 @@ rt_ppu_fill:
 | v brought up to date with the writes the cache took; the cache emptied
 | (the next write refills it).
 ppu_sync:
-	cmpa.l	ppu_wbase, a5
+	cmpa.l	(ppu_wbase).w, a5
 	jbne	1f
-	clr.w	ppu_wleft		| (nothing written since)
+	clr.w	(ppu_wleft).w		| (nothing written since)
 	rts
 1:	jbsr	ren_note_writes		| (render.s: the run of writes that ends here)
 	move.l	d4, -(sp)
 	move.l	a5, d4
-	sub.l	ppu_wbase, d4
-	add.w	d4, ppu_addr
-	andi.w	#0x3FFF, ppu_addr
-	move.l	a5, ppu_wbase
-	clr.w	ppu_wleft
+	sub.l	(ppu_wbase).w, d4
+	add.w	d4, (ppu_addr).w
+	andi.w	#0x3FFF, (ppu_addr).w
+	move.l	a5, (ppu_wbase).w
+	clr.w	(ppu_wleft).w
 	move.l	(sp)+, d4
 	rts
 
 ppu_increment:
 	move.w	d4, -(sp)
 	moveq	#1, d4
-	btst	#2, ppu_ctrl+1
+	btst	#2, (ppu_ctrl+1).w
 	jbeq	1f
 	moveq	#32, d4
-1:	add.w	d4, ppu_addr
-	andi.w	#0x3FFF, ppu_addr
+1:	add.w	d4, (ppu_addr).w
+	andi.w	#0x3FFF, (ppu_addr).w
 	move.w	(sp)+, d4
 	rts
 
@@ -669,7 +695,7 @@ ppu_increment:
 | palette, or a scratch byte for CHR (CHR-ROM is not written).
 ppu_vram_ptr:
 	move.w	d4, -(sp)
-	move.w	ppu_addr, d4
+	move.w	(ppu_addr).w, d4
 	cmpi.w	#0x2000, d4
 	jbcs	3f
 	cmpi.w	#0x3F00, d4
@@ -687,7 +713,7 @@ ppu_vram_ptr:
 	movem.w	(sp)+, d4		| (flags kept)
 	jbne	5f
 	andi.w	#0x0F, d4
-5:	lea	nes_pal, a0
+5:	lea	(nes_pal).w, a0
 	adda.w	d4, a0
 	move.w	(sp)+, d4
 	rts
@@ -698,7 +724,7 @@ ppu_nt_ptr:
 	move.w	d4, -(sp)
 	andi.w	#0x0C00, d4		| nametable 0-3, times 4
 	lsr.w	#8, d4
-	lea	ppu_nt_base, a0
+	lea	(ppu_nt_base).w, a0
 	movea.l	(a0,d4.w), a0
 	move.w	(sp)+, d4
 	andi.w	#0x03FF, d4
@@ -707,15 +733,15 @@ ppu_nt_ptr:
 
 | ppu_nt_base for the mirroring in mmc3_mirror.
 ppu_set_mirroring:
-	move.l	#nes_vram, ppu_nt_base
-	move.l	#nes_vram+0x400, ppu_nt_base+12
-	tst.w	mmc3_mirror
+	move.l	#nes_vram, (ppu_nt_base).w
+	move.l	#nes_vram+0x400, (ppu_nt_base+12).w
+	tst.w	(mmc3_mirror).w
 	jbne	1f
-	move.l	#nes_vram+0x400, ppu_nt_base+4	| vertical: $2000=$2800, $2400=$2C00
-	move.l	#nes_vram, ppu_nt_base+8
+	move.l	#nes_vram+0x400, (ppu_nt_base+4).w	| vertical: $2000=$2800, $2400=$2C00
+	move.l	#nes_vram, (ppu_nt_base+8).w
 	rts
-1:	move.l	#nes_vram, ppu_nt_base+4	| horizontal: $2000=$2400, $2800=$2C00
-	move.l	#nes_vram+0x400, ppu_nt_base+8
+1:	move.l	#nes_vram, (ppu_nt_base+4).w	| horizontal: $2000=$2400, $2800=$2C00
+	move.l	#nes_vram+0x400, (ppu_nt_base+8).w
 	rts
 
 | ---------------------------------------------------------------- OAM DMA
@@ -728,10 +754,10 @@ rt_write_4014:
 	andi.w	#0x07FF, d4
 	lea	NES_RAM, a0
 	adda.w	d4, a0
-	lea	nes_oam, a1
-	moveq	#63, d4
-1:	move.l	(a0)+, (a1)+
-	dbra	d4, 1b
+	lea	(nes_oam).w, a1
+	.rept	64
+	move.l	(a0)+, (a1)+
+	.endr
 	movem.l	(sp)+, d4/a0-a1
 	rts
 
@@ -739,20 +765,20 @@ rt_write_4014:
 	.globl	rt_write_mmc3_8000, rt_write_mmc3_8001, rt_write_mmc3_A000, rt_write_mmc3_A001
 	.globl	rt_write_mmc3_C000, rt_write_mmc3_C001, rt_write_mmc3_E000, rt_write_mmc3_E001
 rt_write_mmc3_8000:
-	move.b	d3, mmc3_select+1
+	move.b	d3, (mmc3_select+1).w
 	rts
 | The game maps banks often, many times the one already there: those
 | writes cost nothing; a new one rewrites its window's 32 page entries.
 rt_write_mmc3_8001:
 	move.l	a0, -(sp)
 	moveq	#7, d4
-	and.w	mmc3_select, d4
-	lea	mmc3_regs, a0
+	and.w	(mmc3_select).w, d4
+	lea	(mmc3_regs).w, a0
 	cmp.b	(a0,d4.w), d3
 	jbeq	2f			| no change
 	subq.w	#6, d4
 	jbcs	3f			| CHR banks: kept for drawing
-	st	rt_pages_dirty		| PRG: R6 at $C000, R7 at $A000 (mode 1); the
+	st	(rt_pages_dirty).w		| PRG: R6 at $C000, R7 at $A000 (mode 1); the
 	move.b	d3, 6(a0,d4.w)		| page entries are put right when next needed
 	andi.w	#63, d3			| (rt_fix_pages: dirty set before and after, so
 	add.w	d3, d3			| that an interrupt in between cannot leave it
@@ -760,12 +786,12 @@ rt_write_mmc3_8001:
 	lea	rt_bank_base, a0
 	tst.w	d4
 	jbeq	1f
-	move.l	(a0,d3.w), rt_win_A000
-	st	rt_pages_dirty
+	move.l	(a0,d3.w), (rt_win_A000).w
+	st	(rt_pages_dirty).w
 	movea.l	(sp)+, a0
 	rts
-1:	move.l	(a0,d3.w), rt_win_C000
-	st	rt_pages_dirty
+1:	move.l	(a0,d3.w), (rt_win_C000).w
+	st	(rt_pages_dirty).w
 2:	movea.l	(sp)+, a0
 	rts
 3:	addq.w	#6, d4
@@ -825,16 +851,16 @@ rt_fix_pages:
 	.set	n, n+1
 	.endr
 	movem.l	d3/a0-a1, -(sp)		| none: the next table round is made this pair's
-	move.w	rt_table_next, d3
+	move.w	(rt_table_next).w, d3
 	addq.w	#2, d3
 	andi.w	#14, d3
-	move.w	d3, rt_table_next
-	lea	rt_table_keys, a0
+	move.w	d3, (rt_table_next).w
+	lea	(rt_table_keys).w, a0
 	move.w	(a0,d3.w), -(sp)	| (the pair it had)
 	move.w	d4, (a0,d3.w)
 	lsl.w	#8, d3
 	add.w	d3, d3			| (1024 bytes a table)
-	lea	rt_pagetable, a3
+	lea	(rt_pagetable).w, a3
 	adda.w	d3, a3
 	move.w	(sp)+, d3
 	eor.w	d4, d3			| a byte not zero: that window's bank differs
@@ -893,7 +919,7 @@ rt_fix_done:
 	lea	31*256(a1), a1
 	cmpa.l	0x37C(a3), a1
 	jbeq	7f
-6:	move.w	#7, rt_stack_check
+6:	move.w	#7, (rt_stack_check).w
 	bra	rt_crash
 7:	move.l	(sp)+, d3
 	.endif
@@ -914,7 +940,7 @@ rt_write_mmc3_A000:
 	bsr	ppu_sync		| (the mapping changes)
 	moveq	#1, d4
 	and.b	d3, d4
-	move.w	d4, mmc3_mirror
+	move.w	d4, (mmc3_mirror).w
 	jbsr	ppu_set_mirroring
 	rts
 rt_write_mmc3_A001:
@@ -928,33 +954,33 @@ rt_write_mmc3_A001:
 | and turning it back on delivers that at once, lines early (which then
 | ran the handler early every frame, and missed the true line).
 rt_write_mmc3_C000:
-	move.b	d3, mmc3_irq_latch+1
-	st	ren_latch_new		| (render.s: a new count, from now)
+	move.b	d3, (mmc3_irq_latch+1).w
+	st	(ren_latch_new).w		| (render.s: a new count, from now)
 	rts
 rt_write_mmc3_C001:
 	rts
 rt_write_mmc3_E000:
-	clr.w	mmc3_irq_on		| (the line interrupt stays on: see below)
+	clr.w	(mmc3_irq_on).w		| (the line interrupt stays on: see below)
 	rts
 rt_write_mmc3_E001:
-	move.w	#1, mmc3_irq_on
+	move.w	#1, (mmc3_irq_on).w
 	.ifdef	PROFILE
 	rts
 	.endif
 	move.w	d4, -(sp)
-	move.w	mmc3_irq_latch, d4
-	tst.w	ren_in_hint		| a count from the top of the frame (not one the
+	move.w	(mmc3_irq_latch).w, d4
+	tst.w	(ren_in_hint).w		| a count from the top of the frame (not one the
 	jbeq	2f			| IRQ handler sets for the lines after it): the
-	tst.w	ren_latch_new		| Genesis screen starts CROP lines into the
+	tst.w	(ren_latch_new).w		| Genesis screen starts CROP lines into the
 	jbne	1f			| NES's (render.s)
 2:	subq.w	#CROP, d4
 	jbcc	1f
 	moveq	#0, d4
-1:	move.w	d4, ren_reg10
+1:	move.w	d4, (ren_reg10).w
 	ori.w	#0x8A00, d4
 	move.w	d4, VDP_CTRL		| line counter
-	ori.w	#0x10, ren_reg0		| line interrupts on (render.s keeps register 0)
-	move.w	ren_reg0, VDP_CTRL
+	ori.w	#0x10, (ren_reg0).w		| line interrupts on (render.s keeps register 0)
+	move.w	(ren_reg0).w, VDP_CTRL
 	move.w	(sp)+, d4
 	rts
 
@@ -968,25 +994,25 @@ rt_hint:
 	addq.w	#4, d0
 	andi.w	#0x7FF, d0
 	move.w	d0, 0xFF2FFE
-	subq.w	#4, prof_lines
+	subq.w	#4, (prof_lines).w
 	jbgt	8f
-	move.w	mmc3_irq_latch, d0	| (the lines over carried into the next count)
+	move.w	(mmc3_irq_latch).w, d0	| (the lines over carried into the next count)
 	addq.w	#1, d0
-	add.w	d0, prof_lines
+	add.w	d0, (prof_lines).w
 	movem.l	(sp)+, d0/a0
 	jbra	9f
 8:	movem.l	(sp)+, d0/a0
 	rts
 9:
 	.endif
-	addq.w	#1, rt_hint_count
-	tst.w	mmc3_irq_on
+	addq.w	#1, (rt_hint_count).w
+	tst.w	(mmc3_irq_on).w
 	jbeq	1f
-	btst	#3, ppu_mask+1		| the MMC3 counts only lines the PPU draws: with the
+	btst	#3, (ppu_mask+1).w		| the MMC3 counts only lines the PPU draws: with the
 	jbne	2f			| background and sprites both off (the game loading a
-	btst	#4, ppu_mask+1		| level, which takes the port more than a frame) the
+	btst	#4, (ppu_mask+1).w		| level, which takes the port more than a frame) the
 	jbeq	1f			| NES has no IRQ to give
-2:	tst.b	rt_irq_disabled
+2:	tst.b	(rt_irq_disabled).w
 	jbne	1f
 	jbsr	ren_split_early		| render.s: the split as it was last frame, at once
 	movem.l	d0-d7/a0-a1/a3-a4/a6, -(sp)
@@ -997,15 +1023,15 @@ rt_hint:
 	or.l	8(sp), d0
 	andi.l	#0xFFFFFF00, d0
 	jbeq	7f
-	move.w	#6, rt_stack_check
+	move.w	#6, (rt_stack_check).w
 	bra	rt_crash
 7:
 	.endif
-	move.w	rt_irq_disabled, -(sp)	| RTI gives the interrupted code its I flag back
-	move.b	#1, rt_irq_disabled	| (the 6502 sets I as it takes the IRQ)
+	move.w	(rt_irq_disabled).w, -(sp)	| RTI gives the interrupted code its I flag back
+	move.b	#1, (rt_irq_disabled).w	| (the 6502 sets I as it takes the IRQ)
 	jbsr	rt_push_slots
 	jbsr	rt_clean_regs
-	addq.w	#1, rt_irq_count
+	addq.w	#1, (rt_irq_count).w
 	.ifdef	PROFILE
 	move.w	#0x2300, sr		| (line interrupts still sample)
 	.endif
@@ -1016,19 +1042,19 @@ rt_hint:
 	move.l	(sp)+, d0
 	cmpi.l	#0x49525131, (sp)+
 	jbeq	5f
-	move.w	#3, rt_stack_check
+	move.w	#3, (rt_stack_check).w
 	bra	rt_crash
 5:	cmpa.l	d0, a4
 	jbeq	6f
-	move.w	#4, rt_stack_check
+	move.w	#4, (rt_stack_check).w
 	bra	rt_crash
 6:
 	.else
 	jsr	NES_IRQ
 	.endif
 	jbsr	rt_pop_slots
-	st	rt_pages_dirty		| (as after the NMI)
-	move.w	(sp)+, rt_irq_disabled
+	st	(rt_pages_dirty).w		| (as after the NMI)
+	move.w	(sp)+, (rt_irq_disabled).w
 	jbsr	ren_split_late		| render.s: the split as the handler left it
 	movem.l	(sp)+, d0-d7/a0-a1/a3-a4/a6
 	rts
@@ -1044,10 +1070,10 @@ rt_ReadPadBits:
 	moveq	#0, d3
 	tst.b	d2
 	jbne	1f			| pad 2: none on this port
-	move.b	pad_now+1, d3
+	move.b	(pad_now+1).w, d3
 1:	move.b	d3, NES_RAM+0
 	clr.b	NES_RAM+1
-	clr.w	pad_shift
+	clr.w	(pad_shift).w
 	moveq	#0, d1
 	moveq	#0x10, d0
 	moveq	#0, d7
@@ -1093,19 +1119,19 @@ rt_read_pad:
 7:	btst	#3, d0			| Right
 	jbeq	8f
 	bset	#0, d2
-8:	move.w	d2, pad_now
+8:	move.w	d2, (pad_now).w
 	rts
 
 	.globl	rt_write_4016, rt_read_indexed, rt_write_indexed
 rt_write_4016:
 	btst	#0, d3
 	jbeq	1f
-	move.w	#1, pad_strobe
+	move.w	#1, (pad_strobe).w
 	rts
-1:	tst.w	pad_strobe
+1:	tst.w	(pad_strobe).w
 	jbeq	2f
-	move.w	pad_now, pad_shift	| strobe falls: latch the buttons
-	clr.w	pad_strobe
+	move.w	(pad_now).w, (pad_shift).w	| strobe falls: latch the buttons
+	clr.w	(pad_strobe).w
 2:	rts
 
 | d4.w = address ($4016 or $4017): the next button bit in d3.
@@ -1113,12 +1139,12 @@ rt_read_indexed:
 	cmpi.w	#0x4016, d4
 	jbne	2f
 	moveq	#0, d3
-	move.w	pad_shift, d4
+	move.w	(pad_shift).w, d4
 	btst	#7, d4			| buttons go out A first
 	jbeq	1f
 	moveq	#1, d3
 1:	add.b	d4, d4
-	move.w	d4, pad_shift
+	move.w	d4, (pad_shift).w
 	rts
 2:	moveq	#0, d3			| pad 2: none
 	rts
