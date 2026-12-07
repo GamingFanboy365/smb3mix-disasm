@@ -6,6 +6,8 @@ MEMORY
        the port's own variables go between them, where absolute short
        addressing reaches them; the 68000 stack is below $FF8000 */
     ram (rw) : ORIGIN = 0xFFFF8800, LENGTH = 0x5800
+    /* render.s's buffers, below the stack (test builds use $FF1000-$FF3FFF) */
+    ramlo (rw) : ORIGIN = 0xFFFF4000, LENGTH = 0x3000
 }
 SECTIONS
 {
@@ -19,5 +21,6 @@ SECTIONS
         . = ALIGN(2);
         RomEnd = .;
     } > rom
+    .bss.ren (NOLOAD) : { *(.bss.ren) } > ramlo
     .bss (NOLOAD) : { *(.bss .bss.*) *(COMMON) } > ram
 }

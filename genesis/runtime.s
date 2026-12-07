@@ -17,6 +17,7 @@
 	.equ	NES_NMI, c63_F488		| the game's vectors
 	.equ	NES_RESET, c63_FF48
 	.equ	NES_IRQ, c63_F781
+	.equ	CROP, 8			| render.s: NES lines above the Genesis screen
 
 | ---------------------------------------------------------------- RAM
 | Placed by md.ld at $FF8800-$FFDFFF (the NES's unused addresses), so
@@ -34,6 +35,7 @@ rt_pagetable:	.space 8*1024		| page tables, 256 longs each: the 68000 address of
 rt_irq_disabled: .space 2
 rt_in_nmi:	.space 2
 	.globl	mmc3_regs, mmc3_select, mmc3_irq_latch, ppu_mask, oam_addr, ppu_status, ppu_toggle
+	.globl	mmc3_mirror, mmc3_irq_on, ppu_ctrl, ppu_scroll_x, ppu_scroll_y, ppu_wbase
 mmc3_select:	.space 2
 mmc3_regs:	.space 8		| R0-R7
 mmc3_mirror:	.space 2		| $A000: 0 vertical, 1 horizontal
@@ -50,7 +52,9 @@ ppu_wbase:	.space 4		|   where a5 was when v was last brought up to date,
 	.globl	ppu_wleft
 ppu_wleft:	.space 2		|   and how many writes before the mapping changes
 ppu_toggle:	.space 2		| the $2005/$2006 write latch
+	.globl	ppu_tmp, ppu_2006_count
 ppu_tmp:	.space 2
+ppu_2006_count:	.space 2		| $2006 address writes completed
 ppu_scroll_x:	.space 2
 ppu_scroll_y:	.space 2
 ppu_readbuf:	.space 2
@@ -109,6 +113,7 @@ rt_start:
 	move.b	#0, mmc3_regs+7
 	clr.w	rt_pages_dirty
 	bsr	rt_build_pagetable
+	jbsr	ren_init
 	jbsr	ppu_set_mirroring
 	.ifdef	PROFILE			| profile builds: a line interrupt every 4 lines (every
 	move.w	#0x8A03, VDP_CTRL	| line slows the game enough to move its IRQs)
@@ -190,6 +195,7 @@ rt_open_bus:
 	.globl	rt_vint
 rt_vint:
 	movem.l	d0-d7/a0-a1/a3-a4/a6, -(sp)
+	jbsr	ren_vblank		| render.s: first the VDP's updates, while VBlank lasts
 	.ifdef	LOCKSTEP			| test builds: where VBlank found the 68000, 256 frames' worth
 	move.w	0xFF1FFE, d0
 	lea	0xFF2000, a0
@@ -215,6 +221,7 @@ rt_vint:
 	ori.w	#0x80, ppu_status	| the NES's VBlank flag
 	jbsr	rt_nmi
 	jbsr	apu_frame		| sound.s: the APU's frame, on the sound chips
+	jbsr	ren_prepare		| render.s: the next frame's updates, made ready
 	movem.l	(sp)+, d0-d7/a0-a1/a3-a4/a6
 	rts
 
@@ -508,12 +515,14 @@ rt_write_2006:
 	move.b	d3, ppu_tmp		| high byte
 	move.w	#1, ppu_toggle
 	rts
-1:	move.l	a5, ppu_wbase		| (the cache emptied: v is replaced, so what it
+1:	jbsr	ren_note_writes		| (render.s: the run of writes that ends here)
+	move.l	a5, ppu_wbase		| (the cache emptied: v is replaced, so what it
 	clr.w	ppu_wleft		| added does not matter)
 	move.b	d3, ppu_tmp+1
 	move.w	ppu_tmp, ppu_addr
 	andi.w	#0x3FFF, ppu_addr
 	clr.w	ppu_toggle
+	addq.w	#1, ppu_2006_count	| (render.s: a split that moves v)
 	rts
 | Runs of nametable writes (the game clears and fills whole screens this
 | way) take the fast path: the cache says where the byte goes.
@@ -534,6 +543,7 @@ rt_ppu_refill:
 	.ifdef	LOCKSTEP
 	addq.w	#1, 0xFF1FF0
 	.endif
+	jbsr	ren_note_writes		| (render.s: the run of writes that ends here)
 	movem.l	d4-d5/a0, -(sp)
 	move.l	a5, d4			| v brought up to date (ppu_sync)
 	sub.l	ppu_wbase, d4
@@ -616,7 +626,8 @@ ppu_sync:
 	jbne	1f
 	clr.w	ppu_wleft		| (nothing written since)
 	rts
-1:	move.l	d4, -(sp)
+1:	jbsr	ren_note_writes		| (render.s: the run of writes that ends here)
+	move.l	d4, -(sp)
 	move.l	a5, d4
 	sub.l	ppu_wbase, d4
 	add.w	d4, ppu_addr
@@ -893,17 +904,20 @@ rt_write_mmc3_A001:
 	rts
 | The MMC3's scanline IRQ, on the Genesis line interrupt (line counter =
 | the latch: the first comes latch+1 lines into the screen, as on the NES,
-| counted from the top of the screen as the AtGames handhelds need).
+| counted from the top of the screen as the AtGames handhelds need; less
+| CROP, as the Genesis screen starts CROP lines into the NES's). Once on,
+| the line interrupt stays on, and rt_hint ignores it while mmc3_irq_on is
+| clear: the VDP keeps a line interrupt that comes while it is off pending,
+| and turning it back on delivers that at once, lines early (which then
+| ran the handler early every frame, and missed the true line).
 rt_write_mmc3_C000:
 	move.b	d3, mmc3_irq_latch+1
+	st	ren_latch_new		| (render.s: a new count, from now)
 	rts
 rt_write_mmc3_C001:
 	rts
 rt_write_mmc3_E000:
-	clr.w	mmc3_irq_on
-	.ifndef	PROFILE
-	move.w	#0x8004, VDP_CTRL	| line interrupts off
-	.endif
+	clr.w	mmc3_irq_on		| (the line interrupt stays on: see below)
 	rts
 rt_write_mmc3_E001:
 	move.w	#1, mmc3_irq_on
@@ -912,9 +926,18 @@ rt_write_mmc3_E001:
 	.endif
 	move.w	d4, -(sp)
 	move.w	mmc3_irq_latch, d4
+	tst.w	ren_in_hint		| a count from the top of the frame (not one the
+	jbeq	2f			| IRQ handler sets for the lines after it): the
+	tst.w	ren_latch_new		| Genesis screen starts CROP lines into the
+	jbne	1f			| NES's (render.s)
+2:	subq.w	#CROP, d4
+	jbcc	1f
+	moveq	#0, d4
+1:	move.w	d4, ren_reg10
 	ori.w	#0x8A00, d4
 	move.w	d4, VDP_CTRL		| line counter
-	move.w	#0x8014, VDP_CTRL	| line interrupts on
+	ori.w	#0x10, ren_reg0		| line interrupts on (render.s keeps register 0)
+	move.w	ren_reg0, VDP_CTRL
 	move.w	(sp)+, d4
 	rts
 
@@ -948,6 +971,7 @@ rt_hint:
 	jbeq	1f			| NES has no IRQ to give
 2:	tst.b	rt_irq_disabled
 	jbne	1f
+	jbsr	ren_split_early		| render.s: the split as it was last frame, at once
 	movem.l	d0-d7/a0-a1/a3-a4/a6, -(sp)
 	.ifdef	LOCKSTEP
 	cmpi.l	#rt_text_end, 58(sp)
@@ -988,8 +1012,10 @@ rt_hint:
 	jbsr	rt_pop_slots
 	st	rt_pages_dirty		| (as after the NMI)
 	move.w	(sp)+, rt_irq_disabled
+	jbsr	ren_split_late		| render.s: the split as the handler left it
 	movem.l	(sp)+, d0-d7/a0-a1/a3-a4/a6
-1:	rts
+	rts
+1:	jbra	ren_hint_skip		| render.s: (the line counted)
 
 | ---------------------------------------------------------------- controllers
 | ReadPadBits, done natively: Y = pad; Temp_00 = its eight buttons (A in
