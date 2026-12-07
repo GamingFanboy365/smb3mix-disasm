@@ -446,6 +446,30 @@ class Recomp:
         if m in ('abs', 'abx', 'aby') and v >= 0x8000:
             rb = self.rom_bank(bank, insn, v)
             idx = {'abs': None, 'abx': 'd1', 'aby': 'd2'}[m]
+            nxt = (v & 0xE000) + 0x2000
+            if idx and nxt <= 0xE000 and v + 255 >= nxt:
+                # a table near a window's end, read past it: the index decides
+                # which bank (ExtraObj_SharedData1 is bank 62's last byte at
+                # $9FFF, read with Y from 1, so from the $A000 window's bank)
+                t = nxt - v
+                self.emit(f'cmpi.b #0x{t:02X},{idx}')
+                self.emit('jbcc 8f')
+                if rb is not None:
+                    self.emit(f'lea (prg{rb:02d}+0x{v - (FIXED.get(rb) or (v & 0xE000)):X}).l,a0', clobbers=False)
+                else:
+                    self.emit(f'movea.l (rt_win_{v & 0xE000:04X}).w,a0', clobbers=False)
+                    self.emit(f'lea 0x{v & 0x1FFF:X}(a0),a0', clobbers=False)
+                self.emit('jbra 9f')
+                self.out.append('8:')
+                if nxt == 0xE000:
+                    self.emit(f'lea (prg63-0x{t:X}).l,a0', clobbers=False)
+                else:
+                    self.emit(f'movea.l (rt_win_{nxt:04X}).w,a0', clobbers=False)
+                    self.emit(f'lea -0x{t:X}(a0),a0', clobbers=False)
+                self.out.append('9:')
+                self.emit(f'move.b (a0,{idx}.w),{dest}')
+                self.warnings.append(f'{self.where}: indexed read past the ${nxt:04X} window edge')
+                return
             if rb is not None:
                 addr = f'prg{rb:02d}+0x{v - (FIXED.get(rb) or (v & 0xE000)):X}'
                 if idx is None:
