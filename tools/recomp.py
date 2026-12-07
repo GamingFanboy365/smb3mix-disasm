@@ -152,6 +152,8 @@ class Recomp:
                 if name in self.labels and self.labels[name][0] is not None:
                     self.outside_entries.add(tuple(self.labels[name]))
         self.want = None                        # what the block being translated wants in a1 (see block_wants)
+        self.cur_hoist = {}                     # pointers the block reads from rt_ptr_slots (see find_hoists)
+        self.hoist_in, self.hoist_pre = {}, {}
         self.out = Out(self)
         self.flags = None
         self.a0 = None                          # the absolute address lea'd into a0, while known
@@ -471,12 +473,94 @@ class Recomp:
         """a1: where the pointer at zp points, for (zp),Y as (a1,d2.w) (a
         page's next one follows it, as the page table has them). a1 keeps
         it until something may change it (see track)."""
+        slot = self.cur_hoist.get(zp)
         if self.want is not None:
-            if not self.want_touched(self.want, zp):
+            if slot is not None:
+                self.want['lost'] = True        # (it comes from its slot)
+            elif not self.want_touched(self.want, zp):
                 self.want['zp'] = zp
             self.want = None
         if self.p1 != zp:
-            self.load_pointer(zp)
+            if slot is not None:
+                self.emit(f'movea.l (rt_ptr_slots+{4 * slot}).w,a1')
+                self.p1 = zp
+            else:
+                self.load_pointer(zp)
+
+    def find_hoists(self, bank, insns, blocks, block_of, succ, preds):
+        """Loops that read through more than one pointer, so that a1 cannot
+        keep them all: those of their pointers the loop cannot change are
+        worked out once, before it, into rt_ptr_slots, and read from there
+        in it (see pointer). A loop here is the blocks from a branch's
+        target back to the branch, entered only at the first, from one block
+        that runs on into it; with no call, jump or return in it, nothing
+        written to a bank register or through a pointer, and every write to
+        RAM at a known address or from a known base. Sets self.hoist_in
+        (block: {zp: slot}) and self.hoist_pre (block: [(zp, slot)])."""
+        self.hoist_in, self.hoist_pre = {}, {}
+        starts = [b[0] for b in blocks]
+        index = {b: k for k, b in enumerate(starts)}
+        taken = set()
+        for b in blocks:
+            last = insns[b[-1]]
+            if last['mnem'] not in BRANCH or last['value'] not in index:
+                continue
+            h = last['value']
+            if h > b[0] or h in taken:
+                continue
+            body = starts[index[h]:index[b[0]] + 1]
+            inside = set(body)
+            if inside & taken:
+                continue
+            outside_preds = [p for p in preds.get(h, ()) if p not in inside]
+            if len(outside_preds) != 1 or h in self.outside:
+                continue
+            pre = outside_preds[0]
+            pre_last = insns[blocks[index[pre]][-1]]
+            if pre_last['mnem'] in BRANCH or pre_last['mnem'] in ('JMP', 'RTS', 'RTI', 'BRK', 'JSR') \
+                    or pre_last['pc'] + pre_last['size'] != h or (bank, pre) in NATIVE \
+                    or self.fill_loop(insns, pre) or self.delay_loop(insns, pre):
+                continue
+            if any(x in self.outside or any(p not in inside for p in preds.get(x, ())) for x in body[1:]):
+                continue
+            used, written, ok = [], [], True
+            for x in body:
+                for pc in blocks[index[x]]:
+                    i = insns[pc]
+                    mn, m, v = i['mnem'], i['mode'], i['value']
+                    if mn in ('JSR', 'JMP', 'RTS', 'RTI', 'BRK', 'PLP', 'TXS'):
+                        ok = False
+                    if m == 'izy' and v not in used:
+                        used.append(v)
+                    stores = mn in ('STA', 'STX', 'STY') or (
+                        mn in ('INC', 'DEC', 'ASL', 'LSR', 'ROL', 'ROR') and m != 'acc')
+                    if mn == 'PHA' or mn == 'PHP':
+                        written.append((0x100, 0x1FF))
+                    if not stores:
+                        continue
+                    if m in ('zp', 'abs'):
+                        if v >= 0x8000:
+                            ok = False
+                        elif v < 0x800 or 0x6000 <= v < 0x8000:
+                            written.append((v, v))
+                    elif m in ('zpx', 'zpy'):
+                        written.append((v, v + 255))
+                    elif m in ('abx', 'aby') and (v < 0x800 or 0x6000 <= v < 0x8000):
+                        written.append((v, v + 255))
+                    elif m in ('abx', 'aby') and HW_LO <= v <= HW_HI:
+                        pass
+                    else:
+                        ok = False              # through a pointer, or to ROM
+            if not ok or len(used) < 2:
+                continue
+            keep = [zp for zp in used if not any(lo <= zp + 1 and zp <= hi for lo, hi in written)]
+            if not keep:
+                continue
+            slots = {zp: k for k, zp in enumerate(keep[:4])}
+            for x in body:
+                self.hoist_in[x] = slots
+            self.hoist_pre[pre] = sorted(slots.items(), key=lambda t: t[1])
+            taken |= inside
 
     def static_select(self):
         """The MMC3 register (0-7) a $8001 write at self.pc goes to, if
@@ -806,6 +890,7 @@ class Recomp:
                     preds[block_of[t]].append(b[0])
         self.outside = {pc for pc in pcs if (bank, pc) in self.outside_entries}
         self.preds = preds
+        self.find_hoists(bank, insns, blocks, block_of, succ, preds)
         n_out, n_warn = len(self.out), len(self.warnings)
         self.succ = succ
         before = {}
@@ -886,6 +971,8 @@ class Recomp:
                 continue
             self.where = f'bank {bank} ${pc:04X}'
             self.cur_pc, self.cur_insns, self.block_of = pc, insns, block_of
+            if pc in starts:
+                self.cur_hoist = self.hoist_in.get(pc, {})
             if pc in starts or self.flags is None:
                 self.flags = {f: ('home',) for f in 'NZCV'}
                 if (bank, pc) in self.label_at:
@@ -966,6 +1053,10 @@ class Recomp:
                 if i['mnem'] == 'JSR' and i['value'] == DISPATCH:
                     continue
                 self.materialize(''.join(sorted(live_out[block_of[pc]])))
+                for zp, slot in self.hoist_pre.get(block_of[pc], ()):
+                    # (a loop's pointers it cannot change, worked out once)
+                    self.load_pointer(zp)
+                    self.emit(f'move.l a1,(rt_ptr_slots+{4 * slot}).w')
                 if before is not None and nxt in starts:
                     self.preload(nxt, block_of[pc], before, exits)
             if ends:

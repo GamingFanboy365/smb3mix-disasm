@@ -75,7 +75,9 @@ rt_irq_count:	.space 2		| IRQs passed on to the game
 rt_hint_count:	.space 2		| line interrupts taken
 rt_nmi_held:	.space 2		| test builds: an NMI waits for the main loop
 prof_lines:	.space 2		| profile builds: lines until the MMC3's IRQ
-	.globl	rt_pages_dirty
+	.globl	rt_pages_dirty, rt_ptr_slots
+rt_ptr_slots:	.space 16		| pointers a loop reads but cannot change, worked out before it
+					| (recomp.py's find_hoists); the NMI and IRQ keep them
 rt_pages_dirty:	.space 2		| set: a bank switch since the page table was last put right
 rt_table_keys:	.space 16		| each page table's banks: R6 ($C000), R7 ($A000)
 rt_table_next:	.space 2		| the table last made, times 2: the next one after it is reused
@@ -233,6 +235,7 @@ rt_nmi:
 	bsr	rt_read_pad		| (the pad as the NMI runs: tools/lockstep.py gives
 	.endif				| each game frame its buttons)
 	move.w	#1, rt_in_nmi
+	jbsr	rt_push_slots
 	jbsr	rt_clean_regs
 	move.w	rt_irq_disabled, -(sp)	| restored after: RTI gives the interrupted code its I flag back
 	move.b	#1, rt_irq_disabled	| (the 6502 sets I as it takes the NMI)
@@ -270,6 +273,7 @@ rt_nmi:
 	.endif
 	st	rt_pages_dirty		| (the handler's bank switches may have reused the table
 	move.w	(sp)+, rt_irq_disabled	| the interrupted code's a3 is at)
+	jbsr	rt_pop_slots
 	clr.w	rt_in_nmi
 1:	rts
 
@@ -292,6 +296,20 @@ rt_held_nmi:
 	move.w	(sp)+, sr
 	rts
 	.endif
+
+| rt_ptr_slots onto the stack, under the return address, and back: an
+| interrupt handler's loops may use them. d0-d3/a0 are changed (the
+| handlers' callers have saved them).
+rt_push_slots:
+	movea.l	(sp)+, a0
+	movem.l	rt_ptr_slots, d0-d3
+	movem.l	d0-d3, -(sp)
+	jmp	(a0)
+rt_pop_slots:
+	movea.l	(sp)+, a0
+	movem.l	(sp)+, d0-d3
+	movem.l	d0-d3, rt_ptr_slots
+	jmp	(a0)
 
 | An interrupt can find the runtime's own code using d0-d2 for other
 | things (a bank's address, say); the NES handler is given them as bytes,
@@ -943,6 +961,7 @@ rt_hint:
 	.endif
 	move.w	rt_irq_disabled, -(sp)	| RTI gives the interrupted code its I flag back
 	move.b	#1, rt_irq_disabled	| (the 6502 sets I as it takes the IRQ)
+	jbsr	rt_push_slots
 	jbsr	rt_clean_regs
 	addq.w	#1, rt_irq_count
 	.ifdef	PROFILE
@@ -965,6 +984,7 @@ rt_hint:
 	.else
 	jsr	NES_IRQ
 	.endif
+	jbsr	rt_pop_slots
 	st	rt_pages_dirty		| (as after the NMI)
 	move.w	(sp)+, rt_irq_disabled
 	movem.l	(sp)+, d0-d7/a0-a1/a3-a4/a6
