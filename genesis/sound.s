@@ -427,7 +427,10 @@ apu_sweep:
 	addq.w	#1, d3			| the PSG's divider: the period + 1
 	cmpi.w	#1023, d3
 	bls.s	3f
-	lsr.w	#1, d3			| (an octave up, beyond the PSG's range)
+	lsr.w	#1, d3			| (an octave up, beyond the PSG's range;
+	cmpi.w	#1024, d3		| and 2048, from the highest period, to 1023)
+	bne.s	3f
+	subq.w	#1, d3
 3:	cmp.w	(psg_div+2*\ch).w, d3
 	beq.s	7f
 	move.w	d3, (psg_div+2*\ch).w
