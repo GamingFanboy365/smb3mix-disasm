@@ -741,10 +741,11 @@ apu_init_chips:
 | still boot.s's), then the Z80 started. (Its reset resets the YM2612.)
 z80_load:
 	move.l	a2, -(sp)
-	lea	(Z80_RAM).l, a1
-	move.w	#0x1FFF, d0		| all of it cleared first
-1:	clr.b	(a1,d0.w)
+	lea	(Z80_CMD).l, a1		| the command block cleared (no command)
+	moveq	#7, d0
+1:	clr.b	(a1)+
 	dbf	d0, 1b
+	lea	(Z80_RAM).l, a1
 	lea	z80_prog, a0
 	move.w	#Z80_PROG_LEN-1, d0
 1:	move.b	(a0)+, (a1)+
