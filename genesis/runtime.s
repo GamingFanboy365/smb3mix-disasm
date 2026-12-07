@@ -749,24 +749,24 @@ rt_write_mmc3_8001:
 | rt_write_mmc3_8001: dirty set before and after. d3 and a0 are changed.
 	.globl	rt_map_r6, rt_map_r7
 rt_map_r7:
-	st	rt_pages_dirty
-	move.b	d3, mmc3_regs+7
+	st	(rt_pages_dirty).w
+	move.b	d3, (mmc3_regs+7).w
 	andi.w	#63, d3
 	add.w	d3, d3
 	add.w	d3, d3
 	lea	rt_bank_base, a0
-	move.l	(a0,d3.w), rt_win_A000
-	st	rt_pages_dirty
+	move.l	(a0,d3.w), (rt_win_A000).w
+	st	(rt_pages_dirty).w
 	rts
 rt_map_r6:
-	st	rt_pages_dirty
-	move.b	d3, mmc3_regs+6
+	st	(rt_pages_dirty).w
+	move.b	d3, (mmc3_regs+6).w
 	andi.w	#63, d3
 	add.w	d3, d3
 	add.w	d3, d3
 	lea	rt_bank_base, a0
-	move.l	(a0,d3.w), rt_win_C000
-	st	rt_pages_dirty
+	move.l	(a0,d3.w), (rt_win_C000).w
+	st	(rt_pages_dirty).w
 	rts
 
 | Translated code calls this to read the page table while rt_pages_dirty is
