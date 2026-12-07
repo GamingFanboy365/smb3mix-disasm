@@ -86,7 +86,14 @@ WRITES_REG = {'LDA': 'A', 'LDX': 'X', 'LDY': 'Y', 'TAX': 'X', 'TAY': 'Y', 'TXA':
 # Hardware registers whose write only keeps the value somewhere (or
 # nothing): translated inline
 HW_STORE = {'2001': 'ppu_mask+1', '2003': 'oam_addr+1', 'mmc3_8000': 'mmc3_select+1',
-            'mmc3_C000': 'mmc3_irq_latch+1', 'mmc3_A001': None, 'mmc3_C001': None}
+            'mmc3_C000': 'mmc3_irq_latch+1', 'mmc3_A001': None, 'mmc3_C001': None,
+            # (the APU's registers that sound.s only keeps; the others start
+            # counters or set flags, and stay calls)
+            '4000': 'apu_regs+0x00', '4002': 'apu_period1+1', '4004': 'apu_regs+0x04',
+            '4006': 'apu_period2+1', '4008': 'apu_regs+0x08', '400A': 'apu_regs+0x0A',
+            '400C': 'apu_regs+0x0C', '400E': 'apu_regs+0x0E', '4010': 'apu_regs+0x10',
+            '4011': 'apu_regs+0x11', '4012': 'apu_regs+0x12', '4013': 'apu_regs+0x13',
+            '4017': 'apu_regs+0x17'}
 
 # The main loop's waits for the frame (DrawPPUStringNow, and the title's
 # Title_SetPPUString); test builds run an NMI held back there (runtime.s,
