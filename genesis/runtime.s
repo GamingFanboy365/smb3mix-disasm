@@ -240,8 +240,8 @@ rt_nmi:
 	addq.w	#1, rt_lag_frames
 	rts
 8:	clr.w	rt_nmi_held
-	bsr	rt_read_pad		| (the pad as the NMI runs: tools/lockstep.py gives
-	.endif				| each game frame its buttons)
+	bsr	rt_lockstep_pad		| (the buttons tools/lockstep.py gives this game frame)
+	.endif
 	move.w	#1, rt_in_nmi
 	jbsr	rt_push_slots
 	jbsr	rt_clean_regs
@@ -251,17 +251,21 @@ rt_nmi:
 	jbne	4f
 	addq.w	#1, rt_lag_frames
 	jbra	2f
-4:	addq.w	#1, rt_game_frames
+4:
+	.ifdef	LOCKSTEP			| test builds: NES RAM as the NMI begins, for tools/lockstep.py,
+	.ifndef	PROFILE			| at $FF1000 for an even game frame, $FF3800 for an odd one (a
+	lea	NES_RAM, a0		| held NMI can run late in one of its frames, and the next on
+	lea	0xFF1000, a1		| time); made before rt_game_frames counts it, so that it is
+	btst	#0, rt_game_frames+1	| whole once the count shows
+	jbne	3f
+	lea	0xFF3800, a1
+3:	move.w	#511, d0
+7:	move.l	(a0)+, (a1)+
+	dbra	d0, 7b
+	.endif
+	.endif
+	addq.w	#1, rt_game_frames
 2:
-	.ifdef	LOCKSTEP			| test builds: NES RAM as the NMI begins, for tools/lockstep.py
-	.ifndef	PROFILE
-	lea	NES_RAM, a0
-	lea	0xFF1000, a1
-	move.w	#511, d0
-3:	move.l	(a0)+, (a1)+
-	dbra	d0, 3b
-	.endif
-	.endif
 	.ifdef	LOCKSTEP			| test builds: the NMI must leave the 68000 stack as it found it
 	move.l	#0x4E4D4931, -(sp)
 	move.l	a4, -(sp)
@@ -286,6 +290,19 @@ rt_nmi:
 1:	rts
 
 	.ifdef	LOCKSTEP
+| Test builds: the buttons of the game frame the NMI starts, from the four
+| tools/lockstep.py leaves at $FF1FF8 (by game frame, round them), rather
+| than the pad: a Genesis frame can hold two game frames (a held NMI run
+| late in it, then its own), and the pad only one state.
+rt_lockstep_pad:
+	move.w	rt_game_frames, d0
+	andi.w	#3, d0
+	lea	0xFF1FF8, a0
+	moveq	#0, d2
+	move.b	(a0,d0.w), d2
+	move.w	d2, pad_now
+	rts
+
 | Test builds: called as the main loop waits for the frame; an NMI held
 | back (rt_nmi) runs now, as if VBlank came now.
 	.globl	rt_held_nmi

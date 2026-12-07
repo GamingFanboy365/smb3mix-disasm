@@ -4,12 +4,15 @@
     lockstep.py baserom.nes PORT.bin FRAMES [--input SCRIPT] [--core atgames]
 
 PORT.bin must be a test build (tools/mdbuild.py --lockstep): it copies NES RAM
-to $FF1000 as each NMI begins. A "game frame" is an NMI that finds the main
-loop waiting for it ($1C set). A test build holds each NMI back until the
-main loop waits for it, so that it never lags either: this compares what
-the translated code does, not how fast it is (tools/mdbuild.py's normal
-build is the one for that). Both are compared, and given their input, by
-game frame:
+to $FF1000 (even game frames) or $FF3800 (odd ones) as each NMI begins, and
+takes each game frame's buttons from $FF1FF8-$FF1FFB, where this leaves
+them, so that a Genesis frame with two game frames in it (a held NMI run
+late in the frame, then the frame's own) keeps both, each with its buttons.
+A "game frame" is an NMI that finds the main loop waiting for it ($1C set).
+A test build holds each NMI back until the main loop waits for it, so that
+it never lags either: this compares what the translated code does, not how
+fast it is (tools/mdbuild.py's normal build is the one for that). Both are
+compared, and given their input, by game frame:
 
 1. nesemu.py runs the input script (its frames are the NES's frames), on a
    NES with four times the CPU time a frame so that it never lags (see
@@ -22,6 +25,7 @@ game frame:
    are left out).
 """
 
+import ctypes
 import os
 import re
 import sys
@@ -68,17 +72,24 @@ def symbol(name):
 def port_game_frames(port, frames, buttons_by_gf, core):
     md = mdharness.MD(port, core=core)
     gf_addr = symbol('rt_game_frames')
+    ram = ctypes.cast(md.lib.retro_get_memory_data(mdharness.RETRO_MEMORY_SYSTEM_RAM),
+                      ctypes.POINTER(ctypes.c_ubyte))
     out = []
     last = 0
     for _ in range(frames):
         gf = int.from_bytes(md.ram()[gf_addr:gf_addr + 2], 'big')
         bits = buttons_by_gf[gf] if gf < len(buttons_by_gf) else 0
+        for g in range(gf, gf + 4):         # the next game frames' buttons, for its NMIs
+            b = buttons_by_gf[g] if g < len(buttons_by_gf) else 0
+            pad = int(f'{b:08b}'[::-1], 2)  # (A in bit 7, as runtime.s's pad_now)
+            ram[(0x1FF8 + (g & 3)) ^ 1] = pad   # (the core keeps 16-bit words in host order)
         md.run_frame([b for m, b in NES_TO_MD if bits & m])
         r = md.ram()
         now = int.from_bytes(r[gf_addr:gf_addr + 2], 'big')
-        if now != last:                     # a game frame began: its NMI-time copy
-            out.append(r[0x1000:0x1800])
-            last = now
+        for g in range(last + 1, now + 1):  # game frames that began: their NMI-time copies
+            base = 0x3800 if g & 1 else 0x1000
+            out.append(r[base:base + 0x800])
+        last = now
     return out
 
 
