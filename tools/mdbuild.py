@@ -12,7 +12,9 @@ $FF2FFE), with the MMC3's scanline counter kept by those interrupts.
 1. tools/asm6502.py exports the disassembly (src/) as build/prg.json;
 2. tools/recomp.py translates its 6502 code into build/md-gen/code.s;
 3. the 64 PRG banks are taken from the user's ROM (after checking it is the
-   expected one) into build/md-gen/prg.bin, for the data the code reads;
+   expected one) into build/md-gen/prg.bin, for the data the code reads,
+   and its CHR-ROM is converted to Genesis tiles (write_chr) for
+   genesis/render.s;
 4. genesis/*.s and build/md-gen/*.s are assembled with the distribution's
    GNU binutils for the 68000 and linked with genesis/md.ld; the header
    checksum is filled in.
@@ -21,6 +23,7 @@ Everything made goes to build/; nothing of the game is committed.
 
 import glob
 import hashlib
+import math
 import os
 import struct
 import subprocess
@@ -35,6 +38,76 @@ def run(args, **kw):
     if r.returncode:
         sys.exit(os.path.basename(args[0]) + ' failed:\n' + (r.stderr or r.stdout)[-4000:])
     return r.stdout
+
+
+def nes_color(c):
+    """An RGB guess (0-1 each) for NES colour c, from how the PPU makes its
+    video signal: each colour is a square wave between two voltage levels set
+    by the colour's row (bits 4-5), high for half of the colour clock at a
+    phase set by its hue (bits 0-3). Hue 0 stays at the high level (grey),
+    hue 13 at the low one, 14 and 15 are black. The luma is the wave's mean;
+    the chroma is its fundamental, at the hue's phase (30 degrees a step,
+    hue 8 being the colour burst's). Luma and chroma then go through the
+    usual YUV to RGB sums."""
+    low = (0.350, 0.518, 0.962, 1.550)            # volts, by row
+    high = (1.094, 1.506, 1.962, 1.962)
+    black, white = 0.518, 1.962
+    hue, row = c & 15, (c >> 4) & 3
+    if hue >= 14:
+        return (0.0, 0.0, 0.0)
+    lo, hi = low[row], high[row]
+    if hue == 0:
+        lo = hi
+    elif hue == 13:
+        hi = lo
+    y = ((lo + hi) / 2 - black) / (white - black)
+    # a square wave's fundamental is 4/pi of its half swing; a TV's chroma
+    # filter passes somewhat less, hence 0.75
+    a = (hi - lo) / 2 * 4 / math.pi * 0.75 / (white - black) if 1 <= hue <= 12 else 0.0
+    ang = math.radians((hue - 8) * 30 + 165)
+    u, v = a * math.cos(ang), a * math.sin(ang)
+    rgb = (y + 1.140 * v, y - 0.395 * u - 0.581 * v, y + 2.032 * u)
+    return tuple(min(1.0, max(0.0, x)) for x in rgb)
+
+
+def md_color(c):
+    """NES colour c as a Genesis CRAM word (----BBB-GGG-RRR-)."""
+    r, g, b = (round(x * 7) for x in nes_color(c))
+    return b << 9 | g << 5 | r << 1
+
+
+def write_chr(chr_rom, gen):
+    """The CHR-ROM as Genesis tiles, in two forms, for runtime.s's renderer
+    (render.s) to copy to VRAM with DMA: background tiles keep the NES's
+    pixel values 0-3 (colours 1-3 of a palette line), sprite tiles have 1-3
+    moved to 5-7 (0 stays transparent), so that each of the four palette
+    lines holds a background palette and a sprite palette. A 1 KB CHR bank
+    becomes 2 KB (64 tiles), at bank * 2 KB in each form. Also the NES
+    colours as CRAM words (md_color)."""
+    expand = []                                   # (low plane, high plane) byte -> 4 bytes, per form
+    for form in (0, 4):
+        t = []
+        for lo in range(256):
+            for hi in range(256):
+                px = [(lo >> (7 - i) & 1) | (hi >> (7 - i) & 1) << 1 for i in range(8)]
+                px = [p + form if p else 0 for p in px]
+                t.append(bytes(px[i] << 4 | px[i + 1] for i in range(0, 8, 2)))
+        expand.append(t)
+    for name, t in zip(('chr-bg.bin', 'chr-spr.bin'), expand):
+        out = bytearray()
+        for tile in range(0, len(chr_rom), 16):
+            for row in range(8):
+                out += t[chr_rom[tile + row] << 8 | chr_rom[tile + 8 + row]]
+        open(os.path.join(gen, name), 'wb').write(out)
+    lines = ['| The CHR-ROM as Genesis tiles (tools/mdbuild.py, write_chr), and the NES colours.',
+             '\t.section .rodata.chr,"a"', '\t.balign 2048',
+             '\t.globl chr_bg, chr_spr, nes_colors',
+             'chr_bg:', f'\t.incbin "{os.path.join(gen, "chr-bg.bin")}"',
+             'chr_spr:', f'\t.incbin "{os.path.join(gen, "chr-spr.bin")}"',
+             'nes_colors:']
+    for i in range(0, 64, 8):
+        lines.append('\t.word ' + ', '.join(f'0x{md_color(c):03X}' for c in range(i, i + 8)))
+    open(os.path.join(gen, 'chr.s'), 'w').write('\n'.join(lines) + '\n')
 
 
 def main():
@@ -70,9 +143,11 @@ def main():
         lines.append(f'\t.incbin "{os.path.join(gen, "prg.bin")}", 0x{b * 0x2000:X}, 0x2000')
     open(os.path.join(gen, 'prg.s'), 'w').write('\n'.join(lines) + '\n')
     run([py, '-I', os.path.join(ROOT, 'tools', 'z80drv.py'), os.path.join(gen, 'z80drv.s')])
+    write_chr(rom[16 + 64 * 0x2000:16 + 64 * 0x2000 + 256 * 0x400], gen)
     objs = []
     for src in sorted(glob.glob(os.path.join(ROOT, 'genesis', '*.s'))) + \
-            [os.path.join(gen, 'code.s'), os.path.join(gen, 'prg.s'), os.path.join(gen, 'z80drv.s')]:
+            [os.path.join(gen, 'code.s'), os.path.join(gen, 'prg.s'), os.path.join(gen, 'z80drv.s'),
+             os.path.join(gen, 'chr.s')]:
         obj = os.path.join(obj_dir, os.path.basename(src)[:-2] + '.o')
         run(['m68k-linux-gnu-as', '-m68000', '--register-prefix-optional', '-I', gen] +
             (['--defsym', 'LOCKSTEP=1'] if lockstep else []) +
