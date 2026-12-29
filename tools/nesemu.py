@@ -143,6 +143,13 @@ class NES:
         self.readbuf = 0
         self.mirroring = 0
         self.scroll_x = self.scroll_y = 0
+        # The picture, drawn a scanline at a time while self.picture is a
+        # list: draw_line appends each line's 256 NES colours to it.
+        self.picture = None
+        self.line = 0
+        self.fine_x = 0
+        self.pic_t = 0              # the scroll as the PPU keeps it: to be,
+        self.pic_v = 0              # and as the lines go
         # input
         self.script = script
         self.buttons = 0
@@ -299,6 +306,7 @@ class NES:
                 self.nmi_pending = True
             self.ppuctrl = v
             self.t = (self.t & 0x73FF) | ((v & 3) << 10)
+            self.pic_t = (self.pic_t & 0x73FF) | ((v & 3) << 10)
         elif reg == 1:
             self.ppumask = v
         elif reg == 3:
@@ -309,8 +317,11 @@ class NES:
         elif reg == 5:
             if self.w == 0:
                 self.scroll_x = v
+                self.fine_x = v & 7
+                self.pic_t = (self.pic_t & 0x7FE0) | (v >> 3)
             else:
                 self.scroll_y = v
+                self.pic_t = (self.pic_t & 0x0C1F) | ((v & 7) << 12) | ((v & 0xF8) << 2)
             self.w ^= 1
         elif reg == 6:
             if self.w == 0:
@@ -318,6 +329,7 @@ class NES:
             else:
                 self.t = (self.t & 0x7F00) | v
                 self.v = self.t
+                self.pic_t = self.pic_v = self.t
             self.w ^= 1
         elif reg == 7:
             kind, i = self.ppu_addr(self.v)
@@ -327,7 +339,79 @@ class NES:
                 self.vram[i] = v
             self.v = (self.v + (32 if self.ppuctrl & 4 else 1)) & 0x7FFF
 
+    def draw_line(self, line):
+        """One line of the picture, with the scroll, banks, palette and
+        PPUMASK as they are now; at most eight sprites, as on the NES.
+        Called halfway along the line: a change made during a line shows on
+        it if it comes in its first half."""
+        mask = self.ppumask
+        out = [0] * 256                 # palette index: 0 the backdrop
+        v = self.pic_v
+        if mask & 0x08:
+            base = 0x1000 if self.ppuctrl & 0x10 else 0
+            fy = v >> 12
+            row = []
+            for _ in range(33):
+                tile = self.vram[self.ppu_addr(0x2000 | (v & 0xFFF))[1]]
+                attr = self.vram[self.ppu_addr(0x23C0 | (v & 0xC00) | ((v >> 4) & 0x38)
+                                               | ((v >> 2) & 7))[1]]
+                pal = ((attr >> (((v >> 4) & 4) | (v & 2))) & 3) << 2
+                lo = self.chr_byte(base + tile * 16 + fy)
+                hi = self.chr_byte(base + tile * 16 + fy + 8)
+                for b in range(7, -1, -1):
+                    c = ((lo >> b) & 1) | (((hi >> b) & 1) << 1)
+                    row.append(pal | c if c else 0)
+                v = v ^ 0x41F if v & 0x1F == 0x1F else v + 1
+            out = row[self.fine_x:self.fine_x + 256]
+            if not mask & 0x02:
+                out[:8] = [0] * 8
+        if mask & 0x10:
+            height = 16 if self.ppuctrl & 0x20 else 8
+            done = [False] * 256        # the first sprite with a pixel there has it,
+            found = 0                   # though the background then hide it
+            for n in range(0, 256, 4):
+                y, tile, at, x = self.oam[n:n + 4]
+                r = line - y - 1
+                if y >= 0xEF or not 0 <= r < height:
+                    continue
+                found += 1
+                if found > 8:
+                    break
+                if at & 0x80:
+                    r = height - 1 - r
+                if height == 16:
+                    addr = (tile & 1) * 0x1000 + (tile & 0xFE) * 16 + (r & 8) * 2 + (r & 7)
+                else:
+                    addr = (0x1000 if self.ppuctrl & 8 else 0) + tile * 16 + r
+                lo, hi = self.chr_byte(addr), self.chr_byte(addr + 8)
+                for col in range(8):
+                    b = col if at & 0x40 else 7 - col
+                    c = ((lo >> b) & 1) | (((hi >> b) & 1) << 1)
+                    px = x + col
+                    if c and px < 256 and not done[px] and (px >= 8 or mask & 0x04):
+                        done[px] = True
+                        if not (at & 0x20 and out[px]):
+                            out[px] = 0x10 | (at & 3) << 2 | c
+        self.picture.append(bytes(self.palette[i] & 0x3F for i in out))
+
+    def next_line(self):
+        """Dots 256-257: the scroll goes down a line, and back to the left."""
+        if self.ppumask & 0x18:
+            v = self.pic_v
+            if v & 0x7000 != 0x7000:
+                v += 0x1000
+            else:
+                v &= 0x0FFF
+                y = (v >> 5) & 31
+                if y == 29:
+                    y, v = 0, v ^ 0x0800
+                else:
+                    y = (y + 1) & 31
+                v = (v & 0x7C1F) | (y << 5)
+            self.pic_v = (v & 0x7BE0) | (self.pic_t & 0x041F)
+
     def scanline(self, line):
+        self.line = line + 1            # (the line that starts)
         rendering = self.ppumask & 0x18
         if line == 241:
             self.ppustatus |= 0x80
@@ -335,7 +419,13 @@ class NES:
                 self.nmi_pending = True
         elif line == 261:
             self.ppustatus &= 0x1F
-        if (line < 240 or line == 261) and rendering:
+        if self.picture is None:
+            self.clock_irq(line)
+        elif line == 261 and rendering:
+            self.pic_v = self.pic_t
+
+    def clock_irq(self, line):
+        if (line < 240 or line == 261) and self.ppumask & 0x18:
             if line == (self.oam[0] + 1) and line < 240:
                 self.ppustatus |= 0x40
             if self.irq_counter == 0 or self.irq_reload:
@@ -623,10 +713,25 @@ class NES:
         for f, kind, a, b in self.script:
             events[f].append((kind, a, b))
         self.apply_events(events, 0)
+        # A picture's line also stops at dots 128 (it is drawn), 256 (the
+        # scroll moves on) and 260 (the MMC3 counts it); without one, all is
+        # done at the line's end.
+        dots = [128, 256, 260]
+        part = 0
         while self.frame < frames:
             self.step()
+            while (self.picture is not None and part < 3
+                   and self.cycles >= next_line - (341 - dots[part]) / 3 * self.speed):
+                if part == 0 and line < 240:
+                    self.draw_line(line)
+                elif part == 1 and line < 240:
+                    self.next_line()
+                elif part == 2:
+                    self.clock_irq(line)
+                part += 1
             if self.cycles >= next_line:
                 self.scanline(line)
+                part = 0
                 line += 1
                 next_line += line_cycles
                 if line == 262:

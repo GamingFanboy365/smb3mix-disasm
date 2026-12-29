@@ -268,6 +268,17 @@ Requirements carried over from the owner's other Genesis work:
   the game's wait for the next frame (ren_idle), a run at a time until
   the next NMI, not in the NMI's own time. They can so be drawn a frame
   or two late when the game is busy, and never make it late.
+- The picture against the NES's: with `picture` set to a list, nesemu.py
+  draws its frames line by line (scroll, banks and PPUMASK as they are at
+  each line, eight sprites a line), and the port's frames can be compared
+  with them pixel by pixel through mdbuild.py's `md_color`. In World 1
+  (title, menu, map, 1-1) what differs is what comes a frame or two
+  sooner or later, and one line of the title's split. The game's IRQ
+  handler has three forms, whose changes reach the picture at NES lines
+  194 (title), 193 (map) and 194 with 193 left blank (levels, the picture
+  being off as it sets PPUADDR); the stages at the end of worlds 2, 4, 5,
+  6, 8 and 9 use the same. The Genesis shows NES lines 8-231 (its picture
+  is 224 lines high; most TVs hid the rest).
 - A late frame (the game still busy at VBlank): the NES would take the
   NMI anyway, and in the map and levels (NMI_Mode $C0) the game's
   handler copes, as the NES can be late there too; so the port takes it

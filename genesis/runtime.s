@@ -88,7 +88,7 @@ rt_table_keys:	.space 16		| each page table's banks: R6 ($C000), R7 ($A000)
 rt_table_next:	.space 2		| the table last made, times 2: the next one after it is reused
 rt_code_cache:	.space 2048		| rt_find_code's last finds: 256 of (6502 address.w, unused.w, code.l)
 	.globl	rt_idle_spins
-rt_idle_spins:	.space 4		| turns of the main loop's wait for the frame (72 cycles each)
+rt_idle_spins:	.space 4		| turns of the main loop's wait for the frame (92 cycles each)
 
 | ---------------------------------------------------------------- start
 	.text
@@ -531,7 +531,14 @@ rt_write_2000:
 	rts
 rt_write_2001:
 	move.b	d3, (ppu_mask+1).w
-	rts
+	tst.w	(ren_in_hint).w		| the IRQ handler turning the picture off for a
+	jbeq	1f			| while: render.s makes the split a line later
+	btst	#3, d3
+	jbne	1f
+	btst	#4, d3
+	jbne	1f
+	st	(ren_split_off).w
+1:	rts
 rt_write_2003:
 	move.b	d3, (oam_addr+1).w
 	rts

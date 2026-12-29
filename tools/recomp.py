@@ -87,7 +87,7 @@ WRITES_REG = {'LDA': 'A', 'LDX': 'X', 'LDY': 'Y', 'TAX': 'X', 'TAY': 'Y', 'TXA':
 
 # Hardware registers whose write only keeps the value somewhere (or
 # nothing): translated inline
-HW_STORE = {'2001': 'ppu_mask+1', '2003': 'oam_addr+1', 'mmc3_8000': 'mmc3_select+1',
+HW_STORE = {'2003': 'oam_addr+1', 'mmc3_8000': 'mmc3_select+1',
             'mmc3_C000': 'mmc3_irq_latch+1', 'mmc3_A001': None, 'mmc3_C001': None,
             # (the APU's registers that sound.s only keeps; the others start
             # counters or set flags, and stay calls)
@@ -1040,7 +1040,10 @@ class Recomp:
                     self.out.append('\t.else')
                     self.out.append('\taddq.l #1,(rt_idle_spins).l')   # (time to spare, for measuring)
                     self.out.append('\t.endif')
-                    # the drawing left for when the game has time (render.s)
+                    # the drawing left for when the game has time (render.s),
+                    # unless the frame it waits for has come
+                    self.out.append(f'\ttst.b {ram_abs(0x10)}')
+                    self.out.append('\tjbmi 1f')
                     self.out.append('\ttst.w (ren_idle_due).w')
                     self.out.append('\tjbeq 1f')
                     self.out.append('\tjsr ren_idle')

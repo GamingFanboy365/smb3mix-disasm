@@ -77,6 +77,40 @@ def md_color(c):
     return b << 9 | g << 5 | r << 1
 
 
+ANIM_FIRST = 0x60               # the levels' animated background banks: $60, $62, $64, $66 and
+ANIM_COUNT = 8                  # round again in slot 2 of the table, $61, $63, ... in slot 3
+
+
+def anim_tables(chr_rom):
+    """For each animated bank, the runs of tiles in which the next one
+    differs, as VDP writes for render.s (ren_vblank): the budget it takes
+    in bytes, runs - 1, then for each run the DMA length registers, the low
+    source registers (the bank's own to be added) and the VRAM command."""
+    def tile(bank, i):
+        o = bank * 0x400 + i * 16
+        return chr_rom[o:o + 16]
+    lines = ['\t.globl chr_anim', 'chr_anim:',
+             '\t.word ' + ', '.join(f'chr_anim{n} - chr_anim' for n in range(ANIM_COUNT))]
+    for n in range(ANIM_COUNT):
+        old, new = ANIM_FIRST + n, ANIM_FIRST + (n + 2) % ANIM_COUNT
+        runs = []
+        for i in range(64):
+            if tile(old, i) != tile(new, i):
+                if runs and i - runs[-1][1] <= 2:       # (one tile over costs less than a run)
+                    runs[-1][1] = i
+                else:
+                    runs.append([i, i])
+        lines.append(f'chr_anim{n}:')
+        lines.append(f'\t.word {sum((b - a + 1) * 32 + 40 for a, b in runs)}, {len(runs) - 1}')
+        for a, b in runs:
+            words = (b - a + 1) * 16
+            vram = (2 + (n & 1)) * 0x800 + a * 32
+            lines.append(f'\t.long 0x{0x94009300 | (words >> 8) << 16 | words & 0xFF:08X}, '
+                         f'0x{0x96009500 | (a >> 4) << 16 | (a << 4) & 0xFF:08X}, '
+                         f'0x{(0x4000 | vram) << 16 | 0x80:08X}')
+    return lines
+
+
 def write_chr(chr_rom, gen):
     """The CHR-ROM as Genesis tiles, in two forms, for runtime.s's renderer
     (render.s) to copy to VRAM with DMA: background tiles keep the NES's
@@ -108,6 +142,7 @@ def write_chr(chr_rom, gen):
              'nes_colors:']
     for i in range(0, 64, 8):
         lines.append('\t.word ' + ', '.join(f'0x{md_color(c):03X}' for c in range(i, i + 8)))
+    lines += anim_tables(chr_rom)
     open(os.path.join(gen, 'chr.s'), 'w').write('\n'.join(lines) + '\n')
 
 

@@ -13,7 +13,8 @@
 |   12-15 the $0000 and $1000 tables in sprite form (8x16 sprites take
 |   their tiles from both), 16-19 the background table as the status bar
 |   split (rt_hint) switches it. When a bank changes, its slot is copied
-|   again from ROM by DMA, as the frame's DMA budget allows.
+|   again from ROM by DMA, as the frame's DMA budget allows (only the
+|   tiles that differ, for the levels' animated banks: mdbuild.py).
 | - Palette. Each of the four palette lines holds a background palette in
 |   colours 1-3 and a sprite palette in colours 5-7; colour 0 of line 0 is
 |   the NES's backdrop (VDP register 7).
@@ -34,7 +35,8 @@
 |   moves the scroll and switches the background banks partway down the
 |   screen. The rows it then shows are converted a second time, with the
 |   split's tiles, into a second plane (ren_shadow2, at PLANE_SPLIT), and
-|   the line interrupt points planes A and B at it and sets its scroll.
+|   the line interrupt points planes A and B at it and sets its scroll,
+|   at the line the NES would (in levels, after a line of backdrop).
 | - The NES's top CROP lines are not shown: the Genesis screen is 224
 |   lines, the NES's 240 (the last 8 are not shown either). Where the NES
 |   hides the background's leftmost 8 pixels (PPUMASK bit 1 clear), the
@@ -46,6 +48,7 @@
 | interrupt, which only plays the prepared VDP writes and DMAs, within a
 | byte budget: an AtGames handheld's VBlank is only 22 lines.
 
+	.equ	NES_RAM, 0xFF8000
 	.equ	VDP_DATA, 0xC00000
 	.equ	VDP_CTRL, 0xC00004
 	.equ	CROP, 8			| NES lines above the Genesis screen
@@ -84,7 +87,6 @@ ren_log_tail:	.space 2		| where the next goes (times 8)
 ren_idle_due:	.space 2		| set: runs for ren_idle to convert
 ren_idle_on:	.space 2		| set while ren_idle converts (an interrupt must not)
 ren_idle_late:	.space 2		| VBlanks since the runs were last all converted
-ren_idle_frame:	.space 2		| rt_game_frames as ren_idle began
 ren_idle_regs:	.space 12		| the game's a3, a4 and a6, while ren_idle uses them
 ren_log_full:	.space 2		| set: a run was not noted (more than LOG_MAX)
 ren_pal_dirty:	.space 2		| set: the palette was written
@@ -127,8 +129,13 @@ ren_hint_line:	.space 2		| ... and this one's
 ren_split_k:	.space 2		| splits so far this frame, times 16
 ren_split_2006:	.space 2		| ppu_2006_count as the handler started
 ren_cur_v:	.space 2		| the vertical scroll in effect
-ren_split_pred:	.space 4*16		| each split as last made: (set).w, (pad).w, planes' registers.l,
-					| vertical scroll.l, horizontal scroll.l
+ren_split_v:	.space 2		| ... and above the split, before ren_split_early
+	.globl	ren_split_off
+ren_split_off:	.space 2		| set: the handler turned the picture off (runtime.s)
+ren_split_pred:	.space 4*16		| each split as last made: (set).w, (a blank line first).w, planes' registers.l,
+					| vertical scroll.l, horizontal scroll.l (what the next
+					| should be: moved on as it moved since the last)
+ren_split_x:	.space 2*4		| ... and each split's horizontal scroll, as it was
 ren_spl_want:	.space 8		| rows of the split's plane wanted: first.w, count.w (0: none),
 					| and its background banks (two 2 KB banks, as words)
 ren_spl_have:	.space 8		| ... and as converted
@@ -333,7 +340,57 @@ ren_vblank:
 	jbmi	5b			| (not wanted)
 	cmp.w	(a1,d4.w), d0
 	jbeq	5b
-	cmpi.w	#2048+OP_COST, d7
+| An animated bank ($60-$67) to the next: only the tiles that differ. One
+| a frame: the game steps two at once, often in a frame in which it also
+| draws a column of the level, and both would make that frame late.
+	move.w	(a1,d4.w), d1
+	subi.w	#0x60, d1
+	cmpi.w	#8, d1
+	jbcc	55f
+	move.w	d1, d2
+	addq.w	#2, d2
+	andi.w	#7, d2
+	addi.w	#0x60, d2
+	cmp.w	d2, d0
+	jbne	55f
+	move.w	d1, d2			| (bank even: slot 2; odd: slot 3)
+	andi.w	#1, d2
+	addq.w	#2, d2
+	add.w	d2, d2
+	cmp.w	d2, d4
+	jbne	55f
+	add.w	d1, d1
+	lea	chr_anim, a4
+	adda.w	(a4,d1.w), a4
+	cmp.w	(a4), d7
+	jblt	9f
+	sub.w	(a4)+, d7
+	move.w	d0, (a1,d4.w)
+	ext.l	d0
+	moveq	#11, d1
+	lsl.l	d1, d0
+	addi.l	#chr_bg, d0
+	lsr.l	#1, d0			| the source, in words
+	moveq	#0, d1
+	move.w	d0, d1
+	lsr.w	#8, d1
+	swap	d1			| its middle byte, to be added to register 22's
+	swap	d0
+	andi.w	#0x7F, d0
+	ori.w	#0x9700, d0
+	move.w	#0x8F02, (a6)
+	move.w	d0, (a6)
+	move.w	(a4)+, d0		| runs - 1
+51:	move.l	(a4)+, (a6)		| length
+	move.l	(a4)+, d2
+	add.l	d1, d2
+	move.l	d2, (a6)		| source
+	move.l	(a4)+, -(sp)		| (the command from RAM: see ren_dma)
+	move.w	(sp)+, (a6)
+	move.w	(sp)+, (a6)
+	dbra	d0, 51b
+	jbra	9f
+55:	cmpi.w	#2048+OP_COST, d7
 	jblt	9f
 	subi.w	#2048+OP_COST, d7
 	move.w	d0, (a1,d4.w)
@@ -434,17 +491,29 @@ ren_split_early:
 	movem.l	d0/a0-a1, -(sp)
 	move.w	sr, -(sp)		| (the vertical interrupt also writes to the VDP)
 	ori.w	#0x0700, sr
+	move.w	(ren_cur_v).w, (ren_split_v).w
+	clr.w	(ren_split_off).w
 	lea	(ren_split_pred).w, a0
 	adda.w	(ren_split_k).w, a0
 	tst.w	(a0)
 	jbeq	1f
 	lea	VDP_CTRL, a1
-	move.l	4(a0), (a1)		| planes
+	tst.w	2(a0)
+	jbeq	2f
+	moveq	#1, d0			| a blank line, and all of this behind it: the
+	jbsr	ren_wait_line		| display off as it starts
+	move.w	#0x8134, (a1)
+2:	move.l	4(a0), (a1)		| planes
 	move.l	#0x40000010, (a1)
 	move.l	8(a0), -4(a1)		| vertical scroll
 	move.l	#0x7C000003, (a1)
 	move.l	12(a0), -4(a1)		| horizontal scroll
 	move.w	10(a0), (ren_cur_v).w
+	tst.w	2(a0)
+	jbeq	1f
+	moveq	#2, d0			| and on again for the next
+	jbsr	ren_wait_line
+	move.w	(ren_regs+2).w, (a1)
 1:	move.w	(sp)+, sr
 	move.w	(ppu_2006_count).w, (ren_split_2006).w
 	clr.w	(ren_latch_new).w
@@ -452,15 +521,35 @@ ren_split_early:
 	movem.l	(sp)+, d0/a0-a1
 	jbra	ren_hint_skip
 
+| Waits for the line d0 (1 or 2) after the line interrupt's, by the VDP's
+| line counter; not if that is further off (an interrupt taken very late).
+| a1 = VDP_CTRL. d0 changed.
+ren_wait_line:
+	add.w	(ren_hint_at).w, d0
+	move.w	d1, -(sp)
+1:	move.b	d0, d1
+	sub.b	4(a1), d1		| lines to go
+	jble	2f
+	cmpi.b	#2, d1
+	jbls	1b
+2:	move.w	(sp)+, d1
+	rts
+
 | The split the handler made: the scroll from PPUSCROLL and PPUCTRL as it
 | left them (and, if it wrote PPUADDR, the vertical position from that,
 | as the NES's PPU takes it straight away); the plane: the main one, or
 | the split's where the handler switched the background to other banks.
+| In a level the handler has the picture off as it does all this, which
+| takes it a line more on the NES: that line shows the backdrop alone.
 | Uses d0-d7, a0-a1, a3-a4, a6 (rt_hint saves them).
 ren_split_late:
 	clr.w	(ren_in_hint).w
 	move.w	(ren_hint_line).w, d7
 	addq.w	#1, d7			| the first line it applies to
+	tst.w	(ren_split_off).w
+	jbeq	9f
+	addq.w	#1, d7
+9:
 	moveq	#0, d0			| horizontal scroll
 	move.b	(ppu_scroll_x+1).w, d0
 	tst.w	(ren_mirror).w
@@ -473,7 +562,7 @@ ren_split_late:
 	move.w	d0, d6
 	swap	d6
 	move.w	d0, d6			| d6: horizontal scroll, A and B
-	move.w	(ren_cur_v).w, d5		| vertical: as it was, unless PPUADDR was written
+	move.w	(ren_split_v).w, d5	| vertical: as it was, unless PPUADDR was written
 	move.w	(ppu_2006_count).w, d0
 	cmp.w	(ren_split_2006).w, d0
 	jbeq	3f
@@ -543,11 +632,12 @@ ren_split_late:
 	jbne	8f
 	cmp.l	12(a0), d6
 	jbne	8f
-	rts
+	move.w	(ren_split_off).w, 2(a0)
+	jbra	ren_split_next
 8:	move.w	#1, (a0)		| no: made now, and kept
+	move.w	(ren_split_off).w, 2(a0)
 	move.l	d4, 4(a0)
 	move.l	d5, 8(a0)
-	move.l	d6, 12(a0)
 	move.w	d5, (ren_cur_v).w
 	move.w	sr, -(sp)
 	ori.w	#0x0700, sr
@@ -558,6 +648,26 @@ ren_split_late:
 	move.l	#0x7C000003, (a1)
 	move.l	d6, -4(a1)
 	move.w	(sp)+, sr
+| The horizontal scroll to expect next frame: the title screen's ground
+| moves a pixel a frame below its split. d6 = this frame's; a0 = the
+| split's place in ren_split_pred.
+ren_split_next:
+	move.w	a0, d0
+	subi.w	#ren_split_pred, d0
+	lsr.w	#3, d0
+	lea	(ren_split_x).w, a1
+	adda.w	d0, a1
+	move.w	d6, d0
+	sub.w	(a1), d0		| how far it moved
+	move.w	d6, (a1)
+	move.w	d0, d1
+	addq.w	#8, d1
+	cmpi.w	#16, d1			| (a jump, or round the end: not a movement)
+	jbhi	1f
+	add.w	d0, d6
+	andi.w	#0x3FF, d6
+1:	move.w	d6, 12(a0)
+	move.w	d6, 14(a0)
 	rts
 
 | ---------------------------------------------------------------- prepare
@@ -708,7 +818,6 @@ ren_idle:
 	movem.l	d0-d7/a0-a1/a3-a4/a6, -(sp)
 	movem.l	a3-a4/a6, (ren_idle_regs).w
 	clr.w	(ren_idle_due).w
-	move.w	(rt_game_frames).w, (ren_idle_frame).w
 	st	(ren_idle_on).w
 	jbsr	ren_nametables
 	move.w	(ren_log_head).w, d0
@@ -763,10 +872,9 @@ ren_nametables:
 	tst.w	(ren_redraw).w		| (the queue filled up)
 	jbne	ren_redraw_all
 	tst.w	(ren_idle_on).w		| ren_idle: only until the game has its next
-	jbeq	1b			| frame to run
-	move.w	(ren_idle_frame).w, d0
-	cmp.w	(rt_game_frames).w, d0
-	jbeq	1b
+	jbeq	1b			| frame to run ($10, which it waits for)
+	tst.b	NES_RAM+0x10
+	jbpl	1b
 	rts				| (the rest, and the attributes, next time)
 3:	jbsr	ren_attr_flush
 	tst.w	(ren_redraw).w
