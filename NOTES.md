@@ -254,23 +254,28 @@ Requirements carried over from the owner's other Genesis work:
   libretro-genesisplusgx`, with deb-src enabled) into `build/cores/`. The
   port must behave the same on both.
 - Aim: a steady 60 frames a second. Where it stands (World 1 script,
-  2,500 frames): 16-21 late frames on the AtGames core, 17 on the
-  standard one, most of them as World 1-1 opens (the game draws the
-  level's columns while the renderer converts them). The NES itself is
+  2,500 frames): 10 late frames on the AtGames core, 9 on the standard
+  one, about half of them while a screen loads, the rest as World 1-1
+  opens (the game decodes and draws the level's columns). The NES itself is
   late twice in the same run. What made the difference, found with a
   copy of the core that counts the 68000's cycles by address (kept out
   of the repository): the assembler takes a branch to a global symbol
   in its long form, so recomp.py keeps the translated labels local;
   palette writes go through the write cache, as nametable writes do;
-  the second $2006 write readies the cache; and the renderer's
-  attribute work touches only what changed.
+  the second $2006 write readies the cache; the renderer's attribute
+  work touches only what changed; recomp.py reuses a0 for tables near the
+  one it points at; and the nametable runs an NMI notes are converted in
+  the game's wait for the next frame (ren_idle), a run at a time until
+  the next NMI, not in the NMI's own time. They can so be drawn a frame
+  or two late when the game is busy, and never make it late.
 - A late frame (the game still busy at VBlank): the NES would take the
   NMI anyway, and in the map and levels (NMI_Mode $C0) the game's
   handler copes, as the NES can be late there too; so the port takes it
   there. Anywhere else it waits for the next VBlank: the port is late
   where the NES never is, such as the title screen's first frame, drawn
   with the NMI on, where the handler's PPUADDR write cut into the logo
-  (a row went missing).
+  (a row went missing). It also waits in $C0 when the main loop has
+  written $2006 since the last NMI: the player select screen is drawn so.
 - Sound: `genesis/sound.s` keeps the game's APU register writes and, once
   a frame, runs the APU's envelopes, sweeps and counters and sets the
   Genesis's chips: the pulses on PSG tone channels 0 and 1 (the PSG's

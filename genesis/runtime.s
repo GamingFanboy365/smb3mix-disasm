@@ -73,6 +73,7 @@ rt_stack_check:	.space 2		| test builds: which interrupt left a stack changed
 rt_crash_regs:	.space 64		| d0-d7, a0-a7
 rt_lag_frames:	.space 2		| NMIs that found the main loop still busy ($1C = 0)
 	.globl	rt_game_frames
+rt_nmi_2006:	.space 2		| ppu_2006_count after the last NMI, and any IRQ's writes since
 rt_game_frames:	.space 2		| NMIs that found it waiting: the game's own frames
 	.globl	rt_irq_count, rt_hint_count
 rt_irq_count:	.space 2		| IRQs passed on to the game
@@ -87,7 +88,7 @@ rt_table_keys:	.space 16		| each page table's banks: R6 ($C000), R7 ($A000)
 rt_table_next:	.space 2		| the table last made, times 2: the next one after it is reused
 rt_code_cache:	.space 2048		| rt_find_code's last finds: 256 of (6502 address.w, unused.w, code.l)
 	.globl	rt_idle_spins
-rt_idle_spins:	.space 4		| turns of the main loop's wait for the frame (50 cycles each)
+rt_idle_spins:	.space 4		| turns of the main loop's wait for the frame (72 cycles each)
 
 | ---------------------------------------------------------------- start
 	.text
@@ -219,6 +220,11 @@ rt_vint:
 	.endif
 	bsr	rt_read_pad
 	ori.w	#0x80, (ppu_status).w	| the NES's VBlank flag
+	movem.l	40(sp), a3-a4/a6	| the game's again, for the NMI handler
+	tst.w	(ren_idle_on).w
+	jbeq	8f
+	movem.l	(ren_idle_regs).w, a3-a4/a6	| (render.s had them)
+8:
 	jbsr	rt_nmi
 	jbsr	apu_frame		| sound.s: the APU's frame, on the sound chips
 	jbsr	ren_prepare		| render.s: the next frame's updates, made ready
@@ -245,10 +251,13 @@ rt_nmi:
 	tst.b	NES_RAM+0x1C		| its frame is taken in the game's map and levels
 	jbne	9f			| (NMI_Mode $C0), whose handler copes, as the NES can be
 	cmpi.b	#0xC0, NES_RAM+0x100	| late there too; elsewhere it waits for the next
-	jbeq	9f			| VBlank. The port is late where the NES never is: the
-	addq.w	#1, (rt_lag_frames).w	| title screen's first frame, drawn with the NMI on,
-	rts				| whose handler would set PPUADDR between the game's
-9:					| $2006 and $2007 writes and lose a row of the logo
+	jbne	8f			| VBlank. The port is late where the NES never is: the
+	move.w	(ppu_2006_count).w, d0	| first frames of the title and of the player select
+	cmp.w	(rt_nmi_2006).w, d0		| screen, drawn with the NMI on, whose handler would
+	jbeq	9f			| set PPUADDR between the game's $2006 and $2007 writes
+8:	addq.w	#1, (rt_lag_frames).w	| and lose rows. So it waits too when the main loop has
+	rts				| written $2006 since the last NMI (rt_nmi_2006)
+9:
 	.endif
 	move.w	#1, (rt_in_nmi).w
 	jbsr	rt_push_slots
@@ -294,6 +303,7 @@ rt_nmi:
 	st	(rt_pages_dirty).w		| (the handler's bank switches may have reused the table
 	move.w	(sp)+, (rt_irq_disabled).w	| the interrupted code's a3 is at)
 	jbsr	rt_pop_slots
+	move.w	(ppu_2006_count).w, (rt_nmi_2006).w
 	clr.w	(rt_in_nmi).w
 1:	rts
 
@@ -1062,6 +1072,11 @@ rt_hint:
 	bra	rt_crash
 7:
 	.endif
+	tst.w	(ren_idle_on).w
+	jbeq	8f
+	movem.l	(ren_idle_regs).w, a3-a4/a6	| the game's, which render.s had
+8:	move.w	(ppu_2006_count).w, d0
+	sub.w	d0, (rt_nmi_2006).w		| (the handler's own $2006 writes do not count)
 	move.w	(rt_irq_disabled).w, -(sp)	| RTI gives the interrupted code its I flag back
 	move.b	#1, (rt_irq_disabled).w	| (the 6502 sets I as it takes the IRQ)
 	jbsr	rt_push_slots
@@ -1088,6 +1103,8 @@ rt_hint:
 	jsr	NES_IRQ
 	.endif
 	jbsr	rt_pop_slots
+	move.w	(ppu_2006_count).w, d0
+	add.w	d0, (rt_nmi_2006).w
 	st	(rt_pages_dirty).w		| (as after the NMI)
 	move.w	(sp)+, (rt_irq_disabled).w
 	jbsr	ren_split_late		| render.s: the split as the handler left it

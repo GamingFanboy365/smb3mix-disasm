@@ -24,8 +24,9 @@
 |   high priority bit; sprites behind the background have it clear.
 | - What the game writes to the nametables reaches the plane through a
 |   copy of it in RAM (ren_shadow): runtime.s notes each run of $2007
-|   writes (ren_note_writes), and ren_prepare converts the cells of the
-|   run whose tiles changed and queues a DMA for them. An attribute byte
+|   writes (ren_note_writes), and ren_idle, while the game waits for the
+|   next frame (or ren_prepare, when it does not), converts the cells of
+|   the run and queues a DMA for them. An attribute byte
 |   only changes the palette bits of its cells, in place. While the NES
 |   draws nothing (loading a screen) the runs are only counted, and both
 |   nametables are converted once, after.
@@ -52,7 +53,8 @@
 	.equ	PLANE_SPLIT, 0xE000	| ... the plane below the split
 	.equ	SAT, 0xF000		| ... sprite attribute table
 	.equ	HSCROLL, 0xFC00		| ... horizontal scroll table
-	.equ	LOG_MAX, 128		| runs of $2007 writes noted between frames
+	.equ	LOG_MAX, 128		| runs of $2007 writes noted between frames (a power of 2)
+	.equ	IDLE_LATE, 3		| VBlanks after which runs no longer wait for ren_idle
 	.equ	OPS_MAX, 64		| queued DMAs
 	.equ	STAGE_SIZE, 2048
 	.equ	BUDGET_ON, 3000		| DMA bytes a frame with the display on
@@ -75,8 +77,15 @@ ren_cram:	.space 128		| the palette
 | Variables, where absolute short addressing reaches them.
 	.section .bss.render,"aw",@nobits
 	.even
-ren_log:	.space LOG_MAX*6	| runs: nes_vram offset.w, bytes.w, step.w
-ren_log_n:	.space 2
+ren_log:	.space LOG_MAX*8	| a ring of runs: nes_vram offset.w, bytes.w, step.w, (pad).w
+ren_log_head:	.space 2		| the oldest not yet converted (times 8)
+ren_log_tail:	.space 2		| where the next goes (times 8)
+	.globl	ren_idle_due, ren_idle_on, ren_idle_regs
+ren_idle_due:	.space 2		| set: runs for ren_idle to convert
+ren_idle_on:	.space 2		| set while ren_idle converts (an interrupt must not)
+ren_idle_late:	.space 2		| VBlanks since the runs were last all converted
+ren_idle_frame:	.space 2		| rt_game_frames as ren_idle began
+ren_idle_regs:	.space 12		| the game's a3, a4 and a6, while ren_idle uses them
 ren_log_full:	.space 2		| set: a run was not noted (more than LOG_MAX)
 ren_pal_dirty:	.space 2		| set: the palette was written
 ren_pal_copy:	.space 32		| nes_pal as ren_cram was made from
@@ -168,16 +177,15 @@ ren_note_scratch:
 1:	subi.l	#nes_vram, d4
 	cmpi.l	#0x800, d4
 	jbcc	ren_note_writes		| (the palette, or CHR)
-	move.w	sr, -(sp)
+	move.w	sr, -(sp)		| (an interrupt may note runs too)
 	ori.w	#0x0700, sr
-	move.w	(ren_log_n).w, d3
-	cmpi.w	#LOG_MAX, d3
-	jbcc	2f
-	addq.w	#1, (ren_log_n).w
-	add.w	d3, d3
+	move.w	(ren_log_tail).w, d3
 	movea.w	d3, a0
-	add.w	d3, d3
-	adda.w	d3, a0			| (6 bytes an entry)
+	addq.w	#8, d3
+	andi.w	#(LOG_MAX-1)*8, d3
+	cmp.w	(ren_log_head).w, d3
+	jbeq	2f
+	move.w	d3, (ren_log_tail).w
 	lea	ren_log(a0), a0
 	move.w	d4, (a0)+		| where it starts
 	move.l	a5, d3
@@ -199,25 +207,7 @@ ren_note_writes:
 	subi.l	#nes_vram, d3
 	cmpi.l	#0x800, d3		| (unsigned) in the two nametables used
 	jbcc	5f
-	move.w	sr, -(sp)		| (an interrupt may note runs too)
-	ori.w	#0x0700, sr
-	move.w	(ren_log_n).w, d4
-	cmpi.w	#LOG_MAX, d4
-	jbcc	4f
-	add.w	d4, d4
-	move.w	d4, a0
-	add.w	d4, d4
-	adda.w	d4, a0			| (6 bytes an entry)
-	adda.l	#ren_log, a0
-	move.w	d3, (a0)+		| where it starts
-	move.l	a5, d3
-	sub.l	(ppu_wbase).w, d3
-	move.w	d3, (a0)+		| bytes it covers
-	move.w	a2, (a0)		| step
-	addq.w	#1, (ren_log_n).w
-	jbra	3f
-4:	st	(ren_log_full).w
-3:	move.w	(sp)+, sr
+	jbsr	ren_note_scratch
 	movem.l	(sp)+, d3-d4/a0
 	rts
 5:	subi.l	#0x1000, d3		| (nes_pal follows nes_vram)
@@ -579,6 +569,8 @@ ren_prepare:
 	move.w	(mmc3_mirror).w, d0
 	cmp.w	(ren_mirror).w, d0
 	jbeq	1f
+	tst.w	(ren_idle_on).w		| (not under ren_idle's feet: next frame)
+	jbne	1f
 	move.w	d0, (ren_mirror).w
 	st	(ren_redraw).w
 	move.w	#128, (ren_pitch).w		| vertical: side by side, 64 x 32
@@ -603,7 +595,7 @@ ren_prepare:
 	jbeq	5f
 	clr.w	(ren_pal_dirty).w
 	jbsr	ren_palette
-5:	jbsr	ren_nametables
+5:	jbsr	ren_nametables_due
 	move.w	#0x8174, d0		| the display, on unless the NES draws nothing,
 	move.w	#BUDGET_ON, (ren_budget).w
 	move.b	(ppu_mask+1).w, d1
@@ -684,23 +676,65 @@ ren_palette:
 	rts
 
 | ---------------------------------------------------------------- nametables
+| After the NMI: the runs it noted are left to ren_idle, called when the
+| game has done its frame, so that a frame in which the game has much to
+| do is not made longer still; but converted here and now when the whole
+| plane is to be made, when the NES draws nothing (it is loading), and
+| when the game has left ren_idle no time for a few frames.
+ren_nametables_due:
+	tst.w	(ren_idle_on).w		| (ren_idle has them in hand)
+	jbne	2f
+	move.b	(ppu_mask+1).w, d0
+	andi.b	#0x18, d0
+	jbeq	1f
+	move.w	(ren_redraw).w, d0
+	or.w	(ren_log_full).w, d0
+	jbne	1f
+	addq.w	#1, (ren_idle_late).w
+	cmpi.w	#IDLE_LATE, (ren_idle_late).w
+	jbcs	2f
+1:	clr.w	(ren_idle_late).w
+	clr.w	(ren_idle_due).w
+	jbra	ren_nametables
+2:	st	(ren_idle_due).w
+	rts
+
+| Called by the game's wait for the frame (tools/recomp.py) when
+| ren_idle_due is set. All registers are kept but a2 and a5, the $2007
+| cache, which an NMI in the meantime may move on. The interrupts' game
+| code finds its registers in ren_idle_regs (runtime.s).
+	.globl	ren_idle
+ren_idle:
+	movem.l	d0-d7/a0-a1/a3-a4/a6, -(sp)
+	movem.l	a3-a4/a6, (ren_idle_regs).w
+	clr.w	(ren_idle_due).w
+	move.w	(rt_game_frames).w, (ren_idle_frame).w
+	st	(ren_idle_on).w
+	jbsr	ren_nametables
+	move.w	(ren_log_head).w, d0
+	cmp.w	(ren_log_tail).w, d0
+	jbne	1f
+	clr.w	(ren_idle_late).w
+1:	clr.w	(ren_idle_on).w
+	movem.l	(sp)+, d0-d7/a0-a1/a3-a4/a6
+	rts
+
 | The runs noted since last time, converted into ren_shadow, with DMAs
 | queued for them; or, after a change of layout or too many runs, both
 | nametables converted and the whole plane queued.
 ren_nametables:
 	jbsr	ren_tgt_main
-	move.w	sr, -(sp)
-	ori.w	#0x0700, sr
-	move.w	(ren_log_n).w, d7		| (the runs, taken as a whole)
-	clr.w	(ren_log_n).w
 	move.w	(ren_log_full).w, d0
 	clr.w	(ren_log_full).w
-	move.w	(sp)+, sr
 	move.b	(ppu_mask+1).w, d1		| the NES drawing nothing (loading a screen,
 	andi.b	#0x18, d1		| a few frames' writes): the runs only
 	jbne	2f			| noted, then one redraw, in the first frame
-	or.w	d7, d0			| with none, or as it draws again (the display
-	jbeq	1f			| kept off, ren_hold, until it is sent)
+	move.w	(ren_log_tail).w, d1		| with none, or as it draws again (the display
+	cmp.w	(ren_log_head).w, d1		| kept off, ren_hold, until it is sent)
+	sne	d2
+	move.w	d1, (ren_log_head).w
+	or.b	d2, d0
+	jbeq	1f
 	st	(ren_redraw).w
 	st	(ren_hold).w
 	rts
@@ -714,18 +748,27 @@ ren_nametables:
 	cmp.w	(ren_ops_tail).w, d0
 	jbne	1f
 	clr.w	(ren_stage_n).w
-1:	lea	(ren_log).w, a4
-	jbra	3f
-2:	move.w	(a4)+, d3		| start
-	move.w	(a4)+, d4		| bytes
-	move.w	(a4)+, d5		| step
-	movem.l	d7/a4, -(sp)
+1:	move.w	(ren_log_head).w, d0
+	cmp.w	(ren_log_tail).w, d0
+	jbeq	3f
+	lea	(ren_log).w, a0
+	adda.w	d0, a0
+	move.w	(a0)+, d3		| start
+	move.w	(a0)+, d4		| bytes
+	move.w	(a0), d5		| step
+	addq.w	#8, d0
+	andi.w	#(LOG_MAX-1)*8, d0
+	move.w	d0, (ren_log_head).w
 	jbsr	ren_run
-	movem.l	(sp)+, d7/a4
 	tst.w	(ren_redraw).w		| (the queue filled up)
 	jbne	ren_redraw_all
-3:	dbra	d7, 2b
-	jbsr	ren_attr_flush
+	tst.w	(ren_idle_on).w		| ren_idle: only until the game has its next
+	jbeq	1b			| frame to run
+	move.w	(ren_idle_frame).w, d0
+	cmp.w	(rt_game_frames).w, d0
+	jbeq	1b
+	rts				| (the rest, and the attributes, next time)
+3:	jbsr	ren_attr_flush
 	tst.w	(ren_redraw).w
 	jbne	ren_redraw_all
 	jbra	ren_split_rows
@@ -733,9 +776,13 @@ ren_nametables:
 | Both nametables converted, and the whole plane queued (in place of
 | whatever was queued).
 ren_redraw_all:
+	move.w	(ren_log_tail).w, (ren_log_head).w	| (whatever was noted is in nes_vram)
 	clr.w	(ren_redraw).w
+	move.w	sr, -(sp)		| (VBlank plays the queue: not half of this)
+	ori.w	#0x0700, sr
 	clr.w	(ren_ops_head).w
 	clr.w	(ren_ops_tail).w
+	move.w	(sp)+, sr
 	clr.w	(ren_stage_n).w
 	clr.l	(ren_attr_dirty).w		| (all of it, now)
 	clr.l	(ren_attr_dirty+4).w
@@ -1416,6 +1463,8 @@ ren_convert_col_queue:
 | d3.l = source. It joins the last one queued where it carries straight
 | on from it. A full queue sets ren_redraw. d0-d4, a0 changed.
 ren_queue:
+	move.w	sr, -(sp)		| (VBlank plays the queue, maybe over ren_idle)
+	ori.w	#0x0700, sr
 	move.w	(ren_ops_tail).w, d4
 	cmp.w	(ren_ops_head).w, d4
 	jbeq	2f			| (empty)
@@ -1437,6 +1486,7 @@ ren_queue:
 	cmp.w	d4, d0
 	jbne	2f
 	add.w	d1, 4(a0)
+	move.w	(sp)+, sr
 	rts
 2:	move.w	(ren_ops_tail).w, d4
 	lea	ren_ops, a0
@@ -1448,6 +1498,7 @@ ren_queue:
 3:	cmp.w	(ren_ops_head).w, d4
 	jbne	4f
 	st	(ren_redraw).w		| (full)
+	move.w	(sp)+, sr
 	rts
 4:	move.w	d0, (a0)+
 	move.w	d2, (a0)+
@@ -1455,6 +1506,7 @@ ren_queue:
 	clr.w	(a0)+
 	move.l	d3, (a0)
 	move.w	d4, (ren_ops_tail).w
+	move.w	(sp)+, sr
 	rts
 
 | ---------------------------------------------------------------- sprites

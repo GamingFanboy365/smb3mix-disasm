@@ -1040,6 +1040,11 @@ class Recomp:
                     self.out.append('\t.else')
                     self.out.append('\taddq.l #1,(rt_idle_spins).l')   # (time to spare, for measuring)
                     self.out.append('\t.endif')
+                    # the drawing left for when the game has time (render.s)
+                    self.out.append('\ttst.w (ren_idle_due).w')
+                    self.out.append('\tjbeq 1f')
+                    self.out.append('\tjsr ren_idle')
+                    self.out.append('1:')
                 self.p1 = None
                 if pc in starts and before is not None:
                     self.p1 = self.common_exit(pc, {**before, **exits})
