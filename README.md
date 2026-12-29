@@ -60,7 +60,8 @@ game:
 1. Make Super Mario Bros. 3 Mix rev 2B by applying `smb3mix-rev2B-prg1.ips` to
    *Super Mario Bros. 3 (USA) (Rev 1)*. Put the result at `baserom.nes` in the
    repository's root (it is gitignored). SHA-1:
-   `9c69dff7714c8a661f6cc8c861cb3c6f3ffe7675`.
+   `9c69dff7714c8a661f6cc8c861cb3c6f3ffe7675`. (A copy whose 16-byte iNES
+   header differs, but not the rest, works too.)
 2. Run `python3 tools/build.py`.
 
 The build reads the CHR-ROM from `baserom.nes`, assembles `src/main.asm` to

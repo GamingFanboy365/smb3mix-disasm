@@ -31,6 +31,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHA1 = '9c69dff7714c8a661f6cc8c861cb3c6f3ffe7675'
+SHA1_NOHEADER = 'ffc8a6b1663098752a672b88639e70dfcfb0a8ba'      # without the 16-byte header
 
 
 def run(args, **kw):
@@ -121,7 +122,7 @@ def main():
     if os.path.exists(out):                   # never leave an old ROM to be mistaken for this one
         os.remove(out)
     rom = open(rom_path, 'rb').read()
-    if hashlib.sha1(rom).hexdigest() != SHA1:
+    if hashlib.sha1(rom[16:]).hexdigest() != SHA1_NOHEADER:     # (copies differ in the header)
         sys.exit(f'{rom_path} is not the expected Super Mario Bros. 3 Mix ROM (SHA-1 {SHA1})')
     gen = os.path.join(ROOT, 'build', 'md-gen')
     obj_dir = os.path.join(ROOT, 'build', 'md-obj')

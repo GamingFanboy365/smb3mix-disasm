@@ -47,7 +47,8 @@ def load_baserom(path):
     rom = open(path, 'rb').read()
     if sha1(rom) != MIX_SHA1:
         if len(rom) >= 16 and sha1(rom[16:]) == MIX_SHA1_NOHEADER:
-            print(f'note: {path} has a different header; its contents match.')
+            print(f'note: {path} has a different 16-byte header; its contents match, '
+                  'so it will do.')
         else:
             sys.exit(f'{path} is not Super Mario Bros. 3 Mix rev 2B (PRG1): its SHA-1 is '
                      f'{sha1(rom)}, expected {MIX_SHA1}.')
@@ -92,8 +93,10 @@ def main():
          os.path.join(ROOT, 'src', 'main.asm')])
 
     built = open(out, 'rb').read()
-    if built == rom:
+    if sha1(built) == MIX_SHA1:             # (whatever header the user's copy has)
         print(f'OK: {os.path.relpath(out, ROOT)} matches the original (SHA-1 {sha1(built)})')
+        if built[:16] != rom[:16]:
+            print('    (your copy differs from it in the header alone)')
         return
     print(f'MISMATCH: {os.path.relpath(out, ROOT)} differs from the original')
     if len(built) != len(rom):
