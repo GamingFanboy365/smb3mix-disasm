@@ -120,7 +120,8 @@ class Out(list):
 
 
 class Recomp:
-    def __init__(self, data):
+    def __init__(self, data, prg):
+        self.prg = prg                          # the PRG-ROM, for what the tables run on into
         self.labels = data['labels']
         self.insns = defaultdict(dict)          # bank -> pc -> insn
         for i in data['insns']:
@@ -130,6 +131,7 @@ class Recomp:
         for w in data['words']:
             if w['bank'] is not None:
                 self.words[w['bank']][w['pc']] = w
+        self.past_table = self.find_past_tables()
         self.label_at = defaultdict(set)        # (bank, addr) of every label
         for name, (bank, v) in self.labels.items():
             if bank is not None:
@@ -144,6 +146,8 @@ class Recomp:
             m = re.match(r'([A-Za-z_]\w*)', w['expr'] or '')
             if m and m.group(1) in self.labels and self.labels[m.group(1)][0] is not None:
                 self.routine_entries.add((self.labels[m.group(1)][0], w['value']))
+        for _, targets in self.past_table.values():
+            self.routine_entries.update(t for t in targets if t)
         self.outside_entries = set(self.routine_entries)
         for (bank, v), names in self.label_at.items():
             if any(not n.startswith('loc_') for n in names):
@@ -164,6 +168,7 @@ class Recomp:
         self.cur_hoist = {}                     # pointers the block reads from rt_ptr_slots (see find_hoists)
         self.hoist_in, self.hoist_pre = {}, {}
         self.out = Out(self)
+        self.tables = {}                        # the jump tables' lines, by (bank, address) (dispatch)
         self.flags = None
         self.a0 = None                          # the absolute address lea'd into a0, while known
         self.p1 = None                          # the zero-page pointer a1 holds (page and low byte)
@@ -174,6 +179,41 @@ class Recomp:
         self.marks = False                      # --marks: a comment before each 6502 instruction
         self.warnings = []
         self.entries = defaultdict(set)         # bank -> code addresses reachable indirectly
+
+    def find_past_tables(self):
+        """{(bank, table): (256 bytes, 128 targets)} for each inline jump
+        table (JSR JumpTable_Dispatch): what the 6502 routine reads for
+        each A, those past the table's end too, and the code it then jumps
+        to ((bank, address), or None if that is none known). The game does
+        call it so: the map's objects with $FF, for which the index wraps
+        round and the address's high byte is the JSR's own operand's, $FE."""
+        known = {tuple(l) for l in self.labels.values() if l[0] is not None}
+        found = {}
+        for bank in self.insns:
+            for pc, i in self.insns[bank].items():
+                if i['mnem'] != 'JSR' or i['value'] != DISPATCH:
+                    continue
+                table = pc + 3
+                raw = []
+                for y in range(256):            # (Y = 2A + 1, 2A + 2, from the byte before the table)
+                    a = table - 1 + (y + 1 & 0xFF)
+                    raw.append(self.prg[bank * 0x2000 + (a & 0x1FFF)]
+                               if a & 0xE000 == table & 0xE000 else None)
+                targets = []
+                for n in range(0, 256, 2):
+                    t = None
+                    if raw[n] is not None and raw[n + 1] is not None:
+                        v = raw[n] | raw[n + 1] << 8
+                        tb = (63 if v >= 0xE000 else 62 if 0x8000 <= v < 0xA000 else
+                              bank if v & 0xE000 == table & 0xE000 else None)
+                        if tb is not None and v in self.insns[tb] and ((tb, v) in known or n == 254):
+                            t = (tb, v)
+                    targets.append(t)
+                if targets[127] and targets[127] not in known:
+                    known.add(targets[127])
+                    self.labels[f'loc_{targets[127][0]:02d}_{targets[127][1]:04X}'] = list(targets[127])
+                found[(bank, table)] = ([b or 0 for b in raw], targets)
+        return found
 
     # -- operand helpers ----------------------------------------------------
     def sym_bank(self, insn):
@@ -1449,7 +1489,7 @@ class Recomp:
         self.out.append('\tadd.b d4,d4')
         self.out.append(f'\tmove.b #0x{ret & 0xFF:02X},{ram_abs(0)}')
         self.out.append(f'\tmove.b #0x{ret >> 8:02X},{ram_abs(1)}')
-        self.out.append(f'\tlea {lab(bank, table)}_w(pc),a0')
+        self.out.append(f'\tlea ({lab(bank, table)}_w).l,a0')
         self.out.append(f'\tmove.b (a0,d4.w),{ram_abs(2)}')
         self.out.append('\tmove.b 1(a0,d4.w),d0')
         self.out.append(f'\tmove.b d0,{ram_abs(3)}')
@@ -1457,14 +1497,15 @@ class Recomp:
         self.out.append('\tmove.b d4,d2')
         self.out.append('\taddq.b #2,d2')
         self.out.append('\tadd.w d4,d4')
-        self.out.append(f'\tlea {lab(bank, table)}_t(pc),a0')
+        self.out.append(f'\tlea ({lab(bank, table)}_t).l,a0')
         self.out.append('\tmovea.l (a0,d4.w),a0')
         self.out.append('\tjmp (a0)')
-        self.out.append(f'{lab(bank, table)}_w:')
-        for w in entries:
-            self.out.append(f'\t.byte 0x{w["value"] & 0xFF:02X},0x{(w["value"] >> 8) & 0xFF:02X}')
-        self.out.append('\t.even')
-        self.out.append(f'{lab(bank, table)}_t:')
+        raw, targets = self.past_table[(bank, table)]
+        lines = self.tables[(bank, table)] = []         # (a block may be translated twice)
+        lines.append(f'{lab(bank, table)}_w:')
+        for n in range(0, 256, 16):
+            lines.append('\t.byte ' + ','.join(f'0x{b:02X}' for b in raw[n:n + 16]))
+        lines.append(f'{lab(bank, table)}_t:')
         for w in entries:
             v = w['value']
             m = re.match(r'([A-Za-z_]\w*)', w['expr'])
@@ -1472,10 +1513,12 @@ class Recomp:
             if tb is None:
                 tb = 63 if v >= 0xE000 else 62 if v >= 0x8000 and v < 0xA000 else bank
             if v == 0 or v not in self.insns[tb]:
-                self.out.append('\t.long rt_crash')
+                lines.append('\t.long rt_crash')
             else:
-                self.out.append(f'\t.long {lab(tb, v)}')
+                lines.append(f'\t.long {lab(tb, v)}')
                 self.entries[tb].add(v)
+        for t in targets[len(entries):]:        # (past its end)
+            lines.append(f'\t.long {lab(*t)}' if t else '\t.long rt_crash')
 
     def entry_tables(self):
         """For jumps to an address known only at run time: per bank, the
@@ -1571,7 +1614,9 @@ def relax(lines, outside):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     data = json.load(open(args[0]))
-    r = Recomp(data)
+    # (the assembler's own output, beside its JSON)
+    prg = open(os.path.join(os.path.dirname(args[0]), 'prg-check.nes'), 'rb').read()[16:16 + 64 * 0x2000]
+    r = Recomp(data, prg)
     r.marks = '--marks' in sys.argv
     r.out.append('| Made by tools/recomp.py from the disassembly; not for the repository.')
     for bank in sorted(r.insns):
@@ -1581,7 +1626,10 @@ def main():
     outside = set()                         # translated labels the runtime names
     for f in glob.glob(os.path.join(here, '..', 'genesis', '*.s')):
         outside |= set(re.findall(r'\bc\d\d_[0-9A-F]{4}\b', open(f).read()))
-    open(args[1], 'w').write('\n'.join(relax(peephole(r.out), outside)) + '\n')
+    tables = ['\n\t.section .rodata.dispatch,"a"', '\t.even']
+    for _, lines in sorted(r.tables.items()):
+        tables += lines
+    open(args[1], 'w').write('\n'.join(relax(peephole(r.out), outside) + tables) + '\n')
     n = sum(len(v) for v in r.insns.values())
     print(f'{args[1]}: {n} instructions translated, {len(r.out)} lines, {len(r.warnings)} warnings')
     for w in r.warnings[:40]:
