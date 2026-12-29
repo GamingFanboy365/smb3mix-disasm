@@ -824,9 +824,9 @@ ren_idle:
 	cmp.w	(ren_log_tail).w, d0
 	jbne	1f
 	clr.w	(ren_idle_late).w
-1:	clr.w	(ren_idle_on).w
-	movem.l	(sp)+, d0-d7/a0-a1/a3-a4/a6
-	rts
+1:	movem.l	(sp)+, d0-d7/a0-a1/a3-a4/a6
+	clr.w	(ren_idle_on).w		| (after: an interrupt in between must still take
+	rts				| the game's registers from ren_idle_regs)
 
 | The runs noted since last time, converted into ren_shadow, with DMAs
 | queued for them; or, after a change of layout or too many runs, both
