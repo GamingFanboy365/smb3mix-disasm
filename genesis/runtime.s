@@ -1122,6 +1122,303 @@ rt_hint:
 	rts
 1:	jbra	ren_hint_skip		| render.s: (the line counted)
 
+| ---------------------------------------------------------------- the game's
+| Loops of the game's own, done natively (tools/recomp.py, NATIVE): each is
+| jumped to where the 6502 code's loop starts and jumps to where it goes on,
+| leaving A, X, Y, the flags still of use and NES RAM as that code would.
+
+| an = where the pointer at zero page zp points. d3 and a1 are changed (and
+| a3, as rt_fix_pages says).
+	.macro	zp_pointer zp, an
+	moveq	#0, d3
+	move.b	(NES_RAM+\zp+1).l, d3
+	add.w	d3, d3
+	add.w	d3, d3
+	movea.l	(a3,d3.w), a1
+	tst.w	(rt_pages_dirty).w
+	jbeq	1f
+	jbsr	rt_fix_pages
+1:	moveq	#0, d3
+	move.b	(NES_RAM+\zp).l, d3
+	lea	(a1,d3.w), \an
+	.endm
+
+| 62:$9AF4, in Level_DrawColumn: the 27 blocks of a level column, 16 bytes
+| apart from (Temp_0E) + Temp_01, each made two tiles by the tileset's
+| tables at (Temp_0A) and, 256 bytes on, (Temp_0C), into $037B on. Temp_00
+| is 26 and Temp_01 the column (0-15), so Temp_0F goes up once and the last
+| ADC leaves C and V clear.
+	.globl	rt_column_tiles, rt_column_attrs, rt_clear_sprites, rt_probe_search
+rt_column_tiles:
+	zp_pointer 0x0A, a0
+	zp_pointer 0x0E, a1
+	moveq	#0, d3
+	move.b	NES_RAM+0x01, d3
+	adda.w	d3, a1
+	moveq	#0, d3			| the block
+	move.w	#0x0100, d4		| ... and in the second table
+	.set	n, 0
+	.rept	27
+	move.b	16*n(a1), d3
+	move.b	d3, d4
+	move.b	(a0,d3.w), 0x37B-0x80+2*n(a6)
+	move.b	(a0,d4.w), 0x37C-0x80+2*n(a6)
+	.set	n, n+1
+	.endr
+	move.l	d3, d2			| Y = the last block
+	moveq	#54, d1			| X
+	moveq	#0, d0
+	move.b	#0xFF, 0x00-0x80(a6)
+	addq.b	#1, 0x0F-0x80(a6)
+	move.b	0x01-0x80(a6), d0
+	addi.b	#0xB0, d0		| (27 * 16)
+	move.b	d0, 0x01-0x80(a6)
+	moveq	#0, d5
+	moveq	#0, d6
+	moveq	#-1, d7			| (DEC Temp_00's)
+	jmp	c62_9B14
+
+| 62:$9B41, in Level_QueueColumnTiles: the palettes (bits 7-6) of the
+| blocks of the two columns that share attribute bytes, 27 each, into $25
+| on, then the 14 attribute bytes, into $03B3 on. Temp_00 is the first
+| column, Temp_01 0; $5B says which edge of the screen.
+rt_column_attrs:
+	moveq	#0, d2
+	move.b	0x00-0x80(a6), d2
+	jbsr	rt_column_ptr
+	moveq	#-0x40, d4
+	.set	n, 0
+	.rept	27
+	move.b	16*n(a1), d0
+	and.b	d4, d0
+	move.b	d0, 0x25-0x80+n(a6)
+	.set	n, n+1
+	.endr
+	moveq	#0, d1
+	move.b	0x5B-0x80(a6), d1
+	moveq	#0, d2
+	move.b	0x23-0x80(a6,d1.w), d2
+	btst	#0, d2
+	jbne	1f
+	lea	prg62+0x1B28, a0	| (Level_QueueColumnTiles_Data1)
+	add.b	(a0,d1.w), d2
+1:	move.b	d2, 0x00-0x80(a6)
+	jbsr	rt_column_ptr
+	moveq	#-0x40, d4
+	.set	n, 0
+	.rept	27
+	move.b	16*n(a1), d0
+	and.b	d4, d0
+	move.b	d0, 0x40-0x80+n(a6)
+	.set	n, n+1
+	.endr
+	addq.b	#1, 0x0F-0x80(a6)
+	move.b	#54, 0x01-0x80(a6)
+	.set	n, 0
+	.set	x, 0
+	.rept	14
+	move.b	0x25-0x80+x(a6), d0
+	lsr.b	#2, d0
+	or.b	0x40-0x80+x(a6), d0
+	lsr.b	#2, d0
+	or.b	0x26-0x80+x(a6), d0
+	lsr.b	#2, d0
+	or.b	0x41-0x80+x(a6), d0
+	.set	x, x+2
+	.if	n == 7
+	andi.b	#0x0F, d0		| (the last row of the screen is half of one)
+	.set	x, x-1
+	.endif
+	move.b	d0, 0x3B3-0x80+n(a6)
+	.set	n, n+1
+	.endr
+	moveq	#27, d1
+	moveq	#14, d2
+	moveq	#0, d5
+	st	d6			| (CPY's)
+	moveq	#0, d7
+	jmp	c62_9BB1
+
+| d2 = a block's column in the level: Temp_0E/0F = where its screen is
+| (TileMem_ScreenPtrs), a1 = where its first row is. d0, d3 are changed.
+rt_column_ptr:
+	moveq	#0, d0
+	move.b	d2, d0
+	andi.b	#0xF0, d0
+	lsr.b	#3, d0
+	lea	prg62, a0
+	move.b	(a0,d0.w), 0x0E-0x80(a6)
+	move.b	1(a0,d0.w), 0x0F-0x80(a6)
+	zp_pointer 0x0E, a1
+	moveq	#0x0F, d3
+	and.b	d2, d3
+	adda.w	d3, a1
+	rts
+
+| \n writes to $2007 from NES RAM \src on, through the write cache: at once
+| if it takes them all, the step being 32; interrupts wait, as the IRQ's
+| handler moves the cache. d0 = the last of them. d3, d4, a0 are changed.
+	.macro	upload_column src, n
+	move.w	sr, -(sp)
+	ori.w	#0x0700, sr
+	subq.w	#1, (ppu_wleft).w
+	jbpl	1f
+	jbsr	rt_ppu_refill
+1:	cmpi.w	#\n-1, (ppu_wleft).w
+	jblt	2f
+	cmpa.w	#32, a2
+	jbne	2f
+	subi.w	#\n-1, (ppu_wleft).w
+	.set	n, 0
+	.rept	\n
+	move.b	\src-0x80+n(a6), 32*n(a5)
+	.set	n, n+1
+	.endr
+	lea	32*\n(a5), a5
+	jbra	4f
+2:	lea	NES_RAM+\src, a0		| (one at a time)
+	moveq	#\n-1, d3
+	jbra	31f
+3:	subq.w	#1, (ppu_wleft).w
+	jbpl	31f
+	jbsr	rt_ppu_refill
+31:	move.b	(a0)+, (a5)
+	adda.l	a2, a5
+	dbra	d3, 3b
+4:	move.w	(sp)+, sr
+	move.b	\src-0x80+\n-1(a6), d0
+	.endm
+
+| 26:$B2F7 and $B32C: a column's 30 tiles from $037B, X = 0; then the 24
+| for the nametable below, X = 30.
+	.globl	rt_upload_column1, rt_upload_column2, rt_upload_attrs
+rt_upload_column1:
+	upload_column 0x37B, 30
+	moveq	#30, d1
+	st	d6			| (CPX's)
+	moveq	#0, d7
+	jmp	c26_B31E
+rt_upload_column2:
+	upload_column 0x399, 24
+	moveq	#54, d1
+	st	d6
+	moveq	#0, d7
+	jmp	c26_B34C
+
+| 26:$B361: a column's 14 attribute bytes from $03B3, 8 bytes apart from
+| ($03B1 $03B2) and then, after 8, in the other nametable. For the address
+| Level_QueueColumnTiles gives ($23C0-$23C7) they are written at once and
+| noted as two runs (render.s) of step 8; else as the 6502 code does.
+rt_upload_attrs:
+	move.w	sr, -(sp)
+	ori.w	#0x0700, sr
+	tst.w	(ppu_toggle).w
+	jbne	5f
+	cmpi.b	#0x23, 0x3B1-0x80(a6)
+	jbne	5f
+	moveq	#0, d2
+	move.b	0x3B2-0x80(a6), d2
+	cmpi.b	#0xC0, d2
+	jbcs	5f
+	cmpi.b	#0xC8, d2
+	jbcc	5f
+	jbsr	ren_note_scratch	| (the run before)
+	movea.w	#8, a2
+	movea.l	(ppu_nt_base).w, a5
+	lea	0x300(a5), a5
+	adda.w	d2, a5
+	move.l	a5, (ppu_wbase).w
+	.set	n, 0
+	.rept	8
+	move.b	0x3B3-0x80+n(a6), 8*n(a5)
+	.set	n, n+1
+	.endr
+	lea	64(a5), a5
+	jbsr	ren_note_scratch
+	movea.l	(ppu_nt_base+8).w, a5
+	lea	0x300(a5), a5
+	adda.w	d2, a5
+	move.l	a5, (ppu_wbase).w
+	.set	n, 0
+	.rept	6
+	move.b	0x3BB-0x80+n(a6), 8*n(a5)
+	.set	n, n+1
+	.endr
+	lea	48(a5), a5
+	jbsr	ren_note_scratch
+	move.l	a5, (ppu_wbase).w	| the cache empty, v after the last write
+	clr.w	(ppu_wleft).w
+	move.w	d2, d4
+	addi.w	#0x2B28, d4
+	move.w	d4, (ppu_tmp).w
+	moveq	#1, d3
+	btst	#2, (ppu_ctrl+1).w
+	jbeq	1f
+	moveq	#32, d3
+1:	add.w	d3, d4
+	move.w	d4, (ppu_addr).w
+	addi.w	#14, (ppu_2006_count).w
+	move.b	#0x2B, 0x3B1-0x80(a6)
+	addi.b	#0x30, d2		| Y
+4:	move.w	(sp)+, sr
+	moveq	#14, d1
+	moveq	#0, d5
+	st	d6			| (CPX's)
+	moveq	#0, d7
+	jmp	c26_B387
+5:	moveq	#0, d1
+	moveq	#0, d2
+	move.b	0x3B2-0x80(a6), d2
+6:	move.b	0x3B1-0x80(a6), d3
+	jbsr	rt_write_2006
+	move.b	d2, d3
+	jbsr	rt_write_2006
+	lea	NES_RAM+0x3B3, a0
+	subq.w	#1, (ppu_wleft).w
+	jbpl	7f
+	jbsr	rt_ppu_refill
+7:	move.b	(a0,d1.w), (a5)
+	adda.l	a2, a5
+	addq.b	#8, d2
+	jbcc	8f
+	eori.b	#0x08, 0x3B1-0x80(a6)
+	move.b	0x3B2-0x80(a6), d2
+8:	addq.b	#1, d1
+	cmpi.b	#14, d1
+	jbne	6b
+	jbra	4b
+
+| 8:$A0CA: A into the Y of all 64 sprites ($0200, every fourth byte).
+rt_clear_sprites:
+	.set	n, 0
+	.rept	64
+	move.b	d0, 0x200-0x80+4*n(a6)
+	.set	n, n+1
+	.endr
+	move.l	#0xFC, d2		| Y = $1C - 4 * 8
+	moveq	#-1, d7
+	jmp	c08_A0E8
+
+| 8:$B559: Y down to the first for which $0601,X - $B52C,Y is below
+| $B51C,Y (on at $B56B, with the difference in A), or to none ($B568).
+rt_probe_search:
+	lea	NES_RAM+0x601, a0
+	move.b	(a0,d1.w), d3
+	lea	prg08+0x152C, a0
+1:	move.b	d3, d0
+	sub.b	(a0,d2.w), d0
+	svs	d5
+	cmp.b	-16(a0,d2.w), d0
+	jbcs	2f
+	subq.b	#1, d2
+	jbpl	1b
+	st	d6
+	move.b	d2, d7
+	jmp	c08_B568
+2:	clr.b	d6
+	moveq	#-1, d7			| (CMP's N or not: ADC follows)
+	jmp	c08_B56B
+
 | ---------------------------------------------------------------- controllers
 | ReadPadBits, done natively: Y = pad; Temp_00 = its eight buttons (A in
 | bit 7 ... Right in bit 0), Temp_01 = 0 (no expansion port); X = 0 and

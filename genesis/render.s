@@ -819,11 +819,18 @@ ren_idle:
 	movem.l	a3-a4/a6, (ren_idle_regs).w
 	clr.w	(ren_idle_due).w
 	st	(ren_idle_on).w
+	move.w	(ren_log_tail).w, d0	| what waits now, in bytes of ren_log
+	sub.w	(ren_log_head).w, d0
+	andi.w	#(LOG_MAX-1)*8, d0
+	move.w	d0, -(sp)
+	move.w	(ren_log_head).w, -(sp)
 	jbsr	ren_nametables
-	move.w	(ren_log_head).w, d0
-	cmp.w	(ren_log_tail).w, d0
-	jbne	1f
-	clr.w	(ren_idle_late).w
+	move.w	(ren_log_head).w, d0	| ... and what was done
+	sub.w	(sp)+, d0
+	andi.w	#(LOG_MAX-1)*8, d0
+	cmp.w	(sp)+, d0
+	jbcs	1f			| all that waited (an NMI may have noted more
+	clr.w	(ren_idle_late).w		| since: that is not late yet)
 1:	movem.l	(sp)+, d0-d7/a0-a1/a3-a4/a6
 	clr.w	(ren_idle_on).w		| (after: an interrupt in between must still take
 	rts				| the game's registers from ren_idle_regs)
@@ -1036,7 +1043,7 @@ ren_run:
 	lsr.w	#2, d0			| nametable
 	andi.w	#0x3FF, d3
 	cmpi.w	#1, d5
-	jbne	5f
+	jbne	4f
 | Along a row (and on into the next ones): each row's part of it; then
 | the attribute bytes it reaches.
 	add.w	d3, d4			| end (exclusive)
@@ -1071,6 +1078,17 @@ ren_run:
 	cmp.w	d4, d3
 	jbcs	3b
 9:	rts
+| Every eighth byte (step 8): a column of attribute bytes (rt_upload_attrs).
+4:	cmpi.w	#8, d5
+	jbne	5f
+	add.w	d3, d4
+41:	move.w	d3, -(sp)
+	jbsr	ren_attr
+	move.w	(sp)+, d3
+	addq.w	#8, d3
+	cmp.w	d4, d3
+	jbcs	41b
+	rts
 | Down a column (step 32): its cells in rows 0-29, then any attribute
 | bytes past them.
 5:	lsr.w	#5, d4			| writes

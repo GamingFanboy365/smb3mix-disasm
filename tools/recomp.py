@@ -77,10 +77,19 @@ CCR_KEEPERS = re.compile(r's(cc|cs|vc|vs|ne|eq|pl|mi|t|f|hi|ls|ge|lt|gt|le)\s|(j
                          r'(addq|subq)\.[wl]\s+#\d+,(a\d|sp)$')
 
 
-# Routines the runtime does natively (they talk to NES hardware only):
-# their translation starts with a jump there.
+# What the runtime does natively: the translation of the block there starts
+# with a jump to it. ReadPadBits talks to NES hardware only; the others are
+# loops that take much of the frames that are nearly late (runtime.s has
+# what each leaves behind: all that the 6502 code would).
 NATIVE = {
     (63, 0xFF30): 'rt_ReadPadBits',     # ReadPadBits
+    (62, 0x9AF4): 'rt_column_tiles',    # Level_DrawColumn: the column's tiles
+    (62, 0x9B41): 'rt_column_attrs',    # Level_QueueColumnTiles: its attributes
+    (26, 0xB2F7): 'rt_upload_column1',  # the column's tiles to the PPU, in the NMI
+    (26, 0xB32C): 'rt_upload_column2',  # ... those of the lower nametable
+    (26, 0xB361): 'rt_upload_attrs',    # ... and its attributes
+    (8, 0xA0CA): 'rt_clear_sprites',    # every sprite put below the screen
+    (8, 0xB559): 'rt_probe_search',     # Player_ProbeTile: which hit box holds X
 }
 
 
@@ -173,6 +182,7 @@ class Recomp:
         self.cur_hoist = {}                     # pointers the block reads from rt_ptr_slots (see find_hoists)
         self.hoist_in, self.hoist_pre = {}, {}
         self.out = Out(self)
+        self.pair_ends = set()                  # PLPs whose flags are on the 68000's stack (flag_pair)
         self.tables = {}                        # the jump tables' lines, by (bank, address) (dispatch)
         self.flags = None
         self.a0 = None                          # the absolute address lea'd into a0, while known
@@ -691,6 +701,23 @@ class Recomp:
                 return None
         return None
 
+    def flag_pair(self, pc):
+        """Whether the PHP at pc has its PLP further on in its block, with
+        nothing in between that uses the 6502's stack or the I flag: the
+        flags then stay on the 68000's stack (the 6502's gets no byte, only
+        its room). The PLP's address is noted in pair_ends."""
+        x = pc + 1
+        while x in self.cur_insns and self.block_of.get(x) == self.block_of[pc]:
+            mn = self.cur_insns[x]['mnem']
+            if mn == 'PLP':
+                self.pair_ends.add(x)
+                return True
+            if mn in BRANCH or mn in ('JSR', 'JMP', 'RTS', 'RTI', 'BRK', 'PHA', 'PLA', 'PHP',
+                                      'TXS', 'TSX', 'SEI', 'CLI'):
+                return False
+            x += self.cur_insns[x]['size']
+        return False
+
     def load_pointer(self, zp):
         self.emit('moveq #0,d3')
         self.emit(f'move.b {ram_abs(zp + 1)},d3')
@@ -882,6 +909,7 @@ class Recomp:
         insns = self.insns[bank]
         if not insns:
             return
+        self.pair_ends = set()
         pcs = sorted(insns)
         # blocks: starts at labels, branch targets and after control transfers
         starts = set()
@@ -1076,8 +1104,7 @@ class Recomp:
                 self.cur_hoist = self.hoist_in.get(pc, {})
             if pc in starts or self.flags is None:
                 self.flags = {f: ('home',) for f in 'NZCV'}
-                if (bank, pc) in self.label_at:
-                    self.out.append(f'\t.globl {lab(bank, pc)}')
+                self.out.append(f'\t.globl {lab(bank, pc)}')     # (relax keeps those the runtime names)
                 self.out.append(f'{lab(bank, pc)}:')
                 if (bank, pc) in WAIT_LOOPS:
                     self.out.append('\t.ifdef LOCKSTEP')
@@ -1086,11 +1113,13 @@ class Recomp:
                     self.out.append('\taddq.l #1,(rt_idle_spins).l')   # (time to spare, for measuring)
                     self.out.append('\t.endif')
                     # the drawing left for when the game has time (render.s),
-                    # unless the frame it waits for has come
-                    self.out.append(f'\ttst.b {ram_abs(0x10)}')
-                    self.out.append('\tjbmi 1f')
+                    # unless the frame it waits for has come. In this order:
+                    # VBlank sets both, so if it comes between the two tests
+                    # the first has already said no
                     self.out.append('\ttst.w (ren_idle_due).w')
                     self.out.append('\tjbeq 1f')
+                    self.out.append(f'\ttst.b {ram_abs(0x10)}')
+                    self.out.append('\tjbmi 1f')
                     self.out.append('\tjsr ren_idle')
                     self.out.append('1:')
                 self.p1 = None
@@ -1408,11 +1437,15 @@ class Recomp:
             self.set_nz('d0')
         elif mn == 'PHP':
             self.materialize()
-            self.emit('jsr rt_php', clobbers=False)
-            if (bank, pc) in FAR_PHP:
+            if self.flag_pair(pc):
                 self.emit('movem.w d5-d7,-(sp)', clobbers=False)
+                self.emit('subq.l #1,a4', clobbers=False)
+            else:
+                self.emit('jsr rt_php', clobbers=False)
+                if (bank, pc) in FAR_PHP:
+                    self.emit('movem.w d5-d7,-(sp)', clobbers=False)
         elif mn == 'PLP':
-            if (bank, pc) in FAR_PLP:
+            if (bank, pc) in FAR_PLP or pc in self.pair_ends:
                 self.emit('addq.l #1,a4', clobbers=False)
                 self.emit('movem.w (sp)+,d5-d7', clobbers=False)
             else:
@@ -1554,7 +1587,7 @@ def d3_unread(lines, j):
     the translator's scratch register: nothing keeps it past a label or a
     call into translated code)."""
     for line in lines[j:j + 16]:
-        if not line.startswith('\t'):
+        if not line.startswith('\t') or line.startswith('\t.globl'):
             return True                          # a label
         s = line.strip()
         if s.startswith('|') or s.startswith('.globl'):

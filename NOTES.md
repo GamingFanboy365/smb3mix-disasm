@@ -262,13 +262,17 @@ Requirements carried over from the owner's other Genesis work:
   world1 plays 1-1, and the worldend ones play in each world's last
   stages. nesemu.py itself stops early in worldend1, 3 and 7 and in
   world8, where the game runs into RAM (from the debug menu's start).
-- Aim: a steady 60 frames a second. Where it stands, late frames on the
-  AtGames core and on the standard one: 10 and 7 in the World 1 script's
-  2,500 frames (most while a screen loads; the NES itself is late twice),
-  and 21 and 9 in worldend2's 3,400, the heaviest found: running through
-  World 3's fortress, where the NES is 65% busy, against 35% in 1-1. Those
-  that are left run over by some 10,000 cycles, spent in the game's own
-  code. What made the difference, found with a
+- Aim: a steady 60 frames a second. Where it stands on the AtGames core:
+  4 to 8 late frames in each of eight scripts of 2,500-3,400 frames
+  (world1, worldend2, 4 and 6, rand1-4), all but one or two of them while
+  a screen or level loads, where the NES itself is late once or twice.
+  Found on the way, as one scrolls through a level: the game's loops that
+  build a column of tiles and its attributes and send them to the PPU
+  took 30,000 cycles in one frame, so runtime.s does them natively
+  (recomp.py's NATIVE); and the wait for the next frame must test
+  ren_idle_due before $10, as VBlank sets both: the other way round,
+  ren_idle could start just as the game's frame should.
+  What made the difference before, found with a
   copy of the core that counts the 68000's cycles by address (kept out
   of the repository): the assembler takes a branch to a global symbol
   in its long form, so recomp.py keeps the translated labels local;
