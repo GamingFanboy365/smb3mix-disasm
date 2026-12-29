@@ -253,11 +253,22 @@ Requirements carried over from the owner's other Genesis work:
   by `tools/gpgx_atgames.py` from Ubuntu's source package (`apt-get source
   libretro-genesisplusgx`, with deb-src enabled) into `build/cores/`. The
   port must behave the same on both.
-- Aim: a steady 60 frames a second. Where it stands (World 1 script,
-  2,500 frames): 10 late frames on the AtGames core, 9 on the standard
-  one, about half of them while a screen loads, the rest as World 1-1
-  opens (the game decodes and draws the level's columns). The NES itself is
-  late twice in the same run. What made the difference, found with a
+- What lockstep covers: it compares NES RAM, not the picture, for as many
+  game frames as both sides ran, so the two counts must be compared too: a
+  port that stops looks like a pass. It did, on World 9's map: the game
+  calls JumpTable_Dispatch with $FF there, past the table, which is
+  harmless on the NES (recomp.py now makes the tables as long as the
+  index can reach). The world2-9 scripts only see those worlds' maps;
+  world1 plays 1-1, and the worldend ones play in each world's last
+  stages. nesemu.py itself stops early in worldend1, 3 and 7 and in
+  world8, where the game runs into RAM (from the debug menu's start).
+- Aim: a steady 60 frames a second. Where it stands, late frames on the
+  AtGames core and on the standard one: 10 and 7 in the World 1 script's
+  2,500 frames (most while a screen loads; the NES itself is late twice),
+  and 21 and 9 in worldend2's 3,400, the heaviest found: running through
+  World 3's fortress, where the NES is 65% busy, against 35% in 1-1. Those
+  that are left run over by some 10,000 cycles, spent in the game's own
+  code. What made the difference, found with a
   copy of the core that counts the 68000's cycles by address (kept out
   of the repository): the assembler takes a branch to a global symbol
   in its long form, so recomp.py keeps the translated labels local;
