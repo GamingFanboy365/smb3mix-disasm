@@ -41,6 +41,11 @@ from collections import defaultdict
 FIXED = {62: 0x8000, 63: 0xE000}
 HW_LO, HW_HI = 0x2000, 0x401F
 DISPATCH = 0xFE5F
+
+# The far calls' PHP and PLP, by address: between the two only MapPage_xxxx
+# is called, so the 68000's stack can hold the flags across it (the 6502's
+# still gets its bytes, as the game would leave them).
+FAR_PHP, FAR_PLP = {(63, 0xFE85), (63, 0xFEA6)}, {(63, 0xFE93), (63, 0xFEB4)}
 BRANCH = {'BPL': ('N', 0), 'BMI': ('N', 1), 'BVC': ('V', 0), 'BVS': ('V', 1),
           'BCC': ('C', 0), 'BCS': ('C', 1), 'BNE': ('Z', 0), 'BEQ': ('Z', 1)}
 # flags each 6502 instruction reads / writes
@@ -1404,8 +1409,14 @@ class Recomp:
         elif mn == 'PHP':
             self.materialize()
             self.emit('jsr rt_php', clobbers=False)
+            if (bank, pc) in FAR_PHP:
+                self.emit('movem.w d5-d7,-(sp)', clobbers=False)
         elif mn == 'PLP':
-            self.emit('jsr rt_plp', clobbers=False)
+            if (bank, pc) in FAR_PLP:
+                self.emit('addq.l #1,a4', clobbers=False)
+                self.emit('movem.w (sp)+,d5-d7', clobbers=False)
+            else:
+                self.emit('jsr rt_plp', clobbers=False)
             for f in 'NZCV':
                 st[f] = ('home',)
         elif mn == 'TXS':

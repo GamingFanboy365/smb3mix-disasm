@@ -565,7 +565,7 @@ rt_write_2006:
 	andi.w	#0x3FFF, d4		| (the game sets v to write there, mostly):
 	move.w	d4, (ppu_addr).w	| a nametable here, with d3, d4 and a0 (the
 	cmpi.w	#0x2000, d4		| translated code's scratch) alone, as ppu_point
-	jbcs	5f
+	jbcs	6f
 	cmpi.w	#0x3F00, d4
 	jbcc	5f
 	moveq	#0x0C, d3
@@ -592,9 +592,12 @@ rt_write_2006:
 	lsr.w	#5, d3
 	move.w	d3, (ppu_wleft).w
 	rts
-5:	movem.l	d4-d6/a0, -(sp)		| the palette, or CHR
+5:	movem.l	d4-d6/a0, -(sp)		| the palette
 	moveq	#0, d6
 	jbra	ppu_point
+6:	move.l	a5, (ppu_wbase).w	| CHR: v set for the scroll, not to write there.
+	clr.w	(ppu_wleft).w		| The cache is emptied; a write would refill it
+	rts
 | Runs of nametable writes (the game clears and fills whole screens this
 | way) take the fast path: the cache says where the byte goes.
 rt_write_2007:
